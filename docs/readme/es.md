@@ -1,83 +1,85 @@
 # Banco de trabajo de archivos del espacio de trabajo · dsh-files-workbench
 
-**Un plugin de DeepSeek Harness para la barra lateral derecha: fija una pestaña de árbol «Archivos del espacio de trabajo» y mantén el contenido de los archivos en una pestaña independiente «Vista previa de código»: al hacer clic en un archivo nunca se reemplaza el árbol, y al fijarlo la barra lateral se divide para que ambos queden lado a lado.**
+**Un plugin para la barra lateral derecha de DeepSeek Harness: una pestaña de árbol «Archivos del espacio de trabajo» anclada de forma permanente. Al abrirla, activa sola su anclaje y divide la barra lateral en dos paneles; al hacer clic en un archivo se abre en la vista previa de archivos nativa de DeepSeek Harness —renderizado Markdown, resaltado de código, imágenes / PDF / Office—, y al hacer clic en otro archivo la vista previa se reemplaza en el mismo lugar mientras el árbol permanece quieto.**
 
 <!--LANG_SWITCH-->
-[简体中文](../README.md) · [繁體中文](zh-Hant.md) · [English](en.md) · [العربية](ar.md) · [Deutsch](de.md) · **Español** · [Français](fr.md) · [हिन्दी](hi.md) · [Bahasa Indonesia](id.md) · [Italiano](it.md) · [日本語](ja.md) · [한국어](ko.md) · [Nederlands](nl.md) · [Polski](pl.md) · [Português](pt.md) · [Русский](ru.md) · [ไทย](th.md) · [Türkçe](tr.md) · [Tiếng Việt](vi.md)
+[简体中文](../../README.md) · [繁體中文](zh-Hant.md) · [English](en.md) · [العربية](ar.md) · [Deutsch](de.md) · **Español** · [Français](fr.md) · [हिन्दी](hi.md) · [Bahasa Indonesia](id.md) · [Italiano](it.md) · [日本語](ja.md) · [한국어](ko.md) · [Nederlands](nl.md) · [Polski](pl.md) · [Português](pt.md) · [Русский](ru.md) · [ไทย](th.md) · [Türkçe](tr.md) · [Tiếng Việt](vi.md)
 
-`dsh-files-workbench` · v0.3.1 · DSH `>= 0.2.2-rc.5` · MIT
+`dsh-files-workbench` · v0.4.0 · DSH `>= 0.2.2-rc.5` · MIT
 
-![Árbol del espacio de trabajo y vista previa de código lado a lado](../images/window.en.png)
+![Árbol de archivos anclado a la izquierda, la vista previa nativa de DSH abriendo un archivo de código a la derecha](../images/window.en.png)
 
 ## Qué resuelve
 
-La página «Archivos» integrada de DSH sí abre una pestaña de vista previa, pero al hacer clic en otro archivo del árbol dentro de esa vista previa **se reemplaza la pestaña de vista previa en el mismo lugar**, y no hay ninguna disposición en la que el árbol permanezca fijado con una vista previa al lado. Al leer varios archivos, la pestaña se va sustituyendo continuamente o las pestañas de vista previa se acumulan.
+La página Archivos integrada de DSH sí abre una vista previa, pero al elegir otro archivo el árbol cede su sitio y la pestaña de vista previa se reemplaza; una disposición en la que el árbol permanece anclado con una vista previa al lado no es algo que el host ofrezca de serie.
 
-Este plugin hace exactamente dos cosas:
+Este plugin hace una sola cosa, y por completo:
 
-- **Archivos del espacio de trabajo**: una pestaña de página que muestra el árbol nativo del espacio de trabajo (carga diferida, iconos y raíz por sesión reutilizados del host).
-- **Vista previa de código**: una pestaña de página que muestra texto en solo lectura. Al hacer clic en un archivo del árbol solo se actualiza esta pestaña de vista previa; la pestaña del árbol se queda donde está.
+- **La pestaña de página «Archivos del espacio de trabajo»** renderiza el árbol de trabajo nativo (carga diferida, iconos y raíz por sesión reutilizados del host).
+- **Anclado al abrir**: la pestaña activa sola su anclaje y divide la barra lateral derecha en dos paneles en cuanto aparece: el árbol a la izquierda y espacio para la vista previa a la derecha.
+- **Vista previa nativa**: al hacer clic en un archivo se lo entrega a la vista previa de archivos integrada de DSH (Markdown, resaltado de código, imágenes, PDF, Office…). El plugin nunca dibuja su propio visor.
+- **Reemplazo en el mismo lugar**: al hacer clic en otro archivo se intercambia el contenido de la pestaña de vista previa nativa, de modo que las pestañas de vista previa nunca se acumulan y el árbol nunca se mueve.
 
-¿Los quieres lado a lado? Haz clic en el **icono de anclar** a la izquierda del título de la pestaña del árbol: el plugin divide la barra lateral derecha, coloca una vista previa vacía en el otro lado y cada archivo en el que hagas clic después se abre allí.
-
-| Entradas de la guía | Diseño dividido |
+| Entrada de la guía | Acerca de & apoyo |
 | --- | --- |
-| ![Las dos tarjetas de la guía de la barra lateral derecha](../images/guide.en.png) | ![Árbol y vista previa lado a lado](../images/split.en.png) |
+| ![La tarjeta «Árbol de archivos anclado» en la guía de la barra lateral derecha](../images/guide.en.png) | ![Diálogo «Acerca de & apoyo»: grupo QQ, códigos QR de donación, versión y repositorios](../images/support.en.png) |
 
 ## Funciones
 
-- **Un árbol de archivos fijado**: el árbol es una auténtica pestaña de página; hacer clic en archivos, vistas previas u otras pestañas nunca lo reemplaza.
-- **Vista previa en el mismo lugar**: al hacer clic en otro archivo se sustituye el contenido de la misma pestaña de vista previa en lugar de apilar pestañas.
-- **Fijar = dividir**: un clic divide la barra lateral y abre una vista previa vacía en el nuevo panel; al desanclar, la vista previa se queda allí para reutilizarla.
-- **Solo lectura por diseño**: sin escrituras, renombrados ni borrados. Las lecturas pasan por la capacidad `workspaceFiles` del host, en solo lectura y limitadas al espacio de trabajo.
-- **19 idiomas de interfaz**, siguiendo el ajuste de idioma de DSH: chino simplificado, chino tradicional, inglés, japonés, coreano, alemán, francés, español, portugués, ruso, italiano, neerlandés, polaco, turco, indonesio, vietnamita, tailandés, hindi y árabe (dirección RTL correcta).
+- **Un árbol de archivos anclado**: el árbol es una pestaña de página real; hacer clic en archivos, vistas previas u otras pestañas nunca lo reemplaza.
+- **Anclaje y división automáticos**: abrir la pestaña activa el anclaje y divide la barra lateral; el estado de anclaje se recuerda por sesión y la división se restaura al volver.
+- **Vista previa nativa**: el renderizado de archivos se delega a los tipos de vista previa de DeepSeek Harness, así que Markdown, código con resaltado de sintaxis, imágenes, PDF y archivos de Office funcionan todos; el plugin nunca lee los archivos del espacio de trabajo por sí mismo y no tiene acceso de escritura.
+- **Actualizaciones en el mismo lugar**: una pestaña de vista previa por panel; cambiar de archivo reemplaza su contenido.
+- **Acerca de & apoyo**: el ♥ de la barra de pestañas del árbol abre un diálogo con el grupo QQ, los códigos QR de donación, la versión del plugin y los repositorios de GitHub / Gitee. Los códigos QR se amplían dentro de DSH en lugar de abrir una pestaña del navegador.
+- **19 idiomas de interfaz**, según el ajuste de idioma de DSH: chino simplificado, chino tradicional, inglés, japonés, coreano, alemán, francés, español, portugués, ruso, italiano, neerlandés, polaco, turco, indonesio, vietnamita, tailandés, hindi y árabe (dirección RTL correcta).
 - **Sin paso de compilación ni dependencias adicionales**: JavaScript puro; el host carga `client.js` directamente.
 
 ## Instalación
 
-- **Mercado de plugins**: busca `dsh-files-workbench`, instálalo y actívalo. Si el mercado aún no lo ha indexado, usa la instalación local de abajo.
-- **Directorio local**: DSH **Plugins** → **Añadir plugin** → elige el directorio de este repositorio; o pide a un agente que ejecute `plugin_manager` `install_bundle` con la ruta absoluta de este directorio.
-- Tras instalar, **reinicia DSH** (en macOS `Cmd+Q` y vuelve a abrirlo) o recarga la página (`Cmd+R`) para que se cargue el nuevo bundle de cliente.
+- **Mercado de plugins**: buscar `dsh-files-workbench`, instalarlo y activarlo. Si el mercado aún no lo ha indexado, usar la instalación local de abajo.
+- **Directorio local**: DSH **Plugins** → **Añadir plugin** → elegir este directorio del repositorio; o pedir a un agente que ejecute `plugin_manager` `install_bundle` con la ruta absoluta de este directorio.
+- Tras instalar, **reiniciar DSH** (macOS `Cmd+Q` y volver a abrir) o recargar la página (`Cmd+R`) para que se cargue el nuevo bundle de cliente.
 
-Desinstalación: quita el plugin de la lista **Plugins** o usa `plugin_manager` `remove_bundle`.
+Desinstalar: quitar el plugin en la lista **Plugins** o ejecutar `plugin_manager` `remove_bundle`.
 
 ## Uso
 
-1. Abre la barra lateral derecha y haz clic en **+** en la parte superior (o usa la página de guía de un panel vacío).
-2. La guía muestra dos tarjetas, **Archivos del espacio de trabajo** y **Vista previa de código**. Haz clic en **Archivos del espacio de trabajo** para abrir el árbol.
-3. Haz clic en un archivo del árbol: la pestaña **Vista previa de código** se abre con su contenido. Haz clic en otro archivo y la misma pestaña se actualiza en el mismo lugar; la pestaña del árbol sigue ahí.
-4. Para verlos lado a lado, haz clic en el icono de anclar a la izquierda del título de la pestaña del árbol. La barra lateral se divide en dos paneles con el árbol y una vista previa vacía; los archivos en los que hagas clic después se muestran en el panel de vista previa.
-5. Desancla haciendo clic de nuevo en el icono de anclar. La vista previa se queda en ese panel y se sigue reutilizando.
+1. Abrir la barra lateral derecha y hacer clic en **+** en la parte superior de la barra de pestañas.
+2. Hacer clic en **Árbol de archivos anclado** en la página de guía: la pestaña se abre, el anclaje se ilumina y la barra lateral se divide en dos paneles.
+3. Hacer clic en un archivo del árbol → la vista previa nativa de DeepSeek Harness lo abre a la derecha (renderizado Markdown, resaltado de código…).
+4. Hacer clic en otro archivo → la vista previa se reemplaza en el mismo lugar; el árbol sigue anclado.
+5. Desanclar: hacer clic en el anclaje del título de la pestaña; volver a hacer clic (o reabrir la pestaña del plugin) para restaurarlo.
+6. Comentarios o patrocinio: hacer clic en el ♥ de la barra de pestañas del árbol.
 
-## Cómo funciona (para colaboradores)
+## Cómo está construido (para colaboradores)
 
-- Ambos tipos de pestaña se registran como tipos **page** mediante la API pública `ctx.sidebarRightTabs.register()` (no reclaman ninguna dirección de recurso); sus puntos de entrada son las tarjetas de la guía que hay detrás del «+» de la barra lateral.
-- El árbol no se reimplementa: la página renderiza `renderFactorySlot('sidebar.files.navigator', { useTabInfo, page: true, onOpen })`, reutiliza la fábrica nativa del árbol y solo se encarga de la devolución de llamada de «archivo pulsado».
-- La vista previa lee texto mediante `ctx.remote.workspaceFiles.read(sessionId, path, {}, signal)` (una capacidad del host que devuelve un sobre `ok/error`) y lo muestra como texto plano línea por línea; los archivos que no son UTF-8, son demasiado grandes o están fuera del espacio de trabajo reciben mensajes de error localizados.
-- La división, las pestañas y la vinculación de sesión usan todas las API públicas del host (`openTab` / `split` / `close` / `openTabs` / `mounted`). El plugin no reemplaza la interfaz del host ni toca el DOM de otros plugins.
-- El estado de anclaje se guarda por sesión en `localStorage`. El host no conserva los parámetros de navegación de las pestañas, así que tras un reinicio la vista previa aparece vacía hasta que vuelvas a hacer clic en un archivo.
+- El tipo de pestaña es un **tipo de página** registrado mediante la API pública `ctx.sidebarRightTabs.register()` (no reclama ninguna dirección de recurso); su entrada es la tarjeta de la guía detrás del **+** de la barra lateral derecha.
+- El árbol no se redibuja: la página llama a `renderFactorySlot('sidebar.files.navigator', { useTabInfo, page: true, onOpen })` y solo se hace cargo del callback «archivo pulsado».
+- La vista previa tampoco se redibuja: el callback entrega la dirección `dsh-resource://file/...` a `ctx.sidebarRight.openResource()`, de modo que el tipo de vista previa del host la renderiza; la pestaña de vista previa se reemplaza mediante `replaceTab`.
+- Anclaje automático: al montarse, la pestaña llama a `ctx.sidebarRight.split()` y registra la pestaña semilla del nuevo panel a partir de una instantánea de `openTabs`, así el siguiente clic en un archivo cae de forma natural en ese panel.
+- Divisiones, pestañas y vinculación de sesión pasan siempre por las API públicas del host (`openResource` / `split` / `close` / `openTabs` / `mounted`); el plugin nunca reemplaza la interfaz del host, no lee el DOM de otros plugins ni lee el contenido de los archivos por sí mismo.
+- El estado de anclaje y la memoria del panel de vista previa se guardan por sesión en `localStorage`; el host no persiste los parámetros de navegación de las pestañas, así que tras reiniciar la vista previa está vacía hasta que se hace clic en un archivo de nuevo.
 
 ## Compatibilidad
 
-- Requiere DSH `>= 0.2.2-rc.5` (base actual).
-- Funciona en la barra lateral derecha de DSH Web/escritorio; no modifica la barra lateral izquierda, la zona de conversación ni los permisos de escritura de archivos.
+- Requiere DSH `>= 0.2.2-rc.5` (la base actual).
+- Funciona en la barra lateral derecha de DSH Web / escritorio; no toca la barra lateral izquierda, la zona de conversación ni los permisos de archivos.
 
 ## Documentación
 
-- [Índice de documentación](../README.md) (en chino)
-- [Requisitos v0.5](../需求文档.md): historias de usuario, FR-01…FR-07, AC-01…AC-18, riesgos, código esquema.
-- [Registro de implementación](../实现记录.md): correspondencia entre requisitos e implementación y verificación estática, de extremo a extremo y con interfaz real (M1–M8).
-- Páginas de detalle del plugin (19 idiomas): [English](../DETAIL.en.md) · [简体中文](../DETAIL.zh.md) · el resto en `docs/DETAIL.<locale>.md`
-- Todos los README traducidos están en este directorio (`docs/readme/`).
+- [Índice de documentación](../README.md)
+- [Documento de requisitos](../需求文档.md) (chino): historias de usuario, FR-01…FR-09, AC-01…AC-22
+- [Notas de implementación](../实现记录.md) (chino): correspondencia de requisitos y registro de verificación (M1–M9)
+- Páginas de detalle del plugin (19 idiomas): [简体中文](../DETAIL.zh.md) · [English](../DETAIL.en.md) · otros idiomas en `docs/DETAIL.<locale>.md`
 
 ## Limitaciones conocidas
 
-- Texto plano en solo lectura: sin edición, guardado, creación ni borrado, sin resaltado de sintaxis y sin vista previa de imágenes ni de binarios.
-- La división es una capacidad nativa de DSH: **como máximo dos paneles por sesión**; los umbrales de división y el ancho de los paneles siguen al host, el plugin no añade su propio arrastre de anchura.
-- El estado de anclaje se recuerda por sesión, pero el archivo que se está previsualizando no se restaura al reiniciar (el host no conserva los parámetros de navegación de las pestañas).
-- El host no expone ninguna API para «cerrar las demás pestañas de este panel», así que anclar solo cierra las pestañas de vista previa de este plugin y deja intactas las nativas.
+- Solo lectura: el plugin no ofrece edición, guardado, creación ni borrado; qué tipos de archivo pueden previsualizarse lo decide la vista previa nativa de DSH.
+- La división es una capacidad de DSH: **como máximo dos paneles por sesión**, con los umbrales y anchos propios del host; el plugin no implementa su propio ancho de árbol redimensionable.
+- El estado de anclaje se recuerda por sesión, pero el archivo que está en la vista previa no se restaura tras reiniciar (el host no persiste los parámetros de navegación de las pestañas).
+- Al actualizar desde 0.3.x (que traía su propia pestaña «Vista previa de código») se cierra automáticamente la antigua pestaña de vista previa, una sola vez.
 
-## Únete a la discusión
+## Únete a la conversación
 
 ¿Preguntas, ideas o simplemente ganas de hablar de plugins de DSH? Únete al grupo QQ de LaravelAdmin: **391528810**.
 
@@ -85,15 +87,14 @@ Desinstalación: quita el plugin de la lista **Plugins** o usa `plugin_manager` 
 
 ## Apoya el proyecto
 
-Si el banco de trabajo de archivos del espacio de trabajo te resulta útil, puedes invitar al autor a un café. Las donaciones son voluntarias, **nunca cambian la licencia, las funciones ni las actualizaciones** y no desbloquean ningún privilegio.
+Si el Banco de trabajo de archivos del espacio de trabajo te resulta útil, puedes invitar al autor a un café. Las donaciones son totalmente voluntarias y **nunca cambian la licencia de código abierto, las funciones ni las actualizaciones**.
 
 <p align="center">
   <a href="https://www.laraveladmin.cn/dist/img/alipay.jpg"><img src="https://www.laraveladmin.cn/dist/img/alipay.jpg" width="200" alt="Código QR de Alipay"></a>
   <a href="https://www.laraveladmin.cn/dist/img/wxpay-2026.jpg"><img src="https://www.laraveladmin.cn/dist/img/wxpay-2026.jpg" width="200" alt="Código QR de WeChat Pay"></a>
 </p>
 
-> La misma entrada está disponible en el plugin: el botón ♥ de la barra de título de la pestaña del árbol abre «Acerca de & apoyo».
-
+> El mismo diálogo está dentro del plugin: el ♥ de la barra de pestañas del árbol → «Acerca de & apoyo», con la versión y ambos repositorios. Al hacer clic en un código QR se amplía dentro de DSH.
 
 ## Licencia
 

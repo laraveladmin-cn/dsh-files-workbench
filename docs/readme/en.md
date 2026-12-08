@@ -1,35 +1,36 @@
 # Workspace Files Workbench · dsh-files-workbench
 
-**A DeepSeek Harness right-sidebar plugin: pin a "Workspace files" tree tab and keep file contents in a separate "Code preview" tab — clicking a file never replaces the tree, and the pin splits the sidebar so both stay side by side.**
+**A DeepSeek Harness right-sidebar plugin: one permanently pinned "Workspace files" tree tab. Opening it lights the pin by itself and splits the sidebar in two; clicking a file opens it in DeepSeek Harness's own file preview — Markdown rendering, code highlighting, images / PDFs / Office — and clicking another file swaps the preview in place while the tree stays put.**
 
 <!--LANG_SWITCH-->
-[简体中文](../README.md) · [繁體中文](zh-Hant.md) · **English** · [العربية](ar.md) · [Deutsch](de.md) · [Español](es.md) · [Français](fr.md) · [हिन्दी](hi.md) · [Bahasa Indonesia](id.md) · [Italiano](it.md) · [日本語](ja.md) · [한국어](ko.md) · [Nederlands](nl.md) · [Polski](pl.md) · [Português](pt.md) · [Русский](ru.md) · [ไทย](th.md) · [Türkçe](tr.md) · [Tiếng Việt](vi.md)
+[简体中文](../../README.md) · [繁體中文](zh-Hant.md) · **English** · [العربية](ar.md) · [Deutsch](de.md) · [Español](es.md) · [Français](fr.md) · [हिन्दी](hi.md) · [Bahasa Indonesia](id.md) · [Italiano](it.md) · [日本語](ja.md) · [한국어](ko.md) · [Nederlands](nl.md) · [Polski](pl.md) · [Português](pt.md) · [Русский](ru.md) · [ไทย](th.md) · [Türkçe](tr.md) · [Tiếng Việt](vi.md)
 
-`dsh-files-workbench` · v0.3.1 · DSH `>= 0.2.2-rc.5` · MIT
+`dsh-files-workbench` · v0.4.0 · DSH `>= 0.2.2-rc.5` · MIT
 
-![Workspace tree and code preview side by side](../images/window.en.png)
+![Pinned file tree on the left, the native DSH preview opening a code file on the right](../images/window.en.png)
 
 ## What it solves
 
-DSH's built-in Files page does open a preview tab, but clicking another file in the tree inside that preview **replaces the preview tab in place**, and there is no layout where the tree stays pinned with a preview beside it. Reading through several files means the tab keeps being swapped, or preview tabs pile up.
+DSH's built-in Files page does open a preview, but when you pick another file the tree gives up its place and the preview tab is replaced; a layout where the tree stays pinned with a preview beside it is not something the host offers out of the box.
 
-This plugin does exactly two things:
+This plugin does one thing, completely:
 
-- **Workspace files**: a page tab that renders the native workspace tree (lazy loading, icons and per-session root all reused from the host).
-- **Code preview**: a page tab that shows text read-only. Clicking a file in the tree only updates this preview tab; the tree tab stays where it is.
+- **The "Workspace files" page tab** renders the native workspace tree (lazy loading, icons and per-session root all reused from the host).
+- **Pinned on open**: the tab lights its own pin and splits the right sidebar into two panes as soon as it appears — tree on the left, room for the preview on the right.
+- **Native preview**: clicking a file hands it to DSH's built-in file preview (Markdown, code highlighting, images, PDF, Office …). The plugin never paints its own viewer.
+- **Replaced in place**: clicking another file swaps the native preview tab's content, so preview tabs never pile up and the tree never moves.
 
-Want them side by side? Click the **pin** at the left of the tree tab title: the plugin splits the right sidebar, drops a blank preview on the other side, and every file you click afterwards opens there.
-
-| Guide entries | Split layout |
+| Guide entry | About & support |
 | --- | --- |
-| ![The two cards on the right sidebar guide](../images/guide.en.png) | ![Tree and preview side by side](../images/split.en.png) |
+| ![The "Pinned file tree" card on the right sidebar guide](../images/guide.en.png) | ![About & support dialog: QQ group, donation QR codes, version and repositories](../images/support.en.png) |
 
 ## Features
 
 - **A pinned file tree**: the tree is a real page tab — clicking files, previews or other tabs never replaces it.
-- **In-place preview**: clicking another file swaps the content of the same preview tab instead of stacking preview tabs.
-- **Pin = split**: one click splits the sidebar and opens a blank preview in the new pane; unpinning keeps the preview there for reuse.
-- **Read-only by design**: no writes, renames or deletes. Reads go through the host's `workspaceFiles` capability, read-only and workspace-bounded.
+- **Auto pin + auto split**: opening the tab lights the pin and splits the sidebar; the pin state is remembered per session and the split is restored when you come back.
+- **Native preview**: file rendering is delegated to DeepSeek Harness's own preview types, so Markdown, syntax-highlighted code, images, PDFs and Office files all work; the plugin never reads workspace files itself and has no write access.
+- **In-place updates**: one preview tab per pane — switching files replaces its content.
+- **About & support**: the ♥ in the tree tab strip opens a dialog with the QQ group, donation QR codes, the plugin version, and the GitHub / Gitee repositories. QR codes enlarge inside DSH instead of opening a browser tab.
 - **19 interface languages**, following the DSH language setting: Simplified Chinese, Traditional Chinese, English, Japanese, Korean, German, French, Spanish, Portuguese, Russian, Italian, Dutch, Polish, Turkish, Indonesian, Vietnamese, Thai, Hindi and Arabic (correct RTL direction).
 - **No build step, no extra dependencies**: plain JavaScript; the host loads `client.js` directly.
 
@@ -39,43 +40,44 @@ Want them side by side? Click the **pin** at the left of the tree tab title: the
 - **Local directory**: DSH **Plugins** → **Add plugin** → pick this repository directory; or have an agent run `plugin_manager` `install_bundle` with the absolute path of this directory.
 - After installing, **restart DSH** (macOS `Cmd+Q` and reopen) or reload the page (`Cmd+R`) so the new client bundle is loaded.
 
-Uninstall: remove the plugin from the **Plugins** list, or use `plugin_manager` `remove_bundle`.
+Uninstall: remove the plugin in the **Plugins** list, or run `plugin_manager` `remove_bundle`.
 
 ## Usage
 
-1. Open the right sidebar and click **+** at its top (or use the guide page of an empty pane).
-2. The guide shows two cards, **Workspace files** and **Code preview**. Click **Workspace files** to open the tree.
-3. Click a file in the tree: the **Code preview** tab opens with its content. Click another file and the same tab updates in place; the tree tab is still there.
-4. To view side by side, click the pin at the left of the tree tab title. The sidebar splits into two panes with the tree and a blank preview; files you click afterwards show in the preview pane.
-5. Unpin by clicking the pin again. The preview stays in that pane and keeps being reused.
+1. Open the right sidebar and click the **+** at the top of the strip.
+2. Click **Pinned file tree** on the guide page: the tab opens, the pin lights up, and the sidebar splits into two panes.
+3. Click a file in the tree → DeepSeek Harness's native preview opens it on the right (Markdown rendering, code highlighting, …).
+4. Click another file → the preview is replaced in place; the tree stays pinned.
+5. Unpin: click the pin on the tab title; click it again (or reopen the plugin tab) to restore.
+6. Feedback or sponsorship: click the ♥ in the tree tab strip.
 
-## How it works (for contributors)
+## How it is built (for contributors)
 
-- Both tab types are registered as **page** types via the public `ctx.sidebarRightTabs.register()` API (they claim no resource address); their entry points are the guide cards behind the sidebar's "+".
-- The tree is not reimplemented: the page renders `renderFactorySlot('sidebar.files.navigator', { useTabInfo, page: true, onOpen })`, reusing the native tree factory and only taking over the "file clicked" callback.
-- The preview reads text through `ctx.remote.workspaceFiles.read(sessionId, path, {}, signal)` (a host capability returning an `ok/error` envelope) and renders it as plain text by lines; non-UTF-8, oversized and out-of-workspace files get localized error messages.
-- Splitting, tabs and session binding all use public host APIs (`openTab` / `split` / `close` / `openTabs` / `mounted`). The plugin does not replace host UI or touch other plugins' DOM.
-- The pinned flag is stored per session in `localStorage`. The host does not persist tab navigation params, so after a restart the preview is blank until you click a file again.
+- The tab type is a **page type** registered through the public `ctx.sidebarRightTabs.register()` API (it claims no resource address); its entry is the guide card behind the right sidebar's **+**.
+- The tree is not redrawn: the page calls `renderFactorySlot('sidebar.files.navigator', { useTabInfo, page: true, onOpen })` and only takes over the "file clicked" callback.
+- The preview is not redrawn either: the callback hands the `dsh-resource://file/...` address to `ctx.sidebarRight.openResource()`, so the host's own preview type renders it; the preview tab is replaced through `replaceTab`.
+- Auto pin: when the tab mounts it calls `ctx.sidebarRight.split()` and records the seed tab of the new pane from an `openTabs` snapshot, so the next file click naturally lands in that pane.
+- Splits, tabs and session binding all go through public host APIs (`openResource` / `split` / `close` / `openTabs` / `mounted`); the plugin never replaces host UI, reads other plugins' DOM, or reads file contents itself.
+- Pin state and the preview-pane memory are stored per session in `localStorage`; the host does not persist tab navigation params, so after a restart the preview is empty until you click a file again.
 
 ## Compatibility
 
-- Requires DSH `>= 0.2.2-rc.5` (current baseline).
-- Works in the DSH Web/desktop right sidebar; it does not change the left sidebar, the conversation area or file-write permissions.
+- Requires DSH `>= 0.2.2-rc.5` (the current baseline).
+- Works in the right sidebar of DSH Web / desktop; it does not touch the left sidebar, the conversation area or file permissions.
 
-## Docs
+## Documentation
 
-- [Documentation index](../README.md) (Chinese)
-- [Requirements v0.5](../需求文档.md): user stories, FR-01…FR-07, AC-01…AC-18, risks, skeleton code.
-- [Implementation record](../实现记录.md): requirement-to-implementation mapping and static, end-to-end and real-UI (M1–M8) verification.
-- Plugin detail pages (19 languages): [English](../DETAIL.en.md) · [简体中文](../DETAIL.zh.md) · others under `docs/DETAIL.<locale>.md`
-- All translated READMEs live in this directory (`docs/readme/`).
+- [Documentation index](../README.md)
+- [Requirements document](../需求文档.md) (Chinese): user stories, FR-01…FR-09, AC-01…AC-22
+- [Implementation notes](../实现记录.md) (Chinese): requirement mapping and verification record (M1–M9)
+- Plugin detail pages (19 languages): [简体中文](../DETAIL.zh.md) · [English](../DETAIL.en.md) · other languages are `docs/DETAIL.<locale>.md`
 
 ## Known limitations
 
-- Read-only plain text: no edit/save/create/delete, no syntax highlighting, no image or binary preview.
-- Splitting is a native DSH capability: **at most two panes per session**; split thresholds and pane widths follow the host, the plugin adds no width dragging of its own.
-- The pinned flag is remembered per session, but the current preview file is not restored across restarts (the host does not persist tab navigation params).
-- The host exposes no "close other tabs in this pane" API, so pinning only clears this plugin's own preview tabs and leaves native tabs alone.
+- Read-only: the plugin offers no editing, saving, creating or deleting; which file types can be previewed is decided by DSH's native preview.
+- Splitting is a DSH capability: **at most two panes per session**, using the host's own thresholds and widths; the plugin does not implement its own resizable tree width.
+- Pin state is remembered per session, but the file currently in the preview is not restored across restarts (the host does not persist tab navigation params).
+- Upgrading from 0.3.x (which shipped its own "Code preview" tab) automatically closes the old preview tab once.
 
 ## Join the discussion
 
@@ -85,15 +87,14 @@ Questions, ideas, or just want to talk DSH plugins? Join the LaravelAdmin QQ gro
 
 ## Support the project
 
-If the Workspace files workbench helps you, you can buy the author a coffee. Donations are voluntary, **never change the licence, features or updates**, and unlock no privileges.
+If Workspace Files Workbench helps you, you can buy the author a coffee. Donations are entirely voluntary and **never change the open-source licence, the features or the updates**.
 
 <p align="center">
   <a href="https://www.laraveladmin.cn/dist/img/alipay.jpg"><img src="https://www.laraveladmin.cn/dist/img/alipay.jpg" width="200" alt="Alipay QR code"></a>
   <a href="https://www.laraveladmin.cn/dist/img/wxpay-2026.jpg"><img src="https://www.laraveladmin.cn/dist/img/wxpay-2026.jpg" width="200" alt="WeChat Pay QR code"></a>
 </p>
 
-> The same entry lives inside the plugin: the ♥ button in the tree tab's title bar opens “About & support”.
-
+> The same dialog lives inside the plugin: the ♥ in the tree tab strip → "About & support", with the version and both repositories. Clicking a QR code enlarges it inside DSH.
 
 ## License
 

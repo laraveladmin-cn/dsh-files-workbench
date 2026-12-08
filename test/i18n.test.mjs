@@ -48,7 +48,7 @@ test('every locale file matches the baseline key set and placeholders', () => {
 
 test('community and support keys are localised everywhere', () => {
   const supportKeys = keys.filter((key) => key.startsWith('support.'))
-  assert.equal(supportKeys.length, 11, 'expected 11 support.* keys')
+  assert.equal(supportKeys.length, 15, 'expected 15 support.* keys')
   for (const locale of locales) {
     const source = read(`i18n/${locale}.json`)
     assert.match(source.strings['support.qqHint'], /\{group\}/, `${locale}: support.qqHint placeholder`)

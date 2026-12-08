@@ -1,5 +1,19 @@
 # 变更记录 · Changelog
 
+## 0.4.0 — 2026-12-08
+
+### 原生预览、打开即固定与关于与支持增强
+
+- **预览改由 DeepSeek Harness 原生预览渲染**：删除插件自绘的「代码预览」页面类型与 `<pre>` 渲染逻辑，点树中文件时把 `dsh-resource://file/...` 地址交给 `ctx.sidebarRight.openResource()`，Markdown 渲染、代码高亮、图片、PDF、Office 全部由宿主原生预览负责；已知预览标签时用 `replaceTab` 原位替换，预览标签不再堆叠。
+- **打开即固定**：插件标签一挂载就自动点亮图钉并自动分栏（树在左、预览在右），用户不再需要手动点图钉；图钉仅用于取消/恢复固定，标签标题文案随界面语言实时切换。
+- **关于与支持增强**：对话框新增插件版本号（可从界面核对发布版本）、GitHub 与 Gitee 仓库链接；点击 QQ / 支付宝 / 微信二维码改为在 DSH 内放大预览（`data-files-workbench-zoom`），不再跳转浏览器，Esc 第一次关放大层、第二次关对话框。
+- **升级清理**：从 0.3.x 升级后自动关闭同会话遗留的「代码预览」标签，避免出现"这类内容还没有可用的查看方式"。
+- **插件不再读取工作区文件**：移除 `remote.workspaceFiles` 读取、分页、错误码映射与 abort 逻辑，只保留原生预览路由；`dsh.client.inject` 由 5 个宿主模块精简为 2 个（locale、sidebar-right）。
+- 19 种语言文案更新（`i18n/*.json` 共 21 键）：引导卡片改为单张「固定文件树」，新增 `support.project` / `support.version` / `support.openOriginal` 等键。
+- 19 种语言 README 与插件详情页同步重写（原生预览、打开即固定、关于与支持、升级说明）；截图更新为 `window.*` / `guide.*` / `support.*` / `zoom.*`（`split.*` 移除）。
+- 测试更新：`test/client.test.mjs` 断言不再存在自绘预览类型、`openResource(...replaceTab)` 路由、`autoPinned`/`pinSession` 自动固定、版本号与 `package.json` 同步、仓库链接与应用内放大；`test/i18n.test.mjs` 21 键校验；`npm run check` 16 项全绿。
+
+
 ## 0.3.1 — 2026-12-08
 
 ### 修复

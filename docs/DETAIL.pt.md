@@ -1,39 +1,42 @@
 <!--LANG_SWITCH-->
 [简体中文](DETAIL.zh.md) · [繁體中文](DETAIL.zh-Hant.md) · [English](DETAIL.en.md) · [العربية](DETAIL.ar.md) · [Deutsch](DETAIL.de.md) · [Español](DETAIL.es.md) · [Français](DETAIL.fr.md) · [हिन्दी](DETAIL.hi.md) · [Bahasa Indonesia](DETAIL.id.md) · [Italiano](DETAIL.it.md) · [日本語](DETAIL.ja.md) · [한국어](DETAIL.ko.md) · [Nederlands](DETAIL.nl.md) · [Polski](DETAIL.pl.md) · **Português** · [Русский](DETAIL.ru.md) · [ไทย](DETAIL.th.md) · [Türkçe](DETAIL.tr.md) · [Tiếng Việt](DETAIL.vi.md)
 
-![Duas abas: a árvore de arquivos do espaço de trabalho e a visualização de código](images/split.en.png)
+![Árvore de arquivos fixada à esquerda, a visualização nativa do DSH à direita](images/window.en.png)
 
-**Bancada de Arquivos do Espaço de Trabalho** fixa uma aba de árvore "Arquivos do espaço de trabalho" na barra lateral direita do DSH e mantém o conteúdo dos arquivos em uma aba separada "Visualização de código". Clicar em um arquivo na árvore apenas atualiza a visualização — a aba da árvore nunca é substituída. Clicar no ícone de fixar no título da aba da árvore divide a barra lateral para que a árvore e a visualização fiquem lado a lado. Somente leitura, sem dependências extras, com 19 idiomas de interface.
+**A Bancada de Arquivos do Espaço de Trabalho** coloca uma aba de árvore «Arquivos do espaço de trabalho» fixada permanentemente na barra lateral direita do DSH. Ao abri-la, ela ativa sozinha a fixação e divide a barra lateral em dois painéis; clicar em um arquivo o abre na visualização de arquivos do DeepSeek Harness (renderização Markdown, realce de código, imagens, PDF, Office), e clicar em outro arquivo substitui a visualização no mesmo lugar. A árvore nunca se move, o plugin nunca desenha seu próprio visualizador e são usados no máximo dois painéis por sessão.
 
 ## Recursos
 
 - **Árvore de arquivos fixada**: a árvore nativa de diretórios do espaço de trabalho como aba de página; clicar em arquivos nunca a substitui.
-- **Visualização no local**: clique arquivo após arquivo — a mesma aba de visualização é atualizada no local em vez de se acumular.
-- **Fixar = dividir**: um clique divide a barra lateral e coloca uma visualização em branco no segundo painel; desafixar mantém a visualização ali para reutilização.
-- **Somente leitura por projeto**: sem gravações, renomeações ou exclusões; as leituras passam pela capacidade `workspaceFiles` do host e ficam dentro do espaço de trabalho.
-- **Segue o idioma da interface**: textos em 19 idiomas de interface, incluindo o layout da direita para a esquerda para o árabe.
+- **Fixada ao abrir**: abrir a aba ativa a fixação e divide a barra lateral; o estado de fixação é lembrado por sessão.
+- **Visualização nativa**: os arquivos são renderizados pelos tipos de visualização do DeepSeek Harness, então Markdown, código com realce de sintaxe, imagens, PDFs e arquivos do Office funcionam sem que o plugin leia ou converta nada.
+- **Atualizações no mesmo lugar**: uma aba de visualização por painel — clicar em outro arquivo substitui seu conteúdo em vez de empilhar abas.
+- **Sobre & apoio**: o ♥ na barra de abas da árvore mostra o grupo QQ, os QR codes de doação, a versão do plugin e os repositórios no GitHub / Gitee; os QR codes são ampliados dentro do DSH em vez de abrir uma aba do navegador.
+- **Segue o idioma da interface**: textos para 19 idiomas de interface, incluindo layout RTL para árabe.
 
 ## Uso
 
-1. Abra a barra lateral direita e clique em **+** na parte superior; o guia mostra os cartões **Arquivos do espaço de trabalho** e **Visualização de código**.
-2. Clique em **Arquivos do espaço de trabalho** para abrir a árvore e depois em qualquer arquivo para vê-lo na aba de visualização.
-3. Para ver lado a lado, clique no ícone de fixar à esquerda do título da aba da árvore; a barra lateral se divide e os próximos cliques em arquivos abrem no painel de visualização.
+1. Abrir a barra lateral direita e clicar em **+** no topo; o guia mostra o cartão **Árvore de arquivos fixada**.
+2. Clicar nele: a aba da árvore abre, a fixação acende e a barra lateral se divide em dois painéis.
+3. Clicar em um arquivo na árvore → a visualização nativa do DSH o abre no painel direito.
+4. Clicar em outro arquivo → a visualização é substituída no mesmo lugar; a árvore continua fixada.
+5. Desafixar com o alfinete do título da aba; clicar de novo (ou reabrir a aba do plugin) para restaurar. O ♥ abre «Sobre & apoio».
 
 ## Segurança e privacidade
 
-- Somente leitura: o plugin não oferece nenhuma capacidade de escrita e não altera as permissões de arquivos do host.
-- As leituras usam a capacidade do host vinculada à sessão e nunca leem conteúdo fora do espaço de trabalho.
-- Nada é coletado nem enviado; o estado de fixação fica somente no `localStorage` local.
+- Somente leitura: o plugin não tem capacidade de escrita e não altera as permissões de arquivos do host.
+- O plugin não lê os arquivos do espaço de trabalho de forma alguma: os endereços são entregues à visualização do host, que aplica suas verificações habituais de espaço de trabalho e permissões.
+- Nada é coletado ou enviado; o estado de fixação, a memória do painel de visualização e o estado do diálogo ficam no `localStorage` local.
 
 ## Compatibilidade
 
 - Requer DSH `>= 0.2.2-rc.5`.
 - Usa apenas as APIs públicas da barra lateral direita do host; não substitui a interface do host nem interfere em outros plugins.
 
-## Participe da discussão
+## Participe da conversa
 
 Grupo QQ: **391528810** — escaneie para entrar.
 
-[![Código QR do grupo QQ da LaravelAdmin](https://cdn.jsdelivr.net/gh/laraveladmin-cn/dsh-stay-awake@main/docs/images/qq-group.png)](https://cdn.jsdelivr.net/gh/laraveladmin-cn/dsh-stay-awake@main/docs/images/qq-group.png)
+[![QR code do grupo QQ do LaravelAdmin](https://cdn.jsdelivr.net/gh/laraveladmin-cn/dsh-stay-awake@main/docs/images/qq-group.png)](https://cdn.jsdelivr.net/gh/laraveladmin-cn/dsh-stay-awake@main/docs/images/qq-group.png)
 
-Se a bancada ajuda você, a seção "Apoie o projeto" do README traz os códigos QR de doação do autor; o botão ♥ na barra de título da aba da árvore abre as mesmas informações dentro do DSH.
+Versão 0.4.0 · [GitHub](https://github.com/laraveladmin-cn/dsh-files-workbench) · [Gitee](https://gitee.com/zsping1989/dsh-files-workbench). A seção «Apoie o projeto» do README traz os QR codes de doação do autor; o botão ♥ da barra de abas da árvore abre o mesmo diálogo dentro do DSH, onde os QR codes são ampliados no mesmo lugar.

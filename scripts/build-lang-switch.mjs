@@ -48,7 +48,7 @@ const LOCALES = [
 
 const HREF = {
   root: locale => `docs/readme/${locale}.md`,
-  readme: locale => (locale === 'zh' ? '../README.md' : `${locale}.md`),
+  readme: locale => (locale === 'zh' ? '../../README.md' : `${locale}.md`),
   detail: locale => `DETAIL.${locale}.md`,
 }
 

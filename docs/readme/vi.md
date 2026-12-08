@@ -1,37 +1,38 @@
 # Bàn làm việc tệp của không gian làm việc · dsh-files-workbench
 
-**Plugin thanh bên phải của DeepSeek Harness: ghim một tab cây "Tệp không gian làm việc" và giữ nội dung tệp trong một tab "Xem trước mã" riêng — nhấp vào tệp không bao giờ thay thế cây, và thao tác ghim sẽ chia thanh bên để cả hai nằm cạnh nhau.**
+**Plugin thanh bên phải của DeepSeek Harness: một tab cây "Tệp không gian làm việc" được ghim vĩnh viễn. Mở tab sẽ tự bật ghim và tự chia thanh bên thành hai khung; nhấp vào một tệp sẽ mở tệp đó trong bản xem trước tệp gốc của DeepSeek Harness — hiển thị Markdown, tô sáng mã, hình ảnh / PDF / Office — và nhấp vào tệp khác sẽ thay thế bản xem trước ngay tại chỗ trong khi cây vẫn đứng yên.**
 
 <!--LANG_SWITCH-->
-[简体中文](../README.md) · [繁體中文](zh-Hant.md) · [English](en.md) · [العربية](ar.md) · [Deutsch](de.md) · [Español](es.md) · [Français](fr.md) · [हिन्दी](hi.md) · [Bahasa Indonesia](id.md) · [Italiano](it.md) · [日本語](ja.md) · [한국어](ko.md) · [Nederlands](nl.md) · [Polski](pl.md) · [Português](pt.md) · [Русский](ru.md) · [ไทย](th.md) · [Türkçe](tr.md) · **Tiếng Việt**
+[简体中文](../../README.md) · [繁體中文](zh-Hant.md) · [English](en.md) · [العربية](ar.md) · [Deutsch](de.md) · [Español](es.md) · [Français](fr.md) · [हिन्दी](hi.md) · [Bahasa Indonesia](id.md) · [Italiano](it.md) · [日本語](ja.md) · [한국어](ko.md) · [Nederlands](nl.md) · [Polski](pl.md) · [Português](pt.md) · [Русский](ru.md) · [ไทย](th.md) · [Türkçe](tr.md) · **Tiếng Việt**
 
-`dsh-files-workbench` · v0.3.1 · DSH `>= 0.2.2-rc.5` · MIT
+`dsh-files-workbench` · v0.4.0 · DSH `>= 0.2.2-rc.5` · MIT
 
-![Cây không gian làm việc và bản xem trước mã cạnh nhau](../images/window.en.png)
+![Cây tệp đã ghim bên trái, bản xem trước gốc của DSH mở tệp mã bên phải](../images/window.en.png)
 
 ## Vấn đề được giải quyết
 
-Trang Files tích hợp của DSH đúng là có mở một tab xem trước, nhưng khi nhấp vào tệp khác trong cây bên trong bản xem trước đó thì **tab xem trước bị thay thế ngay tại chỗ**, và không có bố cục nào giữ cây được ghim với bản xem trước bên cạnh. Khi đọc qua nhiều tệp, tab cứ bị hoán đổi, hoặc các tab xem trước chồng chất lên nhau.
+Trang Files tích hợp của DSH có mở bản xem trước, nhưng khi bạn chọn tệp khác, cây nhường chỗ của nó và tab xem trước bị thay thế; một bố cục trong đó cây vẫn được ghim và có bản xem trước bên cạnh không phải là thứ máy chủ cung cấp sẵn.
 
-Plugin này làm đúng hai việc:
+Plugin này làm một việc, nhưng trọn vẹn:
 
-- **Tệp không gian làm việc**: một tab trang hiển thị cây không gian làm việc gốc (tải lười, biểu tượng và gốc theo phiên đều tái sử dụng từ máy chủ).
-- **Xem trước mã**: một tab trang hiển thị văn bản ở chế độ chỉ đọc. Nhấp vào tệp trong cây chỉ cập nhật tab xem trước này; tab cây vẫn giữ nguyên vị trí.
+- **Tab trang "Tệp không gian làm việc"** hiển thị cây không gian làm việc gốc (tải lười, biểu tượng và gốc theo từng phiên đều tái sử dụng từ máy chủ).
+- **Ghim khi mở**: tab tự bật ghim của nó và chia thanh bên phải thành hai khung ngay khi xuất hiện — cây bên trái, chỗ cho bản xem trước bên phải.
+- **Xem trước gốc**: nhấp vào tệp sẽ giao tệp cho bản xem trước tệp tích hợp của DSH (Markdown, tô sáng mã, hình ảnh, PDF, Office …). Plugin không bao giờ tự vẽ trình xem.
+- **Thay thế tại chỗ**: nhấp vào tệp khác sẽ hoán đổi nội dung của tab xem trước gốc, nên các tab xem trước không bao giờ chồng lên nhau và cây không bao giờ dịch chuyển.
 
-Muốn xem cạnh nhau? Nhấp vào **ghim** ở bên trái tiêu đề tab cây: plugin chia thanh bên phải, đặt một bản xem trước trống ở phía bên kia, và mọi tệp bạn nhấp sau đó sẽ mở ở đó.
-
-| Mục trong hướng dẫn | Bố cục chia đôi |
+| Mục trong hướng dẫn | Giới thiệu & ủng hộ |
 | --- | --- |
-| ![Hai thẻ trong hướng dẫn thanh bên phải](../images/guide.en.png) | ![Cây và bản xem trước cạnh nhau](../images/split.en.png) |
+| ![Thẻ "Cây tệp đã ghim" trong hướng dẫn thanh bên phải](../images/guide.en.png) | ![Hộp thoại Giới thiệu & ủng hộ: nhóm QQ, mã QR quyên góp, phiên bản và kho mã](../images/support.en.png) |
 
 ## Tính năng
 
 - **Cây tệp được ghim**: cây là một tab trang thực sự — nhấp vào tệp, bản xem trước hay tab khác không bao giờ thay thế nó.
-- **Xem trước tại chỗ**: nhấp vào tệp khác sẽ hoán đổi nội dung của cùng tab xem trước thay vì xếp chồng các tab xem trước.
-- **Ghim = chia đôi**: một cú nhấp chia thanh bên và mở bản xem trước trống ở khung mới; bỏ ghim vẫn giữ bản xem trước ở đó để tái sử dụng.
-- **Chỉ đọc theo thiết kế**: không ghi, đổi tên hay xóa. Việc đọc đi qua khả năng `workspaceFiles` của máy chủ, chỉ đọc và giới hạn trong không gian làm việc.
-- **19 ngôn ngữ giao diện**, theo cài đặt ngôn ngữ của DSH: tiếng Trung giản thể, tiếng Trung phồn thể, tiếng Anh, tiếng Nhật, tiếng Hàn, tiếng Đức, tiếng Pháp, tiếng Tây Ban Nha, tiếng Bồ Đào Nha, tiếng Nga, tiếng Ý, tiếng Hà Lan, tiếng Ba Lan, tiếng Thổ Nhĩ Kỳ, tiếng Indonesia, tiếng Việt, tiếng Thái, tiếng Hindi và tiếng Ả Rập (hướng RTL chính xác).
-- **Không bước build, không phụ thuộc thêm**: JavaScript thuần; máy chủ tải trực tiếp `client.js`.
+- **Tự ghim + tự chia**: mở tab sẽ bật ghim và chia thanh bên; trạng thái ghim được ghi nhớ theo phiên và việc chia được khôi phục khi bạn quay lại.
+- **Xem trước gốc**: việc hiển thị tệp được giao cho các loại xem trước của chính DeepSeek Harness, nên Markdown, mã tô sáng cú pháp, hình ảnh, PDF và tệp Office đều hoạt động; plugin không bao giờ tự đọc tệp không gian làm việc và không có quyền ghi.
+- **Cập nhật tại chỗ**: một tab xem trước cho mỗi khung — chuyển tệp sẽ thay thế nội dung của nó.
+- **Giới thiệu & ủng hộ**: ♥ trên dải tab cây mở hộp thoại với nhóm QQ, mã QR quyên góp, phiên bản plugin và các kho GitHub / Gitee. Mã QR phóng to ngay trong DSH thay vì mở tab trình duyệt.
+- **19 ngôn ngữ giao diện**, theo cài đặt ngôn ngữ của DSH: Trung giản thể, Trung phồn thể, Anh, Nhật, Hàn, Đức, Pháp, Tây Ban Nha, Bồ Đào Nha, Nga, Ý, Hà Lan, Ba Lan, Thổ Nhĩ Kỳ, Indonesia, Việt, Thái, Hindi và Ả Rập (hướng RTL chính xác).
+- **Không có bước build, không phụ thuộc thêm**: JavaScript thuần; máy chủ tải trực tiếp `client.js`.
 
 ## Cài đặt
 
@@ -43,39 +44,40 @@ Gỡ cài đặt: xóa plugin khỏi danh sách **Plugin**, hoặc dùng `remove
 
 ## Cách sử dụng
 
-1. Mở thanh bên phải và nhấp **+** ở trên cùng (hoặc dùng trang hướng dẫn của khung trống).
-2. Trang hướng dẫn hiển thị hai thẻ, **Tệp không gian làm việc** và **Xem trước mã**. Nhấp **Tệp không gian làm việc** để mở cây.
-3. Nhấp vào tệp trong cây: tab **Xem trước mã** mở ra với nội dung. Nhấp tệp khác thì chính tab đó cập nhật tại chỗ; tab cây vẫn còn đó.
-4. Để xem cạnh nhau, nhấp vào ghim ở bên trái tiêu đề tab cây. Thanh bên chia thành hai khung với cây và bản xem trước trống; các tệp bạn nhấp sau đó hiển thị ở khung xem trước.
-5. Bỏ ghim bằng cách nhấp lại vào ghim. Bản xem trước vẫn ở khung đó và tiếp tục được tái sử dụng.
+1. Mở thanh bên phải và nhấp **+** ở đầu dải tab.
+2. Nhấp **Cây tệp đã ghim** trên trang hướng dẫn: tab mở ra, ghim bật sáng và thanh bên chia thành hai khung.
+3. Nhấp một tệp trong cây → bản xem trước gốc của DeepSeek Harness mở tệp ở bên phải (hiển thị Markdown, tô sáng mã, …).
+4. Nhấp tệp khác → bản xem trước được thay thế tại chỗ; cây vẫn được ghim.
+5. Bỏ ghim: nhấp vào ghim trên tiêu đề tab; nhấp lại (hoặc mở lại tab plugin) để khôi phục.
+6. Phản hồi hoặc tài trợ: nhấp ♥ trên dải tab cây.
 
 ## Cách hoạt động (dành cho người đóng góp)
 
-- Cả hai loại tab được đăng ký dưới dạng **page** thông qua API công khai `ctx.sidebarRightTabs.register()` (chúng không nhận địa chỉ tài nguyên nào); điểm vào của chúng là các thẻ hướng dẫn sau nút "+" của thanh bên.
-- Cây không được viết lại: trang kết xuất `renderFactorySlot('sidebar.files.navigator', { useTabInfo, page: true, onOpen })`, tái sử dụng factory cây gốc và chỉ đảm nhận callback "nhấp tệp".
-- Bản xem trước đọc văn bản qua `ctx.remote.workspaceFiles.read(sessionId, path, {}, signal)` (khả năng của máy chủ trả về phong bì `ok/error`) và kết xuất thành văn bản thuần theo dòng; các tệp không phải UTF-8, quá lớn và nằm ngoài không gian làm việc nhận thông báo lỗi đã bản địa hóa.
-- Việc chia, tab và ràng buộc phiên đều dùng API công khai của máy chủ (`openTab` / `split` / `close` / `openTabs` / `mounted`). Plugin không thay thế UI của máy chủ hay chạm vào DOM của plugin khác.
-- Cờ ghim được lưu theo phiên trong `localStorage`. Máy chủ không lưu bền tham số điều hướng của tab, nên sau khi khởi động lại bản xem trước trống cho đến khi bạn nhấp lại vào một tệp.
+- Loại tab là **loại trang** được đăng ký qua API công khai `ctx.sidebarRightTabs.register()` (nó không nhận địa chỉ tài nguyên nào); mục vào của nó là thẻ hướng dẫn nằm sau **+** của thanh bên phải.
+- Cây không được vẽ lại: trang gọi `renderFactorySlot('sidebar.files.navigator', { useTabInfo, page: true, onOpen })` và chỉ đảm nhận callback "nhấp tệp".
+- Bản xem trước cũng không được vẽ lại: callback giao địa chỉ `dsh-resource://file/...` cho `ctx.sidebarRight.openResource()`, để loại xem trước của chính máy chủ hiển thị nó; tab xem trước được thay thế qua `replaceTab`.
+- Tự ghim: khi tab được gắn kết, nó gọi `ctx.sidebarRight.split()` và ghi lại tab hạt giống của khung mới từ ảnh chụp `openTabs`, nhờ đó lần nhấp tệp tiếp theo sẽ tự nhiên rơi vào khung đó.
+- Việc chia, tab và ràng buộc phiên đều đi qua API công khai của máy chủ (`openResource` / `split` / `close` / `openTabs` / `mounted`); plugin không bao giờ thay thế UI của máy chủ, đọc DOM của plugin khác hay tự đọc nội dung tệp.
+- Trạng thái ghim và bộ nhớ khung xem trước được lưu theo phiên trong `localStorage`; máy chủ không lưu bền tham số điều hướng tab, nên sau khi khởi động lại bản xem trước trống cho đến khi bạn nhấp lại vào một tệp.
 
 ## Khả năng tương thích
 
 - Yêu cầu DSH `>= 0.2.2-rc.5` (mức cơ sở hiện tại).
-- Hoạt động ở thanh bên phải DSH Web/desktop; không thay đổi thanh bên trái, khu vực hội thoại hay quyền ghi tệp.
+- Hoạt động ở thanh bên phải DSH Web/desktop; không đụng đến thanh bên trái, khu vực hội thoại hay quyền của tệp.
 
 ## Tài liệu
 
-- [Mục lục tài liệu](../README.md) (tiếng Trung)
-- [Yêu cầu v0.5](../需求文档.md): câu chuyện người dùng, FR-01…FR-07, AC-01…AC-18, rủi ro, mã khung.
-- [Bản ghi triển khai](../实现记录.md): ánh xạ yêu cầu sang triển khai và kiểm chứng tĩnh, đầu-cuối và UI thật (M1–M8).
-- Trang chi tiết plugin (19 ngôn ngữ): [English](../DETAIL.en.md) · [简体中文](../DETAIL.zh.md) · các ngôn ngữ khác trong `docs/DETAIL.<locale>.md`
-- Tất cả README đã dịch nằm trong thư mục này (`docs/readme/`).
+- [Mục lục tài liệu](../README.md)
+- [Tài liệu yêu cầu](../需求文档.md) (tiếng Trung): câu chuyện người dùng, FR-01…FR-09, AC-01…AC-22
+- [Ghi chú triển khai](../实现记录.md) (tiếng Trung): ánh xạ yêu cầu và hồ sơ kiểm chứng (M1–M9)
+- Trang chi tiết plugin (19 ngôn ngữ): [简体中文](../DETAIL.zh.md) · [English](../DETAIL.en.md) · các ngôn ngữ khác ở `docs/DETAIL.<locale>.md`
 
 ## Hạn chế đã biết
 
-- Văn bản thuần chỉ đọc: không chỉnh sửa/lưu/tạo/xóa, không tô sáng cú pháp, không xem trước hình ảnh hay nhị phân.
-- Chia đôi là khả năng gốc của DSH: **tối đa hai khung mỗi phiên**; ngưỡng chia và độ rộng khung theo máy chủ, plugin không thêm thao tác kéo độ rộng riêng.
-- Cờ ghim được ghi nhớ theo phiên, nhưng tệp xem trước hiện tại không được khôi phục qua các lần khởi động lại (máy chủ không lưu bền tham số điều hướng tab).
-- Máy chủ không cung cấp API "đóng các tab khác trong khung này", nên ghim chỉ dọn các tab xem trước của chính plugin này và để nguyên các tab gốc.
+- Chỉ đọc: plugin không cung cấp chỉnh sửa, lưu, tạo hay xóa; loại tệp nào có thể xem trước do bản xem trước gốc của DSH quyết định.
+- Chia khung là khả năng của DSH: **tối đa hai khung mỗi phiên**, dùng ngưỡng và độ rộng của chính máy chủ; plugin không tự triển khai độ rộng cây có thể kéo.
+- Trạng thái ghim được ghi nhớ theo phiên, nhưng tệp đang mở trong bản xem trước không được khôi phục qua các lần khởi động lại (máy chủ không lưu bền tham số điều hướng tab).
+- Nâng cấp từ 0.3.x (bản từng có tab "Xem trước mã" riêng) sẽ tự động đóng tab xem trước cũ một lần.
 
 ## Tham gia thảo luận
 
@@ -85,14 +87,14 @@ Có câu hỏi, ý tưởng, hay chỉ muốn trò chuyện về plugin DSH? Hã
 
 ## Ủng hộ dự án
 
-Nếu Bàn làm việc tệp của không gian làm việc giúp ích cho bạn, bạn có thể mời tác giả một ly cà phê. Việc quyên góp là tự nguyện, **không bao giờ thay đổi giấy phép, tính năng hay bản cập nhật**, và không mở khóa đặc quyền nào.
+Nếu Bàn làm việc tệp của không gian làm việc giúp ích cho bạn, bạn có thể mời tác giả một ly cà phê. Việc quyên góp hoàn toàn tự nguyện và **không bao giờ thay đổi giấy phép, tính năng hay bản cập nhật**.
 
 <p align="center">
   <a href="https://www.laraveladmin.cn/dist/img/alipay.jpg"><img src="https://www.laraveladmin.cn/dist/img/alipay.jpg" width="200" alt="Mã QR Alipay"></a>
   <a href="https://www.laraveladmin.cn/dist/img/wxpay-2026.jpg"><img src="https://www.laraveladmin.cn/dist/img/wxpay-2026.jpg" width="200" alt="Mã QR WeChat Pay"></a>
 </p>
 
-> Mục tương tự có trong plugin: nút ♥ trên thanh tiêu đề tab cây mở “Giới thiệu & ủng hộ”.
+> Hộp thoại tương tự nằm trong plugin: ♥ trên dải tab cây → "Giới thiệu & ủng hộ", với phiên bản và cả hai kho. Nhấp vào mã QR sẽ phóng to nó ngay trong DSH.
 
 ## Giấy phép
 

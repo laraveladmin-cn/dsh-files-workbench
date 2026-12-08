@@ -1,20 +1,20 @@
 /**
  * dsh-files-workbench — client half.
  *
- * Two page tabs in the right sidebar:
- * - `files-workbench`      「工作区文件」: the native workspace tree, rendered
- *                          through the `sidebar.files.navigator` factory.
- * - `files-workbench-preview` 「代码预览」: the text of the file clicked in the
- *                          tree; clicking another file updates this tab in
- *                          place, so the tree tab is never replaced.
+ * One page tab in the right sidebar:
+ * - `files-workbench` 「工作区文件」: the native workspace tree, rendered
+ *   through the `sidebar.files.navigator` factory.
+ *
+ * Opening the tree lights the pin by itself: the tree's pane is split and the
+ * new pane stays free for DeepSeek Harness's own file preview. Clicking a file
+ * hands its `dsh-resource://file/...` address to `ctx.sidebarRight.openResource`,
+ * so the native preview renders it (markdown, code with highlighting, images,
+ * PDFs, Office …). The preview tab is replaced in place, which keeps exactly
+ * one preview tab beside the fixed tree.
  *
  * The tree header's heart opens the support dialog (QQ group + donation QR
- * codes) in the shell overlay layer.
- *
- * Clicking the pin on the tree chip keeps the preview in its own dock pane:
- * the first click after pinning splits the tree's pane and opens the preview
- * on the right. Unpinned, the preview opens in whichever pane already holds it
- * (or the active pane).
+ * codes) in the shell overlay layer; the QR codes enlarge inside DSH instead
+ * of opening a browser tab.
  */
 
 window.__ModuleLoader__.load({
@@ -50,26 +50,11 @@ window.__ModuleLoader__.load({
     const DICTS = {
       "zh": {
         "type.tree": "工作区文件",
-        "type.preview": "代码预览",
         "guide.tree.title": "固定文件树",
-        "guide.tree.description": "固定的工作区目录树；点击文件在「代码预览」标签中打开。",
-        "guide.preview.title": "代码预览",
-        "guide.preview.description": "显示工作区文件内容；空白时从文件树选择文件。",
+        "guide.tree.description": "固定的工作区目录树；点击文件在 DSH 原生预览中打开。",
         "tree.refresh": "刷新目录",
         "tree.pin": "固定文件树（预览在右侧分栏打开）",
         "tree.unpin": "取消固定",
-        "preview.empty": "在左侧文件树中选择文件以在此预览",
-        "preview.refresh": "重新读取",
-        "preview.loading": "正在读取…",
-        "preview.truncated": "内容过长，仅显示前 {lines} 行",
-        "preview.error.not-found": "文件不存在或不可读",
-        "preview.error.not-text": "该文件不是 UTF-8 文本，无法预览",
-        "preview.error.too-large": "文件过大，无法预览",
-        "preview.error.outside-workspace": "文件位于工作区之外",
-        "preview.error.not-regular-file": "不支持预览该类型的文件",
-        "preview.error.denied": "无权读取该文件",
-        "preview.error.other": "读取文件失败",
-        "preview.unknownPath": "未知文件",
         "support.open": "关于与支持",
         "support.title": "关于与支持",
         "support.close": "关闭",
@@ -80,30 +65,19 @@ window.__ModuleLoader__.load({
         "support.channel.alipay": "支付宝",
         "support.channel.wechat": "微信支付",
         "support.imageFailed": "二维码加载失败，点此打开原图",
-        "support.enlarge": "点击二维码打开原图"
+        "support.enlarge": "点击放大",
+        "support.project": "项目信息",
+        "support.version": "版本",
+        "support.repo": "开源仓库",
+        "support.openOriginal": "打开原图"
       },
       "zh-Hant": {
         "type.tree": "工作區檔案",
-        "type.preview": "程式碼預覽",
         "guide.tree.title": "固定檔案樹",
-        "guide.tree.description": "已釘選的工作區目錄樹；點選檔案會在「程式碼預覽」分頁中開啟。",
-        "guide.preview.title": "程式碼預覽",
-        "guide.preview.description": "顯示工作區檔案的內容；尚未從目錄樹選擇檔案時為空白。",
+        "guide.tree.description": "固定的工作區目錄樹；點擊檔案會在 DSH 原生預覽中開啟。",
         "tree.refresh": "重新整理目錄樹",
         "tree.pin": "釘選目錄樹（預覽在右側窗格開啟）",
         "tree.unpin": "取消釘選",
-        "preview.empty": "在目錄樹中選擇檔案，即可在此預覽",
-        "preview.refresh": "重新載入",
-        "preview.loading": "載入中…",
-        "preview.truncated": "僅顯示前 {lines} 行",
-        "preview.error.not-found": "找不到檔案或無法讀取",
-        "preview.error.not-text": "不是 UTF-8 文字檔，無法預覽",
-        "preview.error.too-large": "檔案過大，無法預覽",
-        "preview.error.outside-workspace": "檔案位於工作區之外",
-        "preview.error.not-regular-file": "此檔案類型無法預覽",
-        "preview.error.denied": "權限不足",
-        "preview.error.other": "無法讀取檔案",
-        "preview.unknownPath": "未知檔案",
         "support.open": "關於與支援",
         "support.title": "關於與支援",
         "support.close": "關閉",
@@ -114,30 +88,19 @@ window.__ModuleLoader__.load({
         "support.channel.alipay": "支付寶",
         "support.channel.wechat": "微信支付",
         "support.imageFailed": "二維碼載入失敗，點此開啟原圖",
-        "support.enlarge": "點擊二維碼開啟原圖"
+        "support.enlarge": "點擊放大",
+        "support.project": "專案資訊",
+        "support.version": "版本",
+        "support.repo": "開源倉庫",
+        "support.openOriginal": "開啟原圖"
       },
       "en": {
         "type.tree": "Workspace files",
-        "type.preview": "Code preview",
         "guide.tree.title": "Pinned file tree",
-        "guide.tree.description": "A pinned tree; opens files in Code preview.",
-        "guide.preview.title": "Code preview",
-        "guide.preview.description": "Workspace file contents; blank until you pick a file.",
+        "guide.tree.description": "A pinned tree; clicked files open in the built-in DSH preview.",
         "tree.refresh": "Refresh tree",
         "tree.pin": "Pin the tree (preview opens in a pane on the right)",
         "tree.unpin": "Unpin",
-        "preview.empty": "Select a file in the tree to preview it here",
-        "preview.refresh": "Reload",
-        "preview.loading": "Loading…",
-        "preview.truncated": "Showing the first {lines} lines only",
-        "preview.error.not-found": "File not found or unreadable",
-        "preview.error.not-text": "Not a UTF-8 text file; preview unavailable",
-        "preview.error.too-large": "File too large to preview",
-        "preview.error.outside-workspace": "File is outside the workspace",
-        "preview.error.not-regular-file": "This file type cannot be previewed",
-        "preview.error.denied": "Permission denied",
-        "preview.error.other": "Could not read the file",
-        "preview.unknownPath": "Unknown file",
         "support.open": "About & support",
         "support.title": "About & support",
         "support.close": "Close",
@@ -148,30 +111,19 @@ window.__ModuleLoader__.load({
         "support.channel.alipay": "Alipay",
         "support.channel.wechat": "WeChat Pay",
         "support.imageFailed": "Could not load the QR image — open it directly",
-        "support.enlarge": "Open the QR image"
+        "support.enlarge": "Click to enlarge",
+        "support.project": "Project",
+        "support.version": "Version",
+        "support.repo": "Source code",
+        "support.openOriginal": "Open original"
       },
       "ar": {
         "type.tree": "ملفات مساحة العمل",
-        "type.preview": "معاينة الكود",
         "guide.tree.title": "شجرة ملفات مثبَّتة",
-        "guide.tree.description": "شجرة مساحة عمل مثبَّتة؛ يؤدي النقر على ملف إلى فتحه في تبويب «معاينة الكود».",
-        "guide.preview.title": "معاينة الكود",
-        "guide.preview.description": "يعرض محتويات ملفات مساحة العمل؛ يبقى فارغًا حتى يتم اختيار ملف من الشجرة.",
+        "guide.tree.description": "شجرة مثبتة؛ تُفتح الملفات التي تنقرها في معاينة DSH الأصلية.",
         "tree.refresh": "تحديث الشجرة",
         "tree.pin": "تثبيت الشجرة (تُفتح المعاينة في جزء على اليمين)",
         "tree.unpin": "إلغاء التثبيت",
-        "preview.empty": "اختر ملفًا من الشجرة لمعاينته هنا",
-        "preview.refresh": "إعادة التحميل",
-        "preview.loading": "جارٍ التحميل…",
-        "preview.truncated": "يُعرض أول {lines} سطرًا فقط",
-        "preview.error.not-found": "الملف غير موجود أو غير قابل للقراءة",
-        "preview.error.not-text": "ليس ملفًا نصيًا بترميز UTF-8؛ المعاينة غير متاحة",
-        "preview.error.too-large": "الملف كبير جدًا بحيث لا يمكن معاينته",
-        "preview.error.outside-workspace": "الملف خارج مساحة العمل",
-        "preview.error.not-regular-file": "لا يمكن معاينة هذا النوع من الملفات",
-        "preview.error.denied": "تم رفض الإذن",
-        "preview.error.other": "تعذّرت قراءة الملف",
-        "preview.unknownPath": "ملف غير معروف",
         "support.open": "حول الإضافة والدعم",
         "support.title": "حول الإضافة والدعم",
         "support.close": "إغلاق",
@@ -182,30 +134,19 @@ window.__ModuleLoader__.load({
         "support.channel.alipay": "Alipay",
         "support.channel.wechat": "WeChat Pay",
         "support.imageFailed": "تعذّر تحميل صورة رمز QR — افتحها مباشرة",
-        "support.enlarge": "فتح صورة رمز QR"
+        "support.enlarge": "انقر للتكبير",
+        "support.project": "المشروع",
+        "support.version": "الإصدار",
+        "support.repo": "الكود المصدري",
+        "support.openOriginal": "فتح الأصل"
       },
       "de": {
         "type.tree": "Arbeitsbereichsdateien",
-        "type.preview": "Codevorschau",
         "guide.tree.title": "Angehefteter Dateibaum",
-        "guide.tree.description": "Ein angehefteter Baum des Arbeitsbereichs; ein Klick auf eine Datei öffnet sie im Tab „Codevorschau“.",
-        "guide.preview.title": "Codevorschau",
-        "guide.preview.description": "Zeigt die Inhalte von Dateien im Arbeitsbereich; leer, bis im Baum eine Datei ausgewählt wird.",
+        "guide.tree.description": "Ein fixierter Baum; angeklickte Dateien öffnen in der DSH-Vorschau.",
         "tree.refresh": "Baum aktualisieren",
         "tree.pin": "Baum anheften (Vorschau öffnet sich im rechten Bereich)",
         "tree.unpin": "Lösen",
-        "preview.empty": "Wählen Sie eine Datei im Baum aus, um sie hier anzuzeigen",
-        "preview.refresh": "Neu laden",
-        "preview.loading": "Wird geladen…",
-        "preview.truncated": "Es werden nur die ersten {lines} Zeilen angezeigt",
-        "preview.error.not-found": "Datei nicht gefunden oder nicht lesbar",
-        "preview.error.not-text": "Keine UTF-8-Textdatei; Vorschau nicht verfügbar",
-        "preview.error.too-large": "Datei zu groß für die Vorschau",
-        "preview.error.outside-workspace": "Datei liegt außerhalb des Arbeitsbereichs",
-        "preview.error.not-regular-file": "Dieser Dateityp kann nicht in der Vorschau angezeigt werden",
-        "preview.error.denied": "Zugriff verweigert",
-        "preview.error.other": "Datei konnte nicht gelesen werden",
-        "preview.unknownPath": "Unbekannte Datei",
         "support.open": "Info & Unterstützung",
         "support.title": "Info & Unterstützung",
         "support.close": "Schließen",
@@ -216,30 +157,19 @@ window.__ModuleLoader__.load({
         "support.channel.alipay": "Alipay",
         "support.channel.wechat": "WeChat Pay",
         "support.imageFailed": "QR-Bild konnte nicht geladen werden – bitte direkt öffnen",
-        "support.enlarge": "QR-Bild öffnen"
+        "support.enlarge": "Klicken zum Vergrößern",
+        "support.project": "Projekt",
+        "support.version": "Version",
+        "support.repo": "Quellcode",
+        "support.openOriginal": "Original öffnen"
       },
       "es": {
         "type.tree": "Archivos del espacio de trabajo",
-        "type.preview": "Vista previa de código",
         "guide.tree.title": "Árbol de archivos anclado",
-        "guide.tree.description": "Árbol del espacio de trabajo fijado; al hacer clic en un archivo se abre en la pestaña «Vista previa de código».",
-        "guide.preview.title": "Vista previa de código",
-        "guide.preview.description": "Muestra el contenido de los archivos del espacio de trabajo; permanece vacía hasta que se elige un archivo en el árbol.",
+        "guide.tree.description": "Un árbol fijado; los archivos se abren en la vista previa nativa de DSH.",
         "tree.refresh": "Actualizar árbol",
         "tree.pin": "Anclar el árbol (la vista previa se abre en el panel derecho)",
         "tree.unpin": "Desanclar",
-        "preview.empty": "Selecciona un archivo del árbol para verlo aquí",
-        "preview.refresh": "Recargar",
-        "preview.loading": "Cargando…",
-        "preview.truncated": "Solo se muestran las primeras {lines} líneas",
-        "preview.error.not-found": "Archivo no encontrado o ilegible",
-        "preview.error.not-text": "No es un archivo de texto UTF-8; vista previa no disponible",
-        "preview.error.too-large": "Archivo demasiado grande para la vista previa",
-        "preview.error.outside-workspace": "El archivo está fuera del espacio de trabajo",
-        "preview.error.not-regular-file": "Este tipo de archivo no se puede previsualizar",
-        "preview.error.denied": "Permiso denegado",
-        "preview.error.other": "No se pudo leer el archivo",
-        "preview.unknownPath": "Archivo desconocido",
         "support.open": "Acerca de & apoyo",
         "support.title": "Acerca de & apoyo",
         "support.close": "Cerrar",
@@ -250,30 +180,19 @@ window.__ModuleLoader__.load({
         "support.channel.alipay": "Alipay",
         "support.channel.wechat": "WeChat Pay",
         "support.imageFailed": "No se pudo cargar la imagen QR — ábrela directamente",
-        "support.enlarge": "Abrir la imagen del QR"
+        "support.enlarge": "Clic para ampliar",
+        "support.project": "Proyecto",
+        "support.version": "Versión",
+        "support.repo": "Código fuente",
+        "support.openOriginal": "Abrir original"
       },
       "fr": {
         "type.tree": "Fichiers de l’espace de travail",
-        "type.preview": "Aperçu du code",
         "guide.tree.title": "Arborescence de fichiers épinglée",
-        "guide.tree.description": "Arborescence de l’espace de travail épinglée ; un clic sur un fichier l’ouvre dans l’onglet « Aperçu du code ».",
-        "guide.preview.title": "Aperçu du code",
-        "guide.preview.description": "Affiche le contenu des fichiers de l’espace de travail ; vide tant qu’aucun fichier n’est sélectionné dans l’arborescence.",
+        "guide.tree.description": "Une arborescence épinglée ; les fichiers s'ouvrent dans l'aperçu natif de DSH.",
         "tree.refresh": "Actualiser l’arborescence",
         "tree.pin": "Épingler l’arborescence (l’aperçu s’ouvre dans un volet à droite)",
         "tree.unpin": "Désépingler",
-        "preview.empty": "Sélectionnez un fichier dans l’arborescence pour l’afficher ici",
-        "preview.refresh": "Recharger",
-        "preview.loading": "Chargement…",
-        "preview.truncated": "Seules les {lines} premières lignes sont affichées",
-        "preview.error.not-found": "Fichier introuvable ou illisible",
-        "preview.error.not-text": "Ce n’est pas un fichier texte UTF-8 ; aperçu indisponible",
-        "preview.error.too-large": "Fichier trop volumineux pour l’aperçu",
-        "preview.error.outside-workspace": "Le fichier se trouve en dehors de l’espace de travail",
-        "preview.error.not-regular-file": "Ce type de fichier ne peut pas être prévisualisé",
-        "preview.error.denied": "Accès refusé",
-        "preview.error.other": "Impossible de lire le fichier",
-        "preview.unknownPath": "Fichier inconnu",
         "support.open": "À propos & soutien",
         "support.title": "À propos & soutien",
         "support.close": "Fermer",
@@ -284,30 +203,19 @@ window.__ModuleLoader__.load({
         "support.channel.alipay": "Alipay",
         "support.channel.wechat": "WeChat Pay",
         "support.imageFailed": "Impossible de charger l’image QR — ouvrez-la directement",
-        "support.enlarge": "Ouvrir l’image QR"
+        "support.enlarge": "Cliquez pour agrandir",
+        "support.project": "Projet",
+        "support.version": "Version",
+        "support.repo": "Code source",
+        "support.openOriginal": "Ouvrir l'original"
       },
       "hi": {
         "type.tree": "वर्कस्पेस फ़ाइलें",
-        "type.preview": "कोड पूर्वावलोकन",
         "guide.tree.title": "पिन किया गया फ़ाइल ट्री",
-        "guide.tree.description": "पिन किया गया वर्कस्पेस ट्री; किसी फ़ाइल पर क्लिक करने से वह 'कोड पूर्वावलोकन' टैब में खुलती है।",
-        "guide.preview.title": "कोड पूर्वावलोकन",
-        "guide.preview.description": "वर्कस्पेस फ़ाइल की सामग्री दिखाता है; ट्री में फ़ाइल चुनने तक खाली रहता है।",
+        "guide.tree.description": "पिन किया गया ट्री; क्लिक की गई फ़ाइलें DSH के मूल पूर्वावलोकन में खुलती हैं।",
         "tree.refresh": "ट्री रीफ़्रेश करें",
         "tree.pin": "ट्री पिन करें (पूर्वावलोकन दाईं ओर के पैन में खुलता है)",
         "tree.unpin": "अनपिन करें",
-        "preview.empty": "यहाँ पूर्वावलोकन के लिए ट्री में कोई फ़ाइल चुनें",
-        "preview.refresh": "पुनः लोड करें",
-        "preview.loading": "लोड हो रहा है…",
-        "preview.truncated": "केवल पहली {lines} पंक्तियाँ दिखाई जा रही हैं",
-        "preview.error.not-found": "फ़ाइल नहीं मिली या पढ़ी नहीं जा सकती",
-        "preview.error.not-text": "यह UTF-8 टेक्स्ट फ़ाइल नहीं है; पूर्वावलोकन उपलब्ध नहीं",
-        "preview.error.too-large": "फ़ाइल पूर्वावलोकन के लिए बहुत बड़ी है",
-        "preview.error.outside-workspace": "फ़ाइल वर्कस्पेस के बाहर है",
-        "preview.error.not-regular-file": "इस फ़ाइल प्रकार का पूर्वावलोकन नहीं किया जा सकता",
-        "preview.error.denied": "अनुमति नहीं है",
-        "preview.error.other": "फ़ाइल पढ़ी नहीं जा सकी",
-        "preview.unknownPath": "अज्ञात फ़ाइल",
         "support.open": "परिचय और समर्थन",
         "support.title": "परिचय और समर्थन",
         "support.close": "बंद करें",
@@ -318,30 +226,19 @@ window.__ModuleLoader__.load({
         "support.channel.alipay": "Alipay",
         "support.channel.wechat": "WeChat Pay",
         "support.imageFailed": "QR छवि लोड नहीं हो सकी — इसे सीधे खोलें",
-        "support.enlarge": "QR छवि खोलें"
+        "support.enlarge": "बड़ा करने के लिए क्लिक करें",
+        "support.project": "प्रोजेक्ट",
+        "support.version": "संस्करण",
+        "support.repo": "स्रोत कोड",
+        "support.openOriginal": "मूल खोलें"
       },
       "id": {
         "type.tree": "File ruang kerja",
-        "type.preview": "Pratinjau kode",
         "guide.tree.title": "Pohon file disematkan",
-        "guide.tree.description": "Pohon ruang kerja yang disematkan; mengklik file akan membukanya di tab Pratinjau kode.",
-        "guide.preview.title": "Pratinjau kode",
-        "guide.preview.description": "Menampilkan isi file ruang kerja; kosong hingga file dipilih di pohon.",
+        "guide.tree.description": "Pohon yang disematkan; file yang diklik dibuka di pratinjau asli DSH.",
         "tree.refresh": "Segarkan pohon",
         "tree.pin": "Sematkan pohon (pratinjau terbuka di panel kanan)",
         "tree.unpin": "Lepas sematan",
-        "preview.empty": "Pilih file di pohon untuk melihat pratinjau di sini",
-        "preview.refresh": "Muat ulang",
-        "preview.loading": "Memuat…",
-        "preview.truncated": "Hanya menampilkan {lines} baris pertama",
-        "preview.error.not-found": "File tidak ditemukan atau tidak dapat dibaca",
-        "preview.error.not-text": "Bukan file teks UTF-8; pratinjau tidak tersedia",
-        "preview.error.too-large": "File terlalu besar untuk dipratinjau",
-        "preview.error.outside-workspace": "File berada di luar ruang kerja",
-        "preview.error.not-regular-file": "Jenis file ini tidak dapat dipratinjau",
-        "preview.error.denied": "Izin ditolak",
-        "preview.error.other": "Tidak dapat membaca file",
-        "preview.unknownPath": "File tidak dikenal",
         "support.open": "Tentang & dukungan",
         "support.title": "Tentang & dukungan",
         "support.close": "Tutup",
@@ -352,30 +249,19 @@ window.__ModuleLoader__.load({
         "support.channel.alipay": "Alipay",
         "support.channel.wechat": "WeChat Pay",
         "support.imageFailed": "Tidak dapat memuat gambar QR — buka langsung",
-        "support.enlarge": "Buka gambar QR"
+        "support.enlarge": "Klik untuk memperbesar",
+        "support.project": "Proyek",
+        "support.version": "Versi",
+        "support.repo": "Kode sumber",
+        "support.openOriginal": "Buka asli"
       },
       "it": {
         "type.tree": "File dell'area di lavoro",
-        "type.preview": "Anteprima del codice",
         "guide.tree.title": "Albero file fissato",
-        "guide.tree.description": "Albero dei file dell'area di lavoro fissato; facendo clic su un file, questo si apre nella scheda «Anteprima del codice».",
-        "guide.preview.title": "Anteprima del codice",
-        "guide.preview.description": "Mostra il contenuto dei file dell'area di lavoro; resta vuota finché non viene selezionato un file nell'albero.",
+        "guide.tree.description": "Albero fissato; i file cliccati si aprono nell'anteprima nativa di DSH.",
         "tree.refresh": "Aggiorna albero",
         "tree.pin": "Fissa l'albero (l'anteprima si apre in un riquadro a destra)",
         "tree.unpin": "Rimuovi fissaggio",
-        "preview.empty": "Seleziona un file nell'albero per visualizzarlo qui",
-        "preview.refresh": "Ricarica",
-        "preview.loading": "Caricamento…",
-        "preview.truncated": "Sono visibili solo le prime {lines} righe",
-        "preview.error.not-found": "File non trovato o illeggibile",
-        "preview.error.not-text": "Il file non è di testo UTF-8; anteprima non disponibile",
-        "preview.error.too-large": "File troppo grande per l'anteprima",
-        "preview.error.outside-workspace": "Il file si trova fuori dall'area di lavoro",
-        "preview.error.not-regular-file": "Non è possibile visualizzare l'anteprima di questo tipo di file",
-        "preview.error.denied": "Permesso negato",
-        "preview.error.other": "Impossibile leggere il file",
-        "preview.unknownPath": "File sconosciuto",
         "support.open": "Informazioni e supporto",
         "support.title": "Informazioni e supporto",
         "support.close": "Chiudi",
@@ -386,30 +272,19 @@ window.__ModuleLoader__.load({
         "support.channel.alipay": "Alipay",
         "support.channel.wechat": "WeChat Pay",
         "support.imageFailed": "Impossibile caricare l'immagine del QR — aprila direttamente",
-        "support.enlarge": "Apri l'immagine del QR"
+        "support.enlarge": "Clicca per ingrandire",
+        "support.project": "Progetto",
+        "support.version": "Versione",
+        "support.repo": "Codice sorgente",
+        "support.openOriginal": "Apri originale"
       },
       "ja": {
         "type.tree": "ワークスペースのファイル",
-        "type.preview": "コードプレビュー",
         "guide.tree.title": "固定ファイルツリー",
-        "guide.tree.description": "ピン留めしたワークスペースのツリー。ファイルをクリックすると「コードプレビュー」タブで開きます。",
-        "guide.preview.title": "コードプレビュー",
-        "guide.preview.description": "ワークスペースのファイル内容を表示します。ツリーでファイルを選ぶまで空白です。",
+        "guide.tree.description": "固定したディレクトリツリー。クリックしたファイルは DSH 標準のプレビューで開きます。",
         "tree.refresh": "ツリーを更新",
         "tree.pin": "ツリーをピン留め（プレビューは右ペインで開く）",
         "tree.unpin": "ピン留めを解除",
-        "preview.empty": "ツリーでファイルを選択するとここにプレビューされます",
-        "preview.refresh": "再読み込み",
-        "preview.loading": "読み込み中…",
-        "preview.truncated": "先頭 {lines} 行のみ表示しています",
-        "preview.error.not-found": "ファイルが見つからないか読み取れません",
-        "preview.error.not-text": "UTF-8 テキストファイルではないため、プレビューできません",
-        "preview.error.too-large": "ファイルが大きすぎてプレビューできません",
-        "preview.error.outside-workspace": "ファイルはワークスペース外にあります",
-        "preview.error.not-regular-file": "この種類のファイルはプレビューできません",
-        "preview.error.denied": "アクセス権限がありません",
-        "preview.error.other": "ファイルを読み取れませんでした",
-        "preview.unknownPath": "不明なファイル",
         "support.open": "概要とサポート",
         "support.title": "概要とサポート",
         "support.close": "閉じる",
@@ -420,30 +295,19 @@ window.__ModuleLoader__.load({
         "support.channel.alipay": "Alipay",
         "support.channel.wechat": "WeChat Pay",
         "support.imageFailed": "QR コード画像を読み込めませんでした — 直接開いてください",
-        "support.enlarge": "QR コード画像を開く"
+        "support.enlarge": "クリックで拡大",
+        "support.project": "プロジェクト",
+        "support.version": "バージョン",
+        "support.repo": "ソースコード",
+        "support.openOriginal": "原画像を開く"
       },
       "ko": {
         "type.tree": "워크스페이스 파일",
-        "type.preview": "코드 미리보기",
         "guide.tree.title": "고정 파일 트리",
-        "guide.tree.description": "고정된 워크스페이스 트리입니다. 파일을 클릭하면 '코드 미리보기' 탭에서 열립니다.",
-        "guide.preview.title": "코드 미리보기",
-        "guide.preview.description": "워크스페이스 파일 내용을 표시합니다. 트리에서 파일을 선택하기 전에는 비어 있습니다.",
+        "guide.tree.description": "고정된 디렉터리 트리입니다. 클릭한 파일은 DSH 기본 미리보기에서 열립니다.",
         "tree.refresh": "트리 새로고침",
         "tree.pin": "트리 고정(미리보기가 오른쪽 창에서 열림)",
         "tree.unpin": "고정 해제",
-        "preview.empty": "트리에서 파일을 선택하면 여기에 미리 표시됩니다",
-        "preview.refresh": "다시 불러오기",
-        "preview.loading": "불러오는 중…",
-        "preview.truncated": "처음 {lines}줄만 표시합니다",
-        "preview.error.not-found": "파일을 찾을 수 없거나 읽을 수 없습니다",
-        "preview.error.not-text": "UTF-8 텍스트 파일이 아니어서 미리 볼 수 없습니다",
-        "preview.error.too-large": "파일이 너무 커서 미리 볼 수 없습니다",
-        "preview.error.outside-workspace": "파일이 워크스페이스 밖에 있습니다",
-        "preview.error.not-regular-file": "이 파일 형식은 미리 볼 수 없습니다",
-        "preview.error.denied": "권한이 없습니다",
-        "preview.error.other": "파일을 읽지 못했습니다",
-        "preview.unknownPath": "알 수 없는 파일",
         "support.open": "소개 및 지원",
         "support.title": "소개 및 지원",
         "support.close": "닫기",
@@ -454,30 +318,19 @@ window.__ModuleLoader__.load({
         "support.channel.alipay": "Alipay",
         "support.channel.wechat": "WeChat Pay",
         "support.imageFailed": "QR 코드 이미지를 불러오지 못했습니다 — 직접 열어 보세요",
-        "support.enlarge": "QR 코드 이미지 열기"
+        "support.enlarge": "클릭하여 확대",
+        "support.project": "프로젝트",
+        "support.version": "버전",
+        "support.repo": "소스 코드",
+        "support.openOriginal": "원본 열기"
       },
       "nl": {
         "type.tree": "Werkruimtebestanden",
-        "type.preview": "Codepreview",
         "guide.tree.title": "Vastgezette bestandsboom",
-        "guide.tree.description": "Een vastgezette bestandsboom van de werkruimte; klik op een bestand om het in het tabblad ‘Codepreview’ te openen.",
-        "guide.preview.title": "Codepreview",
-        "guide.preview.description": "Toont de inhoud van bestanden in de werkruimte; leeg tot je een bestand in de boom selecteert.",
+        "guide.tree.description": "Een vastgezette boom; aangeklikte bestanden openen in de native DSH-preview.",
         "tree.refresh": "Boom vernieuwen",
         "tree.pin": "Boom vastzetten (voorbeeld opent in een paneel rechts)",
         "tree.unpin": "Losmaken",
-        "preview.empty": "Selecteer een bestand in de boom om het hier te bekijken",
-        "preview.refresh": "Opnieuw laden",
-        "preview.loading": "Laden…",
-        "preview.truncated": "Alleen de eerste {lines} regels worden weergegeven",
-        "preview.error.not-found": "Bestand niet gevonden of onleesbaar",
-        "preview.error.not-text": "Geen UTF-8-tekstbestand; voorbeeld niet beschikbaar",
-        "preview.error.too-large": "Bestand te groot voor het voorbeeld",
-        "preview.error.outside-workspace": "Het bestand staat buiten de werkruimte",
-        "preview.error.not-regular-file": "Dit bestandstype kan niet worden weergegeven",
-        "preview.error.denied": "Toegang geweigerd",
-        "preview.error.other": "Kan het bestand niet lezen",
-        "preview.unknownPath": "Onbekend bestand",
         "support.open": "Over en ondersteuning",
         "support.title": "Over en ondersteuning",
         "support.close": "Sluiten",
@@ -488,30 +341,19 @@ window.__ModuleLoader__.load({
         "support.channel.alipay": "Alipay",
         "support.channel.wechat": "WeChat Pay",
         "support.imageFailed": "Kan de QR-afbeelding niet laden — open hem rechtstreeks",
-        "support.enlarge": "Open de QR-afbeelding"
+        "support.enlarge": "Klik om te vergroten",
+        "support.project": "Project",
+        "support.version": "Versie",
+        "support.repo": "Broncode",
+        "support.openOriginal": "Origineel openen"
       },
       "pl": {
         "type.tree": "Pliki obszaru roboczego",
-        "type.preview": "Podgląd kodu",
         "guide.tree.title": "Przypięte drzewo plików",
-        "guide.tree.description": "Przypięte drzewo obszaru roboczego; kliknięcie pliku otwiera go na karcie Podgląd kodu.",
-        "guide.preview.title": "Podgląd kodu",
-        "guide.preview.description": "Pokazuje zawartość plików obszaru roboczego; puste, dopóki nie wybierzesz pliku w drzewie.",
+        "guide.tree.description": "Przypięte drzewo; kliknięte pliki otwierają się w natywnym podglądzie DSH.",
         "tree.refresh": "Odśwież drzewo",
         "tree.pin": "Przypnij drzewo (podgląd otwiera się w panelu po prawej)",
         "tree.unpin": "Odepnij",
-        "preview.empty": "Wybierz plik w drzewie, aby zobaczyć go tutaj",
-        "preview.refresh": "Wczytaj ponownie",
-        "preview.loading": "Ładowanie…",
-        "preview.truncated": "Wyświetlono tylko pierwsze {lines} linii",
-        "preview.error.not-found": "Nie znaleziono pliku lub nie można go odczytać",
-        "preview.error.not-text": "To nie jest plik tekstowy UTF-8; podgląd niedostępny",
-        "preview.error.too-large": "Plik jest zbyt duży, aby go wyświetlić",
-        "preview.error.outside-workspace": "Plik znajduje się poza obszarem roboczym",
-        "preview.error.not-regular-file": "Nie można wyświetlić podglądu tego typu pliku",
-        "preview.error.denied": "Odmowa dostępu",
-        "preview.error.other": "Nie udało się odczytać pliku",
-        "preview.unknownPath": "Nieznany plik",
         "support.open": "O wtyczce i wsparcie",
         "support.title": "O wtyczce i wsparcie",
         "support.close": "Zamknij",
@@ -522,30 +364,19 @@ window.__ModuleLoader__.load({
         "support.channel.alipay": "Alipay",
         "support.channel.wechat": "WeChat Pay",
         "support.imageFailed": "Nie udało się wczytać obrazu QR — otwórz go bezpośrednio",
-        "support.enlarge": "Otwórz obraz QR"
+        "support.enlarge": "Kliknij, aby powiększyć",
+        "support.project": "Projekt",
+        "support.version": "Wersja",
+        "support.repo": "Kod źródłowy",
+        "support.openOriginal": "Otwórz oryginał"
       },
       "pt": {
         "type.tree": "Arquivos do espaço de trabalho",
-        "type.preview": "Visualização de código",
         "guide.tree.title": "Árvore de arquivos fixada",
-        "guide.tree.description": "Árvore do espaço de trabalho fixada; clicar em um arquivo o abre na aba Visualização de código.",
-        "guide.preview.title": "Visualização de código",
-        "guide.preview.description": "Mostra o conteúdo dos arquivos do espaço de trabalho; em branco até selecionar um arquivo na árvore.",
+        "guide.tree.description": "Árvore fixada; os ficheiros abertos abrem na pré-visualização nativa do DSH.",
         "tree.refresh": "Atualizar árvore",
         "tree.pin": "Fixar a árvore (a visualização abre em um painel à direita)",
         "tree.unpin": "Desafixar",
-        "preview.empty": "Selecione um arquivo na árvore para visualizá-lo aqui",
-        "preview.refresh": "Recarregar",
-        "preview.loading": "Carregando…",
-        "preview.truncated": "Mostrando apenas as primeiras {lines} linhas",
-        "preview.error.not-found": "Arquivo não encontrado ou ilegível",
-        "preview.error.not-text": "Não é um arquivo de texto UTF-8; visualização indisponível",
-        "preview.error.too-large": "Arquivo grande demais para visualizar",
-        "preview.error.outside-workspace": "O arquivo está fora do espaço de trabalho",
-        "preview.error.not-regular-file": "Este tipo de arquivo não pode ser visualizado",
-        "preview.error.denied": "Permissão negada",
-        "preview.error.other": "Não foi possível ler o arquivo",
-        "preview.unknownPath": "Arquivo desconhecido",
         "support.open": "Sobre & apoio",
         "support.title": "Sobre & apoio",
         "support.close": "Fechar",
@@ -556,30 +387,19 @@ window.__ModuleLoader__.load({
         "support.channel.alipay": "Alipay",
         "support.channel.wechat": "WeChat Pay",
         "support.imageFailed": "Não foi possível carregar a imagem QR — abra-a diretamente",
-        "support.enlarge": "Abrir a imagem do QR"
+        "support.enlarge": "Clique para ampliar",
+        "support.project": "Projeto",
+        "support.version": "Versão",
+        "support.repo": "Código-fonte",
+        "support.openOriginal": "Abrir original"
       },
       "ru": {
         "type.tree": "Файлы рабочей области",
-        "type.preview": "Просмотр кода",
         "guide.tree.title": "Закреплённое дерево файлов",
-        "guide.tree.description": "Закреплённое дерево рабочей области; щелчок по файлу открывает его на вкладке «Просмотр кода».",
-        "guide.preview.title": "Просмотр кода",
-        "guide.preview.description": "Показывает содержимое файлов рабочей области; пусто, пока файл не выбран в дереве.",
+        "guide.tree.description": "Закреплённое дерево; файлы открываются во встроенном просмотре DSH.",
         "tree.refresh": "Обновить дерево",
         "tree.pin": "Закрепить дерево (просмотр откроется в панели справа)",
         "tree.unpin": "Открепить",
-        "preview.empty": "Выберите файл в дереве, чтобы просмотреть его здесь",
-        "preview.refresh": "Перезагрузить",
-        "preview.loading": "Загрузка…",
-        "preview.truncated": "Показаны только первые {lines} строк",
-        "preview.error.not-found": "Файл не найден или недоступен для чтения",
-        "preview.error.not-text": "Файл не является текстовым в UTF-8; просмотр недоступен",
-        "preview.error.too-large": "Файл слишком велик для просмотра",
-        "preview.error.outside-workspace": "Файл находится за пределами рабочей области",
-        "preview.error.not-regular-file": "Файлы этого типа нельзя просмотреть",
-        "preview.error.denied": "Доступ запрещён",
-        "preview.error.other": "Не удалось прочитать файл",
-        "preview.unknownPath": "Неизвестный файл",
         "support.open": "О плагине и поддержке",
         "support.title": "О плагине и поддержке",
         "support.close": "Закрыть",
@@ -590,30 +410,19 @@ window.__ModuleLoader__.load({
         "support.channel.alipay": "Alipay",
         "support.channel.wechat": "WeChat Pay",
         "support.imageFailed": "Не удалось загрузить изображение QR-кода — откройте его напрямую",
-        "support.enlarge": "Открыть изображение QR-кода"
+        "support.enlarge": "Нажмите, чтобы увеличить",
+        "support.project": "Проект",
+        "support.version": "Версия",
+        "support.repo": "Исходный код",
+        "support.openOriginal": "Открыть оригинал"
       },
       "th": {
         "type.tree": "ไฟล์พื้นที่ทำงาน",
-        "type.preview": "ตัวอย่างโค้ด",
         "guide.tree.title": "แผนผังไฟล์แบบปักหมุด",
-        "guide.tree.description": "แผนผังพื้นที่ทำงานที่ปักหมุดไว้ คลิกไฟล์เพื่อเปิดในแท็บตัวอย่างโค้ด",
-        "guide.preview.title": "ตัวอย่างโค้ด",
-        "guide.preview.description": "แสดงเนื้อหาไฟล์ในพื้นที่ทำงาน จะว่างจนกว่าจะเลือกไฟล์ในแผนผัง",
+        "guide.tree.description": "ทรีที่ปักหมุดไว้ ไฟล์ที่คลิกจะเปิดในตัวอย่างดั้งเดิมของ DSH",
         "tree.refresh": "รีเฟรชแผนผัง",
         "tree.pin": "ปักหมุดแผนผัง (ตัวอย่างจะเปิดในบานหน้าต่างด้านขวา)",
         "tree.unpin": "ยกเลิกการปักหมุด",
-        "preview.empty": "เลือกไฟล์ในแผนผังเพื่อดูตัวอย่างที่นี่",
-        "preview.refresh": "โหลดใหม่",
-        "preview.loading": "กำลังโหลด…",
-        "preview.truncated": "แสดงเฉพาะ {lines} บรรทัดแรก",
-        "preview.error.not-found": "ไม่พบไฟล์หรืออ่านไฟล์ไม่ได้",
-        "preview.error.not-text": "ไม่ใช่ไฟล์ข้อความ UTF-8 จึงแสดงตัวอย่างไม่ได้",
-        "preview.error.too-large": "ไฟล์ใหญ่เกินกว่าจะแสดงตัวอย่าง",
-        "preview.error.outside-workspace": "ไฟล์อยู่นอกพื้นที่ทำงาน",
-        "preview.error.not-regular-file": "ไม่สามารถแสดงตัวอย่างไฟล์ประเภทนี้ได้",
-        "preview.error.denied": "ไม่ได้รับอนุญาต",
-        "preview.error.other": "อ่านไฟล์ไม่สำเร็จ",
-        "preview.unknownPath": "ไฟล์ที่ไม่รู้จัก",
         "support.open": "เกี่ยวกับและสนับสนุน",
         "support.title": "เกี่ยวกับและสนับสนุน",
         "support.close": "ปิด",
@@ -624,30 +433,19 @@ window.__ModuleLoader__.load({
         "support.channel.alipay": "Alipay",
         "support.channel.wechat": "WeChat Pay",
         "support.imageFailed": "โหลดภาพคิวอาร์โค้ดไม่สำเร็จ — เปิดโดยตรง",
-        "support.enlarge": "เปิดภาพคิวอาร์โค้ด"
+        "support.enlarge": "คลิกเพื่อขยาย",
+        "support.project": "โครงการ",
+        "support.version": "เวอร์ชัน",
+        "support.repo": "ซอร์สโค้ด",
+        "support.openOriginal": "เปิดต้นฉบับ"
       },
       "tr": {
         "type.tree": "Çalışma alanı dosyaları",
-        "type.preview": "Kod önizlemesi",
         "guide.tree.title": "Sabitlenmiş dosya ağacı",
-        "guide.tree.description": "Sabitlenmiş çalışma alanı ağacı; bir dosyaya tıklandığında Kod önizlemesi sekmesinde açılır.",
-        "guide.preview.title": "Kod önizlemesi",
-        "guide.preview.description": "Çalışma alanı dosya içeriğini gösterir; ağaçtan bir dosya seçilene kadar boştur.",
+        "guide.tree.description": "Sabitlenmiş ağaç; tıklanan dosyalar yerleşik DSH önizlemesinde açılır.",
         "tree.refresh": "Ağacı yenile",
         "tree.pin": "Ağacı sabitle (önizleme sağdaki bölmede açılır)",
         "tree.unpin": "Sabitlemeyi kaldır",
-        "preview.empty": "Burada önizlemek için ağaçtan bir dosya seçin",
-        "preview.refresh": "Yeniden yükle",
-        "preview.loading": "Yükleniyor…",
-        "preview.truncated": "Yalnızca ilk {lines} satır gösteriliyor",
-        "preview.error.not-found": "Dosya bulunamadı veya okunamıyor",
-        "preview.error.not-text": "UTF-8 metin dosyası değil; önizleme kullanılamıyor",
-        "preview.error.too-large": "Dosya önizlemek için çok büyük",
-        "preview.error.outside-workspace": "Dosya çalışma alanının dışında",
-        "preview.error.not-regular-file": "Bu dosya türü önizlenemiyor",
-        "preview.error.denied": "İzin reddedildi",
-        "preview.error.other": "Dosya okunamadı",
-        "preview.unknownPath": "Bilinmeyen dosya",
         "support.open": "Hakkında ve destek",
         "support.title": "Hakkında ve destek",
         "support.close": "Kapat",
@@ -658,30 +456,19 @@ window.__ModuleLoader__.load({
         "support.channel.alipay": "Alipay",
         "support.channel.wechat": "WeChat Pay",
         "support.imageFailed": "QR görseli yüklenemedi — doğrudan açın",
-        "support.enlarge": "QR görselini aç"
+        "support.enlarge": "Büyütmek için tıkla",
+        "support.project": "Proje",
+        "support.version": "Sürüm",
+        "support.repo": "Kaynak kodu",
+        "support.openOriginal": "Orijinali aç"
       },
       "vi": {
         "type.tree": "Tệp không gian làm việc",
-        "type.preview": "Xem trước mã",
         "guide.tree.title": "Cây tệp đã ghim",
-        "guide.tree.description": "Cây không gian làm việc đã ghim; nhấp vào tệp để mở trong tab Xem trước mã.",
-        "guide.preview.title": "Xem trước mã",
-        "guide.preview.description": "Hiển thị nội dung tệp trong không gian làm việc; để trống cho đến khi chọn tệp trong cây.",
+        "guide.tree.description": "Cây thư mục được ghim; tệp được nhấp sẽ mở trong bản xem trước gốc của DSH.",
         "tree.refresh": "Làm mới cây",
         "tree.pin": "Ghim cây (bản xem trước mở ở khung bên phải)",
         "tree.unpin": "Bỏ ghim",
-        "preview.empty": "Chọn tệp trong cây để xem trước tại đây",
-        "preview.refresh": "Tải lại",
-        "preview.loading": "Đang tải…",
-        "preview.truncated": "Chỉ hiển thị {lines} dòng đầu tiên",
-        "preview.error.not-found": "Không tìm thấy tệp hoặc không thể đọc",
-        "preview.error.not-text": "Không phải tệp văn bản UTF-8; không thể xem trước",
-        "preview.error.too-large": "Tệp quá lớn để xem trước",
-        "preview.error.outside-workspace": "Tệp nằm ngoài không gian làm việc",
-        "preview.error.not-regular-file": "Không thể xem trước loại tệp này",
-        "preview.error.denied": "Quyền truy cập bị từ chối",
-        "preview.error.other": "Không thể đọc tệp",
-        "preview.unknownPath": "Tệp không xác định",
         "support.open": "Giới thiệu & ủng hộ",
         "support.title": "Giới thiệu & ủng hộ",
         "support.close": "Đóng",
@@ -692,7 +479,11 @@ window.__ModuleLoader__.load({
         "support.channel.alipay": "Alipay",
         "support.channel.wechat": "WeChat Pay",
         "support.imageFailed": "Không thể tải hình ảnh mã QR — hãy mở trực tiếp",
-        "support.enlarge": "Mở hình ảnh mã QR"
+        "support.enlarge": "Nhấp để phóng to",
+        "support.project": "Dự án",
+        "support.version": "Phiên bản",
+        "support.repo": "Mã nguồn",
+        "support.openOriginal": "Mở ảnh gốc"
       },
     }
 
@@ -702,11 +493,13 @@ window.__ModuleLoader__.load({
     const NS = 'filesWorkbench'
     const TREE_KIND = 'files-workbench'
     const TREE_ID = 'dsh-files-workbench/tree'
-    const PREVIEW_KIND = 'files-workbench-preview'
-    const PREVIEW_ID = 'dsh-files-workbench/preview'
     const STORAGE_KEY = 'dsh-files-workbench.state.v1'
-    const FILE_PREFIX = 'dsh-resource://file/'
+    /** The plugin's own preview tab type up to 0.3.x, retired in 0.4.0. */
+    const LEGACY_PREVIEW_KIND = 'files-workbench-preview'
+    const PLUGIN_VERSION = '0.4.0'
     const CURRENT_KEY = 'current'
+    const GITHUB_REPO = 'https://github.com/laraveladmin-cn/dsh-files-workbench'
+    const GITEE_REPO = 'https://gitee.com/zsping1989/dsh-files-workbench'
 
     /* ------------------------------------------------------------ community */
 
@@ -719,19 +512,27 @@ window.__ModuleLoader__.load({
 
     /* ---------------------------------------------------------------- store */
 
+    function asRecord(value) {
+      return value !== null && typeof value === 'object' && !Array.isArray(value) ? value : {}
+    }
+
     function loadState() {
-      const empty = { pins: {}, previewPanes: {} }
+      const empty = { pins: {}, previews: {} }
       try {
         const raw = localStorage.getItem(STORAGE_KEY)
         if (raw === null) return empty
         const parsed = JSON.parse(raw)
-        const pins = parsed !== null && typeof parsed === 'object' && typeof parsed.pins === 'object' && parsed.pins !== null
-          ? parsed.pins
-          : {}
-        const previewPanes = parsed !== null && typeof parsed === 'object' && typeof parsed.previewPanes === 'object' && parsed.previewPanes !== null
-          ? parsed.previewPanes
-          : {}
-        return { pins, previewPanes }
+        const pins = asRecord(asRecord(parsed).pins)
+        const previews = {}
+        for (const [key, value] of Object.entries(asRecord(asRecord(parsed).previews))) {
+          const entry = asRecord(value)
+          if (typeof entry.tabId !== 'string') continue
+          previews[key] = {
+            tabId: entry.tabId,
+            paneId: typeof entry.paneId === 'string' ? entry.paneId : undefined,
+          }
+        }
+        return { pins, previews }
       } catch (_error) {
         return empty
       }
@@ -739,6 +540,9 @@ window.__ModuleLoader__.load({
 
     let snapshot = { ...loadState(), supportOpen: false }
     const listeners = new Set()
+    /* Sessions whose tree tab has already turned the pin on by itself: a manual
+     * unpin must survive remounting the body. */
+    const autoPinned = new Set()
 
     function getSnapshot() {
       return snapshot
@@ -752,21 +556,27 @@ window.__ModuleLoader__.load({
     function publish(next) {
       snapshot = next
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify({ pins: snapshot.pins }))
-      } catch (_error) { /* storage unavailable: pins are session-only */ }
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({ pins: snapshot.pins, previews: snapshot.previews }))
+      } catch (_error) { /* storage unavailable: state is session-only */ }
       for (const listener of [...listeners]) listener()
     }
 
     function setPinned(key, value) {
       const pins = { ...snapshot.pins }
       if (value) pins[key] = true
-      else delete pins[key]
+      else {
+        delete pins[key]
+        /* A manual unpin is a decision; do not undo it on the next mount. */
+        autoPinned.add(key)
+      }
       publish({ ...snapshot, pins })
     }
 
-    function rememberPreviewPane(key, paneId) {
-      if (snapshot.previewPanes[key] === paneId) return
-      publish({ ...snapshot, previewPanes: { ...snapshot.previewPanes, [key]: paneId } })
+    function rememberPreview(key, entry) {
+      const previews = { ...snapshot.previews }
+      if (entry === undefined || (entry.tabId === undefined && entry.paneId === undefined)) delete previews[key]
+      else previews[key] = entry
+      publish({ ...snapshot, previews })
     }
 
     function setSupportOpen(open) {
@@ -774,62 +584,8 @@ window.__ModuleLoader__.load({
       publish({ ...snapshot, supportOpen: open })
     }
 
-    function forgetPreviewPane(key, paneId) {
-      if (!(key in snapshot.previewPanes)) return
-      if (paneId !== undefined && snapshot.previewPanes[key] !== paneId) return
-      const previewPanes = { ...snapshot.previewPanes }
-      delete previewPanes[key]
-      publish({ ...snapshot, previewPanes })
-    }
-
     function useWorkbenchState() {
       return React.useSyncExternalStore(subscribe, getSnapshot, getSnapshot)
-    }
-
-    /* -------------------------------------------------------------- helpers */
-
-    function isDriveSegment(segment) {
-      return typeof segment === 'string' && /^[A-Za-z]:$/.test(segment)
-    }
-
-    function parseFileAddress(address) {
-      try {
-        if (typeof address !== 'string' || !address.startsWith(FILE_PREFIX)) return undefined
-        const end = address.search(/[?#]/)
-        const [scope, ...rest] = address.slice(FILE_PREFIX.length, end === -1 ? undefined : end).split('/')
-        if (scope === 'session') {
-          const [id, ...segments] = rest
-          if (id === undefined || id === '' || segments.length === 0) return undefined
-          return { sessionId: decodeURIComponent(id), path: segments.map(decodeURIComponent).join('/') }
-        }
-        if (scope === 'absolute') {
-          const unc = rest[0] === '' && rest.length > 1
-          const segments = (unc ? rest.slice(1) : rest).map(decodeURIComponent)
-          if (segments.length === 0 || segments[0] === '') return undefined
-          if (unc) return { sessionId: undefined, path: `//${segments.join('/')}` }
-          return { sessionId: undefined, path: isDriveSegment(segments[0]) ? segments.join('/') : `/${segments.join('/')}` }
-        }
-        return undefined
-      } catch (_error) {
-        return undefined
-      }
-    }
-
-    function fileNameOf(path) {
-      const parts = typeof path === 'string' ? path.split('/').filter(part => part !== '') : []
-      return parts.length === 0 ? undefined : parts[parts.length - 1]
-    }
-
-    function describeError(error, t) {
-      const code = error !== null && typeof error === 'object'
-        ? (typeof error.code === 'string' ? error.code : (typeof error.kind === 'string' ? error.kind : undefined))
-        : undefined
-      /* Host errors are namespaced, e.g. `workspace-file/not-text`. */
-      const name = typeof code === 'string' ? code.slice(code.lastIndexOf('/') + 1) : undefined
-      const known = ['not-found', 'not-text', 'too-large', 'outside-workspace', 'not-regular-file', 'denied']
-      if (name !== undefined && known.includes(name)) return t(`preview.error.${name}`)
-      const detail = error !== null && typeof error === 'object' && typeof error.message === 'string' ? error.message : ''
-      return detail === '' ? t('preview.error.other') : `${t('preview.error.other')}: ${detail}`
     }
 
     /* ---------------------------------------------------------------- icons */
@@ -852,20 +608,6 @@ window.__ModuleLoader__.load({
 
     function GuideTreeIcon(props) {
       return h(IconFolder, { size: props !== undefined && props.size !== undefined ? props.size : 16 })
-    }
-
-    function GuidePreviewIcon(props) {
-      return h(IconCode, { size: props !== undefined && props.size !== undefined ? props.size : 16 })
-    }
-
-    function IconCode({ size = 14 }) {
-      return h('svg', {
-        width: size, height: size, viewBox: '0 0 16 16', fill: 'none', stroke: 'currentColor',
-        strokeWidth: 1.4, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': 'true',
-      },
-      h('path', { d: 'm5.2 5.6-2.6 2.4 2.6 2.4' }),
-      h('path', { d: 'm10.8 5.6 2.6 2.4-2.6 2.4' }),
-      h('path', { d: 'm9.1 3.4-2.2 9.2' }))
     }
 
     function IconRefresh({ size = 14 }) {
@@ -915,16 +657,6 @@ window.__ModuleLoader__.load({
         background: 'transparent', color: 'inherit', cursor: 'pointer', flex: '0 0 auto',
       },
       tree: { flex: '1 1 auto', minHeight: 0, display: 'flex', flexDirection: 'column' },
-      preview: { flex: '1 1 auto', minHeight: 0, overflow: 'auto', padding: '0 12px 12px' },
-      pre: {
-        margin: 0, padding: '4px 0 12px', fontFamily: 'var(--dsw-alias-font-mono, ui-monospace, SFMono-Regular, Menlo, monospace)',
-        fontSize: 12, lineHeight: '18px', whiteSpace: 'pre', tabSize: 2, color: COLORS.text,
-      },
-      note: { margin: '0 0 8px', color: COLORS.muted, fontSize: 12, whiteSpace: 'normal' },
-      empty: {
-        display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center',
-        gap: 8, height: '100%', minHeight: 80, color: COLORS.muted, fontSize: 12, textAlign: 'center', padding: 16,
-      },
       pinButton: {
         display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
         width: 18, height: 18, marginRight: 1, padding: 0, border: 'none', borderRadius: 4,
@@ -960,9 +692,35 @@ window.__ModuleLoader__.load({
       sectionTitle: { fontSize: 12, fontWeight: 600, color: COLORS.muted, letterSpacing: 0.2 },
       qqRow: { display: 'flex', alignItems: 'center', gap: 14 },
       noteText: { margin: 0, color: COLORS.muted, fontSize: 12.5 },
+      projectRow: { display: 'flex', alignItems: 'center', gap: 10, fontSize: 12.5 },
+      projectLabel: { flex: '0 0 auto', minWidth: 72, color: COLORS.muted },
+      projectValue: { color: COLORS.text, fontFamily: 'var(--dsw-alias-font-mono, ui-monospace, SFMono-Regular, Menlo, monospace)' },
+      repoLinks: { display: 'inline-flex', alignItems: 'center', gap: 8 },
+      link: { color: COLORS.accent, textDecoration: 'none' },
+      linkDivider: { color: COLORS.faint },
       qrLink: {
-        display: 'inline-flex', flex: '0 0 auto', borderRadius: 8, overflow: 'hidden',
+        display: 'inline-flex', flex: '0 0 auto', padding: 0, borderRadius: 8, overflow: 'hidden',
         border: `1px solid ${COLORS.border}`, background: COLORS.elevated,
+        cursor: 'zoom-in', appearance: 'none', WebkitAppearance: 'none',
+      },
+      /* In-app enlarged view for the QR images: the click never leaves DSH. */
+      zoom: {
+        position: 'fixed', inset: 0, zIndex: 1300, display: 'flex',
+        alignItems: 'center', justifyContent: 'center', padding: 24,
+        background: 'rgba(8,10,14,0.72)', backdropFilter: 'blur(4px)', WebkitBackdropFilter: 'blur(4px)',
+      },
+      zoomImage: {
+        maxWidth: 'min(88vw, 640px)', maxHeight: '82vh', width: 'auto', height: 'auto',
+        borderRadius: 10, background: '#fff', boxShadow: '0 18px 50px rgba(0,0,0,0.5)',
+      },
+      zoomBar: {
+        position: 'absolute', insetInline: 0, bottom: 'max(20px, env(safe-area-inset-bottom, 20px))',
+        display: 'flex', justifyContent: 'center', gap: 10,
+      },
+      zoomButton: {
+        border: 'none', borderRadius: 6, background: COLORS.elevated, color: COLORS.text,
+        font: 'inherit', fontSize: 12, lineHeight: '18px', padding: '5px 12px',
+        cursor: 'pointer', textDecoration: 'none',
       },
       qr: { display: 'block', width: 132, height: 132, objectFit: 'contain' },
       tabs: { display: 'flex', flexWrap: 'wrap', gap: 6 },
@@ -981,7 +739,7 @@ window.__ModuleLoader__.load({
     /* ----------------------------------------------------------------- apply */
 
     return {
-      inject: ['slots', 'locale', 'sidebarRightTabs', 'sidebarRight', 'remote', 'remote.workspaceFiles'],
+      inject: ['slots', 'locale', 'sidebarRightTabs', 'sidebarRight'],
       apply(ctx) {
         const t = ctx.locale.bind(NS)
         const rtlOf = () => {
@@ -1018,72 +776,122 @@ window.__ModuleLoader__.load({
           }, h(IconPin))
         }
 
-        function EmptyNote({ children }) {
-          return h('div', { style: style.empty }, children)
+        /* ------------------------------------------------------- native preview */
+
+        function openTabIds(sidebar) {
+          return new Set(sidebar.openTabs.getSnapshot().map(tab => tab.tabId))
+        }
+
+        /** The tab the native preview opened for this address, if any. */
+        function nativePreviewTab(sidebar, address) {
+          return sidebar.openTabs.getSnapshot().find(tab => tab.contentId === address)
         }
 
         /**
-         * Resolve where a clicked file goes: the known preview pane first, then a
-         * fresh split of the tree's pane (only while pinned), then the default pane.
+         * Split the tree's pane once and remember the new preview pane (and the
+         * seed page tab the split puts in it, so the first file can replace it).
          */
-        function openPreview(ctx, address, { key, pinned, treePaneId }) {
+        function ensurePreviewPane(key, treePaneId) {
+          const known = getSnapshot().previews[key]
+          if (known !== undefined && known.paneId !== undefined) return known.paneId
+          if (treePaneId === undefined) return undefined
           const sidebar = ctx.sidebarRight
-          const params = { address }
-          const known = getSnapshot().previewPanes[key]
-          // While pinned the preview belongs in the other pane: a remembered pane
-          // that is the tree's own pane (a preview left there before pinning, or a
-          // tab restored by the layout) must not keep it from splitting.
-          if (known !== undefined && !(pinned && known === treePaneId)) {
+          const before = openTabIds(sidebar)
+          let paneId
+          try {
+            paneId = sidebar.split(treePaneId)
+          } catch (_error) {
+            paneId = undefined
+          }
+          if (paneId === undefined) return undefined
+          const seeded = sidebar.openTabs.getSnapshot().filter(tab => !before.has(tab.tabId))
+          rememberPreview(key, {
+            paneId,
+            tabId: seeded.length === 1 ? seeded[0].tabId : undefined,
+          })
+          return paneId
+        }
+
+        /**
+         * Light the pin and make sure a preview pane exists. Called when the tree
+         * page mounts, so opening the plugin alone fixes the tree to the left and
+         * keeps a pane free on the right.
+         */
+        function pinSession(key, treePaneId) {
+          setPinned(key, true)
+          ensurePreviewPane(key, treePaneId)
+        }
+
+        /**
+         * Open `address` in DeepSeek Harness's own file preview, which supports
+         * markdown, images, PDFs, Office files, highlighting and every other
+         * document type the official preview registry knows.
+         *
+         * The preview tab is reused: a remembered tab is replaced in place, so
+         * the right pane keeps exactly one preview tab while the tree stays put.
+         */
+        function openNativePreview(address, { key, pinned, treePaneId }) {
+          const sidebar = ctx.sidebarRight
+          const known = getSnapshot().previews[key]
+          const openIds = openTabIds(sidebar)
+          const remember = entry => {
+            const opened = nativePreviewTab(sidebar, address)
+            rememberPreview(key, {
+              paneId: entry.paneId,
+              tabId: opened !== undefined ? opened.tabId : entry.tabId,
+            })
+          }
+
+          // 1. The native preview tab opened last time is still there: replace it
+          //    in place, so the file changes but the pane keeps one preview tab.
+          if (known !== undefined && known.tabId !== undefined && openIds.has(known.tabId)) {
             try {
-              sidebar.openTab(PREVIEW_KIND, { paneId: known, params })
+              sidebar.openResource(address, { replaceTab: known.tabId })
+              remember({ paneId: known.paneId })
+              return
+            } catch (_error) { /* fall through to a fresh placement */ }
+          }
+
+          // 2. The pinned preview pane is known: put the preview in it, replacing
+          //    the seed page the split left there.
+          if (known !== undefined && known.paneId !== undefined) {
+            const placement = known.tabId !== undefined && openIds.has(known.tabId)
+              ? { paneId: known.paneId, replaceTab: known.tabId }
+              : { paneId: known.paneId }
+            try {
+              sidebar.openResource(address, placement)
+              remember({ paneId: known.paneId })
               return
             } catch (_error) {
-              forgetPreviewPane(key, known)
+              rememberPreview(key, { tabId: known.tabId })
             }
           }
+
+          // 3. Pinned without a remembered pane (fresh session): prefer a split,
+          //    which puts the preview beside the tree when the sidebar has room.
           if (pinned) {
-            // Pinned means exactly one preview, in the other pane. A preview left
-            // in the tree's pane (from before pinning, or restored by the layout)
-            // would duplicate after the split, so clear it first.
-            for (const tab of sidebar.openTabs.getSnapshot()) {
-              if (tab.kind !== PREVIEW_KIND) continue
-              if (key !== CURRENT_KEY && tab.sessionId !== key) continue
-              try { sidebar.close(tab.tabId) } catch (_error) { /* already closed */ }
-            }
-            forgetPreviewPane(key)
-            const before = new Set(sidebar.openTabs.getSnapshot().map(tab => tab.tabId))
-            let splitPaneId
             try {
-              splitPaneId = sidebar.split(treePaneId)
-            } catch (_error) {
-              splitPaneId = undefined
-            }
-            if (splitPaneId !== undefined) {
-              // Open first, then drop the page the split seeded: an empty dock pane
-              // merges away at once, so closing the seed before the open would
-              // delete the very pane the preview is meant to land in.
-              const seeded = sidebar.openTabs.getSnapshot().filter(tab => !before.has(tab.tabId) && tab.kind !== PREVIEW_KIND)
-              try {
-                sidebar.openTab(PREVIEW_KIND, { paneId: splitPaneId, params })
-                for (const tab of seeded) {
-                  try { sidebar.close(tab.tabId) } catch (_error) { /* seeded tab already gone */ }
-                }
-                return
-              } catch (_error) {
-                for (const tab of seeded) {
-                  try { sidebar.close(tab.tabId) } catch (_error) { /* seeded tab already gone */ }
-                }
-              }
-            }
+              sidebar.openResource(address, { preferNewPane: true })
+              const opened = nativePreviewTab(sidebar, address)
+              rememberPreview(key, { tabId: opened !== undefined ? opened.tabId : undefined })
+              return
+            } catch (_error) { /* fall through */ }
           }
+
+          // 4. Default placement: whatever pane the sidebar would use itself.
           try {
-            sidebar.openTab(PREVIEW_KIND, { params })
+            sidebar.openResource(address)
+            const opened = nativePreviewTab(sidebar, address)
+            rememberPreview(key, { tabId: opened !== undefined ? opened.tabId : undefined })
           } catch (_error) { /* no pane could take the preview */ }
         }
 
+        /* ------------------------------------------------------------ tree page */
+
         /**
-         * The native tree, filling the page. `onOpen` routes the clicked file to
-         * the preview tab instead of the native resource viewers.
+         * The native workspace tree, filling the page. Clicking a file opens the
+         * official DSH file preview beside the tree instead of the plugin drawing
+         * its own text viewer.
          */
         function FilesTreeBody(props) {
           const { useTabInfo, renderFactorySlot, sessionId, t } = props
@@ -1092,10 +900,38 @@ window.__ModuleLoader__.load({
           const [generation, bumpGeneration] = React.useReducer(value => value + 1, 0)
           const key = sessionId ?? CURRENT_KEY
           const pinned = state.pins[key] === true
-          const treePaneId = info.panel.id
+          const floating = info.panel !== undefined && info.panel.isFloating === true
+          const treePaneId = info.panel !== undefined ? info.panel.id : undefined
+
+          // 0.4.0 removed the plugin's private preview tab type. An older
+          // layout can still hold one of those tabs; close it so the pane goes
+          // back to native previews instead of a "no viewer" placeholder.
+          React.useEffect(() => {
+            const sidebar = ctx.sidebarRight
+            for (const tab of sidebar.openTabs.getSnapshot()) {
+              if (tab.kind !== LEGACY_PREVIEW_KIND) continue
+              if (tab.sessionId !== undefined && tab.sessionId !== sessionId) continue
+              try { sidebar.close(tab.tabId) } catch (_error) { /* already gone */ }
+            }
+          }, [sessionId])
+
+          // Opening the tree turns the pin on by itself: a fixed tree with the
+          // preview on its right is what this plugin is for. A manual unpin wins
+          // until the plugin is opened again in a new session. A pinned session
+          // reopened later gets its preview pane back too.
+          React.useEffect(() => {
+            if (floating) return
+            if (pinned) {
+              ensurePreviewPane(key, treePaneId)
+              return
+            }
+            if (autoPinned.has(key)) return
+            autoPinned.add(key)
+            pinSession(key, treePaneId)
+          }, [floating, pinned, key, treePaneId])
 
           const onOpen = React.useCallback(address => {
-            openPreview(ctx, address, { key, pinned, treePaneId })
+            openNativePreview(address, { key, pinned, treePaneId })
           }, [key, pinned, treePaneId])
 
           return h('div', { style: style.body, dir: rtlOf() ? 'rtl' : 'ltr' },
@@ -1112,90 +948,7 @@ window.__ModuleLoader__.load({
           )
         }
 
-        /** The text of the file named by the tab's navigation params, read once. */
-        function FilePreviewBody(props) {
-          const { useTabInfo, sessionId, t } = props
-          const info = useTabInfo()
-          const { tab } = info
-          const key = sessionId ?? CURRENT_KEY
-          const paneId = info.panel.id
-          const address = tab.navigation !== undefined && tab.navigation.params !== undefined
-            ? tab.navigation.params.address
-            : undefined
-          const [generation, bumpGeneration] = React.useReducer(value => value + 1, 0)
-          const [read, setRead] = React.useState({ status: 'idle' })
-
-          React.useEffect(() => {
-            rememberPreviewPane(key, paneId)
-            return () => { forgetPreviewPane(key, paneId) }
-          }, [key, paneId])
-
-          const translateRef = React.useRef(t)
-          translateRef.current = t
-
-          React.useEffect(() => {
-            const translate = translateRef.current
-            if (address === undefined) {
-              setRead({ status: 'empty' })
-              return undefined
-            }
-            const target = parseFileAddress(address)
-            if (target === undefined) {
-              setRead({ status: 'error', message: translate('preview.unknownPath') })
-              return undefined
-            }
-            const controller = new AbortController()
-            let mounted = true
-            setRead({ status: 'loading' })
-            ctx.remote.workspaceFiles
-              .read(target.sessionId ?? sessionId, target.path, {}, controller.signal)
-              .then(result => {
-                if (!mounted) return
-                if (!result.ok) {
-                  setRead({ status: 'error', message: describeError(result.error, translate) })
-                  return
-                }
-                setRead({ status: 'ready', value: result.value })
-              })
-              .catch(error => {
-                if (!mounted || controller.signal.aborted) return
-                setRead({ status: 'error', message: describeError(error, translate) })
-              })
-            return () => { mounted = false; controller.abort() }
-          }, [address, sessionId, generation])
-
-          const file = address !== undefined ? parseFileAddress(address) : undefined
-          const filePath = file !== undefined ? file.path : ''
-          const name = fileNameOf(filePath)
-
-          let content
-          if (read.status === 'ready') {
-            const value = read.value
-            const lines = typeof value.lines === 'number' ? value.lines : 0
-            content = h('div', { style: style.preview },
-              value.eof === false
-                ? h('p', { style: style.note }, t('preview.truncated', { lines }))
-                : null,
-              h('pre', { style: style.pre }, value.text),
-            )
-          } else if (read.status === 'error') {
-            content = h(EmptyNote, null, read.message)
-          } else if (read.status === 'loading') {
-            content = h(EmptyNote, null, t('preview.loading'))
-          } else {
-            content = h(EmptyNote, null, h(IconCode), t('preview.empty'))
-          }
-
-          return h('div', { style: style.body, dir: rtlOf() ? 'rtl' : 'ltr' },
-            h('div', { style: style.header },
-              h('span', { style: style.headerTitle, title: filePath }, name ?? t('type.preview')),
-              h(IconAction, { title: t('preview.refresh'), onClick: () => bumpGeneration() }, h(IconRefresh)),
-            ),
-            content,
-          )
-        }
-
-        /** The tree chip: pin toggle, folder glyph, type label. */
+        /** The tree chip: pin toggle (lit by default) and the type label. */
         function FilesTreeTitle(props) {
           const { useTabInfo, t } = props
           const info = useTabInfo()
@@ -1210,40 +963,11 @@ window.__ModuleLoader__.load({
           const floating = info.panel !== undefined && info.panel.isFloating === true
 
           const toggle = () => {
-            const next = !pinned
-            setPinned(key, next)
-            if (!next) {
-              // Unpinning keeps the preview where it is: the next opens reuse it.
+            if (pinned) {
+              setPinned(key, false)
               return
             }
-            const sidebar = ctx.sidebarRight
-            // A preview left in the tree's own pane would duplicate after the
-            // split, so pinning starts the pair of panes from a clean state.
-            for (const tab of sidebar.openTabs.getSnapshot()) {
-              if (tab.kind !== PREVIEW_KIND) continue
-              if (mounted !== undefined && tab.sessionId !== mounted) continue
-              try { sidebar.close(tab.tabId) } catch (_error) { /* already closed */ }
-            }
-            forgetPreviewPane(key)
-            const before = new Set(sidebar.openTabs.getSnapshot().map(tab => tab.tabId))
-            let splitPaneId
-            try {
-              splitPaneId = sidebar.split()
-            } catch (_error) {
-              splitPaneId = undefined
-            }
-            if (splitPaneId === undefined) return
-            try {
-              // Open the blank preview first, then drop the guide the split
-              // seeds the new pane with: closing the seed before the preview
-              // exists would collapse the fresh pane again.
-              sidebar.openTab(PREVIEW_KIND, { paneId: splitPaneId })
-              rememberPreviewPane(key, splitPaneId)
-            } catch (_error) { /* the new pane could not hold the page */ }
-            const seeded = sidebar.openTabs.getSnapshot().filter(tab => !before.has(tab.tabId) && tab.kind !== PREVIEW_KIND)
-            for (const tab of seeded) {
-              try { sidebar.close(tab.tabId) } catch (_error) { /* seeded tab already gone */ }
-            }
+            pinSession(key, info.panel !== undefined ? info.panel.id : undefined)
           }
 
           return h(React.Fragment, null,
@@ -1252,30 +976,18 @@ window.__ModuleLoader__.load({
               title: pinned ? t('tree.unpin') : t('tree.pin'),
               onClick: toggle,
             }),
-            h('span', { style: { overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', paddingRight: 30 } }, info.tab.title),
+            // A live label, not the title captured when the tab opened: the
+            // chip follows a language switch without reopening the tab.
+            h('span', { style: { overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', paddingRight: 30 } }, t('type.tree')),
           )
         }
 
-        /** The preview chip: the file name once a file is selected. */
-        function FilePreviewTitle(props) {
-          const { useTabInfo, t } = props
-          const info = useTabInfo()
-          const address = info.tab.navigation !== undefined && info.tab.navigation.params !== undefined
-            ? info.tab.navigation.params.address
-            : undefined
-          const file = address !== undefined ? parseFileAddress(address) : undefined
-          const name = file !== undefined ? fileNameOf(file.path) : undefined
-          return h(React.Fragment, null,
-            h('span', { style: { display: 'inline-flex', alignItems: 'center', color: 'var(--dsw-alias-text-secondary, #6b7280)' } }, h(IconCode)),
-            h('span', { style: { overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', paddingRight: 30 } }, name ?? t('type.preview')),
-          )
-        }
-
+        /* -------------------------------------------------------- support dialog */
 
         /**
-         * Community/support dialog: the QQ group card and the author's donation
-         * QR codes, rendered into the shell overlay layer. Nothing is fetched
-         * until the dialog opens.
+         * Community/support dialog: the QQ group card, the author's donation QR
+         * codes, and the project's version and source repositories, rendered into
+         * the shell overlay layer. Nothing is fetched until the dialog opens.
          */
         function SupportOverlay(props) {
           const t = props.t
@@ -1283,24 +995,38 @@ window.__ModuleLoader__.load({
           const open = state.supportOpen === true
           const [channel, setChannel] = React.useState(SUPPORT_CHANNELS[0].id)
           const [broken, setBroken] = React.useState({})
+          /** The QR image shown enlarged inside DSH, if any. */
+          const [zoom, setZoom] = React.useState(null)
+
+          React.useEffect(() => {
+            if (open) return undefined
+            setZoom(null)
+            return undefined
+          }, [open])
 
           React.useEffect(() => {
             if (!open) return undefined
             const onKeyDown = event => {
               if (event.key !== 'Escape') return
               event.stopPropagation()
-              setSupportOpen(false)
+              // Escape closes the enlarged preview first, the dialog second.
+              if (zoom !== null) setZoom(null)
+              else setSupportOpen(false)
             }
             window.addEventListener('keydown', onKeyDown, true)
             return () => window.removeEventListener('keydown', onKeyDown, true)
-          }, [open])
+          }, [open, zoom])
 
           if (!open) return null
 
           const active = SUPPORT_CHANNELS.find(item => item.id === channel) ?? SUPPORT_CHANNELS[0]
           const markBroken = id => setBroken(previous => ({ ...previous, [id]: true }))
-          const qrLink = (id, href, label) => h('a', {
-            href, target: '_blank', rel: 'noreferrer', title: t('support.enlarge'), style: style.qrLink,
+          const qrLink = (id, href, label) => h('button', {
+            type: 'button',
+            title: t('support.enlarge'),
+            'aria-label': `${label} — ${t('support.enlarge')}`,
+            style: style.qrLink,
+            onClick: event => { event.stopPropagation(); setZoom({ src: href, label }) },
           }, h('img', {
             src: href, alt: label, width: 132, height: 132, style: style.qr,
             onError: () => markBroken(id),
@@ -1333,7 +1059,51 @@ window.__ModuleLoader__.load({
               : qrLink(active.id, active.image, t(`support.channel.${active.id}`)),
           )
 
-          return h('div', {
+          const repoLink = (href, label) => h('a', {
+            href, target: '_blank', rel: 'noreferrer', style: style.link,
+          }, label)
+
+          const project = h('section', { style: style.section },
+            h('div', { style: style.sectionTitle }, t('support.project')),
+            h('div', { style: style.projectRow },
+              h('span', { style: style.projectLabel }, t('support.version')),
+              h('span', { style: style.projectValue }, `v${PLUGIN_VERSION}`),
+            ),
+            h('div', { style: style.projectRow },
+              h('span', { style: style.projectLabel }, t('support.repo')),
+              h('span', { style: style.repoLinks },
+                repoLink(GITHUB_REPO, 'GitHub'),
+                h('span', { style: style.linkDivider }, '\u00b7'),
+                repoLink(GITEE_REPO, 'Gitee'),
+              ),
+            ),
+          )
+
+          const zoomLayer = zoom === null ? null : h('div', {
+            style: style.zoom,
+            dir: rtlOf() ? 'rtl' : 'ltr',
+            role: 'dialog',
+            'aria-modal': 'true',
+            'aria-label': `${zoom.label} — ${t('support.enlarge')}`,
+            'data-files-workbench-zoom': '',
+            onClick: () => setZoom(null),
+          },
+          h('img', {
+            src: zoom.src,
+            alt: zoom.label,
+            style: style.zoomImage,
+            onClick: event => event.stopPropagation(),
+          }),
+          h('div', { style: style.zoomBar, onClick: event => event.stopPropagation() },
+            h('button', {
+              type: 'button', style: style.zoomButton, onClick: () => setZoom(null),
+            }, t('support.close')),
+            h('a', {
+              href: zoom.src, target: '_blank', rel: 'noreferrer', style: style.zoomButton,
+            }, t('support.openOriginal')),
+          ))
+
+          const dialog = h('div', {
             style: style.modalOverlay,
             dir: rtlOf() ? 'rtl' : 'ltr',
             'data-files-workbench-support': '',
@@ -1359,7 +1129,10 @@ window.__ModuleLoader__.load({
           h('section', { style: style.section },
             h('div', { style: style.sectionTitle }, t('support.donate')),
             donation,
-          )))
+          ),
+          project))
+
+          return h(React.Fragment, null, dialog, zoomLayer)
         }
 
         // The DSH locale service owns the active interface language. Locales the
@@ -1406,39 +1179,15 @@ window.__ModuleLoader__.load({
           }],
         }), 'files-workbench: tree type')
 
-        ctx.effect(() => ctx.sidebarRightTabs.register({
-          id: PREVIEW_ID,
-          kind: PREVIEW_KIND,
-          priority: 'extension',
-          title: () => t('type.preview'),
-          guide: [{
-            id: 'code-preview',
-            order: 911,
-            title: () => t('guide.preview.title'),
-            description: () => t('guide.preview.description'),
-            icon: GuidePreviewIcon,
-          }],
-        }), 'files-workbench: preview type')
-
         ctx.effect(() => ctx.slots.inject('sidebar.right.pane.tab', () => ctx.slots.register(
           { name: 'sidebar.right.pane.tab', key: TREE_ID, locale: NS },
           FilesTreeBody,
         )), 'files-workbench: tree body')
 
-        ctx.effect(() => ctx.slots.inject('sidebar.right.pane.tab', () => ctx.slots.register(
-          { name: 'sidebar.right.pane.tab', key: PREVIEW_ID, locale: NS },
-          FilePreviewBody,
-        )), 'files-workbench: preview body')
-
         ctx.effect(() => ctx.slots.inject('sidebar.right.pane.tab.title', () => ctx.slots.register(
           { name: 'sidebar.right.pane.tab.title', key: TREE_ID, locale: NS },
           FilesTreeTitle,
         )), 'files-workbench: tree title')
-
-        ctx.effect(() => ctx.slots.inject('sidebar.right.pane.tab.title', () => ctx.slots.register(
-          { name: 'sidebar.right.pane.tab.title', key: PREVIEW_ID, locale: NS },
-          FilePreviewTitle,
-        )), 'files-workbench: preview title')
 
         ctx.effect(() => ctx.slots.inject('shell.overlay', () => ctx.slots.register(
           { name: 'shell.overlay', id: 'dsh-files-workbench/support', order: 40, locale: NS },
