@@ -11,7 +11,7 @@
 - **Ghim khi mở**: khi tab cây xuất hiện, ghim sáng lên và thanh bên chia đôi (cây bên trái, bản xem trước bên phải); trạng thái ghim được ghi nhớ theo phiên.
 - **Bản xem trước gốc**: hiển thị Markdown, tô sáng cú pháp, hình ảnh / PDF / Office đều dùng các kiểu xem trước của chính host; plugin không bao giờ đọc hay chuyển đổi nội dung tệp.
 - **Thay thế tại chỗ**: mỗi khung giữ một tab xem trước, nên chuyển tệp chỉ hoán đổi nội dung mà không chồng chất tab hay dịch chuyển cây.
-- **Giới thiệu & ủng hộ**: ♥ mở hộp thoại gồm nhóm QQ, mã QR quyên góp Alipay / WeChat, phiên bản plugin và kho GitHub / Gitee; mã QR phóng to ngay trong DSH thay vì mở trình duyệt.
+- **Giới thiệu & ủng hộ**: ♥ mở hộp thoại cho biết hộp thoại này thuộc plugin nào, kèm nhóm QQ, mã QR quyên góp Alipay / WeChat, phiên bản plugin và kho GitHub / Gitee; **Chi tiết plugin ›** ở cuối mở trang của plugin này trong mục **Plugins** của DSH để bật, tắt hoặc cấu hình; mã QR phóng to ngay trong DSH thay vì mở trình duyệt.
 - **19 ngôn ngữ giao diện**, theo ngôn ngữ của DSH, bao gồm tiếng Ả Rập từ phải sang trái; không có bước build, không phụ thuộc thêm.
 
 ## Cách dùng
@@ -39,4 +39,4 @@ Nhóm QQ: **391528810** — quét mã để tham gia.
 
 [![Mã QR nhóm QQ LaravelAdmin](https://cdn.jsdelivr.net/gh/laraveladmin-cn/dsh-stay-awake@main/docs/images/qq-group.png)](https://cdn.jsdelivr.net/gh/laraveladmin-cn/dsh-stay-awake@main/docs/images/qq-group.png)
 
-Phiên bản 0.5.1 · [GitHub](https://github.com/laraveladmin-cn/dsh-files-workbench) · [Gitee](https://gitee.com/zsping1989/dsh-files-workbench). Mục “Ủng hộ dự án” trong README có mã quyên góp của tác giả; biểu tượng ♥ trên thanh tiêu đề trang Tệp mở cùng hộp thoại đó ngay trong DSH, nơi mã QR có thể được phóng to tại chỗ.
+Phiên bản 0.6.1 · [GitHub](https://github.com/laraveladmin-cn/dsh-files-workbench) · [Gitee](https://gitee.com/zsping1989/dsh-files-workbench). Mục “Ủng hộ dự án” trong README có mã quyên góp của tác giả; biểu tượng ♥ trên thanh tiêu đề trang Tệp mở cùng hộp thoại đó ngay trong DSH, nơi mã QR có thể được phóng to tại chỗ. **Chi tiết plugin ›** trong hộp thoại mở trang của plugin này trong mục **Plugins** của DSH để bật, tắt hoặc cấu hình.

@@ -55,6 +55,7 @@ window.__ModuleLoader__.load({
         "tree.unpin": "取消固定",
         "support.open": "关于与支持",
         "support.title": "关于与支持",
+        "support.about": "DeepSeek Harness 右侧栏插件：工作区文件工作台",
         "support.close": "关闭",
         "support.qq": "交流 QQ 群",
         "support.qqHint": "有问题、建议，或者只是想聊聊 DSH 插件？欢迎加入 QQ 群 {group}。",
@@ -67,6 +68,7 @@ window.__ModuleLoader__.load({
         "support.project": "项目信息",
         "support.version": "版本",
         "support.repo": "开源仓库",
+        "support.details": "插件详情",
         "support.openOriginal": "打开原图"
       },
       "zh-Hant": {
@@ -78,6 +80,7 @@ window.__ModuleLoader__.load({
         "tree.unpin": "取消釘選",
         "support.open": "關於與支援",
         "support.title": "關於與支援",
+        "support.about": "DeepSeek Harness 右側欄外掛：工作區檔案工作台",
         "support.close": "關閉",
         "support.qq": "交流 QQ 群",
         "support.qqHint": "有問題、建議，或者只是想聊聊 DSH 外掛？歡迎加入 QQ 群 {group}。",
@@ -90,6 +93,7 @@ window.__ModuleLoader__.load({
         "support.project": "專案資訊",
         "support.version": "版本",
         "support.repo": "開源倉庫",
+        "support.details": "外掛詳情",
         "support.openOriginal": "開啟原圖"
       },
       "en": {
@@ -101,6 +105,7 @@ window.__ModuleLoader__.load({
         "tree.unpin": "Unpin",
         "support.open": "About & support",
         "support.title": "About & support",
+        "support.about": "A DeepSeek Harness right-sidebar plugin: Workspace files workbench",
         "support.close": "Close",
         "support.qq": "Chat on QQ",
         "support.qqHint": "Questions, ideas, or just want to talk DSH plugins? Join the QQ group {group}.",
@@ -113,6 +118,7 @@ window.__ModuleLoader__.load({
         "support.project": "Project",
         "support.version": "Version",
         "support.repo": "Source code",
+        "support.details": "Plugin details",
         "support.openOriginal": "Open original"
       },
       "ar": {
@@ -124,6 +130,7 @@ window.__ModuleLoader__.load({
         "tree.unpin": "إلغاء التثبيت",
         "support.open": "حول الإضافة والدعم",
         "support.title": "حول الإضافة والدعم",
+        "support.about": "إضافة الشريط الجانبي الأيمن في DeepSeek Harness: ملفات مساحة العمل",
         "support.close": "إغلاق",
         "support.qq": "الدردشة على QQ",
         "support.qqHint": "لديك أسئلة أو أفكار أو تريد فقط الحديث عن إضافات DSH؟ انضم إلى مجموعة QQ {group}.",
@@ -136,6 +143,7 @@ window.__ModuleLoader__.load({
         "support.project": "المشروع",
         "support.version": "الإصدار",
         "support.repo": "الكود المصدري",
+        "support.details": "تفاصيل الإضافة",
         "support.openOriginal": "فتح الأصل"
       },
       "de": {
@@ -147,6 +155,7 @@ window.__ModuleLoader__.load({
         "tree.unpin": "Lösen",
         "support.open": "Info & Unterstützung",
         "support.title": "Info & Unterstützung",
+        "support.about": "Ein DeepSeek-Harness-Plugin für die rechte Seitenleiste: Arbeitsbereichsdateien",
         "support.close": "Schließen",
         "support.qq": "Über QQ chatten",
         "support.qqHint": "Fragen, Ideen oder einfach Lust, über DSH-Plugins zu sprechen? Tritt der QQ-Gruppe {group} bei.",
@@ -159,6 +168,7 @@ window.__ModuleLoader__.load({
         "support.project": "Projekt",
         "support.version": "Version",
         "support.repo": "Quellcode",
+        "support.details": "Plugin-Details",
         "support.openOriginal": "Original öffnen"
       },
       "es": {
@@ -170,6 +180,7 @@ window.__ModuleLoader__.load({
         "tree.unpin": "Desanclar",
         "support.open": "Acerca de & apoyo",
         "support.title": "Acerca de & apoyo",
+        "support.about": "Complemento de la barra lateral derecha de DeepSeek Harness: Archivos del espacio de trabajo",
         "support.close": "Cerrar",
         "support.qq": "Chatear por QQ",
         "support.qqHint": "¿Preguntas, ideas o simplemente ganas de hablar de plugins de DSH? Únete al grupo QQ {group}.",
@@ -182,6 +193,7 @@ window.__ModuleLoader__.load({
         "support.project": "Proyecto",
         "support.version": "Versión",
         "support.repo": "Código fuente",
+        "support.details": "Detalles del complemento",
         "support.openOriginal": "Abrir original"
       },
       "fr": {
@@ -193,6 +205,7 @@ window.__ModuleLoader__.load({
         "tree.unpin": "Désépingler",
         "support.open": "À propos & soutien",
         "support.title": "À propos & soutien",
+        "support.about": "Extension de barre latérale droite de DeepSeek Harness : Fichiers de l'espace de travail",
         "support.close": "Fermer",
         "support.qq": "Discuter sur QQ",
         "support.qqHint": "Des questions, des idées, ou simplement envie de parler des plugins DSH ? Rejoignez le groupe QQ {group}.",
@@ -205,6 +218,7 @@ window.__ModuleLoader__.load({
         "support.project": "Projet",
         "support.version": "Version",
         "support.repo": "Code source",
+        "support.details": "Détails de l'extension",
         "support.openOriginal": "Ouvrir l'original"
       },
       "hi": {
@@ -216,6 +230,7 @@ window.__ModuleLoader__.load({
         "tree.unpin": "अनपिन करें",
         "support.open": "परिचय और समर्थन",
         "support.title": "परिचय और समर्थन",
+        "support.about": "DeepSeek Harness का दायाँ साइडबार प्लगइन: वर्कस्पेस फ़ाइलें",
         "support.close": "बंद करें",
         "support.qq": "QQ पर चैट करें",
         "support.qqHint": "प्रश्न, विचार, या बस DSH प्लगइन के बारे में बात करना चाहते हैं? QQ समूह {group} से जुड़ें।",
@@ -228,6 +243,7 @@ window.__ModuleLoader__.load({
         "support.project": "प्रोजेक्ट",
         "support.version": "संस्करण",
         "support.repo": "स्रोत कोड",
+        "support.details": "प्लगइन विवरण",
         "support.openOriginal": "मूल खोलें"
       },
       "id": {
@@ -239,6 +255,7 @@ window.__ModuleLoader__.load({
         "tree.unpin": "Lepas sematan",
         "support.open": "Tentang & dukungan",
         "support.title": "Tentang & dukungan",
+        "support.about": "Plugin bilah samping kanan DeepSeek Harness: File ruang kerja",
         "support.close": "Tutup",
         "support.qq": "Mengobrol di QQ",
         "support.qqHint": "Ada pertanyaan, ide, atau sekadar ingin membahas plugin DSH? Bergabunglah dengan grup QQ {group}.",
@@ -251,6 +268,7 @@ window.__ModuleLoader__.load({
         "support.project": "Proyek",
         "support.version": "Versi",
         "support.repo": "Kode sumber",
+        "support.details": "Detail plugin",
         "support.openOriginal": "Buka asli"
       },
       "it": {
@@ -262,6 +280,7 @@ window.__ModuleLoader__.load({
         "tree.unpin": "Rimuovi fissaggio",
         "support.open": "Informazioni e supporto",
         "support.title": "Informazioni e supporto",
+        "support.about": "Plugin della barra laterale destra di DeepSeek Harness: File dell'area di lavoro",
         "support.close": "Chiudi",
         "support.qq": "Chatta su QQ",
         "support.qqHint": "Domande, idee o semplicemente voglia di parlare di plugin DSH? Unisciti al gruppo QQ {group}.",
@@ -274,6 +293,7 @@ window.__ModuleLoader__.load({
         "support.project": "Progetto",
         "support.version": "Versione",
         "support.repo": "Codice sorgente",
+        "support.details": "Dettagli del plugin",
         "support.openOriginal": "Apri originale"
       },
       "ja": {
@@ -285,6 +305,7 @@ window.__ModuleLoader__.load({
         "tree.unpin": "ピン留めを解除",
         "support.open": "概要とサポート",
         "support.title": "概要とサポート",
+        "support.about": "DeepSeek Harness の右サイドバープラグイン「ワークスペースのファイル」",
         "support.close": "閉じる",
         "support.qq": "QQ でチャット",
         "support.qqHint": "質問やアイデア、あるいは DSH プラグインについて話したい方は、お気軽に QQ グループ {group} にご参加ください。",
@@ -297,6 +318,7 @@ window.__ModuleLoader__.load({
         "support.project": "プロジェクト",
         "support.version": "バージョン",
         "support.repo": "ソースコード",
+        "support.details": "プラグインの詳細",
         "support.openOriginal": "原画像を開く"
       },
       "ko": {
@@ -308,6 +330,7 @@ window.__ModuleLoader__.load({
         "tree.unpin": "고정 해제",
         "support.open": "소개 및 지원",
         "support.title": "소개 및 지원",
+        "support.about": "DeepSeek Harness 오른쪽 사이드바 플러그인 '워크스페이스 파일'",
         "support.close": "닫기",
         "support.qq": "QQ에서 채팅하기",
         "support.qqHint": "질문이나 아이디어가 있거나 DSH 플러그인에 대해 이야기하고 싶다면 QQ 그룹 {group}에 참여하세요.",
@@ -320,6 +343,7 @@ window.__ModuleLoader__.load({
         "support.project": "프로젝트",
         "support.version": "버전",
         "support.repo": "소스 코드",
+        "support.details": "플러그인 정보",
         "support.openOriginal": "원본 열기"
       },
       "nl": {
@@ -331,6 +355,7 @@ window.__ModuleLoader__.load({
         "tree.unpin": "Losmaken",
         "support.open": "Over en ondersteuning",
         "support.title": "Over en ondersteuning",
+        "support.about": "Plug-in voor de rechterzijbalk van DeepSeek Harness: Werkruimtebestanden",
         "support.close": "Sluiten",
         "support.qq": "Chat op QQ",
         "support.qqHint": "Vragen, ideeën of gewoon zin om over DSH-plug-ins te praten? Sluit je aan bij de QQ-groep {group}.",
@@ -343,6 +368,7 @@ window.__ModuleLoader__.load({
         "support.project": "Project",
         "support.version": "Versie",
         "support.repo": "Broncode",
+        "support.details": "Plug-in details",
         "support.openOriginal": "Origineel openen"
       },
       "pl": {
@@ -354,6 +380,7 @@ window.__ModuleLoader__.load({
         "tree.unpin": "Odepnij",
         "support.open": "O wtyczce i wsparcie",
         "support.title": "O wtyczce i wsparcie",
+        "support.about": "Wtyczka prawego panelu DeepSeek Harness: Pliki obszaru roboczego",
         "support.close": "Zamknij",
         "support.qq": "Czatuj na QQ",
         "support.qqHint": "Masz pytania, pomysły albo ochotę pogadać o wtyczkach DSH? Dołącz do grupy QQ {group}.",
@@ -366,6 +393,7 @@ window.__ModuleLoader__.load({
         "support.project": "Projekt",
         "support.version": "Wersja",
         "support.repo": "Kod źródłowy",
+        "support.details": "Szczegóły wtyczki",
         "support.openOriginal": "Otwórz oryginał"
       },
       "pt": {
@@ -377,6 +405,7 @@ window.__ModuleLoader__.load({
         "tree.unpin": "Desafixar",
         "support.open": "Sobre & apoio",
         "support.title": "Sobre & apoio",
+        "support.about": "Plugin da barra lateral direita do DeepSeek Harness: Arquivos do espaço de trabalho",
         "support.close": "Fechar",
         "support.qq": "Conversar no QQ",
         "support.qqHint": "Perguntas, ideias ou simplesmente vontade de conversar sobre plugins do DSH? Entre no grupo QQ {group}.",
@@ -389,6 +418,7 @@ window.__ModuleLoader__.load({
         "support.project": "Projeto",
         "support.version": "Versão",
         "support.repo": "Código-fonte",
+        "support.details": "Detalhes do plugin",
         "support.openOriginal": "Abrir original"
       },
       "ru": {
@@ -400,6 +430,7 @@ window.__ModuleLoader__.load({
         "tree.unpin": "Открепить",
         "support.open": "О плагине и поддержке",
         "support.title": "О плагине и поддержке",
+        "support.about": "Плагин правой панели DeepSeek Harness «Файлы рабочей области»",
         "support.close": "Закрыть",
         "support.qq": "Чат в QQ",
         "support.qqHint": "Есть вопросы, идеи или просто хочется поговорить о плагинах DSH? Присоединяйтесь к группе QQ {group}.",
@@ -412,6 +443,7 @@ window.__ModuleLoader__.load({
         "support.project": "Проект",
         "support.version": "Версия",
         "support.repo": "Исходный код",
+        "support.details": "Сведения о плагине",
         "support.openOriginal": "Открыть оригинал"
       },
       "th": {
@@ -423,6 +455,7 @@ window.__ModuleLoader__.load({
         "tree.unpin": "ยกเลิกการปักหมุด",
         "support.open": "เกี่ยวกับและสนับสนุน",
         "support.title": "เกี่ยวกับและสนับสนุน",
+        "support.about": "ปลั๊กอินแถบข้างขวาของ DeepSeek Harness: ไฟล์เวิร์กสเปซ",
         "support.close": "ปิด",
         "support.qq": "แชทบน QQ",
         "support.qqHint": "มีคำถาม มีไอเดีย หรือแค่อยากพูดคุยเรื่องปลั๊กอิน DSH? เข้าร่วมกลุ่ม QQ {group}",
@@ -435,6 +468,7 @@ window.__ModuleLoader__.load({
         "support.project": "โครงการ",
         "support.version": "เวอร์ชัน",
         "support.repo": "ซอร์สโค้ด",
+        "support.details": "รายละเอียดปลั๊กอิน",
         "support.openOriginal": "เปิดต้นฉบับ"
       },
       "tr": {
@@ -446,6 +480,7 @@ window.__ModuleLoader__.load({
         "tree.unpin": "Sabitlemeyi kaldır",
         "support.open": "Hakkında ve destek",
         "support.title": "Hakkında ve destek",
+        "support.about": "DeepSeek Harness sağ kenar çubuğu eklentisi: Çalışma alanı dosyaları",
         "support.close": "Kapat",
         "support.qq": "QQ'da sohbet et",
         "support.qqHint": "Sorularınız, fikirleriniz mi var ya da sadece DSH eklentileri hakkında sohbet etmek mi istiyorsunuz? {group} QQ grubuna katılın.",
@@ -458,6 +493,7 @@ window.__ModuleLoader__.load({
         "support.project": "Proje",
         "support.version": "Sürüm",
         "support.repo": "Kaynak kodu",
+        "support.details": "Eklenti ayrıntıları",
         "support.openOriginal": "Orijinali aç"
       },
       "vi": {
@@ -469,6 +505,7 @@ window.__ModuleLoader__.load({
         "tree.unpin": "Bỏ ghim",
         "support.open": "Giới thiệu & ủng hộ",
         "support.title": "Giới thiệu & ủng hộ",
+        "support.about": "Plugin thanh bên phải DeepSeek Harness: Tệp không gian làm việc",
         "support.close": "Đóng",
         "support.qq": "Trò chuyện trên QQ",
         "support.qqHint": "Có câu hỏi, ý tưởng, hay chỉ muốn trò chuyện về plugin DSH? Hãy tham gia nhóm QQ {group}.",
@@ -481,6 +518,7 @@ window.__ModuleLoader__.load({
         "support.project": "Dự án",
         "support.version": "Phiên bản",
         "support.repo": "Mã nguồn",
+        "support.details": "Chi tiết plugin",
         "support.openOriginal": "Mở ảnh gốc"
       },
     }
@@ -494,7 +532,9 @@ window.__ModuleLoader__.load({
     /** The plugin's own preview tab type up to 0.3.x, retired in 0.4.0. */
     const LEGACY_PREVIEW_KIND = 'files-workbench-preview'
     const STORAGE_KEY = 'dsh-files-workbench.state.v1'
-    const PLUGIN_VERSION = '0.5.1'
+    const PLUGIN_VERSION = '0.6.1'
+    /** The npm package name, also the id the Plugins panel knows the bundle by. */
+    const PACKAGE_NAME = 'dsh-files-workbench'
     const CURRENT_KEY = 'current'
     const GITHUB_REPO = 'https://github.com/laraveladmin-cn/dsh-files-workbench'
     const GITEE_REPO = 'https://gitee.com/zsping1989/dsh-files-workbench'
@@ -536,11 +576,14 @@ window.__ModuleLoader__.load({
       }
     }
 
-    let snapshot = { ...loadState(), supportOpen: false }
+    let snapshot = { ...loadState(), supportOpen: false, pluginNavigation: false }
     const listeners = new Set()
     /* Sessions whose tree tab has already turned the pin on by itself: a manual
      * unpin must survive remounting the body. */
     const autoPinned = new Set()
+    /* The Plugins panel's navigation service, once its client plugin is loaded.
+     * `openBundle` is how the support dialog links to this bundle's own page. */
+    let pluginNavigation = null
 
     function getSnapshot() {
       return snapshot
@@ -656,6 +699,7 @@ window.__ModuleLoader__.load({
       },
       dialogHeader: { display: 'flex', alignItems: 'center', gap: 10 },
       dialogTitle: { flex: '1 1 auto', margin: 0, fontSize: 15, fontWeight: 600 },
+      dialogSubtitle: { margin: '-10px 0 0', color: COLORS.muted, fontSize: 12.5 },
       closeButton: {
         display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
         width: 26, height: 26, padding: 0, border: 'none', borderRadius: 6,
@@ -674,6 +718,10 @@ window.__ModuleLoader__.load({
       projectValue: { color: COLORS.text, fontFamily: 'var(--dsw-alias-font-mono, ui-monospace, SFMono-Regular, Menlo, monospace)' },
       repoLinks: { display: 'inline-flex', alignItems: 'center', gap: 8 },
       link: { color: COLORS.accent, textDecoration: 'none' },
+      linkButton: {
+        padding: 0, border: 'none', background: 'transparent', color: COLORS.accent,
+        font: 'inherit', fontSize: 12.5, cursor: 'pointer', textAlign: 'start',
+      },
       linkDivider: { color: COLORS.faint },
       qrLink: {
         display: 'inline-flex', flex: '0 0 auto', padding: 0, borderRadius: 8, overflow: 'hidden',
@@ -758,6 +806,33 @@ window.__ModuleLoader__.load({
           return paneId
         }
 
+        /* Retries kept for sessions whose files page mounts before the host has
+         * measured the sidebar. `split()` answers `undefined` until it has, and
+         * a later split is all that is missing to get the fixed-tree layout. */
+        const previewRetries = new Map()
+
+        function ensurePreviewPaneLater(key) {
+          if (previewRetries.has(key)) return
+          let attempt = 0
+          const step = () => {
+            previewRetries.delete(key)
+            if (getSnapshot().pins[key] !== true) return
+            if (getSnapshot().previews[key]?.paneId !== undefined) return
+            if (ensurePreviewPane(key) !== undefined) return
+            attempt += 1
+            if (attempt > 12) return
+            previewRetries.set(key, setTimeout(step, 250))
+          }
+          step()
+        }
+
+        function cancelPreviewPaneRetry(key) {
+          const timer = previewRetries.get(key)
+          if (timer === undefined) return
+          clearTimeout(timer)
+          previewRetries.delete(key)
+        }
+
         /**
          * The native workspace-files page opens a file through the host itself.
          * When the pin is lit, move that freshly opened preview into the split
@@ -805,6 +880,88 @@ window.__ModuleLoader__.load({
           }
         }
 
+        /**
+         * The pinned click path: open the file straight into the remembered
+         * preview pane, without letting the host first create a copy in the
+         * tree's own pane. Returns false when the split cannot be made, so the
+         * caller can hand the click back to the host untouched.
+         */
+        function openInPreviewPane(key, address) {
+          const sidebar = ctx.sidebarRight
+          const known = getSnapshot().previews[key] ?? {}
+          if (known.paneId !== undefined) {
+            const alive = openTabIds(sidebar)
+            const replaceTab = known.tabId !== undefined && alive.has(known.tabId) ? known.tabId : undefined
+            routedAt.set(address, Date.now())
+            try {
+              sidebar.openResource(address, replaceTab === undefined
+                ? { paneId: known.paneId, revealIfOpened: false }
+                : { paneId: known.paneId, replaceTab, revealIfOpened: false })
+            } catch (_error) {
+              /* The remembered pane is gone: forget it and split a fresh one. */
+              rememberPreview(key, {})
+            }
+            if (getSnapshot().previews[key]?.paneId !== undefined) {
+              const opened = sidebar.openTabs.getSnapshot().find(tab => !alive.has(tab.tabId) && tab.contentId === address)
+              rememberPreview(key, opened === undefined ? { paneId: known.paneId } : { paneId: known.paneId, tabId: opened.tabId })
+              return true
+            }
+          }
+          /* No preview pane yet: split once and drop the seed page tab after the
+           * host has published it, so the new pane ends up with the preview only.
+           * Closing it before the preview lands would merge the empty pane away. */
+          const before = openTabIds(sidebar)
+          let paneId
+          try {
+            paneId = sidebar.split()
+          } catch (_error) {
+            paneId = undefined
+          }
+          if (paneId === undefined) return false
+          routedAt.set(address, Date.now())
+          try {
+            sidebar.openResource(address, { paneId, revealIfOpened: false })
+          } catch (_error) {
+            rememberPreview(key, {})
+            return false
+          }
+          rememberPreview(key, { paneId })
+          setTimeout(() => {
+            const added = sidebar.openTabs.getSnapshot().filter(tab => !before.has(tab.tabId))
+            const preview = added.find(tab => tab.contentId === address)
+            for (const tab of added) {
+              if (tab.tabId === preview?.tabId) continue
+              if (String(tab.contentId).startsWith('dsh-resource://')) continue
+              try { sidebar.close(tab.tabId) } catch (_error) { /* already gone */ }
+            }
+            if (preview !== undefined) rememberPreview(key, { paneId, tabId: preview.tabId })
+          }, 0)
+          return true
+        }
+
+        /* ---------------------------------------------------- file addresses */
+
+        function encodeSegment(value) {
+          return encodeURIComponent(value).replace(/%3A/gi, ':')
+        }
+
+        function encodePath(path) {
+          return path.split('/').map(encodeSegment).join('/')
+        }
+
+        /**
+         * The address the native file page would have produced for a tree row
+         * (`fileAddressFor(sessionId, root, path)` from the host's workspace
+         * path helpers). Rows carry workspace paths, so relative ones are joined
+         * to the tree root the navigator drew.
+         */
+        function fileAddressOf(sessionId, root, path) {
+          const absolute = path.startsWith('/') || /^[A-Za-z]:[\\/]/.test(path)
+            ? path
+            : root.endsWith('/') ? root + path : root + '/' + path
+          return 'dsh-resource://file/session/' + encodeSegment(sessionId) + '/' + encodePath(absolute)
+        }
+
         /* ------------------------------------------------------------ components */
 
         function IconAction({ title, onClick, children, probe }) {
@@ -843,6 +1000,7 @@ window.__ModuleLoader__.load({
           const state = useWorkbenchState()
           const key = sessionId ?? CURRENT_KEY
           const pinned = state.pins[key] === true
+          const pageRef = React.useRef(null)
 
           /* Opening the tree lights the pin by itself: a fixed tree with the
            * preview on the right is what this plugin is for, and a pinned
@@ -852,19 +1010,47 @@ window.__ModuleLoader__.load({
             if (autoPinned.has(key)) return
             autoPinned.add(key)
             if (getSnapshot().pins[key] !== true) setPinned(key, true)
-            ensurePreviewPane(key)
+            ensurePreviewPaneLater(key)
           }, [key])
 
           const toggle = () => {
             if (pinned) {
               setPinned(key, false)
+              cancelPreviewPaneRetry(key)
               return
             }
             setPinned(key, true)
-            ensurePreviewPane(key)
+            ensurePreviewPaneLater(key)
           }
 
-          return h('span', { style: style.actions, 'data-files-workbench-actions': '' },
+          /* A pinned tree must not blink: the host page opens every file in its
+           * own pane first, so its tab row would swap to the preview and back
+           * while the plugin moves the tab away. Intercept the row click in the
+           * page before the host sees it and open the preview directly; the
+           * native path stays in charge wherever this listener is absent. */
+          React.useEffect(() => {
+            if (!pinned || sessionId === undefined) return undefined
+            const page = pageRef.current?.closest?.('[data-files-page]')
+            if (!page) return undefined
+            const intercept = event => {
+              if (event.defaultPrevented || event.button !== 0) return
+              const target = event.target
+              if (!(target instanceof Element)) return
+              const row = target.closest('li[data-files-path][data-files-entry="file"]')
+              if (!row || !page.contains(row)) return
+              const path = row.getAttribute('data-files-path')
+              const root = row.closest('[data-files-root]')?.getAttribute('data-files-root')
+                ?? page.querySelector('[data-files-root]')?.getAttribute('data-files-root')
+              if (!path || !root) return
+              if (!openInPreviewPane(key, fileAddressOf(sessionId, root, path))) return
+              event.preventDefault()
+              event.stopPropagation()
+            }
+            page.addEventListener('click', intercept, true)
+            return () => page.removeEventListener('click', intercept, true)
+          }, [pinned, key, sessionId])
+
+          return h('span', { ref: pageRef, style: style.actions, 'data-files-workbench-actions': '' },
             h(PinButton, {
               pinned,
               title: pinned ? translate('tree.unpin') : translate('tree.pin'),
@@ -954,6 +1140,14 @@ window.__ModuleLoader__.load({
             href, target: '_blank', rel: 'noreferrer', style: style.link,
           }, label)
 
+          /* Close the dialog, then let the Plugins panel show this bundle's own
+           * page — the same panel where it can be configured, switched on/off
+           * or removed. Absent when the Plugins client plugin is not loaded. */
+          const openPluginDetails = () => {
+            setSupportOpen(false)
+            try { pluginNavigation?.openBundle?.(PACKAGE_NAME) } catch (_error) { /* Plugins panel unavailable */ }
+          }
+
           const project = h('section', { style: style.section },
             h('div', { style: style.sectionTitle }, t('support.project')),
             h('div', { style: style.projectRow },
@@ -968,6 +1162,17 @@ window.__ModuleLoader__.load({
                 repoLink(GITEE_REPO, 'Gitee'),
               ),
             ),
+            state.pluginNavigation === true
+              ? h('div', { style: style.projectRow },
+                h('span', { style: style.projectLabel }, PACKAGE_NAME),
+                h('button', {
+                  type: 'button',
+                  style: style.linkButton,
+                  'data-files-workbench-plugin-details': '',
+                  onClick: openPluginDetails,
+                }, t('support.details') + ' \u203a'),
+              )
+              : null,
           )
 
           const zoomLayer = zoom === null ? null : h('div', {
@@ -1013,6 +1218,7 @@ window.__ModuleLoader__.load({
               'aria-label': t('support.close'), onClick: () => setSupportOpen(false),
             }, '\u00d7'),
           ),
+          h('p', { style: style.dialogSubtitle, 'data-files-workbench-about': '' }, t('support.about')),
           h('section', { style: style.section },
             h('div', { style: style.sectionTitle }, t('support.qq')),
             qqCard,
@@ -1057,6 +1263,18 @@ window.__ModuleLoader__.load({
             }
           }
         }, 'files-workbench: locales')
+
+        // The Plugins panel exposes a tiny cross-plugin navigation service.
+        // Capture it so the support dialog can link to this bundle's detail
+        // page; the panel itself stays in charge of what that page offers.
+        ctx.inject(['pluginNavigation'], scoped => {
+          pluginNavigation = scoped.pluginNavigation
+          if (snapshot.pluginNavigation !== true) publish({ ...snapshot, pluginNavigation: true })
+          return () => {
+            pluginNavigation = null
+            if (snapshot.pluginNavigation !== false) publish({ ...snapshot, pluginNavigation: false })
+          }
+        })
 
         // Watch every tab the sidebar commits. The observer has two jobs: close
         // the plugin's own retired tab kinds from older layouts, and move a

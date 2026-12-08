@@ -16,6 +16,7 @@
     "tree.unpin": "ピン留めを解除",
     "support.open": "概要とサポート",
     "support.title": "概要とサポート",
+    "support.about": "DeepSeek Harness の右サイドバープラグイン「ワークスペースのファイル」",
     "support.close": "閉じる",
     "support.qq": "QQ でチャット",
     "support.qqHint": "質問やアイデア、あるいは DSH プラグインについて話したい方は、お気軽に QQ グループ {group} にご参加ください。",
@@ -28,6 +29,7 @@
     "support.project": "プロジェクト",
     "support.version": "バージョン",
     "support.repo": "ソースコード",
+    "support.details": "プラグインの詳細",
     "support.openOriginal": "原画像を開く"
   }
 }

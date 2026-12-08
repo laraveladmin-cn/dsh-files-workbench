@@ -16,6 +16,7 @@
     "tree.unpin": "Rimuovi fissaggio",
     "support.open": "Informazioni e supporto",
     "support.title": "Informazioni e supporto",
+    "support.about": "Plugin della barra laterale destra di DeepSeek Harness: File dell'area di lavoro",
     "support.close": "Chiudi",
     "support.qq": "Chatta su QQ",
     "support.qqHint": "Domande, idee o semplicemente voglia di parlare di plugin DSH? Unisciti al gruppo QQ {group}.",
@@ -28,6 +29,7 @@
     "support.project": "Progetto",
     "support.version": "Versione",
     "support.repo": "Codice sorgente",
+    "support.details": "Dettagli del plugin",
     "support.openOriginal": "Apri originale"
   }
 }

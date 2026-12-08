@@ -5,7 +5,7 @@
 <!--LANG_SWITCH-->
 [简体中文](../../README.md) · [繁體中文](zh-Hant.md) · [English](en.md) · [العربية](ar.md) · [Deutsch](de.md) · [Español](es.md) · [Français](fr.md) · [हिन्दी](hi.md) · [Bahasa Indonesia](id.md) · [Italiano](it.md) · [日本語](ja.md) · [한국어](ko.md) · [Nederlands](nl.md) · [Polski](pl.md) · **Português** · [Русский](ru.md) · [ไทย](th.md) · [Türkçe](tr.md) · [Tiếng Việt](vi.md)
 
-`dsh-files-workbench` · v0.5.1 · DSH `>= 0.2.2-rc.5` · MIT
+`dsh-files-workbench` · v0.6.1 · DSH `>= 0.2.2-rc.5` · MIT
 
 ## O que ele resolve
 
@@ -17,7 +17,7 @@ Este plugin cobre essa lacuna sem substituir nada:
 - **Fixada ao abrir**: assim que a aba da árvore aparece, a fixação acende e a barra lateral direita se divide em dois painéis: árvore à esquerda, visualização à direita. O estado da fixação é lembrado por sessão.
 - **Visualização nativa**: o conteúdo dos arquivos é renderizado pelos tipos de visualização nativos do DSH (Markdown, realce de sintaxe, imagens, PDF, Office…). O plugin não lê nenhum arquivo, não converte conteúdo e não pede permissão de escrita.
 - **Substituição no mesmo lugar**: cada painel mantém exatamente uma aba de visualização; clicar em outro arquivo troca o conteúdo dela, sem acumular abas e sem mover a árvore.
-- **Sobre & apoio**: ♥ abre um diálogo integrado com o grupo QQ **391528810**, os QR codes de doação do autor, a versão do plugin e os repositórios GitHub / Gitee; clicar em um QR code o amplia dentro do DSH em vez de abrir o navegador.
+- **Sobre & apoio**: ♥ abre um diálogo integrado que indica a qual plugin pertence («Bancada de Arquivos do Espaço de Trabalho»), com o grupo QQ **391528810**, os QR codes de doação do autor, a versão do plugin e os repositórios GitHub / Gitee; **Detalhes do plugin ›** na parte inferior abre a página deste plugin no gerenciamento de plugins do DSH, onde ele pode ser ativado, desativado ou configurado; clicar em um QR code o amplia dentro do DSH em vez de abrir o navegador.
 - **19 idiomas de interface**, sem etapa de build, sem dependências extras: JavaScript puro.
 
 ## Capturas de tela

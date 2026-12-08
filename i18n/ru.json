@@ -16,6 +16,7 @@
     "tree.unpin": "Открепить",
     "support.open": "О плагине и поддержке",
     "support.title": "О плагине и поддержке",
+    "support.about": "Плагин правой панели DeepSeek Harness «Файлы рабочей области»",
     "support.close": "Закрыть",
     "support.qq": "Чат в QQ",
     "support.qqHint": "Есть вопросы, идеи или просто хочется поговорить о плагинах DSH? Присоединяйтесь к группе QQ {group}.",
@@ -28,6 +29,7 @@
     "support.project": "Проект",
     "support.version": "Версия",
     "support.repo": "Исходный код",
+    "support.details": "Сведения о плагине",
     "support.openOriginal": "Открыть оригинал"
   }
 }

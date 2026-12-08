@@ -16,6 +16,7 @@
     "tree.unpin": "Bỏ ghim",
     "support.open": "Giới thiệu & ủng hộ",
     "support.title": "Giới thiệu & ủng hộ",
+    "support.about": "Plugin thanh bên phải DeepSeek Harness: Tệp không gian làm việc",
     "support.close": "Đóng",
     "support.qq": "Trò chuyện trên QQ",
     "support.qqHint": "Có câu hỏi, ý tưởng, hay chỉ muốn trò chuyện về plugin DSH? Hãy tham gia nhóm QQ {group}.",
@@ -28,6 +29,7 @@
     "support.project": "Dự án",
     "support.version": "Phiên bản",
     "support.repo": "Mã nguồn",
+    "support.details": "Chi tiết plugin",
     "support.openOriginal": "Mở ảnh gốc"
   }
 }

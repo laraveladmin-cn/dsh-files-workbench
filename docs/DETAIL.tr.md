@@ -11,7 +11,7 @@
 - **Açılışta sabit**: ağaç sekmesi göründüğünde sabitleme iğnesi yanar ve kenar çubuğu bölünür (solda ağaç, sağda önizleme); sabitleme durumu oturum başına hatırlanır.
 - **Yerleşik önizleme**: Markdown işleme, söz dizimi vurgulama, görseller / PDF / Office tamamen host'un kendi önizleme türlerini kullanır; eklenti dosya içeriğini hiçbir zaman okumaz veya dönüştürmez.
 - **Yerinde değiştirme**: her bölme tek bir önizleme sekmesi tutar; bu yüzden dosya değiştirmek sekmeleri biriktirmeden ve ağacı oynatmadan içeriği değiştirir.
-- **Hakkında ve destek**: ♥, QQ grubunu, Alipay / WeChat Pay bağış QR kodlarını, eklenti sürümünü ve GitHub / Gitee depolarını içeren bir iletişim kutusu açar; QR kodlar tarayıcı açmak yerine DSH içinde büyütülür.
+- **Hakkında ve destek**: ♥, hangi eklentiye ait olduğunu belirten bir iletişim kutusu açar; kutuda QQ grubu, Alipay / WeChat Pay bağış QR kodları, eklenti sürümü ve GitHub / Gitee depoları yer alır; alttaki **Eklenti ayrıntıları ›** bağlantısı bu eklentinin sayfasını DSH'nin **Plugins** panelinde açar; buradan etkinleştirebilir, devre dışı bırakabilir veya yapılandırabilirsiniz; QR kodlar tarayıcı açmak yerine DSH içinde büyütülür.
 - **19 arayüz dili**, DSH dilini izler; sağdan sola Arapça dahil; derleme adımı yok, ek bağımlılık yok.
 
 ## Kullanım
@@ -39,4 +39,4 @@ QQ grubu: **391528810** — katılmak için tarayın.
 
 [![LaravelAdmin QQ grubu QR kodu](https://cdn.jsdelivr.net/gh/laraveladmin-cn/dsh-stay-awake@main/docs/images/qq-group.png)](https://cdn.jsdelivr.net/gh/laraveladmin-cn/dsh-stay-awake@main/docs/images/qq-group.png)
 
-Sürüm 0.5.1 · [GitHub](https://github.com/laraveladmin-cn/dsh-files-workbench) · [Gitee](https://gitee.com/zsping1989/dsh-files-workbench). README'nin “Projeyi destekleyin” bölümünde yazarın bağış kodları vardır; dosyalar başlık çubuğundaki ♥ aynı iletişim kutusunu DSH içinde açar ve QR kodlar orada büyütülebilir.
+Sürüm 0.6.1 · [GitHub](https://github.com/laraveladmin-cn/dsh-files-workbench) · [Gitee](https://gitee.com/zsping1989/dsh-files-workbench). README'nin “Projeyi destekleyin” bölümünde yazarın bağış kodları vardır; dosyalar başlık çubuğundaki ♥ aynı iletişim kutusunu DSH içinde açar ve QR kodlar orada büyütülebilir. İletişim kutusundaki **Eklenti ayrıntıları ›** bağlantısı, bu eklentinin DSH'nin **Plugins** panelindeki sayfasına gider; oradan etkinleştirebilir, devre dışı bırakabilir veya yapılandırabilirsiniz.

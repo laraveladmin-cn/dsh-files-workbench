@@ -16,6 +16,7 @@
     "tree.unpin": "Lepas sematan",
     "support.open": "Tentang & dukungan",
     "support.title": "Tentang & dukungan",
+    "support.about": "Plugin bilah samping kanan DeepSeek Harness: File ruang kerja",
     "support.close": "Tutup",
     "support.qq": "Mengobrol di QQ",
     "support.qqHint": "Ada pertanyaan, ide, atau sekadar ingin membahas plugin DSH? Bergabunglah dengan grup QQ {group}.",
@@ -28,6 +29,7 @@
     "support.project": "Proyek",
     "support.version": "Versi",
     "support.repo": "Kode sumber",
+    "support.details": "Detail plugin",
     "support.openOriginal": "Buka asli"
   }
 }

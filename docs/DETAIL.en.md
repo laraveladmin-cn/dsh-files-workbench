@@ -11,7 +11,7 @@
 - **Pinned on open**: when the tree tab appears the pin lights up and the sidebar splits (tree left, preview right); the pin state is remembered per session.
 - **Native preview**: Markdown rendering, syntax highlighting, images / PDF / Office all use the host's own preview types; the plugin never reads or converts file contents.
 - **In-place replacement**: each pane keeps one preview tab, so switching files swaps its content without piling up tabs or moving the tree.
-- **About & support**: ♥ opens a dialog with the QQ group, Alipay / WeChat donation QR codes, the plugin version and the GitHub / Gitee repositories; QR codes enlarge inside DSH instead of opening a browser.
+- **About & support**: ♥ opens a dialog that names the plugin it belongs to, with the QQ group, Alipay / WeChat donation QR codes, the plugin version and the GitHub / Gitee repositories; **Plugin details ›** at the bottom opens this bundle's page in DSH's Plugins panel for enabling, disabling or configuring it; QR codes enlarge inside DSH instead of opening a browser.
 - **19 UI languages**, following the DSH language, including right-to-left Arabic; no build step, no extra dependencies.
 
 ## Usage
@@ -39,4 +39,4 @@ QQ group: **391528810** — scan to join.
 
 [![LaravelAdmin QQ group QR code](https://cdn.jsdelivr.net/gh/laraveladmin-cn/dsh-stay-awake@main/docs/images/qq-group.png)](https://cdn.jsdelivr.net/gh/laraveladmin-cn/dsh-stay-awake@main/docs/images/qq-group.png)
 
-Version 0.5.1 · [GitHub](https://github.com/laraveladmin-cn/dsh-files-workbench) · [Gitee](https://gitee.com/zsping1989/dsh-files-workbench). The "Support the project" section of the README has the author's donation codes; ♥ in the files header opens the same dialog inside DSH, where QR codes can be enlarged in place.
+Version 0.6.1 · [GitHub](https://github.com/laraveladmin-cn/dsh-files-workbench) · [Gitee](https://gitee.com/zsping1989/dsh-files-workbench). The "Support the project" section of the README has the author's donation codes; ♥ in the files header opens the same dialog inside DSH, where QR codes can be enlarged in place; **Plugin details ›** in the dialog jumps to this plugin's page in DSH's Plugins panel, ready for enabling, disabling or configuring.

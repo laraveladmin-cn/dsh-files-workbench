@@ -11,7 +11,7 @@
 - **Anclado al abrir**: en cuanto aparece la pestaña del árbol, el anclaje se ilumina y la barra lateral se divide (árbol a la izquierda, vista previa a la derecha); el estado del anclaje se recuerda por sesión.
 - **Vista previa nativa**: el renderizado Markdown, el resaltado de sintaxis, las imágenes / PDF / Office usan los tipos de vista previa del propio host; el plugin nunca lee ni convierte el contenido de los archivos.
 - **Reemplazo en el mismo sitio**: cada panel conserva una sola pestaña de vista previa, de modo que cambiar de archivo intercambia su contenido sin acumular pestañas ni mover el árbol.
-- **Acerca de & apoyo**: ♥ abre un diálogo con el grupo QQ, los códigos QR de donación de Alipay / WeChat, la versión del plugin y los repositorios de GitHub / Gitee; los códigos QR se amplían dentro de DSH en lugar de abrir un navegador.
+- **Acerca de & apoyo**: ♥ abre un diálogo que indica a qué plugin pertenece («Banco de trabajo de archivos del espacio de trabajo»), con el grupo QQ, los códigos QR de donación de Alipay / WeChat, la versión del plugin y los repositorios de GitHub / Gitee; **Detalles del complemento ›** en la parte inferior abre la página de este plugin en la gestión de plugins de DSH, donde se puede activar, desactivar o configurar; los códigos QR se amplían dentro de DSH en lugar de abrir un navegador.
 - **19 idiomas de interfaz**, siguiendo el idioma de DSH, incluido el árabe de derecha a izquierda; sin paso de compilación, sin dependencias adicionales.
 
 ## Uso
@@ -39,4 +39,4 @@ Grupo QQ: **391528810** — escanea para unirte.
 
 [![Código QR del grupo QQ de LaravelAdmin](https://cdn.jsdelivr.net/gh/laraveladmin-cn/dsh-stay-awake@main/docs/images/qq-group.png)](https://cdn.jsdelivr.net/gh/laraveladmin-cn/dsh-stay-awake@main/docs/images/qq-group.png)
 
-Versión 0.5.1 · [GitHub](https://github.com/laraveladmin-cn/dsh-files-workbench) · [Gitee](https://gitee.com/zsping1989/dsh-files-workbench). La sección «Apoya el proyecto» del README contiene los códigos de donación del autor; ♥ en la cabecera de archivos abre el mismo diálogo dentro de DSH, donde los códigos QR se pueden ampliar en el mismo sitio.
+Versión 0.6.1 · [GitHub](https://github.com/laraveladmin-cn/dsh-files-workbench) · [Gitee](https://gitee.com/zsping1989/dsh-files-workbench). La sección «Apoya el proyecto» del README contiene los códigos de donación del autor; ♥ en la cabecera de archivos abre el mismo diálogo dentro de DSH, donde los códigos QR se pueden ampliar en el mismo sitio. «Detalles del complemento ›» en la parte inferior del diálogo abre la página de este plugin en la gestión de plugins de DSH, donde se puede activar, desactivar o configurar.

@@ -16,6 +16,7 @@
     "tree.unpin": "Losmaken",
     "support.open": "Over en ondersteuning",
     "support.title": "Over en ondersteuning",
+    "support.about": "Plug-in voor de rechterzijbalk van DeepSeek Harness: Werkruimtebestanden",
     "support.close": "Sluiten",
     "support.qq": "Chat op QQ",
     "support.qqHint": "Vragen, ideeën of gewoon zin om over DSH-plug-ins te praten? Sluit je aan bij de QQ-groep {group}.",
@@ -28,6 +29,7 @@
     "support.project": "Project",
     "support.version": "Versie",
     "support.repo": "Broncode",
+    "support.details": "Plug-in details",
     "support.openOriginal": "Origineel openen"
   }
 }

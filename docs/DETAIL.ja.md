@@ -11,7 +11,7 @@
 - **開くと同時に固定**: ツリータブが表示されるとピンが点灯し、サイドバーが分割されます（左にツリー、右にプレビュー）。ピンの状態はセッションごとに記憶されます。
 - **標準プレビュー**: Markdown レンダリング、構文ハイライト、画像 / PDF / Office はすべてホスト自身のプレビュータイプを使います。プラグインはファイルを読み取ることも変換することもありません。
 - **その場で置き換え**: 1 つのペインにはプレビュータブが 1 つだけ。ファイルを切り替えると内容がその場で置き換わり、タブが積み重なったりツリーが動いたりしません。
-- **概要とサポート**: ♥ で QQ グループ、Alipay / WeChat Pay の支援用 QR コード、プラグインのバージョン、GitHub / Gitee リポジトリを表示するダイアログが開きます。QR コードはブラウザを開かず DSH 内で拡大されます。
+- **概要とサポート**: ♥ でダイアログが開き、どのプラグインのものか（ワークスペースファイルワークベンチ）を示したうえで、QQ グループ、Alipay / WeChat Pay の支援用 QR コード、プラグインのバージョン、GitHub / Gitee リポジトリを表示します。下部の **プラグインの詳細 ›** を押すと、DSH のプラグイン管理ページでこのプラグインのページが開き、有効化・無効化・設定ができます。QR コードはブラウザを開かず DSH 内で拡大されます。
 - **19 言語の UI**: DSH の言語設定に追従し、右から左へ書くアラビア語にも対応。ビルド不要、追加の依存関係なし。
 
 ## 使い方
@@ -39,4 +39,4 @@ QQ グループ: **391528810** — スキャンして参加。
 
 [![LaravelAdmin QQ グループの QR コード](https://cdn.jsdelivr.net/gh/laraveladmin-cn/dsh-stay-awake@main/docs/images/qq-group.png)](https://cdn.jsdelivr.net/gh/laraveladmin-cn/dsh-stay-awake@main/docs/images/qq-group.png)
 
-バージョン 0.5.1 · [GitHub](https://github.com/laraveladmin-cn/dsh-files-workbench) · [Gitee](https://gitee.com/zsping1989/dsh-files-workbench)。README の「プロジェクトを支援する」セクションには作者の支援用 QR コードがあります。ファイルページのヘッダーの ♥ は同じダイアログを DSH 内で開き、QR コードはそこで拡大表示されます。
+バージョン 0.6.1 · [GitHub](https://github.com/laraveladmin-cn/dsh-files-workbench) · [Gitee](https://gitee.com/zsping1989/dsh-files-workbench)。README の「プロジェクトを支援する」セクションには作者の支援用 QR コードがあります。ファイルページのヘッダーの ♥ は同じダイアログを DSH 内で開き、QR コードはそこで拡大表示されます。ダイアログ下部の「プラグインの詳細 ›」を押すと、DSH のプラグイン管理ページでこのプラグインのページが開き、有効化・無効化・設定ができます。

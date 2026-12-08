@@ -16,6 +16,7 @@
     "tree.unpin": "Odepnij",
     "support.open": "O wtyczce i wsparcie",
     "support.title": "O wtyczce i wsparcie",
+    "support.about": "Wtyczka prawego panelu DeepSeek Harness: Pliki obszaru roboczego",
     "support.close": "Zamknij",
     "support.qq": "Czatuj na QQ",
     "support.qqHint": "Masz pytania, pomysły albo ochotę pogadać o wtyczkach DSH? Dołącz do grupy QQ {group}.",
@@ -28,6 +29,7 @@
     "support.project": "Projekt",
     "support.version": "Wersja",
     "support.repo": "Kod źródłowy",
+    "support.details": "Szczegóły wtyczki",
     "support.openOriginal": "Otwórz oryginał"
   }
 }

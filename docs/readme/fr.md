@@ -5,7 +5,7 @@
 <!--LANG_SWITCH-->
 [简体中文](../../README.md) · [繁體中文](zh-Hant.md) · [English](en.md) · [العربية](ar.md) · [Deutsch](de.md) · [Español](es.md) · **Français** · [हिन्दी](hi.md) · [Bahasa Indonesia](id.md) · [Italiano](it.md) · [日本語](ja.md) · [한국어](ko.md) · [Nederlands](nl.md) · [Polski](pl.md) · [Português](pt.md) · [Русский](ru.md) · [ไทย](th.md) · [Türkçe](tr.md) · [Tiếng Việt](vi.md)
 
-`dsh-files-workbench` · v0.5.1 · DSH `>= 0.2.2-rc.5` · MIT
+`dsh-files-workbench` · v0.6.1 · DSH `>= 0.2.2-rc.5` · MIT
 
 ## Ce que cela résout
 
@@ -17,7 +17,7 @@ Ce plugin comble ce manque sans rien remplacer :
 - **Épinglée à l’ouverture** : dès que l’onglet de l’arborescence apparaît, l’épingle s’allume et la barre latérale droite se divise en deux volets — arborescence à gauche, aperçu à droite. L’état de l’épingle est mémorisé par session.
 - **Aperçu natif** : le contenu des fichiers est rendu par les types d’aperçu de DSH lui-même (Markdown, coloration syntaxique, images, PDF, Office…). Le plugin ne lit jamais un fichier, ne convertit aucun contenu et ne demande aucun droit d’écriture.
 - **Remplacement sur place** : chaque volet conserve exactement un onglet d’aperçu ; cliquer sur un autre fichier échange son contenu, sans empiler les onglets et sans déplacer l’arborescence.
-- **À propos & soutien** : ♥ ouvre une boîte de dialogue intégrée avec le groupe QQ **391528810**, les QR codes de don de l’auteur, la version du plugin et les dépôts GitHub / Gitee ; cliquer sur un QR code l’agrandit dans DSH au lieu d’ouvrir un navigateur.
+- **À propos & soutien** : ♥ ouvre une boîte de dialogue intégrée qui indique le plugin auquel elle se rapporte (« Atelier de fichiers de l’espace de travail »), avec le groupe QQ **391528810**, les QR codes de don de l’auteur, la version du plugin et les dépôts GitHub / Gitee ; **Détails de l'extension ›** en bas ouvre la page de ce plugin dans la gestion des plugins de DSH, où il peut être activé, désactivé ou configuré ; cliquer sur un QR code l’agrandit dans DSH au lieu d’ouvrir un navigateur.
 - **19 langues d’interface**, aucune étape de compilation, aucune dépendance supplémentaire — JavaScript pur.
 
 ## Captures d’écran

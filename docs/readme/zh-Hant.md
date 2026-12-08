@@ -5,7 +5,7 @@
 <!--LANG_SWITCH-->
 [简体中文](../../README.md) · **繁體中文** · [English](en.md) · [العربية](ar.md) · [Deutsch](de.md) · [Español](es.md) · [Français](fr.md) · [हिन्दी](hi.md) · [Bahasa Indonesia](id.md) · [Italiano](it.md) · [日本語](ja.md) · [한국어](ko.md) · [Nederlands](nl.md) · [Polski](pl.md) · [Português](pt.md) · [Русский](ru.md) · [ไทย](th.md) · [Türkçe](tr.md) · [Tiếng Việt](vi.md)
 
-`dsh-files-workbench` · v0.5.1 · DSH `>= 0.2.2-rc.5` · MIT
+`dsh-files-workbench` · v0.6.1 · DSH `>= 0.2.2-rc.5` · MIT
 
 ## 它解決什麼
 
@@ -17,7 +17,7 @@
 - **開啟即固定**：檔案樹分頁一出現就自動點亮圖釘，並把右側欄拆成兩欄——左邊樹、右邊預覽；圖釘狀態依工作階段記憶。
 - **原生預覽**：檔案內容交給 DSH 自己的預覽類型渲染（Markdown、程式碼語法高亮、圖片、PDF、Office……），外掛不讀取檔案、不轉換內容、沒有任何寫入權限。
 - **原位替換**：同一欄始終只有一個預覽分頁，再點另一個檔案就原地換內容，不會堆出一串分頁，樹保持不動。
-- **關於與支援**：♥ 開啟內建對話框——QQ 群 **391528810**、作者收款碼、外掛版本與 GitHub / Gitee 儲存庫；點二維碼會在 DSH 內放大，不跳瀏覽器。
+- **關於與支援**：♥ 開啟內建對話框——外掛說明（工作區檔案工作台）、QQ 群 **391528810**、作者收款碼、外掛版本與 GitHub / Gitee 儲存庫；底部 **外掛詳情 ›** 直達 DSH 外掛管理頁，方便啟用/停用/設定；點二維碼會在 DSH 內放大，不跳瀏覽器。
 - **19 種介面語言**：文案隨 DSH 語言即時切換；**無建置、無額外相依**，純 JavaScript。
 
 ## 截圖

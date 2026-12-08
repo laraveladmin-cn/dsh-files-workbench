@@ -5,7 +5,7 @@
 <!--LANG_SWITCH-->
 [简体中文](../../README.md) · [繁體中文](zh-Hant.md) · [English](en.md) · [العربية](ar.md) · [Deutsch](de.md) · [Español](es.md) · [Français](fr.md) · [हिन्दी](hi.md) · [Bahasa Indonesia](id.md) · [Italiano](it.md) · [日本語](ja.md) · [한국어](ko.md) · [Nederlands](nl.md) · [Polski](pl.md) · [Português](pt.md) · [Русский](ru.md) · [ไทย](th.md) · [Türkçe](tr.md) · **Tiếng Việt**
 
-`dsh-files-workbench` · v0.5.1 · DSH `>= 0.2.2-rc.5` · MIT
+`dsh-files-workbench` · v0.6.1 · DSH `>= 0.2.2-rc.5` · MIT
 
 ## Vấn đề được giải quyết
 
@@ -17,7 +17,7 @@ Plugin này lấp khoảng trống đó mà không thay thế bất cứ thứ g
 - **Ghim khi mở**: ngay khi tab cây xuất hiện, ghim sáng lên và thanh bên phải chia thành hai khung — cây bên trái, bản xem trước bên phải. Trạng thái ghim được ghi nhớ theo phiên.
 - **Bản xem trước gốc**: nội dung tệp được hiển thị bởi chính các kiểu xem trước của DSH (Markdown, tô sáng cú pháp, hình ảnh, PDF, Office…). Plugin không đọc tệp, không chuyển đổi nội dung và không xin quyền ghi.
 - **Thay thế tại chỗ**: mỗi khung giữ đúng một tab xem trước; nhấp tệp khác sẽ hoán đổi nội dung, nên không có tab chồng chất và cây đứng yên.
-- **Giới thiệu & ủng hộ**: ♥ mở hộp thoại tích hợp gồm nhóm QQ **391528810**, mã QR quyên góp của tác giả, phiên bản plugin và kho GitHub / Gitee; nhấp vào mã QR sẽ phóng to ngay trong DSH thay vì mở trình duyệt.
+- **Giới thiệu & ủng hộ**: ♥ mở hộp thoại tích hợp cho biết hộp thoại này thuộc plugin nào, kèm nhóm QQ **391528810**, mã QR quyên góp của tác giả, phiên bản plugin và kho GitHub / Gitee; **Chi tiết plugin ›** ở cuối mở trang của plugin này trong mục **Plugins** của DSH để bật, tắt hoặc cấu hình, và nhấp vào mã QR sẽ phóng to ngay trong DSH thay vì mở trình duyệt.
 - **19 ngôn ngữ giao diện**, không có bước build, không phụ thuộc thêm — JavaScript thuần.
 
 ## Ảnh chụp màn hình

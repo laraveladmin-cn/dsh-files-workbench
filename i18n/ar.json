@@ -17,6 +17,7 @@
     "tree.unpin": "إلغاء التثبيت",
     "support.open": "حول الإضافة والدعم",
     "support.title": "حول الإضافة والدعم",
+    "support.about": "إضافة الشريط الجانبي الأيمن في DeepSeek Harness: ملفات مساحة العمل",
     "support.close": "إغلاق",
     "support.qq": "الدردشة على QQ",
     "support.qqHint": "لديك أسئلة أو أفكار أو تريد فقط الحديث عن إضافات DSH؟ انضم إلى مجموعة QQ {group}.",
@@ -29,6 +30,7 @@
     "support.project": "المشروع",
     "support.version": "الإصدار",
     "support.repo": "الكود المصدري",
+    "support.details": "تفاصيل الإضافة",
     "support.openOriginal": "فتح الأصل"
   }
 }

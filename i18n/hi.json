@@ -16,6 +16,7 @@
     "tree.unpin": "अनपिन करें",
     "support.open": "परिचय और समर्थन",
     "support.title": "परिचय और समर्थन",
+    "support.about": "DeepSeek Harness का दायाँ साइडबार प्लगइन: वर्कस्पेस फ़ाइलें",
     "support.close": "बंद करें",
     "support.qq": "QQ पर चैट करें",
     "support.qqHint": "प्रश्न, विचार, या बस DSH प्लगइन के बारे में बात करना चाहते हैं? QQ समूह {group} से जुड़ें।",
@@ -28,6 +29,7 @@
     "support.project": "प्रोजेक्ट",
     "support.version": "संस्करण",
     "support.repo": "स्रोत कोड",
+    "support.details": "प्लगइन विवरण",
     "support.openOriginal": "मूल खोलें"
   }
 }

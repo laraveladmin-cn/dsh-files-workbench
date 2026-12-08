@@ -11,7 +11,7 @@
 - **Vastgezet bij openen**: wanneer het tabblad van de boom verschijnt, licht de pin op en splitst de zijbalk (boom links, voorbeeld rechts); de pin-status wordt per sessie onthouden.
 - **Native voorbeeld**: Markdown-weergave, syntaxiskleuring, afbeeldingen / pdf / Office gebruiken allemaal de eigen voorbeeldtypen van de host; de plug-in leest of converteert nooit bestandsinhoud.
 - **Ter plekke vervangen**: elk paneel houdt één voorbeeldtabblad, dus van bestand wisselen vervangt de inhoud zonder tabbladen op te stapelen of de boom te verplaatsen.
-- **Over en ondersteuning**: ♥ opent een dialoogvenster met de QQ-groep, de donatie-QR-codes voor Alipay / WeChat Pay, de plug-inversie en de repositories op GitHub / Gitee; QR-codes worden binnen DSH vergroot in plaats van een browser te openen.
+- **Over en ondersteuning**: ♥ opent een dialoogvenster dat aangeeft bij welke plug-in het hoort, met de QQ-groep, de donatie-QR-codes voor Alipay / WeChat Pay, de plug-inversie en de repositories op GitHub / Gitee; **Plug-in details ›** onderaan opent de pagina van deze plug-in in het paneel **Plugins** van DSH om hem in te schakelen, uit te schakelen of te configureren; QR-codes worden binnen DSH vergroot in plaats van een browser te openen.
 - **19 interfacetalen**, volgend op de DSH-taal, inclusief Arabisch van rechts naar links; geen buildstap, geen extra afhankelijkheden.
 
 ## Gebruik
@@ -39,4 +39,4 @@ QQ-groep: **391528810** — scan om mee te doen.
 
 [![QR-code van de LaravelAdmin QQ-groep](https://cdn.jsdelivr.net/gh/laraveladmin-cn/dsh-stay-awake@main/docs/images/qq-group.png)](https://cdn.jsdelivr.net/gh/laraveladmin-cn/dsh-stay-awake@main/docs/images/qq-group.png)
 
-Versie 0.5.1 · [GitHub](https://github.com/laraveladmin-cn/dsh-files-workbench) · [Gitee](https://gitee.com/zsping1989/dsh-files-workbench). De sectie ‘Steun het project’ van de README bevat de donatiecodes van de auteur; ♥ in de bestandstitelbalk opent hetzelfde dialoogvenster binnen DSH, waar QR-codes ter plekke vergroot kunnen worden.
+Versie 0.6.1 · [GitHub](https://github.com/laraveladmin-cn/dsh-files-workbench) · [Gitee](https://gitee.com/zsping1989/dsh-files-workbench). De sectie ‘Steun het project’ van de README bevat de donatiecodes van de auteur; ♥ in de bestandstitelbalk opent hetzelfde dialoogvenster binnen DSH, waar QR-codes ter plekke vergroot kunnen worden. De knop **Plug-in details ›** in het dialoogvenster springt naar de pagina van deze plug-in in het paneel **Plugins** van DSH, waar je hem kunt inschakelen, uitschakelen of configureren.

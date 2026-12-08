@@ -5,7 +5,7 @@
 <!--LANG_SWITCH-->
 [简体中文](../../README.md) · [繁體中文](zh-Hant.md) · [English](en.md) · [العربية](ar.md) · [Deutsch](de.md) · [Español](es.md) · [Français](fr.md) · [हिन्दी](hi.md) · [Bahasa Indonesia](id.md) · [Italiano](it.md) · [日本語](ja.md) · [한국어](ko.md) · [Nederlands](nl.md) · **Polski** · [Português](pt.md) · [Русский](ru.md) · [ไทย](th.md) · [Türkçe](tr.md) · [Tiếng Việt](vi.md)
 
-`dsh-files-workbench` · v0.5.1 · DSH `>= 0.2.2-rc.5` · MIT
+`dsh-files-workbench` · v0.6.1 · DSH `>= 0.2.2-rc.5` · MIT
 
 ## Jaki problem rozwiązuje
 
@@ -17,7 +17,7 @@ Ta wtyczka wypełnia tę lukę, niczego nie zastępując:
 - **Przypięte przy otwarciu**: gdy tylko pojawi się karta drzewa, pinezka zapala się, a prawy pasek boczny dzieli się na dwa panele — drzewo po lewej, podgląd po prawej. Stan pinezki jest zapamiętywany dla sesji.
 - **Natywny podgląd**: zawartość plików jest renderowana przez własne typy podglądu DSH (Markdown, kolorowanie składni, obrazy, PDF, Office…). Wtyczka nigdy nie czyta pliku, nie konwertuje treści i nie żąda prawa zapisu.
 - **Podmiana w miejscu**: każdy panel ma dokładnie jedną kartę podglądu; kliknięcie innego pliku podmienia jej zawartość, więc karty się nie gromadzą, a drzewo nie przesuwa się.
-- **O wtyczce i wsparcie**: ♥ otwiera wbudowane okno z grupą QQ **391528810**, kodami QR na darowizny autora, wersją wtyczki oraz repozytoriami GitHub / Gitee; kliknięcie kodu QR powiększa go w DSH zamiast otwierać przeglądarkę.
+- **O wtyczce i wsparcie**: ♥ otwiera wbudowane okno, które informuje, do której wtyczki należy, wraz z grupą QQ **391528810**, kodami QR na darowizny autora, wersją wtyczki oraz repozytoriami GitHub / Gitee; **Szczegóły wtyczki ›** na dole otwiera stronę tej wtyczki w panelu **Plugins** DSH, gdzie można ją włączyć, wyłączyć lub skonfigurować, a kliknięcie kodu QR powiększa go w DSH zamiast otwierać przeglądarkę.
 - **19 języków interfejsu**, bez etapu budowania i bez dodatkowych zależności — czysty JavaScript.
 
 ## Zrzuty ekranu

@@ -11,7 +11,7 @@
 - **開啟即固定**：樹分頁出現時自動點亮圖釘並分欄（樹在左、預覽在右），圖釘狀態依工作階段記憶。
 - **原生預覽**：Markdown 渲染、程式碼語法高亮、圖片 / PDF / Office 預覽全部用宿主原生能力；外掛不讀取檔案、不轉換內容。
 - **原位替換**：每欄只保留一個預覽分頁，換檔案時替換內容，樹不動、分頁不堆疊。
-- **關於與支援**：♥ 開啟對話框，含 QQ 群、支付寶 / 微信收款碼、外掛版本與 GitHub / Gitee 儲存庫；二維碼在 DSH 內放大，不跳瀏覽器。
+- **關於與支援**：♥ 開啟對話框，頂部說明當前外掛，含 QQ 群、支付寶 / 微信收款碼、外掛版本與 GitHub / Gitee 儲存庫；底部 **外掛詳情 ›** 直達 DSH 外掛管理頁，可啟用/停用或設定；二維碼在 DSH 內放大，不跳瀏覽器。
 - **19 種介面語言**：跟隨 DSH 語言切換，含阿拉伯語 RTL；無建置、無額外相依。
 
 ## 使用
@@ -39,4 +39,4 @@ QQ 群：**391528810**，掃碼加入。
 
 [![LaravelAdmin QQ 群二維碼](https://cdn.jsdelivr.net/gh/laraveladmin-cn/dsh-stay-awake@main/docs/images/qq-group.png)](https://cdn.jsdelivr.net/gh/laraveladmin-cn/dsh-stay-awake@main/docs/images/qq-group.png)
 
-版本 0.5.1 · [GitHub](https://github.com/laraveladmin-cn/dsh-files-workbench) · [Gitee](https://gitee.com/zsping1989/dsh-files-workbench)。README 的「支持專案」一節有作者收款碼；檔案頁標題列的 ♥ 在 DSH 內開啟同一個對話框，二維碼可在應用程式內放大。
+版本 0.6.1 · [GitHub](https://github.com/laraveladmin-cn/dsh-files-workbench) · [Gitee](https://gitee.com/zsping1989/dsh-files-workbench)。README 的「支持專案」一節有作者收款碼；檔案頁標題列的 ♥ 在 DSH 內開啟同一個對話框，二維碼可在應用程式內放大；對話框底部的「外掛詳情 ›」會跳到 DSH 外掛管理裡本外掛的頁面，方便隨時啟用/停用或設定。

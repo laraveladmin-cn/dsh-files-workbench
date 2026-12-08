@@ -16,6 +16,7 @@
     "tree.unpin": "取消固定",
     "support.open": "关于与支持",
     "support.title": "关于与支持",
+    "support.about": "DeepSeek Harness 右侧栏插件：工作区文件工作台",
     "support.close": "关闭",
     "support.qq": "交流 QQ 群",
     "support.qqHint": "有问题、建议，或者只是想聊聊 DSH 插件？欢迎加入 QQ 群 {group}。",
@@ -28,6 +29,7 @@
     "support.project": "项目信息",
     "support.version": "版本",
     "support.repo": "开源仓库",
+    "support.details": "插件详情",
     "support.openOriginal": "打开原图"
   }
 }

@@ -5,7 +5,7 @@
 <!--LANG_SWITCH-->
 [简体中文](../../README.md) · [繁體中文](zh-Hant.md) · [English](en.md) · [العربية](ar.md) · [Deutsch](de.md) · [Español](es.md) · [Français](fr.md) · [हिन्दी](hi.md) · [Bahasa Indonesia](id.md) · [Italiano](it.md) · [日本語](ja.md) · [한국어](ko.md) · **Nederlands** · [Polski](pl.md) · [Português](pt.md) · [Русский](ru.md) · [ไทย](th.md) · [Türkçe](tr.md) · [Tiếng Việt](vi.md)
 
-`dsh-files-workbench` · v0.5.1 · DSH `>= 0.2.2-rc.5` · MIT
+`dsh-files-workbench` · v0.6.1 · DSH `>= 0.2.2-rc.5` · MIT
 
 ## Welk probleem het oplost
 
@@ -17,7 +17,7 @@ Deze plug-in vult die leemte zonder iets te vervangen:
 - **Vastgezet bij openen**: zodra het tabblad van de boom verschijnt, licht de pin op en splitst de rechterzijbalk in twee panelen — boom links, voorbeeld rechts. De pin-status wordt per sessie onthouden.
 - **Native voorbeeld**: de inhoud van bestanden wordt weergegeven door de eigen voorbeeldtypen van DSH (Markdown, syntaxiskleuring, afbeeldingen, pdf, Office …). De plug-in leest nooit een bestand, converteert niets en vraagt geen schrijfrechten.
 - **Ter plekke vervangen**: elk paneel houdt precies één voorbeeldtabblad; klikken op een ander bestand vervangt de inhoud, zodat tabbladen zich niet opstapelen en de boom blijft staan.
-- **Over en ondersteuning**: ♥ opent een ingebouwd dialoogvenster met de QQ-groep **391528810**, de donatie-QR-codes van de auteur, de plug-inversie en de repositories op GitHub / Gitee; een klik op een QR-code vergroot hem binnen DSH in plaats van een browser te openen.
+- **Over en ondersteuning**: ♥ opent een ingebouwd dialoogvenster dat aangeeft bij welke plug-in het hoort, met de QQ-groep **391528810**, de donatie-QR-codes van de auteur, de plug-inversie en de repositories op GitHub / Gitee; **Plug-in details ›** onderaan opent de pagina van deze plug-in in het paneel **Plugins** van DSH om hem in te schakelen, uit te schakelen of te configureren, en een klik op een QR-code vergroot hem binnen DSH in plaats van een browser te openen.
 - **19 interfacetalen**, geen buildstap, geen extra afhankelijkheden — gewoon JavaScript.
 
 ## Schermafbeeldingen

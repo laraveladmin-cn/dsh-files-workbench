@@ -5,7 +5,7 @@
 <!--LANG_SWITCH-->
 **简体中文** · [繁體中文](docs/readme/zh-Hant.md) · [English](docs/readme/en.md) · [العربية](docs/readme/ar.md) · [Deutsch](docs/readme/de.md) · [Español](docs/readme/es.md) · [Français](docs/readme/fr.md) · [हिन्दी](docs/readme/hi.md) · [Bahasa Indonesia](docs/readme/id.md) · [Italiano](docs/readme/it.md) · [日本語](docs/readme/ja.md) · [한국어](docs/readme/ko.md) · [Nederlands](docs/readme/nl.md) · [Polski](docs/readme/pl.md) · [Português](docs/readme/pt.md) · [Русский](docs/readme/ru.md) · [ไทย](docs/readme/th.md) · [Türkçe](docs/readme/tr.md) · [Tiếng Việt](docs/readme/vi.md)
 
-`dsh-files-workbench` · v0.5.1 · DSH `>= 0.2.2-rc.5` · MIT
+`dsh-files-workbench` · v0.6.1 · DSH `>= 0.2.2-rc.5` · MIT
 
 ## 它解决什么
 
@@ -17,7 +17,7 @@
 - **打开即固定**：文件树标签一出现就自动点亮图钉，并把右侧栏拆成两栏——左边树、右边预览；图钉状态按会话记忆。
 - **原生预览**：文件内容交给 DSH 自己的预览类型渲染（Markdown、代码高亮、图片、PDF、Office……），插件不读取文件、不转换内容、没有任何写入权限。
 - **原位替换**：同一栏里始终只有一个预览标签，再点另一个文件就地下换内容，不会堆出一串标签，树保持不动。
-- **关于与支持**：♥ 打开内置对话框——QQ 群 **391528810**、作者收款码、插件版本与 GitHub / Gitee 仓库；点二维码会在 DSH 内放大，不跳浏览器。
+- **关于与支持**：♥ 打开内置对话框——插件说明（工作区文件工作台）、QQ 群 **391528810**、作者收款码、插件版本与 GitHub / Gitee 仓库；底部 **插件详情 ›** 直达 DSH 插件管理页，方便启用/停用/配置；点二维码会在 DSH 内放大，不跳浏览器。
 - **19 种界面语言**：文案随 DSH 语言实时切换；**无构建、无额外依赖**，纯 JavaScript。
 
 ## 截图

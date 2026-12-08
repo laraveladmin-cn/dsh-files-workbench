@@ -11,7 +11,7 @@
 - **열면 즉시 고정**: 트리 탭이 보이는 순간 핀이 켜지고 사이드바가 분할됩니다(왼쪽 트리, 오른쪽 미리보기). 핀 상태는 세션별로 기억됩니다.
 - **기본 미리보기**: Markdown 렌더링, 구문 강조, 이미지 / PDF / Office는 모두 호스트 자체 미리보기 유형으로 처리됩니다. 플러그인은 파일을 읽거나 변환하지 않습니다.
 - **제자리 교체**: 한 칸에는 미리보기 탭이 하나뿐입니다. 파일을 바꾸면 내용이 제자리에서 교체되고 탭이 쌓이거나 트리가 움직이지 않습니다.
-- **소개 및 지원**: ♥는 QQ 그룹, Alipay / WeChat Pay 후원 QR 코드, 플러그인 버전, GitHub / Gitee 저장소를 보여주는 대화상자를 엽니다. QR 코드는 브라우저 대신 DSH 안에서 확대됩니다.
+- **소개 및 지원**: ♥는 어떤 플러그인에 속한 것인지(워크스페이스 파일 워크벤치) 알려주는 대화상자를 열며, QQ 그룹, Alipay / WeChat Pay 후원 QR 코드, 플러그인 버전, GitHub / Gitee 저장소를 함께 표시합니다. 하단의 **플러그인 정보 ›** 버튼을 누르면 DSH 플러그인 관리 페이지에서 이 플러그인의 페이지가 열리며, 여기서 활성화/비활성화/설정을 할 수 있습니다. QR 코드는 브라우저 대신 DSH 안에서 확대됩니다.
 - **19개 인터페이스 언어**: DSH 언어 설정을 따르며 아랍어처럼 오른쪽에서 왼쪽으로 쓰는 언어도 지원합니다. 빌드 없음, 추가 의존성 없음.
 
 ## 사용법
@@ -39,4 +39,4 @@ QQ 그룹: **391528810** — 스캔해서 참여하세요.
 
 [![LaravelAdmin QQ 그룹 QR 코드](https://cdn.jsdelivr.net/gh/laraveladmin-cn/dsh-stay-awake@main/docs/images/qq-group.png)](https://cdn.jsdelivr.net/gh/laraveladmin-cn/dsh-stay-awake@main/docs/images/qq-group.png)
 
-버전 0.5.1 · [GitHub](https://github.com/laraveladmin-cn/dsh-files-workbench) · [Gitee](https://gitee.com/zsping1989/dsh-files-workbench). README의 '프로젝트 후원' 섹션에도 작성자 후원 QR 코드가 있습니다. 파일 페이지 헤더의 ♥는 같은 대화상자를 DSH 안에서 열며 QR 코드는 그 안에서 확대됩니다.
+버전 0.6.1 · [GitHub](https://github.com/laraveladmin-cn/dsh-files-workbench) · [Gitee](https://gitee.com/zsping1989/dsh-files-workbench). README의 '프로젝트 후원' 섹션에도 작성자 후원 QR 코드가 있습니다. 파일 페이지 헤더의 ♥는 같은 대화상자를 DSH 안에서 열며 QR 코드는 그 안에서 확대됩니다. 대화상자 하단의 '플러그인 정보 ›' 버튼을 누르면 DSH 플러그인 관리 페이지에서 이 플러그인의 페이지가 열리며, 여기서 활성화/비활성화/설정을 할 수 있습니다.

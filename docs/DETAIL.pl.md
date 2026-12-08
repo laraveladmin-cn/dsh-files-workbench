@@ -11,7 +11,7 @@
 - **Przypięte przy otwarciu**: gdy pojawi się karta drzewa, pinezka zapala się, a pasek boczny dzieli się (drzewo po lewej, podgląd po prawej); stan pinezki jest zapamiętywany dla sesji.
 - **Natywny podgląd**: renderowanie Markdown, kolorowanie składni, obrazy / PDF / Office korzystają z własnych typów podglądu hosta; wtyczka nigdy nie czyta ani nie konwertuje zawartości plików.
 - **Podmiana w miejscu**: każdy panel ma jedną kartę podglądu, więc zmiana pliku podmienia zawartość bez gromadzenia kart i przesuwania drzewa.
-- **O wtyczce i wsparcie**: ♥ otwiera okno z grupą QQ, kodami QR na darowizny Alipay / WeChat Pay, wersją wtyczki i repozytoriami GitHub / Gitee; kody QR powiększają się w DSH zamiast otwierać przeglądarkę.
+- **O wtyczce i wsparcie**: ♥ otwiera okno, które informuje, do której wtyczki należy, wraz z grupą QQ, kodami QR na darowizny Alipay / WeChat Pay, wersją wtyczki i repozytoriami GitHub / Gitee; **Szczegóły wtyczki ›** na dole otwiera stronę tej wtyczki w panelu **Plugins** DSH, gdzie można ją włączyć, wyłączyć lub skonfigurować; kody QR powiększają się w DSH zamiast otwierać przeglądarkę.
 - **19 języków interfejsu**, zgodnie z językiem DSH, w tym arabski od prawej do lewej; bez etapu budowania i bez dodatkowych zależności.
 
 ## Użycie
@@ -39,4 +39,4 @@ Grupa QQ: **391528810** — zeskanuj, aby dołączyć.
 
 [![Kod QR grupy QQ LaravelAdmin](https://cdn.jsdelivr.net/gh/laraveladmin-cn/dsh-stay-awake@main/docs/images/qq-group.png)](https://cdn.jsdelivr.net/gh/laraveladmin-cn/dsh-stay-awake@main/docs/images/qq-group.png)
 
-Wersja 0.5.1 · [GitHub](https://github.com/laraveladmin-cn/dsh-files-workbench) · [Gitee](https://gitee.com/zsping1989/dsh-files-workbench). Sekcja „Wesprzyj projekt” w README zawiera kody na darowizny autora; ♥ w nagłówku plików otwiera to samo okno w DSH, gdzie kody QR można powiększyć na miejscu.
+Wersja 0.6.1 · [GitHub](https://github.com/laraveladmin-cn/dsh-files-workbench) · [Gitee](https://gitee.com/zsping1989/dsh-files-workbench). Sekcja „Wesprzyj projekt” w README zawiera kody na darowizny autora; ♥ w nagłówku plików otwiera to samo okno w DSH, gdzie kody QR można powiększyć na miejscu. Przycisk **Szczegóły wtyczki ›** w oknie prowadzi do strony tej wtyczki w panelu **Plugins** DSH, gdzie można ją włączyć, wyłączyć lub skonfigurować.

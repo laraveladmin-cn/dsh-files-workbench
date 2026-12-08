@@ -5,7 +5,7 @@
 <!--LANG_SWITCH-->
 [简体中文](../../README.md) · [繁體中文](zh-Hant.md) · [English](en.md) · [العربية](ar.md) · **Deutsch** · [Español](es.md) · [Français](fr.md) · [हिन्दी](hi.md) · [Bahasa Indonesia](id.md) · [Italiano](it.md) · [日本語](ja.md) · [한국어](ko.md) · [Nederlands](nl.md) · [Polski](pl.md) · [Português](pt.md) · [Русский](ru.md) · [ไทย](th.md) · [Türkçe](tr.md) · [Tiếng Việt](vi.md)
 
-`dsh-files-workbench` · v0.5.1 · DSH `>= 0.2.2-rc.5` · MIT
+`dsh-files-workbench` · v0.6.1 · DSH `>= 0.2.2-rc.5` · MIT
 
 ## Was es löst
 
@@ -17,7 +17,7 @@ Dieses Plugin schließt diese Lücke, ohne etwas zu ersetzen:
 - **Beim Öffnen angeheftet**: Sobald der Baum-Tab erscheint, leuchtet die Anheftung auf und die rechte Seitenleiste teilt sich in zwei Bereiche – Baum links, Vorschau rechts. Der Anheftungsstatus wird pro Sitzung gemerkt.
 - **Native Vorschau**: Dateiinhalte werden von den Vorschautypen von DSH selbst gerendert (Markdown, Syntaxhervorhebung, Bilder, PDF, Office …). Das Plugin liest keine Datei, konvertiert keine Inhalte und verlangt keine Schreibrechte.
 - **Ersetzen an Ort und Stelle**: Jeder Bereich behält genau einen Vorschau-Tab; ein Klick auf eine andere Datei tauscht dessen Inhalt, sodass sich keine Tabs stapeln und der Baum stehen bleibt.
-- **Info & Unterstützung**: ♥ öffnet einen integrierten Dialog mit der QQ-Gruppe **391528810**, den Spenden-QR-Codes des Autors, der Plugin-Version und den Repositories GitHub / Gitee; ein Klick auf einen QR-Code vergrößert ihn in DSH, statt einen Browser zu öffnen.
+- **Info & Unterstützung**: ♥ öffnet einen integrierten Dialog, der angibt, zu welchem Plugin er gehört („Workbench für Arbeitsbereichsdateien“), mit der QQ-Gruppe **391528810**, den Spenden-QR-Codes des Autors, der Plugin-Version und den Repositories GitHub / Gitee; **Plugin-Details ›** unten öffnet die Seite dieses Plugins in der Plugin-Verwaltung von DSH, wo es aktiviert, deaktiviert oder konfiguriert werden kann; ein Klick auf einen QR-Code vergrößert ihn in DSH, statt einen Browser zu öffnen.
 - **19 Oberflächensprachen**, kein Build-Schritt, keine zusätzlichen Abhängigkeiten – reines JavaScript.
 
 ## Screenshots

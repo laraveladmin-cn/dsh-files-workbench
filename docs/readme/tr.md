@@ -5,7 +5,7 @@
 <!--LANG_SWITCH-->
 [简体中文](../../README.md) · [繁體中文](zh-Hant.md) · [English](en.md) · [العربية](ar.md) · [Deutsch](de.md) · [Español](es.md) · [Français](fr.md) · [हिन्दी](hi.md) · [Bahasa Indonesia](id.md) · [Italiano](it.md) · [日本語](ja.md) · [한국어](ko.md) · [Nederlands](nl.md) · [Polski](pl.md) · [Português](pt.md) · [Русский](ru.md) · [ไทย](th.md) · **Türkçe** · [Tiếng Việt](vi.md)
 
-`dsh-files-workbench` · v0.5.1 · DSH `>= 0.2.2-rc.5` · MIT
+`dsh-files-workbench` · v0.6.1 · DSH `>= 0.2.2-rc.5` · MIT
 
 ## Hangi sorunu çözer
 
@@ -17,7 +17,7 @@ Bu eklenti, hiçbir şeyin yerini almadan bu boşluğu doldurur:
 - **Açılışta sabit**: ağaç sekmesi göründüğü anda sabitleme iğnesi yanar ve sağ kenar çubuğu iki bölmeye ayrılır — solda ağaç, sağda önizleme. Sabitleme durumu oturum başına hatırlanır.
 - **Yerleşik önizleme**: dosya içeriği DSH'nin kendi önizleme türleriyle oluşturulur (Markdown, söz dizimi vurgulama, görseller, PDF, Office…). Eklenti hiçbir dosyayı okumaz, içeriği dönüştürmez ve yazma izni istemez.
 - **Yerinde değiştirme**: her bölme tam olarak bir önizleme sekmesi tutar; başka bir dosyaya tıklamak içeriğini değiştirir, böylece sekmeler birikmez ve ağaç yerinde kalır.
-- **Hakkında ve destek**: ♥, QQ grubunu **391528810**, yazarın bağış QR kodlarını, eklenti sürümünü ve GitHub / Gitee depolarını içeren yerleşik bir iletişim kutusu açar; bir QR koda tıklandığında tarayıcı açılmak yerine DSH içinde büyütülür.
+- **Hakkında ve destek**: ♥, hangi eklentiye ait olduğunu belirten yerleşik bir iletişim kutusu açar; kutuda QQ grubu **391528810**, yazarın bağış QR kodları, eklenti sürümü ve GitHub / Gitee depoları yer alır; alttaki **Eklenti ayrıntıları ›** bağlantısı bu eklentinin sayfasını DSH'nin **Plugins** panelinde açar; buradan etkinleştirebilir, devre dışı bırakabilir veya yapılandırabilirsiniz; bir QR koda tıklandığında tarayıcı açılmak yerine DSH içinde büyütülür.
 - **19 arayüz dili**, derleme adımı yok, ek bağımlılık yok — saf JavaScript.
 
 ## Ekran görüntüleri

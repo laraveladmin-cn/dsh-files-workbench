@@ -16,6 +16,7 @@
     "tree.unpin": "Désépingler",
     "support.open": "À propos & soutien",
     "support.title": "À propos & soutien",
+    "support.about": "Extension de barre latérale droite de DeepSeek Harness : Fichiers de l'espace de travail",
     "support.close": "Fermer",
     "support.qq": "Discuter sur QQ",
     "support.qqHint": "Des questions, des idées, ou simplement envie de parler des plugins DSH ? Rejoignez le groupe QQ {group}.",
@@ -28,6 +29,7 @@
     "support.project": "Projet",
     "support.version": "Version",
     "support.repo": "Code source",
+    "support.details": "Détails de l'extension",
     "support.openOriginal": "Ouvrir l'original"
   }
 }

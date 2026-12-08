@@ -16,6 +16,7 @@
     "tree.unpin": "Unpin",
     "support.open": "About & support",
     "support.title": "About & support",
+    "support.about": "A DeepSeek Harness right-sidebar plugin: Workspace files workbench",
     "support.close": "Close",
     "support.qq": "Chat on QQ",
     "support.qqHint": "Questions, ideas, or just want to talk DSH plugins? Join the QQ group {group}.",
@@ -28,6 +29,7 @@
     "support.project": "Project",
     "support.version": "Version",
     "support.repo": "Source code",
+    "support.details": "Plugin details",
     "support.openOriginal": "Open original"
   }
 }

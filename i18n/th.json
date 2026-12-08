@@ -16,6 +16,7 @@
     "tree.unpin": "ยกเลิกการปักหมุด",
     "support.open": "เกี่ยวกับและสนับสนุน",
     "support.title": "เกี่ยวกับและสนับสนุน",
+    "support.about": "ปลั๊กอินแถบข้างขวาของ DeepSeek Harness: ไฟล์เวิร์กสเปซ",
     "support.close": "ปิด",
     "support.qq": "แชทบน QQ",
     "support.qqHint": "มีคำถาม มีไอเดีย หรือแค่อยากพูดคุยเรื่องปลั๊กอิน DSH? เข้าร่วมกลุ่ม QQ {group}",
@@ -28,6 +29,7 @@
     "support.project": "โครงการ",
     "support.version": "เวอร์ชัน",
     "support.repo": "ซอร์สโค้ด",
+    "support.details": "รายละเอียดปลั๊กอิน",
     "support.openOriginal": "เปิดต้นฉบับ"
   }
 }

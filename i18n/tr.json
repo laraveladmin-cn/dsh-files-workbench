@@ -16,6 +16,7 @@
     "tree.unpin": "Sabitlemeyi kaldır",
     "support.open": "Hakkında ve destek",
     "support.title": "Hakkında ve destek",
+    "support.about": "DeepSeek Harness sağ kenar çubuğu eklentisi: Çalışma alanı dosyaları",
     "support.close": "Kapat",
     "support.qq": "QQ'da sohbet et",
     "support.qqHint": "Sorularınız, fikirleriniz mi var ya da sadece DSH eklentileri hakkında sohbet etmek mi istiyorsunuz? {group} QQ grubuna katılın.",
@@ -28,6 +29,7 @@
     "support.project": "Proje",
     "support.version": "Sürüm",
     "support.repo": "Kaynak kodu",
+    "support.details": "Eklenti ayrıntıları",
     "support.openOriginal": "Orijinali aç"
   }
 }
