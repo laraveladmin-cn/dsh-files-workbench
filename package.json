@@ -1,6 +1,6 @@
 {
   "name": "dsh-files-workbench",
-  "version": "0.6.1",
+  "version": "0.6.2",
   "description": "DSH 右侧栏「工作区文件」标签页：打开即自动点亮图钉并分栏，点击文件用 DSH 原生预览打开（按文件类型高亮/渲染），再次点击原位替换；内置「关于与支持」对话框（插件说明、版本、仓库与插件详情入口）；支持 19 种界面语言。",
   "type": "module",
   "license": "MIT",

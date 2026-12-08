@@ -54,7 +54,15 @@ test('language switcher is generated in every README and detail page', () => {
     }
     const detail = read(join(ROOT, 'docs', `DETAIL.${locale}.md`))
     assert.ok(detail.startsWith('<!--LANG_SWITCH-->\n'), `DETAIL ${locale} must start with the switcher comment on its own line`)
-    switcherLine(detail)
+    const detailSwitcher = switcherLine(detail)
+    // The plugin-manager's Markdown renderer drops relative destinations, so a
+    // detail-page switcher must point at absolute pages or it renders as text.
+    const detailLinks = [...detailSwitcher.matchAll(/\[([^\]]+)\]\(([^)]+)\)/g)]
+    assert.equal(detailLinks.length, LOCALES.length - 1, `DETAIL ${locale} switcher must link every other language`)
+    for (const [, , href] of detailLinks) {
+      assert.match(href, /^https?:\/\//, `DETAIL ${locale} switcher link "${href}" must be absolute (relative links are not clickable in DSH's plugin detail page)`)
+      assert.ok(href.includes(`DETAIL.`), `DETAIL ${locale} switcher link "${href}" must point at a DETAIL page`)
+    }
   }
 })
 

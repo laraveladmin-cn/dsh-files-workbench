@@ -46,10 +46,19 @@ const LOCALES = [
   ['vi', 'Tiếng Việt'],
 ]
 
+/**
+ * Canonical repository page of a file. Detail pages are rendered inside DSH's
+ * plugin manager, whose Markdown renderer drops relative destinations (the
+ * primitives' sanitizer only lets absolute URLs become links), so the switcher
+ * there has to point at a real, absolute page. GitHub renders the file like any
+ * other Markdown document; the repo's Gitee mirror is linked from the footer.
+ */
+const REPO_BLOB = 'https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main'
+
 const HREF = {
   root: locale => `docs/readme/${locale}.md`,
   readme: locale => (locale === 'zh' ? '../../README.md' : `${locale}.md`),
-  detail: locale => `DETAIL.${locale}.md`,
+  detail: locale => `${REPO_BLOB}/docs/DETAIL.${locale}.md`,
 }
 
 function switcher(current, kind) {

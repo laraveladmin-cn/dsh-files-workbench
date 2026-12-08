@@ -12,7 +12,7 @@
 
 1. **测试全绿才能提交**：`npm test`（`node --test test/*.test.mjs`）+ `npm run check:i18n` + `npm run check:docs`。失败先修。
 2. **i18n 只改源文件**：改 `i18n/<locale>.json`，然后 `node scripts/build-i18n.mjs`；不要手改 `client.js` 里 `// i18n:begin` 与 `// i18n:end` 之间的内容。新增文案键时**19 份词典必须同时补齐**，`--check` 会校验键集合。
-3. **README/详情页链接自动生成**：新增语言时加 `docs/readme/<locale>.md`、`docs/DETAIL.<locale>.md`、`i18n/<locale>.json`、`locale/<locale>.json`，在 `scripts/build-lang-switch.mjs` 的 `LOCALES` 加一行，再跑 `node scripts/build-lang-switch.mjs`；不要手写语言切换行。`<!--LANG_SWITCH-->` 注释必须独占一行、链接在下一行——Markdown 会把以 `<!--` 开头的行整体当 HTML 块，同一行的链接不会解析。
+3. **README/详情页链接自动生成**：新增语言时加 `docs/readme/<locale>.md`、`docs/DETAIL.<locale>.md`、`i18n/<locale>.json`、`locale/<locale>.json`，在 `scripts/build-lang-switch.mjs` 的 `LOCALES` 加一行，再跑 `node scripts/build-lang-switch.mjs`；不要手写语言切换行。`<!--LANG_SWITCH-->` 注释必须独占一行、链接在下一行——Markdown 会把以 `<!--` 开头的行整体当 HTML 块，同一行的链接不会解析。插件详情页（`docs/DETAIL.*.md`）由宿主的 Markdown 渲染器绘制，**会丢弃相对链接**，所以脚本给 DETAIL 生成的是 GitHub 绝对地址；README / `docs/readme/*.md` 才用相对链接，别把两者对调（`test/docs.test.mjs` 会校验）。
 4. **版本按 semver**：修 bug → patch，新功能 → minor，破坏性 → major；同时写 `CHANGELOG.md` 新节并更新 `package.json` version。
 5. **只用宿主公开 API**：右侧栏用 `ctx.sidebarRight` / `ctx.sidebarRightTabs`；树用 `renderFactorySlot('sidebar.files.navigator', …)`；**点文件用 `ctx.sidebarRight.openResource` 交给宿主原生预览渲染**（插件不读取文件内容、不自绘预览，也不需要 `remote.workspaceFiles`）。「关于与支持」里的「插件详情」用 `ctx.inject(['pluginNavigation'])` 调插件管理的 `openBundle('dsh-files-workbench')`——服务由 `@deepseek-ai/dsh-client-ui-plugin-manager` 通过 `reflect.provide` 暴露，只能运行时获取，不要直接操作插件管理页 DOM。不替换宿主 UI、不读其它插件 DOM、不碰文件写入权限。
 6. **文档索引同步**：新增/修改需求相关文档后，更新 [`docs/README.md`](docs/README.md) 的表格与状态。
@@ -24,7 +24,7 @@
 
 - 静态：`node --check client.js`；`npm test`。
 - 端到端：用 dsh CLI 在 `/tmp` 建隔离 profile（`DSH_HOME=/tmp/dsh-home-test`，`dsh --profile testfw --from-default-profile web`），`dsh plugin --profile testfw add <本目录>`，`dsh testfw --port 63888` 起真实宿主；细节见 `docs/实现记录.md` §3.2。
-- 页面实测清单 M1–M12 与需求文档 AC-01…AC-30 的对照见 `docs/实现记录.md` §4。
+- 页面实测清单 M1–M13 与需求文档 AC-01…AC-31 的对照见 `docs/实现记录.md` §4。
 
 ## 目录速览
 
@@ -36,8 +36,8 @@ locale/*.json             # 插件管理页标题/描述
 scripts/build-i18n.mjs    # i18n → client.js
 scripts/build-lang-switch.mjs  # 语言切换行生成
 docs/README.md            # 文档索引（先读这里）
-docs/需求文档.md           # 需求与验收（v0.11，§0 为 0.5.x 行为约定 + 0.6.x 增补）
-docs/实现记录.md           # 实现映射与验证记录（v1.9）
+docs/需求文档.md           # 需求与验收（v0.12，§0 为 0.5.x 行为约定 + 0.6.x 增补）
+docs/实现记录.md           # 实现映射与验证记录（v1.10）
 docs/readme/*.md          # 译文 README（18 份）
 docs/DETAIL.*.md          # 插件详情页（19 份）
 docs/images/              # 截图

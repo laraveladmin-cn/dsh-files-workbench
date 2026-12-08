@@ -1,5 +1,16 @@
 # 变更记录 · Changelog
 
+## 0.6.2 — 2026-12-08
+
+### 修插件详情页的语言切换链接点了没反应
+
+- **原因**：插件详情页由 DSH 插件管理的 Markdown 渲染器绘制（`@deepseek-ai/dsh-client-ui-primitives` 的 `DetailDocument`）。它只把绝对 URL 变成链接：相对地址会被 `sanitizeUrl` 判为不安全而直接丢弃，`[English](DETAIL.en.md)` 于是只渲染成灰色文字，点不动。
+- **修法**：`scripts/build-lang-switch.mjs` 在生成 `docs/DETAIL.*.md` 的切换行时改用绝对地址，指向 GitHub 仓库里对应语言的详情页（`https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.<locale>.md`）。README / `docs/readme/*.md` 的切换行保持相对链接不变（它们只在 GitHub、Gitee 与 npm 上阅读，相对路径即可）。
+- **测试防回归**：`test/docs.test.mjs` 新增断言——每份 DETAIL 的切换行里，除当前语言外的每个链接都必须是 `http(s)://` 绝对地址。
+- **验证**：隔离宿主 + CDP 打开插件管理 → 本插件详情页，切换行 18 个链接全部渲染为 `<a>` 且 `href` 指向 GitHub；点击其中一个能交给宿主的 `openExternalLink`（不改变当前会话）。19 份详情页重新生成，`npm run check` 全绿。
+- 无功能代码变更（`client.js` 仅版本号），无新增文案键。
+
+
 ## 0.6.1 — 2026-12-08
 
 ### 修掉点击文件时文件树闪一下
