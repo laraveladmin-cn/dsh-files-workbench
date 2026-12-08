@@ -21,6 +21,20 @@
         }
 
         /**
+         * The preview pane this session remembers, but only while the host still
+         * draws it beside the tree. A reload restores the two-pane layout with
+         * ids that need not match the ones a previous run remembered, and a
+         * merged split leaves the remembered id pointing at nothing: both must
+         * read as "no preview pane" so adopt/split can run instead.
+         */
+        function rememberedPreviewPane(key) {
+          const preview = paneNodeOf(getSnapshot().previews[key]?.paneId)
+          if (preview === undefined) return undefined
+          const tree = treePaneNode()
+          return tree !== undefined && preview === tree ? undefined : preview
+        }
+
+        /**
          * The host persists the two-pane layout across reloads, so a reloaded
          * window can already show the preview pane while this map starts empty.
          * Splitting again is impossible then (the sidebar allows two panes), so
@@ -58,7 +72,12 @@
          */
         function ensurePreviewPane(key) {
           const known = getSnapshot().previews[key]
-          if (known !== undefined && known.paneId !== undefined) return known.paneId
+          if (known !== undefined && known.paneId !== undefined) {
+            if (rememberedPreviewPane(key) !== undefined) return known.paneId
+            /* The remembered pane is no longer drawn (a reload reused different
+             * ids, or the split was merged): forget it and adopt/split again. */
+            rememberPreview(key, {})
+          }
           const adopted = adoptPreviewPane(key)
           if (adopted !== undefined) return adopted
           const sidebar = ctx.sidebarRight
@@ -90,7 +109,7 @@
           const step = () => {
             previewRetries.delete(key)
             if (getSnapshot().pins[key] !== true) return
-            if (getSnapshot().previews[key]?.paneId !== undefined) return
+            if (rememberedPreviewPane(key) !== undefined) return
             if (ensurePreviewPane(key) !== undefined) return
             attempt += 1
             if (attempt > 12) return
@@ -159,7 +178,7 @@
           for (let attempt = 0; attempt < 2; attempt += 1) {
             const known = getSnapshot().previews[key] ?? {}
             const alive = openTabIds(sidebar)
-            const paneId = known.paneId ?? ensurePreviewPane(key)
+            const paneId = rememberedPreviewPane(key) !== undefined ? known.paneId : ensurePreviewPane(key)
             if (paneId === undefined) return
             /* The same file is already open in the preview pane: bring that tab
              * forward (tabbed mode) instead of stacking a duplicate. */
@@ -215,6 +234,13 @@
           const sidebar = ctx.sidebarRight
           rememberSplitRatio(key)
           let known = getSnapshot().previews[key] ?? {}
+          /* A reloaded host may restore the two panes with ids other than the
+           * ones this session remembered: drop the dead pointer first, then let
+           * adopt (already drawn) or split (not drawn) take over. */
+          if (known.paneId !== undefined && rememberedPreviewPane(key) === undefined) {
+            rememberPreview(key, {})
+            known = {}
+          }
           /* A restored two-pane layout has the preview pane already drawn but
            * missing from this session's map: adopt it instead of trying to
            * split a third pane the sidebar does not allow. */
@@ -227,6 +253,7 @@
             if (existing !== undefined) {
               try { sidebar.focus(existing.tabId) } catch (_error) { /* gone */ }
               rememberPreview(key, rememberOpenedTab(key, known, alive, existing.tabId))
+              restoreSplitRatioLater(key)
               return true
             }
             const replaceTab = replaceTabFor(key, sidebar, undefined, forceTabs)
@@ -244,6 +271,7 @@
               rememberPreview(key, opened === undefined
                 ? { paneId: known.paneId, tabId: replaceTab, seedTabId: undefined, opened: Array.isArray(known.opened) ? known.opened : [] }
                 : rememberOpenedTab(key, { ...known, paneId: known.paneId }, alive, opened.tabId))
+              restoreSplitRatioLater(key)
               return true
             }
           }

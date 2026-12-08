@@ -51,4 +51,4 @@
 
 [![คิวอาร์โค้ดกลุ่ม QQ LaravelAdmin](https://cdn.jsdelivr.net/gh/laraveladmin-cn/dsh-stay-awake@main/docs/images/qq-group.png)](https://cdn.jsdelivr.net/gh/laraveladmin-cn/dsh-stay-awake@main/docs/images/qq-group.png)
 
-เวอร์ชัน 0.8.4 · [GitHub](https://github.com/laraveladmin-cn/dsh-files-workbench) · [Gitee](https://gitee.com/zsping1989/dsh-files-workbench) ส่วน “สนับสนุนโครงการ” ใน README มีรหัสบริจาคของผู้เขียน; **เกี่ยวกับและสนับสนุน** ในเมนูของไอคอนบนแถบชื่อเรื่องของหน้าไฟล์เปิดกล่องโต้ตอบเดียวกันภายใน DSH ซึ่งคิวอาร์โค้ดสามารถขยายได้ในตำแหน่งเดิม **รายละเอียดปลั๊กอิน ›** ในกล่องโต้ตอบจะเปิดหน้าของปลั๊กอินนี้ในแผง **Plugins** ของ DSH เพื่อให้เปิดใช้งาน ปิดใช้งาน หรือกำหนดค่าได้
+เวอร์ชัน 0.8.5 · [GitHub](https://github.com/laraveladmin-cn/dsh-files-workbench) · [Gitee](https://gitee.com/zsping1989/dsh-files-workbench) ส่วน “สนับสนุนโครงการ” ใน README มีรหัสบริจาคของผู้เขียน; **เกี่ยวกับและสนับสนุน** ในเมนูของไอคอนบนแถบชื่อเรื่องของหน้าไฟล์เปิดกล่องโต้ตอบเดียวกันภายใน DSH ซึ่งคิวอาร์โค้ดสามารถขยายได้ในตำแหน่งเดิม **รายละเอียดปลั๊กอิน ›** ในกล่องโต้ตอบจะเปิดหน้าของปลั๊กอินนี้ในแผง **Plugins** ของ DSH เพื่อให้เปิดใช้งาน ปิดใช้งาน หรือกำหนดค่าได้

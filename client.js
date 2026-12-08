@@ -556,7 +556,7 @@ window.__ModuleLoader__.load({
     /** The plugin's own preview tab type up to 0.3.x, retired in 0.4.0. */
     const LEGACY_PREVIEW_KIND = 'files-workbench-preview'
     const STORAGE_KEY = 'dsh-files-workbench.state.v1'
-    const PLUGIN_VERSION = '0.8.4'
+    const PLUGIN_VERSION = '0.8.5'
     /** The npm package name, also the id the Plugins panel knows the bundle by. */
     const PACKAGE_NAME = 'dsh-files-workbench'
     const CURRENT_KEY = 'current'
@@ -988,6 +988,20 @@ window.__ModuleLoader__.load({
         }
 
         /**
+         * The preview pane this session remembers, but only while the host still
+         * draws it beside the tree. A reload restores the two-pane layout with
+         * ids that need not match the ones a previous run remembered, and a
+         * merged split leaves the remembered id pointing at nothing: both must
+         * read as "no preview pane" so adopt/split can run instead.
+         */
+        function rememberedPreviewPane(key) {
+          const preview = paneNodeOf(getSnapshot().previews[key]?.paneId)
+          if (preview === undefined) return undefined
+          const tree = treePaneNode()
+          return tree !== undefined && preview === tree ? undefined : preview
+        }
+
+        /**
          * The host persists the two-pane layout across reloads, so a reloaded
          * window can already show the preview pane while this map starts empty.
          * Splitting again is impossible then (the sidebar allows two panes), so
@@ -1025,7 +1039,12 @@ window.__ModuleLoader__.load({
          */
         function ensurePreviewPane(key) {
           const known = getSnapshot().previews[key]
-          if (known !== undefined && known.paneId !== undefined) return known.paneId
+          if (known !== undefined && known.paneId !== undefined) {
+            if (rememberedPreviewPane(key) !== undefined) return known.paneId
+            /* The remembered pane is no longer drawn (a reload reused different
+             * ids, or the split was merged): forget it and adopt/split again. */
+            rememberPreview(key, {})
+          }
           const adopted = adoptPreviewPane(key)
           if (adopted !== undefined) return adopted
           const sidebar = ctx.sidebarRight
@@ -1057,7 +1076,7 @@ window.__ModuleLoader__.load({
           const step = () => {
             previewRetries.delete(key)
             if (getSnapshot().pins[key] !== true) return
-            if (getSnapshot().previews[key]?.paneId !== undefined) return
+            if (rememberedPreviewPane(key) !== undefined) return
             if (ensurePreviewPane(key) !== undefined) return
             attempt += 1
             if (attempt > 12) return
@@ -1126,7 +1145,7 @@ window.__ModuleLoader__.load({
           for (let attempt = 0; attempt < 2; attempt += 1) {
             const known = getSnapshot().previews[key] ?? {}
             const alive = openTabIds(sidebar)
-            const paneId = known.paneId ?? ensurePreviewPane(key)
+            const paneId = rememberedPreviewPane(key) !== undefined ? known.paneId : ensurePreviewPane(key)
             if (paneId === undefined) return
             /* The same file is already open in the preview pane: bring that tab
              * forward (tabbed mode) instead of stacking a duplicate. */
@@ -1182,6 +1201,13 @@ window.__ModuleLoader__.load({
           const sidebar = ctx.sidebarRight
           rememberSplitRatio(key)
           let known = getSnapshot().previews[key] ?? {}
+          /* A reloaded host may restore the two panes with ids other than the
+           * ones this session remembered: drop the dead pointer first, then let
+           * adopt (already drawn) or split (not drawn) take over. */
+          if (known.paneId !== undefined && rememberedPreviewPane(key) === undefined) {
+            rememberPreview(key, {})
+            known = {}
+          }
           /* A restored two-pane layout has the preview pane already drawn but
            * missing from this session's map: adopt it instead of trying to
            * split a third pane the sidebar does not allow. */
@@ -1194,6 +1220,7 @@ window.__ModuleLoader__.load({
             if (existing !== undefined) {
               try { sidebar.focus(existing.tabId) } catch (_error) { /* gone */ }
               rememberPreview(key, rememberOpenedTab(key, known, alive, existing.tabId))
+              restoreSplitRatioLater(key)
               return true
             }
             const replaceTab = replaceTabFor(key, sidebar, undefined, forceTabs)
@@ -1211,6 +1238,7 @@ window.__ModuleLoader__.load({
               rememberPreview(key, opened === undefined
                 ? { paneId: known.paneId, tabId: replaceTab, seedTabId: undefined, opened: Array.isArray(known.opened) ? known.opened : [] }
                 : rememberOpenedTab(key, { ...known, paneId: known.paneId }, alive, opened.tabId))
+              restoreSplitRatioLater(key)
               return true
             }
           }
@@ -1322,6 +1350,17 @@ window.__ModuleLoader__.load({
       return undefined
     }
 
+    /** The two-cell split that holds the tree pane, whatever the other cell is. */
+    function splitAroundTree(tree) {
+      if (tree === undefined) return undefined
+      for (const split of document.querySelectorAll('[data-dockkit-split]')) {
+        const cells = splitCells(split)
+        if (cells.length !== 2) continue
+        if (cells[0].contains(tree) || cells[1].contains(tree)) return { split, cells }
+      }
+      return undefined
+    }
+
     function clampRatio(value) {
       return Math.min(SPLIT_RATIO_MAX, Math.max(SPLIT_RATIO_MIN, value))
     }
@@ -1333,7 +1372,9 @@ window.__ModuleLoader__.load({
     function measureSplitRatio(key) {
       const tree = treePaneNode()
       const preview = paneNodeOf(getSnapshot().previews[key]?.paneId)
-      const pair = splitOfPair(tree, preview)
+      /* A reloaded host can restore the split with ids this session no longer
+       * knows: measuring the drawn two-cell split is still correct then. */
+      const pair = splitOfPair(tree, preview) ?? splitAroundTree(tree)
       if (pair === undefined) return undefined
       const widths = pair.cells.map(cell => cell.getBoundingClientRect().width)
       const total = widths[0] + widths[1]
@@ -1398,7 +1439,7 @@ window.__ModuleLoader__.load({
       if (getSnapshot().pins[key] !== true) return undefined
       const tree = treePaneNode()
       const preview = paneNodeOf(getSnapshot().previews[key]?.paneId)
-      const pair = splitOfPair(tree, preview)
+      const pair = splitOfPair(tree, preview) ?? splitAroundTree(tree)
       if (pair === undefined) return undefined
       const widths = pair.cells.map(cell => cell.getBoundingClientRect().width)
       const total = widths[0] + widths[1]
@@ -2137,6 +2178,59 @@ window.__ModuleLoader__.load({
             window.removeEventListener('resize', remember)
           }
         }, 'files-workbench: split width')
+
+        // A reload can restore the two panes with a remembered width before the
+        // plugin has seen a click: the saved pane ids may belong to an earlier
+        // run, and the host's own sizes are whatever the last layout carried.
+        // Adopt the drawn preview pane and replay the remembered share as soon
+        // as the sidebar has drawn the tree, without waiting for a file click.
+        ctx.effect(() => {
+          const sidebar = ctx.sidebarRight
+          let stopped = false
+          let attempts = 0
+          let queued = false
+          let timer = null
+          const frame = typeof requestAnimationFrame === 'function'
+            ? requestAnimationFrame
+            : (callback) => setTimeout(callback, 16)
+          const retry = () => {
+            if (stopped || attempts >= 80) return
+            attempts += 1
+            timer = setTimeout(sync, 100)
+          }
+          const sync = () => {
+            timer = null
+            if (stopped || queued) return
+            queued = true
+            frame(() => {
+              queued = false
+              if (stopped) return
+              try {
+                const key = sessionKey(sidebar.mounted.getSnapshot())
+                if (key === undefined || getSnapshot().pins[key] !== true) return
+                if (splitRatioOf(key) === undefined) return
+                if (treePaneNode() === undefined) return retry()
+                if (rememberedPreviewPane(key) !== undefined) {
+                  restoreSplitRatioLater(key)
+                  return
+                }
+                if (adoptPreviewPane(key) !== undefined) return
+                retry()
+              } catch (_error) {
+                retry()
+              }
+            })
+          }
+          const offMounted = sidebar.mounted.subscribe(() => { attempts = 0; sync() })
+          const offTabs = sidebar.openTabs.subscribe(sync)
+          timer = setTimeout(sync, 250)
+          return () => {
+            stopped = true
+            offMounted()
+            offTabs()
+            if (timer !== null) clearTimeout(timer)
+          }
+        }, 'files-workbench: restored split width')
 
         ctx.effect(() => installActionStyles(), 'files-workbench: header action styles')
 

@@ -113,6 +113,59 @@
           }
         }, 'files-workbench: split width')
 
+        // A reload can restore the two panes with a remembered width before the
+        // plugin has seen a click: the saved pane ids may belong to an earlier
+        // run, and the host's own sizes are whatever the last layout carried.
+        // Adopt the drawn preview pane and replay the remembered share as soon
+        // as the sidebar has drawn the tree, without waiting for a file click.
+        ctx.effect(() => {
+          const sidebar = ctx.sidebarRight
+          let stopped = false
+          let attempts = 0
+          let queued = false
+          let timer = null
+          const frame = typeof requestAnimationFrame === 'function'
+            ? requestAnimationFrame
+            : (callback) => setTimeout(callback, 16)
+          const retry = () => {
+            if (stopped || attempts >= 80) return
+            attempts += 1
+            timer = setTimeout(sync, 100)
+          }
+          const sync = () => {
+            timer = null
+            if (stopped || queued) return
+            queued = true
+            frame(() => {
+              queued = false
+              if (stopped) return
+              try {
+                const key = sessionKey(sidebar.mounted.getSnapshot())
+                if (key === undefined || getSnapshot().pins[key] !== true) return
+                if (splitRatioOf(key) === undefined) return
+                if (treePaneNode() === undefined) return retry()
+                if (rememberedPreviewPane(key) !== undefined) {
+                  restoreSplitRatioLater(key)
+                  return
+                }
+                if (adoptPreviewPane(key) !== undefined) return
+                retry()
+              } catch (_error) {
+                retry()
+              }
+            })
+          }
+          const offMounted = sidebar.mounted.subscribe(() => { attempts = 0; sync() })
+          const offTabs = sidebar.openTabs.subscribe(sync)
+          timer = setTimeout(sync, 250)
+          return () => {
+            stopped = true
+            offMounted()
+            offTabs()
+            if (timer !== null) clearTimeout(timer)
+          }
+        }, 'files-workbench: restored split width')
+
         ctx.effect(() => installActionStyles(), 'files-workbench: header action styles')
 
         // The plugin adds one entry to the official workspace-files page header;

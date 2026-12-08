@@ -51,4 +51,4 @@ QQ 그룹: **391528810** — 스캔해서 참여하세요.
 
 [![LaravelAdmin QQ 그룹 QR 코드](https://cdn.jsdelivr.net/gh/laraveladmin-cn/dsh-stay-awake@main/docs/images/qq-group.png)](https://cdn.jsdelivr.net/gh/laraveladmin-cn/dsh-stay-awake@main/docs/images/qq-group.png)
 
-버전 0.8.4 · [GitHub](https://github.com/laraveladmin-cn/dsh-files-workbench) · [Gitee](https://gitee.com/zsping1989/dsh-files-workbench). README의 '프로젝트 후원' 섹션에 작성자의 후원 QR 코드가 있습니다. 파일 헤더 아이콘 메뉴의 **소개 및 지원**에서 같은 대화상자를 열 수 있고 QR 코드는 그 자리에서 확대됩니다. 대화상자의 **플러그인 정보 ›**는 DSH 플러그인 관리에서 이 플러그인의 페이지를 열어 활성화/비활성화/설정을 할 수 있게 합니다.
+버전 0.8.5 · [GitHub](https://github.com/laraveladmin-cn/dsh-files-workbench) · [Gitee](https://gitee.com/zsping1989/dsh-files-workbench). README의 '프로젝트 후원' 섹션에 작성자의 후원 QR 코드가 있습니다. 파일 헤더 아이콘 메뉴의 **소개 및 지원**에서 같은 대화상자를 열 수 있고 QR 코드는 그 자리에서 확대됩니다. 대화상자의 **플러그인 정보 ›**는 DSH 플러그인 관리에서 이 플러그인의 페이지를 열어 활성화/비활성화/설정을 할 수 있게 합니다.

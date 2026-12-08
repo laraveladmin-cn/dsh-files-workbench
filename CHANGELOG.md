@@ -1,5 +1,14 @@
 # 变更记录 · Changelog
 
+## 0.8.5 — 2026-12-09
+
+### 修复：重启后分栏宽度回落成 50/50（宿主恢复的旧预览栏 id 未校验）
+
+- **原因**：桌面重启时宿主把右栏两栏布局持久化恢复（`dsh.sidebar-right.v1.<sessionId>`，尺寸可能就是上次的 50/50），但插件状态里记住的 `previews[<sessionId>].paneId` 是上一次运行遗留的 id。旧逻辑见到 `paneId` 已存在就直接信任：既不校验那一栏是否还画在 DOM 里，也不走 `adoptPreviewPane` / `restoreSplitRatioLater`。结果点击文件时 `openResource(..., { paneId })` 落到不存在的栏 → 抛错 → 再尝试 `split()`（已两栏）失败 → 回退宿主原生行为；宽度永远停在宿主持久化的 50/50。
+- **修复**：新增 `rememberedPreviewPane(key)`（`src/client/62-panel.js`）——只有宿主仍画出该栏、且该栏不是文件树栏时才认为记忆有效。`ensurePreviewPane` / `ensurePreviewPaneLater` / `routePreview` / `openInPreviewPane` 在采用或打开前先校验，失效时清掉旧指针再 adopt 或重新拆栏；每次打开文件与聚焦已开标签后都会重放记忆比例。`src/client/63-ratio.js` 新增 `splitAroundTree(tree)` 兜底：即使旧 pane id 失效，只要 DOM 里存在包含文件树的二格分栏，仍能测量与恢复宽度。
+- **启动即恢复**：`src/client/76-registration.js` 新增 `files-workbench: restored split width` 效果，订阅 `sidebarRight.mounted` / `openTabs`，侧栏一画出文件树就 adopt 已恢复的预览栏并重放 `ratios`（100ms 重试，最多 80 次），不需要等用户点击。
+- **验证**：隔离宿主 + headless Chrome CDP 复现桌面场景——拖到 27.6% → 把插件状态 `previews[*].paneId` 改成不存在的 `pane999`、宿主布局 `sizes` 改成 `[0.5, 0.5]` → 刷新：首个两栏采样帧就是 `0.276`（看不到 50/50），`previews` 自动纠正为真实 `pane4`，恢复期间合成拖动手势恰好 1 次，随后点击文件仍为 `0.276`，`problems: []`。`npm test` **25/25**、`npm run check` 全链通过。
+
 ## 0.8.4 — 2026-12-09
 
 ### 插件详情页补上「安装」与「平台」说明

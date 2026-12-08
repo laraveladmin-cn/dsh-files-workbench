@@ -150,3 +150,24 @@ test('a divider drag is remembered and restored when the split comes back', () =
   assert.doesNotMatch(client, /count === 0 \? 80 : 240/)
   assert.match(client, /function adoptPreviewPane[\s\S]*?restoreSplitRatioLater\(key\)/)
 })
+
+test('a restored layout with stale pane ids adopts the drawn pane and replays the width', () => {
+  // The host persists the two-pane layout across app restarts, but the pane ids
+  // a previous run remembered can be gone (a restart reuses other ids) and the
+  // host's own sizes may be 50/50. Both the dead-pointer check and the startup
+  // supervisor must recover without waiting for the next click.
+  assert.match(client, /function rememberedPreviewPane\(key\)/)
+  assert.match(client, /if \(preview === undefined\) return undefined/)
+  assert.match(client, /return tree !== undefined && preview === tree \? undefined : preview/)
+  assert.match(client, /function splitAroundTree\(tree\)/)
+  assert.match(client, /splitOfPair\(tree, preview\) \?\? splitAroundTree\(tree\)/)
+  assert.match(client, /function ensurePreviewPane[\s\S]*?rememberedPreviewPane\(key\) !== undefined\) return known\.paneId[\s\S]*?rememberPreview\(key, \{\}\)/)
+  assert.match(client, /function openInPreviewPane[\s\S]*?rememberPreview\(key, \{\}\)[\s\S]*?known = \{\}/)
+  assert.match(client, /rememberPreview\(key, rememberOpenedTab\(key, known, alive, existing\.tabId\)\)\s*\n\s*restoreSplitRatioLater\(key\)/)
+  // Startup supervisor: adopt the drawn preview pane and replay the width while
+  // the sidebar settles, retrying only while the tree is still missing.
+  assert.match(client, /'files-workbench: restored split width'/)
+  assert.match(client, /if \(rememberedPreviewPane\(key\) !== undefined\) \{[\s\S]*?restoreSplitRatioLater\(key\)/)
+  assert.match(client, /if \(adoptPreviewPane\(key\) !== undefined\) return/)
+  assert.match(client, /timer = setTimeout\(sync, 250\)/)
+})

@@ -69,6 +69,17 @@
       return undefined
     }
 
+    /** The two-cell split that holds the tree pane, whatever the other cell is. */
+    function splitAroundTree(tree) {
+      if (tree === undefined) return undefined
+      for (const split of document.querySelectorAll('[data-dockkit-split]')) {
+        const cells = splitCells(split)
+        if (cells.length !== 2) continue
+        if (cells[0].contains(tree) || cells[1].contains(tree)) return { split, cells }
+      }
+      return undefined
+    }
+
     function clampRatio(value) {
       return Math.min(SPLIT_RATIO_MAX, Math.max(SPLIT_RATIO_MIN, value))
     }
@@ -80,7 +91,9 @@
     function measureSplitRatio(key) {
       const tree = treePaneNode()
       const preview = paneNodeOf(getSnapshot().previews[key]?.paneId)
-      const pair = splitOfPair(tree, preview)
+      /* A reloaded host can restore the split with ids this session no longer
+       * knows: measuring the drawn two-cell split is still correct then. */
+      const pair = splitOfPair(tree, preview) ?? splitAroundTree(tree)
       if (pair === undefined) return undefined
       const widths = pair.cells.map(cell => cell.getBoundingClientRect().width)
       const total = widths[0] + widths[1]
@@ -145,7 +158,7 @@
       if (getSnapshot().pins[key] !== true) return undefined
       const tree = treePaneNode()
       const preview = paneNodeOf(getSnapshot().previews[key]?.paneId)
-      const pair = splitOfPair(tree, preview)
+      const pair = splitOfPair(tree, preview) ?? splitAroundTree(tree)
       if (pair === undefined) return undefined
       const widths = pair.cells.map(cell => cell.getBoundingClientRect().width)
       const total = widths[0] + widths[1]
