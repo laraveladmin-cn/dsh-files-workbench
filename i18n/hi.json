@@ -8,14 +8,6 @@
     "detail": "docs/DETAIL.hi.md"
   },
   "strings": {
-    "type.tree": "वर्कस्पेस फ़ाइलें",
-    "guide.tree.title": "पिन किया गया फ़ाइल ट्री",
-    "guide.tree.description": "पिन किया गया ट्री; क्लिक की गई फ़ाइलें DSH के मूल पूर्वावलोकन में खुलती हैं।",
-    "tree.refresh": "ट्री रीफ़्रेश करें",
-    "tree.pin": "ट्री पिन करें (पूर्वावलोकन दाईं ओर के पैन में खुलता है)",
-    "tree.unpin": "अनपिन करें",
-    "tree.toTabs": "टैब पूर्वावलोकन पर स्विच करें",
-    "tree.toReplace": "इन-प्लेस पूर्वावलोकन पर स्विच करें",
     "support.open": "परिचय और समर्थन",
     "support.title": "परिचय और समर्थन",
     "support.about": "DeepSeek Harness का दायाँ साइडबार प्लगइन: वर्कस्पेस फ़ाइलें",

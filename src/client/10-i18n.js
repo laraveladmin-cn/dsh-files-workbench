@@ -24,14 +24,6 @@
     /** Flat UI dictionaries, one per shipped locale. */
     const DICTS = {
       "zh": {
-        "type.tree": "工作区文件",
-        "guide.tree.title": "固定文件树",
-        "guide.tree.description": "固定的工作区目录树；点击文件在 DSH 原生预览中打开。",
-        "tree.refresh": "刷新目录",
-        "tree.pin": "固定文件树（预览在右侧分栏打开）",
-        "tree.unpin": "取消固定",
-        "tree.toTabs": "改为新标签预览",
-        "tree.toReplace": "改为原位预览",
         "support.open": "关于与支持",
         "support.title": "关于与支持",
         "support.about": "DeepSeek Harness 右侧栏插件：工作区文件工作台",
@@ -58,14 +50,6 @@
         "menu.modeReplace": "原位预览（同一标签内替换）"
       },
       "zh-Hant": {
-        "type.tree": "工作區檔案",
-        "guide.tree.title": "固定檔案樹",
-        "guide.tree.description": "固定的工作區目錄樹；點擊檔案會在 DSH 原生預覽中開啟。",
-        "tree.refresh": "重新整理目錄樹",
-        "tree.pin": "釘選目錄樹（預覽在右側窗格開啟）",
-        "tree.unpin": "取消釘選",
-        "tree.toTabs": "改為新分頁預覽",
-        "tree.toReplace": "改為原位預覽",
         "support.open": "關於與支援",
         "support.title": "關於與支援",
         "support.about": "DeepSeek Harness 右側欄外掛：工作區檔案工作台",
@@ -92,14 +76,6 @@
         "menu.modeReplace": "原位預覽（同一分頁內替換）"
       },
       "en": {
-        "type.tree": "Workspace files",
-        "guide.tree.title": "Pinned file tree",
-        "guide.tree.description": "A pinned tree; clicked files open in the built-in DSH preview.",
-        "tree.refresh": "Refresh tree",
-        "tree.pin": "Pin the tree (preview opens in a pane on the right)",
-        "tree.unpin": "Unpin",
-        "tree.toTabs": "Switch to tabbed preview",
-        "tree.toReplace": "Switch to in-place preview",
         "support.open": "About & support",
         "support.title": "About & support",
         "support.about": "A DeepSeek Harness right-sidebar plugin: Workspace files workbench",
@@ -126,14 +102,6 @@
         "menu.modeReplace": "In-place preview (replaces in this tab)"
       },
       "ar": {
-        "type.tree": "ملفات مساحة العمل",
-        "guide.tree.title": "شجرة ملفات مثبَّتة",
-        "guide.tree.description": "شجرة مثبتة؛ تُفتح الملفات التي تنقرها في معاينة DSH الأصلية.",
-        "tree.refresh": "تحديث الشجرة",
-        "tree.pin": "تثبيت الشجرة (تُفتح المعاينة في جزء على اليمين)",
-        "tree.unpin": "إلغاء التثبيت",
-        "tree.toTabs": "التبديل إلى معاينة بعلامات تبويب",
-        "tree.toReplace": "التبديل إلى المعاينة في المكان",
         "support.open": "حول الإضافة والدعم",
         "support.title": "حول الإضافة والدعم",
         "support.about": "إضافة الشريط الجانبي الأيمن في DeepSeek Harness: ملفات مساحة العمل",
@@ -160,14 +128,6 @@
         "menu.modeReplace": "معاينة في المكان (استبدال داخل التبويب)"
       },
       "de": {
-        "type.tree": "Arbeitsbereichsdateien",
-        "guide.tree.title": "Angehefteter Dateibaum",
-        "guide.tree.description": "Ein fixierter Baum; angeklickte Dateien öffnen in der DSH-Vorschau.",
-        "tree.refresh": "Baum aktualisieren",
-        "tree.pin": "Baum anheften (Vorschau öffnet sich im rechten Bereich)",
-        "tree.unpin": "Lösen",
-        "tree.toTabs": "Zur Tab-Vorschau wechseln",
-        "tree.toReplace": "Zur Inline-Vorschau wechseln",
         "support.open": "Info & Unterstützung",
         "support.title": "Info & Unterstützung",
         "support.about": "Ein DeepSeek-Harness-Plugin für die rechte Seitenleiste: Arbeitsbereichsdateien",
@@ -194,14 +154,6 @@
         "menu.modeReplace": "Inline-Vorschau (ersetzt in diesem Tab)"
       },
       "es": {
-        "type.tree": "Archivos del espacio de trabajo",
-        "guide.tree.title": "Árbol de archivos anclado",
-        "guide.tree.description": "Un árbol fijado; los archivos se abren en la vista previa nativa de DSH.",
-        "tree.refresh": "Actualizar árbol",
-        "tree.pin": "Anclar el árbol (la vista previa se abre en el panel derecho)",
-        "tree.unpin": "Desanclar",
-        "tree.toTabs": "Cambiar a vista previa en pestañas",
-        "tree.toReplace": "Cambiar a vista previa en el lugar",
         "support.open": "Acerca de & apoyo",
         "support.title": "Acerca de & apoyo",
         "support.about": "Complemento de la barra lateral derecha de DeepSeek Harness: Archivos del espacio de trabajo",
@@ -228,14 +180,6 @@
         "menu.modeReplace": "Vista previa en el lugar (reemplaza en esta pestaña)"
       },
       "fr": {
-        "type.tree": "Fichiers de l’espace de travail",
-        "guide.tree.title": "Arborescence de fichiers épinglée",
-        "guide.tree.description": "Une arborescence épinglée ; les fichiers s'ouvrent dans l'aperçu natif de DSH.",
-        "tree.refresh": "Actualiser l’arborescence",
-        "tree.pin": "Épingler l’arborescence (l’aperçu s’ouvre dans un volet à droite)",
-        "tree.unpin": "Désépingler",
-        "tree.toTabs": "Passer à l’aperçu par onglets",
-        "tree.toReplace": "Passer à l’aperçu sur place",
         "support.open": "À propos & soutien",
         "support.title": "À propos & soutien",
         "support.about": "Extension de barre latérale droite de DeepSeek Harness : Fichiers de l'espace de travail",
@@ -262,14 +206,6 @@
         "menu.modeReplace": "Aperçu sur place (remplace dans cet onglet)"
       },
       "hi": {
-        "type.tree": "वर्कस्पेस फ़ाइलें",
-        "guide.tree.title": "पिन किया गया फ़ाइल ट्री",
-        "guide.tree.description": "पिन किया गया ट्री; क्लिक की गई फ़ाइलें DSH के मूल पूर्वावलोकन में खुलती हैं।",
-        "tree.refresh": "ट्री रीफ़्रेश करें",
-        "tree.pin": "ट्री पिन करें (पूर्वावलोकन दाईं ओर के पैन में खुलता है)",
-        "tree.unpin": "अनपिन करें",
-        "tree.toTabs": "टैब पूर्वावलोकन पर स्विच करें",
-        "tree.toReplace": "इन-प्लेस पूर्वावलोकन पर स्विच करें",
         "support.open": "परिचय और समर्थन",
         "support.title": "परिचय और समर्थन",
         "support.about": "DeepSeek Harness का दायाँ साइडबार प्लगइन: वर्कस्पेस फ़ाइलें",
@@ -296,14 +232,6 @@
         "menu.modeReplace": "इन-प्लेस पूर्वावलोकन (इस टैब में बदलें)"
       },
       "id": {
-        "type.tree": "File ruang kerja",
-        "guide.tree.title": "Pohon file disematkan",
-        "guide.tree.description": "Pohon yang disematkan; file yang diklik dibuka di pratinjau asli DSH.",
-        "tree.refresh": "Segarkan pohon",
-        "tree.pin": "Sematkan pohon (pratinjau terbuka di panel kanan)",
-        "tree.unpin": "Lepas sematan",
-        "tree.toTabs": "Beralih ke pratinjau bertab",
-        "tree.toReplace": "Beralih ke pratinjau di tempat",
         "support.open": "Tentang & dukungan",
         "support.title": "Tentang & dukungan",
         "support.about": "Plugin bilah samping kanan DeepSeek Harness: File ruang kerja",
@@ -330,14 +258,6 @@
         "menu.modeReplace": "Pratinjau di tempat (mengganti di tab ini)"
       },
       "it": {
-        "type.tree": "File dell'area di lavoro",
-        "guide.tree.title": "Albero file fissato",
-        "guide.tree.description": "Albero fissato; i file cliccati si aprono nell'anteprima nativa di DSH.",
-        "tree.refresh": "Aggiorna albero",
-        "tree.pin": "Fissa l'albero (l'anteprima si apre in un riquadro a destra)",
-        "tree.unpin": "Rimuovi fissaggio",
-        "tree.toTabs": "Passa all’anteprima a schede",
-        "tree.toReplace": "Passa all’anteprima in sede",
         "support.open": "Informazioni e supporto",
         "support.title": "Informazioni e supporto",
         "support.about": "Plugin della barra laterale destra di DeepSeek Harness: File dell'area di lavoro",
@@ -364,14 +284,6 @@
         "menu.modeReplace": "Anteprima in sede (sostituisce in questa scheda)"
       },
       "ja": {
-        "type.tree": "ワークスペースのファイル",
-        "guide.tree.title": "固定ファイルツリー",
-        "guide.tree.description": "固定したディレクトリツリー。クリックしたファイルは DSH 標準のプレビューで開きます。",
-        "tree.refresh": "ツリーを更新",
-        "tree.pin": "ツリーをピン留め（プレビューは右ペインで開く）",
-        "tree.unpin": "ピン留めを解除",
-        "tree.toTabs": "タブ表示のプレビューに切り替え",
-        "tree.toReplace": "現在のタブでプレビューに切り替え",
         "support.open": "概要とサポート",
         "support.title": "概要とサポート",
         "support.about": "DeepSeek Harness の右サイドバープラグイン「ワークスペースのファイル」",
@@ -398,14 +310,6 @@
         "menu.modeReplace": "その場でプレビュー（同じタブ内で置き換え）"
       },
       "ko": {
-        "type.tree": "워크스페이스 파일",
-        "guide.tree.title": "고정 파일 트리",
-        "guide.tree.description": "고정된 디렉터리 트리입니다. 클릭한 파일은 DSH 기본 미리보기에서 열립니다.",
-        "tree.refresh": "트리 새로고침",
-        "tree.pin": "트리 고정(미리보기가 오른쪽 창에서 열림)",
-        "tree.unpin": "고정 해제",
-        "tree.toTabs": "탭 미리보기로 전환",
-        "tree.toReplace": "인플레이스 미리보기로 전환",
         "support.open": "소개 및 지원",
         "support.title": "소개 및 지원",
         "support.about": "DeepSeek Harness 오른쪽 사이드바 플러그인 '워크스페이스 파일'",
@@ -432,14 +336,6 @@
         "menu.modeReplace": "현재 탭에서 미리보기(같은 탭에서 바꾸기)"
       },
       "nl": {
-        "type.tree": "Werkruimtebestanden",
-        "guide.tree.title": "Vastgezette bestandsboom",
-        "guide.tree.description": "Een vastgezette boom; aangeklikte bestanden openen in de native DSH-preview.",
-        "tree.refresh": "Boom vernieuwen",
-        "tree.pin": "Boom vastzetten (voorbeeld opent in een paneel rechts)",
-        "tree.unpin": "Losmaken",
-        "tree.toTabs": "Overschakelen naar tabbladvoorbeeld",
-        "tree.toReplace": "Overschakelen naar in-place voorbeeld",
         "support.open": "Over en ondersteuning",
         "support.title": "Over en ondersteuning",
         "support.about": "Plug-in voor de rechterzijbalk van DeepSeek Harness: Werkruimtebestanden",
@@ -466,14 +362,6 @@
         "menu.modeReplace": "Inline-voorbeeld (vervangt in dit tabblad)"
       },
       "pl": {
-        "type.tree": "Pliki obszaru roboczego",
-        "guide.tree.title": "Przypięte drzewo plików",
-        "guide.tree.description": "Przypięte drzewo; kliknięte pliki otwierają się w natywnym podglądzie DSH.",
-        "tree.refresh": "Odśwież drzewo",
-        "tree.pin": "Przypnij drzewo (podgląd otwiera się w panelu po prawej)",
-        "tree.unpin": "Odepnij",
-        "tree.toTabs": "Przełącz na podgląd w kartach",
-        "tree.toReplace": "Przełącz na podgląd w miejscu",
         "support.open": "O wtyczce i wsparcie",
         "support.title": "O wtyczce i wsparcie",
         "support.about": "Wtyczka prawego panelu DeepSeek Harness: Pliki obszaru roboczego",
@@ -500,14 +388,6 @@
         "menu.modeReplace": "Podgląd w miejscu (zastępuje w tej karcie)"
       },
       "pt": {
-        "type.tree": "Arquivos do espaço de trabalho",
-        "guide.tree.title": "Árvore de arquivos fixada",
-        "guide.tree.description": "Árvore fixada; os ficheiros abertos abrem na pré-visualização nativa do DSH.",
-        "tree.refresh": "Atualizar árvore",
-        "tree.pin": "Fixar a árvore (a visualização abre em um painel à direita)",
-        "tree.unpin": "Desafixar",
-        "tree.toTabs": "Mudar para prévia em abas",
-        "tree.toReplace": "Mudar para prévia no local",
         "support.open": "Sobre & apoio",
         "support.title": "Sobre & apoio",
         "support.about": "Plugin da barra lateral direita do DeepSeek Harness: Arquivos do espaço de trabalho",
@@ -534,14 +414,6 @@
         "menu.modeReplace": "Prévia no lugar (substitui nesta aba)"
       },
       "ru": {
-        "type.tree": "Файлы рабочей области",
-        "guide.tree.title": "Закреплённое дерево файлов",
-        "guide.tree.description": "Закреплённое дерево; файлы открываются во встроенном просмотре DSH.",
-        "tree.refresh": "Обновить дерево",
-        "tree.pin": "Закрепить дерево (просмотр откроется в панели справа)",
-        "tree.unpin": "Открепить",
-        "tree.toTabs": "Переключить на предпросмотр во вкладках",
-        "tree.toReplace": "Переключить на предпросмотр на месте",
         "support.open": "О плагине и поддержке",
         "support.title": "О плагине и поддержке",
         "support.about": "Плагин правой панели DeepSeek Harness «Файлы рабочей области»",
@@ -568,14 +440,6 @@
         "menu.modeReplace": "Просмотр на месте (замена в этой вкладке)"
       },
       "th": {
-        "type.tree": "ไฟล์พื้นที่ทำงาน",
-        "guide.tree.title": "แผนผังไฟล์แบบปักหมุด",
-        "guide.tree.description": "ทรีที่ปักหมุดไว้ ไฟล์ที่คลิกจะเปิดในตัวอย่างดั้งเดิมของ DSH",
-        "tree.refresh": "รีเฟรชแผนผัง",
-        "tree.pin": "ปักหมุดแผนผัง (ตัวอย่างจะเปิดในบานหน้าต่างด้านขวา)",
-        "tree.unpin": "ยกเลิกการปักหมุด",
-        "tree.toTabs": "สลับเป็นตัวอย่างแบบแท็บ",
-        "tree.toReplace": "สลับเป็นตัวอย่างในตำแหน่ง",
         "support.open": "เกี่ยวกับและสนับสนุน",
         "support.title": "เกี่ยวกับและสนับสนุน",
         "support.about": "ปลั๊กอินแถบข้างขวาของ DeepSeek Harness: ไฟล์เวิร์กสเปซ",
@@ -602,14 +466,6 @@
         "menu.modeReplace": "ตัวอย่างในตำแหน่งเดิม (แทนที่ในแท็บนี้)"
       },
       "tr": {
-        "type.tree": "Çalışma alanı dosyaları",
-        "guide.tree.title": "Sabitlenmiş dosya ağacı",
-        "guide.tree.description": "Sabitlenmiş ağaç; tıklanan dosyalar yerleşik DSH önizlemesinde açılır.",
-        "tree.refresh": "Ağacı yenile",
-        "tree.pin": "Ağacı sabitle (önizleme sağdaki bölmede açılır)",
-        "tree.unpin": "Sabitlemeyi kaldır",
-        "tree.toTabs": "Sekmeli önizlemeye geç",
-        "tree.toReplace": "Yerinde önizlemeye geç",
         "support.open": "Hakkında ve destek",
         "support.title": "Hakkında ve destek",
         "support.about": "DeepSeek Harness sağ kenar çubuğu eklentisi: Çalışma alanı dosyaları",
@@ -636,14 +492,6 @@
         "menu.modeReplace": "Yerinde önizleme (bu sekmede değiştirir)"
       },
       "vi": {
-        "type.tree": "Tệp không gian làm việc",
-        "guide.tree.title": "Cây tệp đã ghim",
-        "guide.tree.description": "Cây thư mục được ghim; tệp được nhấp sẽ mở trong bản xem trước gốc của DSH.",
-        "tree.refresh": "Làm mới cây",
-        "tree.pin": "Ghim cây (bản xem trước mở ở khung bên phải)",
-        "tree.unpin": "Bỏ ghim",
-        "tree.toTabs": "Chuyển sang xem trước dạng thẻ",
-        "tree.toReplace": "Chuyển sang xem trước tại chỗ",
         "support.open": "Giới thiệu & ủng hộ",
         "support.title": "Giới thiệu & ủng hộ",
         "support.about": "Plugin thanh bên phải DeepSeek Harness: Tệp không gian làm việc",

@@ -8,14 +8,6 @@
     "detail": "docs/DETAIL.nl.md"
   },
   "strings": {
-    "type.tree": "Werkruimtebestanden",
-    "guide.tree.title": "Vastgezette bestandsboom",
-    "guide.tree.description": "Een vastgezette boom; aangeklikte bestanden openen in de native DSH-preview.",
-    "tree.refresh": "Boom vernieuwen",
-    "tree.pin": "Boom vastzetten (voorbeeld opent in een paneel rechts)",
-    "tree.unpin": "Losmaken",
-    "tree.toTabs": "Overschakelen naar tabbladvoorbeeld",
-    "tree.toReplace": "Overschakelen naar in-place voorbeeld",
     "support.open": "Over en ondersteuning",
     "support.title": "Over en ondersteuning",
     "support.about": "Plug-in voor de rechterzijbalk van DeepSeek Harness: Werkruimtebestanden",

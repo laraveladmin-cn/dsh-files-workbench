@@ -13,7 +13,11 @@
 - **捐赠二维码按原图比例显示（修复）**：支付宝（640×960）与微信（640×663）、QQ 群（480×757）三张图并非正方形，此前统一塞进 132×132 的方块，`object-fit: contain` 导致左右出现空白边。改为按原图比例 hug（`width/height: auto` + `max-width: 180` / `max-height: 240`），三种二维码实测渲染比例与原始比例误差 < 0.02，对话框内不再有空白边。
 - **测试**：`node --test` **22 项**全绿；`npm run check`（含组装新鲜度、i18n、docs）通过。
 - **验证**：隔离宿主 + CDP 27 项断言全绿（菜单四项与勾选、fresh 开页自动两栏、**重载后点击被 adopt 进宿主恢复的预览栏**、预览栏被关掉后重新拆栏、固定↔未固定后的点击路由、两种预览模式与 ⌘/Ctrl 强制新标签、定位按钮、支持对话框与二维码比例、Esc 关闭、菜单点选项不关闭），`PROBLEMS []`（无 exception/console error）。
-- **文档**：AGENTS.md 与实现记录 v1.15（§16）同步；19 语言 README/详情页与插件管理页描述待按四项菜单统一后随发布提交。
+- **文档与翻译**：19 语言 README 译文与 19 份插件详情页按 v0.8.2 四项菜单整篇重写；插件管理页描述（`locale/*.json`）同步为「单入口图标 + 四项菜单 / 重载 adopt」措辞；主 README、`docs/readme/en.md`、`DETAIL.zh/en.md` 全量更新，`docs/需求文档.md` 升至 v0.19（AC-37…AC-41），`docs/实现记录.md` 记到 §18。
+- **截图**：`docs/images/window.{zh,en}.png`（单入口图标 + 打开的菜单 + 固定树 + 两个原生预览标签）、`support.*.png`（关于与支持对话框）、`zoom.*.png`（二维码应用内放大）全部重拍，删除不再引用的临时截图。
+- **i18n 清理**：删除 8 个 0.4–0.7 遗留键（`type.tree`、`guide.tree.title/description`、`tree.refresh/pin/unpin/toTabs/toReplace`），19 语言统一为 **24 键**；`languages`/`support.*` 等现行键不变。
+- **发布准备**：`package.json` 补齐 `description`（英文长描述）、`keywords`、`repository/homepage/bugs`、`files`（保留 `client.js`、`i18n`、`locale`、`icon.svg`、`market`、`docs`、`!docs/readme`）、`publishConfig`（`access: public`、npmjs 源）；新增 `assets/icon-180.png`（awesome 条目要求的 GitHub 托管位图）、`market/index.json`（format 1，由 `scripts/build-index.mjs` 生成，支持 `--check`/`--timestamp`/`--purge-only`）、`market/awesome-dsh-plugin-entry.yml`；新增 `scripts/npm-login.py`、`scripts/publish-npm.py`（PTY 处理 npm 网页 2FA）；新增 `docs/RELEASING.md`（发布检查清单）与 `docs/PROMOTION.md`（推广文案与渠道）；CI 增加 `build-client --check` 与 `build-index --check`；`npm run check` 串入 `check:index`。
+- **测试**：`node --test` **23 项**全绿（新增「运行期文件清单」「组装新鲜度」等守护），`npm run check` 全链通过。
 
 ## 0.8.1 — 2026-12-08
 

@@ -8,14 +8,6 @@
     "detail": "docs/DETAIL.tr.md"
   },
   "strings": {
-    "type.tree": "Çalışma alanı dosyaları",
-    "guide.tree.title": "Sabitlenmiş dosya ağacı",
-    "guide.tree.description": "Sabitlenmiş ağaç; tıklanan dosyalar yerleşik DSH önizlemesinde açılır.",
-    "tree.refresh": "Ağacı yenile",
-    "tree.pin": "Ağacı sabitle (önizleme sağdaki bölmede açılır)",
-    "tree.unpin": "Sabitlemeyi kaldır",
-    "tree.toTabs": "Sekmeli önizlemeye geç",
-    "tree.toReplace": "Yerinde önizlemeye geç",
     "support.open": "Hakkında ve destek",
     "support.title": "Hakkında ve destek",
     "support.about": "DeepSeek Harness sağ kenar çubuğu eklentisi: Çalışma alanı dosyaları",

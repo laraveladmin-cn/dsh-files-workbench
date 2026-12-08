@@ -8,14 +8,6 @@
     "detail": "docs/DETAIL.de.md"
   },
   "strings": {
-    "type.tree": "Arbeitsbereichsdateien",
-    "guide.tree.title": "Angehefteter Dateibaum",
-    "guide.tree.description": "Ein fixierter Baum; angeklickte Dateien öffnen in der DSH-Vorschau.",
-    "tree.refresh": "Baum aktualisieren",
-    "tree.pin": "Baum anheften (Vorschau öffnet sich im rechten Bereich)",
-    "tree.unpin": "Lösen",
-    "tree.toTabs": "Zur Tab-Vorschau wechseln",
-    "tree.toReplace": "Zur Inline-Vorschau wechseln",
     "support.open": "Info & Unterstützung",
     "support.title": "Info & Unterstützung",
     "support.about": "Ein DeepSeek-Harness-Plugin für die rechte Seitenleiste: Arbeitsbereichsdateien",

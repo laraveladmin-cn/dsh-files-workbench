@@ -8,14 +8,6 @@
     "detail": "docs/DETAIL.it.md"
   },
   "strings": {
-    "type.tree": "File dell'area di lavoro",
-    "guide.tree.title": "Albero file fissato",
-    "guide.tree.description": "Albero fissato; i file cliccati si aprono nell'anteprima nativa di DSH.",
-    "tree.refresh": "Aggiorna albero",
-    "tree.pin": "Fissa l'albero (l'anteprima si apre in un riquadro a destra)",
-    "tree.unpin": "Rimuovi fissaggio",
-    "tree.toTabs": "Passa all’anteprima a schede",
-    "tree.toReplace": "Passa all’anteprima in sede",
     "support.open": "Informazioni e supporto",
     "support.title": "Informazioni e supporto",
     "support.about": "Plugin della barra laterale destra di DeepSeek Harness: File dell'area di lavoro",

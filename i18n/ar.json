@@ -9,14 +9,6 @@
     "detail": "docs/DETAIL.ar.md"
   },
   "strings": {
-    "type.tree": "ملفات مساحة العمل",
-    "guide.tree.title": "شجرة ملفات مثبَّتة",
-    "guide.tree.description": "شجرة مثبتة؛ تُفتح الملفات التي تنقرها في معاينة DSH الأصلية.",
-    "tree.refresh": "تحديث الشجرة",
-    "tree.pin": "تثبيت الشجرة (تُفتح المعاينة في جزء على اليمين)",
-    "tree.unpin": "إلغاء التثبيت",
-    "tree.toTabs": "التبديل إلى معاينة بعلامات تبويب",
-    "tree.toReplace": "التبديل إلى المعاينة في المكان",
     "support.open": "حول الإضافة والدعم",
     "support.title": "حول الإضافة والدعم",
     "support.about": "إضافة الشريط الجانبي الأيمن في DeepSeek Harness: ملفات مساحة العمل",

@@ -8,14 +8,6 @@
     "detail": "docs/DETAIL.ko.md"
   },
   "strings": {
-    "type.tree": "워크스페이스 파일",
-    "guide.tree.title": "고정 파일 트리",
-    "guide.tree.description": "고정된 디렉터리 트리입니다. 클릭한 파일은 DSH 기본 미리보기에서 열립니다.",
-    "tree.refresh": "트리 새로고침",
-    "tree.pin": "트리 고정(미리보기가 오른쪽 창에서 열림)",
-    "tree.unpin": "고정 해제",
-    "tree.toTabs": "탭 미리보기로 전환",
-    "tree.toReplace": "인플레이스 미리보기로 전환",
     "support.open": "소개 및 지원",
     "support.title": "소개 및 지원",
     "support.about": "DeepSeek Harness 오른쪽 사이드바 플러그인 '워크스페이스 파일'",

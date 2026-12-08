@@ -1,6 +1,6 @@
 # Atelier de fichiers de l’espace de travail · dsh-files-workbench
 
-**Il ne redessine pas la page « Fichiers » de DeepSeek Harness : il ajoute une seule icône dans l’en-tête de cette page — son menu contient épingler/désépingler, dons & soutien et le mode d’aperçu. Ouvrir l’arborescence l’épingle et divise automatiquement la barre latérale droite ; un clic sur un fichier le confie à l’aperçu natif de DSH — par défaut, chaque fichier s’ouvre dans un nouvel onglet, comme dans un éditeur, et un clic permet de revenir au remplacement sur place. L’arborescence ne bouge jamais et le rendu Markdown, la coloration syntaxique, les images, les PDF et les aperçus Office restent natifs.**
+**Il ne redessine pas la page « Fichiers » de DeepSeek Harness : il ajoute une seule icône dans l’en-tête de cette page. Son menu contient quatre éléments : Épingler, Nouvel onglet par fichier, Aperçu sur place et À propos & soutien (les deux lignes d’aperçu n’apparaissent que lorsque l’arborescence est épinglée). Ouvrir l’arborescence l’épingle et divise automatiquement la barre latérale droite ; un clic sur un fichier le confie à l’aperçu natif de DSH — par défaut, chaque fichier s’ouvre dans un nouvel onglet, comme dans un éditeur, avec un clic pour revenir au remplacement sur place. L’arborescence ne bouge jamais et le rendu Markdown, la coloration syntaxique, les images, les PDF et les aperçus Office restent natifs.**
 
 <!--LANG_SWITCH-->
 [简体中文](../../README.md) · [繁體中文](zh-Hant.md) · [English](en.md) · [العربية](ar.md) · [Deutsch](de.md) · [Español](es.md) · **Français** · [हिन्दी](hi.md) · [Bahasa Indonesia](id.md) · [Italiano](it.md) · [日本語](ja.md) · [한국어](ko.md) · [Nederlands](nl.md) · [Polski](pl.md) · [Português](pt.md) · [Русский](ru.md) · [ไทย](th.md) · [Türkçe](tr.md) · [Tiếng Việt](vi.md)
@@ -13,20 +13,21 @@ Sur la page Fichiers native de DSH, l’arborescence laisse sa place à l’aper
 
 Ce plugin comble ce manque sans rien remplacer :
 
-- **Page native, enrichie** : chemin, actualiser, recherche et menu VS Code restent exactement à leur place ; la seule addition est une **icône d’arborescence de l’espace de travail** à droite de cet en-tête. Elle ouvre un petit menu à trois options : épingler/désépingler (la coche indique l’état courant), **dons & soutien**, et une ligne de mode d’aperçu qui bascule entre Nouvel onglet par fichier et Aperçu sur place (cette ligne n’a de sens que lorsque l’arborescence est épinglée).
-- **Épinglée à l’ouverture** : dès que l’onglet de l’arborescence apparaît, l’épingle s’allume et la barre latérale droite se divise en deux volets — arborescence à gauche, aperçu à droite. L’état de l’épingle est mémorisé par session.
+- **Page native, enrichie** : chemin, actualiser, recherche et menu VS Code restent exactement à leur place ; la seule addition est une **icône d’arborescence de l’espace de travail** à droite de cet en-tête. Elle ouvre un menu à quatre entrées : **Épingler** (avec l’état « Épinglé / Non épinglé » à droite), **Nouvel onglet par fichier**, **Aperçu sur place** (les deux entrées d’aperçu affichent une coche pour le mode courant et n’apparaissent que lorsque l’arborescence est épinglée), un séparateur, et **À propos & soutien**. Choisir une entrée laisse le menu ouvert, pour enchaîner plusieurs réglages.
+- **Épinglée à l’ouverture** : dès que l’onglet de l’arborescence apparaît, l’épingle s’allume et la barre latérale droite se divise en deux volets — arborescence à gauche, aperçu à droite. L’état de l’épingle est mémorisé par session, et un désépinglage manuel n’est pas réactivé silencieusement.
 - **Aperçu natif** : le contenu des fichiers est rendu par les types d’aperçu de DSH lui-même (Markdown, coloration syntaxique, images, PDF, Office…). Le plugin ne lit jamais un fichier, ne convertit aucun contenu et ne demande aucun droit d’écriture.
 - **Nouvel onglet par défaut, comme dans un éditeur** : chaque clic sur un fichier ouvre un nouvel onglet dans le volet d’aperçu et conserve les précédents ; cliquer sur un fichier déjà ouvert ne fait que focaliser son onglet. La page par défaut fournie par l’hôte lors de la division n’est reprise que par le premier aperçu.
-- **Remplacement sur place à la demande** : cliquer sur la ligne du mode d’aperçu dans le menu de l’icône et basculer sur **Aperçu sur place** pour retrouver l’ancien comportement — un seul onglet d’aperçu par volet, et cliquer sur un autre fichier échange son contenu. Dans ce mode, **⌘/Ctrl-clic** ouvre toujours un nouvel onglet. Le mode est mémorisé par session et survit aux redémarrages.
+- **Remplacement sur place à la demande** : choisir **Aperçu sur place** dans le menu de l’icône pour retrouver l’ancien comportement — un seul onglet d’aperçu par volet, et cliquer sur un autre fichier échange son contenu. Dans ce mode, **⌘/Ctrl-clic** ouvre toujours un nouvel onglet. Le mode est mémorisé par session et survit aux redémarrages.
+- **Toujours efficace après un rechargement** : après un rafraîchissement de la page ou un redémarrage de DSH, l’hôte restaure la disposition à deux volets tandis que la mémoire du plugin est vide. Avant d’ouvrir un fichier, le plugin adopte le volet d’aperçu déjà dessiné par l’hôte (lecture de la structure de la page uniquement, jamais du stockage de disposition de l’hôte), pour que les clics arrivent toujours dans ce volet ; si les volets ont été fusionnés, le clic suivant les resépare.
 - **Révélation en un clic** : lorsque l’arborescence est épinglée, l’en-tête de l’aperçu gagne un bouton réticule. Un clic déploie l’arborescence épinglée jusqu’à ce fichier, la fait défiler jusqu’à le rendre visible et met toute la ligne en surbrillance. Les dossiers repliés s’ouvrent niveau par niveau, la surbrillance suit lorsqu’un autre fichier est affiché dans l’aperçu, et le désépinglage masque le bouton.
-- **Dons & soutien** : le deuxième élément du menu de l’icône ouvre une boîte de dialogue intégrée qui indique le plugin auquel elle se rapporte (« Atelier de fichiers de l’espace de travail »), avec le groupe QQ **391528810**, les QR codes de don de l’auteur, la version du plugin et les dépôts GitHub / Gitee ; **Détails de l'extension ›** en bas ouvre la page de ce plugin dans la gestion des plugins de DSH, où il peut être activé, désactivé ou configuré ; cliquer sur un QR code l’agrandit dans DSH au lieu d’ouvrir un navigateur.
-- **19 langues d’interface**, aucune étape de compilation, aucune dépendance supplémentaire — JavaScript pur.
+- **À propos & soutien** : le dernier élément du menu de l’icône ouvre une boîte de dialogue intégrée qui indique le plugin auquel elle se rapporte (« Atelier de fichiers de l’espace de travail »), avec le groupe QQ **391528810**, les QR codes de don de l’auteur, la version du plugin et les dépôts GitHub / Gitee ; **Détails de l'extension ›** en bas ouvre la page de ce plugin dans la gestion des plugins de DSH, où il peut être activé, désactivé ou configuré ; cliquer sur un QR code l’agrandit dans DSH au lieu d’ouvrir un navigateur.
+- **19 langues d’interface** : les textes suivent la langue de DSH en direct. L’artefact publié est un unique `client.js` — aucune étape de compilation, aucune dépendance d’exécution supplémentaire, JavaScript pur.
 
 ## Captures d’écran
 
-![Encadrés rouges : l’en-tête de la page Fichiers native reçoit une seule icône d’arborescence de l’espace de travail dont le menu contient épingler, dons & soutien et le mode d’aperçu ; le volet droit est l’aperçu natif de DSH](../images/window.en.png)
+![Encadrés rouges : l’en-tête de la page Fichiers native reçoit une seule icône d’arborescence de l’espace de travail dont le menu contient Épingler, Nouvel onglet par fichier, Aperçu sur place et À propos & soutien ; le volet droit est l’aperçu natif de DSH](../images/window.en.png)
 
-> Légende : ① l’unique icône d’arborescence de l’espace de travail ajoutée à l’en-tête de la page native et son menu (épingler / dons & soutien / mode d’aperçu) ; ② la page « Fichiers » native, épinglée à l’ouverture ; ③ l’aperçu natif de DeepSeek Harness — un onglet par fichier par défaut, commutable en remplacement sur place.
+> Légende : ① l’unique icône d’arborescence de l’espace de travail ajoutée à l’en-tête de la page native et son menu (Épingler · Épinglé / Nouvel onglet par fichier / Aperçu sur place / À propos & soutien) ; ② la page « Fichiers » native, épinglée à l’ouverture ; ③ l’aperçu natif de DeepSeek Harness — un onglet par fichier par défaut, commutable en remplacement sur place.
 
 | À propos & soutien | QR code agrandi dans l’application |
 | --- | --- |
@@ -36,11 +37,11 @@ Ce plugin comble ce manque sans rien remplacer :
 
 | ① Ouvrir la barre latérale droite | ② Choisir « Fichiers de l’espace de travail » |
 | --- | --- |
-| ![Cliquer sur l’icône « Ouvrir la barre latérale droite » en haut à droite de la session](../images/open.en.png) | ![Choisir la carte « Fichiers de l’espace de travail » sur la page « Démarrer » ; l’arborescence s’épingle d’elle-même et divise la barre latérale](../images/guide.en.png) |
+| ![Cliquer sur l’icône « Ouvrir la barre latérale droite » en haut à droite de la session](../images/open.en.png) | ![Choisir la carte native « Fichiers de l’espace de travail » sur la page « Démarrer » ; l’arborescence s’épingle d’elle-même et divise la barre latérale](../images/guide.en.png) |
 
 ## Installation
 
-- **Boutique de plugins** : rechercher `dsh-files-workbench`, l’installer et l’activer (utiliser l’installation locale ci-dessous si la boutique ne le référence pas encore).
+- **Boutique de plugins / npm** : rechercher `dsh-files-workbench` dans la boutique de plugins DSH, ou exécuter `dsh plugin --profile <profile> add dsh-files-workbench` pour n’importe quel profil, puis l’activer.
 - **Répertoire local** : DSH **Plugins** → **Ajouter un plugin** → choisir ce répertoire du dépôt ; ou laisser l’agent exécuter `plugin_manager` `install_bundle` avec le chemin absolu de ce répertoire.
 - **Redémarrer DSH** (macOS `Cmd+Q`, puis rouvrir) ou recharger la page (`Cmd+R`) pour que le nouveau bundle client soit chargé.
 
@@ -48,13 +49,13 @@ Désinstallation : retirer le plugin de la liste **Plugins**, ou `plugin_manager
 
 ## Utilisation
 
-1. Ouvrir la barre latérale droite, cliquer sur **+** en haut, puis sur la carte **Arborescence de fichiers épinglée** de la page de guide.
+1. Ouvrir la barre latérale droite, cliquer sur **+** en haut, puis sur la carte native **Fichiers de l’espace de travail** de la page de guide (le plugin n’ajoute aucune carte propre ; il ne fait qu’enrichir cette page native).
 2. L’arborescence s’ouvre, son épingle s’allume automatiquement et la barre latérale droite se divise en deux volets (si deux volets existent déjà ou s’il n’y a pas de place, les règles de placement de l’hôte s’appliquent et l’épingle reste active).
 3. Cliquer sur un fichier de l’arborescence → l’aperçu natif s’ouvre dans l’autre volet (par défaut dans un nouvel onglet d’aperçu).
-4. Cliquer sur un autre fichier → un nouvel onglet s’ouvre et tous les onglets précédents restent ; cliquer sur un fichier déjà ouvert ne fait que le focaliser. Pour revenir à « un seul onglet avec remplacement sur place », ouvrir le menu de l’**icône d’arborescence de l’espace de travail** et cliquer sur la ligne du mode d’aperçu pour basculer sur **Aperçu sur place** (dans ce mode, ⌘/Ctrl-clic ouvre toujours un nouvel onglet).
+4. Cliquer sur un autre fichier → un nouvel onglet s’ouvre et tous les onglets précédents restent ; cliquer sur un fichier déjà ouvert ne fait que le focaliser. Pour revenir à « un seul onglet avec remplacement sur place », ouvrir le menu de l’**icône d’arborescence de l’espace de travail** et choisir **Aperçu sur place** (les deux entrées affichent le mode courant par une coche ; dans ce mode, ⌘/Ctrl-clic ouvre toujours un nouvel onglet). Choisir **Nouvel onglet par fichier** pour revenir en arrière.
 5. Lorsque l’arborescence est épinglée, l’en-tête de l’aperçu affiche un bouton réticule : un clic déploie l’arborescence jusqu’au fichier en cours d’aperçu, la fait défiler jusqu’à le rendre visible et met toute la ligne en surbrillance (les dossiers repliés s’ouvrent niveau par niveau).
-6. Envie de retrouver le comportement de l’hôte ? Décocher **Épingler l’arborescence** dans le menu ; le cocher à nouveau pour réépingler.
-7. Retour, don ou QR codes : **dons & soutien**, le deuxième élément du menu.
+6. Envie de retrouver le comportement de l’hôte ? Choisir **Épingler** dans le menu (il affiche « Épinglé » à droite) pour désépingler ; le choisir à nouveau pour réépingler.
+7. Retour, don ou QR codes : **À propos & soutien**, le dernier élément du menu.
 
 ## Rapport à la page « Fichiers » native
 
@@ -64,10 +65,11 @@ Désinstallation : retirer le plugin de la liste **Plugins**, ou `plugin_manager
 
 ## Fonctionnement (pour les contributeurs)
 
-- Un unique bouton d’entrée est injecté dans l’en-tête de la page Fichiers native via `ctx.slots.inject('sidebar.right.tab.files.actions', …)` — ce slot est déclaré par le paquet files natif dans `FilesBody` et fournit l’`absolutePath` par session. Le bouton ouvre un menu que le plugin dessine lui-même (`role="menu"` + `menuitemcheckbox`).
-- L’état de l’épingle vit uniquement dans `localStorage` (par session) ; par défaut elle n’est pas épinglée, et les lignes du menu exposent leur état via `aria-checked`.
+- Un unique bouton d’entrée est injecté dans l’en-tête de la page Fichiers native via `ctx.slots.inject('sidebar.right.tab.files.actions', …)` — ce slot est déclaré par le paquet files natif dans `FilesBody` et fournit l’`absolutePath` par session. Le bouton ouvre un menu que le plugin dessine lui-même (`role="menu"` + `menuitemcheckbox` / `menuitem`).
+- L’état de l’épingle vit uniquement dans `localStorage` (par session) ; ouvrir la page Fichiers épingle automatiquement une fois, un désépinglage manuel n’est pas réactivé, et la ligne **Épingler** expose son état via `aria-checked` ainsi que le libellé « Épinglé / Non épinglé ».
 - Lorsque l’arborescence est épinglée, le plugin intercepte les clics sur les lignes de fichiers de la page Fichiers native en phase de capture (les lignes de répertoire, l’état non épinglé et tous les autres clics ne sont pas touchés), résout l’adresse `dsh-resource://file/session/<sid>/<path>` et appelle directement `ctx.sidebarRight.openResource(address, { paneId, revealIfOpened: false })` dans le volet d’aperçu, afin que le volet de l’arborescence ne clignote jamais. Quand un clic n’est pas intercepté (par exemple lorsque l’hôte ouvre un fichier par programmation), le plugin bascule sur la voie d’observation : il retrouve l’onglet de l’hôte dans l’instantané `ctx.sidebarRight.openTabs`, le rouvre avec `openResource(..., { replaceTab })` dans le volet épinglé et ferme la copie de l’hôte dans un `setTimeout` — modifier la disposition dans la même notification fait planter la surface.
-- Mode d’aperçu : `localStorage` stocke `modes[sessionId]` par session (la valeur par défaut `tabs` n’est jamais écrite). En mode `tabs`, le plugin mémorise les onglets d’aperçu qu’il a ouverts (`opened`, plafonné à 64) afin de ne focaliser que ses propres onglets ; en mode `replace`, il pointe `replaceTab` vers l’onglet d’aperçu courant de ce volet pour le remplacement sur place.
+- Après un rechargement ou un redémarrage, les deux volets sont la restauration propre à l’hôte alors que la mémoire du plugin est vide : avant d’ouvrir un fichier, le plugin adopte le volet déjà dessiné sur la page avec `adoptPreviewPane` (lecture de la structure de la page uniquement, jamais du stockage `dsh.sidebar-right.v1.*`) et enregistre ses onglets existants dans `opened` ; si les volets ont été fusionnés, il les resépare.
+- Mode d’aperçu : `localStorage` stocke `modes[sessionId]` par session (la valeur par défaut `tabs` n’est jamais écrite). En mode `tabs`, le plugin mémorise les onglets d’aperçu qu’il a ouverts (`opened`, plafonné à 64) afin de ne focaliser que ses propres onglets ; en mode `replace`, il pointe `replaceTab` vers l’onglet d’aperçu courant de ce volet pour le remplacement sur place. Les deux lignes de mode n’apparaissent que lorsque l’arborescence est épinglée et laissent le menu ouvert lorsqu’on les choisit.
 - La division utilise `ctx.sidebarRight.split()` et retire l’onglet initial via un diff d’`openTabs` ; l’hôte autorise au plus deux volets, le plugin retombe donc sur le placement natif quand il n’y a pas de place.
 - Seules des API publiques de l’hôte sont utilisées (injection de `slot`, `openResource` / `split` / `close` / `openTabs` / `mounted`) ; aucun contenu de fichier n’est lu et `remote.workspaceFiles` n’est pas nécessaire.
 
@@ -91,7 +93,7 @@ Si l’Atelier de fichiers de l’espace de travail vous aide, vous pouvez offri
 | --- | --- |
 | [![QR code Alipay](https://www.laraveladmin.cn/dist/img/alipay.jpg)](https://www.laraveladmin.cn/dist/img/alipay.jpg) | [![QR code WeChat Pay](https://www.laraveladmin.cn/dist/img/wxpay-2026.jpg)](https://www.laraveladmin.cn/dist/img/wxpay-2026.jpg) |
 
-La même entrée existe dans le plugin : l’icône de l’en-tête de la page Fichiers → « dons & soutien » (le deuxième élément) dans son menu, avec la version, le QR code du groupe QQ et les codes de don ; un QR code est agrandi dans DSH plutôt que d’ouvrir un navigateur.
+La même entrée existe dans le plugin : l’icône de l’en-tête de la page Fichiers → **À propos & soutien** dans son menu, avec la version, le QR code du groupe QQ et les codes de don ; un QR code est agrandi dans DSH plutôt que d’ouvrir un navigateur.
 
 ## Licence
 

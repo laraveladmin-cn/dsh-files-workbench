@@ -1,0 +1,71 @@
+# 推广与曝光（PROMOTION）
+
+> 目标：让别人在**搜 DSH 文件树 / 预览标签 / 侧栏插件**时能找到 `dsh-files-workbench`。
+> 规则：**不得声称「官方推荐 / 官方审核通过」**，只能说「收录于社区插件目录」；所有链接用仓库默认分支。
+
+## 0. 一句话卖点（各渠道复用）
+
+- 中文：**把 DSH 原生「工作区文件」页变成编辑器式工作台**——标题栏一个图标，菜单里固定树、切换「每文件新标签 / 原位预览」、打开关于与支持；点文件交给 DSH 原生预览，树永远不挪位。
+- English: **An editor-style upgrade for DSH's native "Files" page** — one header icon opens a menu to pin the tree, switch between new-tab and in-place preview, and open about & support; clicking a file goes to DSH's native preview and the tree never moves.
+
+## 1. 仓库元数据（GitHub 搜索主要靠这里）
+
+- **About description**：`DSH 右侧栏「工作区文件」增强：固定树 + 原生预览多标签 / 原位替换；单入口图标菜单 19 语言。`
+- **Topics**：`dsh` `dsh-plugin` `deepseek-harness` `file-tree` `preview-tabs` `sidebar` `i18n`
+- **Homepage**：GitHub Pages 或无（用仓库 README）。
+- **Social preview**：用 `docs/images/window.zh.png`（1680×1050）裁成 1280×640 上传。
+
+## 2. GitHub Release（每个版本）
+
+- 标题：`v0.8.2`
+- 正文结构：一句话卖点 → 本次变更（CHANGELOG 摘要 3–6 条）→ 截图（`docs/images/window.zh.png`）→ 安装（市场 / `dsh plugin --profile <profile> add dsh-files-workbench`）→ 兼容性（DSH `>= 0.2.2-rc.5`）。
+- 勾选 **Set as the latest release**。
+
+## 3. GitHub Discussions（Show and tell）
+
+标题示例：`[Plugin] Workspace Files Workbench — pinned file tree + native preview tabs for DSH`
+
+正文（可直接用）：
+
+```markdown
+Hi! I built **dsh-files-workbench**, a small plugin that upgrades DSH's own "Files" page instead of replacing it.
+
+- One extra icon in the native files header. Its menu: Pin, New tab per file, In-place preview, About & support.
+- Opening the tree pins it and splits the right sidebar: tree on the left, native preview on the right.
+- Clicking a file hands the address to DSH's native preview — Markdown, highlighting, images, PDF, Office all stay native. Default is one tab per file (like an editor); "In-place preview" switches back to single-tab replacement.
+- Works after reloads too (it adopts the two-pane layout the host restores).
+- 19 UI languages; read-only — the plugin never reads file contents itself.
+
+Install: DSH Plugins → add `dsh-files-workbench` (or `dsh plugin --profile <profile> add dsh-files-workbench`), then restart DSH.
+
+Screenshots and details: <repo link>
+```
+
+## 4. 官方仓库「Show Your Plugins!」讨论帖
+
+- 地址：`https://github.com/deepseek-ai/deepseek-harness/discussions/15047`
+- 跟帖内容 = 第 3 节正文精简版（去掉大段描述，保留 3 条要点 + 截图 + 安装命令 + 市场链接）。
+
+## 5. X / 社交平台（英文 + 中文两条）
+
+```text
+Workspace Files Workbench for DeepSeek Harness: an editor-style upgrade for the native Files page.
+One header icon → Pin / New tab per file / In-place preview / About. Tree stays pinned, preview tabs stay native.
+19 UI languages, read-only. <repo link> #DSH #DeepSeekHarness
+```
+
+```text
+给 DeepSeek Harness 写了个「工作区文件工作台」插件：不重画原生页，只加一个图标菜单——固定树、每文件新标签 / 原位替换、关于与支持；点文件交给原生预览，树永远不挪位。19 种界面语言，只读安全。仓库：<repo link>
+```
+
+## 6. 其它社区目录（按实际情况）
+
+- awesome-dsh-plugin（合并后即被多站收录，见 [RELEASING.md](./RELEASING.md) §4）
+- dshhub / deepseekharnessplugins 等社区站点：按其 README 的方式自荐（一般读取 awesome 列表或支持提交 URL）。
+- 插件市场（dshmarket）读取的索引源：`https://awesome-dsh-plugin.com/index.json`、`https://cdn.jsdelivr.net/npm/dsh-plugin-catalog/index.json`；若用户市场里搜不到，可在「插件 → 发现 → 索引源」手动添加后者。
+
+## 7. 发布节奏建议
+
+- 每个 **minor** 版本发一次 Release + Discussions 更新（不必每次 patch 都发）。
+- 在 README 顶部保留「安装」与「截图」，不要放长篇历史；历史放 CHANGELOG / Release。
+- 下次搜不到时优先检查：GitHub topics、awesome 条目是否合并、npm 是否已发布、市场索引是否已有该包名。

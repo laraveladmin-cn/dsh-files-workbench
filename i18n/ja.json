@@ -8,14 +8,6 @@
     "detail": "docs/DETAIL.ja.md"
   },
   "strings": {
-    "type.tree": "ワークスペースのファイル",
-    "guide.tree.title": "固定ファイルツリー",
-    "guide.tree.description": "固定したディレクトリツリー。クリックしたファイルは DSH 標準のプレビューで開きます。",
-    "tree.refresh": "ツリーを更新",
-    "tree.pin": "ツリーをピン留め（プレビューは右ペインで開く）",
-    "tree.unpin": "ピン留めを解除",
-    "tree.toTabs": "タブ表示のプレビューに切り替え",
-    "tree.toReplace": "現在のタブでプレビューに切り替え",
     "support.open": "概要とサポート",
     "support.title": "概要とサポート",
     "support.about": "DeepSeek Harness の右サイドバープラグイン「ワークスペースのファイル」",

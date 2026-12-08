@@ -1,18 +1,29 @@
 {
   "name": "dsh-files-workbench",
   "version": "0.8.2",
-  "description": "DSH 右侧栏「工作区文件」：标题栏只注入一个图标，点开菜单即可固定/取消固定、切换「新标签预览 / 原位预览」与打开关于与支持。打开文件树即自动固定并把右侧栏分成两栏，点击文件交给 DSH 原生预览渲染；默认像编辑器一样每个文件开一个新预览标签、点已开文件只聚焦，可切回单标签原位替换；支持 19 种界面语言。",
+  "description": "DSH right-sidebar “Workspace Files” workbench: one header icon opens a menu to pin the tree, switch between new-tab and in-place preview, and open about & support. Opening the tree pins it and splits the sidebar; clicking a file hands it to DSH's native preview, one tab per file by default (clicking an open file only focuses it). 19 UI languages. QQ group: 391528810.",
   "type": "module",
   "license": "MIT",
   "keywords": [
+    "dsh",
     "dsh-plugin",
     "deepseek-harness",
     "file-tree",
+    "file-tree-view",
     "native-preview",
+    "preview-tabs",
     "workspace",
     "sidebar",
     "i18n"
   ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/laraveladmin-cn/dsh-files-workbench.git"
+  },
+  "homepage": "https://github.com/laraveladmin-cn/dsh-files-workbench#readme",
+  "bugs": {
+    "url": "https://github.com/laraveladmin-cn/dsh-files-workbench/issues"
+  },
   "exports": {
     ".": "./index.js",
     "./client": "./client.js",
@@ -22,16 +33,15 @@
   "files": [
     "index.js",
     "client.js",
-    "src",
     "cordis.patch.yml",
+    "i18n",
     "locale",
     "icon.svg",
-    "i18n",
+    "market",
     "docs",
-    "scripts",
-    "test",
-    "AGENTS.md",
+    "!docs/readme",
     "README.md",
+    "AGENTS.md",
     "CHANGELOG.md",
     "LICENSE"
   ],
@@ -41,12 +51,18 @@
     "check:i18n": "node scripts/build-i18n.mjs --check",
     "docs": "node scripts/build-lang-switch.mjs",
     "check:docs": "node scripts/build-lang-switch.mjs --check",
-    "check": "node --check client.js && node scripts/build-client.mjs --check && node scripts/build-i18n.mjs --check && node scripts/build-lang-switch.mjs --check && node --test",
+    "index": "node scripts/build-index.mjs",
+    "check:index": "node scripts/build-index.mjs --check",
+    "check": "node --check client.js && node scripts/build-client.mjs --check && node scripts/build-i18n.mjs --check && node scripts/build-lang-switch.mjs --check && node scripts/build-index.mjs --check && node --test",
     "build": "node scripts/build-i18n.mjs && node scripts/build-client.mjs",
     "check:client": "node scripts/build-client.mjs --check"
   },
   "engines": {
     "dsh": ">=0.2.2-rc.5"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
   },
   "dsh": {
     "bundle": {

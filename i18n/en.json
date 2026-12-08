@@ -4,18 +4,10 @@
   "fallback": null,
   "meta": {
     "title": "Workspace Files Workbench",
-    "description": "DSH right sidebar “Workspace Files”: the header gets a single icon whose menu pins/unpins the tree, opens donate & support, and toggles “new tab per file” / “in-place preview”. Opening the file tree pins it automatically and splits the sidebar into two columns; clicking a file hands it to DSH's native preview. By default every file opens in its own preview tab like an editor (clicking an open file just focuses it), with a one-click switch back to single-tab in-place replacement. Ships 19 interface languages. QQ group: 391528810.",
+    "description": "DSH right sidebar “Workspace Files”: the native page's header gains a single icon whose menu pins/unpins the tree, switches between “new tab per file” and “in-place preview”, and opens about & support. Opening the tree pins it automatically and splits the sidebar into two columns; clicking a file hands it to DSH's native preview. By default every file opens in its own preview tab like an editor (clicking an open file just focuses it), with a one-click switch back to single-tab in-place replacement. Ships 19 interface languages. QQ group: 391528810.",
     "detail": "docs/DETAIL.en.md"
   },
   "strings": {
-    "type.tree": "Workspace files",
-    "guide.tree.title": "Pinned file tree",
-    "guide.tree.description": "A pinned tree; clicked files open in the built-in DSH preview.",
-    "tree.refresh": "Refresh tree",
-    "tree.pin": "Pin the tree (preview opens in a pane on the right)",
-    "tree.unpin": "Unpin",
-    "tree.toTabs": "Switch to tabbed preview",
-    "tree.toReplace": "Switch to in-place preview",
     "support.open": "About & support",
     "support.title": "About & support",
     "support.about": "A DeepSeek Harness right-sidebar plugin: Workspace files workbench",

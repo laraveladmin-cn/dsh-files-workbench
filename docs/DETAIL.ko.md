@@ -1,40 +1,41 @@
 <!--LANG_SWITCH-->
 [简体中文](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.zh.md) · [繁體中文](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.zh-Hant.md) · [English](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.en.md) · [العربية](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.ar.md) · [Deutsch](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.de.md) · [Español](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.es.md) · [Français](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.fr.md) · [हिन्दी](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.hi.md) · [Bahasa Indonesia](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.id.md) · [Italiano](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.it.md) · [日本語](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.ja.md) · **한국어** · [Nederlands](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.nl.md) · [Polski](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.pl.md) · [Português](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.pt.md) · [Русский](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.ru.md) · [ไทย](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.th.md) · [Türkçe](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.tr.md) · [Tiếng Việt](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.vi.md)
 
-![기본 '워크스페이스 파일' 페이지 헤더에 추가된 워크스페이스 트리 아이콘 하나와 고정·후원 및 지원·미리보기 모드가 담긴 그 메뉴, 오른쪽 칸은 DSH 기본 미리보기 탭 두 개](images/window.en.png)
+![표준 '파일' 페이지 헤더에 워크스페이스 트리 아이콘 하나가 추가되고, 그 메뉴에 고정·새 탭 미리보기·제자리 미리보기·소개 및 지원이 들어 있습니다. 오른쪽 칸에는 기본 미리보기 탭 두 개가 표시됩니다](images/window.en.png)
 
-**워크스페이스 파일 워크벤치**는 또 하나의 파일 브라우저가 아닙니다. DeepSeek Harness 기본 '워크스페이스 파일' 페이지를 확장하는 플러그인입니다. 그 페이지 헤더 오른쪽에 **워크스페이스 트리 아이콘** 하나만 추가하며, 그 메뉴에는 고정 / 고정 해제, 후원 및 지원, 미리보기 모드가 들어 있습니다. 트리가 열리면 핀이 자동으로 켜지고 오른쪽 사이드바가 두 칸으로 나뉘며, 파일을 클릭하면 DSH 기본 미리보기로 표시됩니다. 기본적으로 편집기처럼 파일마다 새 미리보기 탭이 열리고, 한 번의 클릭으로 단일 탭 제자리 교체로 되돌릴 수 있습니다. 경로, 새로고침, 검색, VS Code 메뉴는 그대로입니다.
+**워크스페이스 파일 워크벤치**는 또 하나의 파일 브라우저가 아니라 DeepSeek Harness 자체 '파일' 페이지를 강화합니다. 페이지 헤더에 **워크스페이스 트리 아이콘** 하나를 추가하고, 그 메뉴에 고정·새 탭 미리보기·제자리 미리보기·소개 및 지원 네 항목을 넣습니다(미리보기 방식 두 줄은 고정 중에만 표시됩니다). 트리를 열면 핀이 켜지고 오른쪽 사이드바가 두 칸으로 나뉘며, 파일을 클릭하면 DSH 기본 미리보기로 넘어갑니다. 기본적으로 편집기처럼 파일마다 새 미리보기 탭에서 열리고, 한 번의 클릭으로 탭 하나를 제자리에서 바꾸는 방식으로 되돌릴 수 있습니다. 경로, 새로고침, 검색, VS Code 메뉴는 그대로 유지됩니다.
 
 ## 기능
 
-- **기본 페이지 확장**: '파일' 페이지를 대체하거나 다시 그리지 않고 아이콘 하나와 그 메뉴만 주입합니다.
-- **열면 즉시 고정**: 트리 탭이 보이는 순간 핀이 켜지고 사이드바가 분할됩니다(왼쪽 트리, 오른쪽 미리보기). 핀 상태는 세션별로 기억됩니다.
-- **기본 미리보기**: Markdown 렌더링, 구문 강조, 이미지 / PDF / Office는 모두 호스트 자체 미리보기 유형으로 처리됩니다. 플러그인은 파일을 읽거나 변환하지 않습니다.
-- **기본은 편집기식 새 탭**: 클릭한 파일마다 새 미리보기 탭이 열리고 이미 열린 탭은 유지됩니다. 열린 파일을 클릭하면 해당 탭에 포커스만 맞춥니다. 호스트가 미리 준비한 페이지는 첫 미리보기만 차지합니다.
-- **필요할 때 제자리 교체**: 아이콘 메뉴에서 미리보기 모드 줄을 **현재 탭에서 미리보기**로 전환하면 내용을 교체하는 단일 미리보기 탭으로 돌아갑니다. 이 모드에서도 ⌘/Ctrl 클릭은 새 탭을 엽니다. 모드는 세션별로 기억됩니다.
-- **한 번의 클릭으로 표시**: 고정된 상태에서는 미리보기 헤더에 조준 버튼이 표시됩니다. 이 버튼을 누르면 고정된 트리가 해당 파일까지 펼쳐지고, 화면에 보이도록 스크롤되며 행 전체가 강조됩니다. 접힌 폴더는 단계별로 열리고, 고정을 해제하면 버튼이 사라집니다.
-- **후원 및 지원**: 아이콘 메뉴의 두 번째 항목 '후원 및 지원'은 어떤 플러그인에 속한 것인지(워크스페이스 파일 워크벤치) 알려주는 대화상자를 열며, QQ 그룹, Alipay / WeChat Pay 후원 QR 코드, 플러그인 버전, GitHub / Gitee 저장소를 함께 표시합니다. 하단의 **플러그인 정보 ›** 버튼을 누르면 DSH 플러그인 관리 페이지에서 이 플러그인의 페이지가 열리며, 여기서 활성화/비활성화/설정을 할 수 있습니다. QR 코드는 브라우저 대신 DSH 안에서 확대됩니다.
-- **19개 인터페이스 언어**: DSH 언어 설정을 따르며 아랍어처럼 오른쪽에서 왼쪽으로 쓰는 언어도 지원합니다. 빌드 없음, 추가 의존성 없음.
+- **기본 페이지 확장**: '파일' 페이지를 대체하거나 다시 그리지 않고 진입 아이콘 하나와 그 메뉴만 주입합니다. 고정 행은 '고정'으로 표시되고 오른쪽에 '고정됨 / 고정 안 됨' 상태가 붙습니다.
+- **열면 즉시 고정**: 트리 탭이 나타나면 핀이 켜지고 사이드바가 두 칸으로 나뉩니다(왼쪽 트리, 오른쪽 미리보기). 핀 상태는 세션별로 기억되며 수동으로 해제한 상태가 조용히 다시 켜지지 않습니다.
+- **기본 미리보기**: Markdown 렌더링, 구문 강조, 이미지 / PDF / Office 모두 호스트 자체 미리보기 유형을 사용합니다. 플러그인은 파일 내용을 읽거나 변환하지 않습니다.
+- **기본은 편집기처럼 새 탭**: 파일을 클릭할 때마다 새 미리보기 탭이 열리고 기존 탭은 그대로 유지됩니다. 열려 있는 파일을 클릭하면 그 탭으로 포커스만 이동합니다. 분할 시 호스트가 넣어 주는 기본 페이지를 차지하는 것은 첫 미리보기뿐입니다.
+- **필요할 때 제자리 교체**: 아이콘 메뉴에서 **제자리 미리보기**를 선택하면 미리보기 탭 하나의 내용이 바뀌는 이전 동작으로 돌아갑니다(두 행은 독립적이며 체크 표시가 현재 모드를 보여 줍니다. 고정 중에만 의미가 있습니다). 이 모드에서도 **⌘/Ctrl 클릭**으로 새 탭이 열립니다. 모드는 세션별로 기억됩니다.
+- **새로고침 후에도 동작**: 페이지를 새로고침하거나 DSH를 재시작하면 호스트가 두 칸 레이아웃을 복원하지만 플러그인 메모리는 비어 있습니다. 파일을 열기 전에 플러그인은 이미 그려진 칸을 채택하고(페이지 구조만 읽고 호스트 레이아웃 저장소는 절대 건드리지 않음) 클릭이 그 칸으로 들어가게 합니다. 칸이 합쳐져 있었다면 다시 분할합니다.
+- **한 번 클릭으로 위치 표시**: 고정 중에는 미리보기 헤더에 조준 버튼이 생깁니다. 클릭하면 고정된 트리가 해당 파일까지 펼쳐지고 보이는 위치로 스크롤되며 행 전체가 강조 표시됩니다. 접힌 폴더는 단계별로 열립니다. 고정을 해제하면 버튼이 사라집니다.
+- **소개 및 지원**: 아이콘 메뉴의 마지막 항목은 어떤 플러그인인지 알려 주는 대화상자를 엽니다. QQ 그룹, 작성자의 Alipay / WeChat 후원 QR 코드, 플러그인 버전, GitHub / Gitee 저장소가 표시됩니다. 하단의 **플러그인 정보 ›**는 DSH 플러그인 관리에서 이 번들의 페이지를 열어 활성화/비활성화/설정을 할 수 있게 합니다. QR 코드는 브라우저를 열지 않고 DSH 안에서 비율을 유지한 채 확대됩니다.
+- **19개 UI 언어**: 오른쪽에서 왼쪽으로 쓰는 아랍어를 포함해 DSH 언어를 실시간으로 따릅니다. 배포물은 단일 `client.js`이며 빌드 단계나 추가 런타임 의존성이 없습니다.
 
 ## 사용법
 
-1. 오른쪽 사이드바를 열고 **+**를 클릭한 뒤 가이드 페이지에서 **고정 파일 트리**를 선택합니다.
+1. 오른쪽 사이드바를 열고 **+**를 클릭한 뒤 가이드 페이지에서 기본 **워크스페이스 파일** 카드를 선택합니다(플러그인은 자체 카드를 추가하지 않습니다).
 2. 핀이 자동으로 켜지고 오른쪽 사이드바가 두 칸으로 나뉩니다(이미 두 칸이거나 공간이 부족하면 호스트의 배치 규칙을 따릅니다).
 3. 트리에서 파일을 클릭 → DSH 기본 미리보기로 열립니다(기본적으로 새 미리보기 탭).
-4. 다른 파일을 클릭 → 새 탭이 열리고 이전 탭은 유지됩니다. 열린 파일을 클릭하면 해당 탭에 포커스만 맞춥니다. 단일 탭 제자리 교체로 돌아가려면 헤더의 **워크스페이스 트리 아이콘** 메뉴를 열고 미리보기 모드 줄을 **현재 탭에서 미리보기**로 전환하세요(이 모드에서도 ⌘/Ctrl 클릭은 새 탭을 엽니다).
-5. 고정된 상태에서 미리보기 헤더의 조준 버튼을 누르면 고정된 트리가 해당 파일까지 펼쳐지고 행 전체가 강조됩니다(접힌 폴더는 단계별로 열립니다).
-6. 메뉴에서 **트리 고정**의 체크를 해제하면 기본 동작으로 돌아가고, 다시 체크하면 다시 고정됩니다. 메뉴의 두 번째 항목 '후원 및 지원'은 피드백 대화상자를 엽니다.
+4. 다른 파일을 클릭 → 탭이 하나 더 열리고 이전 탭은 모두 유지됩니다. 열려 있는 파일을 클릭하면 그 탭으로 포커스만 이동합니다. 탭 하나를 제자리에서 바꾸는 방식으로 되돌리려면 **워크스페이스 트리 아이콘** 메뉴를 열고 **제자리 미리보기**를 선택합니다(이 모드에서도 ⌘/Ctrl 클릭으로 새 탭이 열립니다). 되돌리려면 **파일마다 새 탭**을 선택합니다.
+5. 고정 중에는 미리보기 헤더의 조준 버튼을 클릭하면 트리가 해당 파일까지 펼쳐지고 행 전체가 강조 표시됩니다(접힌 폴더는 단계별로 열립니다).
+6. 호스트 동작으로 돌아가려면 메뉴에서 **고정**(오른쪽에 '고정됨' 표시)을 선택합니다. 다시 선택하면 다시 고정됩니다. 메뉴의 마지막 항목인 **소개 및 지원**에서 피드백 대화상자를 열 수 있습니다.
 
 ## 보안 및 개인정보
 
-- 읽기 전용: 플러그인에는 쓰기 기능이 없으며 호스트의 파일 권한을 바꾸지 않습니다.
-- 워크스페이스 파일 내용을 일절 읽지 않습니다: 파일 주소를 기본 미리보기에 전달할 뿐이며, 경계와 권한 확인은 호스트가 그대로 수행합니다.
-- 데이터 수집이나 전송이 없습니다. 핀 상태와 미리보기 칸 기억은 로컬 `localStorage`에만 저장됩니다.
+- 읽기 전용: 플러그인에는 쓰기 기능이 없으며 호스트의 파일 권한을 변경하지 않습니다.
+- 파일 내용을 읽지 않습니다. 파일 주소를 기본 미리보기에 넘길 뿐이며, 워크스페이스와 권한 검사는 호스트가 수행합니다.
+- 어떤 데이터도 수집하거나 업로드하지 않습니다. 고정 상태와 미리보기 방식 기억은 로컬 `localStorage`에만 저장됩니다.
 
 ## 호환성
 
 - DSH `>= 0.2.2-rc.5`가 필요합니다.
-- 호스트의 공개 오른쪽 사이드바 API만 사용하며, 호스트 UI를 대체하거나 다른 플러그인을 방해하지 않습니다.
+- 공개된 오른쪽 사이드바 API만 사용하며, 호스트 UI를 대체하거나 다른 플러그인에 간섭하지 않습니다.
 
 ## 토론 참여
 
@@ -42,4 +43,4 @@ QQ 그룹: **391528810** — 스캔해서 참여하세요.
 
 [![LaravelAdmin QQ 그룹 QR 코드](https://cdn.jsdelivr.net/gh/laraveladmin-cn/dsh-stay-awake@main/docs/images/qq-group.png)](https://cdn.jsdelivr.net/gh/laraveladmin-cn/dsh-stay-awake@main/docs/images/qq-group.png)
 
-버전 0.8.2 · [GitHub](https://github.com/laraveladmin-cn/dsh-files-workbench) · [Gitee](https://gitee.com/zsping1989/dsh-files-workbench). README의 '프로젝트 후원' 섹션에도 작성자 후원 QR 코드가 있습니다. 파일 페이지 헤더 아이콘 메뉴의 '후원 및 지원'은 같은 대화상자를 DSH 안에서 열며 QR 코드는 그 안에서 확대됩니다. 대화상자 하단의 '플러그인 정보 ›' 버튼을 누르면 DSH 플러그인 관리 페이지에서 이 플러그인의 페이지가 열리며, 여기서 활성화/비활성화/설정을 할 수 있습니다.
+버전 0.8.2 · [GitHub](https://github.com/laraveladmin-cn/dsh-files-workbench) · [Gitee](https://gitee.com/zsping1989/dsh-files-workbench). README의 '프로젝트 후원' 섹션에 작성자의 후원 QR 코드가 있습니다. 파일 헤더 아이콘 메뉴의 **소개 및 지원**에서 같은 대화상자를 열 수 있고 QR 코드는 그 자리에서 확대됩니다. 대화상자의 **플러그인 정보 ›**는 DSH 플러그인 관리에서 이 플러그인의 페이지를 열어 활성화/비활성화/설정을 할 수 있게 합니다.

@@ -8,14 +8,6 @@
     "detail": "docs/DETAIL.id.md"
   },
   "strings": {
-    "type.tree": "File ruang kerja",
-    "guide.tree.title": "Pohon file disematkan",
-    "guide.tree.description": "Pohon yang disematkan; file yang diklik dibuka di pratinjau asli DSH.",
-    "tree.refresh": "Segarkan pohon",
-    "tree.pin": "Sematkan pohon (pratinjau terbuka di panel kanan)",
-    "tree.unpin": "Lepas sematan",
-    "tree.toTabs": "Beralih ke pratinjau bertab",
-    "tree.toReplace": "Beralih ke pratinjau di tempat",
     "support.open": "Tentang & dukungan",
     "support.title": "Tentang & dukungan",
     "support.about": "Plugin bilah samping kanan DeepSeek Harness: File ruang kerja",

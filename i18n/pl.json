@@ -8,14 +8,6 @@
     "detail": "docs/DETAIL.pl.md"
   },
   "strings": {
-    "type.tree": "Pliki obszaru roboczego",
-    "guide.tree.title": "Przypięte drzewo plików",
-    "guide.tree.description": "Przypięte drzewo; kliknięte pliki otwierają się w natywnym podglądzie DSH.",
-    "tree.refresh": "Odśwież drzewo",
-    "tree.pin": "Przypnij drzewo (podgląd otwiera się w panelu po prawej)",
-    "tree.unpin": "Odepnij",
-    "tree.toTabs": "Przełącz na podgląd w kartach",
-    "tree.toReplace": "Przełącz na podgląd w miejscu",
     "support.open": "O wtyczce i wsparcie",
     "support.title": "O wtyczce i wsparcie",
     "support.about": "Wtyczka prawego panelu DeepSeek Harness: Pliki obszaru roboczego",

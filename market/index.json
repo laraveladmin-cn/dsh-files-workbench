@@ -1,0 +1,81 @@
+{
+  "format": 1,
+  "title": {
+    "en": "Workspace Files Workbench",
+    "zh": "工作区文件工作台"
+  },
+  "description": {
+    "en": "Turns the native “Workspace Files” page into an editor-style pinned tree plus preview tabs: a single header icon opens a menu to pin the tree, switch between new-tab and in-place preview, and open about & support. Opening the tree pins it and splits the sidebar; clicking a file opens DSH's native preview, one tab per file by default. 19 UI languages. QQ group: 391528810.",
+    "zh": "把 DeepSeek Harness 原生「工作区文件」页变成编辑器式的固定树 + 预览标签：标题栏一个图标打开菜单，可固定/取消固定、切换「新标签预览 / 原位预览」、打开关于与支持；打开即固定并自动分栏，点文件交给 DSH 原生预览，默认每个文件一个新标签。含 19 种界面语言。QQ 群：391528810。"
+  },
+  "metadata": {
+    "categories": {
+      "ui": {
+        "title": {
+          "en": "Interface",
+          "zh": "界面"
+        }
+      }
+    },
+    "labels": [
+      "file-tree",
+      "native-preview",
+      "workspace",
+      "sidebar"
+    ],
+    "sortKeys": {}
+  },
+  "plugins": [
+    {
+      "name": "dsh-files-workbench",
+      "title": {
+        "en": "Workspace Files Workbench",
+        "zh": "工作区文件工作台"
+      },
+      "description": {
+        "en": "Turns the native “Workspace Files” page into an editor-style pinned tree plus preview tabs: a single header icon opens a menu to pin the tree, switch between new-tab and in-place preview, and open about & support. Opening the tree pins it and splits the sidebar; clicking a file opens DSH's native preview, one tab per file by default. 19 UI languages. QQ group: 391528810.",
+        "zh": "把 DeepSeek Harness 原生「工作区文件」页变成编辑器式的固定树 + 预览标签：标题栏一个图标打开菜单，可固定/取消固定、切换「新标签预览 / 原位预览」、打开关于与支持；打开即固定并自动分栏，点文件交给 DSH 原生预览，默认每个文件一个新标签。含 19 种界面语言。QQ 群：391528810。"
+      },
+      "icon": "https://cdn.jsdelivr.net/npm/dsh-files-workbench/icon.svg",
+      "author": "zhangshiping",
+      "homepage": "https://github.com/laraveladmin-cn/dsh-files-workbench#readme",
+      "repository": {
+        "url": "git+https://github.com/laraveladmin-cn/dsh-files-workbench.git"
+      },
+      "metadata": {
+        "category": "ui",
+        "keywords": [
+          "dsh",
+          "dsh-plugin",
+          "deepseek-harness",
+          "file-tree",
+          "file-tree-view",
+          "native-preview",
+          "preview-tabs",
+          "workspace",
+          "sidebar",
+          "i18n"
+        ],
+        "labels": [
+          "file-tree",
+          "native-preview",
+          "workspace",
+          "sidebar"
+        ],
+        "sortKeys": {}
+      },
+      "versions": [
+        {
+          "version": "0.8.2",
+          "publishTimestamp": 1796737760,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {
+            "dsh": ">=0.2.2-rc.5"
+          }
+        }
+      ]
+    }
+  ]
+}

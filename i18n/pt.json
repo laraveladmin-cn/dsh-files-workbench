@@ -8,14 +8,6 @@
     "detail": "docs/DETAIL.pt.md"
   },
   "strings": {
-    "type.tree": "Arquivos do espaço de trabalho",
-    "guide.tree.title": "Árvore de arquivos fixada",
-    "guide.tree.description": "Árvore fixada; os ficheiros abertos abrem na pré-visualização nativa do DSH.",
-    "tree.refresh": "Atualizar árvore",
-    "tree.pin": "Fixar a árvore (a visualização abre em um painel à direita)",
-    "tree.unpin": "Desafixar",
-    "tree.toTabs": "Mudar para prévia em abas",
-    "tree.toReplace": "Mudar para prévia no local",
     "support.open": "Sobre & apoio",
     "support.title": "Sobre & apoio",
     "support.about": "Plugin da barra lateral direita do DeepSeek Harness: Arquivos do espaço de trabalho",

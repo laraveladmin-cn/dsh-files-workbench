@@ -8,14 +8,6 @@
     "detail": "docs/DETAIL.es.md"
   },
   "strings": {
-    "type.tree": "Archivos del espacio de trabajo",
-    "guide.tree.title": "Árbol de archivos anclado",
-    "guide.tree.description": "Un árbol fijado; los archivos se abren en la vista previa nativa de DSH.",
-    "tree.refresh": "Actualizar árbol",
-    "tree.pin": "Anclar el árbol (la vista previa se abre en el panel derecho)",
-    "tree.unpin": "Desanclar",
-    "tree.toTabs": "Cambiar a vista previa en pestañas",
-    "tree.toReplace": "Cambiar a vista previa en el lugar",
     "support.open": "Acerca de & apoyo",
     "support.title": "Acerca de & apoyo",
     "support.about": "Complemento de la barra lateral derecha de DeepSeek Harness: Archivos del espacio de trabajo",

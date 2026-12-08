@@ -15,6 +15,10 @@ jobs:
           node-version: 22
       - name: Syntax check
         run: node --check client.js && node --check index.js
+      - name: Client assembly
+        run: node scripts/build-client.mjs --check
+      - name: Market index
+        run: node scripts/build-index.mjs --check
       - name: i18n dictionaries
         run: node scripts/build-i18n.mjs --check
       - name: README language switch

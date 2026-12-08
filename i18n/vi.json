@@ -8,14 +8,6 @@
     "detail": "docs/DETAIL.vi.md"
   },
   "strings": {
-    "type.tree": "Tệp không gian làm việc",
-    "guide.tree.title": "Cây tệp đã ghim",
-    "guide.tree.description": "Cây thư mục được ghim; tệp được nhấp sẽ mở trong bản xem trước gốc của DSH.",
-    "tree.refresh": "Làm mới cây",
-    "tree.pin": "Ghim cây (bản xem trước mở ở khung bên phải)",
-    "tree.unpin": "Bỏ ghim",
-    "tree.toTabs": "Chuyển sang xem trước dạng thẻ",
-    "tree.toReplace": "Chuyển sang xem trước tại chỗ",
     "support.open": "Giới thiệu & ủng hộ",
     "support.title": "Giới thiệu & ủng hộ",
     "support.about": "Plugin thanh bên phải DeepSeek Harness: Tệp không gian làm việc",
