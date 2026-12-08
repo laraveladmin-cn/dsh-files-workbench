@@ -30,6 +30,12 @@
 | --- | --- |
 | ![关于与支持对话框](docs/images/support.zh.png) | ![放大预览二维码](docs/images/zoom.zh.png) |
 
+**打开流程**
+
+| ① 先打开右侧边栏 | ② 再选择「工作区文件」 |
+| --- | --- |
+| ![点会话右上角的「打开右侧边栏」图标](docs/images/open.zh.png) | ![在「开始」页选「工作区文件」，树随即固定并自动分栏](docs/images/guide.zh.png) |
+
 ## 安装
 
 - **插件市场**：搜索 `dsh-files-workbench`，安装并启用（若市场尚未收录，用下面的本地安装）。

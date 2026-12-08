@@ -30,6 +30,12 @@ Plugin này lấp khoảng trống đó mà không thay thế bất cứ thứ g
 | --- | --- |
 | ![Hộp thoại giới thiệu & ủng hộ](../images/support.en.png) | ![Mã QR đã phóng to](../images/zoom.en.png) |
 
+**Cách mở**
+
+| ① Mở thanh bên phải | ② Chọn “Tệp không gian làm việc” |
+| --- | --- |
+| ![Nhấp biểu tượng “Mở thanh bên phải” ở góc trên bên phải của phiên](../images/open.en.png) | ![Chọn thẻ “Tệp không gian làm việc” trên trang Bắt đầu; cây tự ghim và chia thanh bên](../images/guide.en.png) |
+
 ## Cài đặt
 
 - **Chợ plugin**: tìm `dsh-files-workbench`, cài và bật (dùng cách cài cục bộ bên dưới nếu chợ chưa liệt kê).

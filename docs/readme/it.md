@@ -30,6 +30,12 @@ Questo plugin colma questa lacuna senza sostituire nulla:
 | --- | --- |
 | ![Finestra Informazioni e supporto](../images/support.en.png) | ![Codice QR ingrandito](../images/zoom.en.png) |
 
+**Come aprirlo**
+
+| ① Aprire la barra laterale destra | ② Scegliere «File dell'area di lavoro» |
+| --- | --- |
+| ![Fai clic sull'icona «Apri la barra laterale destra» in alto a destra della sessione](../images/open.en.png) | ![Scegli la scheda «File dell'area di lavoro» nella pagina «Avvio»; l'albero si fissa da solo e divide la barra laterale](../images/guide.en.png) |
+
 ## Installazione
 
 - **Marketplace dei plugin**: cerca `dsh-files-workbench`, installalo e abilitalo (se il marketplace non lo ha ancora inserito, usa l'installazione locale qui sotto).

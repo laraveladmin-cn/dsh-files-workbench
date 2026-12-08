@@ -30,6 +30,12 @@ Deze plug-in vult die leemte zonder iets te vervangen:
 | --- | --- |
 | ![Dialoogvenster Over en ondersteuning](../images/support.en.png) | ![Vergrote QR-code](../images/zoom.en.png) |
 
+**Zo open je het**
+
+| ① Open de rechterzijbalk | ② Kies ‘Werkruimtebestanden’ |
+| --- | --- |
+| ![Klik op het pictogram ‘Rechterzijbalk openen’ rechtsboven in de sessie](../images/open.en.png) | ![Kies de kaart ‘Werkruimtebestanden’ op de startpagina; de boom zet zichzelf vast en splitst de rechterzijbalk](../images/guide.en.png) |
+
 ## Installatie
 
 - **Plug-inmarktplaats**: zoek naar `dsh-files-workbench`, installeer en schakel het in (gebruik de lokale installatie hieronder als de marktplaats het nog niet vermeldt).

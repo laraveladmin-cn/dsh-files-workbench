@@ -30,6 +30,12 @@ Este plugin cobre essa lacuna sem substituir nada:
 | --- | --- |
 | ![Diálogo «Sobre & apoio»](../images/support.en.png) | ![QR code ampliado](../images/zoom.en.png) |
 
+**Como abrir**
+
+| ① Abrir a barra lateral direita | ② Escolher «Arquivos do espaço de trabalho» |
+| --- | --- |
+| ![Clique no ícone «Abrir a barra lateral direita» no canto superior direito da sessão](../images/open.en.png) | ![Escolha o cartão «Arquivos do espaço de trabalho» na página «Início»; a árvore se fixa sozinha e divide a barra lateral](../images/guide.en.png) |
+
 ## Instalação
 
 - **Mercado de plugins**: procure `dsh-files-workbench`, instale e ative (se o mercado ainda não o listou, use a instalação local abaixo).

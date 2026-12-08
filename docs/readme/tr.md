@@ -30,6 +30,12 @@ Bu eklenti, hiçbir şeyin yerini almadan bu boşluğu doldurur:
 | --- | --- |
 | ![Hakkında ve destek iletişim kutusu](../images/support.en.png) | ![Büyütülmüş QR kod](../images/zoom.en.png) |
 
+**Nasıl açılır**
+
+| ① Sağ kenar çubuğunu açın | ② “Çalışma alanı dosyaları”nı seçin |
+| --- | --- |
+| ![Oturumun sağ üst köşesindeki “Sağ kenar çubuğunu aç” simgesine tıklayın](../images/open.en.png) | ![Başlangıç sayfasındaki “Çalışma alanı dosyaları” kartını seçin; ağaç kendiliğinden sabitlenir ve kenar çubuğunu böler](../images/guide.en.png) |
+
 ## Kurulum
 
 - **Eklenti mağazası**: `dsh-files-workbench` araması yapıp yükleyin ve etkinleştirin (mağaza henüz listelemiyorsa aşağıdaki yerel kurulumu kullanın).

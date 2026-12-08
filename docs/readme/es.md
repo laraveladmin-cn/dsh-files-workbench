@@ -30,6 +30,12 @@ Este plugin cubre ese hueco sin reemplazar nada:
 | --- | --- |
 | ![Diálogo «Acerca de & apoyo»](../images/support.en.png) | ![Código QR ampliado](../images/zoom.en.png) |
 
+**Cómo abrirlo**
+
+| ① Abrir la barra lateral derecha | ② Elegir «Archivos del espacio de trabajo» |
+| --- | --- |
+| ![Hacer clic en el icono «Abrir la barra lateral derecha» en la esquina superior derecha de la sesión](../images/open.en.png) | ![Elegir la tarjeta «Archivos del espacio de trabajo» en la página «Inicio»; el árbol se ancla solo y divide la barra lateral](../images/guide.en.png) |
+
 ## Instalación
 
 - **Mercado de plugins**: buscar `dsh-files-workbench`, instalarlo y activarlo (si el mercado aún no lo ha listado, usar la instalación local de abajo).

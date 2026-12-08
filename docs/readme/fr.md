@@ -30,6 +30,12 @@ Ce plugin comble ce manque sans rien remplacer :
 | --- | --- |
 | ![Boîte de dialogue « À propos & soutien »](../images/support.en.png) | ![QR code agrandi](../images/zoom.en.png) |
 
+**Comment l’ouvrir**
+
+| ① Ouvrir la barre latérale droite | ② Choisir « Fichiers de l’espace de travail » |
+| --- | --- |
+| ![Cliquer sur l’icône « Ouvrir la barre latérale droite » en haut à droite de la session](../images/open.en.png) | ![Choisir la carte « Fichiers de l’espace de travail » sur la page « Démarrer » ; l’arborescence s’épingle d’elle-même et divise la barre latérale](../images/guide.en.png) |
+
 ## Installation
 
 - **Boutique de plugins** : rechercher `dsh-files-workbench`, l’installer et l’activer (utiliser l’installation locale ci-dessous si la boutique ne le référence pas encore).

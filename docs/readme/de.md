@@ -30,6 +30,12 @@ Dieses Plugin schließt diese Lücke, ohne etwas zu ersetzen:
 | --- | --- |
 | ![Dialog „Info & Unterstützung“](../images/support.en.png) | ![Vergrößerter QR-Code](../images/zoom.en.png) |
 
+**So öffnest du es**
+
+| ① Rechte Seitenleiste öffnen | ② „Arbeitsbereichsdateien“ wählen |
+| --- | --- |
+| ![Klicke oben rechts in der Sitzung auf das Symbol „Rechte Seitenleiste öffnen“](../images/open.en.png) | ![Wähle auf der Startseite die Karte „Arbeitsbereichsdateien“; der Baum heftet sich selbst an und teilt die Seitenleiste in zwei Bereiche](../images/guide.en.png) |
+
 ## Installation
 
 - **Plugin-Marktplatz**: `dsh-files-workbench` suchen, installieren und aktivieren (falls der Marktplatz es noch nicht führt, die lokale Installation unten verwenden).

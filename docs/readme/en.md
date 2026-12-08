@@ -30,6 +30,12 @@ This plugin fills that gap without replacing anything:
 | --- | --- |
 | ![About & support dialog](../images/support.en.png) | ![Enlarged QR code](../images/zoom.en.png) |
 
+**How to open it**
+
+| ① Open the right sidebar | ② Pick “Workspace files” |
+| --- | --- |
+| ![Click the “Open right sidebar” icon at the top right of the session](../images/open.en.png) | ![Pick the “Workspace files” card on the Start page; the tree pins itself and splits the sidebar](../images/guide.en.png) |
+
 ## Install
 
 - **Plugin marketplace**: search for `dsh-files-workbench`, install and enable it (use the local install below if the marketplace has not listed it yet).

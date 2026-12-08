@@ -30,6 +30,12 @@ Plugin ini mengisi celah itu tanpa menggantikan apa pun:
 | --- | --- |
 | ![Dialog tentang & dukungan](../images/support.en.png) | ![Kode QR diperbesar](../images/zoom.en.png) |
 
+**Cara membukanya**
+
+| ① Buka bilah samping kanan | ② Pilih “File ruang kerja” |
+| --- | --- |
+| ![Klik ikon “Buka bilah samping kanan” di kanan atas sesi](../images/open.en.png) | ![Pilih kartu “File ruang kerja” di halaman Mulai; pohon tersemat sendiri dan membagi bilah samping](../images/guide.en.png) |
+
 ## Instalasi
 
 - **Marketplace plugin**: cari `dsh-files-workbench`, pasang dan aktifkan (gunakan instalasi lokal di bawah jika marketplace belum mencantumkannya).

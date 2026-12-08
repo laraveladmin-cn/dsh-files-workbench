@@ -30,6 +30,12 @@ Ta wtyczka wypełnia tę lukę, niczego nie zastępując:
 | --- | --- |
 | ![Okno O wtyczce i wsparcie](../images/support.en.png) | ![Powiększony kod QR](../images/zoom.en.png) |
 
+**Jak to otworzyć**
+
+| ① Otwórz prawy pasek boczny | ② Wybierz „Pliki obszaru roboczego” |
+| --- | --- |
+| ![Kliknij ikonę „Otwórz prawy pasek boczny” w prawym górnym rogu sesji](../images/open.en.png) | ![Wybierz kartę „Pliki obszaru roboczego” na stronie startowej; drzewo samo się przypina i dzieli pasek boczny](../images/guide.en.png) |
+
 ## Instalacja
 
 - **Marketplace wtyczek**: wyszukaj `dsh-files-workbench`, zainstaluj i włącz (jeśli marketplace jeszcze go nie wymienia, skorzystaj z instalacji lokalnej poniżej).
