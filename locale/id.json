@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Meja Kerja File Ruang Kerja",
-    "description": "Menambahkan tombol sematan dan “Tentang & dukungan” ke header halaman “File” asli DeepSeek Harness: membuka pohon menyematkannya dan membagi bilah samping kanan, mengklik file merendernya di pratinjau asli DSH, dan klik berikutnya mengganti isinya di tempat. Bukan penggantian halaman asli, hanya-baca, 19 bahasa antarmuka. Grup diskusi QQ: 391528810.",
+    "description": "Meningkatkan halaman “File” asli DeepSeek Harness: menambahkan 📌 sematan, 🔀 mode pratinjau, dan ♥ Tentang & dukungan ke header-nya. Membuka pohon akan menyematkannya secara otomatis dan membagi bilah samping kanan menjadi dua panel; mengklik file menyerahkannya ke pratinjau asli DSH — secara default setiap file membuka tab pratinjau baru seperti di editor, mengklik file yang sudah terbuka hanya memfokuskan tabnya, dan tombol “mode pratinjau” mengembalikan ke satu tab dengan penggantian di tempat. Bukan penggantian halaman asli, hanya-baca, 19 bahasa antarmuka. Grup diskusi QQ: 391528810.",
     "detail": "docs/DETAIL.id.md"
   }
 }

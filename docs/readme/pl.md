@@ -1,11 +1,11 @@
 # Warsztat plików obszaru roboczego · dsh-files-workbench
 
-**Nie przerysowuje strony „Pliki” w DeepSeek Harness — dodaje do jej własnego nagłówka dwa przyciski: 📌 przypnij i ♥ wsparcie. Otwarcie drzewa przypina je i automatycznie dzieli prawy pasek boczny; kliknięcie pliku przekazuje go do natywnego podglądu DSH, a następne kliknięcie podmienia zawartość w miejscu, więc drzewo nigdy się nie przesuwa, a renderowanie Markdown, kolorowanie składni, obrazy, PDF i Office pozostają natywne.**
+**Nie przerysowuje strony „Pliki” w DeepSeek Harness — dodaje do jej własnego nagłówka trzy przyciski: 📌 przypnij, 🔀 tryb podglądu i ♥ wsparcie. Otwarcie drzewa przypina je i automatycznie dzieli prawy pasek boczny; kliknięcie pliku przekazuje go do natywnego podglądu DSH — domyślnie każdy plik otwiera się w nowej karcie, jak w edytorze, a jedno kliknięcie przywraca podmianę w miejscu. Drzewo nigdy się nie przesuwa, a renderowanie Markdown, kolorowanie składni, obrazy, PDF i Office pozostają natywne.**
 
 <!--LANG_SWITCH-->
 [简体中文](../../README.md) · [繁體中文](zh-Hant.md) · [English](en.md) · [العربية](ar.md) · [Deutsch](de.md) · [Español](es.md) · [Français](fr.md) · [हिन्दी](hi.md) · [Bahasa Indonesia](id.md) · [Italiano](it.md) · [日本語](ja.md) · [한국어](ko.md) · [Nederlands](nl.md) · **Polski** · [Português](pt.md) · [Русский](ru.md) · [ไทย](th.md) · [Türkçe](tr.md) · [Tiếng Việt](vi.md)
 
-`dsh-files-workbench` · v0.7.0 · DSH `>= 0.2.2-rc.5` · MIT
+`dsh-files-workbench` · v0.8.0 · DSH `>= 0.2.2-rc.5` · MIT
 
 ## Jaki problem rozwiązuje
 
@@ -13,19 +13,20 @@ Na natywnej stronie „Pliki” w DSH drzewo ustępuje miejsca podglądowi, a ko
 
 Ta wtyczka wypełnia tę lukę, niczego nie zastępując:
 
-- **Natywna strona, wzbogacona**: ścieżka, odświeżanie, wyszukiwanie i menu VS Code pozostają dokładnie tam, gdzie były; jedynym dodatkiem są **📌 przypnij** (pokazuje bieżący stan) i **♥ wsparcie** po prawej stronie nagłówka.
+- **Natywna strona, wzbogacona**: ścieżka, odświeżanie, wyszukiwanie i menu VS Code pozostają dokładnie tam, gdzie były; jedynym dodatkiem są **📌 przypnij** (pokazuje bieżący stan), **🔀 tryb podglądu** i **♥ wsparcie** po prawej stronie nagłówka.
 - **Przypięte przy otwarciu**: gdy tylko pojawi się karta drzewa, pinezka zapala się, a prawy pasek boczny dzieli się na dwa panele — drzewo po lewej, podgląd po prawej. Stan pinezki jest zapamiętywany dla sesji.
 - **Natywny podgląd**: zawartość plików jest renderowana przez własne typy podglądu DSH (Markdown, kolorowanie składni, obrazy, PDF, Office…). Wtyczka nigdy nie czyta pliku, nie konwertuje treści i nie żąda prawa zapisu.
-- **Podmiana w miejscu**: każdy panel ma dokładnie jedną kartę podglądu; kliknięcie innego pliku podmienia jej zawartość, więc karty się nie gromadzą, a drzewo nie przesuwa się.
+- **Domyślnie nowa karta, jak w edytorze**: każde kliknięcie pliku otwiera nową kartę w panelu podglądu i zachowuje poprzednie; kliknięcie już otwartego pliku tylko ustawia fokus na jego karcie. Domyślna strona, którą host wstawia przy podziale, jest przejmowana tylko przez pierwszy podgląd.
+- **Podmiana w miejscu na żądanie**: kliknięcie **🔀 tryb podglądu** przywraca stare zachowanie — jedna karta podglądu na panel, a kliknięcie innego pliku podmienia jej zawartość. W tym trybie **⌘/Ctrl+klik** nadal otwiera nową kartę. Tryb jest zapamiętywany dla sesji i przetrwa restart.
 - **Pokazanie jednym kliknięciem**: gdy drzewo jest przypięte, nagłówek podglądu zyskuje przycisk celownika. Jedno kliknięcie rozwija przypięte drzewo do tego pliku, przewija je do widoku i podświetla cały wiersz. Zwinięte foldery otwierają się poziom po poziomie, podświetlenie przenosi się wraz z otwarciem innego pliku w podglądzie, a odpięcie ukrywa przycisk.
 - **O wtyczce i wsparcie**: ♥ otwiera wbudowane okno, które informuje, do której wtyczki należy, wraz z grupą QQ **391528810**, kodami QR na darowizny autora, wersją wtyczki oraz repozytoriami GitHub / Gitee; **Szczegóły wtyczki ›** na dole otwiera stronę tej wtyczki w panelu **Plugins** DSH, gdzie można ją włączyć, wyłączyć lub skonfigurować, a kliknięcie kodu QR powiększa go w DSH zamiast otwierać przeglądarkę.
 - **19 języków interfejsu**, bez etapu budowania i bez dodatkowych zależności — czysty JavaScript.
 
 ## Zrzuty ekranu
 
-![Czerwone ramki: nagłówek natywnej strony „Pliki” zyskuje ikony przypięcia i wsparcia; prawy panel to natywny podgląd DSH](../images/window.en.png)
+![Czerwone ramki: nagłówek natywnej strony „Pliki” zyskuje trzy przyciski przypięcia, trybu podglądu i wsparcia; prawy panel to natywny podgląd DSH](../images/window.en.png)
 
-> Legenda: ① dwa przyciski dodane do nagłówka natywnej strony (📌 przypnij / ♥ o wtyczce i wsparcie); ② natywna strona „Pliki”, przypięta przy otwarciu; ③ natywny podgląd DeepSeek Harness — kliknięcie pliku podmienia zawartość w miejscu w tym panelu.
+> Legenda: ① trzy przyciski dodane do nagłówka natywnej strony (📌 przypnij / 🔀 tryb podglądu / ♥ o wtyczce i wsparcie); ② natywna strona „Pliki”, przypięta przy otwarciu; ③ natywny podgląd DeepSeek Harness — domyślnie jedna karta na plik, z możliwością przełączenia na podmianę w miejscu.
 
 | O wtyczce i wsparcie | Kod QR powiększony w aplikacji |
 | --- | --- |
@@ -49,8 +50,8 @@ Odinstalowanie: usuń wtyczkę z listy **Plugins** lub użyj `plugin_manager` `r
 
 1. Otwórz prawy pasek boczny, kliknij **+** u góry, a następnie kartę **Przypięte drzewo plików** na stronie przewodnika.
 2. Drzewo się otwiera, pinezka zapala się automatycznie, a prawy pasek boczny dzieli się na dwa panele (jeśli są już dwa panele lub brakuje miejsca, obowiązują reguły rozmieszczania hosta, a pinezka pozostaje włączona).
-3. Kliknij plik w drzewie → natywny podgląd otwiera się w drugim panelu.
-4. Kliknij inny plik → zawartość podglądu jest podmieniana w miejscu; drzewo pozostaje przypięte.
+3. Kliknij plik w drzewie → natywny podgląd otwiera się w drugim panelu (domyślnie w nowej karcie podglądu).
+4. Kliknij inny plik → otwiera się kolejna karta, a poprzednie pozostają; kliknięcie otwartego pliku tylko ustawia na nim fokus. Aby wrócić do „jednej karty z podmianą w miejscu”, kliknij **🔀 tryb podglądu** w nagłówku (w tym trybie ⌘/Ctrl+klik nadal otwiera nową kartę).
 5. Gdy drzewo jest przypięte, nagłówek podglądu pokazuje przycisk celownika: kliknij go, aby rozwinąć drzewo do aktualnie podglądanego pliku, przewinąć je do widoku i podświetlić cały wiersz (zwinięte foldery otwierają się poziom po poziomie).
 6. Chcesz wrócić do zachowania hosta? Kliknij pinezkę, aby odpiąć; kliknij ponownie, aby znów przypiąć.
 7. Opinie, darowizny lub kody QR: kliknij ♥ w nagłówku.
@@ -58,14 +59,15 @@ Odinstalowanie: usuń wtyczkę z listy **Plugins** lub użyj `plugin_manager` `r
 ## Związek z natywną stroną „Pliki”
 
 - **Ulepszenie, nie zamiennik**: brak własnego typu strony, brak ręcznie rysowanego podglądu, brak własnej logiki czytania plików.
-- Jedynym dodatkiem wizualnym są dwa przyciski w nagłówku natywnej strony; przypięcie tylko układa layout, a odpięcie oddaje kontrolę hostowi.
+- Jedynym dodatkiem wizualnym są trzy przyciski w nagłówku natywnej strony; przypięcie tylko układa layout, a odpięcie oddaje kontrolę hostowi.
 - Wtyczka nie przejmuje innych kart, nie czyta DOM innych wtyczek ani nie zmienia uprawnień hosta lub granic obszaru roboczego.
 
 ## Jak to działa (dla współtwórców)
 
-- Dwa przyciski są wstrzykiwane do natywnego nagłówka plików przez `ctx.slots.inject('sidebar.right.tab.files.actions', …)` — ten slot deklaruje natywny pakiet plików wewnątrz `FilesBody` i przekazuje `absolutePath` dla sesji.
+- Trzy przyciski są wstrzykiwane do natywnego nagłówka plików przez `ctx.slots.inject('sidebar.right.tab.files.actions', …)` — ten slot deklaruje natywny pakiet plików wewnątrz `FilesBody` i przekazuje `absolutePath` dla sesji.
 - Stan pinezki żyje wyłącznie w `localStorage` (dla sesji); domyślnie drzewo nie jest przypięte, a ikona pokazuje swój stan przez `aria-pressed`.
-- Wtyczka nie przechwytuje natywnego kliknięcia: gdy host otworzy kartę pliku, odnajduje ją dzięki migawce `ctx.sidebarRight.openTabs` i wywołuje `ctx.sidebarRight.openResource(address, { paneId, replaceTab, revealIfOpened: false })`, aby umieścić ją w przypiętym panelu, po czym zamyka kopię hosta w `setTimeout` — zmiana układu w tym samym powiadomieniu powoduje awarię powierzchni.
+- Gdy drzewo jest przypięte, wtyczka przechwytuje kliknięcia wierszy plików na natywnej stronie „Pliki” w fazie przechwytywania (wiersze katalogów, stan odpięcia i pozostałe kliknięcia pozostają nietknięte), rozwiązuje adres `dsh-resource://file/session/<sid>/<path>` i wywołuje `ctx.sidebarRight.openResource(address, { paneId, revealIfOpened: false })` bezpośrednio w panelu podglądu, dzięki czemu panel drzewa nigdy nie migocze. Gdy kliknięcie nie jest przechwycone (np. gdy host otwiera plik programowo), wtyczka przechodzi na drogę obserwacji: odnajduje kartę hosta w migawce `ctx.sidebarRight.openTabs`, otwiera ją ponownie przez `openResource(..., { replaceTab })` w przypiętym panelu i zamyka kopię hosta w `setTimeout` — zmiana układu w tym samym powiadomieniu powoduje awarię powierzchni.
+- Tryb podglądu: `localStorage` przechowuje `modes[sessionId]` dla sesji (domyślny `tabs` nigdy nie jest zapisywany). W trybie `tabs` wtyczka pamięta otwarte przez siebie karty podglądu (`opened`, maksymalnie 64), aby ustawiać fokus tylko na własnych kartach; w trybie `replace` ustawia `replaceTab` na bieżącą kartę podglądu tego panelu, aby podmieniać w miejscu.
 - Dzielenie używa `ctx.sidebarRight.split()` i usuwa początkową kartę przez różnicę `openTabs`; host dopuszcza najwyżej dwa panele, więc przy braku miejsca wtyczka wraca do natywnego rozmieszczania.
 - Używane są wyłącznie publiczne API hosta (wstrzykiwanie `slot`, `openResource` / `split` / `close` / `openTabs` / `mounted`); zawartość plików nie jest czytana, a `remote.workspaceFiles` nie jest potrzebne.
 

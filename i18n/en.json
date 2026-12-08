@@ -4,7 +4,7 @@
   "fallback": null,
   "meta": {
     "title": "Workspace Files Workbench",
-    "description": "Adds a pin and an About & support button to DeepSeek Harness’s native Files page header: opening the tree pins it and splits the right sidebar, clicking a file renders it in DSH’s native preview, and the next click replaces the content in place. No native page replacement, read-only, 19 interface languages. Discussion QQ group: 391528810.",
+    "description": "Enhances DeepSeek Harness's native Files page: adds 📌 pin, 🔀 preview mode and ♥ about & support to its header. Opening the tree pins it and splits the right sidebar; clicking a file hands it to DSH's native preview — every file opens a new preview tab by default, like an editor, clicking an open file only focuses it, and the preview-mode button switches back to a single in-place tab. No native page replacement, read-only, 19 interface languages. Discussion QQ group: 391528810.",
     "detail": "docs/DETAIL.en.md"
   },
   "strings": {
@@ -14,6 +14,8 @@
     "tree.refresh": "Refresh tree",
     "tree.pin": "Pin the tree (preview opens in a pane on the right)",
     "tree.unpin": "Unpin",
+    "tree.toTabs": "Switch to tabbed preview",
+    "tree.toReplace": "Switch to in-place preview",
     "support.open": "About & support",
     "support.title": "About & support",
     "support.about": "A DeepSeek Harness right-sidebar plugin: Workspace files workbench",

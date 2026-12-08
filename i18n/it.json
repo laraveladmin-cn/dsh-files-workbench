@@ -4,7 +4,7 @@
   "fallback": "en",
   "meta": {
     "title": "Banco di lavoro per i file dell'area di lavoro",
-    "description": "Aggiunge alla barra del titolo della pagina «File» nativa di DeepSeek Harness una puntina e un pulsante «Informazioni e supporto»: aprendo l'albero la puntina si illumina e la barra laterale destra si divide in due riquadri, un clic su un file lo mostra nell'anteprima nativa di DSH e il clic successivo sostituisce il contenuto sul posto. Nessuna sostituzione della pagina nativa, solo lettura, 19 lingue dell'interfaccia. Gruppo QQ per la discussione: 391528810.",
+    "description": "Migliora la pagina «File» nativa di DeepSeek Harness: aggiunge alla sua barra del titolo 📌 fissa, 🔀 modalità anteprima e ♥ Informazioni e supporto. All'apertura l'albero si fissa da solo e la barra laterale destra si divide in due riquadri; un clic su un file lo affida all'anteprima nativa di DSH — per impostazione predefinita ogni file apre una nuova scheda di anteprima, come in un editor, un clic su un file già aperto lo porta solo in primo piano, e il pulsante «modalità anteprima» riporta a un'unica scheda con sostituzione sul posto. Nessuna sostituzione della pagina nativa, solo lettura, 19 lingue dell'interfaccia. Gruppo QQ per la discussione: 391528810.",
     "detail": "docs/DETAIL.it.md"
   },
   "strings": {
@@ -14,6 +14,8 @@
     "tree.refresh": "Aggiorna albero",
     "tree.pin": "Fissa l'albero (l'anteprima si apre in un riquadro a destra)",
     "tree.unpin": "Rimuovi fissaggio",
+    "tree.toTabs": "Passa all’anteprima a schede",
+    "tree.toReplace": "Passa all’anteprima in sede",
     "support.open": "Informazioni e supporto",
     "support.title": "Informazioni e supporto",
     "support.about": "Plugin della barra laterale destra di DeepSeek Harness: File dell'area di lavoro",

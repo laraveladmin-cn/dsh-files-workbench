@@ -1,11 +1,11 @@
 # Meja Kerja File Ruang Kerja · dsh-files-workbench
 
-**Plugin ini tidak menggambar ulang halaman “File” milik DeepSeek Harness — ia hanya menambahkan dua ikon di header halaman itu sendiri: 📌 sematan dan ♥ dukungan. Membuka pohon langsung menyematkannya dan membagi bilah samping kanan menjadi dua panel; mengklik file menyerahkannya ke pratinjau asli DSH dan klik berikutnya mengganti isinya di tempat, sehingga pohon tidak pernah bergeser dan render Markdown, penyorotan kode, gambar, PDF, serta pratinjau Office semuanya tetap asli.**
+**Plugin ini tidak menggambar ulang halaman “File” milik DeepSeek Harness — ia hanya menambahkan tiga ikon di header halaman itu sendiri: 📌 sematan, 🔀 mode pratinjau, dan ♥ dukungan. Membuka pohon langsung menyematkannya dan membagi bilah samping kanan menjadi dua panel; mengklik file menyerahkannya ke pratinjau asli DSH — secara default setiap file terbuka di tab baru seperti di editor, dan satu klik mengembalikan penggantian di tempat — sehingga pohon tidak pernah bergeser dan render Markdown, penyorotan kode, gambar, PDF, serta pratinjau Office semuanya tetap asli.**
 
 <!--LANG_SWITCH-->
 [简体中文](../../README.md) · [繁體中文](zh-Hant.md) · [English](en.md) · [العربية](ar.md) · [Deutsch](de.md) · [Español](es.md) · [Français](fr.md) · [हिन्दी](hi.md) · **Bahasa Indonesia** · [Italiano](it.md) · [日本語](ja.md) · [한국어](ko.md) · [Nederlands](nl.md) · [Polski](pl.md) · [Português](pt.md) · [Русский](ru.md) · [ไทย](th.md) · [Türkçe](tr.md) · [Tiếng Việt](vi.md)
 
-`dsh-files-workbench` · v0.7.0 · DSH `>= 0.2.2-rc.5` · MIT
+`dsh-files-workbench` · v0.8.0 · DSH `>= 0.2.2-rc.5` · MIT
 
 ## Masalah yang dipecahkan
 
@@ -13,19 +13,20 @@ Di halaman “File” asli DSH, pohon minggir untuk pratinjau dan klik berikutny
 
 Plugin ini mengisi celah itu tanpa menggantikan apa pun:
 
-- **Halaman asli, ditingkatkan**: jalur, segarkan, pencarian, dan menu VS Code tetap di tempatnya; satu-satunya tambahan adalah ikon **📌 sematan** (menunjukkan status saat ini) dan **♥ dukungan** di kanan header tersebut.
+- **Halaman asli, ditingkatkan**: jalur, segarkan, pencarian, dan menu VS Code tetap di tempatnya; satu-satunya tambahan adalah tiga ikon di kanan header tersebut: **📌 sematan** (menunjukkan status saat ini), **🔀 mode pratinjau**, dan **♥ dukungan**.
 - **Tersemat saat dibuka**: begitu tab pohon muncul, sematan menyala dan bilah samping kanan terbagi menjadi dua panel — pohon di kiri, pratinjau di kanan. Status sematan diingat per sesi.
 - **Pratinjau asli**: isi file dirender oleh tipe pratinjau milik DSH sendiri (Markdown, penyorotan sintaks, gambar, PDF, Office…). Plugin tidak pernah membaca file, mengonversi isi, atau meminta akses tulis.
-- **Penggantian di tempat**: setiap panel menyimpan tepat satu tab pratinjau; mengklik file lain menukar isinya, jadi tidak ada tab menumpuk dan pohon tetap di tempatnya.
+- **Tab baru secara default, seperti di editor**: setiap klik file membuka tab baru di panel pratinjau dan mempertahankan tab sebelumnya; mengklik file yang sudah terbuka hanya memfokuskan tabnya. Halaman default yang ditanam host saat pemisahan hanya diambil alih oleh pratinjau pertama.
+- **Penggantian di tempat saat diminta**: klik **🔀 mode pratinjau** untuk kembali ke perilaku lama — satu tab pratinjau per panel, dan mengklik file lain menukar isinya. Dalam mode ini **⌘/Ctrl+klik** tetap membuka tab baru. Mode diingat per sesi dan bertahan setelah mulai ulang.
 - **Tampilkan dengan satu klik**: saat tersemat, header pratinjau mendapat tombol crosshair. Satu klik membuka pohon tersemat hingga file tersebut, menggulirnya ke tampilan dan menyorot seluruh baris. Folder yang terlipat terbuka tingkat demi tingkat, sorotan mengikuti saat file lain dipratinjau, dan melepas sematan menyembunyikan tombol.
 - **Tentang & dukungan**: ♥ membuka dialog bawaan yang menyebutkan nama plugin pemiliknya, berisi grup QQ **391528810**, kode QR donasi penulis, versi plugin, dan repositori GitHub / Gitee; **Detail plugin ›** di bagian bawah membuka halaman plugin ini di panel **Plugins** DSH untuk mengaktifkan, menonaktifkan, atau mengonfigurasinya, dan mengklik kode QR memperbesarnya di dalam DSH alih-alih membuka peramban.
 - **19 bahasa antarmuka**, tanpa langkah build, tanpa dependensi tambahan — JavaScript murni.
 
 ## Tangkapan layar
 
-![Kotak merah: header halaman File asli mendapat ikon sematan dan dukungan; panel kanan adalah pratinjau asli DSH](../images/window.en.png)
+![Kotak merah: header halaman File asli mendapat tiga tombol sematan, mode pratinjau, dan dukungan; panel kanan adalah pratinjau asli DSH](../images/window.en.png)
 
-> Keterangan: ① dua ikon yang ditambahkan ke header halaman asli (📌 sematan / ♥ tentang & dukungan); ② halaman “File” asli — tersemat saat dibuka; ③ pratinjau asli DeepSeek Harness — mengklik file mengganti isinya di tempat pada panel ini.
+> Keterangan: ① tiga ikon yang ditambahkan ke header halaman asli (📌 sematan / 🔀 mode pratinjau / ♥ tentang & dukungan); ② halaman “File” asli — tersemat saat dibuka; ③ pratinjau asli DeepSeek Harness — satu tab per file secara default, dapat dialihkan ke penggantian di tempat.
 
 | Tentang & dukungan | Kode QR diperbesar di aplikasi |
 | --- | --- |
@@ -49,8 +50,8 @@ Hapus: singkirkan plugin dari daftar **Plugins**, atau `plugin_manager` `remove_
 
 1. Buka bilah samping kanan, klik **+** di atasnya, lalu kartu **Pohon file tersemat** di halaman panduan.
 2. Pohon terbuka, sematannya menyala otomatis, dan bilah samping kanan terbagi menjadi dua panel (jika dua panel sudah ada atau ruang tidak cukup, aturan penempatan host berlaku dan sematan tetap aktif).
-3. Klik file di pohon → pratinjau asli DSH terbuka di panel lain.
-4. Klik file lain → isi pratinjau diganti di tempat; pohon tetap tersemat.
+3. Klik file di pohon → pratinjau asli DSH terbuka di panel lain (secara default di tab pratinjau baru).
+4. Klik file lain → tab tambahan terbuka dan semua tab sebelumnya tetap ada; mengklik file yang sudah terbuka hanya memfokuskannya. Untuk kembali ke “satu tab dengan penggantian di tempat”, klik **🔀 mode pratinjau** di header (dalam mode itu ⌘/Ctrl+klik tetap membuka tab baru).
 5. Saat tersemat, header pratinjau menampilkan tombol crosshair: klik untuk membuka pohon hingga file yang sedang dipratinjau, menggulirnya ke tampilan dan menyorot seluruh baris (folder yang terlipat terbuka tingkat demi tingkat).
 6. Ingin perilaku host kembali? Klik sematan untuk melepasnya; klik lagi untuk menyematkan kembali.
 7. Masukan, donasi, atau kode QR: klik ♥ di header.
@@ -58,14 +59,15 @@ Hapus: singkirkan plugin dari daftar **Plugins**, atau `plugin_manager` `remove_
 ## Hubungan dengan halaman “File” asli
 
 - **Peningkatan, bukan penggantian**: tidak ada tipe halaman sendiri, tidak ada pratinjau yang digambar sendiri, tidak ada logika pembacaan file.
-- Satu-satunya tambahan visual adalah dua ikon di header halaman asli; penyematan hanya mengatur tata letak dan melepas sematan mengembalikan kendali sepenuhnya ke host.
+- Satu-satunya tambahan visual adalah tiga ikon di header halaman asli; penyematan hanya mengatur tata letak dan melepas sematan mengembalikan kendali sepenuhnya ke host.
 - Plugin tidak mengambil alih tab lain, tidak membaca DOM plugin lain, dan tidak mengubah izin host atau batas ruang kerja.
 
 ## Cara kerjanya (untuk kontributor)
 
-- Dua tombol disuntikkan ke header file asli melalui `ctx.slots.inject('sidebar.right.tab.files.actions', …)` — slot ini dideklarasikan paket files asli di dalam `FilesBody` dan membawa `absolutePath` per sesi.
+- Tiga tombol disuntikkan ke header file asli melalui `ctx.slots.inject('sidebar.right.tab.files.actions', …)` — slot ini dideklarasikan paket files asli di dalam `FilesBody` dan membawa `absolutePath` per sesi.
 - Status sematan hanya hidup di `localStorage` (per sesi); defaultnya tidak tersemat dan ikon mengekspresikan statusnya lewat `aria-pressed`.
-- Plugin tidak mencegat klik asli: setelah host membuka tab file, plugin menemukannya lewat snapshot `ctx.sidebarRight.openTabs` dan memanggil `ctx.sidebarRight.openResource(address, { paneId, replaceTab, revealIfOpened: false })` untuk menempatkannya di panel tersemat, lalu menutup salinan host di dalam `setTimeout` — mengubah tata letak dalam notifikasi yang sama membuat surface crash.
+- Saat tersemat, plugin mencegat klik pada baris file di halaman “File” asli pada fase capture (baris direktori, status tidak tersemat, dan klik lain tidak disentuh), menyelesaikan alamat `dsh-resource://file/session/<sid>/<path>`, dan memanggil `ctx.sidebarRight.openResource(address, { paneId, revealIfOpened: false })` langsung ke panel pratinjau sehingga panel pohon tidak pernah berkedip. Saat klik tidak dicegat (misalnya ketika host membuka file secara programatik), plugin beralih ke jalur observasi: menemukan tab host di snapshot `ctx.sidebarRight.openTabs`, membukanya kembali dengan `openResource(..., { replaceTab })` di panel tersemat, lalu menutup salinan host di dalam `setTimeout` — mengubah tata letak dalam notifikasi yang sama membuat surface crash.
+- Mode pratinjau: `localStorage` menyimpan `modes[sessionId]` per sesi (default `tabs` tidak pernah ditulis). Dalam mode `tabs`, plugin mengingat tab pratinjau yang dibukanya (`opened`, maksimal 64) agar hanya memfokuskan tabnya sendiri; dalam mode `replace`, ia mengarahkan `replaceTab` ke tab pratinjau panel itu saat ini, sehingga mengganti di tempat.
 - Pemisahan memakai `ctx.sidebarRight.split()`, lalu tab benih dibersihkan lewat selisih `openTabs`; host mengizinkan maksimal dua panel, jadi plugin kembali ke penempatan asli saat ruang tidak cukup.
 - Hanya API host publik yang dipakai (injeksi `slot`, `openResource` / `split` / `close` / `openTabs` / `mounted`); isi file tidak dibaca dan `remote.workspaceFiles` tidak diperlukan.
 

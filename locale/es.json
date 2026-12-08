@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Banco de trabajo de archivos del espacio de trabajo",
-    "description": "Añade un icono de anclaje y un botón «Acerca de & apoyo» a la cabecera de la página «Archivos» nativa de DeepSeek Harness: al abrir el árbol se ancla y la barra lateral derecha se divide, al hacer clic en un archivo se renderiza en la vista previa nativa de DSH y el siguiente clic reemplaza el contenido en el mismo sitio. Sin reemplazar la página nativa, solo lectura, 19 idiomas de interfaz. Grupo QQ de discusión: 391528810.",
+    "description": "Mejora la página «Archivos» nativa de DeepSeek Harness: añade a su cabecera 📌 anclar, 🔀 modo de vista previa y ♥ Acerca de & apoyo. Al abrir el árbol se ancla automáticamente y la barra lateral derecha se divide en dos paneles; al hacer clic en un archivo se entrega a la vista previa nativa de DSH — por defecto, cada archivo abre una nueva pestaña de vista previa como en un editor, hacer clic en un archivo ya abierto solo enfoca su pestaña, y el botón «modo de vista previa» vuelve a una sola pestaña con reemplazo en el mismo sitio. Sin reemplazar la página nativa, solo lectura, 19 idiomas de interfaz. Grupo QQ de discusión: 391528810.",
     "detail": "docs/DETAIL.es.md"
   }
 }

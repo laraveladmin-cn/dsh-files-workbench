@@ -4,7 +4,7 @@
   "fallback": "en",
   "meta": {
     "title": "Atelier de fichiers de l’espace de travail",
-    "description": "Ajoute une épingle et un bouton « À propos & soutien » à l’en-tête de la page « Fichiers » native de DeepSeek Harness : ouvrir l’arborescence l’épingle et divise la barre latérale droite, un clic sur un fichier le rend dans l’aperçu natif de DSH, et le clic suivant remplace le contenu sur place. Sans remplacer la page native, lecture seule, 19 langues d’interface. Groupe QQ de discussion : 391528810.",
+    "description": "Améliore la page « Fichiers » native de DeepSeek Harness : ajoute à son en-tête 📌 épingler, 🔀 mode d’aperçu et ♥ À propos & soutien. Ouvrir l’arborescence l’épingle et divise la barre latérale droite en deux volets ; un clic sur un fichier le confie à l’aperçu natif de DSH — par défaut, chaque fichier ouvre un nouvel onglet d’aperçu, comme dans un éditeur, un clic sur un fichier déjà ouvert ne fait que mettre son onglet au premier plan, et le bouton « mode d’aperçu » repasse à un onglet unique avec remplacement sur place. Sans remplacer la page native, lecture seule, 19 langues d’interface. Groupe QQ de discussion : 391528810.",
     "detail": "docs/DETAIL.fr.md"
   },
   "strings": {
@@ -14,6 +14,8 @@
     "tree.refresh": "Actualiser l’arborescence",
     "tree.pin": "Épingler l’arborescence (l’aperçu s’ouvre dans un volet à droite)",
     "tree.unpin": "Désépingler",
+    "tree.toTabs": "Passer à l’aperçu par onglets",
+    "tree.toReplace": "Passer à l’aperçu sur place",
     "support.open": "À propos & soutien",
     "support.title": "À propos & soutien",
     "support.about": "Extension de barre latérale droite de DeepSeek Harness : Fichiers de l'espace de travail",

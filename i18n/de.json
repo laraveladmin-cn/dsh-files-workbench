@@ -4,7 +4,7 @@
   "fallback": "en",
   "meta": {
     "title": "Workbench für Arbeitsbereichsdateien",
-    "description": "Ergänzt in der Kopfzeile der nativen „Dateien“-Seite von DeepSeek Harness eine Anheft-Schaltfläche und „Info & Unterstützung“: Beim Öffnen wird der Dateibaum angeheftet und die rechte Seitenleiste geteilt, ein Klick auf eine Datei rendert sie in der nativen Vorschau von DSH, und der nächste Klick ersetzt den Inhalt an Ort und Stelle. Kein Ersetzen der nativen Seite, schreibgeschützt, 19 Oberflächensprachen. Diskussions-QQ-Gruppe: 391528810.",
+    "description": "Erweitert die native „Dateien“-Seite von DeepSeek Harness: fügt ihrer Kopfzeile 📌 Anheften, 🔀 Vorschaumodus und ♥ Info & Unterstützung hinzu. Beim Öffnen des Baums wird er automatisch angeheftet und die rechte Seitenleiste teilt sich in zwei Bereiche; ein Klick auf eine Datei übergibt sie an die native Vorschau von DSH – standardmäßig öffnet jede Datei wie in einem Editor einen neuen Vorschau-Tab, ein Klick auf eine bereits geöffnete Datei fokussiert nur deren Tab, und die Schaltfläche „Vorschaumodus“ schaltet zurück auf einen einzelnen Tab mit Ersetzen an Ort und Stelle. Kein Ersetzen der nativen Seite, schreibgeschützt, 19 Oberflächensprachen. Diskussions-QQ-Gruppe: 391528810.",
     "detail": "docs/DETAIL.de.md"
   },
   "strings": {
@@ -14,6 +14,8 @@
     "tree.refresh": "Baum aktualisieren",
     "tree.pin": "Baum anheften (Vorschau öffnet sich im rechten Bereich)",
     "tree.unpin": "Lösen",
+    "tree.toTabs": "Zur Tab-Vorschau wechseln",
+    "tree.toReplace": "Zur Inline-Vorschau wechseln",
     "support.open": "Info & Unterstützung",
     "support.title": "Info & Unterstützung",
     "support.about": "Ein DeepSeek-Harness-Plugin für die rechte Seitenleiste: Arbeitsbereichsdateien",

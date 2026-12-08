@@ -4,7 +4,7 @@
   "fallback": "en",
   "meta": {
     "title": "Werkbank voor werkruimtebestanden",
-    "description": "Voegt een pin en een knop ‘Over en ondersteuning’ toe aan de titelbalk van de native pagina ‘Bestanden’ van DeepSeek Harness: de boom openen laat de pin oplichten en splitst de rechterzijbalk, een klik op een bestand toont het in het native voorbeeld van DSH en de volgende klik vervangt de inhoud ter plekke. Geen vervanging van de native pagina, alleen-lezen, 19 interfacetalen. QQ-groep voor discussie: 391528810.",
+    "description": "Verbetert de native pagina ‘Bestanden’ van DeepSeek Harness: voegt 📌 vastzetten, 🔀 voorbeeldmodus en ♥ Over en ondersteuning toe aan de titelbalk. De boom openen zet hem automatisch vast en splitst de rechterzijbalk in twee panelen; een klik op een bestand geeft het door aan het native voorbeeld van DSH — standaard opent elk bestand een nieuw voorbeeldtabblad, zoals in een editor, een klik op een al geopend bestand focust alleen dat tabblad, en de knop ‘voorbeeldmodus’ schakelt terug naar één tabblad met vervangen ter plekke. Geen vervanging van de native pagina, alleen-lezen, 19 interfacetalen. QQ-groep voor discussie: 391528810.",
     "detail": "docs/DETAIL.nl.md"
   },
   "strings": {
@@ -14,6 +14,8 @@
     "tree.refresh": "Boom vernieuwen",
     "tree.pin": "Boom vastzetten (voorbeeld opent in een paneel rechts)",
     "tree.unpin": "Losmaken",
+    "tree.toTabs": "Overschakelen naar tabbladvoorbeeld",
+    "tree.toReplace": "Overschakelen naar in-place voorbeeld",
     "support.open": "Over en ondersteuning",
     "support.title": "Over en ondersteuning",
     "support.about": "Plug-in voor de rechterzijbalk van DeepSeek Harness: Werkruimtebestanden",

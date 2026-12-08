@@ -1,16 +1,17 @@
 <!--LANG_SWITCH-->
 **简体中文** · [繁體中文](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.zh-Hant.md) · [English](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.en.md) · [العربية](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.ar.md) · [Deutsch](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.de.md) · [Español](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.es.md) · [Français](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.fr.md) · [हिन्दी](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.hi.md) · [Bahasa Indonesia](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.id.md) · [Italiano](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.it.md) · [日本語](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.ja.md) · [한국어](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.ko.md) · [Nederlands](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.nl.md) · [Polski](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.pl.md) · [Português](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.pt.md) · [Русский](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.ru.md) · [ไทย](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.th.md) · [Türkçe](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.tr.md) · [Tiếng Việt](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.vi.md)
 
-![原生「工作区文件」页标题栏新增固定图钉与支持按钮，右栏是 DSH 原生预览](images/window.zh.png)
+![原生「工作区文件」页标题栏新增固定、预览方式与支持按钮，右栏是 DSH 原生预览的两个文件标签](images/window.zh.png)
 
-**工作区文件工作台**不是一个新的文件浏览器：它增强 DeepSeek Harness 自带的「工作区文件」页。插件只在该页标题栏右侧加 **📌 图钉** 与 **♥ 关于与支持** 两个图标——打开树时图钉自动点亮并把右侧栏分成两栏，点文件交给 DSH 原生预览渲染，再点文件就地在原标签内替换。路径、刷新、搜索、VS Code 下拉等原生按钮一个不少。
+**工作区文件工作台**不是一个新的文件浏览器：它增强 DeepSeek Harness 自带的「工作区文件」页。插件只在该页标题栏右侧加 **📌 图钉**、**🔀 预览方式** 与 **♥ 关于与支持** 三个图标——打开树时图钉自动点亮并把右侧栏分成两栏，点文件交给 DSH 原生预览渲染；默认像编辑器一样每个文件一个新标签，也可以一键切回单标签原位替换。路径、刷新、搜索、VS Code 下拉等原生按钮一个不少。
 
 ## 功能
 
-- **原生页增强**：不替换、不重画「工作区文件」页，只注入两个图标。
+- **原生页增强**：不替换、不重画「工作区文件」页，只注入三个图标。
 - **打开即固定**：树标签出现时自动点亮图钉并分栏（树在左、预览在右），图钉状态按会话记忆。
 - **原生预览**：Markdown 渲染、代码高亮、图片 / PDF / Office 预览全部用宿主原生能力；插件不读取文件、不转换内容。
-- **原位替换**：每个栏只保留一个预览标签，换文件时替换内容，树不动、标签不堆叠。
+- **默认新标签（编辑器式）**：每个文件开一个新预览标签，已开的保留；点已打开的文件只聚焦。拆栏的宿主默认页只被第一个预览接管。
+- **原位替换可选**：点「🔀 预览方式」切回单标签替换；该模式下 ⌘/Ctrl 点击仍会新开标签。预览方式按会话记住。
 - **一键定位**：固定态下预览标题栏有瞄准器按钮，点击后固定树展开到该文件、滚动到可见并高亮整行；折叠的目录会逐级展开，取消固定后按钮消失。
 - **关于与支持**：♥ 打开对话框，顶部说明当前插件，含 QQ 群、支付宝 / 微信收款码、插件版本与 GitHub / Gitee 仓库；底部 **插件详情 ›** 直达 DSH 插件管理页，可启用/停用或配置；二维码在 DSH 内放大，不跳浏览器。
 - **19 种界面语言**：跟随 DSH 语言切换，含阿拉伯语 RTL；无构建、无额外依赖。
@@ -19,8 +20,8 @@
 
 1. 打开右侧栏，点栏顶「+」，在引导页点 **固定文件树**。
 2. 树打开时图钉自动点亮、右侧栏自动分成两栏（右栏已两栏或空间不足时按宿主规则放置）。
-3. 点树里的文件 → 右栏用 DSH 原生预览打开。
-4. 再点另一个文件 → 预览在原标签内替换，树保持固定。
+3. 点树里的文件 → 右栏用 DSH 原生预览打开（默认新增预览标签）。
+4. 再点另一个文件 → 再新增一个标签，之前打开的保留；点已打开的文件只聚焦。想恢复单标签原位替换：点标题栏的 🔀 预览方式（该模式下 ⌘/Ctrl 点击仍会新开标签）。
 5. 固定态下点预览标题栏的瞄准器按钮，固定树会展开到该文件并高亮整行（折叠目录逐级展开）。
 6. 点图钉取消固定，交还原生行为；想恢复再点一次。♥ 打开「关于与支持」。
 
@@ -41,4 +42,4 @@ QQ 群：**391528810**，扫码加入。
 
 [![LaravelAdmin QQ 群二维码](https://cdn.jsdelivr.net/gh/laraveladmin-cn/dsh-stay-awake@main/docs/images/qq-group.png)](https://cdn.jsdelivr.net/gh/laraveladmin-cn/dsh-stay-awake@main/docs/images/qq-group.png)
 
-版本 0.7.0 · [GitHub](https://github.com/laraveladmin-cn/dsh-files-workbench) · [Gitee](https://gitee.com/zsping1989/dsh-files-workbench)。README 的「支持项目」一节有作者收款码；文件页标题栏的 ♥ 在 DSH 内打开同一个对话框，二维码可在应用内放大；对话框底部的「插件详情 ›」会跳到 DSH 插件管理里本插件的页面，方便随时启用/停用或配置。
+版本 0.8.0 · [GitHub](https://github.com/laraveladmin-cn/dsh-files-workbench) · [Gitee](https://gitee.com/zsping1989/dsh-files-workbench)。README 的「支持项目」一节有作者收款码；文件页标题栏的 ♥ 在 DSH 内打开同一个对话框，二维码可在应用内放大；对话框底部的「插件详情 ›」会跳到 DSH 插件管理里本插件的页面，方便随时启用/停用或配置。

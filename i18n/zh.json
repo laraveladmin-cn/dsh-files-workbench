@@ -4,7 +4,7 @@
   "fallback": null,
   "meta": {
     "title": "工作区文件工作台",
-    "description": "在 DeepSeek Harness 原生「文件」页标题栏加入固定图钉与「关于与支持」：打开文件树即自动固定并把右侧栏分成两栏，点击文件交给 DSH 原生预览渲染，再点文件在原标签内原位替换。不替换原生页面、只读、支持 19 种界面语言。交流 QQ 群：391528810。",
+    "description": "增强 DeepSeek Harness 原生「文件」页：标题栏加入 📌 固定图钉、🔀 预览方式与 ♥ 关于与支持。打开文件树即自动固定并把右侧栏分成两栏，点击文件交给 DSH 原生预览渲染；默认像编辑器一样每个文件开一个新预览标签、点已打开的文件只聚焦，点「预览方式」可切回单标签原位替换。不替换原生页面、只读、支持 19 种界面语言。交流 QQ 群：391528810。",
     "detail": "docs/DETAIL.zh.md"
   },
   "strings": {
@@ -14,6 +14,8 @@
     "tree.refresh": "刷新目录",
     "tree.pin": "固定文件树（预览在右侧分栏打开）",
     "tree.unpin": "取消固定",
+    "tree.toTabs": "改为新标签预览",
+    "tree.toReplace": "改为原位预览",
     "support.open": "关于与支持",
     "support.title": "关于与支持",
     "support.about": "DeepSeek Harness 右侧栏插件：工作区文件工作台",

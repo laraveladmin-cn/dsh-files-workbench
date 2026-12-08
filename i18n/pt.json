@@ -4,7 +4,7 @@
   "fallback": null,
   "meta": {
     "title": "Bancada de Arquivos do Espaço de Trabalho",
-    "description": "Adiciona um ícone de fixação e um botão «Sobre & apoio» ao cabeçalho da página «Arquivos» nativa do DeepSeek Harness: ao abrir a árvore ela é fixada e a barra lateral direita se divide, ao clicar em um arquivo ele é renderizado na visualização nativa do DSH e o clique seguinte substitui o conteúdo no mesmo lugar. Sem substituir a página nativa, somente leitura, 19 idiomas de interface. Grupo QQ de discussão: 391528810.",
+    "description": "Melhora a página «Arquivos» nativa do DeepSeek Harness: adiciona ao cabeçalho 📌 fixar, 🔀 modo de visualização e ♥ Sobre & apoio. Ao abrir a árvore ela é fixada automaticamente e a barra lateral direita se divide em dois painéis; clicar em um arquivo o entrega à visualização nativa do DSH — por padrão, cada arquivo abre uma nova aba de visualização, como em um editor, clicar em um arquivo já aberto apenas focaliza a aba dele, e o botão «modo de visualização» volta a uma única aba com substituição no mesmo lugar. Sem substituir a página nativa, somente leitura, 19 idiomas de interface. Grupo QQ de discussão: 391528810.",
     "detail": "docs/DETAIL.pt.md"
   },
   "strings": {
@@ -14,6 +14,8 @@
     "tree.refresh": "Atualizar árvore",
     "tree.pin": "Fixar a árvore (a visualização abre em um painel à direita)",
     "tree.unpin": "Desafixar",
+    "tree.toTabs": "Mudar para prévia em abas",
+    "tree.toReplace": "Mudar para prévia no local",
     "support.open": "Sobre & apoio",
     "support.title": "Sobre & apoio",
     "support.about": "Plugin da barra lateral direita do DeepSeek Harness: Arquivos do espaço de trabalho",

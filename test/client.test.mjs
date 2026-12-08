@@ -79,3 +79,22 @@ test('the preview header gains a reveal control, but only while the tree is pinn
   // The located row borrows the host's own "current" fill.
   assert.match(client, /li\[data-files-workbench-located\] > div \{ background: var\(--dsw-alias-interactive-bg-active/)
 })
+
+test('preview mode defaults to tabs, remembers replace per session, and a modifier click forces a new tab', () => {
+  assert.match(client, /const PREVIEW_MODES = \['tabs', 'replace'\]/)
+  assert.match(client, /state\.modes\[key\] === 'replace' \? 'replace' : 'tabs'/, 'tabs must be the default mode')
+  assert.match(client, /function setPreviewMode\(key, mode\)/)
+  // Both modes are reachable from the third header button.
+  assert.match(client, /function ModeButton\(\{ tabs, title, onClick \}\)/)
+  assert.match(client, /data-files-workbench-mode': tabs \? 'tabs' : 'replace'/)
+  assert.match(client, /'aria-pressed': tabs/)
+  assert.match(client, /function IconTabs\(/)
+  assert.match(client, /function IconInPlace\(/)
+  // Replace mode only reuses the tab it opened itself; tab mode dedupes by address.
+  assert.match(client, /function replaceTabFor\(/)
+  assert.match(client, /function openPreviewTabOf\(/)
+  assert.match(client, /opened:/)
+  // ⌘/Ctrl click keeps the in-place mode but opens a new tab.
+  assert.match(client, /const forceTabs = event\.metaKey \|\| event\.ctrlKey/)
+  assert.match(client, /openInPreviewPane\(key, fileAddressOf\(sessionId, root, path\), \{ forceTabs \}\)/)
+})

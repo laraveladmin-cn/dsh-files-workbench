@@ -53,6 +53,8 @@ window.__ModuleLoader__.load({
         "tree.refresh": "刷新目录",
         "tree.pin": "固定文件树（预览在右侧分栏打开）",
         "tree.unpin": "取消固定",
+        "tree.toTabs": "改为新标签预览",
+        "tree.toReplace": "改为原位预览",
         "support.open": "关于与支持",
         "support.title": "关于与支持",
         "support.about": "DeepSeek Harness 右侧栏插件：工作区文件工作台",
@@ -79,6 +81,8 @@ window.__ModuleLoader__.load({
         "tree.refresh": "重新整理目錄樹",
         "tree.pin": "釘選目錄樹（預覽在右側窗格開啟）",
         "tree.unpin": "取消釘選",
+        "tree.toTabs": "改為新分頁預覽",
+        "tree.toReplace": "改為原位預覽",
         "support.open": "關於與支援",
         "support.title": "關於與支援",
         "support.about": "DeepSeek Harness 右側欄外掛：工作區檔案工作台",
@@ -105,6 +109,8 @@ window.__ModuleLoader__.load({
         "tree.refresh": "Refresh tree",
         "tree.pin": "Pin the tree (preview opens in a pane on the right)",
         "tree.unpin": "Unpin",
+        "tree.toTabs": "Switch to tabbed preview",
+        "tree.toReplace": "Switch to in-place preview",
         "support.open": "About & support",
         "support.title": "About & support",
         "support.about": "A DeepSeek Harness right-sidebar plugin: Workspace files workbench",
@@ -131,6 +137,8 @@ window.__ModuleLoader__.load({
         "tree.refresh": "تحديث الشجرة",
         "tree.pin": "تثبيت الشجرة (تُفتح المعاينة في جزء على اليمين)",
         "tree.unpin": "إلغاء التثبيت",
+        "tree.toTabs": "التبديل إلى معاينة بعلامات تبويب",
+        "tree.toReplace": "التبديل إلى المعاينة في المكان",
         "support.open": "حول الإضافة والدعم",
         "support.title": "حول الإضافة والدعم",
         "support.about": "إضافة الشريط الجانبي الأيمن في DeepSeek Harness: ملفات مساحة العمل",
@@ -157,6 +165,8 @@ window.__ModuleLoader__.load({
         "tree.refresh": "Baum aktualisieren",
         "tree.pin": "Baum anheften (Vorschau öffnet sich im rechten Bereich)",
         "tree.unpin": "Lösen",
+        "tree.toTabs": "Zur Tab-Vorschau wechseln",
+        "tree.toReplace": "Zur Inline-Vorschau wechseln",
         "support.open": "Info & Unterstützung",
         "support.title": "Info & Unterstützung",
         "support.about": "Ein DeepSeek-Harness-Plugin für die rechte Seitenleiste: Arbeitsbereichsdateien",
@@ -183,6 +193,8 @@ window.__ModuleLoader__.load({
         "tree.refresh": "Actualizar árbol",
         "tree.pin": "Anclar el árbol (la vista previa se abre en el panel derecho)",
         "tree.unpin": "Desanclar",
+        "tree.toTabs": "Cambiar a vista previa en pestañas",
+        "tree.toReplace": "Cambiar a vista previa en el lugar",
         "support.open": "Acerca de & apoyo",
         "support.title": "Acerca de & apoyo",
         "support.about": "Complemento de la barra lateral derecha de DeepSeek Harness: Archivos del espacio de trabajo",
@@ -209,6 +221,8 @@ window.__ModuleLoader__.load({
         "tree.refresh": "Actualiser l’arborescence",
         "tree.pin": "Épingler l’arborescence (l’aperçu s’ouvre dans un volet à droite)",
         "tree.unpin": "Désépingler",
+        "tree.toTabs": "Passer à l’aperçu par onglets",
+        "tree.toReplace": "Passer à l’aperçu sur place",
         "support.open": "À propos & soutien",
         "support.title": "À propos & soutien",
         "support.about": "Extension de barre latérale droite de DeepSeek Harness : Fichiers de l'espace de travail",
@@ -235,6 +249,8 @@ window.__ModuleLoader__.load({
         "tree.refresh": "ट्री रीफ़्रेश करें",
         "tree.pin": "ट्री पिन करें (पूर्वावलोकन दाईं ओर के पैन में खुलता है)",
         "tree.unpin": "अनपिन करें",
+        "tree.toTabs": "टैब पूर्वावलोकन पर स्विच करें",
+        "tree.toReplace": "इन-प्लेस पूर्वावलोकन पर स्विच करें",
         "support.open": "परिचय और समर्थन",
         "support.title": "परिचय और समर्थन",
         "support.about": "DeepSeek Harness का दायाँ साइडबार प्लगइन: वर्कस्पेस फ़ाइलें",
@@ -261,6 +277,8 @@ window.__ModuleLoader__.load({
         "tree.refresh": "Segarkan pohon",
         "tree.pin": "Sematkan pohon (pratinjau terbuka di panel kanan)",
         "tree.unpin": "Lepas sematan",
+        "tree.toTabs": "Beralih ke pratinjau bertab",
+        "tree.toReplace": "Beralih ke pratinjau di tempat",
         "support.open": "Tentang & dukungan",
         "support.title": "Tentang & dukungan",
         "support.about": "Plugin bilah samping kanan DeepSeek Harness: File ruang kerja",
@@ -287,6 +305,8 @@ window.__ModuleLoader__.load({
         "tree.refresh": "Aggiorna albero",
         "tree.pin": "Fissa l'albero (l'anteprima si apre in un riquadro a destra)",
         "tree.unpin": "Rimuovi fissaggio",
+        "tree.toTabs": "Passa all’anteprima a schede",
+        "tree.toReplace": "Passa all’anteprima in sede",
         "support.open": "Informazioni e supporto",
         "support.title": "Informazioni e supporto",
         "support.about": "Plugin della barra laterale destra di DeepSeek Harness: File dell'area di lavoro",
@@ -313,6 +333,8 @@ window.__ModuleLoader__.load({
         "tree.refresh": "ツリーを更新",
         "tree.pin": "ツリーをピン留め（プレビューは右ペインで開く）",
         "tree.unpin": "ピン留めを解除",
+        "tree.toTabs": "タブ表示のプレビューに切り替え",
+        "tree.toReplace": "現在のタブでプレビューに切り替え",
         "support.open": "概要とサポート",
         "support.title": "概要とサポート",
         "support.about": "DeepSeek Harness の右サイドバープラグイン「ワークスペースのファイル」",
@@ -339,6 +361,8 @@ window.__ModuleLoader__.load({
         "tree.refresh": "트리 새로고침",
         "tree.pin": "트리 고정(미리보기가 오른쪽 창에서 열림)",
         "tree.unpin": "고정 해제",
+        "tree.toTabs": "탭 미리보기로 전환",
+        "tree.toReplace": "인플레이스 미리보기로 전환",
         "support.open": "소개 및 지원",
         "support.title": "소개 및 지원",
         "support.about": "DeepSeek Harness 오른쪽 사이드바 플러그인 '워크스페이스 파일'",
@@ -365,6 +389,8 @@ window.__ModuleLoader__.load({
         "tree.refresh": "Boom vernieuwen",
         "tree.pin": "Boom vastzetten (voorbeeld opent in een paneel rechts)",
         "tree.unpin": "Losmaken",
+        "tree.toTabs": "Overschakelen naar tabbladvoorbeeld",
+        "tree.toReplace": "Overschakelen naar in-place voorbeeld",
         "support.open": "Over en ondersteuning",
         "support.title": "Over en ondersteuning",
         "support.about": "Plug-in voor de rechterzijbalk van DeepSeek Harness: Werkruimtebestanden",
@@ -391,6 +417,8 @@ window.__ModuleLoader__.load({
         "tree.refresh": "Odśwież drzewo",
         "tree.pin": "Przypnij drzewo (podgląd otwiera się w panelu po prawej)",
         "tree.unpin": "Odepnij",
+        "tree.toTabs": "Przełącz na podgląd w kartach",
+        "tree.toReplace": "Przełącz na podgląd w miejscu",
         "support.open": "O wtyczce i wsparcie",
         "support.title": "O wtyczce i wsparcie",
         "support.about": "Wtyczka prawego panelu DeepSeek Harness: Pliki obszaru roboczego",
@@ -417,6 +445,8 @@ window.__ModuleLoader__.load({
         "tree.refresh": "Atualizar árvore",
         "tree.pin": "Fixar a árvore (a visualização abre em um painel à direita)",
         "tree.unpin": "Desafixar",
+        "tree.toTabs": "Mudar para prévia em abas",
+        "tree.toReplace": "Mudar para prévia no local",
         "support.open": "Sobre & apoio",
         "support.title": "Sobre & apoio",
         "support.about": "Plugin da barra lateral direita do DeepSeek Harness: Arquivos do espaço de trabalho",
@@ -443,6 +473,8 @@ window.__ModuleLoader__.load({
         "tree.refresh": "Обновить дерево",
         "tree.pin": "Закрепить дерево (просмотр откроется в панели справа)",
         "tree.unpin": "Открепить",
+        "tree.toTabs": "Переключить на предпросмотр во вкладках",
+        "tree.toReplace": "Переключить на предпросмотр на месте",
         "support.open": "О плагине и поддержке",
         "support.title": "О плагине и поддержке",
         "support.about": "Плагин правой панели DeepSeek Harness «Файлы рабочей области»",
@@ -469,6 +501,8 @@ window.__ModuleLoader__.load({
         "tree.refresh": "รีเฟรชแผนผัง",
         "tree.pin": "ปักหมุดแผนผัง (ตัวอย่างจะเปิดในบานหน้าต่างด้านขวา)",
         "tree.unpin": "ยกเลิกการปักหมุด",
+        "tree.toTabs": "สลับเป็นตัวอย่างแบบแท็บ",
+        "tree.toReplace": "สลับเป็นตัวอย่างในตำแหน่ง",
         "support.open": "เกี่ยวกับและสนับสนุน",
         "support.title": "เกี่ยวกับและสนับสนุน",
         "support.about": "ปลั๊กอินแถบข้างขวาของ DeepSeek Harness: ไฟล์เวิร์กสเปซ",
@@ -495,6 +529,8 @@ window.__ModuleLoader__.load({
         "tree.refresh": "Ağacı yenile",
         "tree.pin": "Ağacı sabitle (önizleme sağdaki bölmede açılır)",
         "tree.unpin": "Sabitlemeyi kaldır",
+        "tree.toTabs": "Sekmeli önizlemeye geç",
+        "tree.toReplace": "Yerinde önizlemeye geç",
         "support.open": "Hakkında ve destek",
         "support.title": "Hakkında ve destek",
         "support.about": "DeepSeek Harness sağ kenar çubuğu eklentisi: Çalışma alanı dosyaları",
@@ -521,6 +557,8 @@ window.__ModuleLoader__.load({
         "tree.refresh": "Làm mới cây",
         "tree.pin": "Ghim cây (bản xem trước mở ở khung bên phải)",
         "tree.unpin": "Bỏ ghim",
+        "tree.toTabs": "Chuyển sang xem trước dạng thẻ",
+        "tree.toReplace": "Chuyển sang xem trước tại chỗ",
         "support.open": "Giới thiệu & ủng hộ",
         "support.title": "Giới thiệu & ủng hộ",
         "support.about": "Plugin thanh bên phải DeepSeek Harness: Tệp không gian làm việc",
@@ -551,7 +589,7 @@ window.__ModuleLoader__.load({
     /** The plugin's own preview tab type up to 0.3.x, retired in 0.4.0. */
     const LEGACY_PREVIEW_KIND = 'files-workbench-preview'
     const STORAGE_KEY = 'dsh-files-workbench.state.v1'
-    const PLUGIN_VERSION = '0.7.0'
+    const PLUGIN_VERSION = '0.8.0'
     /** The npm package name, also the id the Plugins panel knows the bundle by. */
     const PACKAGE_NAME = 'dsh-files-workbench'
     const CURRENT_KEY = 'current'
@@ -573,8 +611,10 @@ window.__ModuleLoader__.load({
       return value !== null && typeof value === 'object' && !Array.isArray(value) ? value : {}
     }
 
+    const PREVIEW_MODES = ['tabs', 'replace']
+
     function loadState() {
-      const empty = { pins: {}, previews: {} }
+      const empty = { pins: {}, previews: {}, modes: {} }
       try {
         const raw = localStorage.getItem(STORAGE_KEY)
         if (raw === null) return empty
@@ -583,13 +623,22 @@ window.__ModuleLoader__.load({
         const previews = {}
         for (const [key, value] of Object.entries(asRecord(asRecord(parsed).previews))) {
           const entry = asRecord(value)
-          if (typeof entry.tabId !== 'string') continue
+          const paneId = typeof entry.paneId === 'string' ? entry.paneId : undefined
+          if (paneId === undefined) continue
           previews[key] = {
-            tabId: entry.tabId,
-            paneId: typeof entry.paneId === 'string' ? entry.paneId : undefined,
+            paneId,
+            tabId: typeof entry.tabId === 'string' ? entry.tabId : undefined,
+            seedTabId: typeof entry.seedTabId === 'string' ? entry.seedTabId : undefined,
+            /* Preview tabs this plugin opened in the remembered pane. Used to
+             * focus an already open file instead of stacking a duplicate. */
+            opened: Array.isArray(entry.opened) ? entry.opened.filter(id => typeof id === 'string').slice(-64) : [],
           }
         }
-        return { pins, previews }
+        const modes = {}
+        for (const [key, value] of Object.entries(asRecord(asRecord(parsed).modes))) {
+          if (PREVIEW_MODES.includes(value)) modes[key] = value
+        }
+        return { pins, previews, modes }
       } catch (_error) {
         return empty
       }
@@ -616,7 +665,11 @@ window.__ModuleLoader__.load({
     function publish(next) {
       snapshot = next
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify({ pins: snapshot.pins, previews: snapshot.previews }))
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          pins: snapshot.pins,
+          previews: snapshot.previews,
+          modes: snapshot.modes,
+        }))
       } catch (_error) { /* storage unavailable: state is session-only */ }
       for (const listener of [...listeners]) listener()
     }
@@ -637,6 +690,21 @@ window.__ModuleLoader__.load({
       if (entry === undefined || (entry.tabId === undefined && entry.paneId === undefined)) delete previews[key]
       else previews[key] = entry
       publish({ ...snapshot, previews })
+    }
+
+    /* How a pinned tree opens files in the preview pane:
+     * - 'tabs'    (default) every file gets its own tab, like an editor;
+     * - 'replace' the pane keeps one preview tab and rewrites its content.
+     * Only the non-default choice is stored. */
+    function previewModeOf(key) {
+      return snapshot.modes[key] === 'replace' ? 'replace' : 'tabs'
+    }
+
+    function setPreviewMode(key, mode) {
+      const modes = { ...snapshot.modes }
+      if (mode === 'replace') modes[key] = 'replace'
+      else delete modes[key]
+      publish({ ...snapshot, modes })
     }
 
     function setSupportOpen(open) {
@@ -685,6 +753,27 @@ window.__ModuleLoader__.load({
       h('circle', { cx: 8, cy: 8, r: 4.2 }),
       h('circle', { cx: 8, cy: 8, r: 0.6, fill: 'currentColor', stroke: 'none' }),
       h('path', { d: 'M8 1.3v3.1M8 11.6v3.1M1.3 8h3.1M11.6 8h3.1' }))
+    }
+
+    /* The preview-mode control: stacked tabs mean "every file its own tab",
+     * one framed tab means "rewrite this tab in place". Both are drawn like the
+     * reveal glyph, in the same 16px stroke box as the host's sprite icons. */
+    function IconTabs({ size = 16 }) {
+      return h('svg', {
+        width: size, height: size, viewBox: '0 0 16 16', fill: 'none', stroke: 'currentColor',
+        strokeWidth: 1.4, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': 'true',
+      },
+      h('rect', { x: 2.2, y: 2.2, width: 7.6, height: 7.6, rx: 1.5 }),
+      h('rect', { x: 6.2, y: 6.2, width: 7.6, height: 7.6, rx: 1.5, fill: 'var(--dsw-alias-bg-layer-1, #fff)' }))
+    }
+
+    function IconInPlace({ size = 16 }) {
+      return h('svg', {
+        width: size, height: size, viewBox: '0 0 16 16', fill: 'none', stroke: 'currentColor',
+        strokeWidth: 1.4, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': 'true',
+      },
+      h('rect', { x: 2.2, y: 3.4, width: 11.6, height: 9.2, rx: 1.6 }),
+      h('path', { d: 'M8 6.1v3.8M6.3 8.1 8 9.9l1.7-1.8' }))
     }
 
     /* --------------------------------------------------------------- styles */
@@ -834,7 +923,10 @@ window.__ModuleLoader__.load({
           }
           if (paneId === undefined) return undefined
           const seeded = sidebar.openTabs.getSnapshot().filter(tab => !before.has(tab.tabId))
-          rememberPreview(key, { paneId, tabId: seeded.length === 1 ? seeded[0].tabId : undefined })
+          const seedTabId = seeded.length === 1 ? seeded[0].tabId : undefined
+          /* The seed page the split leaves behind is the one tab the first
+           * preview is welcome to take over, in either preview mode. */
+          rememberPreview(key, { paneId, tabId: seedTabId, seedTabId, opened: [] })
           return paneId
         }
 
@@ -866,10 +958,50 @@ window.__ModuleLoader__.load({
         }
 
         /**
+         * Which tab the next preview takes over, if any:
+         * - in `replace` mode the pane keeps rewriting its one preview tab;
+         * - in `tabs` mode only the seed page a split left behind gives way,
+         *   every following file opens its own tab.
+         * `forceTabs` mirrors an editor's modifier click: a new tab even when
+         * the pane is currently in replace mode.
+         */
+        function replaceTabFor(key, sidebar, sourceTabId, forceTabs) {
+          const known = getSnapshot().previews[key] ?? {}
+          const alive = openTabIds(sidebar)
+          if (forceTabs !== true && previewModeOf(key) === 'replace') {
+            return known.tabId !== undefined && known.tabId !== sourceTabId && alive.has(known.tabId)
+              ? known.tabId
+              : undefined
+          }
+          const seed = known.seedTabId
+          return seed !== undefined && seed === known.tabId && seed !== sourceTabId && alive.has(seed)
+            ? seed
+            : undefined
+        }
+
+        /** A file this plugin already opened in the preview pane: focus it. */
+        function openPreviewTabOf(key, sidebar, address, sourceTabId) {
+          const known = getSnapshot().previews[key] ?? {}
+          const alive = openTabIds(sidebar)
+          const opened = Array.isArray(known.opened) ? known.opened : []
+          return sidebar.openTabs.getSnapshot().find(tab => tab.sessionId === key
+            && tab.contentId === address
+            && tab.tabId !== sourceTabId
+            && opened.includes(tab.tabId)
+            && alive.has(tab.tabId))
+        }
+
+        function rememberOpenedTab(key, entry, alive, tabId) {
+          const opened = (Array.isArray(entry.opened) ? entry.opened : [])
+            .filter(id => alive.has(id) && id !== tabId)
+          return { ...entry, tabId, seedTabId: undefined, opened: [...opened, tabId].slice(-64) }
+        }
+
+        /**
          * The native workspace-files page opens a file through the host itself.
          * When the pin is lit, move that freshly opened preview into the split
-         * pane on the right and drop the duplicate from the tree's pane. The
-         * preview tab is replaced in place, so one preview tab is all there is.
+         * pane on the right and drop the duplicate from the tree's pane. How the
+         * preview pane treats the previous file follows the preview mode.
          */
         function routePreview(key, sourceTab) {
           const sidebar = ctx.sidebarRight
@@ -879,9 +1011,18 @@ window.__ModuleLoader__.load({
             const alive = openTabIds(sidebar)
             const paneId = known.paneId ?? ensurePreviewPane(key)
             if (paneId === undefined) return
-            const replaceTab = known.tabId !== undefined && known.tabId !== sourceTab.tabId && alive.has(known.tabId)
-              ? known.tabId
-              : undefined
+            /* The same file is already open in the preview pane: bring that tab
+             * forward (tabbed mode) instead of stacking a duplicate. */
+            const existing = openPreviewTabOf(key, sidebar, address, sourceTab.tabId)
+            if (existing !== undefined) {
+              try { sidebar.focus(existing.tabId) } catch (_error) { /* gone */ }
+              rememberPreview(key, rememberOpenedTab(key, known, alive, existing.tabId))
+              setTimeout(() => {
+                try { sidebar.close(sourceTab.tabId) } catch (_error) { /* already closed */ }
+              }, 0)
+              return
+            }
+            const replaceTab = replaceTabFor(key, sidebar, sourceTab.tabId, false)
             /* `revealIfOpened: false` is what lets the pane take a second tab for
              * the same file: with the default the host would only reveal the copy
              * the workspace-files page just opened for itself. */
@@ -901,7 +1042,7 @@ window.__ModuleLoader__.load({
               rememberPreview(key, { paneId })
               return
             }
-            rememberPreview(key, { paneId, tabId: opened.tabId })
+            rememberPreview(key, rememberOpenedTab(key, { ...known, paneId }, alive, opened.tabId))
             /* The host's own copy is closed one tick later: closing it inside the
              * inventory notification makes the sidebar render a tab that is no
              * longer committed. */
@@ -915,15 +1056,23 @@ window.__ModuleLoader__.load({
         /**
          * The pinned click path: open the file straight into the remembered
          * preview pane, without letting the host first create a copy in the
-         * tree's own pane. Returns false when the split cannot be made, so the
-         * caller can hand the click back to the host untouched.
+         * tree's own pane. `options.forceTabs` opens a new tab even in replace
+         * mode (a modifier click). Returns false when the split cannot be made,
+         * so the caller can hand the click back to the host untouched.
          */
-        function openInPreviewPane(key, address) {
+        function openInPreviewPane(key, address, options) {
+          const forceTabs = options !== undefined && options.forceTabs === true
           const sidebar = ctx.sidebarRight
           const known = getSnapshot().previews[key] ?? {}
           if (known.paneId !== undefined) {
             const alive = openTabIds(sidebar)
-            const replaceTab = known.tabId !== undefined && alive.has(known.tabId) ? known.tabId : undefined
+            const existing = openPreviewTabOf(key, sidebar, address, undefined)
+            if (existing !== undefined) {
+              try { sidebar.focus(existing.tabId) } catch (_error) { /* gone */ }
+              rememberPreview(key, rememberOpenedTab(key, known, alive, existing.tabId))
+              return true
+            }
+            const replaceTab = replaceTabFor(key, sidebar, undefined, forceTabs)
             routedAt.set(address, Date.now())
             try {
               sidebar.openResource(address, replaceTab === undefined
@@ -935,7 +1084,9 @@ window.__ModuleLoader__.load({
             }
             if (getSnapshot().previews[key]?.paneId !== undefined) {
               const opened = sidebar.openTabs.getSnapshot().find(tab => !alive.has(tab.tabId) && tab.contentId === address)
-              rememberPreview(key, opened === undefined ? { paneId: known.paneId } : { paneId: known.paneId, tabId: opened.tabId })
+              rememberPreview(key, opened === undefined
+                ? { paneId: known.paneId, tabId: replaceTab, seedTabId: undefined, opened: Array.isArray(known.opened) ? known.opened : [] }
+                : rememberOpenedTab(key, { ...known, paneId: known.paneId }, alive, opened.tabId))
               return true
             }
           }
@@ -957,7 +1108,7 @@ window.__ModuleLoader__.load({
             rememberPreview(key, {})
             return false
           }
-          rememberPreview(key, { paneId })
+          rememberPreview(key, { paneId, tabId: undefined, seedTabId: undefined, opened: [] })
           setTimeout(() => {
             const added = sidebar.openTabs.getSnapshot().filter(tab => !before.has(tab.tabId))
             const preview = added.find(tab => tab.contentId === address)
@@ -966,7 +1117,11 @@ window.__ModuleLoader__.load({
               if (String(tab.contentId).startsWith('dsh-resource://')) continue
               try { sidebar.close(tab.tabId) } catch (_error) { /* already gone */ }
             }
-            if (preview !== undefined) rememberPreview(key, { paneId, tabId: preview.tabId })
+            if (preview !== undefined) {
+              const now = getSnapshot().previews[key] ?? {}
+              const alive = openTabIds(sidebar)
+              rememberPreview(key, rememberOpenedTab(key, { ...now, paneId }, alive, preview.tabId))
+            }
           }, 0)
           return true
         }
@@ -1105,15 +1260,35 @@ window.__ModuleLoader__.load({
         }
 
         /**
-         * The two actions added to the official workspace-files header: the pin
-         * (lit automatically the first time the page opens) and the heart that
-         * opens the support dialog. Every other header control stays native.
+         * The preview-mode switch: shows the layout the pinned tree produces.
+         * Pressed (tabs) means every click opens another preview tab; unpressed
+         * means the pane rewrites its current tab in place.
+         */
+        function ModeButton({ tabs, title, onClick }) {
+          return h('button', {
+            type: 'button',
+            title,
+            'aria-label': title,
+            'aria-pressed': tabs,
+            'data-files-workbench-mode': tabs ? 'tabs' : 'replace',
+            style: style.actionButton,
+            onPointerDown: event => { event.stopPropagation() },
+            onClick: event => { event.stopPropagation(); onClick() },
+          }, h(tabs ? IconTabs : IconInPlace))
+        }
+
+        /**
+         * Three actions join the official workspace-files header: the pin (lit
+         * automatically the first time the page opens), the preview-mode switch
+         * (tabbed or in-place) and the heart that opens the support dialog.
+         * Every other header control stays native.
          */
         function FilesActions(props) {
           const { sessionId, t: translate } = props
           const state = useWorkbenchState()
           const key = sessionId ?? CURRENT_KEY
           const pinned = state.pins[key] === true
+          const mode = state.modes[key] === 'replace' ? 'replace' : 'tabs'
           const pageRef = React.useRef(null)
 
           /* Opening the tree lights the pin by itself: a fixed tree with the
@@ -1137,6 +1312,10 @@ window.__ModuleLoader__.load({
             ensurePreviewPaneLater(key)
           }
 
+          /* The mode is a per-session preference: editor-like tabs for most
+           * work, in-place rewriting when screen space matters. */
+          const toggleMode = () => setPreviewMode(key, mode === 'tabs' ? 'replace' : 'tabs')
+
           /* A pinned tree must not blink: the host page opens every file in its
            * own pane first, so its tab row would swap to the preview and back
            * while the plugin moves the tab away. Intercept the row click in the
@@ -1156,7 +1335,9 @@ window.__ModuleLoader__.load({
               const root = row.closest('[data-files-root]')?.getAttribute('data-files-root')
                 ?? page.querySelector('[data-files-root]')?.getAttribute('data-files-root')
               if (!path || !root) return
-              if (!openInPreviewPane(key, fileAddressOf(sessionId, root, path))) return
+              /* A modifier click asks for a new tab even in replace mode. */
+              const forceTabs = event.metaKey || event.ctrlKey
+              if (!openInPreviewPane(key, fileAddressOf(sessionId, root, path), { forceTabs })) return
               event.preventDefault()
               event.stopPropagation()
             }
@@ -1169,6 +1350,11 @@ window.__ModuleLoader__.load({
               pinned,
               title: pinned ? translate('tree.unpin') : translate('tree.pin'),
               onClick: toggle,
+            }),
+            h(ModeButton, {
+              tabs: mode === 'tabs',
+              title: mode === 'tabs' ? translate('tree.toReplace') : translate('tree.toTabs'),
+              onClick: toggleMode,
             }),
             h(IconAction, {
               title: translate('support.open'),

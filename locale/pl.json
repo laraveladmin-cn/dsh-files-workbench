@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Warsztat plików obszaru roboczego",
-    "description": "Dodaje pinezkę i przycisk „O wtyczce i wsparcie” do nagłówka natywnej strony „Pliki” DeepSeek Harness: otwarcie drzewa zapala pinezkę i dzieli prawy pasek boczny, kliknięcie pliku pokazuje go w natywnym podglądzie DSH, a kolejne kliknięcie podmienia zawartość w miejscu. Bez zastępowania natywnej strony, tylko do odczytu, 19 języków interfejsu. Grupa QQ do dyskusji: 391528810.",
+    "description": "Ulepsza natywną stronę „Pliki” w DeepSeek Harness: dodaje do jej nagłówka 📌 przypnij, 🔀 tryb podglądu i ♥ O wtyczce i wsparcie. Otwarcie drzewa automatycznie je przypina i dzieli prawy pasek boczny na dwa panele; kliknięcie pliku przekazuje go do natywnego podglądu DSH — domyślnie każdy plik otwiera nową kartę podglądu, jak w edytorze, kliknięcie już otwartego pliku tylko aktywuje jego kartę, a przycisk „tryb podglądu” przywraca pojedynczą kartę z podmianą w miejscu. Bez zastępowania natywnej strony, tylko do odczytu, 19 języków interfejsu. Grupa QQ do dyskusji: 391528810.",
     "detail": "docs/DETAIL.pl.md"
   }
 }

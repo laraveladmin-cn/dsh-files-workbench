@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Çalışma Alanı Dosya Tezgahı",
-    "description": "DeepSeek Harness'ın yerleşik “Dosyalar” sayfasının başlık çubuğuna bir sabitleme iğnesi ve bir “Hakkında ve destek” düğmesi ekler: ağacı açmak iğneyi yakar ve sağ kenar çubuğunu böler, bir dosyaya tıklamak dosyayı DSH'nin yerleşik önizlemesinde gösterir, sonraki tıklama içeriği yerinde değiştirir. Yerleşik sayfa değiştirilmez, salt okunur, 19 arayüz dili. Tartışma için QQ grubu: 391528810.",
+    "description": "DeepSeek Harness'ın yerleşik “Dosyalar” sayfasını geliştirir: başlık çubuğuna 📌 sabitle, 🔀 önizleme modu ve ♥ Hakkında ve destek ekler. Ağacı açmak onu otomatik olarak sabitler ve sağ kenar çubuğunu iki panele böler; bir dosyaya tıklamak dosyayı DSH'nin yerleşik önizlemesine devreder — varsayılan olarak her dosya bir düzenleyicideki gibi yeni bir önizleme sekmesinde açılır, zaten açık olan bir dosyaya tıklamak yalnızca o sekmeye odaklanır ve “önizleme modu” düğmesi yerinde değiştirme yapan tek bir sekmeye geri döner. Yerleşik sayfa değiştirilmez, salt okunur, 19 arayüz dili. Tartışma için QQ grubu: 391528810.",
     "detail": "docs/DETAIL.tr.md"
   }
 }

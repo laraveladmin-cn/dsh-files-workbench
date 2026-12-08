@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Bàn làm việc tệp của không gian làm việc",
-    "description": "Thêm nút ghim và nút “Giới thiệu & ủng hộ” vào thanh tiêu đề trang “Tệp” gốc của DeepSeek Harness: mở cây sẽ ghim cây và chia thanh bên phải, nhấp một tệp sẽ hiển thị nó trong bản xem trước gốc của DSH, và lần nhấp tiếp theo thay nội dung tại chỗ. Không thay thế trang gốc, chỉ đọc, 19 ngôn ngữ giao diện. Nhóm thảo luận QQ: 391528810.",
+    "description": "Nâng cao trang “Tệp” gốc của DeepSeek Harness: thêm 📌 ghim, 🔀 chế độ xem trước và ♥ Giới thiệu & ủng hộ vào thanh tiêu đề. Mở cây tệp sẽ tự động ghim cây và chia thanh bên phải thành hai khung; nhấp vào một tệp sẽ giao tệp đó cho bản xem trước gốc của DSH — mặc định mỗi tệp mở một tab xem trước mới như trong trình soạn thảo, nhấp vào tệp đã mở chỉ chuyển tiêu điểm đến tab đó, và nút “chế độ xem trước” chuyển lại về một tab duy nhất với thay thế tại chỗ. Không thay thế trang gốc, chỉ đọc, 19 ngôn ngữ giao diện. Nhóm thảo luận QQ: 391528810.",
     "detail": "docs/DETAIL.vi.md"
   }
 }

@@ -1,11 +1,11 @@
 # Banco di lavoro per i file dell'area di lavoro · dsh-files-workbench
 
-**Non ridisegna la pagina «File» di DeepSeek Harness: aggiunge solo due icone alla barra del titolo di quella pagina — 📌 fissa e ♥ supporto. All'apertura l'albero si fissa da solo e la barra laterale destra si divide in due; facendo clic su un file lo si affida all'anteprima nativa di DSH e il clic successivo ne sostituisce il contenuto sul posto, così l'albero non si sposta mai e il rendering Markdown, l'evidenziazione della sintassi, le immagini, i PDF e la visualizzazione Office restano tutti nativi.**
+**Non ridisegna la pagina «File» di DeepSeek Harness: aggiunge tre icone alla barra del titolo di quella pagina — 📌 fissa, 🔀 modalità anteprima e ♥ supporto. All'apertura l'albero si fissa da solo e la barra laterale destra si divide in due; facendo clic su un file lo si affida all'anteprima nativa di DSH — per impostazione predefinita ogni file si apre in una nuova scheda, come in un editor, e un clic riporta alla sostituzione sul posto — così l'albero non si sposta mai e il rendering Markdown, l'evidenziazione della sintassi, le immagini, i PDF e la visualizzazione Office restano tutti nativi.**
 
 <!--LANG_SWITCH-->
 [简体中文](../../README.md) · [繁體中文](zh-Hant.md) · [English](en.md) · [العربية](ar.md) · [Deutsch](de.md) · [Español](es.md) · [Français](fr.md) · [हिन्दी](hi.md) · [Bahasa Indonesia](id.md) · **Italiano** · [日本語](ja.md) · [한국어](ko.md) · [Nederlands](nl.md) · [Polski](pl.md) · [Português](pt.md) · [Русский](ru.md) · [ไทย](th.md) · [Türkçe](tr.md) · [Tiếng Việt](vi.md)
 
-`dsh-files-workbench` · v0.7.0 · DSH `>= 0.2.2-rc.5` · MIT
+`dsh-files-workbench` · v0.8.0 · DSH `>= 0.2.2-rc.5` · MIT
 
 ## Quale problema risolve
 
@@ -13,19 +13,20 @@ Nella pagina «File» nativa di DSH l'albero si fa da parte per lasciare spazio 
 
 Questo plugin colma questa lacuna senza sostituire nulla:
 
-- **Pagina nativa, potenziata**: percorso, aggiornamento, ricerca e menu di VS Code restano esattamente dove sono; le uniche aggiunte sono **📌 fissa** (mostra lo stato attuale) e **♥ supporto**, due icone a destra di quella barra del titolo.
+- **Pagina nativa, potenziata**: percorso, aggiornamento, ricerca e menu di VS Code restano esattamente dove sono; le uniche aggiunte sono **📌 fissa** (mostra lo stato attuale), **🔀 modalità anteprima** e **♥ supporto**, tre icone a destra di quella barra del titolo.
 - **Fissato all'apertura**: appena compare la scheda dell'albero la puntina si illumina e la barra laterale destra si divide in due riquadri — l'albero a sinistra, l'anteprima a destra. Lo stato della puntina viene ricordato per sessione.
 - **Anteprima nativa**: il contenuto dei file è reso dai tipi di anteprima di DSH stesso (Markdown, evidenziazione della sintassi, immagini, PDF, Office…). Il plugin non legge mai un file, non converte contenuti e non chiede permessi di scrittura.
-- **Sostituzione sul posto**: ogni riquadro mantiene esattamente una scheda di anteprima; facendo clic su un altro file se ne sostituisce il contenuto, quindi le schede non si accumulano e l'albero resta fermo.
+- **Nuova scheda per impostazione predefinita, come in un editor**: ogni clic su un file apre una nuova scheda nel riquadro di anteprima e conserva le precedenti; facendo clic su un file già aperto si porta in primo piano solo la sua scheda. La pagina predefinita che l'host crea alla divisione viene assunta solo dalla prima anteprima.
+- **Sostituzione sul posto su richiesta**: facendo clic su **🔀 modalità anteprima** si torna al comportamento precedente — una sola scheda di anteprima per riquadro, e facendo clic su un altro file se ne scambia il contenuto. In questa modalità **⌘/Ctrl+clic** apre comunque una nuova scheda. La modalità viene ricordata per sessione e sopravvive ai riavvii.
 - **Mostra con un clic**: quando l'albero è fissato, la barra del titolo dell'anteprima guadagna un pulsante con il mirino. Un clic espande l'albero fissato fino a quel file, lo scorre fino a renderlo visibile ed evidenzia l'intera riga. Le cartelle chiuse si aprono livello per livello, l'evidenziazione segue quando un altro file viene aperto nell'anteprima e rimuovere il fissaggio nasconde il pulsante.
 - **Informazioni e supporto**: ♥ apre una finestra integrata che indica a quale plugin appartiene, con il gruppo QQ **391528810**, i codici QR per le donazioni dell'autore, la versione del plugin e i repository GitHub / Gitee; **Dettagli del plugin ›** in fondo apre la pagina di questo plugin nel pannello **Plugins** di DSH per abilitarlo, disabilitarlo o configurarlo, e facendo clic su un codice QR lo si ingrandisce dentro DSH invece di aprire il browser.
 - **19 lingue dell'interfaccia**, nessun passaggio di build, nessuna dipendenza aggiuntiva — JavaScript puro.
 
 ## Screenshot
 
-![Riquadri rossi: la barra del titolo della pagina «File» nativa guadagna le icone di fissaggio e supporto; il riquadro destro è l'anteprima nativa di DSH](../images/window.en.png)
+![Riquadri rossi: la barra del titolo della pagina «File» nativa guadagna i tre pulsanti fissa, modalità anteprima e supporto; il riquadro destro è l'anteprima nativa di DSH](../images/window.en.png)
 
-> Legenda: ① le due icone aggiunte alla barra del titolo della pagina nativa (📌 fissa / ♥ informazioni e supporto); ② la pagina nativa «File», fissata all'apertura; ③ l'anteprima nativa di DeepSeek Harness — facendo clic su un file il contenuto viene sostituito sul posto in questo riquadro.
+> Legenda: ① le tre icone aggiunte alla barra del titolo della pagina nativa (📌 fissa / 🔀 modalità anteprima / ♥ informazioni e supporto); ② la pagina nativa «File», fissata all'apertura; ③ l'anteprima nativa di DeepSeek Harness — per impostazione predefinita una scheda per file, commutabile in sostituzione sul posto.
 
 | Informazioni e supporto | Codice QR ingrandito nell'app |
 | --- | --- |
@@ -49,8 +50,8 @@ Disinstallazione: rimuovi il plugin dall'elenco **Plugins**, oppure usa `plugin_
 
 1. Apri la barra laterale destra e fai clic su **+** in alto, poi sulla scheda **Albero file fissato** nella pagina guida.
 2. L'albero si apre, la puntina si illumina automaticamente e la barra laterale destra si divide in due riquadri (se esistono già due riquadri o lo spazio non basta valgono le regole di posizionamento dell'host e la puntina resta attiva).
-3. Fai clic su un file nell'albero → l'anteprima nativa si apre nell'altro riquadro.
-4. Fai clic su un altro file → il contenuto dell'anteprima viene sostituito sul posto; l'albero resta fissato.
+3. Fai clic su un file nell'albero → l'anteprima nativa si apre nell'altro riquadro (per impostazione predefinita in una nuova scheda di anteprima).
+4. Fai clic su un altro file → si apre un'altra scheda e tutte le precedenti restano; facendo clic su un file già aperto lo si porta semplicemente in primo piano. Per tornare a «una sola scheda con sostituzione sul posto», fai clic su **🔀 modalità anteprima** nella barra del titolo (in questa modalità ⌘/Ctrl+clic apre comunque una nuova scheda).
 5. Quando l'albero è fissato, la barra del titolo dell'anteprima mostra un pulsante con il mirino: fai clic per espandere l'albero fino al file visualizzato, scorrerlo fino a renderlo visibile ed evidenziare l'intera riga (le cartelle chiuse si aprono livello per livello).
 6. Vuoi tornare al comportamento dell'host? Fai clic sulla puntina per rimuovere il fissaggio; fallo di nuovo per fissare di nuovo.
 7. Feedback, donazioni o codici QR: fai clic su ♥ nella barra del titolo.
@@ -58,14 +59,15 @@ Disinstallazione: rimuovi il plugin dall'elenco **Plugins**, oppure usa `plugin_
 ## Relazione con la pagina «File» nativa
 
 - **Potenziamento, non sostituzione**: nessun tipo di pagina proprio, nessun visualizzatore disegnato a mano, nessuna logica di lettura dei file.
-- L'unica aggiunta visiva sono le due icone nella barra del titolo della pagina nativa; il fissaggio organizza solo il layout e, una volta rimosso, il controllo torna interamente all'host.
+- L'unica aggiunta visiva sono le tre icone nella barra del titolo della pagina nativa; il fissaggio organizza solo il layout e, una volta rimosso, il controllo torna interamente all'host.
 - Non si appropria di altre schede, non legge il DOM di altri plugin e non modifica i permessi o i confini dell'area di lavoro dell'host.
 
 ## Come funziona (per i contributori)
 
-- I due pulsanti vengono iniettati nella barra del titolo nativa dei file tramite `ctx.slots.inject('sidebar.right.tab.files.actions', …)` — quello slot è dichiarato dal pacchetto nativo dei file dentro `FilesBody` e porta con sé l'`absolutePath` per sessione.
+- I tre pulsanti vengono iniettati nella barra del titolo nativa dei file tramite `ctx.slots.inject('sidebar.right.tab.files.actions', …)` — quello slot è dichiarato dal pacchetto nativo dei file dentro `FilesBody` e porta con sé l'`absolutePath` per sessione.
 - Lo stato della puntina vive solo in `localStorage` (per sessione); il valore predefinito è non fissato e l'icona espone il proprio stato tramite `aria-pressed`.
-- Il plugin non intercetta il clic nativo: dopo che l'host ha aperto la scheda del file, la trova con l'istantanea `ctx.sidebarRight.openTabs` e chiama `ctx.sidebarRight.openResource(address, { paneId, replaceTab, revealIfOpened: false })` per collocarla nel riquadro fissato, quindi chiude la copia dell'host in un `setTimeout` — modificare il layout nella stessa notifica manda in crash la superficie.
+- Quando l'albero è fissato, il plugin intercetta i clic sulle righe dei file nella pagina «File» nativa in fase di cattura (righe delle cartelle, stato non fissato e gli altri clic non vengono toccati), risolve l'indirizzo `dsh-resource://file/session/<sid>/<path>` e chiama direttamente `ctx.sidebarRight.openResource(address, { paneId, revealIfOpened: false })` nel riquadro di anteprima, così il riquadro dell'albero non sfarfalla mai. Quando un clic non viene intercettato (ad esempio se l'host apre un file da programma), il plugin ricade sulla via di osservazione: trova la scheda dell'host nell'istantanea `ctx.sidebarRight.openTabs`, la riapre con `openResource(..., { replaceTab })` nel riquadro fissato e chiude la copia dell'host in un `setTimeout` — modificare il layout nella stessa notifica manda in crash la superficie.
+- Modalità anteprima: `localStorage` memorizza `modes[sessionId]` per sessione (il valore predefinito `tabs` non viene mai scritto). In modalità `tabs` il plugin ricorda le schede di anteprima che ha aperto (`opened`, al massimo 64) per mettere a fuoco solo le proprie; in modalità `replace` punta `replaceTab` alla scheda di anteprima corrente di quel riquadro, per sostituire sul posto.
 - La divisione usa `ctx.sidebarRight.split()` ed elimina la scheda iniziale tramite un confronto su `openTabs`; l'host consente al massimo due riquadri, quindi il plugin ricade sul posizionamento nativo quando lo spazio non basta.
 - Si usano solo API pubbliche dell'host (`slot` injection, `openResource` / `split` / `close` / `openTabs` / `mounted`); non si legge il contenuto dei file e `remote.workspaceFiles` non è necessario.
 
