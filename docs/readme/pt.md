@@ -5,7 +5,7 @@
 <!--LANG_SWITCH-->
 [简体中文](../../README.md) · [繁體中文](zh-Hant.md) · [English](en.md) · [العربية](ar.md) · [Deutsch](de.md) · [Español](es.md) · [Français](fr.md) · [हिन्दी](hi.md) · [Bahasa Indonesia](id.md) · [Italiano](it.md) · [日本語](ja.md) · [한국어](ko.md) · [Nederlands](nl.md) · [Polski](pl.md) · **Português** · [Русский](ru.md) · [ไทย](th.md) · [Türkçe](tr.md) · [Tiếng Việt](vi.md)
 
-`dsh-files-workbench` · v0.8.2 · DSH `>= 0.2.2-rc.5` · MIT
+`dsh-files-workbench` · v0.8.3 · DSH `>= 0.2.2-rc.5` · MIT
 
 ## O que ele resolve
 

@@ -96,6 +96,23 @@
           return () => { off() }
         }, 'files-workbench: native preview router')
 
+        // Keep the tree's dragged share current while both panes are drawn: a
+        // divider drag settles on pointerup before the next layout change, and
+        // closing the last preview tab therefore still leaves the width known.
+        ctx.effect(() => {
+          const remember = () => {
+            try {
+              rememberSplitRatio(sessionKey(ctx.sidebarRight.mounted.getSnapshot()))
+            } catch (_error) { /* the sidebar is not ready yet */ }
+          }
+          window.addEventListener('pointerup', remember, true)
+          window.addEventListener('resize', remember)
+          return () => {
+            window.removeEventListener('pointerup', remember, true)
+            window.removeEventListener('resize', remember)
+          }
+        }, 'files-workbench: split width')
+
         ctx.effect(() => installActionStyles(), 'files-workbench: header action styles')
 
         // The plugin adds one entry to the official workspace-files page header;

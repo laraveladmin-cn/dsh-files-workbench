@@ -126,3 +126,20 @@ test('the pin row states the current status in words, not only as an action', ()
   assert.match(client, /data-files-workbench-pinned-badge/)
   assert.match(client, /style\.pinnedBadge/)
 })
+
+test('a divider drag is remembered and restored when the split comes back', () => {
+  // The tree/preview ratio the user dragged is kept per session, not per mount:
+  // closing the preview pane merges the surface, and the next split replays it.
+  assert.match(client, /function rememberSplitRatio\(key\)/)
+  assert.match(client, /function restoreSplitRatio\(key\)/)
+  assert.match(client, /function restoreSplitRatioLater\(key\)/)
+  assert.match(client, /const SPLIT_RATIO_TOLERANCE = 0\.015/)
+  assert.match(client, /const SPLIT_RATIO_MIN = 0\.16/)
+  assert.match(client, /const SPLIT_RATIO_MAX = 0\.84/)
+  assert.match(client, /function setSplitRatio\(key, ratio\)/)
+  // The synthetic replay must not be mistaken for a user drag, and prototype
+  // capture methods are restored afterwards.
+  assert.match(client, /restoringSplit = true/)
+  assert.match(client, /const proto = Element\.prototype/)
+  assert.match(client, /proto\.setPointerCapture = noop/)
+})

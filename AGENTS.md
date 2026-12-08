@@ -14,7 +14,7 @@
 2. **i18n 只改源文件**：改 `i18n/<locale>.json`，然后 `npm run build`（`build-i18n` 生成 `src/client/10-i18n.js`，`build-client` 再组装 `client.js`）；不要手改 `src/client/10-i18n.js` 或 `client.js` 里 `// i18n:begin` 与 `// i18n:end` 之间的内容。新增文案键时**19 份词典必须同时补齐**，`--check` 会校验键集合。
 3. **README/详情页链接自动生成**：新增语言时加 `docs/readme/<locale>.md`、`docs/DETAIL.<locale>.md`、`i18n/<locale>.json`、`locale/<locale>.json`，在 `scripts/build-lang-switch.mjs` 的 `LOCALES` 加一行，再跑 `node scripts/build-lang-switch.mjs`；不要手写语言切换行。`<!--LANG_SWITCH-->` 注释必须独占一行、链接在下一行——Markdown 会把以 `<!--` 开头的行整体当 HTML 块，同一行的链接不会解析。插件详情页（`docs/DETAIL.*.md`）由宿主的 Markdown 渲染器绘制，**会丢弃相对链接**，所以脚本给 DETAIL 生成的是 GitHub 绝对地址；README / `docs/readme/*.md` 才用相对链接，别把两者对调（`test/docs.test.mjs` 会校验）。
 4. **版本按 semver**：修 bug → patch，新功能 → minor，破坏性 → major；同时写 `CHANGELOG.md` 新节并更新 `package.json` version。
-5. **只用宿主公开 API**：右侧栏用 `ctx.sidebarRight` / `ctx.sidebarRightTabs`；预览打开方式默认「每文件新标签」（`ensurePreviewPane` 的首个预览接管宿主默认页，之后一律新标签），标题栏图标菜单里的「新标签预览 / 原位预览」两项可切 `replace` 原位替换（固定后才有意义）；固定行用稳定标签「固定」并在右侧显示当前状态「已固定 / 未固定」，入口图标固定时带小圆点；单入口图标 + 四项菜单（固定 / 新标签预览 / 原位预览 / 分隔线 / 关于与支持）且点选项不自动关闭菜单，是 0.8.2 起的形态，`replace` 下 ⌘/Ctrl 点击仍强制新标签；重载后宿主会恢复两栏布局而插件内存为空，点击前先用 `adoptPreviewPane` 采用宿主已画出的预览栏（不读写 `dsh.sidebar-right.v1.*`），栏被关闭合并时重新拆栏；树用 `renderFactorySlot('sidebar.files.navigator', …)`；**点文件用 `ctx.sidebarRight.openResource` 交给宿主原生预览渲染**（插件不读取文件内容、不自绘预览，也不需要 `remote.workspaceFiles`）。「关于与支持」里的「插件详情」用 `ctx.inject(['pluginNavigation'])` 调插件管理的 `openBundle('dsh-files-workbench')`——服务由 `@deepseek-ai/dsh-client-ui-plugin-manager` 通过 `reflect.provide` 暴露，只能运行时获取，不要直接操作插件管理页 DOM。不替换宿主 UI、不读其它插件 DOM、不碰文件写入权限。
+5. **只用宿主公开 API**：右侧栏用 `ctx.sidebarRight` / `ctx.sidebarRightTabs`；预览打开方式默认「每文件新标签」（`ensurePreviewPane` 的首个预览接管宿主默认页，之后一律新标签），标题栏图标菜单里的「新标签预览 / 原位预览」两项可切 `replace` 原位替换（固定后才有意义）；固定行用稳定标签「固定」并在右侧显示当前状态「已固定 / 未固定」，入口图标固定时带小圆点；单入口图标 + 四项菜单（固定 / 新标签预览 / 原位预览 / 分隔线 / 关于与支持）且点选项不自动关闭菜单，是 0.8.2 起的形态，`replace` 下 ⌘/Ctrl 点击仍强制新标签；重载后宿主会恢复两栏布局而插件内存为空，点击前先用 `adoptPreviewPane` 采用宿主已画出的预览栏（不读写 `dsh.sidebar-right.v1.*`），栏被关闭合并时重新拆栏；用户拖过的分栏宽度按会话记录（`ratios`，clamp 16%–84%），预览栏合并后再次拆栏时自动恢复（合成分隔条拖动，失败静默回退）；树用 `renderFactorySlot('sidebar.files.navigator', …)`；**点文件用 `ctx.sidebarRight.openResource` 交给宿主原生预览渲染**（插件不读取文件内容、不自绘预览，也不需要 `remote.workspaceFiles`）。「关于与支持」里的「插件详情」用 `ctx.inject(['pluginNavigation'])` 调插件管理的 `openBundle('dsh-files-workbench')`——服务由 `@deepseek-ai/dsh-client-ui-plugin-manager` 通过 `reflect.provide` 暴露，只能运行时获取，不要直接操作插件管理页 DOM。不替换宿主 UI、不读其它插件 DOM、不碰文件写入权限。
 6. **文档索引同步**：新增/修改需求相关文档后，更新 [`docs/README.md`](docs/README.md) 的表格与状态。
 7. **不要声称官方推荐**：可以写「收录于社区插件目录」，不得写「官方推荐/审核通过」。
 8. **凭据不落仓库**：token、登录态只放 `~/.dsh/` 或环境变量。
@@ -26,7 +26,7 @@
 
 - 静态：`npm run build`；`node --check client.js`；`npm test`；`npm run check`。
 - 端到端：用 dsh CLI 在 `/tmp` 建隔离 profile（`DSH_HOME=/tmp/dsh-home-test`，`dsh --profile testfw --from-default-profile web`），`dsh plugin --profile testfw add <本目录>`，`dsh testfw --port 63888` 起真实宿主；细节见 `docs/实现记录.md` §3.2。
-- 页面实测清单 M1–M19 与需求文档 AC-01…AC-41 的对照见 `docs/实现记录.md` §4。
+- 页面实测清单 M1–M20 与需求文档 AC-01…AC-43 的对照见 `docs/实现记录.md` §4。
 
 ## 目录速览
 

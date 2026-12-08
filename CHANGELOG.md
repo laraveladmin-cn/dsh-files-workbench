@@ -1,5 +1,15 @@
 # 变更记录 · Changelog
 
+## 0.8.3 — 2026-12-08
+
+### 记住用户拖过的分栏宽度，重拆时恢复
+
+- **分栏宽度记忆**：拖动「工作区文件」树 / 预览两栏之间的分隔条后，宽度比例按会话写入插件状态（`ratios[<sessionId>]`，限制在 16%–84%，只有与 50% 相差超过 0.5% 才保存）；当预览栏被关闭/合并回单栏、之后再点文件重新分栏时，自动恢复用户设置的比例，不再回到 50/50。
+- **实现**：新增 `src/client/63-ratio.js`（第 18 个分节，`build-client` 自动纳入；`test/source.test.mjs` 守护分节顺序与行数）：量宿主两栏 DOM 宽度得到树栏占比；重新拆栏后对宿主分隔条派发一次合成 pointer 拖动手势（临时把 `Element.prototype.setPointerCapture`/`releasePointerCapture` 置为 noop，手势期间 `restoringSplit` 守卫避免过渡态被记录），无法拖动时静默回退默认比例。`client.js` 组装后 2098 行。
+- **测试**：`node --test` **23/23** 通过，新增分栏比例契约断言（记忆/恢复/守卫/边界常量）；`npm run check` 全链通过。
+- **验证**：隔离宿主（`DSH_HOME=/tmp/dsh-home-test`，profile `testfw`，端口 63888）+ headless Chrome CDP——真鼠标拖到 68%（tree 514 / preview 242）→ 关闭预览栏全部标签合并回单栏 → 再点文件，约 120ms 后新两栏为 `0.68fr / 0.32fr`（树在左 514），插件状态 `ratios=0.68` 保持，`problems: []`（无 console error/exception）。
+- **文档**：`docs/需求文档.md` 升 v0.20（AC-42/AC-43），`docs/实现记录.md` 升 v1.19（§20、M20），`docs/README.md` 状态同步；`AGENTS.md` 补充分栏比例行为。
+
 ## 0.8.2 — 2026-12-08
 
 ### 菜单定为四项（固定 / 新标签预览 / 原位预览 / 关于与支持）+ 固定状态可见 + 代码拆分

@@ -72,6 +72,7 @@
           /* The seed page the split leaves behind is the one tab the first
            * preview is welcome to take over, in either preview mode. */
           rememberPreview(key, { paneId, tabId: seedTabId, seedTabId, opened: [] })
+          restoreSplitRatioLater(key)
           return paneId
         }
 
@@ -151,6 +152,7 @@
         function routePreview(key, sourceTab) {
           const sidebar = ctx.sidebarRight
           const address = sourceTab.contentId
+          rememberSplitRatio(key)
           for (let attempt = 0; attempt < 2; attempt += 1) {
             const known = getSnapshot().previews[key] ?? {}
             const alive = openTabIds(sidebar)
@@ -208,6 +210,7 @@
         function openInPreviewPane(key, address, options) {
           const forceTabs = options !== undefined && options.forceTabs === true
           const sidebar = ctx.sidebarRight
+          rememberSplitRatio(key)
           let known = getSnapshot().previews[key] ?? {}
           /* A restored two-pane layout has the preview pane already drawn but
            * missing from this session's map: adopt it instead of trying to
@@ -260,6 +263,7 @@
             return false
           }
           rememberPreview(key, { paneId, tabId: undefined, seedTabId: undefined, opened: [] })
+          restoreSplitRatioLater(key)
           setTimeout(() => {
             const added = sidebar.openTabs.getSnapshot().filter(tab => !before.has(tab.tabId))
             const preview = added.find(tab => tab.contentId === address)

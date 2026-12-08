@@ -7,7 +7,7 @@
     const PREVIEW_MODES = ['tabs', 'replace']
 
     function loadState() {
-      const empty = { pins: {}, previews: {}, modes: {} }
+      const empty = { pins: {}, previews: {}, modes: {}, ratios: {} }
       try {
         const raw = localStorage.getItem(STORAGE_KEY)
         if (raw === null) return empty
@@ -31,7 +31,13 @@
         for (const [key, value] of Object.entries(asRecord(asRecord(parsed).modes))) {
           if (PREVIEW_MODES.includes(value)) modes[key] = value
         }
-        return { pins, previews, modes }
+        /* The tree's share of the docked width the user last dragged. */
+        const ratios = {}
+        for (const [key, value] of Object.entries(asRecord(asRecord(parsed).ratios))) {
+          if (typeof value !== 'number' || !Number.isFinite(value)) continue
+          ratios[key] = Math.min(0.84, Math.max(0.16, value))
+        }
+        return { pins, previews, modes, ratios }
       } catch (_error) {
         return empty
       }
@@ -62,6 +68,7 @@
           pins: snapshot.pins,
           previews: snapshot.previews,
           modes: snapshot.modes,
+          ratios: snapshot.ratios,
         }))
       } catch (_error) { /* storage unavailable: state is session-only */ }
       for (const listener of [...listeners]) listener()
@@ -98,6 +105,21 @@
       if (mode === 'replace') modes[key] = 'replace'
       else delete modes[key]
       publish({ ...snapshot, modes })
+    }
+
+    /* The width the tree pane keeps when the sidebar is split: the tree's share
+     * of the two docked panes. Only a dragged (non-50/50) width is stored. */
+    function splitRatioOf(key) {
+      const value = snapshot.ratios[key]
+      return typeof value === 'number' && Number.isFinite(value) ? value : undefined
+    }
+
+    function setSplitRatio(key, ratio) {
+      const ratios = { ...snapshot.ratios }
+      if (typeof ratio !== 'number' || !Number.isFinite(ratio)) delete ratios[key]
+      else if (Math.abs(ratio - 0.5) < 0.005) delete ratios[key]
+      else ratios[key] = Math.min(0.84, Math.max(0.16, ratio))
+      publish({ ...snapshot, ratios })
     }
 
     function setSupportOpen(open) {

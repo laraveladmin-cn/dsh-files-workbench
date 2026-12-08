@@ -40,6 +40,7 @@ export const ORDER = [
   '50-styles.js',
   '60-apply.js',
   '62-panel.js',
+  '63-ratio.js',
   '64-addresses.js',
   '66-locate.js',
   '68-primitives.js',
