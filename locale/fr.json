@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Atelier de fichiers de l’espace de travail",
+    "description": "Épinglez une arborescence de fichiers de l’espace de travail dans un onglet de la barre latérale droite et prévisualisez les fichiers dans un onglet distinct : un clic sur un fichier met à jour l’aperçu sur place, sans jamais remplacer l’onglet de l’arborescence. L’épinglage divise la barre latérale et ouvre l’aperçu à côté de l’arborescence. Lecture seule, 19 langues d’interface. Groupe QQ de discussion : 391528810 (retours et questions bienvenus).",
+    "detail": "docs/DETAIL.fr.md"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Werkbank voor werkruimtebestanden",
+    "description": "Zet een bestandsboom van de werkruimte vast in een tabblad in de rechterzijbalk en bekijk bestanden in een apart tabblad: als je op een bestand klikt, wordt het voorbeeld ter plekke bijgewerkt, zodat het tabblad van de boom nooit wordt vervangen. Bij het vastzetten wordt de zijbalk gesplitst en opent het voorbeeld naast de boom. Alleen-lezen, 19 interfacetalen. Discussie-QQ-groep: 391528810 (feedback en vragen welkom).",
+    "detail": "docs/DETAIL.nl.md"
+  }
+}

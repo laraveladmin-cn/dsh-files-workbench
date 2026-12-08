@@ -1,0 +1,63 @@
+{
+  "name": "dsh-files-workbench",
+  "version": "0.3.0",
+  "description": "固定工作区文件树标签页 + 独立代码预览标签页的 DSH 右侧栏工作台：点击文件原位更新预览，不替换文件树；支持固定分栏与 19 种界面语言。",
+  "type": "module",
+  "license": "MIT",
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "file-tree",
+    "code-preview",
+    "workspace",
+    "sidebar",
+    "i18n"
+  ],
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale",
+    "icon.svg",
+    "i18n",
+    "docs",
+    "scripts",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "i18n": "node scripts/build-i18n.mjs",
+    "check:i18n": "node scripts/build-i18n.mjs --check",
+    "docs": "node scripts/build-lang-switch.mjs",
+    "check:docs": "node scripts/build-lang-switch.mjs --check",
+    "check": "node --check client.js && node scripts/build-i18n.mjs --check && node scripts/build-lang-switch.mjs --check && node --test test/*.test.mjs"
+  },
+  "engines": {
+    "dsh": ">=0.2.2-rc.5"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-api-remotes",
+        "@deepseek-ai/dsh-api-workspace-files",
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-session",
+        "@deepseek-ai/dsh-client-ui-sidebar-right"
+      ]
+    }
+  },
+  "author": "zhangshiping"
+}

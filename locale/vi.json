@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Bàn làm việc tệp của không gian làm việc",
+    "description": "Ghim cây tệp của không gian làm việc vào một tab ở thanh bên phải và xem trước tệp trong một tab riêng: nhấp vào tệp sẽ cập nhật bản xem trước ngay tại chỗ mà không thay thế tab cây. Việc ghim sẽ chia thanh bên và mở bản xem trước bên cạnh cây; chỉ đọc, hỗ trợ 19 ngôn ngữ giao diện. Nhóm thảo luận QQ: 391528810 (hoan nghênh phản hồi và câu hỏi).",
+    "detail": "docs/DETAIL.vi.md"
+  }
+}

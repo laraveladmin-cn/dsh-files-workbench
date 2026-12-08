@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Banco di lavoro per i file dell'area di lavoro",
+    "description": "Fissa un albero dei file dell'area di lavoro in una scheda della barra laterale destra e mostra l'anteprima dei file in una scheda separata: facendo clic su un file, l'anteprima viene aggiornata sul posto, così la scheda dell'albero non viene mai sostituita. Con il fissaggio la barra laterale si divide e l'anteprima si apre accanto all'albero. Sola lettura, 19 lingue dell'interfaccia. Gruppo QQ per le discussioni: 391528810 (feedback e domande benvenuti).",
+    "detail": "docs/DETAIL.it.md"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Çalışma Alanı Dosya Tezgahı",
+    "description": "Bir çalışma alanı dosya ağacını sağ kenar çubuğundaki bir sekmeye sabitleyin ve dosyaları ayrı bir sekmede önizleyin: bir dosyaya tıklamak önizlemeyi yerinde günceller, böylece ağaç sekmesi hiçbir zaman değiştirilmez. Sabitleme, kenar çubuğunu böler ve önizlemeyi ağacın yanında açar; salt okunur, 19 arayüz dili. Tartışma QQ grubu: 391528810 (geri bildirim ve sorular memnuniyetle karşılanır).",
+    "detail": "docs/DETAIL.tr.md"
+  }
+}

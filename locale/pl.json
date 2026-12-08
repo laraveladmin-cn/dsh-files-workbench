@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Warsztat plików obszaru roboczego",
+    "description": "Przypnij drzewo plików obszaru roboczego do karty prawego paska bocznego, a pliki podglądaj na osobnej karcie: kliknięcie pliku odświeża podgląd w miejscu, więc karta drzewa nigdy nie jest zastępowana. Przypięcie dzieli pasek boczny i otwiera podgląd obok drzewa; tylko do odczytu, 19 języków interfejsu. Grupa QQ do dyskusji: 391528810 (opinie i pytania mile widziane).",
+    "detail": "docs/DETAIL.pl.md"
+  }
+}

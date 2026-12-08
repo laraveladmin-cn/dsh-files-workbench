@@ -1,0 +1,104 @@
+#!/usr/bin/env node
+/**
+ * Fill the `<!--LANG_SWITCH-->` placeholder in README.md, docs/readme/*.md and
+ * docs/DETAIL.*.md with the language switcher line.
+ *
+ * The placeholder is the single source of truth for "where the switcher goes";
+ * this script regenerates the actual links so adding a language only means
+ * adding a row to LOCALES and one translated file.
+ *
+ * Usage:
+ *   node scripts/build-lang-switch.mjs          # rewrite files in place
+ *   node scripts/build-lang-switch.mjs --check  # verify only, exit 1 on drift
+ */
+import { readFileSync, writeFileSync, readdirSync, existsSync } from 'node:fs'
+import { join, dirname } from 'node:path'
+import { fileURLToPath } from 'node:url'
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
+const PLACEHOLDER = '<!--LANG_SWITCH-->'
+
+/** Display order and native labels, matching `i18n/*.json`. */
+const LOCALES = [
+  ['zh', '简体中文'],
+  ['zh-Hant', '繁體中文'],
+  ['en', 'English'],
+  ['ar', 'العربية'],
+  ['de', 'Deutsch'],
+  ['es', 'Español'],
+  ['fr', 'Français'],
+  ['hi', 'हिन्दी'],
+  ['id', 'Bahasa Indonesia'],
+  ['it', 'Italiano'],
+  ['ja', '日本語'],
+  ['ko', '한국어'],
+  ['nl', 'Nederlands'],
+  ['pl', 'Polski'],
+  ['pt', 'Português'],
+  ['ru', 'Русский'],
+  ['th', 'ไทย'],
+  ['tr', 'Türkçe'],
+  ['vi', 'Tiếng Việt'],
+]
+
+const HREF = {
+  root: locale => `docs/readme/${locale}.md`,
+  readme: locale => (locale === 'zh' ? '../README.md' : `${locale}.md`),
+  detail: locale => `DETAIL.${locale}.md`,
+}
+
+function switcher(current, kind) {
+  return `<!--LANG_SWITCH--> ${LOCALES.map(([locale, label]) =>
+    locale === current ? `**${label}**` : `[${label}](${HREF[kind](locale)})`,
+  ).join(' · ')}`
+}
+
+const check = process.argv.includes('--check')
+const problems = []
+let changed = 0
+
+function apply(file, kind, current) {
+  if (!existsSync(file)) {
+    problems.push(`missing: ${file}`)
+    return
+  }
+  const source = readFileSync(file, 'utf8')
+  if (!source.includes(PLACEHOLDER)) {
+    problems.push(`no ${PLACEHOLDER} in ${file}`)
+    return
+  }
+  // Replace the whole placeholder line so repeated runs stay idempotent.
+  const next = source.replace(/<!--LANG_SWITCH-->[^\n]*/, switcher(current, kind))
+  if (next === source) return
+  if (check) {
+    problems.push(`out of date: ${file}`)
+    return
+  }
+  writeFileSync(file, next)
+  changed += 1
+}
+
+apply(join(ROOT, 'README.md'), 'root', 'zh')
+for (const [locale] of LOCALES) {
+  // zh has no docs/readme/ file: its README is the repository root one.
+  if (locale !== 'zh') apply(join(ROOT, 'docs/readme', `${locale}.md`), 'readme', locale)
+  apply(join(ROOT, 'docs', `DETAIL.${locale}.md`), 'detail', locale)
+}
+
+const readmeCount = readdirSync(join(ROOT, 'docs/readme')).filter(name => name.endsWith('.md')).length
+// zh is the root README.md, so docs/readme/ holds every other language.
+const expectedReadmes = LOCALES.length - 1
+const detailCount = readdirSync(join(ROOT, 'docs')).filter(name => /^DETAIL\..+\.md$/.test(name)).length
+if (readmeCount !== expectedReadmes) problems.push(`docs/readme has ${readmeCount} files, expected ${expectedReadmes}`)
+if (detailCount !== LOCALES.length) problems.push(`docs has ${detailCount} DETAIL files, expected ${LOCALES.length}`)
+
+if (problems.length > 0) {
+  console.error(`build-lang-switch: ${problems.length} problem(s)`)
+  for (const problem of problems) console.error(`  - ${problem}`)
+  process.exit(1)
+}
+if (check) {
+  console.log(`build-lang-switch: ${LOCALES.length} languages in sync`)
+} else {
+  console.log(`build-lang-switch: ${changed} file(s) updated, ${LOCALES.length} languages`)
+}

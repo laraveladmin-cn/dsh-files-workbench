@@ -1,0 +1,4 @@
+- insert:
+    - id: files-workbench
+      name: 'dsh-files-workbench'
+      config: {}

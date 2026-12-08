@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Workspace Files Workbench",
+    "description": "Pin a workspace file tree to a right-sidebar tab and preview files in a separate tab: clicking a file updates the preview in place, so the tree tab is never replaced. Pinning splits the sidebar and opens the preview beside the tree. Read-only, 19 interface languages. Discussion QQ group: 391528810 (feedback and questions welcome).",
+    "detail": "docs/DETAIL.en.md"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Bancada de Arquivos do Espaço de Trabalho",
+    "description": "Fixe a árvore de arquivos do espaço de trabalho em uma aba da barra lateral direita e visualize os arquivos em uma aba separada: clicar em um arquivo atualiza a visualização no local, então a aba da árvore nunca é substituída. Fixar divide a barra lateral e abre a visualização ao lado da árvore; somente leitura, 19 idiomas de interface. Grupo QQ de discussão: 391528810 (feedback e perguntas bem-vindos).",
+    "detail": "docs/DETAIL.pt.md"
+  }
+}
