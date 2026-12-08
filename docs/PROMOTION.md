@@ -15,9 +15,11 @@
 - **Homepage**：GitHub Pages 或无（用仓库 README）。
 - **Social preview**：用 `docs/images/window.zh.png`（1680×1050）裁成 1280×640 上传。
 
-## 2. GitHub Release（每个版本）
+## 2. GitHub Release（每个版本，已自动化）
 
-- 标题：`v0.8.2`
+- `.github/workflows/release.yml` 在推送 `v*` tag 时自动创建 Release（正文取 `CHANGELOG.md`，仓库自带 `GITHUB_TOKEN`，无需 PAT）。
+- 已发布：`v0.8.2`、`v0.8.3`（https://github.com/laraveladmin-cn/dsh-files-workbench/releases）。
+- 手动补发时标题：`vX.Y.Z`
 - 正文结构：一句话卖点 → 本次变更（CHANGELOG 摘要 3–6 条）→ 截图（`docs/images/window.zh.png`）→ 安装（市场 / `dsh plugin --profile <profile> add dsh-files-workbench`）→ 兼容性（DSH `>= 0.2.2-rc.5`）。
 - 勾选 **Set as the latest release**。
 

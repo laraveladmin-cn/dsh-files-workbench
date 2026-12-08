@@ -83,7 +83,8 @@ DSH 插件市场的目录来自社区精选列表 **awesome-dsh-plugin**（不�
 
 ## 5. GitHub 发布（让别人搜到）
 
-- 打 tag 后在 GitHub 创建 **Release**：标题 `v0.8.2`，正文用 `CHANGELOG.md` 对应小节 + 截图 + 安装命令（三条以内说清）。
+- **GitHub Release 自动生成**：`.github/workflows/release.yml` 在推送 `v*` tag 时用仓库自带的 `GITHUB_TOKEN`（`permissions: contents: write`）创建 Release，标题为 tag 名，正文取 `CHANGELOG.md` 对应版本小节 + 安装命令；**不需要 PAT**。若 review 后要补截图/文案，可在网页上编辑该 Release。
+- 手动补发（workflow 失败时）：在 GitHub 网页用 tag `vX.Y.Z` 新建 Release，正文用 `CHANGELOG.md` 对应小节 + 截图 + 安装命令（三条以内说清）。
 - 仓库 **About** 填 description、homepage、topics：`dsh`、`dsh-plugin`、`deepseek-harness`、`file-tree`、`preview-tabs`。
 - 在 GitHub **Discussions → Show and tell** 发一篇介绍（模板见 [PROMOTION.md](./PROMOTION.md)）。
 - 到官方仓库 `deepseek-ai/deepseek-harness` 的「Show Your Plugins!」讨论帖（#15047）跟帖。

@@ -20,7 +20,7 @@
 8. **凭据不落仓库**：token、登录态只放 `~/.dsh/` 或环境变量。
 9. **社区与支持入口**：QQ 群 **391528810** 与赞助二维码集中在「关于与支持」对话框（入口在文件页标题栏图标的菜单里）；对话框标题下先说明**这是哪个插件**（`support.about`），并显示**插件版本号、GitHub/Gitee 仓库链接、npm 包名与「插件详情 ›」**（经 `pluginNavigation.openBundle` 跳到 DSH 插件管理里本插件的详情页，可启用/停用/配置）；点二维码在应用内放大（不跳浏览器，Esc 先关放大层再关对话框）。文案改 `i18n/*.json` 的 `support.*`（19 份同步，共 17 个 support 键），README/详情页的交流与支持章节由 `npm test` 校验群号与外链；二维码/收款码用外链，不放进仓库。详见 [`docs/实现记录.md`](docs/实现记录.md) §7 与 §9。
 
-10. **发布与推广按清单走**：发版/上架/推广只按 [`docs/RELEASING.md`](docs/RELEASING.md) 与 [`docs/PROMOTION.md`](docs/PROMOTION.md) 执行；`market/index.json` 只能由 `npm run index` 生成（改完跑 `npm run check:index`）；npm 发布必须用 `python3 scripts/publish-npm.py`（2FA 需 TTY，勿直接 `npm publish`），token 过期先 `python3 scripts/npm-login.py` 并把授权链接交给用户；GitHub Release/Discussions/awesome-dsh-plugin PR 需要用户提供授权（PAT 或网页操作），不得声称「官方推荐」。
+10. **发布与推广按清单走**：发版/上架/推广只按 [`docs/RELEASING.md`](docs/RELEASING.md) 与 [`docs/PROMOTION.md`](docs/PROMOTION.md) 执行；`market/index.json` 只能由 `npm run index` 生成（改完跑 `npm run check:index`）；npm 发布必须用 `python3 scripts/publish-npm.py`（2FA 需 TTY，勿直接 `npm publish`），token 过期先 `python3 scripts/npm-login.py` 并把授权链接交给用户；GitHub Release 由 `.github/workflows/release.yml` 在推 `v*` tag 时自动创建（仓库 `GITHUB_TOKEN`，无需 PAT）；GitHub Discussions、repo topics、awesome-dsh-plugin PR 仍需用户浏览器操作或 PAT，不得声称「官方推荐」。
 
 ## 验证方式
 
