@@ -5,7 +5,7 @@
 <!--LANG_SWITCH-->
 [简体中文](../../README.md) · [繁體中文](zh-Hant.md) · **English** · [العربية](ar.md) · [Deutsch](de.md) · [Español](es.md) · [Français](fr.md) · [हिन्दी](hi.md) · [Bahasa Indonesia](id.md) · [Italiano](it.md) · [日本語](ja.md) · [한국어](ko.md) · [Nederlands](nl.md) · [Polski](pl.md) · [Português](pt.md) · [Русский](ru.md) · [ไทย](th.md) · [Türkçe](tr.md) · [Tiếng Việt](vi.md)
 
-`dsh-files-workbench` · v0.8.5 · macOS / Windows / Linux · DSH `>= 0.2.2-rc.5` · MIT
+`dsh-files-workbench` · v0.8.6 · macOS / Windows / Linux · DSH `>= 0.2.2-rc.5` · MIT
 
 ## What it solves
 
@@ -19,6 +19,7 @@ This plugin fills that gap without replacing anything:
 - **New tab by default, like an editor**: every file you click opens a new tab in the preview pane and keeps the previous ones; clicking a file that is already open just focuses its tab. The default page the host seeds when splitting is taken over only by the first preview.
 - **In-place replacement on demand**: choose **In-place preview** in the icon's menu to get the old behaviour back — one preview tab per pane, clicking another file swaps its content. In that mode **⌘/Ctrl-click** still opens a new tab. The mode is remembered per session and survives restarts.
 - **Still works after a reload**: after refreshing the page or restarting DSH the host restores the previous two-pane layout while the plugin's memory is empty. Before opening a file the plugin adopts the preview pane the host has already drawn (reading the page structure only, never the host layout storage), so clicks still land in that pane; if the panes were merged, the next click splits them again.
+- **Chat links land in the preview pane**: while pinned, opening a file from an AI conversation (including a line-number reference) goes straight into the preview pane instead of flashing in the tree pane first; if only one pane exists the plugin splits it and opens the file directly in the new pane.
 - **One-click reveal**: while pinned, the preview header gains a crosshair button. One click expands the pinned tree to that file, scrolls it into view and highlights the whole row. Folded folders open level by level, the highlight follows when you preview another file, and unpinning hides the button.
 - **About & support**: the last item in the icon's menu opens a built-in dialog that says which plugin it belongs to, with the QQ group **391528810**, the author's donation QR codes, the plugin version and the GitHub / Gitee repositories; **Plugin details ›** at the bottom opens the bundle's page in DSH's Plugins panel for enabling, disabling or configuring it, and clicking a QR code enlarges it inside DSH instead of opening a browser.
 - **19 UI languages**: wording follows the DSH language live. The published artifact is a single `client.js` — no build step, no extra runtime dependencies, plain JavaScript.

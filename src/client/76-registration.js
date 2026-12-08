@@ -166,6 +166,46 @@
           }
         }, 'files-workbench: restored split width')
 
+        // Chat file links and other host surfaces ask the sidebar to open a file
+        // with the default placement. While the session is pinned the host would
+        // draw that tab in the tree's own pane first, and the inventory observer
+        // would move it one tick later - a visible flash. Claim those plain file
+        // opens before the host places them and hand them to the preview pane.
+        ctx.effect(() => {
+          const sidebar = ctx.sidebarRight
+          if (sidebar === undefined || typeof sidebar.openResource !== 'function') return
+          const original = sidebar.openResource
+          const hadOwn = Object.prototype.hasOwnProperty.call(sidebar, 'openResource')
+          const wrapped = function openResource(address, options) {
+            try {
+              if (typeof address === 'string'
+                && address.startsWith(FILE_PREFIX + 'session/')
+                && plainSidebarOpen(options)) {
+                const rest = address.slice((FILE_PREFIX + 'session/').length)
+                const cut = rest.indexOf('/')
+                const key = sessionKey(decodeURIComponent(cut < 0 ? rest : rest.slice(0, cut)))
+                const mounted = sidebar.mounted.getSnapshot()
+                if (key !== undefined
+                  && getSnapshot().pins[key] === true
+                  && (mounted === undefined || sessionKey(mounted) === key)
+                  && openInPreviewPane(key, address, options === undefined ? undefined : { params: options.params })) {
+                  return undefined
+                }
+              }
+            } catch (_error) {
+              /* An unknown address or a busy surface: leave the open to the host. */
+            }
+            return original.call(sidebar, address, options)
+          }
+          wrapped.__filesWorkbenchHostRoute = true
+          sidebar.openResource = wrapped
+          return () => {
+            if (sidebar.openResource !== wrapped) return
+            if (hadOwn) sidebar.openResource = original
+            else delete sidebar.openResource
+          }
+        }, 'files-workbench: host file opens')
+
         ctx.effect(() => installActionStyles(), 'files-workbench: header action styles')
 
         // The plugin adds one entry to the official workspace-files page header;

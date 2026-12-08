@@ -5,7 +5,7 @@
 <!--LANG_SWITCH-->
 [简体中文](../../README.md) · [繁體中文](zh-Hant.md) · [English](en.md) · [العربية](ar.md) · [Deutsch](de.md) · **Español** · [Français](fr.md) · [हिन्दी](hi.md) · [Bahasa Indonesia](id.md) · [Italiano](it.md) · [日本語](ja.md) · [한국어](ko.md) · [Nederlands](nl.md) · [Polski](pl.md) · [Português](pt.md) · [Русский](ru.md) · [ไทย](th.md) · [Türkçe](tr.md) · [Tiếng Việt](vi.md)
 
-`dsh-files-workbench` · v0.8.5 · macOS / Windows / Linux · DSH `>= 0.2.2-rc.5` · MIT
+`dsh-files-workbench` · v0.8.6 · macOS / Windows / Linux · DSH `>= 0.2.2-rc.5` · MIT
 
 ## Qué resuelve
 
@@ -19,6 +19,7 @@ Este plugin cubre ese hueco sin reemplazar nada:
 - **Pestaña nueva por defecto, como en un editor**: cada clic en un archivo abre una nueva pestaña en el panel de vista previa y conserva las anteriores; hacer clic en un archivo ya abierto solo enfoca su pestaña. La página por defecto que el host coloca al dividir solo la asume la primera vista previa.
 - **Reemplazo en el mismo sitio a demanda**: elige **Vista previa en el lugar** en el menú del icono para recuperar el comportamiento antiguo — una sola pestaña de vista previa por panel, y al hacer clic en otro archivo se intercambia su contenido. En este modo, **⌘/Ctrl-clic** sigue abriendo una pestaña nueva. El modo se recuerda por sesión y sobrevive a los reinicios.
 - **Sigue funcionando tras recargar**: tras actualizar la página o reiniciar DSH, el host restaura la disposición anterior de dos paneles mientras la memoria del plugin está vacía. Antes de abrir un archivo, el plugin adopta el panel de vista previa que el host ya ha dibujado (solo lee la estructura de la página, nunca el almacenamiento de diseño del host), así los clics siguen llegando a ese panel; si los paneles se han fusionado, el siguiente clic los vuelve a dividir.
+- **Los enlaces de chat llegan al panel de vista previa**: mientras el árbol está fijado, un archivo abierto desde una conversación de IA (incluidas las referencias con número de línea) va directamente al panel de vista previa en lugar de parpadear primero en el panel del árbol; si solo hay un panel, el plugin lo divide y abre el archivo directamente en el panel nuevo.
 - **Mostrar con un clic**: mientras el árbol está fijado, la cabecera de la vista previa incorpora un botón de retícula. Un clic expande el árbol fijado hasta ese archivo, lo desplaza hasta dejarlo visible y resalta toda la fila. Las carpetas plegadas se abren nivel a nivel, el resaltado sigue al archivo cuando se previsualiza otro y el botón desaparece al desfijar.
 - **Acerca de & apoyo**: el último elemento del menú del icono abre un diálogo integrado que indica a qué plugin pertenece («Banco de trabajo de archivos del espacio de trabajo»), con el grupo QQ **391528810**, los códigos QR de donación del autor, la versión del plugin y los repositorios de GitHub / Gitee; **Detalles del complemento ›** en la parte inferior abre la página de este plugin en la gestión de plugins de DSH, donde se puede activar, desactivar o configurar; al hacer clic en un QR se amplía dentro de DSH en lugar de abrir un navegador.
 - **19 idiomas de interfaz**: los textos siguen el idioma de DSH en tiempo real. El artefacto publicado es un único `client.js`: sin paso de compilación, sin dependencias de ejecución adicionales, JavaScript puro.

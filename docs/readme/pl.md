@@ -5,7 +5,7 @@
 <!--LANG_SWITCH-->
 [简体中文](../../README.md) · [繁體中文](zh-Hant.md) · [English](en.md) · [العربية](ar.md) · [Deutsch](de.md) · [Español](es.md) · [Français](fr.md) · [हिन्दी](hi.md) · [Bahasa Indonesia](id.md) · [Italiano](it.md) · [日本語](ja.md) · [한국어](ko.md) · [Nederlands](nl.md) · **Polski** · [Português](pt.md) · [Русский](ru.md) · [ไทย](th.md) · [Türkçe](tr.md) · [Tiếng Việt](vi.md)
 
-`dsh-files-workbench` · v0.8.5 · macOS / Windows / Linux · DSH `>= 0.2.2-rc.5` · MIT
+`dsh-files-workbench` · v0.8.6 · macOS / Windows / Linux · DSH `>= 0.2.2-rc.5` · MIT
 
 ## Jaki problem rozwiązuje
 
@@ -19,6 +19,7 @@ Ta wtyczka wypełnia tę lukę, niczego nie zastępując:
 - **Domyślnie nowa karta, jak w edytorze**: każde kliknięcie pliku otwiera nową kartę w panelu podglądu i zachowuje poprzednie; kliknięcie już otwartego pliku tylko ustawia fokus na jego karcie. Domyślna strona, którą host wstawia przy podziale, jest przejmowana tylko przez pierwszy podgląd.
 - **Podmiana w miejscu na żądanie**: wybierz **Podgląd w miejscu** w menu ikony, aby odzyskać stare zachowanie — jedna karta podglądu na panel, a kliknięcie innego pliku podmienia jej zawartość. W tym trybie **⌘/Ctrl+klik** nadal otwiera nową kartę. Tryb jest zapamiętywany dla sesji i przetrwa restart.
 - **Działa nadal po przeładowaniu**: po odświeżeniu strony lub restarcie DSH host przywraca poprzedni układ dwóch paneli, podczas gdy pamięć wtyczki jest pusta. Przed otwarciem pliku wtyczka przejmuje panel podglądu, który host już narysował (odczytuje tylko strukturę strony, nigdy nie sięga do przechowywania układu hosta), więc kliknięcia nadal trafiają do tego panelu; jeśli panele zostały scalone, następne kliknięcie znów je rozdziela.
+- **Linki z czatu trafiają do panelu podglądu**: gdy drzewo jest przypięte, otwarcie pliku z rozmowy z AI (w tym odnośnika z numerem wiersza) trafia prosto do panelu podglądu, zamiast najpierw mignąć w panelu drzewa; jeśli istnieje tylko jeden panel, wtyczka dzieli go i otwiera plik bezpośrednio w nowym panelu.
 - **Pokazanie jednym kliknięciem**: gdy drzewo jest przypięte, nagłówek podglądu zyskuje przycisk celownika. Jedno kliknięcie rozwija przypięte drzewo do tego pliku, przewija je do widoku i podświetla cały wiersz. Zwinięte foldery otwierają się poziom po poziomie, podświetlenie przenosi się wraz z podglądem innego pliku, a odpięcie ukrywa przycisk.
 - **O wtyczce i wsparcie**: ostatnia pozycja w menu ikony otwiera wbudowane okno, które informuje, do której wtyczki należy, wraz z grupą QQ **391528810**, kodami QR na darowizny autora, wersją wtyczki oraz repozytoriami GitHub / Gitee; **Szczegóły wtyczki ›** na dole otwiera stronę tej wtyczki w panelu **Plugins** DSH, gdzie można ją włączyć, wyłączyć lub skonfigurować, a kliknięcie kodu QR powiększa go w DSH zamiast otwierać przeglądarkę.
 - **19 języków interfejsu**: teksty podążają za językiem DSH na żywo. Publikowany artefakt to jeden `client.js` — bez etapu budowania, bez dodatkowych zależności wykonawczych, czysty JavaScript.

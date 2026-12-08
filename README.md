@@ -5,7 +5,7 @@
 <!--LANG_SWITCH-->
 **简体中文** · [繁體中文](docs/readme/zh-Hant.md) · [English](docs/readme/en.md) · [العربية](docs/readme/ar.md) · [Deutsch](docs/readme/de.md) · [Español](docs/readme/es.md) · [Français](docs/readme/fr.md) · [हिन्दी](docs/readme/hi.md) · [Bahasa Indonesia](docs/readme/id.md) · [Italiano](docs/readme/it.md) · [日本語](docs/readme/ja.md) · [한국어](docs/readme/ko.md) · [Nederlands](docs/readme/nl.md) · [Polski](docs/readme/pl.md) · [Português](docs/readme/pt.md) · [Русский](docs/readme/ru.md) · [ไทย](docs/readme/th.md) · [Türkçe](docs/readme/tr.md) · [Tiếng Việt](docs/readme/vi.md)
 
-`dsh-files-workbench` · v0.8.5 · macOS / Windows / Linux · DSH `>= 0.2.2-rc.5` · MIT
+`dsh-files-workbench` · v0.8.6 · macOS / Windows / Linux · DSH `>= 0.2.2-rc.5` · MIT
 
 ## 它解决什么
 
@@ -19,6 +19,7 @@
 - **默认新标签（编辑器式）**：每点一个文件就在预览栏新增一个标签并保留已开标签，点已打开的文件只聚焦它；拆栏带出的宿主默认页只被第一个预览接管，之后不会反复顶掉。
 - **可选原位替换**：菜单里点「原位预览」即可切回旧行为——同一栏里始终只有一个预览标签，再点别的文件就地换内容；在这个方式下按住 **⌘/Ctrl 点击** 仍会新开标签。两种方式按会话记住，刷新后恢复。
 - **刷新后依旧生效**：重载页面或重启 DSH 后，宿主会恢复上次的两栏布局而插件内存是空的；点文件前插件会先采用宿主已经画好的预览栏（只读页面结构，不碰宿主布局存储），点击照样进入该栏；两栏被合并时再点文件会自动重新拆栏。
+- **对话链接直达预览栏**：固定后，从 AI 对话等宿主入口点文件链接（含带行号的定位链接）时，文件直接在右侧预览栏打开，不再先在文件树栏闪一下再被搬走；只有一栏时会先拆好栏再直接落入预览栏。
 - **一键定位**：固定态下预览标题栏多一个瞄准器按钮，点一下就把固定树展开到该文件、滚动到可见并高亮整行；折叠的目录会逐级展开，点别的文件再点定位会跟着移动；取消固定后按钮消失。
 - **关于与支持**：菜单最后一项打开内置对话框——插件说明（工作区文件工作台）、QQ 群 **391528810**、作者收款码、插件版本与 GitHub / Gitee 仓库；底部 **插件详情 ›** 直达 DSH 插件管理页，方便启用/停用/配置；点二维码会在 DSH 内放大，不跳浏览器。
 - **19 种界面语言**：文案随 DSH 语言实时切换；发布物是单个 `client.js`，安装无需构建，也没有额外运行时依赖，纯 JavaScript。

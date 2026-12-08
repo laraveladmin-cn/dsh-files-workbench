@@ -166,6 +166,25 @@
         }
 
         /**
+         * Whether a sidebar open leaves the pane choice to the host: no pane, no
+         * tab replacement, no preferred split, no floating destination. The chat
+         * renders assistant file links through exactly that call, so this is the
+         * shape the plugin can claim before the host draws a tab in the tree pane.
+         */
+        function plainSidebarOpen(options) {
+          if (options === undefined) return true
+          return options.paneId === undefined
+            && options.replaceTab === undefined
+            && options.preferNewPane !== true
+            && options.destination === undefined
+        }
+
+        /** Forward navigation params (e.g. a line number) to the host preview. */
+        function paramsOf(options) {
+          return options !== undefined && options.params !== undefined ? { params: options.params } : {}
+        }
+
+        /**
          * The native workspace-files page opens a file through the host itself.
          * When the pin is lit, move that freshly opened preview into the split
          * pane on the right and drop the duplicate from the tree's pane. How the
@@ -251,7 +270,17 @@
             const alive = openTabIds(sidebar)
             const existing = openPreviewTabOf(key, sidebar, address, undefined)
             if (existing !== undefined) {
-              try { sidebar.focus(existing.tabId) } catch (_error) { /* gone */ }
+              if (options !== undefined && options.params !== undefined) {
+                /* A line-number link for an already-open file: deliver the new
+                 * navigation params instead of only raising the existing tab. */
+                try {
+                  sidebar.openResource(address, { paneId: known.paneId, revealIfOpened: true, params: options.params })
+                } catch (_error) {
+                  try { sidebar.focus(existing.tabId) } catch (_error2) { /* gone */ }
+                }
+              } else {
+                try { sidebar.focus(existing.tabId) } catch (_error) { /* gone */ }
+              }
               rememberPreview(key, rememberOpenedTab(key, known, alive, existing.tabId))
               restoreSplitRatioLater(key)
               return true
@@ -260,8 +289,8 @@
             routedAt.set(address, Date.now())
             try {
               sidebar.openResource(address, replaceTab === undefined
-                ? { paneId: known.paneId, revealIfOpened: false }
-                : { paneId: known.paneId, replaceTab, revealIfOpened: false })
+                ? { paneId: known.paneId, revealIfOpened: false, ...paramsOf(options) }
+                : { paneId: known.paneId, replaceTab, revealIfOpened: false, ...paramsOf(options) })
             } catch (_error) {
               /* The remembered pane is gone: forget it and split a fresh one. */
               rememberPreview(key, {})
@@ -288,7 +317,7 @@
           if (paneId === undefined) return false
           routedAt.set(address, Date.now())
           try {
-            sidebar.openResource(address, { paneId, revealIfOpened: false })
+            sidebar.openResource(address, { paneId, revealIfOpened: false, ...paramsOf(options) })
           } catch (_error) {
             rememberPreview(key, {})
             return false

@@ -556,7 +556,7 @@ window.__ModuleLoader__.load({
     /** The plugin's own preview tab type up to 0.3.x, retired in 0.4.0. */
     const LEGACY_PREVIEW_KIND = 'files-workbench-preview'
     const STORAGE_KEY = 'dsh-files-workbench.state.v1'
-    const PLUGIN_VERSION = '0.8.5'
+    const PLUGIN_VERSION = '0.8.6'
     /** The npm package name, also the id the Plugins panel knows the bundle by. */
     const PACKAGE_NAME = 'dsh-files-workbench'
     const CURRENT_KEY = 'current'
@@ -1133,6 +1133,25 @@ window.__ModuleLoader__.load({
         }
 
         /**
+         * Whether a sidebar open leaves the pane choice to the host: no pane, no
+         * tab replacement, no preferred split, no floating destination. The chat
+         * renders assistant file links through exactly that call, so this is the
+         * shape the plugin can claim before the host draws a tab in the tree pane.
+         */
+        function plainSidebarOpen(options) {
+          if (options === undefined) return true
+          return options.paneId === undefined
+            && options.replaceTab === undefined
+            && options.preferNewPane !== true
+            && options.destination === undefined
+        }
+
+        /** Forward navigation params (e.g. a line number) to the host preview. */
+        function paramsOf(options) {
+          return options !== undefined && options.params !== undefined ? { params: options.params } : {}
+        }
+
+        /**
          * The native workspace-files page opens a file through the host itself.
          * When the pin is lit, move that freshly opened preview into the split
          * pane on the right and drop the duplicate from the tree's pane. How the
@@ -1218,7 +1237,17 @@ window.__ModuleLoader__.load({
             const alive = openTabIds(sidebar)
             const existing = openPreviewTabOf(key, sidebar, address, undefined)
             if (existing !== undefined) {
-              try { sidebar.focus(existing.tabId) } catch (_error) { /* gone */ }
+              if (options !== undefined && options.params !== undefined) {
+                /* A line-number link for an already-open file: deliver the new
+                 * navigation params instead of only raising the existing tab. */
+                try {
+                  sidebar.openResource(address, { paneId: known.paneId, revealIfOpened: true, params: options.params })
+                } catch (_error) {
+                  try { sidebar.focus(existing.tabId) } catch (_error2) { /* gone */ }
+                }
+              } else {
+                try { sidebar.focus(existing.tabId) } catch (_error) { /* gone */ }
+              }
               rememberPreview(key, rememberOpenedTab(key, known, alive, existing.tabId))
               restoreSplitRatioLater(key)
               return true
@@ -1227,8 +1256,8 @@ window.__ModuleLoader__.load({
             routedAt.set(address, Date.now())
             try {
               sidebar.openResource(address, replaceTab === undefined
-                ? { paneId: known.paneId, revealIfOpened: false }
-                : { paneId: known.paneId, replaceTab, revealIfOpened: false })
+                ? { paneId: known.paneId, revealIfOpened: false, ...paramsOf(options) }
+                : { paneId: known.paneId, replaceTab, revealIfOpened: false, ...paramsOf(options) })
             } catch (_error) {
               /* The remembered pane is gone: forget it and split a fresh one. */
               rememberPreview(key, {})
@@ -1255,7 +1284,7 @@ window.__ModuleLoader__.load({
           if (paneId === undefined) return false
           routedAt.set(address, Date.now())
           try {
-            sidebar.openResource(address, { paneId, revealIfOpened: false })
+            sidebar.openResource(address, { paneId, revealIfOpened: false, ...paramsOf(options) })
           } catch (_error) {
             rememberPreview(key, {})
             return false
@@ -2231,6 +2260,46 @@ window.__ModuleLoader__.load({
             if (timer !== null) clearTimeout(timer)
           }
         }, 'files-workbench: restored split width')
+
+        // Chat file links and other host surfaces ask the sidebar to open a file
+        // with the default placement. While the session is pinned the host would
+        // draw that tab in the tree's own pane first, and the inventory observer
+        // would move it one tick later - a visible flash. Claim those plain file
+        // opens before the host places them and hand them to the preview pane.
+        ctx.effect(() => {
+          const sidebar = ctx.sidebarRight
+          if (sidebar === undefined || typeof sidebar.openResource !== 'function') return
+          const original = sidebar.openResource
+          const hadOwn = Object.prototype.hasOwnProperty.call(sidebar, 'openResource')
+          const wrapped = function openResource(address, options) {
+            try {
+              if (typeof address === 'string'
+                && address.startsWith(FILE_PREFIX + 'session/')
+                && plainSidebarOpen(options)) {
+                const rest = address.slice((FILE_PREFIX + 'session/').length)
+                const cut = rest.indexOf('/')
+                const key = sessionKey(decodeURIComponent(cut < 0 ? rest : rest.slice(0, cut)))
+                const mounted = sidebar.mounted.getSnapshot()
+                if (key !== undefined
+                  && getSnapshot().pins[key] === true
+                  && (mounted === undefined || sessionKey(mounted) === key)
+                  && openInPreviewPane(key, address, options === undefined ? undefined : { params: options.params })) {
+                  return undefined
+                }
+              }
+            } catch (_error) {
+              /* An unknown address or a busy surface: leave the open to the host. */
+            }
+            return original.call(sidebar, address, options)
+          }
+          wrapped.__filesWorkbenchHostRoute = true
+          sidebar.openResource = wrapped
+          return () => {
+            if (sidebar.openResource !== wrapped) return
+            if (hadOwn) sidebar.openResource = original
+            else delete sidebar.openResource
+          }
+        }, 'files-workbench: host file opens')
 
         ctx.effect(() => installActionStyles(), 'files-workbench: header action styles')
 

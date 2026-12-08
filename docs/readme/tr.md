@@ -5,7 +5,7 @@
 <!--LANG_SWITCH-->
 [简体中文](../../README.md) · [繁體中文](zh-Hant.md) · [English](en.md) · [العربية](ar.md) · [Deutsch](de.md) · [Español](es.md) · [Français](fr.md) · [हिन्दी](hi.md) · [Bahasa Indonesia](id.md) · [Italiano](it.md) · [日本語](ja.md) · [한국어](ko.md) · [Nederlands](nl.md) · [Polski](pl.md) · [Português](pt.md) · [Русский](ru.md) · [ไทย](th.md) · **Türkçe** · [Tiếng Việt](vi.md)
 
-`dsh-files-workbench` · v0.8.5 · macOS / Windows / Linux · DSH `>= 0.2.2-rc.5` · MIT
+`dsh-files-workbench` · v0.8.6 · macOS / Windows / Linux · DSH `>= 0.2.2-rc.5` · MIT
 
 ## Hangi sorunu çözer
 
@@ -19,6 +19,7 @@ Bu eklenti, hiçbir şeyin yerini almadan bu boşluğu doldurur:
 - **Varsayılan olarak yeni sekme, düzenleyici gibi**: her dosya tıklaması önizleme bölmesinde yeni bir sekme açar ve önceki sekmeleri korur; açık bir dosyaya tıklamak yalnızca sekmesine odaklanır. Host'un bölme sırasında yerleştirdiği varsayılan sayfa yalnızca ilk önizleme tarafından devralınır.
 - **İstendiğinde yerinde değiştirme**: eski davranışa dönmek için simgenin menüsünde **Yerinde önizleme**'yi seçin — bölme başına tek önizleme sekmesi olur ve başka bir dosyaya tıklamak içeriğini değiştirir. Bu modda **⌘/Ctrl+tıklama** yine yeni sekme açar. Mod oturum başına hatırlanır ve yeniden başlatmalara dayanır.
 - **Yeniden yüklemeden sonra da çalışır**: sayfa yenilendikten veya DSH yeniden başlatıldıktan sonra host önceki iki bölmeli düzeni geri yüklerken eklentinin belleği boştur. Eklenti bir dosyayı açmadan önce host'un hâlihazırda çizdiği önizleme bölmesini benimser (yalnızca sayfa yapısını okur, host'un düzen depolamasına asla dokunmaz); böylece tıklamalar yine o bölmeye gider, bölmeler birleştirilmişse sonraki tıklama onları yeniden ayırır.
+- **Sohbet bağlantıları önizleme bölmesine gider**: ağaç sabitken bir AI sohbetinden açılan dosya (satır numarası belirten bağlantılar dahil), önce ağaç bölmesinde bir an görünüp oradan taşınmak yerine doğrudan önizleme bölmesine gider; yalnızca tek bölme varsa eklenti onu böler ve dosyayı doğrudan yeni bölmede açar.
 - **Tek tıklamayla göster**: ağaç sabitken önizleme başlık çubuğuna bir nişangâh düğmesi eklenir. Tek tıklama, sabitlenmiş ağacı o dosyaya kadar açar, görünür alana kaydırır ve satırın tamamını vurgular. Katlanmış klasörler seviye seviye açılır, başka bir dosya önizlendiğinde vurgu onu takip eder ve sabitleme kaldırıldığında düğme gizlenir.
 - **Hakkında ve destek**: simgenin menüsündeki son öğe, hangi eklentiye ait olduğunu belirten yerleşik bir iletişim kutusu açar; kutuda QQ grubu **391528810**, yazarın bağış QR kodları, eklenti sürümü ve GitHub / Gitee depoları yer alır; alttaki **Eklenti ayrıntıları ›** bağlantısı bu eklentinin sayfasını DSH'nin **Plugins** panelinde açar; buradan etkinleştirebilir, devre dışı bırakabilir veya yapılandırabilirsiniz; bir QR koda tıklandığında tarayıcı açılmak yerine DSH içinde büyütülür.
 - **19 arayüz dili**: ifadeler DSH dilini canlı olarak izler. Yayımlanan ürün tek bir `client.js` dosyasıdır — derleme adımı yok, ek çalışma zamanı bağımlılığı yok; saf JavaScript.

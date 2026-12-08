@@ -5,7 +5,7 @@
 <!--LANG_SWITCH-->
 [简体中文](../../README.md) · [繁體中文](zh-Hant.md) · [English](en.md) · [العربية](ar.md) · **Deutsch** · [Español](es.md) · [Français](fr.md) · [हिन्दी](hi.md) · [Bahasa Indonesia](id.md) · [Italiano](it.md) · [日本語](ja.md) · [한국어](ko.md) · [Nederlands](nl.md) · [Polski](pl.md) · [Português](pt.md) · [Русский](ru.md) · [ไทย](th.md) · [Türkçe](tr.md) · [Tiếng Việt](vi.md)
 
-`dsh-files-workbench` · v0.8.5 · macOS / Windows / Linux · DSH `>= 0.2.2-rc.5` · MIT
+`dsh-files-workbench` · v0.8.6 · macOS / Windows / Linux · DSH `>= 0.2.2-rc.5` · MIT
 
 ## Was es löst
 
@@ -19,6 +19,7 @@ Dieses Plugin schließt diese Lücke, ohne etwas zu ersetzen:
 - **Standardmäßig neuer Tab, wie im Editor**: Jeder Klick auf eine Datei öffnet einen neuen Tab im Vorschaubereich und behält die bisherigen; ein Klick auf eine bereits geöffnete Datei fokussiert nur deren Tab. Die Standardseite, die der Host beim Teilen anlegt, wird nur von der ersten Vorschau übernommen.
 - **Ersetzen an Ort und Stelle auf Wunsch**: im Menü des Symbols **Inline-Vorschau** wählen, um das alte Verhalten wiederherzustellen – ein einziger Vorschau-Tab pro Bereich, und ein Klick auf eine andere Datei tauscht dessen Inhalt. In diesem Modus öffnet **⌘/Ctrl-Klick** weiterhin einen neuen Tab. Der Modus wird pro Sitzung gemerkt und übersteht Neustarts.
 - **Nach einem Neuladen weiterhin wirksam**: Nach dem Neuladen der Seite oder einem Neustart von DSH stellt der Host das vorherige Zwei-Bereiche-Layout wieder her, während der Speicher des Plugins leer ist. Bevor eine Datei geöffnet wird, übernimmt das Plugin den Vorschaubereich, den der Host bereits gezeichnet hat (dabei wird nur die Seitenstruktur gelesen, nie der Layout-Speicher des Hosts), sodass Klicks weiterhin in diesem Bereich landen; wurden die Bereiche zusammengeführt, teilt der nächste Klick sie wieder.
+- **Chat-Links landen im Vorschaubereich**: Im angehefteten Zustand landet eine Datei aus einem KI-Gespräch (auch bei Verweisen mit Zeilennummer) beim Öffnen direkt im Vorschaubereich, statt zuerst kurz im Baumbereich aufzublitzen; gibt es nur einen Bereich, teilt das Plugin ihn und öffnet die Datei direkt im neuen Bereich.
 - **Aufdecken mit einem Klick**: Im angehefteten Zustand erhält die Kopfzeile der Vorschau eine Fadenkreuz-Schaltfläche. Ein Klick klappt den angehefteten Baum bis zu dieser Datei auf, scrollt sie in den sichtbaren Bereich und hebt die gesamte Zeile hervor. Zugeklappte Ordner öffnen sich Ebene für Ebene, die Hervorhebung wandert mit, wenn eine andere Datei in der Vorschau geöffnet wird, und das Lösen der Anheftung blendet die Schaltfläche aus.
 - **Info & Unterstützung**: Die letzte Zeile im Menü des Symbols öffnet einen integrierten Dialog, der angibt, zu welchem Plugin er gehört, mit der QQ-Gruppe **391528810**, den Spenden-QR-Codes des Autors, der Plugin-Version und den Repositories GitHub / Gitee; **Plugin-Details ›** unten öffnet die Seite dieses Plugins in der Plugin-Verwaltung von DSH, wo es aktiviert, deaktiviert oder konfiguriert werden kann; ein Klick auf einen QR-Code vergrößert ihn in DSH, statt einen Browser zu öffnen.
 - **19 Oberflächensprachen**: Die Texte folgen der DSH-Sprache in Echtzeit. Das veröffentlichte Artefakt ist eine einzelne `client.js` – kein Build-Schritt, keine zusätzlichen Laufzeitabhängigkeiten, reines JavaScript.

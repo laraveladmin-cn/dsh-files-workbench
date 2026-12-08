@@ -171,3 +171,22 @@ test('a restored layout with stale pane ids adopts the drawn pane and replays th
   assert.match(client, /if \(adoptPreviewPane\(key\) !== undefined\) return/)
   assert.match(client, /timer = setTimeout\(sync, 250\)/)
 })
+
+test('plain host file opens go straight into the pinned preview pane', () => {
+  // Chat file links (and any other host surface) call the sidebar service with
+  // the default placement. While pinned, claiming that call before the host
+  // places the tab keeps the tree's pane from showing a copy first - the flash
+  // the reroute path otherwise produces.
+  assert.match(client, /function plainSidebarOpen\(options\)/)
+  assert.match(client, /options\.preferNewPane !== true/)
+  assert.match(client, /function paramsOf\(options\)/)
+  assert.match(client, /address\.startsWith\(FILE_PREFIX \+ 'session\/'\)/)
+  assert.match(client, /const wrapped = function openResource\(address, options\)/)
+  assert.match(client, /openInPreviewPane\(key, address, options === undefined \? undefined : \{ params: options\.params \}\)/)
+  assert.match(client, /'files-workbench: host file opens'/)
+  assert.match(client, /const hadOwn = Object\.prototype\.hasOwnProperty\.call\(sidebar, 'openResource'\)/)
+  assert.match(client, /else delete sidebar\.openResource/)
+  // Navigation params (e.g. the line a chat link points at) survive the claim.
+  assert.match(client, /\{ paneId, revealIfOpened: false, \.\.\.paramsOf\(options\) \}/)
+  assert.match(client, /revealIfOpened: true, params: options\.params/)
+})

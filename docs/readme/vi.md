@@ -5,7 +5,7 @@
 <!--LANG_SWITCH-->
 [简体中文](../../README.md) · [繁體中文](zh-Hant.md) · [English](en.md) · [العربية](ar.md) · [Deutsch](de.md) · [Español](es.md) · [Français](fr.md) · [हिन्दी](hi.md) · [Bahasa Indonesia](id.md) · [Italiano](it.md) · [日本語](ja.md) · [한국어](ko.md) · [Nederlands](nl.md) · [Polski](pl.md) · [Português](pt.md) · [Русский](ru.md) · [ไทย](th.md) · [Türkçe](tr.md) · **Tiếng Việt**
 
-`dsh-files-workbench` · v0.8.5 · macOS / Windows / Linux · DSH `>= 0.2.2-rc.5` · MIT
+`dsh-files-workbench` · v0.8.6 · macOS / Windows / Linux · DSH `>= 0.2.2-rc.5` · MIT
 
 ## Vấn đề được giải quyết
 
@@ -19,6 +19,7 @@ Plugin này lấp khoảng trống đó mà không thay thế bất cứ thứ g
 - **Tab mới theo mặc định, như trong trình soạn thảo**: mỗi lần nhấp tệp sẽ mở một tab mới trong khung xem trước và giữ các tab trước đó; nhấp vào tệp đã mở chỉ tập trung vào tab của nó. Trang mặc định mà host đặt khi chia chỉ được bản xem trước đầu tiên đảm nhận.
 - **Thay thế tại chỗ khi cần**: chọn **Xem trước tại chỗ** trong menu của biểu tượng để trở lại hành vi cũ — một tab xem trước cho mỗi khung, và nhấp tệp khác sẽ hoán đổi nội dung. Trong chế độ này **⌘/Ctrl+nhấp** vẫn mở tab mới. Chế độ được ghi nhớ theo phiên và tồn tại sau khi khởi động lại.
 - **Vẫn hoạt động sau khi tải lại**: sau khi làm mới trang hoặc khởi động lại DSH, host khôi phục bố cục hai khung trước đó trong khi bộ nhớ của plugin đang trống. Trước khi mở tệp, plugin tiếp nhận khung xem trước mà host đã vẽ sẵn (chỉ đọc cấu trúc trang, không bao giờ đọc kho bố cục của host), nên các cú nhấp vẫn rơi vào khung đó; nếu hai khung đã bị gộp, cú nhấp tiếp theo sẽ chia lại.
+- **Liên kết từ cuộc trò chuyện đi thẳng vào khung xem trước**: khi đã ghim, tệp được mở từ cuộc trò chuyện với AI (bao gồm liên kết tham chiếu có số dòng) đi thẳng vào khung xem trước thay vì thoáng hiện trong khung cây trước; nếu chỉ có một khung, plugin sẽ chia khung đó và mở tệp trực tiếp trong khung mới.
 - **Hiển thị bằng một cú nhấp**: khi cây được ghim, thanh tiêu đề của bản xem trước có thêm nút tâm ngắm. Một cú nhấp mở rộng cây đã ghim đến tệp đó, cuộn đến vị trí nhìn thấy và tô sáng toàn bộ hàng. Các thư mục đã thu gọn mở dần từng cấp, phần tô sáng di chuyển theo khi xem trước tệp khác, và bỏ ghim sẽ ẩn nút.
 - **Giới thiệu & ủng hộ**: mục cuối trong menu của biểu tượng mở hộp thoại tích hợp cho biết hộp thoại này thuộc plugin nào, kèm nhóm QQ **391528810**, mã QR quyên góp của tác giả, phiên bản plugin và kho GitHub / Gitee; **Chi tiết plugin ›** ở cuối mở trang của plugin này trong mục **Plugins** của DSH để bật, tắt hoặc cấu hình, và nhấp vào mã QR sẽ phóng to ngay trong DSH thay vì mở trình duyệt.
 - **19 ngôn ngữ giao diện**: nội dung chữ bám theo ngôn ngữ của DSH theo thời gian thực. Sản phẩm phát hành là một tệp `client.js` duy nhất — không có bước build, không phụ thuộc runtime thêm, JavaScript thuần.

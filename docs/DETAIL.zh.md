@@ -13,6 +13,7 @@
 - **默认新标签（编辑器式）**：每个文件开一个新预览标签，已开的保留；点已打开的文件只聚焦。拆栏的宿主默认页只被第一个预览接管。
 - **原位替换可选**：菜单里的「原位预览」一行可切回单标签替换（两项独立、勾选即当前方式；固定后才有意义），该方式下 ⌘/Ctrl 点击仍会新开标签。预览方式按会话记住。
 - **刷新后依旧生效**：重载或重启后宿主会恢复两栏，插件先采用页面上已经画出的预览栏（不读写宿主布局存储），点击文件照样进入该栏；两栏被合并时重新拆栏。
+- **对话链接直达预览栏**：固定后从 AI 对话等宿主入口点文件链接（含行号定位）时，文件直接在右侧预览栏打开，不会先在文件树栏闪一下再被搬走；没有分栏时会先拆栏再直接落入预览栏。
 - **一键定位**：固定态下预览标题栏有瞄准器按钮，点击后固定树展开到该文件、滚动到可见并高亮整行；折叠的目录会逐级展开，取消固定后按钮消失。
 - **关于与支持**：菜单最后一项打开对话框，顶部说明当前插件，含 QQ 群、支付宝 / 微信收款码、插件版本与 GitHub / Gitee 仓库；底部 **插件详情 ›** 直达 DSH 插件管理页，可启用/停用或配置；二维码按原图比例在 DSH 内放大，不跳浏览器。
 - **19 种界面语言**：跟随 DSH 语言切换，含阿拉伯语 RTL；发布物是单个 `client.js`，安装无需构建、无额外运行时依赖。
@@ -51,4 +52,4 @@ QQ 群：**391528810**，扫码加入。
 
 [![LaravelAdmin QQ 群二维码](https://cdn.jsdelivr.net/gh/laraveladmin-cn/dsh-stay-awake@main/docs/images/qq-group.png)](https://cdn.jsdelivr.net/gh/laraveladmin-cn/dsh-stay-awake@main/docs/images/qq-group.png)
 
-版本 0.8.5 · [GitHub](https://github.com/laraveladmin-cn/dsh-files-workbench) · [Gitee](https://gitee.com/zsping1989/dsh-files-workbench)。README 的「支持项目」一节有作者收款码；文件页标题栏图标菜单里的「关于与支持」在 DSH 内打开同一个对话框，二维码可在应用内放大；对话框底部的「插件详情 ›」会跳到 DSH 插件管理里本插件的页面，方便随时启用/停用或配置。
+版本 0.8.6 · [GitHub](https://github.com/laraveladmin-cn/dsh-files-workbench) · [Gitee](https://gitee.com/zsping1989/dsh-files-workbench)。README 的「支持项目」一节有作者收款码；文件页标题栏图标菜单里的「关于与支持」在 DSH 内打开同一个对话框，二维码可在应用内放大；对话框底部的「插件详情 ›」会跳到 DSH 插件管理里本插件的页面，方便随时启用/停用或配置。

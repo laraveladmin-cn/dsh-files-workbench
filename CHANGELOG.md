@@ -1,5 +1,15 @@
 # 变更记录 · Changelog
 
+## 0.8.6 — 2026-12-09
+
+### 优化：固定后从对话点文件链接直接进预览栏，不再闪
+
+- **问题**：聊天里的文件链接由宿主插件调用 `ctx.sidebarRight.openResource(address)`（默认 placement，不带 `paneId`）打开。宿主先把它落到当前活动栏（固定树栏），插件的 `openTabs` 观察器随后才发现并「关闭 + 在预览栏重开」，于是用户看到文件先在左边闪一下再跳到右边；只有一栏时还要先拆栏，闪动更明显。
+- **修复（根因接管）**：`src/client/76-registration.js` 新增 `files-workbench: host file opens` 效果，在当前会话已固定时包一层 `ctx.sidebarRight.openResource`——凡是「纯文件地址 + 默认 placement」的打开（`plainSidebarOpen`：无 `paneId`/`replaceTab`/`preferNewPane`/`destination`），在宿主落笔前直接转给插件自己的 `openInPreviewPane`：已有预览栏就开在该栏，只有一栏就当场拆栏再开；参数（如行号 `params.line`）原样透传。清理时恢复原方法（若别人又包过则不动）。
+- **兼容**：未固定、非文件地址、或调用方显式指定 placement 时完全走宿主原逻辑；树栏点击路径不变。
+- **验证**：隔离宿主 + headless Chrome CDP 三个场景——已两栏调用 plain open：新标签只出现在预览栏（树栏 tab 数不变、零新增记录）；合并回单栏后调用：原地拆出新栏并把标签直接开在新栏（记录里两个 tab 都只出现在新栏，旧栏无追加）；带 `{line:1200}` / `{line:10}` 打开长文件时预览滚动位置分别为 36553 / 339，说明行号参数透传成功；全程 `problems: []`。`npm test` **26/26**、`npm run check` 全链通过。
+- **文档**：`docs/需求文档.md` 升 v0.23（AC-45），`docs/实现记录.md` 升 v1.22（§23、M23），README / 详情页 / `docs/README.md` 同步。
+
 ## 0.8.5 — 2026-12-09
 
 ### 修复：重启后分栏宽度回落成 50/50（宿主恢复的旧预览栏 id 未校验）

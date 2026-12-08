@@ -5,7 +5,7 @@
 <!--LANG_SWITCH-->
 [简体中文](../../README.md) · [繁體中文](zh-Hant.md) · [English](en.md) · [العربية](ar.md) · [Deutsch](de.md) · [Español](es.md) · [Français](fr.md) · [हिन्दी](hi.md) · [Bahasa Indonesia](id.md) · **Italiano** · [日本語](ja.md) · [한국어](ko.md) · [Nederlands](nl.md) · [Polski](pl.md) · [Português](pt.md) · [Русский](ru.md) · [ไทย](th.md) · [Türkçe](tr.md) · [Tiếng Việt](vi.md)
 
-`dsh-files-workbench` · v0.8.5 · macOS / Windows / Linux · DSH `>= 0.2.2-rc.5` · MIT
+`dsh-files-workbench` · v0.8.6 · macOS / Windows / Linux · DSH `>= 0.2.2-rc.5` · MIT
 
 ## Quale problema risolve
 
@@ -19,6 +19,7 @@ Questo plugin colma questa lacuna senza sostituire nulla:
 - **Nuova scheda per impostazione predefinita, come in un editor**: ogni clic su un file apre una nuova scheda nel riquadro di anteprima e conserva le precedenti; facendo clic su un file già aperto si porta in primo piano solo la sua scheda. La pagina predefinita che l'host crea alla divisione viene assunta solo dalla prima anteprima.
 - **Sostituzione in sede su richiesta**: scegli **Anteprima in sede** nel menu dell'icona per tornare al comportamento precedente — una sola scheda di anteprima per riquadro, e facendo clic su un altro file se ne scambia il contenuto. In questa modalità **⌘/Ctrl+clic** apre comunque una nuova scheda. La modalità viene ricordata per sessione e sopravvive ai riavvii.
 - **Funziona ancora dopo un ricaricamento**: dopo un aggiornamento della pagina o un riavvio di DSH l'host ripristina la disposizione a due riquadri mentre la memoria del plugin è vuota. Prima di aprire un file il plugin adotta il riquadro di anteprima già disegnato dall'host (legge solo la struttura della pagina, mai la memoria di layout dell'host), così i clic arrivano comunque in quel riquadro; se i riquadri sono stati uniti, il clic successivo li divide di nuovo.
+- **I link della chat arrivano nel riquadro di anteprima**: quando l'albero è fissato, un file aperto da una conversazione con l'IA (compresi i riferimenti con numero di riga) arriva direttamente nel riquadro di anteprima invece di lampeggiare prima nel riquadro dell'albero; se esiste un solo riquadro, il plugin lo divide e apre il file direttamente nel nuovo riquadro.
 - **Mostra con un clic**: quando l'albero è fissato, la barra del titolo dell'anteprima guadagna un pulsante con il mirino. Un clic espande l'albero fissato fino a quel file, lo scorre fino a renderlo visibile ed evidenzia l'intera riga. Le cartelle chiuse si aprono livello per livello, l'evidenziazione segue quando un altro file viene aperto nell'anteprima e rimuovere il fissaggio nasconde il pulsante.
 - **Informazioni e supporto**: l'ultima voce del menu dell'icona apre una finestra integrata che indica a quale plugin appartiene, con il gruppo QQ **391528810**, i codici QR per le donazioni dell'autore, la versione del plugin e i repository GitHub / Gitee; **Dettagli del plugin ›** in fondo apre la pagina di questo plugin nel pannello **Plugins** di DSH per abilitarlo, disabilitarlo o configurarlo, e facendo clic su un codice QR lo si ingrandisce dentro DSH invece di aprire il browser.
 - **19 lingue dell'interfaccia**: i testi seguono la lingua di DSH in tempo reale. L'artefatto pubblicato è un unico `client.js`: nessun passaggio di build, nessuna dipendenza di runtime aggiuntiva, JavaScript puro.

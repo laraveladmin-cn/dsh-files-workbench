@@ -5,7 +5,7 @@
 <!--LANG_SWITCH-->
 [简体中文](../../README.md) · [繁體中文](zh-Hant.md) · [English](en.md) · [العربية](ar.md) · [Deutsch](de.md) · [Español](es.md) · [Français](fr.md) · [हिन्दी](hi.md) · **Bahasa Indonesia** · [Italiano](it.md) · [日本語](ja.md) · [한국어](ko.md) · [Nederlands](nl.md) · [Polski](pl.md) · [Português](pt.md) · [Русский](ru.md) · [ไทย](th.md) · [Türkçe](tr.md) · [Tiếng Việt](vi.md)
 
-`dsh-files-workbench` · v0.8.5 · macOS / Windows / Linux · DSH `>= 0.2.2-rc.5` · MIT
+`dsh-files-workbench` · v0.8.6 · macOS / Windows / Linux · DSH `>= 0.2.2-rc.5` · MIT
 
 ## Masalah yang dipecahkan
 
@@ -19,6 +19,7 @@ Plugin ini mengisi celah itu tanpa menggantikan apa pun:
 - **Tab baru secara default, seperti di editor**: setiap klik file membuka tab baru di panel pratinjau dan mempertahankan tab sebelumnya; mengklik file yang sudah terbuka hanya memfokuskan tabnya. Halaman default yang ditanam host saat pemisahan hanya diambil alih oleh pratinjau pertama.
 - **Penggantian di tempat saat diminta**: pilih **Pratinjau di tempat** di menu ikon untuk kembali ke perilaku lama — satu tab pratinjau per panel, dan mengklik file lain menukar isinya. Dalam mode ini **⌘/Ctrl+klik** tetap membuka tab baru. Mode diingat per sesi dan bertahan setelah mulai ulang.
 - **Tetap berfungsi setelah muat ulang**: setelah menyegarkan halaman atau memulai ulang DSH, host memulihkan tata letak dua panel sebelumnya sementara memori plugin kosong. Sebelum membuka file, plugin mengadopsi panel pratinjau yang sudah digambar host (hanya membaca struktur halaman, tidak pernah membaca penyimpanan tata letak host), sehingga klik tetap masuk ke panel itu; jika panel digabung, klik berikutnya akan membaginya lagi.
+- **Tautan chat langsung masuk ke panel pratinjau**: saat tersemat, file yang dibuka dari percakapan AI (termasuk referensi dengan nomor baris) langsung masuk ke panel pratinjau, bukan berkedip sebentar di panel pohon lebih dulu; jika hanya ada satu panel, plugin membaginya dan membuka file langsung di panel baru.
 - **Tampilkan dengan satu klik**: saat tersemat, header pratinjau mendapat tombol crosshair. Satu klik membuka pohon tersemat hingga file tersebut, menggulirnya ke tampilan dan menyorot seluruh baris. Folder yang terlipat terbuka tingkat demi tingkat, sorotan mengikuti saat file lain dipratinjau, dan melepas sematan menyembunyikan tombol.
 - **Tentang & dukungan**: item terakhir di menu ikon membuka dialog bawaan yang menyebutkan nama plugin pemiliknya, berisi grup QQ **391528810**, kode QR donasi penulis, versi plugin, dan repositori GitHub / Gitee; **Detail plugin ›** di bagian bawah membuka halaman plugin ini di panel **Plugins** DSH untuk mengaktifkan, menonaktifkan, atau mengonfigurasinya, dan mengklik kode QR memperbesarnya di dalam DSH alih-alih membuka peramban.
 - **19 bahasa antarmuka**: teks mengikuti bahasa DSH secara langsung. Artefak yang diterbitkan adalah satu `client.js` — tanpa langkah build, tanpa dependensi runtime tambahan, JavaScript murni.

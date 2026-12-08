@@ -5,7 +5,7 @@
 <!--LANG_SWITCH-->
 [简体中文](../../README.md) · [繁體中文](zh-Hant.md) · [English](en.md) · [العربية](ar.md) · [Deutsch](de.md) · [Español](es.md) · [Français](fr.md) · [हिन्दी](hi.md) · [Bahasa Indonesia](id.md) · [Italiano](it.md) · [日本語](ja.md) · [한국어](ko.md) · [Nederlands](nl.md) · [Polski](pl.md) · **Português** · [Русский](ru.md) · [ไทย](th.md) · [Türkçe](tr.md) · [Tiếng Việt](vi.md)
 
-`dsh-files-workbench` · v0.8.5 · macOS / Windows / Linux · DSH `>= 0.2.2-rc.5` · MIT
+`dsh-files-workbench` · v0.8.6 · macOS / Windows / Linux · DSH `>= 0.2.2-rc.5` · MIT
 
 ## O que ele resolve
 
@@ -19,6 +19,7 @@ Este plugin cobre essa lacuna sem substituir nada:
 - **Aba nova por padrão, como em um editor**: cada clique em um arquivo abre uma nova aba no painel de visualização e mantém as anteriores; clicar em um arquivo já aberto apenas foca a aba dele. A página padrão que o host cria ao dividir só é assumida pela primeira visualização.
 - **Substituição no mesmo lugar sob demanda**: escolha **Prévia no lugar** no menu do ícone para devolver o comportamento antigo — uma única aba de visualização por painel, e clicar em outro arquivo troca o conteúdo dela. Nesse modo, **⌘/Ctrl+clique** continua abrindo uma aba nova. O modo é lembrado por sessão e sobrevive a reinícios.
 - **Continua funcionando após recarregar**: depois de atualizar a página ou reiniciar o DSH, o host restaura o layout de dois painéis anterior enquanto a memória do plugin está vazia. Antes de abrir um arquivo, o plugin adota o painel de visualização que o host já desenhou (lendo apenas a estrutura da página, nunca o armazenamento de layout do host), então os cliques continuam caindo nesse painel; se os painéis tiverem sido fundidos, o próximo clique os divide de novo.
+- **Links de conversa caem direto no painel de visualização**: enquanto a árvore está fixada, um arquivo aberto de uma conversa com IA (incluindo referências com número de linha) vai direto para o painel de visualização, em vez de piscar primeiro no painel da árvore; se houver apenas um painel, o plugin o divide e abre o arquivo diretamente no novo painel.
 - **Revelar com um clique**: enquanto a árvore está fixada, o cabeçalho da visualização ganha um botão de mira. Um clique expande a árvore fixada até esse arquivo, rola até ele ficar visível e realça a linha inteira. As pastas recolhidas abrem nível por nível, o realce acompanha quando você visualiza outro arquivo, e desafixar oculta o botão.
 - **Sobre & apoio**: o último item do menu do ícone abre um diálogo integrado que indica a qual plugin pertence, com o grupo QQ **391528810**, os QR codes de doação do autor, a versão do plugin e os repositórios GitHub / Gitee; **Detalhes do plugin ›** na parte inferior abre a página deste plugin no painel **Plugins** do DSH, onde ele pode ser ativado, desativado ou configurado; clicar em um QR code o amplia dentro do DSH em vez de abrir o navegador.
 - **19 idiomas de interface**: os textos acompanham o idioma do DSH em tempo real. O artefato publicado é um único `client.js` — sem etapa de build, sem dependências de execução extras, JavaScript puro.
