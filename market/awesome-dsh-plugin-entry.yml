@@ -2,5 +2,6 @@ url: https://github.com/laraveladmin-cn/dsh-files-workbench
 name: laraveladmin-cn/dsh-files-workbench
 category: ui
 icon: https://raw.githubusercontent.com/laraveladmin-cn/dsh-files-workbench/main/assets/icon-180.png
-description.en: "Turns the native “Workspace Files” page into an editor-style pinned tree plus preview tabs: a single header icon opens a menu to pin the tree, switch between new-tab and in-place preview, and open about & support. Clicking a file opens DSH's native preview, one tab per file by default; 19 UI languages. QQ group: 391528810."
-description.zh: "把 DeepSeek Harness 原生「工作区文件」页变成编辑器式的固定树 + 预览标签：标题栏一个图标打开菜单，可固定/取消固定、切换「新标签预览 / 原位预览」、打开关于与支持；点文件交给 DSH 原生预览，默认每个文件一个新标签。含 19 种界面语言。QQ 群：391528810。"
+description:
+  en: 'Turns the native Workspace Files page into an editor-style pinned tree with native preview tabs: one header icon opens a menu to pin the tree, switch between new-tab and in-place preview, and open about and support. 19 UI languages, read-only.'
+  zh: '把 DSH 原生「工作区文件」页变成编辑器式的固定树与预览标签：标题栏一个图标打开菜单，可固定/取消固定、切换「新标签预览 / 原位预览」、打开关于与支持；点文件交给 DSH 原生预览，默认每个文件一个新标签。含 19 种界面语言，只读安全。'

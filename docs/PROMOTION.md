@@ -25,7 +25,8 @@
 
 ## 3. GitHub Discussions（Show and tell）
 
-标题示例：`[Plugin] Workspace Files Workbench — pinned file tree + native preview tabs for DSH`
+- **已完成（2026-12-08）**：https://github.com/laraveladmin-cn/dsh-files-workbench/discussions/1
+- 标题：`[Plugin] Workspace Files Workbench — pinned file tree + native preview tabs for DSH`
 
 正文（可直接用）：
 
@@ -45,8 +46,9 @@ Screenshots and details: <repo link>
 
 ## 4. 官方仓库「Show Your Plugins!」讨论帖
 
-- 地址：`https://github.com/deepseek-ai/deepseek-harness/discussions/15047`
-- 跟帖内容 = 第 3 节正文精简版（去掉大段描述，保留 3 条要点 + 截图 + 安装命令 + 市场链接）。
+- **已完成（2026-12-08）**：https://github.com/deepseek-ai/deepseek-harness/discussions/15184
+- 方式：在官方仓库 `Show Your Plugins!` 分类下**新开一帖**（标题 `DSH | dsh-files-workbench | ...`，正文含「非官方声明 / 项目链接 / 功能 / 安装 / 截图」）。
+- 注意：`#15047` 是本仓库守夜的专属展示帖，不是通用征集帖；不要往别人的插件帖下面贴自己的插件（首次误发的一条评论已删除）。
 
 ## 5. X / 社交平台（英文 + 中文两条）
 
@@ -62,7 +64,7 @@ One header icon → Pin / New tab per file / In-place preview / About. Tree stay
 
 ## 6. 其它社区目录（按实际情况）
 
-- awesome-dsh-plugin（合并后即被多站收录，见 [RELEASING.md](./RELEASING.md) §4）
+- awesome-dsh-plugin：**已提 PR** https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/21872 （新增 `data/plugins/laraveladmin-cn__dsh-files-workbench.yml`，category `ui`；合并后即被多站收录，见 [RELEASING.md](./RELEASING.md) §4）
 - dshhub / deepseekharnessplugins 等社区站点：按其 README 的方式自荐（一般读取 awesome 列表或支持提交 URL）。
 - 插件市场（dshmarket）读取的索引源：`https://awesome-dsh-plugin.com/index.json`、`https://cdn.jsdelivr.net/npm/dsh-plugin-catalog/index.json`；若用户市场里搜不到，可在「插件 → 发现 → 索引源」手动添加后者。
 
