@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Workspace Files Workbench",
-    "description": "Pin a workspace file tree to a right-sidebar tab and preview files in a separate tab: clicking a file updates the preview in place, so the tree tab is never replaced. Pinning splits the sidebar and opens the preview beside the tree. Read-only, 19 interface languages. Discussion QQ group: 391528810 (feedback and questions welcome).",
+    "description": "Adds a pin and an About & support button to DeepSeek Harness’s native Files page header: opening the tree pins it and splits the right sidebar, clicking a file renders it in DSH’s native preview, and the next click replaces the content in place. No native page replacement, read-only, 19 interface languages. Discussion QQ group: 391528810.",
     "detail": "docs/DETAIL.en.md"
   }
 }

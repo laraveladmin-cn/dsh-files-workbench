@@ -4,7 +4,7 @@
   "fallback": "en",
   "meta": {
     "title": "Çalışma Alanı Dosya Tezgahı",
-    "description": "Bir çalışma alanı dosya ağacını sağ kenar çubuğundaki bir sekmeye sabitleyin ve dosyaları ayrı bir sekmede önizleyin: bir dosyaya tıklamak önizlemeyi yerinde günceller, böylece ağaç sekmesi hiçbir zaman değiştirilmez. Sabitleme, kenar çubuğunu böler ve önizlemeyi ağacın yanında açar; salt okunur, 19 arayüz dili. Tartışma QQ grubu: 391528810 (geri bildirim ve sorular memnuniyetle karşılanır).",
+    "description": "DeepSeek Harness'ın yerleşik “Dosyalar” sayfasının başlık çubuğuna bir sabitleme iğnesi ve bir “Hakkında ve destek” düğmesi ekler: ağacı açmak iğneyi yakar ve sağ kenar çubuğunu böler, bir dosyaya tıklamak dosyayı DSH'nin yerleşik önizlemesinde gösterir, sonraki tıklama içeriği yerinde değiştirir. Yerleşik sayfa değiştirilmez, salt okunur, 19 arayüz dili. Tartışma için QQ grubu: 391528810.",
     "detail": "docs/DETAIL.tr.md"
   },
   "strings": {

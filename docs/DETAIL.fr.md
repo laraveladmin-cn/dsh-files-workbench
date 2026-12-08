@@ -1,42 +1,42 @@
 <!--LANG_SWITCH-->
 [简体中文](DETAIL.zh.md) · [繁體中文](DETAIL.zh-Hant.md) · [English](DETAIL.en.md) · [العربية](DETAIL.ar.md) · [Deutsch](DETAIL.de.md) · [Español](DETAIL.es.md) · **Français** · [हिन्दी](DETAIL.hi.md) · [Bahasa Indonesia](DETAIL.id.md) · [Italiano](DETAIL.it.md) · [日本語](DETAIL.ja.md) · [한국어](DETAIL.ko.md) · [Nederlands](DETAIL.nl.md) · [Polski](DETAIL.pl.md) · [Português](DETAIL.pt.md) · [Русский](DETAIL.ru.md) · [ไทย](DETAIL.th.md) · [Türkçe](DETAIL.tr.md) · [Tiếng Việt](DETAIL.vi.md)
 
-![Arborescence de fichiers épinglée à gauche, l’aperçu natif de DSH à droite](images/window.en.png)
+![L’en-tête de la page Fichiers native reçoit l’épingle et l’icône de soutien ; le volet droit est l’aperçu natif de DSH](images/window.en.png)
 
-**L’Atelier de fichiers de l’espace de travail** place une arborescence de fichiers « Fichiers de l’espace de travail » épinglée en permanence dans un onglet de la barre latérale droite de DSH. À son ouverture, elle active elle-même l’épinglage et divise la barre latérale en deux volets ; un clic sur un fichier l’ouvre dans l’aperçu de fichiers de DeepSeek Harness (rendu Markdown, coloration syntaxique, images, PDF, Office), et un clic sur un autre fichier remplace l’aperçu sur place. L’arborescence ne bouge jamais, le plugin ne dessine jamais sa propre visionneuse, et au plus deux volets par session sont utilisés.
+**Atelier de fichiers de l’espace de travail** n’est pas un navigateur de fichiers de plus : il enrichit la page « Fichiers » de DeepSeek Harness elle-même. Il ajoute seulement deux icônes dans son en-tête — **📌 épingler** et **♥ à propos & soutien**. Ouvrir l’arborescence allume l’épingle et divise la barre latérale droite en deux volets ; un clic sur un fichier le confie à l’aperçu natif de DSH, et un clic sur un autre fichier remplace le contenu dans le même onglet. Chemin, actualiser, recherche et menu VS Code restent intacts.
 
 ## Fonctionnalités
 
-- **Arborescence de fichiers épinglée** : l’arborescence native du répertoire de l’espace de travail sous forme d’onglet de page ; cliquer sur des fichiers ne la remplace jamais.
-- **Épinglé à l’ouverture** : ouvrir l’onglet active l’épinglage et divise la barre latérale ; l’état d’épinglage est mémorisé par session.
-- **Aperçu natif** : les fichiers sont rendus par les types d’aperçu de DeepSeek Harness, si bien que Markdown, code coloré, images, PDF et fichiers Office fonctionnent sans que le plugin ne lise ni ne convertisse quoi que ce soit.
-- **Mises à jour sur place** : un onglet d’aperçu par volet — cliquer sur un autre fichier remplace son contenu au lieu d’empiler des onglets.
-- **À propos & soutien** : le ♥ dans la barre d’onglets de l’arborescence affiche le groupe QQ, les QR codes de don, la version du plugin et les dépôts GitHub / Gitee ; les QR codes s’agrandissent dans DSH plutôt que d’ouvrir un onglet de navigateur.
-- **Suit la langue de l’interface** : des textes pour 19 langues d’interface, y compris une mise en page RTL pour l’arabe.
+- **Page native, enrichie** : la page Fichiers n’est ni remplacée ni redessinée — seules deux icônes sont injectées.
+- **Épinglée à l’ouverture** : dès que l’onglet de l’arborescence apparaît, l’épingle s’allume et la barre latérale se divise (arborescence à gauche, aperçu à droite) ; l’état est mémorisé par session.
+- **Aperçu natif** : le rendu Markdown, la coloration syntaxique, les images / PDF / Office utilisent tous les types d’aperçu de l’hôte ; le plugin ne lit ni ne convertit aucun contenu de fichier.
+- **Remplacement sur place** : chaque volet conserve un onglet d’aperçu, si bien que changer de fichier échange son contenu sans empiler les onglets ni déplacer l’arborescence.
+- **À propos & soutien** : ♥ ouvre une boîte de dialogue avec le groupe QQ, les QR codes de don Alipay / WeChat, la version du plugin et les dépôts GitHub / Gitee ; les QR codes s’agrandissent dans DSH au lieu d’ouvrir un navigateur.
+- **19 langues d’interface**, selon la langue de DSH, y compris l’arabe (RTL) ; aucune étape de compilation, aucune dépendance supplémentaire.
 
 ## Utilisation
 
-1. Ouvrir la barre latérale droite et cliquer sur **+** en haut ; le guide affiche la carte **Arborescence de fichiers épinglée**.
-2. Cliquer dessus : l’onglet de l’arborescence s’ouvre, l’épinglage s’active et la barre latérale se divise en deux volets.
-3. Cliquer sur un fichier dans l’arborescence → l’aperçu natif de DSH l’ouvre dans le volet de droite.
-4. Cliquer sur un autre fichier → l’aperçu est remplacé sur place ; l’arborescence reste épinglée.
-5. Désépingler avec l’épingle du titre de l’onglet ; cliquer à nouveau (ou rouvrir l’onglet du plugin) pour la restaurer. Le ♥ ouvre « À propos & soutien ».
+1. Ouvrir la barre latérale droite, cliquer sur **+** et choisir la carte **Arborescence de fichiers épinglée** de la page de guide.
+2. L’épingle s’allume automatiquement et la barre latérale droite se divise en deux volets (si deux volets existent déjà ou s’il n’y a pas de place, les règles de placement de l’hôte s’appliquent).
+3. Cliquer sur un fichier de l’arborescence → il s’ouvre dans l’aperçu natif de DSH.
+4. Cliquer sur un autre fichier → l’aperçu est remplacé sur place et l’arborescence reste épinglée.
+5. Cliquer sur l’épingle pour désépingler et retrouver le comportement de l’hôte ; cliquer à nouveau pour réépingler. ♥ ouvre « À propos & soutien ».
 
 ## Sécurité et confidentialité
 
-- Lecture seule : le plugin n’a aucune capacité d’écriture et ne modifie pas les permissions de fichiers de l’hôte.
-- Le plugin ne lit pas du tout les fichiers de l’espace de travail : les adresses sont confiées à l’aperçu de l’hôte, qui applique ses vérifications habituelles de l’espace de travail et des permissions.
-- Rien n’est collecté ni envoyé ; l’état d’épinglage, la mémoire du volet d’aperçu et l’état de la boîte de dialogue restent dans le `localStorage` local.
+- Lecture seule : le plugin n’a aucun droit d’écriture et ne modifie jamais les permissions de fichiers de l’hôte.
+- Il ne lit jamais le contenu des fichiers : il ne transmet que des adresses de fichiers à l’aperçu natif, qui conserve les vérifications d’espace de travail et de permissions de l’hôte.
+- Aucune donnée n’est collectée ni envoyée ; l’état de l’épingle et la mémoire du volet d’aperçu ne vivent que dans le `localStorage` local.
 
 ## Compatibilité
 
 - Nécessite DSH `>= 0.2.2-rc.5`.
-- Utilise uniquement les API publiques de la barre latérale droite de l’hôte ; ne remplace pas l’interface de l’hôte et n’interfère pas avec les autres plugins.
+- N’utilise que les API publiques de la barre latérale droite ; ne remplace pas l’interface de l’hôte et n’interfère pas avec les autres plugins.
 
 ## Rejoindre la discussion
 
-Groupe QQ : **391528810** — scannez pour rejoindre.
+Groupe QQ : **391528810** — scannez pour le rejoindre.
 
 [![QR code du groupe QQ LaravelAdmin](https://cdn.jsdelivr.net/gh/laraveladmin-cn/dsh-stay-awake@main/docs/images/qq-group.png)](https://cdn.jsdelivr.net/gh/laraveladmin-cn/dsh-stay-awake@main/docs/images/qq-group.png)
 
-Version 0.4.0 · [GitHub](https://github.com/laraveladmin-cn/dsh-files-workbench) · [Gitee](https://gitee.com/zsping1989/dsh-files-workbench). La section « Soutenir le projet » du README contient les QR codes de don de l’auteur ; le bouton ♥ de la barre d’onglets de l’arborescence ouvre la même boîte de dialogue dans DSH, où les QR codes s’agrandissent sur place.
+Version 0.5.1 · [GitHub](https://github.com/laraveladmin-cn/dsh-files-workbench) · [Gitee](https://gitee.com/zsping1989/dsh-files-workbench). La section « Soutenir le projet » du README contient les codes de don de l’auteur ; ♥ dans l’en-tête de la page Fichiers ouvre la même boîte de dialogue dans DSH, où les QR codes peuvent être agrandis sur place.

@@ -4,7 +4,7 @@
   "fallback": "en",
   "meta": {
     "title": "Bàn làm việc tệp của không gian làm việc",
-    "description": "Ghim cây tệp của không gian làm việc vào một tab ở thanh bên phải và xem trước tệp trong một tab riêng: nhấp vào tệp sẽ cập nhật bản xem trước ngay tại chỗ mà không thay thế tab cây. Việc ghim sẽ chia thanh bên và mở bản xem trước bên cạnh cây; chỉ đọc, hỗ trợ 19 ngôn ngữ giao diện. Nhóm thảo luận QQ: 391528810 (hoan nghênh phản hồi và câu hỏi).",
+    "description": "Thêm nút ghim và nút “Giới thiệu & ủng hộ” vào thanh tiêu đề trang “Tệp” gốc của DeepSeek Harness: mở cây sẽ ghim cây và chia thanh bên phải, nhấp một tệp sẽ hiển thị nó trong bản xem trước gốc của DSH, và lần nhấp tiếp theo thay nội dung tại chỗ. Không thay thế trang gốc, chỉ đọc, 19 ngôn ngữ giao diện. Nhóm thảo luận QQ: 391528810.",
     "detail": "docs/DETAIL.vi.md"
   },
   "strings": {

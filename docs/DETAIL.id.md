@@ -1,42 +1,42 @@
 <!--LANG_SWITCH-->
 [简体中文](DETAIL.zh.md) · [繁體中文](DETAIL.zh-Hant.md) · [English](DETAIL.en.md) · [العربية](DETAIL.ar.md) · [Deutsch](DETAIL.de.md) · [Español](DETAIL.es.md) · [Français](DETAIL.fr.md) · [हिन्दी](DETAIL.hi.md) · **Bahasa Indonesia** · [Italiano](DETAIL.it.md) · [日本語](DETAIL.ja.md) · [한국어](DETAIL.ko.md) · [Nederlands](DETAIL.nl.md) · [Polski](DETAIL.pl.md) · [Português](DETAIL.pt.md) · [Русский](DETAIL.ru.md) · [ไทย](DETAIL.th.md) · [Türkçe](DETAIL.tr.md) · [Tiếng Việt](DETAIL.vi.md)
 
-![Pohon file yang disematkan di kiri, pratinjau asli DSH di kanan](images/window.en.png)
+![Header halaman File asli mendapat ikon sematan dan dukungan; panel kanan adalah pratinjau asli DSH](images/window.en.png)
 
-**Meja Kerja File Ruang Kerja** menempatkan satu tab pohon "File ruang kerja" yang selalu tersemat di bilah samping kanan DSH. Membukanya menyalakan sematan secara otomatis dan membagi bilah samping menjadi dua panel; mengklik file membukanya di pratinjau file milik DeepSeek Harness sendiri (render Markdown, penyorotan kode, gambar, PDF, Office), dan mengklik file lain mengganti pratinjau di tempat. Pohon tidak pernah bergeser, plugin tidak pernah menggambar penampilnya sendiri, dan paling banyak dua panel per sesi yang digunakan.
+**Meja Kerja File Ruang Kerja** bukan peramban file lain: plugin ini meningkatkan halaman “File” milik DeepSeek Harness sendiri. Ia hanya menambahkan dua ikon ke header halaman itu — **📌 sematan** dan **♥ tentang & dukungan**. Membuka pohon akan menyalakan sematan dan membagi bilah samping kanan menjadi dua panel; mengklik file menyerahkannya ke pratinjau asli DSH, dan mengklik file lain mengganti isinya di tab yang sama. Jalur, segarkan, pencarian, dan menu VS Code tidak tersentuh.
 
 ## Fitur
 
-- **Pohon file tersemat**: pohon direktori ruang kerja asli sebagai tab halaman; mengklik file tidak pernah menggantikannya.
-- **Tersemat saat dibuka**: membuka tab menyalakan sematan dan membagi bilah samping; status sematan diingat per sesi.
-- **Pratinjau asli**: file dirender oleh tipe pratinjau milik DeepSeek Harness sendiri, sehingga Markdown, kode dengan penyorotan sintaks, gambar, PDF, dan file Office berfungsi tanpa plugin membaca atau mengonversi apa pun.
-- **Pembaruan di tempat**: satu tab pratinjau per panel — mengklik file lain mengganti isinya alih-alih menumpuk tab.
-- **Tentang & dukungan**: ♥ di strip tab pohon menampilkan grup QQ, kode QR donasi, versi plugin, serta repositori GitHub / Gitee; kode QR diperbesar di dalam DSH alih-alih membuka tab browser.
-- **Mengikuti bahasa antarmuka**: teks untuk 19 bahasa antarmuka, termasuk tata letak kanan-ke-kiri untuk bahasa Arab.
+- **Halaman asli, ditingkatkan**: halaman File tidak diganti atau digambar ulang — hanya dua ikon yang disuntikkan.
+- **Tersemat saat dibuka**: saat tab pohon muncul, sematan menyala dan bilah samping terbagi (pohon di kiri, pratinjau di kanan); status sematan diingat per sesi.
+- **Pratinjau asli**: render Markdown, penyorotan sintaks, gambar / PDF / Office semuanya memakai tipe pratinjau milik host; plugin tidak pernah membaca atau mengonversi isi file.
+- **Penggantian di tempat**: setiap panel menyimpan satu tab pratinjau, sehingga berpindah file menukar isinya tanpa menumpuk tab atau menggeser pohon.
+- **Tentang & dukungan**: ♥ membuka dialog berisi grup QQ, kode QR donasi Alipay / WeChat, versi plugin, dan repositori GitHub / Gitee; kode QR diperbesar di dalam DSH alih-alih membuka peramban.
+- **19 bahasa antarmuka**, mengikuti bahasa DSH, termasuk Arab kanan-ke-kiri; tanpa langkah build, tanpa dependensi tambahan.
 
 ## Penggunaan
 
-1. Buka bilah samping kanan dan klik **+** di bagian atas; panduan menampilkan kartu **Pohon file disematkan**.
-2. Klik kartu itu: tab pohon terbuka, sematan menyala, dan bilah samping terbagi menjadi dua panel.
-3. Klik file di pohon → pratinjau asli DSH membukanya di panel kanan.
-4. Klik file lain → pratinjau diganti di tempat; pohon tetap tersemat.
-5. Lepas sematan dengan sematan pada judul tab; klik lagi (atau buka kembali tab plugin) untuk memulihkannya. ♥ membuka Tentang & dukungan.
+1. Buka bilah samping kanan, klik **+** dan pilih kartu **Pohon file tersemat** di halaman panduan.
+2. Sematan menyala otomatis dan bilah samping kanan terbagi menjadi dua panel (jika dua panel sudah ada atau ruang tidak cukup, aturan penempatan host berlaku).
+3. Klik file di pohon → file terbuka di pratinjau asli DSH.
+4. Klik file lain → pratinjau diganti di tempat dan pohon tetap tersemat.
+5. Klik sematan untuk melepasnya dan mendapatkan perilaku host kembali; klik lagi untuk menyematkan kembali. ♥ membuka “Tentang & dukungan”.
 
 ## Keamanan dan privasi
 
-- Hanya-baca: plugin tidak memiliki kemampuan menulis dan tidak mengubah izin file host.
-- Plugin sama sekali tidak membaca file ruang kerja: alamat diserahkan ke pratinjau milik host, yang menerapkan pemeriksaan ruang kerja dan izinnya yang biasa.
-- Tidak ada yang dikumpulkan atau diunggah; status sematan, memori panel pratinjau, dan status dialog berada di `localStorage` lokal.
+- Hanya-baca: plugin tidak memiliki kemampuan menulis dan tidak pernah mengubah izin file host.
+- Plugin tidak pernah membaca isi file: ia hanya menyerahkan alamat file ke pratinjau asli, yang tetap memakai pemeriksaan ruang kerja dan izin dari host.
+- Tidak ada data yang dikumpulkan atau diunggah; status sematan dan memori panel pratinjau hanya hidup di `localStorage` lokal.
 
 ## Kompatibilitas
 
 - Memerlukan DSH `>= 0.2.2-rc.5`.
-- Hanya menggunakan API bilah samping kanan publik milik host; tidak mengganti UI host atau mengganggu plugin lain.
+- Hanya memakai API bilah samping kanan publik; tidak menggantikan UI host atau mengganggu plugin lain.
 
-## Bergabunglah dalam diskusi
+## Bergabung dalam diskusi
 
 Grup QQ: **391528810** — pindai untuk bergabung.
 
 [![Kode QR grup QQ LaravelAdmin](https://cdn.jsdelivr.net/gh/laraveladmin-cn/dsh-stay-awake@main/docs/images/qq-group.png)](https://cdn.jsdelivr.net/gh/laraveladmin-cn/dsh-stay-awake@main/docs/images/qq-group.png)
 
-Versi 0.4.0 · [GitHub](https://github.com/laraveladmin-cn/dsh-files-workbench) · [Gitee](https://gitee.com/zsping1989/dsh-files-workbench). Bagian "Dukung proyek ini" di README memuat kode QR donasi penulis; tombol ♥ di strip tab pohon membuka dialog yang sama di dalam DSH, tempat kode QR diperbesar di tempat.
+Versi 0.5.1 · [GitHub](https://github.com/laraveladmin-cn/dsh-files-workbench) · [Gitee](https://gitee.com/zsping1989/dsh-files-workbench). Bagian “Dukung proyek ini” di README memuat kode donasi penulis; ♥ di header File membuka dialog yang sama di dalam DSH, tempat kode QR dapat diperbesar di tempat.

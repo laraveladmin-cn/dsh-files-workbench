@@ -46,7 +46,11 @@ test('language switcher is generated in every README and detail page', () => {
     switcherLine(readme)
     for (const other of LOCALES) {
       if (other === locale) continue // the current language is shown in bold, not linked
-      assert.ok(readme.includes(`docs/readme/${other}.md`) || readme.includes(`${other}.md`), `README ${locale} misses a link to ${other}`)
+      // The Chinese README is the repository root README; build-lang-switch.mjs
+      // links it as `../../README.md` from docs/readme and as `docs/readme/*.md`
+      // from the root, so its target never contains a literal `zh.md`.
+      const target = other === 'zh' ? 'README.md' : `${other}.md`
+      assert.ok(readme.includes(target), `README ${locale} misses a link to ${other}`)
     }
     const detail = read(join(ROOT, 'docs', `DETAIL.${locale}.md`))
     assert.ok(detail.startsWith('<!--LANG_SWITCH-->\n'), `DETAIL ${locale} must start with the switcher comment on its own line`)

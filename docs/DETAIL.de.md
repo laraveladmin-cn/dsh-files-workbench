@@ -1,37 +1,37 @@
 <!--LANG_SWITCH-->
 [简体中文](DETAIL.zh.md) · [繁體中文](DETAIL.zh-Hant.md) · [English](DETAIL.en.md) · [العربية](DETAIL.ar.md) · **Deutsch** · [Español](DETAIL.es.md) · [Français](DETAIL.fr.md) · [हिन्दी](DETAIL.hi.md) · [Bahasa Indonesia](DETAIL.id.md) · [Italiano](DETAIL.it.md) · [日本語](DETAIL.ja.md) · [한국어](DETAIL.ko.md) · [Nederlands](DETAIL.nl.md) · [Polski](DETAIL.pl.md) · [Português](DETAIL.pt.md) · [Русский](DETAIL.ru.md) · [ไทย](DETAIL.th.md) · [Türkçe](DETAIL.tr.md) · [Tiếng Việt](DETAIL.vi.md)
 
-![Angehefteter Dateibaum links, die native DSH-Vorschau rechts](images/window.en.png)
+![Die Kopfzeile der nativen Dateien-Seite erhält die Symbole zum Anheften und für die Unterstützung; der rechte Bereich ist die native Vorschau von DSH](images/window.en.png)
 
-**Workbench für Arbeitsbereichsdateien** platziert einen dauerhaft angehefteten Dateibaum-Tab „Arbeitsbereichsdateien“ in der rechten Seitenleiste von DSH. Beim Öffnen aktiviert er selbst die Anheftung und teilt die Seitenleiste in zwei Bereiche; ein Klick auf eine Datei öffnet sie in der Dateivorschau von DeepSeek Harness (Markdown-Darstellung, Code-Hervorhebung, Bilder, PDFs, Office), und ein Klick auf eine andere Datei ersetzt die Vorschau an Ort und Stelle. Der Baum bewegt sich nie, das Plugin zeichnet nie einen eigenen Viewer, und es werden höchstens zwei Bereiche pro Sitzung verwendet.
+**Workbench für Arbeitsbereichsdateien** ist kein weiterer Dateibrowser: Es erweitert die „Dateien“-Seite von DeepSeek Harness selbst. Es fügt nur zwei Symbole in deren Kopfzeile ein – **📌 Anheften** und **♥ Info & Unterstützung**. Beim Öffnen des Baums leuchtet die Anheftung auf und die rechte Seitenleiste teilt sich in zwei Bereiche; ein Klick auf eine Datei übergibt sie an die native Vorschau von DSH, ein Klick auf eine andere Datei ersetzt den Inhalt im selben Tab. Pfad, Aktualisieren, Suche und das VS-Code-Menü bleiben unberührt.
 
 ## Funktionen
 
-- **Angehefteter Dateibaum**: der native Verzeichnisbaum des Arbeitsbereichs als Seiten-Tab; Klicks auf Dateien ersetzen ihn nie.
-- **Beim Öffnen angeheftet**: Das Öffnen des Tabs aktiviert die Anheftung und teilt die Seitenleiste; der Anheftungsstatus wird pro Sitzung gespeichert.
-- **Native Vorschau**: Dateien werden von den eigenen Vorschautypen von DeepSeek Harness gerendert, sodass Markdown, syntaxhervorgehobener Code, Bilder, PDFs und Office-Dateien funktionieren, ohne dass das Plugin etwas liest oder konvertiert.
-- **Aktualisierung an Ort und Stelle**: ein Vorschau-Tab pro Bereich – ein Klick auf eine andere Datei ersetzt seinen Inhalt, statt Tabs zu stapeln.
-- **Info & Unterstützung**: Das ♥ in der Tab-Leiste des Baums zeigt die QQ-Gruppe, die Spenden-QR-Codes, die Plugin-Version und die Repositorys auf GitHub / Gitee; QR-Codes werden in DSH vergrößert, statt einen Browser-Tab zu öffnen.
-- **Folgt der Oberflächensprache**: Texte für 19 Oberflächensprachen, einschließlich RTL-Layout für Arabisch.
+- **Native Seite, erweitert**: Die Dateien-Seite wird nicht ersetzt oder neu gezeichnet – nur zwei Symbole werden injiziert.
+- **Beim Öffnen angeheftet**: Sobald der Baum-Tab erscheint, leuchtet die Anheftung auf und die Seitenleiste wird geteilt (Baum links, Vorschau rechts); der Status wird pro Sitzung gemerkt.
+- **Native Vorschau**: Markdown-Rendering, Syntaxhervorhebung, Bilder / PDF / Office nutzen alle die Vorschautypen des Hosts; das Plugin liest oder konvertiert keine Dateiinhalte.
+- **Ersetzen an Ort und Stelle**: Jeder Bereich behält einen Vorschau-Tab, sodass ein Dateiwechsel dessen Inhalt tauscht, ohne Tabs zu stapeln oder den Baum zu bewegen.
+- **Info & Unterstützung**: ♥ öffnet einen Dialog mit der QQ-Gruppe, den Alipay-/WeChat-Spenden-QR-Codes, der Plugin-Version und den Repositories GitHub / Gitee; QR-Codes werden in DSH vergrößert, statt einen Browser zu öffnen.
+- **19 Oberflächensprachen**, gefolgt von der DSH-Sprache, einschließlich Arabisch (RTL); kein Build-Schritt, keine zusätzlichen Abhängigkeiten.
 
 ## Verwendung
 
-1. Die rechte Seitenleiste öffnen und oben auf **+** klicken; die Anleitung zeigt die Karte **Angehefteter Dateibaum**.
-2. Darauf klicken: Der Baum-Tab öffnet sich, die Anheftung leuchtet auf und die Seitenleiste teilt sich in zwei Bereiche.
-3. Eine Datei im Baum anklicken → die native DSH-Vorschau öffnet sie im rechten Bereich.
-4. Eine andere Datei anklicken → die Vorschau wird an Ort und Stelle ersetzt; der Baum bleibt angeheftet.
-5. Mit der Anheftung im Tab-Titel lösen; erneut klicken (oder den Plugin-Tab wieder öffnen), um sie wiederherzustellen. Das ♥ öffnet „Info & Unterstützung“.
+1. Rechte Seitenleiste öffnen, auf **+** klicken und auf der Leitseite die Karte **Angehefteter Dateibaum** wählen.
+2. Die Anheftung leuchtet automatisch auf und die rechte Seitenleiste teilt sich in zwei Bereiche (gibt es bereits zwei Bereiche oder keinen Platz, gelten die Platzierungsregeln des Hosts).
+3. Auf eine Datei im Baum klicken → sie öffnet sich in der nativen Vorschau von DSH.
+4. Auf eine andere Datei klicken → die Vorschau wird an Ort und Stelle ersetzt und der Baum bleibt angeheftet.
+5. Auf die Anheftung klicken, um zu lösen und das Host-Verhalten zurückzubekommen; erneut klicken, um wieder anzupinnen. ♥ öffnet „Info & Unterstützung“.
 
 ## Sicherheit und Datenschutz
 
-- Schreibgeschützt: Das Plugin hat keine Schreibfähigkeit und ändert keine Dateiberechtigungen des Hosts.
-- Das Plugin liest überhaupt keine Arbeitsbereichsdateien: Adressen werden an die Vorschau des Hosts übergeben, der seine üblichen Arbeitsbereichs- und Berechtigungsprüfungen anwendet.
-- Es werden keine Daten gesammelt oder hochgeladen; Anheftungsstatus, die Erinnerung an den Vorschau-Bereich und der Dialogstatus liegen im lokalen `localStorage`.
+- Schreibgeschützt: Das Plugin hat keine Schreibrechte und ändert niemals Dateiberechtigungen des Hosts.
+- Es liest niemals Dateiinhalte: Es übergibt nur Dateiadressen an die native Vorschau, die Arbeitsbereichs- und Berechtigungsprüfungen des Hosts bleiben damit erhalten.
+- Es werden keine Daten gesammelt oder hochgeladen; der Anheftungsstatus und die Erinnerung an den Vorschau-Bereich liegen nur im lokalen `localStorage`.
 
 ## Kompatibilität
 
 - Erfordert DSH `>= 0.2.2-rc.5`.
-- Verwendet nur die öffentlichen APIs der rechten Seitenleiste des Hosts; es ersetzt keine Host-Oberfläche und beeinträchtigt keine anderen Plugins.
+- Verwendet nur öffentliche API der rechten Seitenleiste; ersetzt keine Host-Oberfläche und stört andere Plugins nicht.
 
 ## Mitreden
 
@@ -39,4 +39,4 @@ QQ-Gruppe: **391528810** – scannen und beitreten.
 
 [![QR-Code der LaravelAdmin-QQ-Gruppe](https://cdn.jsdelivr.net/gh/laraveladmin-cn/dsh-stay-awake@main/docs/images/qq-group.png)](https://cdn.jsdelivr.net/gh/laraveladmin-cn/dsh-stay-awake@main/docs/images/qq-group.png)
 
-Version 0.4.0 · [GitHub](https://github.com/laraveladmin-cn/dsh-files-workbench) · [Gitee](https://gitee.com/zsping1989/dsh-files-workbench). Der Abschnitt „Projekt unterstützen“ in der README enthält die Spenden-QR-Codes des Autors; die ♥-Schaltfläche in der Tab-Leiste des Baums öffnet denselben Dialog in DSH, in dem die QR-Codes direkt vergrößert werden.
+Version 0.5.1 · [GitHub](https://github.com/laraveladmin-cn/dsh-files-workbench) · [Gitee](https://gitee.com/zsping1989/dsh-files-workbench). Der Abschnitt „Projekt unterstützen“ im README enthält die Spenden-Codes des Autors; ♥ in der Kopfzeile der Dateien-Seite öffnet denselben Dialog in DSH, in dem QR-Codes direkt vergrößert werden können.

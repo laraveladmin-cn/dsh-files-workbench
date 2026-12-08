@@ -1,7 +1,8 @@
 /**
- * Client contract tests: the preview must be DeepSeek Harness's own file
- * preview, the pin must be lit automatically, and the support dialog must show
- * the version and the repositories.
+ * Client contract tests: the plugin decorates the official workspace-files
+ * page with a pin and a support button, routes the native preview into the
+ * split pane while the pin is lit, and shows the version and repositories in
+ * the support dialog. It must never draw a page or a viewer of its own.
  */
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
@@ -13,24 +14,43 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 const client = readFileSync(join(ROOT, 'client.js'), 'utf8')
 const pkg = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8'))
 
-test('the plugin uses the native file preview instead of drawing its own viewer', () => {
-  // The old custom preview tab kind must not be registered any more: it only
-  // survives as the kind the legacy-tab cleanup closes.
-  assert.ok(!/const PREVIEW_KIND\s*=/.test(client), 'custom preview tab kind is still declared')
-  assert.ok(!/sidebarRightTabs\.register[\s\S]{0,200}LEGACY_PREVIEW_KIND/.test(client), 'legacy preview tab is still registered')
-  assert.ok(!client.includes('FilePreviewBody'), 'custom preview body is still present')
-  // Clicking a file hands the address to the official preview through
-  // ctx.sidebarRight.openResource, and the preview tab is replaced in place.
-  assert.match(client, /sidebar\.openResource\(address, \{ replaceTab: known\.tabId \}\)/)
-  // No plugin-side file reading: the native viewer owns fetching and rendering.
+test('the plugin adds its actions to the official files page instead of drawing one', () => {
+  // No tab type or tab body of its own any more.
+  assert.ok(!/sidebarRightTabs\.register/.test(client), 'the plugin still registers a tab type')
+  assert.ok(!/name: 'sidebar\.right\.pane\.tab'/.test(client), 'the plugin still registers a tab body')
+  assert.ok(!/const TREE_ID\s*=/.test(client), 'the retired tree tab id is still declared')
+  assert.ok(!client.includes('FilesTreeBody'), 'the custom tree page is still present')
+  assert.ok(!client.includes('FilePreviewBody'), 'a custom preview body is still present')
+  // The two buttons live in the native page header's action slot.
+  assert.ok(client.includes("ctx.slots.inject('sidebar.right.tab.files.actions'"), 'files.actions slot is not used')
+  assert.ok(client.includes("data-files-workbench-pin"), 'pin button markup is missing')
+  assert.ok(client.includes("data-files-workbench-support"), 'support button markup is missing')
+  // The native page keeps its own tree, preview, path, refresh and search.
   assert.ok(!client.includes('remote.workspaceFiles'), 'client still reads files itself')
-  assert.ok(!client.includes("inject: ['slots', 'locale', 'sidebarRightTabs', 'sidebarRight', 'remote'"), 'remote is still injected')
+  assert.ok(!client.includes('sidebar.files.navigator'), 'plugin still draws the tree itself')
 })
 
-test('opening the tree lights the pin by itself', () => {
+test('the pin lights itself and moves the native preview into the split pane', () => {
   assert.match(client, /autoPinned\.add\(key\)/)
-  assert.match(client, /pinSession\(key, treePaneId\)/)
-  assert.match(client, /sidebar\.split\(treePaneId\)/)
+  assert.match(client, /getSnapshot\(\)\.pins\[key\] !== true/)
+  assert.match(client, /paneId = sidebar\.split\(\)/)
+  assert.match(client, /sidebar\.openTabs\.subscribe\(reconcile\)/)
+  assert.match(client, /sidebar\.openResource\(address, replaceTab === undefined/)
+  assert.match(client, /sidebar\.close\(sourceTab\.tabId\)/)
+})
+
+test('the two header icons use the host icon set, sit 28px wide, and pin comes first', () => {
+  // Native sprite icons instead of hand-drawn shapes for the pin state.
+  assert.match(client, /dsw-icon-pin-fill-regular/)
+  assert.match(client, /dsw-icon-pin-outline-regular/)
+  assert.match(client, /h\('use', \{ href: '#' \+ id \}\)/)
+  // Same footprint as the native reload/search buttons.
+  assert.match(client, /width: 28, height: 28, padding: 0, border: 'none', borderRadius: 6/)
+  // The plugin's list entry must sort before the host's open-in-app action (default order 0).
+  assert.match(client, /id: 'dsh-files-workbench\/actions', order: -10/)
+  // Hover/focus feedback ships as one scoped stylesheet and is removed on dispose.
+  assert.match(client, /data-files-workbench-style/)
+  assert.match(client, /sheet\.remove\(\)/)
 })
 
 test('the support dialog shows the version and both repositories, and enlarges QR codes in-app', () => {

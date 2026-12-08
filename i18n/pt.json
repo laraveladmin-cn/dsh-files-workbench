@@ -4,7 +4,7 @@
   "fallback": null,
   "meta": {
     "title": "Bancada de Arquivos do Espaço de Trabalho",
-    "description": "Fixe a árvore de arquivos do espaço de trabalho em uma aba da barra lateral direita e visualize os arquivos em uma aba separada: clicar em um arquivo atualiza a visualização no local, então a aba da árvore nunca é substituída. Fixar divide a barra lateral e abre a visualização ao lado da árvore; somente leitura, 19 idiomas de interface. Grupo QQ de discussão: 391528810 (feedback e perguntas bem-vindos).",
+    "description": "Adiciona um ícone de fixação e um botão «Sobre & apoio» ao cabeçalho da página «Arquivos» nativa do DeepSeek Harness: ao abrir a árvore ela é fixada e a barra lateral direita se divide, ao clicar em um arquivo ele é renderizado na visualização nativa do DSH e o clique seguinte substitui o conteúdo no mesmo lugar. Sem substituir a página nativa, somente leitura, 19 idiomas de interface. Grupo QQ de discussão: 391528810.",
     "detail": "docs/DETAIL.pt.md"
   },
   "strings": {

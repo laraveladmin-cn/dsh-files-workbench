@@ -4,7 +4,7 @@
   "fallback": "en",
   "meta": {
     "title": "Banco de trabajo de archivos del espacio de trabajo",
-    "description": "Fija un árbol de archivos del espacio de trabajo en una pestaña de la barra lateral derecha y muestra los archivos en una pestaña de vista previa independiente: al hacer clic en un archivo, la vista previa se actualiza en el mismo lugar, de modo que la pestaña del árbol nunca se reemplaza. Al fijarlo, la barra lateral se divide y la vista previa se abre junto al árbol. Solo lectura, 19 idiomas de interfaz. Grupo QQ de discusión: 391528810 (comentarios y preguntas bienvenidos).",
+    "description": "Añade un icono de anclaje y un botón «Acerca de & apoyo» a la cabecera de la página «Archivos» nativa de DeepSeek Harness: al abrir el árbol se ancla y la barra lateral derecha se divide, al hacer clic en un archivo se renderiza en la vista previa nativa de DSH y el siguiente clic reemplaza el contenido en el mismo sitio. Sin reemplazar la página nativa, solo lectura, 19 idiomas de interfaz. Grupo QQ de discusión: 391528810.",
     "detail": "docs/DETAIL.es.md"
   },
   "strings": {

@@ -4,7 +4,7 @@
   "fallback": "en",
   "meta": {
     "title": "Werkbank voor werkruimtebestanden",
-    "description": "Zet een bestandsboom van de werkruimte vast in een tabblad in de rechterzijbalk en bekijk bestanden in een apart tabblad: als je op een bestand klikt, wordt het voorbeeld ter plekke bijgewerkt, zodat het tabblad van de boom nooit wordt vervangen. Bij het vastzetten wordt de zijbalk gesplitst en opent het voorbeeld naast de boom. Alleen-lezen, 19 interfacetalen. Discussie-QQ-groep: 391528810 (feedback en vragen welkom).",
+    "description": "Voegt een pin en een knop ‘Over en ondersteuning’ toe aan de titelbalk van de native pagina ‘Bestanden’ van DeepSeek Harness: de boom openen laat de pin oplichten en splitst de rechterzijbalk, een klik op een bestand toont het in het native voorbeeld van DSH en de volgende klik vervangt de inhoud ter plekke. Geen vervanging van de native pagina, alleen-lezen, 19 interfacetalen. QQ-groep voor discussie: 391528810.",
     "detail": "docs/DETAIL.nl.md"
   },
   "strings": {

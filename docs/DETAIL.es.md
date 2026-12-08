@@ -1,37 +1,37 @@
 <!--LANG_SWITCH-->
 [简体中文](DETAIL.zh.md) · [繁體中文](DETAIL.zh-Hant.md) · [English](DETAIL.en.md) · [العربية](DETAIL.ar.md) · [Deutsch](DETAIL.de.md) · **Español** · [Français](DETAIL.fr.md) · [हिन्दी](DETAIL.hi.md) · [Bahasa Indonesia](DETAIL.id.md) · [Italiano](DETAIL.it.md) · [日本語](DETAIL.ja.md) · [한국어](DETAIL.ko.md) · [Nederlands](DETAIL.nl.md) · [Polski](DETAIL.pl.md) · [Português](DETAIL.pt.md) · [Русский](DETAIL.ru.md) · [ไทย](DETAIL.th.md) · [Türkçe](DETAIL.tr.md) · [Tiếng Việt](DETAIL.vi.md)
 
-![Árbol de archivos anclado a la izquierda, la vista previa nativa de DSH a la derecha](images/window.en.png)
+![La cabecera de la página Archivos nativa recibe los iconos de anclaje y de apoyo; el panel derecho es la vista previa nativa de DSH](images/window.en.png)
 
-**El Banco de trabajo de archivos del espacio de trabajo** coloca una pestaña de árbol «Archivos del espacio de trabajo» anclada de forma permanente en la barra lateral derecha de DSH. Al abrirla, activa ella misma el anclaje y divide la barra lateral en dos paneles; al hacer clic en un archivo se abre en la vista previa de archivos de DeepSeek Harness (renderizado Markdown, resaltado de código, imágenes, PDF, Office), y al hacer clic en otro archivo la vista previa se reemplaza en el mismo lugar. El árbol nunca se mueve, el plugin nunca dibuja su propio visor y se usan como máximo dos paneles por sesión.
+**Banco de trabajo de archivos del espacio de trabajo** no es otro explorador de archivos: mejora la propia página «Archivos» de DeepSeek Harness. Solo añade dos iconos a la cabecera de esa página — **📌 anclar** y **♥ acerca de & apoyo**. Abrir el árbol enciende el anclaje y divide la barra lateral derecha en dos paneles; hacer clic en un archivo lo entrega a la vista previa nativa de DSH, y hacer clic en otro archivo reemplaza el contenido en la misma pestaña. La ruta, actualizar, la búsqueda y el menú de VS Code permanecen intactos.
 
 ## Funciones
 
-- **Árbol de archivos anclado**: el árbol nativo de directorios del espacio de trabajo como pestaña de página; hacer clic en archivos nunca lo reemplaza.
-- **Anclado al abrir**: abrir la pestaña activa el anclaje y divide la barra lateral; el estado de anclaje se recuerda por sesión.
-- **Vista previa nativa**: los archivos los renderizan los tipos de vista previa de DeepSeek Harness, así que Markdown, código con resaltado de sintaxis, imágenes, PDF y archivos de Office funcionan sin que el plugin lea ni convierta nada.
-- **Actualizaciones en el mismo lugar**: una pestaña de vista previa por panel; al hacer clic en otro archivo se reemplaza su contenido en lugar de apilar pestañas.
-- **Acerca de & apoyo**: el ♥ de la barra de pestañas del árbol muestra el grupo QQ, los códigos QR de donación, la versión del plugin y los repositorios de GitHub / Gitee; los códigos QR se amplían dentro de DSH en lugar de abrir una pestaña del navegador.
-- **Sigue el idioma de la interfaz**: textos para 19 idiomas de interfaz, incluida la disposición RTL para el árabe.
+- **Página nativa, mejorada**: la página Archivos no se reemplaza ni se redibuja; solo se inyectan dos iconos.
+- **Anclado al abrir**: en cuanto aparece la pestaña del árbol, el anclaje se ilumina y la barra lateral se divide (árbol a la izquierda, vista previa a la derecha); el estado del anclaje se recuerda por sesión.
+- **Vista previa nativa**: el renderizado Markdown, el resaltado de sintaxis, las imágenes / PDF / Office usan los tipos de vista previa del propio host; el plugin nunca lee ni convierte el contenido de los archivos.
+- **Reemplazo en el mismo sitio**: cada panel conserva una sola pestaña de vista previa, de modo que cambiar de archivo intercambia su contenido sin acumular pestañas ni mover el árbol.
+- **Acerca de & apoyo**: ♥ abre un diálogo con el grupo QQ, los códigos QR de donación de Alipay / WeChat, la versión del plugin y los repositorios de GitHub / Gitee; los códigos QR se amplían dentro de DSH en lugar de abrir un navegador.
+- **19 idiomas de interfaz**, siguiendo el idioma de DSH, incluido el árabe de derecha a izquierda; sin paso de compilación, sin dependencias adicionales.
 
 ## Uso
 
-1. Abrir la barra lateral derecha y hacer clic en **+** arriba; la guía muestra la tarjeta **Árbol de archivos anclado**.
-2. Hacer clic en ella: la pestaña del árbol se abre, el anclaje se ilumina y la barra lateral se divide en dos paneles.
-3. Hacer clic en un archivo del árbol → la vista previa nativa de DSH lo abre en el panel derecho.
-4. Hacer clic en otro archivo → la vista previa se reemplaza en el mismo lugar; el árbol sigue anclado.
-5. Desanclar con el anclaje del título de la pestaña; volver a hacer clic (o reabrir la pestaña del plugin) para restaurarlo. El ♥ abre «Acerca de & apoyo».
+1. Abrir la barra lateral derecha, hacer clic en **+** y elegir la tarjeta **Árbol de archivos** de la página de guía.
+2. El anclaje se ilumina automáticamente y la barra lateral derecha se divide en dos paneles (si ya hay dos paneles o no hay espacio, se aplican las reglas de colocación del host).
+3. Hacer clic en un archivo del árbol → se abre en la vista previa nativa de DSH.
+4. Hacer clic en otro archivo → la vista previa se reemplaza en el mismo sitio y el árbol sigue anclado.
+5. Haz clic en el anclaje para desanclar y recuperar el comportamiento del host; vuelve a hacer clic para anclar de nuevo. ♥ abre «Acerca de & apoyo».
 
 ## Seguridad y privacidad
 
-- Solo lectura: el plugin no tiene capacidad de escritura y no modifica los permisos de archivos del host.
-- El plugin no lee en absoluto los archivos del espacio de trabajo: las direcciones se entregan a la vista previa del host, que aplica sus comprobaciones habituales de espacio de trabajo y permisos.
-- No se recopila ni se sube nada; el estado de anclaje, la memoria del panel de vista previa y el estado del diálogo viven en el `localStorage` local.
+- Solo lectura: el plugin no tiene capacidad de escritura y nunca cambia los permisos de archivos del host.
+- Nunca lee el contenido de los archivos: solo entrega las direcciones de archivo a la vista previa nativa, que conserva las comprobaciones de espacio de trabajo y permisos del host.
+- No se recopila ni se sube ningún dato; el estado del anclaje y la memoria de los paneles de vista previa viven únicamente en el `localStorage` local.
 
 ## Compatibilidad
 
 - Requiere DSH `>= 0.2.2-rc.5`.
-- Usa únicamente las API públicas de la barra lateral derecha del host; no reemplaza la interfaz del host ni interfiere con otros plugins.
+- Usa solo las API públicas de la barra lateral derecha; no reemplaza la interfaz del host ni interfiere con otros plugins.
 
 ## Únete a la conversación
 
@@ -39,4 +39,4 @@ Grupo QQ: **391528810** — escanea para unirte.
 
 [![Código QR del grupo QQ de LaravelAdmin](https://cdn.jsdelivr.net/gh/laraveladmin-cn/dsh-stay-awake@main/docs/images/qq-group.png)](https://cdn.jsdelivr.net/gh/laraveladmin-cn/dsh-stay-awake@main/docs/images/qq-group.png)
 
-Versión 0.4.0 · [GitHub](https://github.com/laraveladmin-cn/dsh-files-workbench) · [Gitee](https://gitee.com/zsping1989/dsh-files-workbench). La sección «Apoya el proyecto» del README contiene los códigos QR de donación del autor; el botón ♥ de la barra de pestañas del árbol abre el mismo diálogo dentro de DSH, donde los códigos QR se amplían en el mismo lugar.
+Versión 0.5.1 · [GitHub](https://github.com/laraveladmin-cn/dsh-files-workbench) · [Gitee](https://gitee.com/zsping1989/dsh-files-workbench). La sección «Apoya el proyecto» del README contiene los códigos de donación del autor; ♥ en la cabecera de archivos abre el mismo diálogo dentro de DSH, donde los códigos QR se pueden ampliar en el mismo sitio.

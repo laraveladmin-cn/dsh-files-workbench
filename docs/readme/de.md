@@ -1,101 +1,88 @@
 # Workbench für Arbeitsbereichsdateien · dsh-files-workbench
 
-**Ein Plugin für die rechte Seitenleiste von DeepSeek Harness: ein dauerhaft angehefteter Dateibaum-Tab „Arbeitsbereichsdateien“. Beim Öffnen aktiviert er seine eigene Anheftung und teilt die Seitenleiste in zwei Bereiche; ein Klick auf eine Datei öffnet sie in der Dateivorschau von DeepSeek Harness selbst – Markdown-Darstellung, Code-Hervorhebung, Bilder / PDFs / Office – und ein Klick auf eine andere Datei ersetzt die Vorschau an Ort und Stelle, während der Baum stehen bleibt.**
+**Es zeichnet die „Dateien“-Seite von DeepSeek Harness nicht neu, sondern ergänzt an deren eigener Kopfzeile zwei Symbole: 📌 Anheften und ♥ Unterstützung. Beim Öffnen des Baums wird er angeheftet und die rechte Seitenleiste automatisch geteilt; ein Klick auf eine Datei übergibt sie an die native Vorschau von DSH, und der nächste Klick ersetzt den Inhalt an Ort und Stelle – so bleibt der Baum stehen, und Markdown-Rendering, Syntaxhervorhebung, Bilder, PDF und Office-Vorschau bleiben nativ.**
 
 <!--LANG_SWITCH-->
 [简体中文](../../README.md) · [繁體中文](zh-Hant.md) · [English](en.md) · [العربية](ar.md) · **Deutsch** · [Español](es.md) · [Français](fr.md) · [हिन्दी](hi.md) · [Bahasa Indonesia](id.md) · [Italiano](it.md) · [日本語](ja.md) · [한국어](ko.md) · [Nederlands](nl.md) · [Polski](pl.md) · [Português](pt.md) · [Русский](ru.md) · [ไทย](th.md) · [Türkçe](tr.md) · [Tiếng Việt](vi.md)
 
-`dsh-files-workbench` · v0.4.0 · DSH `>= 0.2.2-rc.5` · MIT
-
-![Angehefteter Dateibaum links, rechts öffnet die native DSH-Vorschau eine Codedatei](../images/window.en.png)
+`dsh-files-workbench` · v0.5.1 · DSH `>= 0.2.2-rc.5` · MIT
 
 ## Was es löst
 
-Die integrierte Dateien-Seite von DSH öffnet zwar eine Vorschau, doch sobald man eine andere Datei auswählt, gibt der Baum seinen Platz auf und der Vorschau-Tab wird ersetzt; ein Layout, in dem der Baum angeheftet bleibt und daneben eine Vorschau läuft, bietet der Host von Haus aus nicht.
+Auf der nativen Dateien-Seite von DSH weicht der Baum der Vorschau, und der nächste Klick ersetzt diese. „Baum fest auf einer Seite, native Vorschau, die auf der anderen folgt“ erfordert manuelles Andocken und wird vom nächsten Klick wieder rückgängig gemacht.
 
-Dieses Plugin macht genau eine Sache – und zwar vollständig:
+Dieses Plugin schließt diese Lücke, ohne etwas zu ersetzen:
 
-- **Der Seiten-Tab „Arbeitsbereichsdateien“** rendert den nativen Arbeitsbereichsbaum (Lazy Loading, Symbole und sitzungsbezogener Stamm werden vollständig vom Host übernommen).
-- **Beim Öffnen angeheftet**: Der Tab aktiviert beim Erscheinen selbst seine Anheftung und teilt die rechte Seitenleiste in zwei Bereiche – Baum links, Platz für die Vorschau rechts.
-- **Native Vorschau**: Ein Klick auf eine Datei übergibt sie an die integrierte Dateivorschau von DSH (Markdown, Code-Hervorhebung, Bilder, PDF, Office …). Das Plugin zeichnet nie einen eigenen Viewer.
-- **An Ort und Stelle ersetzt**: Ein Klick auf eine andere Datei tauscht den Inhalt des nativen Vorschau-Tabs aus, sodass sich keine Vorschau-Tabs stapeln und der Baum sich nie bewegt.
+- **Native Seite, erweitert**: Pfad, Aktualisieren, Suche und das VS-Code-Menü bleiben genau, wo sie sind; hinzu kommen nur ein **📌 Anheften** (zeigt den aktuellen Zustand) und ein **♥ Unterstützung**-Symbol rechts in dieser Kopfzeile.
+- **Beim Öffnen angeheftet**: Sobald der Baum-Tab erscheint, leuchtet die Anheftung auf und die rechte Seitenleiste teilt sich in zwei Bereiche – Baum links, Vorschau rechts. Der Anheftungsstatus wird pro Sitzung gemerkt.
+- **Native Vorschau**: Dateiinhalte werden von den Vorschautypen von DSH selbst gerendert (Markdown, Syntaxhervorhebung, Bilder, PDF, Office …). Das Plugin liest keine Datei, konvertiert keine Inhalte und verlangt keine Schreibrechte.
+- **Ersetzen an Ort und Stelle**: Jeder Bereich behält genau einen Vorschau-Tab; ein Klick auf eine andere Datei tauscht dessen Inhalt, sodass sich keine Tabs stapeln und der Baum stehen bleibt.
+- **Info & Unterstützung**: ♥ öffnet einen integrierten Dialog mit der QQ-Gruppe **391528810**, den Spenden-QR-Codes des Autors, der Plugin-Version und den Repositories GitHub / Gitee; ein Klick auf einen QR-Code vergrößert ihn in DSH, statt einen Browser zu öffnen.
+- **19 Oberflächensprachen**, kein Build-Schritt, keine zusätzlichen Abhängigkeiten – reines JavaScript.
 
-| Eintrag in der Anleitung | Info & Unterstützung |
+## Screenshots
+
+![Rote Kästen: Die Kopfzeile der nativen Dateien-Seite erhält die Symbole zum Anheften und für die Unterstützung; der rechte Bereich ist die native Vorschau von DSH](../images/window.en.png)
+
+> Legende: ① die beiden in die Kopfzeile der nativen Seite eingefügten Symbole (📌 Anheften / ♥ Info & Unterstützung); ② die native „Dateien“-Seite, beim Öffnen angeheftet; ③ die native Vorschau von DeepSeek Harness – ein Klick auf eine Datei ersetzt den Inhalt an Ort und Stelle in diesem Bereich.
+
+| Info & Unterstützung | QR-Code in der App vergrößert |
 | --- | --- |
-| ![Die Karte „Angehefteter Dateibaum“ in der Anleitung der rechten Seitenleiste](../images/guide.en.png) | ![Dialog „Info & Unterstützung“: QQ-Gruppe, Spenden-QR-Codes, Version und Repositorys](../images/support.en.png) |
-
-## Funktionen
-
-- **Ein angehefteter Dateibaum**: Der Baum ist ein echter Seiten-Tab – weder Klicks auf Dateien noch auf Vorschauen oder andere Tabs ersetzen ihn.
-- **Automatisches Anheften + automatisches Teilen**: Beim Öffnen des Tabs wird die Anheftung aktiviert und die Seitenleiste geteilt; der Anheftungsstatus wird pro Sitzung gespeichert und die Teilung beim Zurückkommen wiederhergestellt.
-- **Native Vorschau**: Das Rendern von Dateien wird an die eigenen Vorschautypen von DeepSeek Harness delegiert, sodass Markdown, syntaxhervorgehobener Code, Bilder, PDFs und Office-Dateien alle funktionieren; das Plugin liest niemals selbst Arbeitsbereichsdateien und hat keinen Schreibzugriff.
-- **Aktualisierung an Ort und Stelle**: ein Vorschau-Tab pro Bereich – beim Wechsel der Datei wird sein Inhalt ersetzt.
-- **Info & Unterstützung**: Das ♥ in der Tab-Leiste des Baums öffnet einen Dialog mit QQ-Gruppe, Spenden-QR-Codes, Plugin-Version und den Repositorys auf GitHub / Gitee. QR-Codes werden in DSH selbst vergrößert, statt einen Browser-Tab zu öffnen.
-- **19 Oberflächensprachen**, entsprechend der Spracheinstellung von DSH: Vereinfachtes Chinesisch, Traditionelles Chinesisch, Englisch, Japanisch, Koreanisch, Deutsch, Französisch, Spanisch, Portugiesisch, Russisch, Italienisch, Niederländisch, Polnisch, Türkisch, Indonesisch, Vietnamesisch, Thailändisch, Hindi und Arabisch (korrekte RTL-Richtung).
-- **Kein Build-Schritt, keine zusätzlichen Abhängigkeiten**: reines JavaScript; der Host lädt `client.js` direkt.
+| ![Dialog „Info & Unterstützung“](../images/support.en.png) | ![Vergrößerter QR-Code](../images/zoom.en.png) |
 
 ## Installation
 
-- **Plugin-Markt**: nach `dsh-files-workbench` suchen, installieren und aktivieren. Falls der Markt es noch nicht indexiert hat, die folgende lokale Installation verwenden.
-- **Lokales Verzeichnis**: DSH **Plugins** → **Plugin hinzufügen** → dieses Repository-Verzeichnis auswählen; oder einen Agenten `plugin_manager` `install_bundle` mit dem absoluten Pfad dieses Verzeichnisses ausführen lassen.
-- Nach der Installation **DSH neu starten** (macOS `Cmd+Q` und erneut öffnen) oder die Seite neu laden (`Cmd+R`), damit das neue Client-Bundle geladen wird.
+- **Plugin-Marktplatz**: `dsh-files-workbench` suchen, installieren und aktivieren (falls der Marktplatz es noch nicht führt, die lokale Installation unten verwenden).
+- **Lokales Verzeichnis**: DSH **Plugins** → **Plugin hinzufügen** → dieses Repository-Verzeichnis auswählen; oder den Agenten `plugin_manager` `install_bundle` mit dem absoluten Pfad dieses Verzeichnisses ausführen lassen.
+- **DSH neu starten** (macOS `Cmd+Q`, dann wieder öffnen) oder die Seite neu laden (`Cmd+R`), damit das neue Client-Bundle geladen wird.
 
-Deinstallieren: das Plugin in der Liste **Plugins** entfernen oder `plugin_manager` `remove_bundle` ausführen.
+Deinstallieren: das Plugin aus der **Plugins**-Liste entfernen oder `plugin_manager` `remove_bundle`.
 
 ## Verwendung
 
-1. Die rechte Seitenleiste öffnen und oben in der Leiste auf **+** klicken.
-2. Auf der Guide-Seite **Angehefteter Dateibaum** anklicken: Der Tab öffnet sich, die Anheftung leuchtet auf und die Seitenleiste teilt sich in zwei Bereiche.
-3. Eine Datei im Baum anklicken → die native Vorschau von DeepSeek Harness öffnet sie rechts (Markdown-Darstellung, Code-Hervorhebung, …).
-4. Eine andere Datei anklicken → die Vorschau wird an Ort und Stelle ersetzt; der Baum bleibt angeheftet.
-5. Lösen: auf die Anheftung im Tab-Titel klicken; erneut klicken (oder den Plugin-Tab wieder öffnen), um sie wiederherzustellen.
-6. Feedback oder Sponsoring: auf das ♥ in der Tab-Leiste des Baums klicken.
+1. Rechte Seitenleiste öffnen, oben auf **+** klicken und auf der Leitseite die Karte **Angehefteter Dateibaum** wählen.
+2. Der Baum öffnet sich, die Anheftung leuchtet automatisch auf und die rechte Seitenleiste teilt sich in zwei Bereiche (gibt es bereits zwei Bereiche oder keinen Platz, gelten die Platzierungsregeln des Hosts und die Anheftung bleibt aktiv).
+3. Auf eine Datei im Baum klicken → die native Vorschau öffnet sich im anderen Bereich.
+4. Auf eine andere Datei klicken → der Inhalt der Vorschau wird an Ort und Stelle ersetzt; der Baum bleibt angeheftet.
+5. Zurück zum Host-Verhalten? Auf die Anheftung klicken, um zu lösen; erneut klicken, um wieder anzupinnen.
+6. Feedback, Spenden oder QR-Codes: ♥ in der Kopfzeile anklicken.
 
-## Wie es gebaut ist (für Mitwirkende)
+## Verhältnis zur nativen „Dateien“-Seite
 
-- Der Tab-Typ ist ein **Seitentyp**, der über die öffentliche API `ctx.sidebarRightTabs.register()` registriert wird (er beansprucht keine Ressourcenadresse); sein Einstieg ist die Guide-Karte hinter dem **+** der rechten Seitenleiste.
-- Der Baum wird nicht neu gezeichnet: Die Seite ruft `renderFactorySlot('sidebar.files.navigator', { useTabInfo, page: true, onOpen })` auf und übernimmt nur den Callback „Datei angeklickt“.
-- Auch die Vorschau wird nicht neu gezeichnet: Der Callback übergibt die Adresse `dsh-resource://file/...` an `ctx.sidebarRight.openResource()`, sodass der eigene Vorschautyp des Hosts sie rendert; der Vorschau-Tab wird über `replaceTab` ersetzt.
-- Automatisches Anheften: Beim Mounten ruft der Tab `ctx.sidebarRight.split()` auf und merkt sich den Seed-Tab des neuen Bereichs aus einem `openTabs`-Schnappschuss, sodass der nächste Dateiklick automatisch in diesem Bereich landet.
-- Teilungen, Tabs und Sitzungsbindung laufen ausschließlich über öffentliche Host-APIs (`openResource` / `split` / `close` / `openTabs` / `mounted`); das Plugin ersetzt nie die Host-Oberfläche, liest kein DOM anderer Plugins und liest keine Dateiinhalte selbst.
-- Anheftungsstatus und die Erinnerung an den Vorschau-Bereich werden pro Sitzung in `localStorage` gespeichert; der Host persistiert keine Navigationsparameter von Tabs, daher ist die Vorschau nach einem Neustart leer, bis man erneut auf eine Datei klickt.
+- **Erweiterung, kein Ersatz**: kein eigener Seitentyp, keine selbst gezeichnete Vorschau, keine eigene Dateilese-Logik.
+- Die einzige visuelle Ergänzung sind die zwei Symbole in der Kopfzeile der nativen Seite; Anheften ordnet nur das Layout, Lösen gibt die Kontrolle vollständig an den Host zurück.
+- Es übernimmt keine anderen Tabs, liest kein DOM anderer Plugins und ändert weder Host-Berechtigungen noch Arbeitsbereichsgrenzen.
 
-## Kompatibilität
+## So funktioniert es (für Mitwirkende)
 
-- Erfordert DSH `>= 0.2.2-rc.5` (die aktuelle Basis).
-- Funktioniert in der rechten Seitenleiste von DSH Web / Desktop; die linke Seitenleiste, der Gesprächsbereich und Dateiberechtigungen bleiben unberührt.
+- Zwei Schaltflächen werden über `ctx.slots.inject('sidebar.right.tab.files.actions', …)` in die Kopfzeile der nativen Dateien-Seite injiziert – dieser Slot wird vom nativen files-Paket in `FilesBody` deklariert und liefert den sitzungsbezogenen `absolutePath`.
+- Der Anheftungsstatus liegt ausschließlich in `localStorage` (pro Sitzung); standardmäßig ist nicht angeheftet, und das Symbol gibt seinen Zustand über `aria-pressed` preis.
+- Das Plugin fängt den nativen Klick nicht ab: Nachdem der Host den Datei-Tab geöffnet hat, findet es ihn über den `ctx.sidebarRight.openTabs`-Snapshot und ruft `ctx.sidebarRight.openResource(address, { paneId, replaceTab, revealIfOpened: false })` auf, um ihn in den angehefteten Bereich zu legen, und schließt dann die Kopie des Hosts in einem `setTimeout` – eine Layoutänderung innerhalb derselben Benachrichtigung lässt die Oberfläche abstürzen.
+- Das Teilen nutzt `ctx.sidebarRight.split()` und entfernt den Seed-Tab per `openTabs`-Diff; der Host erlaubt höchstens zwei Bereiche, daher fällt das Plugin ohne Platz auf die native Platzierung zurück.
+- Es werden ausschließlich öffentliche Host-APIs verwendet (`slot`-Injektion, `openResource` / `split` / `close` / `openTabs` / `mounted`); Dateiinhalte werden nicht gelesen und `remote.workspaceFiles` ist nicht nötig.
 
 ## Dokumentation
 
-- [Dokumentationsindex](../README.md)
-- [Anforderungsdokument](../需求文档.md) (Chinesisch): User Stories, FR-01…FR-09, AC-01…AC-22
-- [Implementierungsnotizen](../实现记录.md) (Chinesisch): Anforderungszuordnung und Verifizierungsprotokoll (M1–M9)
-- Plugin-Detailseiten (19 Sprachen): [简体中文](../DETAIL.zh.md) · [English](../DETAIL.en.md) · weitere Sprachen unter `docs/DETAIL.<locale>.md`
-
-## Bekannte Einschränkungen
-
-- Schreibgeschützt: Das Plugin bietet kein Bearbeiten, Speichern, Erstellen oder Löschen; welche Dateitypen in der Vorschau angezeigt werden können, entscheidet die native Vorschau von DSH.
-- Das Teilen ist eine DSH-Funktion: **höchstens zwei Bereiche pro Sitzung**, mit den eigenen Schwellenwerten und Breiten des Hosts; das Plugin implementiert keine eigene verstellbare Baumbreite.
-- Der Anheftungsstatus wird pro Sitzung gemerkt, aber die aktuell in der Vorschau angezeigte Datei wird über Neustarts hinweg nicht wiederhergestellt (der Host persistiert keine Navigationsparameter von Tabs).
-- Beim Upgrade von 0.3.x (das einen eigenen Tab „Codevorschau“ mitbrachte) wird der alte Vorschau-Tab einmalig automatisch geschlossen.
+- [Dokumentationsindex](../README.md): Einstieg in Anforderungs-, Implementierungs- und Veröffentlichungsdokumente
+- [Anforderungen](../需求文档.md) · [Implementierungsprotokoll](../实现记录.md): Verhaltensvertrag, Abnahmekriterien und Testergebnisse
+- [Plugin-Detailseite](../DETAIL.de.md) · [Änderungsprotokoll](../../CHANGELOG.md) · [Lizenz](../../LICENSE)
 
 ## Mitreden
 
-Fragen, Ideen oder einfach Lust, über DSH-Plugins zu reden? Tritt der LaravelAdmin-QQ-Gruppe bei: **391528810**.
+QQ-Gruppe: **391528810** – scannen und beitreten; Fragen, Anregungen oder einfach ein Plausch über DSH-Plugins sind willkommen.
 
-<a href="https://cdn.jsdelivr.net/gh/laraveladmin-cn/dsh-stay-awake@main/docs/images/qq-group.png"><img src="https://cdn.jsdelivr.net/gh/laraveladmin-cn/dsh-stay-awake@main/docs/images/qq-group.png" width="280" alt="QR-Code der LaravelAdmin-QQ-Gruppe"></a>
+[![QR-Code der LaravelAdmin-QQ-Gruppe](https://cdn.jsdelivr.net/gh/laraveladmin-cn/dsh-stay-awake@main/docs/images/qq-group.png)](https://cdn.jsdelivr.net/gh/laraveladmin-cn/dsh-stay-awake@main/docs/images/qq-group.png)
 
 ## Projekt unterstützen
 
-Wenn dir die Workbench für Arbeitsbereichsdateien hilft, kannst du dem Autor einen Kaffee spendieren. Spenden sind vollkommen freiwillig und **ändern niemals die Open-Source-Lizenz, die Funktionen oder die Updates**.
+Wenn dir die Workbench für Arbeitsbereichsdateien hilft, kannst du dem Autor einen Kaffee spendieren. Spenden sind freiwillig und ändern niemals Lizenz, Funktionen oder Updates.
 
-<p align="center">
-  <a href="https://www.laraveladmin.cn/dist/img/alipay.jpg"><img src="https://www.laraveladmin.cn/dist/img/alipay.jpg" width="200" alt="Alipay-QR-Code"></a>
-  <a href="https://www.laraveladmin.cn/dist/img/wxpay-2026.jpg"><img src="https://www.laraveladmin.cn/dist/img/wxpay-2026.jpg" width="200" alt="WeChat-Pay-QR-Code"></a>
-</p>
+| Alipay | WeChat Pay |
+| --- | --- |
+| [![Alipay-QR-Code](https://www.laraveladmin.cn/dist/img/alipay.jpg)](https://www.laraveladmin.cn/dist/img/alipay.jpg) | [![WeChat-Pay-QR-Code](https://www.laraveladmin.cn/dist/img/wxpay-2026.jpg)](https://www.laraveladmin.cn/dist/img/wxpay-2026.jpg) |
 
-> Denselben Dialog gibt es auch im Plugin: das ♥ in der Tab-Leiste des Baums → „Info & Unterstützung“, inklusive Version und beider Repositorys. Ein Klick auf einen QR-Code vergrößert ihn direkt in DSH.
+Denselben Einstieg gibt es im Plugin: ♥ in der Kopfzeile der Dateien-Seite → „Info & Unterstützung“, mit Version, QR-Code der QQ-Gruppe und den Spenden-Codes; ein QR-Code wird in DSH vergrößert, statt einen Browser zu öffnen.
 
 ## Lizenz
 
-[MIT](../LICENSE) © 2026 zhangshiping
+MIT © 2026 zhangshiping

@@ -1,42 +1,42 @@
 <!--LANG_SWITCH-->
 [简体中文](DETAIL.zh.md) · [繁體中文](DETAIL.zh-Hant.md) · [English](DETAIL.en.md) · [العربية](DETAIL.ar.md) · [Deutsch](DETAIL.de.md) · [Español](DETAIL.es.md) · [Français](DETAIL.fr.md) · [हिन्दी](DETAIL.hi.md) · [Bahasa Indonesia](DETAIL.id.md) · [Italiano](DETAIL.it.md) · [日本語](DETAIL.ja.md) · [한국어](DETAIL.ko.md) · **Nederlands** · [Polski](DETAIL.pl.md) · [Português](DETAIL.pt.md) · [Русский](DETAIL.ru.md) · [ไทย](DETAIL.th.md) · [Türkçe](DETAIL.tr.md) · [Tiếng Việt](DETAIL.vi.md)
 
-![Vastgezette bestandsboom links, het native DSH-voorbeeld rechts](images/window.en.png)
+![De titelbalk van de native pagina ‘Bestanden’ krijgt de pin- en ondersteuningspictogrammen; het rechterpaneel is het native voorbeeld van DSH](images/window.en.png)
 
-**Werkbank voor werkruimtebestanden** plaatst één permanent vastgezet tabblad ‘Werkruimtebestanden’ in de rechterzijbalk van DSH. Bij openen licht de pin vanzelf op en splitst de zijbalk in twee panelen; klikken op een bestand opent het in de eigen bestandsvoorbeeldweergave van DeepSeek Harness (Markdown-weergave, syntaxiskleuring, afbeeldingen, pdf's, Office) en klikken op een ander bestand vervangt het voorbeeld ter plekke. De boom beweegt nooit, de plug-in tekent nooit een eigen viewer en per sessie worden maximaal twee panelen gebruikt.
+**Werkbank voor werkruimtebestanden** is geen nieuwe bestandsbrowser: de plug-in verbetert de eigen pagina ‘Bestanden’ van DeepSeek Harness. Hij voegt slechts twee pictogrammen toe aan de titelbalk van die pagina — **📌 vastzetten** en **♥ over en ondersteuning**. De boom openen laat de pin oplichten en splitst de rechterzijbalk in twee panelen; een klik op een bestand geeft het door aan het native voorbeeld van DSH en een klik op een ander bestand vervangt de inhoud in hetzelfde tabblad. Pad, vernieuwen, zoeken en het VS Code-menu blijven onaangeroerd.
 
 ## Functies
 
-- **Vastgezette bestandsboom**: de native mapstructuur van de werkruimte als paginatabblad; klikken op bestanden vervangt hem nooit.
-- **Vastgezet bij openen**: het tabblad openen laat de pin oplichten en splitst de zijbalk; de pin-status wordt per sessie onthouden.
-- **Native voorbeeld**: bestanden worden weergegeven door de voorbeeldtypen van DeepSeek Harness zelf, dus Markdown, code met syntaxiskleuring, afbeeldingen, pdf's en Office-bestanden werken zonder dat de plug-in iets leest of converteert.
-- **Bijwerken ter plekke**: één voorbeeldtabblad per paneel — klikken op een ander bestand vervangt de inhoud in plaats van tabbladen op te stapelen.
-- **Over & ondersteuning**: het ♥ in de tabbladstrook van de boom toont de QQ-groep, de donatie-QR-codes, de plug-inversie en de repositories op GitHub / Gitee; QR-codes worden binnen DSH vergroot in plaats van in een browsertabblad te openen.
-- **Volgt de interfacetaal**: teksten voor 19 interfacetalen, inclusief rechts-naar-links-indeling voor het Arabisch.
+- **Native pagina, verbeterd**: de pagina ‘Bestanden’ wordt niet vervangen of opnieuw getekend — er worden alleen twee pictogrammen geïnjecteerd.
+- **Vastgezet bij openen**: wanneer het tabblad van de boom verschijnt, licht de pin op en splitst de zijbalk (boom links, voorbeeld rechts); de pin-status wordt per sessie onthouden.
+- **Native voorbeeld**: Markdown-weergave, syntaxiskleuring, afbeeldingen / pdf / Office gebruiken allemaal de eigen voorbeeldtypen van de host; de plug-in leest of converteert nooit bestandsinhoud.
+- **Ter plekke vervangen**: elk paneel houdt één voorbeeldtabblad, dus van bestand wisselen vervangt de inhoud zonder tabbladen op te stapelen of de boom te verplaatsen.
+- **Over en ondersteuning**: ♥ opent een dialoogvenster met de QQ-groep, de donatie-QR-codes voor Alipay / WeChat Pay, de plug-inversie en de repositories op GitHub / Gitee; QR-codes worden binnen DSH vergroot in plaats van een browser te openen.
+- **19 interfacetalen**, volgend op de DSH-taal, inclusief Arabisch van rechts naar links; geen buildstap, geen extra afhankelijkheden.
 
 ## Gebruik
 
-1. Open de rechterzijbalk en klik bovenaan op **+**; de gids toont de kaart **Vastgezette bestandsboom**.
-2. Klik erop: het boomtabblad opent, de pin licht op en de zijbalk splitst in twee panelen.
-3. Klik op een bestand in de boom → het native DSH-voorbeeld opent het in het rechterpaneel.
-4. Klik op een ander bestand → het voorbeeld wordt ter plekke vervangen; de boom blijft vastgezet.
-5. Maak los met de pin in de titel van het tabblad; klik er nogmaals op (of heropen het plug-intabblad) om te herstellen. Het ♥ opent Over & ondersteuning.
+1. Open de rechterzijbalk, klik op **+** en kies de kaart **Vastgezette bestandsboom** in de gids.
+2. De pin licht automatisch op en de rechterzijbalk splitst in twee panelen (als er al twee panelen zijn of er is geen ruimte, gelden de plaatsingsregels van de host).
+3. Klik op een bestand in de boom → het opent in het native voorbeeld van DSH.
+4. Klik op een ander bestand → het voorbeeld wordt ter plekke vervangen en de boom blijft vastgezet.
+5. Klik op de pin om los te maken en het gedrag van de host terug te krijgen; klik nogmaals om weer vast te zetten. ♥ opent ‘Over en ondersteuning’.
 
-## Veiligheid en privacy
+## Beveiliging en privacy
 
-- Alleen-lezen: de plug-in heeft geen schrijfmogelijkheid en wijzigt de bestandsrechten van de host niet.
-- De plug-in leest helemaal geen bestanden uit de werkruimte: adressen worden doorgegeven aan het native voorbeeld van de host, dat zijn gebruikelijke werkruimte- en rechtencontroles toepast.
-- Er wordt niets verzameld of geüpload; de pin-status, het geheugen van het voorbeeldpaneel en de status van het dialoogvenster staan in de lokale `localStorage`.
+- Alleen-lezen: de plug-in heeft geen schrijfmogelijkheid en wijzigt nooit de bestandsrechten van de host.
+- De plug-in leest nooit bestandsinhoud: hij geeft alleen bestandsadressen door aan het native voorbeeld, dat de werkruimte- en machtigingscontroles van de host behoudt.
+- Er worden geen gegevens verzameld of geüpload; de pin-status en het geheugen van het voorbeeldpaneel leven alleen in de lokale `localStorage`.
 
 ## Compatibiliteit
 
 - Vereist DSH `>= 0.2.2-rc.5`.
-- Gebruikt alleen de openbare API's van de rechterzijbalk van de host; vervangt de hostinterface niet en stoort andere plug-ins niet.
+- Gebruikt alleen de openbare API's van de rechterzijbalk; vervangt de hostinterface niet en interfereert niet met andere plug-ins.
 
 ## Doe mee aan de discussie
 
-QQ-groep: **391528810** — scan om lid te worden.
+QQ-groep: **391528810** — scan om mee te doen.
 
 [![QR-code van de LaravelAdmin QQ-groep](https://cdn.jsdelivr.net/gh/laraveladmin-cn/dsh-stay-awake@main/docs/images/qq-group.png)](https://cdn.jsdelivr.net/gh/laraveladmin-cn/dsh-stay-awake@main/docs/images/qq-group.png)
 
-Versie 0.4.0 · [GitHub](https://github.com/laraveladmin-cn/dsh-files-workbench) · [Gitee](https://gitee.com/zsping1989/dsh-files-workbench). De sectie ‘Steun het project’ in de README bevat de donatie-QR-codes van de auteur; de ♥-knop in de tabbladstrook van de boom opent hetzelfde dialoogvenster binnen DSH, waar de QR-codes ter plekke worden vergroot.
+Versie 0.5.1 · [GitHub](https://github.com/laraveladmin-cn/dsh-files-workbench) · [Gitee](https://gitee.com/zsping1989/dsh-files-workbench). De sectie ‘Steun het project’ van de README bevat de donatiecodes van de auteur; ♥ in de bestandstitelbalk opent hetzelfde dialoogvenster binnen DSH, waar QR-codes ter plekke vergroot kunnen worden.

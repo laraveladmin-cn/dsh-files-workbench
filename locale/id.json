@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Meja Kerja File Ruang Kerja",
-    "description": "Sematkan pohon file ruang kerja ke tab bilah samping kanan, lalu pratinjau file di tab terpisah: mengklik file memperbarui pratinjau di tempat tanpa menggantikan tab pohon. Penyematan akan membagi bilah samping dan membuka pratinjau di samping pohon; hanya-baca, tersedia dalam 19 bahasa antarmuka. Grup diskusi QQ: 391528810 (masukan dan pertanyaan diterima).",
+    "description": "Menambahkan tombol sematan dan “Tentang & dukungan” ke header halaman “File” asli DeepSeek Harness: membuka pohon menyematkannya dan membagi bilah samping kanan, mengklik file merendernya di pratinjau asli DSH, dan klik berikutnya mengganti isinya di tempat. Bukan penggantian halaman asli, hanya-baca, 19 bahasa antarmuka. Grup diskusi QQ: 391528810.",
     "detail": "docs/DETAIL.id.md"
   }
 }

@@ -1,101 +1,89 @@
 # Warsztat plików obszaru roboczego · dsh-files-workbench
 
-**Wtyczka do prawego paska bocznego DeepSeek Harness: jedna stale przypięta karta drzewa „Pliki obszaru roboczego”. Po jej otwarciu pinezka zapala się sama, a pasek boczny dzieli się na dwie części; kliknięcie pliku otwiera go w natywnym podglądzie plików DeepSeek Harness — renderowanie Markdown, kolorowanie składni, obrazy / PDF / Office — a kliknięcie innego pliku zastępuje podgląd na miejscu, podczas gdy drzewo pozostaje na swoim miejscu.**
+**Nie przerysowuje strony „Pliki” w DeepSeek Harness — dodaje do jej własnego nagłówka dwa przyciski: 📌 przypnij i ♥ wsparcie. Otwarcie drzewa przypina je i automatycznie dzieli prawy pasek boczny; kliknięcie pliku przekazuje go do natywnego podglądu DSH, a następne kliknięcie podmienia zawartość w miejscu, więc drzewo nigdy się nie przesuwa, a renderowanie Markdown, kolorowanie składni, obrazy, PDF i Office pozostają natywne.**
 
 <!--LANG_SWITCH-->
 [简体中文](../../README.md) · [繁體中文](zh-Hant.md) · [English](en.md) · [العربية](ar.md) · [Deutsch](de.md) · [Español](es.md) · [Français](fr.md) · [हिन्दी](hi.md) · [Bahasa Indonesia](id.md) · [Italiano](it.md) · [日本語](ja.md) · [한국어](ko.md) · [Nederlands](nl.md) · **Polski** · [Português](pt.md) · [Русский](ru.md) · [ไทย](th.md) · [Türkçe](tr.md) · [Tiếng Việt](vi.md)
 
-`dsh-files-workbench` · v0.4.0 · DSH `>= 0.2.2-rc.5` · MIT
-
-![Przypięte drzewo plików po lewej, natywny podgląd DSH otwierający plik kodu po prawej](../images/window.en.png)
+`dsh-files-workbench` · v0.5.1 · DSH `>= 0.2.2-rc.5` · MIT
 
 ## Jaki problem rozwiązuje
 
-Wbudowana strona Pliki w DSH otwiera wprawdzie podgląd, ale po wybraniu innego pliku drzewo traci swoje miejsce, a karta podglądu zostaje zastąpiona; układ, w którym drzewo pozostaje przypięte, a podgląd znajduje się obok, nie jest oferowany przez hosta od razu.
+Na natywnej stronie „Pliki” w DSH drzewo ustępuje miejsca podglądowi, a kolejne kliknięcie zastępuje podgląd. Układ „drzewo przypięte po jednej stronie, natywny podgląd podążający po drugiej” wymaga ręcznego zadokowania i zostaje zniesiony przez następne kliknięcie.
 
-Ta wtyczka robi jedną rzecz, ale robi ją w całości:
+Ta wtyczka wypełnia tę lukę, niczego nie zastępując:
 
-- **Karta strony „Pliki obszaru roboczego”** renderuje natywne drzewo obszaru roboczego (leniwe ładowanie, ikony i katalog główny dla sesji — wszystko ponownie wykorzystane z hosta).
-- **Przypięcie przy otwarciu**: karta sama zapala swoją pinezkę i od razu po pojawieniu się dzieli prawy pasek boczny na dwa panele — drzewo po lewej, miejsce na podgląd po prawej.
-- **Natywny podgląd**: kliknięcie pliku przekazuje go do wbudowanego podglądu plików DSH (Markdown, kolorowanie składni, obrazy, PDF, Office…). Wtyczka nigdy nie rysuje własnej przeglądarki.
-- **Zastępowanie na miejscu**: kliknięcie innego pliku podmienia zawartość natywnej karty podglądu, więc karty podglądu się nie gromadzą, a drzewo się nie przesuwa.
+- **Natywna strona, wzbogacona**: ścieżka, odświeżanie, wyszukiwanie i menu VS Code pozostają dokładnie tam, gdzie były; jedynym dodatkiem są **📌 przypnij** (pokazuje bieżący stan) i **♥ wsparcie** po prawej stronie nagłówka.
+- **Przypięte przy otwarciu**: gdy tylko pojawi się karta drzewa, pinezka zapala się, a prawy pasek boczny dzieli się na dwa panele — drzewo po lewej, podgląd po prawej. Stan pinezki jest zapamiętywany dla sesji.
+- **Natywny podgląd**: zawartość plików jest renderowana przez własne typy podglądu DSH (Markdown, kolorowanie składni, obrazy, PDF, Office…). Wtyczka nigdy nie czyta pliku, nie konwertuje treści i nie żąda prawa zapisu.
+- **Podmiana w miejscu**: każdy panel ma dokładnie jedną kartę podglądu; kliknięcie innego pliku podmienia jej zawartość, więc karty się nie gromadzą, a drzewo nie przesuwa się.
+- **O wtyczce i wsparcie**: ♥ otwiera wbudowane okno z grupą QQ **391528810**, kodami QR na darowizny autora, wersją wtyczki oraz repozytoriami GitHub / Gitee; kliknięcie kodu QR powiększa go w DSH zamiast otwierać przeglądarkę.
+- **19 języków interfejsu**, bez etapu budowania i bez dodatkowych zależności — czysty JavaScript.
 
-| Pozycja w przewodniku | Informacje i wsparcie |
+## Zrzuty ekranu
+
+![Czerwone ramki: nagłówek natywnej strony „Pliki” zyskuje ikony przypięcia i wsparcia; prawy panel to natywny podgląd DSH](../images/window.en.png)
+
+> Legenda: ① dwa przyciski dodane do nagłówka natywnej strony (📌 przypnij / ♥ o wtyczce i wsparcie); ② natywna strona „Pliki”, przypięta przy otwarciu; ③ natywny podgląd DeepSeek Harness — kliknięcie pliku podmienia zawartość w miejscu w tym panelu.
+
+| O wtyczce i wsparcie | Kod QR powiększony w aplikacji |
 | --- | --- |
-| ![Karta „Przypięte drzewo plików” w przewodniku prawego paska bocznego](../images/guide.en.png) | ![Okno „Informacje i wsparcie”: grupa QQ, kody QR na darowizny, wersja i repozytoria](../images/support.en.png) |
-
-## Funkcje
-
-- **Przypięte drzewo plików**: drzewo to prawdziwa karta strony — klikanie plików, podglądów lub innych kart nigdy go nie zastępuje.
-- **Automatyczne przypinanie i dzielenie**: otwarcie karty zapala pinezkę i dzieli pasek boczny; stan przypięcia jest zapamiętywany dla sesji, a podział przywracany po powrocie.
-- **Natywny podgląd**: renderowanie plików jest delegowane do typów podglądu samego DeepSeek Harness, więc działają Markdown, kod z kolorowaniem składni, obrazy, pliki PDF i Office; wtyczka nigdy nie czyta plików obszaru roboczego i nie ma dostępu do zapisu.
-- **Aktualizacje na miejscu**: jedna karta podglądu na panel — przełączanie plików zastępuje jej zawartość.
-- **Informacje i wsparcie**: serce ♥ na pasku kart drzewa otwiera okno z grupą QQ, kodami QR na darowizny, wersją wtyczki oraz repozytoriami GitHub / Gitee. Kody QR powiększają się w DSH, zamiast otwierać kartę przeglądarki.
-- **19 języków interfejsu**, zgodnie z ustawieniem języka w DSH: chiński uproszczony, chiński tradycyjny, angielski, japoński, koreański, niemiecki, francuski, hiszpański, portugalski, rosyjski, włoski, niderlandzki, polski, turecki, indonezyjski, wietnamski, tajski, hindi i arabski (poprawny kierunek RTL).
-- **Bez etapu budowania i dodatkowych zależności**: czysty JavaScript; host ładuje `client.js` bezpośrednio.
+| ![Okno O wtyczce i wsparcie](../images/support.en.png) | ![Powiększony kod QR](../images/zoom.en.png) |
 
 ## Instalacja
 
-- **Marketplace wtyczek**: wyszukaj `dsh-files-workbench`, zainstaluj i włącz. Jeśli marketplace jeszcze go nie zaindeksował, użyj instalacji lokalnej poniżej.
-- **Katalog lokalny**: DSH **Plugins** → **Add plugin** → wybierz katalog tego repozytorium; albo zleć agentowi uruchomienie `plugin_manager` `install_bundle` z bezwzględną ścieżką tego katalogu.
-- Po instalacji **uruchom ponownie DSH** (macOS: `Cmd+Q` i otwórz ponownie) lub odśwież stronę (`Cmd+R`), aby wczytać nowy pakiet klienta.
+- **Marketplace wtyczek**: wyszukaj `dsh-files-workbench`, zainstaluj i włącz (jeśli marketplace jeszcze go nie wymienia, skorzystaj z instalacji lokalnej poniżej).
+- **Katalog lokalny**: DSH **Plugins** → **Add plugin** → wybierz katalog tego repozytorium; albo pozwól agentowi uruchomić `plugin_manager` `install_bundle` z bezwzględną ścieżką tego katalogu.
+- **Uruchom ponownie DSH** (macOS: `Cmd+Q`, następnie otwórz ponownie) lub odśwież stronę (`Cmd+R`), aby wczytać nowy pakiet klienta.
 
 Odinstalowanie: usuń wtyczkę z listy **Plugins** lub użyj `plugin_manager` `remove_bundle`.
 
 ## Użycie
 
-1. Otwórz prawy pasek boczny i kliknij **+** na górze paska kart.
-2. Kliknij **Przypięte drzewo plików** na stronie przewodnika: karta się otworzy, pinezka zapali się, a pasek boczny podzieli się na dwa panele.
-3. Kliknij plik w drzewie → natywny podgląd DeepSeek Harness otworzy go po prawej (renderowanie Markdown, kolorowanie składni itd.).
-4. Kliknij inny plik → podgląd zostanie zastąpiony na miejscu; drzewo pozostanie przypięte.
-5. Odpięcie: kliknij pinezkę w tytule karty; kliknij ponownie (lub otwórz ponownie kartę wtyczki), aby przywrócić.
-6. Opinie lub sponsoring: kliknij ♥ na pasku kart drzewa.
+1. Otwórz prawy pasek boczny, kliknij **+** u góry, a następnie kartę **Przypięte drzewo plików** na stronie przewodnika.
+2. Drzewo się otwiera, pinezka zapala się automatycznie, a prawy pasek boczny dzieli się na dwa panele (jeśli są już dwa panele lub brakuje miejsca, obowiązują reguły rozmieszczania hosta, a pinezka pozostaje włączona).
+3. Kliknij plik w drzewie → natywny podgląd otwiera się w drugim panelu.
+4. Kliknij inny plik → zawartość podglądu jest podmieniana w miejscu; drzewo pozostaje przypięte.
+5. Chcesz wrócić do zachowania hosta? Kliknij pinezkę, aby odpiąć; kliknij ponownie, aby znów przypiąć.
+6. Opinie, darowizny lub kody QR: kliknij ♥ w nagłówku.
 
-## Jak to jest zbudowane (dla współtwórców)
+## Związek z natywną stroną „Pliki”
 
-- Typ karty jest **typem strony** rejestrowanym przez publiczne API `ctx.sidebarRightTabs.register()` (nie rości sobie adresu zasobu); jego wejściem jest karta przewodnika za **+** prawego paska bocznego.
-- Drzewo nie jest rysowane od nowa: strona wywołuje `renderFactorySlot('sidebar.files.navigator', { useTabInfo, page: true, onOpen })` i przejmuje tylko wywołanie zwrotne „kliknięto plik”.
-- Podgląd też nie jest rysowany od nowa: wywołanie zwrotne przekazuje adres `dsh-resource://file/...` do `ctx.sidebarRight.openResource()`, więc renderuje go natywny typ podglądu hosta; karta podglądu jest zastępowana przez `replaceTab`.
-- Automatyczne przypinanie: przy montowaniu karta wywołuje `ctx.sidebarRight.split()` i zapisuje kartę początkową nowego panelu z migawki `openTabs`, dzięki czemu kolejne kliknięcie pliku naturalnie trafia do tego panelu.
-- Podziały, karty i powiązanie z sesją korzystają wyłącznie z publicznych API hosta (`openResource` / `split` / `close` / `openTabs` / `mounted`); wtyczka nigdy nie zastępuje interfejsu hosta, nie czyta DOM innych wtyczek ani nie czyta bezpośrednio zawartości plików.
-- Stan przypięcia i pamięć panelu podglądu są przechowywane dla sesji w `localStorage`; host nie utrwala parametrów nawigacji kart, więc po restarcie podgląd jest pusty, dopóki ponownie nie klikniesz pliku.
+- **Ulepszenie, nie zamiennik**: brak własnego typu strony, brak ręcznie rysowanego podglądu, brak własnej logiki czytania plików.
+- Jedynym dodatkiem wizualnym są dwa przyciski w nagłówku natywnej strony; przypięcie tylko układa layout, a odpięcie oddaje kontrolę hostowi.
+- Wtyczka nie przejmuje innych kart, nie czyta DOM innych wtyczek ani nie zmienia uprawnień hosta lub granic obszaru roboczego.
 
-## Zgodność
+## Jak to działa (dla współtwórców)
 
-- Wymaga DSH `>= 0.2.2-rc.5` (aktualna podstawa).
-- Działa w prawym pasku bocznym DSH Web / desktop; nie dotyka lewego paska bocznego, obszaru rozmowy ani uprawnień do plików.
+- Dwa przyciski są wstrzykiwane do natywnego nagłówka plików przez `ctx.slots.inject('sidebar.right.tab.files.actions', …)` — ten slot deklaruje natywny pakiet plików wewnątrz `FilesBody` i przekazuje `absolutePath` dla sesji.
+- Stan pinezki żyje wyłącznie w `localStorage` (dla sesji); domyślnie drzewo nie jest przypięte, a ikona pokazuje swój stan przez `aria-pressed`.
+- Wtyczka nie przechwytuje natywnego kliknięcia: gdy host otworzy kartę pliku, odnajduje ją dzięki migawce `ctx.sidebarRight.openTabs` i wywołuje `ctx.sidebarRight.openResource(address, { paneId, replaceTab, revealIfOpened: false })`, aby umieścić ją w przypiętym panelu, po czym zamyka kopię hosta w `setTimeout` — zmiana układu w tym samym powiadomieniu powoduje awarię powierzchni.
+- Dzielenie używa `ctx.sidebarRight.split()` i usuwa początkową kartę przez różnicę `openTabs`; host dopuszcza najwyżej dwa panele, więc przy braku miejsca wtyczka wraca do natywnego rozmieszczania.
+- Używane są wyłącznie publiczne API hosta (wstrzykiwanie `slot`, `openResource` / `split` / `close` / `openTabs` / `mounted`); zawartość plików nie jest czytana, a `remote.workspaceFiles` nie jest potrzebne.
 
 ## Dokumentacja
 
-- [Indeks dokumentacji](../README.md)
-- [Dokument wymagań](../需求文档.md) (chiński): historie użytkownika, FR-01…FR-09, AC-01…AC-22
-- [Notatki z implementacji](../实现记录.md) (chiński): mapowanie wymagań i rejestr weryfikacji (M1–M9)
-- Strony szczegółowe wtyczki (19 języków): [简体中文](../DETAIL.zh.md) · [English](../DETAIL.en.md) · pozostałe języki są w `docs/DETAIL.<locale>.md`
-
-## Znane ograniczenia
-
-- Tylko do odczytu: wtyczka nie oferuje edycji, zapisywania, tworzenia ani usuwania; o tym, które typy plików można wyświetlić, decyduje natywny podgląd DSH.
-- Dzielenie to możliwość DSH: **co najwyżej dwa panele na sesję**, z własnymi progami i szerokościami hosta; wtyczka nie implementuje własnej regulowanej szerokości drzewa.
-- Stan przypięcia jest zapamiętywany dla sesji, ale plik aktualnie wyświetlany w podglądzie nie jest przywracany po restarcie (host nie utrwala parametrów nawigacji kart).
-- Przy aktualizacji z 0.3.x (które miało własną kartę „Podgląd kodu”) stara karta podglądu jest automatycznie zamykana jednorazowo.
+- [Indeks dokumentacji](../README.md): punkt wejścia do wymagań, implementacji i dokumentów wydania
+- [Dokument wymagań](../需求文档.md) · [Notatki z implementacji](../实现记录.md): kontrakt zachowania, kryteria akceptacji i dowody z testów
+- [Strona szczegółowa wtyczki](../DETAIL.pl.md) · [Changelog](../../CHANGELOG.md) · [LICENSE](../../LICENSE)
+- Strony szczegółowe istnieją w 19 językach, np. [简体中文](../DETAIL.zh.md) i [English](../DETAIL.en.md).
 
 ## Dołącz do dyskusji
 
-Masz pytania, pomysły, a może po prostu chcesz porozmawiać o wtyczkach DSH? Dołącz do grupy QQ LaravelAdmin: **391528810**.
+Grupa QQ: **391528810** — zeskanuj, aby dołączyć; pytania, sugestie czy po prostu rozmowa o wtyczkach DSH są mile widziane.
 
-<a href="https://cdn.jsdelivr.net/gh/laraveladmin-cn/dsh-stay-awake@main/docs/images/qq-group.png"><img src="https://cdn.jsdelivr.net/gh/laraveladmin-cn/dsh-stay-awake@main/docs/images/qq-group.png" width="280" alt="Kod QR grupy QQ LaravelAdmin"></a>
+[![Kod QR grupy QQ LaravelAdmin](https://cdn.jsdelivr.net/gh/laraveladmin-cn/dsh-stay-awake@main/docs/images/qq-group.png)](https://cdn.jsdelivr.net/gh/laraveladmin-cn/dsh-stay-awake@main/docs/images/qq-group.png)
 
 ## Wesprzyj projekt
 
-Jeśli Warsztat plików obszaru roboczego Ci pomaga, możesz postawić autorowi kawę. Darowizny są całkowicie dobrowolne i **nigdy nie zmieniają licencji open source, funkcji ani aktualizacji**.
+Jeśli Warsztat plików obszaru roboczego Ci pomaga, możesz postawić autorowi kawę. Darowizny są dobrowolne i nigdy nie zmieniają licencji, funkcji ani aktualizacji.
 
-<p align="center">
-  <a href="https://www.laraveladmin.cn/dist/img/alipay.jpg"><img src="https://www.laraveladmin.cn/dist/img/alipay.jpg" width="200" alt="Kod QR Alipay"></a>
-  <a href="https://www.laraveladmin.cn/dist/img/wxpay-2026.jpg"><img src="https://www.laraveladmin.cn/dist/img/wxpay-2026.jpg" width="200" alt="Kod QR WeChat Pay"></a>
-</p>
+| Alipay | WeChat Pay |
+| --- | --- |
+| [![Kod QR Alipay](https://www.laraveladmin.cn/dist/img/alipay.jpg)](https://www.laraveladmin.cn/dist/img/alipay.jpg) | [![Kod QR WeChat Pay](https://www.laraveladmin.cn/dist/img/wxpay-2026.jpg)](https://www.laraveladmin.cn/dist/img/wxpay-2026.jpg) |
 
-> To samo okno jest dostępne w wtyczce: ♥ na pasku kart drzewa → „Informacje i wsparcie”, z wersją i oboma repozytoriami. Kliknięcie kodu QR powiększa go w DSH.
+Ten sam punkt wejścia jest też we wtyczce: ♥ w nagłówku plików → „O wtyczce i wsparcie”, z wersją, kodem QR grupy QQ i kodami na darowizny; kod QR powiększa się w DSH zamiast otwierać przeglądarkę.
 
 ## Licencja
 
-[MIT](../LICENSE) © 2026 zhangshiping
+MIT © 2026 zhangshiping

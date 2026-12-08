@@ -1,20 +1,18 @@
 /**
  * dsh-files-workbench — client half.
  *
- * One page tab in the right sidebar:
- * - `files-workbench` 「工作区文件」: the native workspace tree, rendered
- *   through the `sidebar.files.navigator` factory.
+ * A decoration for DeepSeek Harness's own 「工作区文件」 page, not a page of its
+ * own: the plugin adds exactly two buttons to that page's header, through the
+ * `sidebar.right.tab.files.actions` slot —
+ * - the pin: lit automatically the first time the page opens. A pinned session
+ *   keeps a split pane on the right, and the native file preview the page opens
+ *   is moved there (the plugin observes `ctx.sidebarRight.openTabs` and re-opens
+ *   it with `ctx.sidebarRight.openResource`, then closes the duplicate).
+ * - the heart: opens the support dialog (QQ group + donation QR codes) in the
+ *   shell overlay layer; QR codes enlarge inside DSH instead of a browser tab.
  *
- * Opening the tree lights the pin by itself: the tree's pane is split and the
- * new pane stays free for DeepSeek Harness's own file preview. Clicking a file
- * hands its `dsh-resource://file/...` address to `ctx.sidebarRight.openResource`,
- * so the native preview renders it (markdown, code with highlighting, images,
- * PDFs, Office …). The preview tab is replaced in place, which keeps exactly
- * one preview tab beside the fixed tree.
- *
- * The tree header's heart opens the support dialog (QQ group + donation QR
- * codes) in the shell overlay layer; the QR codes enlarge inside DSH instead
- * of opening a browser tab.
+ * Everything else — path, refresh, search, automatic refresh, the tree itself
+ * and every action other plugins contribute — stays the host's own.
  */
 
 window.__ModuleLoader__.load({
@@ -491,12 +489,12 @@ window.__ModuleLoader__.load({
 // i18n:end
 
     const NS = 'filesWorkbench'
+    /** The plugin's own page tab kind up to 0.4.x, retired in 0.5.0. */
     const TREE_KIND = 'files-workbench'
-    const TREE_ID = 'dsh-files-workbench/tree'
-    const STORAGE_KEY = 'dsh-files-workbench.state.v1'
     /** The plugin's own preview tab type up to 0.3.x, retired in 0.4.0. */
     const LEGACY_PREVIEW_KIND = 'files-workbench-preview'
-    const PLUGIN_VERSION = '0.4.0'
+    const STORAGE_KEY = 'dsh-files-workbench.state.v1'
+    const PLUGIN_VERSION = '0.5.1'
     const CURRENT_KEY = 'current'
     const GITHUB_REPO = 'https://github.com/laraveladmin-cn/dsh-files-workbench'
     const GITEE_REPO = 'https://gitee.com/zsping1989/dsh-files-workbench'
@@ -590,39 +588,24 @@ window.__ModuleLoader__.load({
 
     /* ---------------------------------------------------------------- icons */
 
-    function IconPin({ size = 13 }) {
+    /* The header draws its icons from the host's SVG sprite. Reusing the
+     * shipped <symbol> entries keeps the size, stroke weight and currentColor
+     * treatment identical to every other control in that row; the pin simply
+     * swaps its outline variant for the filled one while it is pinned. */
+    function IconSprite({ id, size = 16 }) {
       return h('svg', {
-        width: size, height: size, viewBox: '0 0 16 16', fill: 'currentColor', 'aria-hidden': 'true',
-      }, h('path', {
-        d: 'M9.6 1.6a.75.75 0 0 1 1.06 0l3.74 3.74a.75.75 0 0 1-1.06 1.06l-.45-.45-2.6 2.6.35 2.1a.75.75 0 0 1-.2.65l-2.3 2.3a.75.75 0 0 1-1.06 0L5.1 11.6l-3.3 3.3a.75.75 0 0 1-1.06-1.06l3.3-3.3L2.04 8.5a.75.75 0 0 1 0-1.06l2.3-2.3a.75.75 0 0 1 .65-.2l2.1.35 2.6-2.6-.45-.45a.75.75 0 0 1 0-1.06Z',
-      }))
+        width: size, height: size, 'data-icon': id, 'aria-hidden': 'true',
+      }, h('use', { href: '#' + id }))
     }
 
-    function IconFolder({ size = 14 }) {
-      return h('svg', {
-        width: size, height: size, viewBox: '0 0 16 16', fill: 'none', stroke: 'currentColor',
-        strokeWidth: 1.4, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': 'true',
-      },
-      h('path', { d: 'M1.8 4.2c0-.55.45-1 1-1h3.05l1.35 1.4h6.4c.55 0 1 .45 1 1v6.2c0 .55-.45 1-1 1H2.8c-.55 0-1-.45-1-1z' }))
+    function IconPin({ pinned }) {
+      return h(IconSprite, { id: pinned ? 'dsw-icon-pin-fill-regular' : 'dsw-icon-pin-outline-regular' })
     }
 
-    function GuideTreeIcon(props) {
-      return h(IconFolder, { size: props !== undefined && props.size !== undefined ? props.size : 16 })
-    }
-
-    function IconRefresh({ size = 14 }) {
+    function IconHeart({ size = 16 }) {
       return h('svg', {
         width: size, height: size, viewBox: '0 0 16 16', fill: 'none', stroke: 'currentColor',
-        strokeWidth: 1.4, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': 'true',
-      },
-      h('path', { d: 'M13.2 8a5.2 5.2 0 1 1-1.6-3.7' }),
-      h('path', { d: 'M13.4 2.2v3.1h-3.1' }))
-    }
-
-    function IconHeart({ size = 14 }) {
-      return h('svg', {
-        width: size, height: size, viewBox: '0 0 16 16', fill: 'none', stroke: 'currentColor',
-        strokeWidth: 1.4, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': 'true',
+        strokeWidth: 1.5, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': 'true',
       },
       h('path', {
         d: 'M8 13.3 3.7 9a2.8 2.8 0 0 1 0-4 2.85 2.85 0 0 1 4.02 0L8 5.28l.28-.28a2.85 2.85 0 0 1 4.02 4L8 13.3Z',
@@ -645,24 +628,18 @@ window.__ModuleLoader__.load({
     }
 
     const style = {
-      body: { display: 'flex', flexDirection: 'column', height: '100%', minHeight: 0, color: COLORS.text },
-      header: {
-        display: 'flex', alignItems: 'center', gap: 6, flex: '0 0 auto',
-        padding: '2px 10px 4px', minHeight: 26, color: COLORS.muted, fontSize: 11,
-      },
-      headerTitle: { flex: '1 1 auto', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' },
+      /* The two actions the plugin adds to the native workspace-files header. */
+      actions: { display: 'inline-flex', alignItems: 'center', gap: 2, flex: '0 0 auto' },
       iconButton: {
         display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
-        width: 22, height: 22, padding: 0, border: 'none', borderRadius: 5,
-        background: 'transparent', color: 'inherit', cursor: 'pointer', flex: '0 0 auto',
+        width: 28, height: 28, padding: 0, border: 'none', borderRadius: 6,
+        background: 'transparent', color: COLORS.muted, cursor: 'pointer', flex: '0 0 auto',
       },
-      tree: { flex: '1 1 auto', minHeight: 0, display: 'flex', flexDirection: 'column' },
-      pinButton: {
+      actionButton: {
         display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
-        width: 18, height: 18, marginRight: 1, padding: 0, border: 'none', borderRadius: 4,
-        background: 'transparent', color: 'inherit', cursor: 'pointer', flex: '0 0 auto', opacity: 0.65,
+        width: 28, height: 28, padding: 0, border: 'none', borderRadius: 6,
+        background: 'transparent', color: COLORS.muted, cursor: 'pointer', flex: '0 0 auto',
       },
-      pinButtonPinned: { opacity: 1, color: COLORS.accent },
       /* Support dialog, rendered in the shell overlay layer. */
       modalOverlay: {
         position: 'absolute', inset: 0, zIndex: 2, display: 'flex',
@@ -673,7 +650,7 @@ window.__ModuleLoader__.load({
         display: 'flex', flexDirection: 'column', gap: 16,
         width: 'min(520px, calc(100vw - 48px))', maxHeight: 'calc(100vh - 96px)',
         overflow: 'auto', padding: '16px 20px 20px', borderRadius: 12,
-        background: COLORS.surface, border: `1px solid ${COLORS.border}`,
+        background: COLORS.surface, border: '1px solid ' + COLORS.border,
         boxShadow: '0 18px 50px rgba(0,0,0,0.28)', color: COLORS.text,
         fontSize: 13, lineHeight: 1.55,
       },
@@ -687,7 +664,7 @@ window.__ModuleLoader__.load({
       },
       section: {
         display: 'flex', flexDirection: 'column', gap: 8,
-        paddingTop: 12, borderTop: `1px solid ${COLORS.border}`,
+        paddingTop: 12, borderTop: '1px solid ' + COLORS.border,
       },
       sectionTitle: { fontSize: 12, fontWeight: 600, color: COLORS.muted, letterSpacing: 0.2 },
       qqRow: { display: 'flex', alignItems: 'center', gap: 14 },
@@ -700,7 +677,7 @@ window.__ModuleLoader__.load({
       linkDivider: { color: COLORS.faint },
       qrLink: {
         display: 'inline-flex', flex: '0 0 auto', padding: 0, borderRadius: 8, overflow: 'hidden',
-        border: `1px solid ${COLORS.border}`, background: COLORS.elevated,
+        border: '1px solid ' + COLORS.border, background: COLORS.elevated,
         cursor: 'zoom-in', appearance: 'none', WebkitAppearance: 'none',
       },
       /* In-app enlarged view for the QR images: the click never leaves DSH. */
@@ -725,13 +702,13 @@ window.__ModuleLoader__.load({
       qr: { display: 'block', width: 132, height: 132, objectFit: 'contain' },
       tabs: { display: 'flex', flexWrap: 'wrap', gap: 6 },
       tab: {
-        padding: '4px 12px', border: `1px solid ${COLORS.border}`, borderRadius: 999,
+        padding: '4px 12px', border: '1px solid ' + COLORS.border, borderRadius: 999,
         background: 'transparent', color: COLORS.muted, fontSize: 12, cursor: 'pointer',
       },
       tabActive: { borderColor: COLORS.accent, color: COLORS.accent, background: COLORS.active },
       channelBody: { display: 'flex', alignItems: 'flex-start', gap: 12 },
       imageFallback: {
-        display: 'block', padding: '10px 12px', borderRadius: 8, border: `1px dashed ${COLORS.border}`,
+        display: 'block', padding: '10px 12px', borderRadius: 8, border: '1px dashed ' + COLORS.border,
         color: COLORS.muted, fontSize: 12, textDecoration: 'none', maxWidth: 240,
       },
     }
@@ -739,7 +716,7 @@ window.__ModuleLoader__.load({
     /* ----------------------------------------------------------------- apply */
 
     return {
-      inject: ['slots', 'locale', 'sidebarRightTabs', 'sidebarRight'],
+      inject: ['slots', 'locale', 'sidebarRight'],
       apply(ctx) {
         const t = ctx.locale.bind(NS)
         const rtlOf = () => {
@@ -750,17 +727,96 @@ window.__ModuleLoader__.load({
             return false
           }
         }
+        /* Addresses the plugin itself just opened in the preview pane, so the
+         * inventory observer below does not route them a second time. */
+        const routedAt = new Map()
+
+        /* ------------------------------------------------ native panel helpers */
+
+        function openTabIds(sidebar) {
+          return new Set(sidebar.openTabs.getSnapshot().map(tab => tab.tabId))
+        }
+
+        /**
+         * Split the active pane once and remember the new preview pane (plus the
+         * seed page tab the split leaves in it, so the first preview replaces it).
+         */
+        function ensurePreviewPane(key) {
+          const known = getSnapshot().previews[key]
+          if (known !== undefined && known.paneId !== undefined) return known.paneId
+          const sidebar = ctx.sidebarRight
+          const before = openTabIds(sidebar)
+          let paneId
+          try {
+            paneId = sidebar.split()
+          } catch (_error) {
+            paneId = undefined
+          }
+          if (paneId === undefined) return undefined
+          const seeded = sidebar.openTabs.getSnapshot().filter(tab => !before.has(tab.tabId))
+          rememberPreview(key, { paneId, tabId: seeded.length === 1 ? seeded[0].tabId : undefined })
+          return paneId
+        }
+
+        /**
+         * The native workspace-files page opens a file through the host itself.
+         * When the pin is lit, move that freshly opened preview into the split
+         * pane on the right and drop the duplicate from the tree's pane. The
+         * preview tab is replaced in place, so one preview tab is all there is.
+         */
+        function routePreview(key, sourceTab) {
+          const sidebar = ctx.sidebarRight
+          const address = sourceTab.contentId
+          for (let attempt = 0; attempt < 2; attempt += 1) {
+            const known = getSnapshot().previews[key] ?? {}
+            const alive = openTabIds(sidebar)
+            const paneId = known.paneId ?? ensurePreviewPane(key)
+            if (paneId === undefined) return
+            const replaceTab = known.tabId !== undefined && known.tabId !== sourceTab.tabId && alive.has(known.tabId)
+              ? known.tabId
+              : undefined
+            /* `revealIfOpened: false` is what lets the pane take a second tab for
+             * the same file: with the default the host would only reveal the copy
+             * the workspace-files page just opened for itself. */
+            routedAt.set(address, Date.now())
+            try {
+              sidebar.openResource(address, replaceTab === undefined
+                ? { paneId, revealIfOpened: false }
+                : { paneId, replaceTab, revealIfOpened: false })
+            } catch (_error) {
+              /* The remembered pane is gone (the split was closed): forget it and
+               * try once more; a second failure leaves the file with the host. */
+              rememberPreview(key, {})
+              continue
+            }
+            const opened = sidebar.openTabs.getSnapshot().find(tab => !alive.has(tab.tabId) && tab.contentId === address)
+            if (opened === undefined) {
+              rememberPreview(key, { paneId })
+              return
+            }
+            rememberPreview(key, { paneId, tabId: opened.tabId })
+            /* The host's own copy is closed one tick later: closing it inside the
+             * inventory notification makes the sidebar render a tab that is no
+             * longer committed. */
+            setTimeout(() => {
+              try { sidebar.close(sourceTab.tabId) } catch (_error) { /* already closed */ }
+            }, 0)
+            return
+          }
+        }
 
         /* ------------------------------------------------------------ components */
 
-        function IconAction({ title, onClick, children }) {
+        function IconAction({ title, onClick, children, probe }) {
+          const probeProps = probe === undefined ? null : { [probe]: '' }
           return h('button', {
             type: 'button',
             title,
             'aria-label': title,
             style: style.iconButton,
-            onClick,
+            onClick: event => { event.stopPropagation(); onClick() },
             onPointerDown: event => { event.stopPropagation() },
+            ...(probeProps ?? {}),
           }, children)
         }
 
@@ -770,225 +826,60 @@ window.__ModuleLoader__.load({
             title,
             'aria-label': title,
             'aria-pressed': pinned,
-            style: { ...style.pinButton, ...(pinned ? style.pinButtonPinned : null) },
+            'data-files-workbench-pin': '',
+            style: style.actionButton,
             onPointerDown: event => { event.stopPropagation() },
             onClick: event => { event.stopPropagation(); onClick() },
-          }, h(IconPin))
-        }
-
-        /* ------------------------------------------------------- native preview */
-
-        function openTabIds(sidebar) {
-          return new Set(sidebar.openTabs.getSnapshot().map(tab => tab.tabId))
-        }
-
-        /** The tab the native preview opened for this address, if any. */
-        function nativePreviewTab(sidebar, address) {
-          return sidebar.openTabs.getSnapshot().find(tab => tab.contentId === address)
+          }, h(IconPin, { pinned }))
         }
 
         /**
-         * Split the tree's pane once and remember the new preview pane (and the
-         * seed page tab the split puts in it, so the first file can replace it).
+         * The two actions added to the official workspace-files header: the pin
+         * (lit automatically the first time the page opens) and the heart that
+         * opens the support dialog. Every other header control stays native.
          */
-        function ensurePreviewPane(key, treePaneId) {
-          const known = getSnapshot().previews[key]
-          if (known !== undefined && known.paneId !== undefined) return known.paneId
-          if (treePaneId === undefined) return undefined
-          const sidebar = ctx.sidebarRight
-          const before = openTabIds(sidebar)
-          let paneId
-          try {
-            paneId = sidebar.split(treePaneId)
-          } catch (_error) {
-            paneId = undefined
-          }
-          if (paneId === undefined) return undefined
-          const seeded = sidebar.openTabs.getSnapshot().filter(tab => !before.has(tab.tabId))
-          rememberPreview(key, {
-            paneId,
-            tabId: seeded.length === 1 ? seeded[0].tabId : undefined,
-          })
-          return paneId
-        }
-
-        /**
-         * Light the pin and make sure a preview pane exists. Called when the tree
-         * page mounts, so opening the plugin alone fixes the tree to the left and
-         * keeps a pane free on the right.
-         */
-        function pinSession(key, treePaneId) {
-          setPinned(key, true)
-          ensurePreviewPane(key, treePaneId)
-        }
-
-        /**
-         * Open `address` in DeepSeek Harness's own file preview, which supports
-         * markdown, images, PDFs, Office files, highlighting and every other
-         * document type the official preview registry knows.
-         *
-         * The preview tab is reused: a remembered tab is replaced in place, so
-         * the right pane keeps exactly one preview tab while the tree stays put.
-         */
-        function openNativePreview(address, { key, pinned, treePaneId }) {
-          const sidebar = ctx.sidebarRight
-          const known = getSnapshot().previews[key]
-          const openIds = openTabIds(sidebar)
-          const remember = entry => {
-            const opened = nativePreviewTab(sidebar, address)
-            rememberPreview(key, {
-              paneId: entry.paneId,
-              tabId: opened !== undefined ? opened.tabId : entry.tabId,
-            })
-          }
-
-          // 1. The native preview tab opened last time is still there: replace it
-          //    in place, so the file changes but the pane keeps one preview tab.
-          if (known !== undefined && known.tabId !== undefined && openIds.has(known.tabId)) {
-            try {
-              sidebar.openResource(address, { replaceTab: known.tabId })
-              remember({ paneId: known.paneId })
-              return
-            } catch (_error) { /* fall through to a fresh placement */ }
-          }
-
-          // 2. The pinned preview pane is known: put the preview in it, replacing
-          //    the seed page the split left there.
-          if (known !== undefined && known.paneId !== undefined) {
-            const placement = known.tabId !== undefined && openIds.has(known.tabId)
-              ? { paneId: known.paneId, replaceTab: known.tabId }
-              : { paneId: known.paneId }
-            try {
-              sidebar.openResource(address, placement)
-              remember({ paneId: known.paneId })
-              return
-            } catch (_error) {
-              rememberPreview(key, { tabId: known.tabId })
-            }
-          }
-
-          // 3. Pinned without a remembered pane (fresh session): prefer a split,
-          //    which puts the preview beside the tree when the sidebar has room.
-          if (pinned) {
-            try {
-              sidebar.openResource(address, { preferNewPane: true })
-              const opened = nativePreviewTab(sidebar, address)
-              rememberPreview(key, { tabId: opened !== undefined ? opened.tabId : undefined })
-              return
-            } catch (_error) { /* fall through */ }
-          }
-
-          // 4. Default placement: whatever pane the sidebar would use itself.
-          try {
-            sidebar.openResource(address)
-            const opened = nativePreviewTab(sidebar, address)
-            rememberPreview(key, { tabId: opened !== undefined ? opened.tabId : undefined })
-          } catch (_error) { /* no pane could take the preview */ }
-        }
-
-        /* ------------------------------------------------------------ tree page */
-
-        /**
-         * The native workspace tree, filling the page. Clicking a file opens the
-         * official DSH file preview beside the tree instead of the plugin drawing
-         * its own text viewer.
-         */
-        function FilesTreeBody(props) {
-          const { useTabInfo, renderFactorySlot, sessionId, t } = props
-          const info = useTabInfo()
+        function FilesActions(props) {
+          const { sessionId, t: translate } = props
           const state = useWorkbenchState()
-          const [generation, bumpGeneration] = React.useReducer(value => value + 1, 0)
           const key = sessionId ?? CURRENT_KEY
           const pinned = state.pins[key] === true
-          const floating = info.panel !== undefined && info.panel.isFloating === true
-          const treePaneId = info.panel !== undefined ? info.panel.id : undefined
 
-          // 0.4.0 removed the plugin's private preview tab type. An older
-          // layout can still hold one of those tabs; close it so the pane goes
-          // back to native previews instead of a "no viewer" placeholder.
+          /* Opening the tree lights the pin by itself: a fixed tree with the
+           * preview on the right is what this plugin is for, and a pinned
+           * session reopened later gets its preview pane back. A manual unpin
+           * survives until the page is opened in a fresh session. */
           React.useEffect(() => {
-            const sidebar = ctx.sidebarRight
-            for (const tab of sidebar.openTabs.getSnapshot()) {
-              if (tab.kind !== LEGACY_PREVIEW_KIND) continue
-              if (tab.sessionId !== undefined && tab.sessionId !== sessionId) continue
-              try { sidebar.close(tab.tabId) } catch (_error) { /* already gone */ }
-            }
-          }, [sessionId])
-
-          // Opening the tree turns the pin on by itself: a fixed tree with the
-          // preview on its right is what this plugin is for. A manual unpin wins
-          // until the plugin is opened again in a new session. A pinned session
-          // reopened later gets its preview pane back too.
-          React.useEffect(() => {
-            if (floating) return
-            if (pinned) {
-              ensurePreviewPane(key, treePaneId)
-              return
-            }
             if (autoPinned.has(key)) return
             autoPinned.add(key)
-            pinSession(key, treePaneId)
-          }, [floating, pinned, key, treePaneId])
-
-          const onOpen = React.useCallback(address => {
-            openNativePreview(address, { key, pinned, treePaneId })
-          }, [key, pinned, treePaneId])
-
-          return h('div', { style: style.body, dir: rtlOf() ? 'rtl' : 'ltr' },
-            h('div', { style: style.header },
-              h('span', { style: style.headerTitle }, t('type.tree')),
-              h(IconAction, { title: t('support.open'), onClick: () => setSupportOpen(true) }, h(IconHeart)),
-              h(IconAction, { title: t('tree.refresh'), onClick: () => bumpGeneration() }, h(IconRefresh)),
-            ),
-            h('div', {
-              key: generation,
-              style: style.tree,
-              'data-files-navigator-row': '',
-            }, renderFactorySlot('sidebar.files.navigator', { useTabInfo, page: true, onOpen })),
-          )
-        }
-
-        /** The tree chip: pin toggle (lit by default) and the type label. */
-        function FilesTreeTitle(props) {
-          const { useTabInfo, t } = props
-          const info = useTabInfo()
-          const state = useWorkbenchState()
-          const mounted = React.useSyncExternalStore(
-            React.useCallback(listener => ctx.sidebarRight.mounted.subscribe(listener), []),
-            () => ctx.sidebarRight.mounted.getSnapshot(),
-            () => ctx.sidebarRight.mounted.getSnapshot(),
-          )
-          const key = mounted ?? CURRENT_KEY
-          const pinned = state.pins[key] === true
-          const floating = info.panel !== undefined && info.panel.isFloating === true
+            if (getSnapshot().pins[key] !== true) setPinned(key, true)
+            ensurePreviewPane(key)
+          }, [key])
 
           const toggle = () => {
             if (pinned) {
               setPinned(key, false)
               return
             }
-            pinSession(key, info.panel !== undefined ? info.panel.id : undefined)
+            setPinned(key, true)
+            ensurePreviewPane(key)
           }
 
-          return h(React.Fragment, null,
-            floating ? null : h(PinButton, {
+          return h('span', { style: style.actions, 'data-files-workbench-actions': '' },
+            h(PinButton, {
               pinned,
-              title: pinned ? t('tree.unpin') : t('tree.pin'),
+              title: pinned ? translate('tree.unpin') : translate('tree.pin'),
               onClick: toggle,
             }),
-            // A live label, not the title captured when the tab opened: the
-            // chip follows a language switch without reopening the tab.
-            h('span', { style: { overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', paddingRight: 30 } }, t('type.tree')),
+            h(IconAction, {
+              title: translate('support.open'),
+              probe: 'data-files-workbench-support',
+              onClick: () => setSupportOpen(true),
+            }, h(IconHeart)),
           )
         }
 
         /* -------------------------------------------------------- support dialog */
 
-        /**
-         * Community/support dialog: the QQ group card, the author's donation QR
-         * codes, and the project's version and source repositories, rendered into
-         * the shell overlay layer. Nothing is fetched until the dialog opens.
-         */
         function SupportOverlay(props) {
           const t = props.t
           const state = useWorkbenchState()
@@ -1024,7 +915,7 @@ window.__ModuleLoader__.load({
           const qrLink = (id, href, label) => h('button', {
             type: 'button',
             title: t('support.enlarge'),
-            'aria-label': `${label} — ${t('support.enlarge')}`,
+            'aria-label': label + ' — ' + t('support.enlarge'),
             style: style.qrLink,
             onClick: event => { event.stopPropagation(); setZoom({ src: href, label }) },
           }, h('img', {
@@ -1049,14 +940,14 @@ window.__ModuleLoader__.load({
                 style: { ...style.tab, ...(item.id === active.id ? style.tabActive : null) },
                 'aria-pressed': item.id === active.id,
                 onClick: event => { event.stopPropagation(); setChannel(item.id) },
-              }, t(`support.channel.${item.id}`)))),
+              }, t('support.channel.' + item.id)))),
               h('p', { style: style.noteText }, t('support.hint')),
             ),
             broken[active.id] === true
               ? h('a', {
                 href: active.image, target: '_blank', rel: 'noreferrer', style: style.imageFallback,
               }, t('support.imageFailed'))
-              : qrLink(active.id, active.image, t(`support.channel.${active.id}`)),
+              : qrLink(active.id, active.image, t('support.channel.' + active.id)),
           )
 
           const repoLink = (href, label) => h('a', {
@@ -1067,7 +958,7 @@ window.__ModuleLoader__.load({
             h('div', { style: style.sectionTitle }, t('support.project')),
             h('div', { style: style.projectRow },
               h('span', { style: style.projectLabel }, t('support.version')),
-              h('span', { style: style.projectValue }, `v${PLUGIN_VERSION}`),
+              h('span', { style: style.projectValue }, 'v' + PLUGIN_VERSION),
             ),
             h('div', { style: style.projectRow },
               h('span', { style: style.projectLabel }, t('support.repo')),
@@ -1084,7 +975,7 @@ window.__ModuleLoader__.load({
             dir: rtlOf() ? 'rtl' : 'ltr',
             role: 'dialog',
             'aria-modal': 'true',
-            'aria-label': `${zoom.label} — ${t('support.enlarge')}`,
+            'aria-label': zoom.label + ' — ' + t('support.enlarge'),
             'data-files-workbench-zoom': '',
             onClick: () => setZoom(null),
           },
@@ -1106,7 +997,7 @@ window.__ModuleLoader__.load({
           const dialog = h('div', {
             style: style.modalOverlay,
             dir: rtlOf() ? 'rtl' : 'ltr',
-            'data-files-workbench-support': '',
+            'data-files-workbench-support-dialog': '',
             onClick: () => setSupportOpen(false),
           }, h('div', {
             role: 'dialog',
@@ -1134,6 +1025,8 @@ window.__ModuleLoader__.load({
 
           return h(React.Fragment, null, dialog, zoomLayer)
         }
+
+        /* ------------------------------------------------------------ registration */
 
         // The DSH locale service owns the active interface language. Locales the
         // client does not ship (everything but zh/en/ja/es/fr/de/ru/pt) are added
@@ -1165,29 +1058,81 @@ window.__ModuleLoader__.load({
           }
         }, 'files-workbench: locales')
 
-        ctx.effect(() => ctx.sidebarRightTabs.register({
-          id: TREE_ID,
-          kind: TREE_KIND,
-          priority: 'extension',
-          title: () => t('type.tree'),
-          guide: [{
-            id: 'workspace-tree',
-            order: 910,
-            title: () => t('guide.tree.title'),
-            description: () => t('guide.tree.description'),
-            icon: GuideTreeIcon,
-          }],
-        }), 'files-workbench: tree type')
+        // Watch every tab the sidebar commits. The observer has two jobs: close
+        // the plugin's own retired tab kinds from older layouts, and move a
+        // native preview that the pinned workspace-files page opened into the
+        // split pane on the right (the official page itself cannot be hooked).
+        ctx.effect(() => {
+          const sidebar = ctx.sidebarRight
+          const seen = new Set()
+          let busy = false
+          let dirty = false
 
-        ctx.effect(() => ctx.slots.inject('sidebar.right.pane.tab', () => ctx.slots.register(
-          { name: 'sidebar.right.pane.tab', key: TREE_ID, locale: NS },
-          FilesTreeBody,
-        )), 'files-workbench: tree body')
+          const reconcile = () => {
+            if (busy) {
+              dirty = true
+              return
+            }
+            busy = true
+            try {
+              const tabs = sidebar.openTabs.getSnapshot()
+              const fresh = tabs.filter(tab => !seen.has(tab.tabId))
+              for (const tab of fresh) {
+                if (tab.kind !== TREE_KIND && tab.kind !== LEGACY_PREVIEW_KIND) continue
+                seen.add(tab.tabId)
+                try { sidebar.close(tab.tabId) } catch (_error) { /* already gone */ }
+              }
+              for (const tab of fresh) {
+                if (seen.has(tab.tabId)) continue
+                seen.add(tab.tabId)
+                if (typeof tab.contentId !== 'string' || !tab.contentId.startsWith('dsh-resource://file/')) continue
+                const key = tab.sessionId ?? CURRENT_KEY
+                if (getSnapshot().pins[key] !== true) continue
+                const routedAt_ = routedAt.get(tab.contentId)
+                if (routedAt_ !== undefined && Date.now() - routedAt_ < 3000) continue
+                /* Route out of the notification: opening and closing tabs inside
+                 * the commit that produced them crashes the sidebar render. */
+                setTimeout(() => {
+                  try { routePreview(key, tab) } catch (_error) { /* leave native placement */ }
+                }, 0)
+              }
+              const alive = new Set(tabs.map(tab => tab.tabId))
+              for (const tabId of seen) if (!alive.has(tabId)) seen.delete(tabId)
+            } finally {
+              busy = false
+              if (dirty) {
+                dirty = false
+                queueMicrotask(reconcile)
+              }
+            }
+          }
 
-        ctx.effect(() => ctx.slots.inject('sidebar.right.pane.tab.title', () => ctx.slots.register(
-          { name: 'sidebar.right.pane.tab.title', key: TREE_ID, locale: NS },
-          FilesTreeTitle,
-        )), 'files-workbench: tree title')
+          const off = sidebar.openTabs.subscribe(reconcile)
+          reconcile()
+          return () => { off() }
+        }, 'files-workbench: native preview router')
+
+        /* Hover and keyboard-focus feedback for the two header buttons. The
+         * host draws its own controls from module CSS we cannot import, so the
+         * plugin contributes one scoped rule set and removes it on dispose. */
+        ctx.effect(() => {
+          const sheet = document.createElement('style')
+          sheet.setAttribute('data-files-workbench-style', '')
+          sheet.textContent = [
+            '[data-files-workbench-actions] button:hover { background: var(--dsw-alias-interactive-bg-hover, rgba(127,127,127,0.12)); }',
+            '[data-files-workbench-actions] button:focus-visible { outline: 2px solid var(--dsw-alias-state-business-primary, #4d6bfe); outline-offset: -2px; }',
+          ].join('\n')
+          document.head.appendChild(sheet)
+          return () => { sheet.remove() }
+        }, 'files-workbench: header action styles')
+
+        // The plugin adds exactly two actions to the official workspace-files
+        // page header; the native page keeps its path, refresh, search and any
+        // other action other plugins contribute.
+        ctx.effect(() => ctx.slots.inject('sidebar.right.tab.files.actions', () => ctx.slots.register(
+          { name: 'sidebar.right.tab.files.actions', id: 'dsh-files-workbench/actions', order: -10, locale: NS },
+          FilesActions,
+        )), 'files-workbench: files actions')
 
         ctx.effect(() => ctx.slots.inject('shell.overlay', () => ctx.slots.register(
           { name: 'shell.overlay', id: 'dsh-files-workbench/support', order: 40, locale: NS },

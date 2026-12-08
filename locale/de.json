@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Workbench für Arbeitsbereichsdateien",
-    "description": "Heftet einen Dateibaum des Arbeitsbereichs an einen Tab in der rechten Seitenleiste an und zeigt Dateien in einem eigenen Tab in der Vorschau an: Ein Klick auf eine Datei aktualisiert die Vorschau an Ort und Stelle, sodass der Tab des Baums nie ersetzt wird. Beim Anheften wird die Seitenleiste geteilt und die Vorschau neben dem Baum geöffnet. Schreibgeschützt, 19 Oberflächensprachen. Diskussions-QQ-Gruppe: 391528810 (Feedback und Fragen willkommen).",
+    "description": "Ergänzt in der Kopfzeile der nativen „Dateien“-Seite von DeepSeek Harness eine Anheft-Schaltfläche und „Info & Unterstützung“: Beim Öffnen wird der Dateibaum angeheftet und die rechte Seitenleiste geteilt, ein Klick auf eine Datei rendert sie in der nativen Vorschau von DSH, und der nächste Klick ersetzt den Inhalt an Ort und Stelle. Kein Ersetzen der nativen Seite, schreibgeschützt, 19 Oberflächensprachen. Diskussions-QQ-Gruppe: 391528810.",
     "detail": "docs/DETAIL.de.md"
   }
 }
