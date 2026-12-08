@@ -11,6 +11,7 @@
 - **開啟即固定**：樹分頁出現時自動點亮圖釘並分欄（樹在左、預覽在右），圖釘狀態依工作階段記憶。
 - **原生預覽**：Markdown 渲染、程式碼語法高亮、圖片 / PDF / Office 預覽全部用宿主原生能力；外掛不讀取檔案、不轉換內容。
 - **原位替換**：每欄只保留一個預覽分頁，換檔案時替換內容，樹不動、分頁不堆疊。
+- **一鍵定位**：固定狀態下預覽標題列有瞄準器按鈕，點擊後固定樹展開到該檔案、捲動到可見並高亮整列；收合的資料夾會逐級展開，取消固定後按鈕消失。
 - **關於與支援**：♥ 開啟對話框，頂部說明當前外掛，含 QQ 群、支付寶 / 微信收款碼、外掛版本與 GitHub / Gitee 儲存庫；底部 **外掛詳情 ›** 直達 DSH 外掛管理頁，可啟用/停用或設定；二維碼在 DSH 內放大，不跳瀏覽器。
 - **19 種介面語言**：跟隨 DSH 語言切換，含阿拉伯語 RTL；無建置、無額外相依。
 
@@ -20,7 +21,8 @@
 2. 圖釘自動點亮、右側欄分成兩欄（右欄若已兩欄或空間不足，依宿主規則放置）。
 3. 點樹裡的檔案 → 以 DSH 原生預覽開啟。
 4. 再點另一個檔案 → 預覽在原分頁內替換，樹保持固定。
-5. 點圖釘取消固定，交還原生行為；想恢復再點一次。♥ 開啟「關於與支援」。
+5. 固定狀態下點預覽標題列的瞄準器按鈕，固定樹會展開到該檔案並高亮整列（收合的資料夾逐級展開）。
+6. 點圖釘取消固定，交還原生行為；想恢復再點一次。♥ 開啟「關於與支援」。
 
 ## 安全與隱私
 
@@ -39,4 +41,4 @@ QQ 群：**391528810**，掃碼加入。
 
 [![LaravelAdmin QQ 群二維碼](https://cdn.jsdelivr.net/gh/laraveladmin-cn/dsh-stay-awake@main/docs/images/qq-group.png)](https://cdn.jsdelivr.net/gh/laraveladmin-cn/dsh-stay-awake@main/docs/images/qq-group.png)
 
-版本 0.6.2 · [GitHub](https://github.com/laraveladmin-cn/dsh-files-workbench) · [Gitee](https://gitee.com/zsping1989/dsh-files-workbench)。README 的「支持專案」一節有作者收款碼；檔案頁標題列的 ♥ 在 DSH 內開啟同一個對話框，二維碼可在應用程式內放大；對話框底部的「外掛詳情 ›」會跳到 DSH 外掛管理裡本外掛的頁面，方便隨時啟用/停用或設定。
+版本 0.7.0 · [GitHub](https://github.com/laraveladmin-cn/dsh-files-workbench) · [Gitee](https://gitee.com/zsping1989/dsh-files-workbench)。README 的「支持專案」一節有作者收款碼；檔案頁標題列的 ♥ 在 DSH 內開啟同一個對話框，二維碼可在應用程式內放大；對話框底部的「外掛詳情 ›」會跳到 DSH 外掛管理裡本外掛的頁面，方便隨時啟用/停用或設定。

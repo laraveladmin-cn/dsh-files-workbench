@@ -30,6 +30,7 @@
     "support.version": "Version",
     "support.repo": "Quellcode",
     "support.details": "Plugin-Details",
-    "support.openOriginal": "Original öffnen"
+    "support.openOriginal": "Original öffnen",
+    "preview.locate": "Im Dateibaum anzeigen"
   }
 }

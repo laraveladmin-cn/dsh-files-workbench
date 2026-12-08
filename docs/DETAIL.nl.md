@@ -11,6 +11,7 @@
 - **Vastgezet bij openen**: wanneer het tabblad van de boom verschijnt, licht de pin op en splitst de zijbalk (boom links, voorbeeld rechts); de pin-status wordt per sessie onthouden.
 - **Native voorbeeld**: Markdown-weergave, syntaxiskleuring, afbeeldingen / pdf / Office gebruiken allemaal de eigen voorbeeldtypen van de host; de plug-in leest of converteert nooit bestandsinhoud.
 - **Ter plekke vervangen**: elk paneel houdt één voorbeeldtabblad, dus van bestand wisselen vervangt de inhoud zonder tabbladen op te stapelen of de boom te verplaatsen.
+- **In één klik zichtbaar**: in vastgezette toestand heeft de titelbalk van het voorbeeld een knop met een dradenkruis; een klik daarop klapt de vastgezette boom tot dat bestand uit, scrolt het in beeld en markeert de hele rij. Ingeklapte mappen openen niveau voor niveau, en bij het losmaken verdwijnt de knop.
 - **Over en ondersteuning**: ♥ opent een dialoogvenster dat aangeeft bij welke plug-in het hoort, met de QQ-groep, de donatie-QR-codes voor Alipay / WeChat Pay, de plug-inversie en de repositories op GitHub / Gitee; **Plug-in details ›** onderaan opent de pagina van deze plug-in in het paneel **Plugins** van DSH om hem in te schakelen, uit te schakelen of te configureren; QR-codes worden binnen DSH vergroot in plaats van een browser te openen.
 - **19 interfacetalen**, volgend op de DSH-taal, inclusief Arabisch van rechts naar links; geen buildstap, geen extra afhankelijkheden.
 
@@ -20,7 +21,8 @@
 2. De pin licht automatisch op en de rechterzijbalk splitst in twee panelen (als er al twee panelen zijn of er is geen ruimte, gelden de plaatsingsregels van de host).
 3. Klik op een bestand in de boom → het opent in het native voorbeeld van DSH.
 4. Klik op een ander bestand → het voorbeeld wordt ter plekke vervangen en de boom blijft vastgezet.
-5. Klik op de pin om los te maken en het gedrag van de host terug te krijgen; klik nogmaals om weer vast te zetten. ♥ opent ‘Over en ondersteuning’.
+5. Klik in vastgezette toestand op de knop met het dradenkruis in de titelbalk van het voorbeeld om de vastgezette boom tot dat bestand uit te klappen en de hele rij te markeren (ingeklapte mappen openen niveau voor niveau).
+6. Klik op de pin om los te maken en het gedrag van de host terug te krijgen; klik nogmaals om weer vast te zetten. ♥ opent ‘Over en ondersteuning’.
 
 ## Beveiliging en privacy
 
@@ -39,4 +41,4 @@ QQ-groep: **391528810** — scan om mee te doen.
 
 [![QR-code van de LaravelAdmin QQ-groep](https://cdn.jsdelivr.net/gh/laraveladmin-cn/dsh-stay-awake@main/docs/images/qq-group.png)](https://cdn.jsdelivr.net/gh/laraveladmin-cn/dsh-stay-awake@main/docs/images/qq-group.png)
 
-Versie 0.6.2 · [GitHub](https://github.com/laraveladmin-cn/dsh-files-workbench) · [Gitee](https://gitee.com/zsping1989/dsh-files-workbench). De sectie ‘Steun het project’ van de README bevat de donatiecodes van de auteur; ♥ in de bestandstitelbalk opent hetzelfde dialoogvenster binnen DSH, waar QR-codes ter plekke vergroot kunnen worden. De knop **Plug-in details ›** in het dialoogvenster springt naar de pagina van deze plug-in in het paneel **Plugins** van DSH, waar je hem kunt inschakelen, uitschakelen of configureren.
+Versie 0.7.0 · [GitHub](https://github.com/laraveladmin-cn/dsh-files-workbench) · [Gitee](https://gitee.com/zsping1989/dsh-files-workbench). De sectie ‘Steun het project’ van de README bevat de donatiecodes van de auteur; ♥ in de bestandstitelbalk opent hetzelfde dialoogvenster binnen DSH, waar QR-codes ter plekke vergroot kunnen worden. De knop **Plug-in details ›** in het dialoogvenster springt naar de pagina van deze plug-in in het paneel **Plugins** van DSH, waar je hem kunt inschakelen, uitschakelen of configureren.

@@ -30,6 +30,7 @@
     "support.version": "เวอร์ชัน",
     "support.repo": "ซอร์สโค้ด",
     "support.details": "รายละเอียดปลั๊กอิน",
-    "support.openOriginal": "เปิดต้นฉบับ"
+    "support.openOriginal": "เปิดต้นฉบับ",
+    "preview.locate": "แสดงในแผนผังไฟล์"
   }
 }

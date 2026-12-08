@@ -60,3 +60,22 @@ test('the support dialog shows the version and both repositories, and enlarges Q
   assert.ok(client.includes("data-files-workbench-zoom"), 'in-app enlarged QR overlay is missing')
   assert.ok(!/h\('a', \{\s*href, target: '_blank'[\s\S]{0,120}style\.qrLink/.test(client), 'QR codes must not link away')
 })
+
+test('the preview header gains a reveal control, but only while the tree is pinned', () => {
+  assert.ok(client.includes("ctx.slots.inject('sidebar.right.tab.document.actions'"), 'document actions slot is not used')
+  assert.match(client, /id: 'dsh-files-workbench\/locate'/)
+  // Hidden without a fixed tree to reveal into.
+  assert.match(client, /if \(state\.pins\[key\] !== true\) return null/)
+  assert.match(client, /data-files-workbench-locate/)
+  // A crosshair drawn like the heart, not a host sprite symbol.
+  assert.match(client, /function IconLocate/)
+  assert.match(client, /circle', \{ cx: 8, cy: 8, r: 4\.2 \}/)
+  // Locating presses the host's own folder toggles and marks the matched row.
+  assert.match(client, /querySelectorAll\('\[data-files-page\]'\)/)
+  assert.match(client, /querySelector\('button\[aria-expanded\]'\)/)
+  assert.match(client, /toggle\.click\(\)/)
+  assert.match(client, /setAttribute\('data-files-workbench-located', ''\)/)
+  assert.match(client, /scrollIntoView\(\{ block: 'nearest'/)
+  // The located row borrows the host's own "current" fill.
+  assert.match(client, /li\[data-files-workbench-located\] > div \{ background: var\(--dsw-alias-interactive-bg-active/)
+})

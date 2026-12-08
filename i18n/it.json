@@ -30,6 +30,7 @@
     "support.version": "Versione",
     "support.repo": "Codice sorgente",
     "support.details": "Dettagli del plugin",
-    "support.openOriginal": "Apri originale"
+    "support.openOriginal": "Apri originale",
+    "preview.locate": "Mostra nell’albero dei file"
   }
 }

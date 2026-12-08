@@ -30,6 +30,7 @@
     "support.version": "Sürüm",
     "support.repo": "Kaynak kodu",
     "support.details": "Eklenti ayrıntıları",
-    "support.openOriginal": "Orijinali aç"
+    "support.openOriginal": "Orijinali aç",
+    "preview.locate": "Dosya ağacında göster"
   }
 }

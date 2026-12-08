@@ -31,6 +31,7 @@
     "support.version": "الإصدار",
     "support.repo": "الكود المصدري",
     "support.details": "تفاصيل الإضافة",
-    "support.openOriginal": "فتح الأصل"
+    "support.openOriginal": "فتح الأصل",
+    "preview.locate": "إظهار في شجرة الملفات"
   }
 }

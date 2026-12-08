@@ -5,7 +5,7 @@
 <!--LANG_SWITCH-->
 [简体中文](../../README.md) · [繁體中文](zh-Hant.md) · [English](en.md) · [العربية](ar.md) · [Deutsch](de.md) · [Español](es.md) · [Français](fr.md) · [हिन्दी](hi.md) · [Bahasa Indonesia](id.md) · [Italiano](it.md) · [日本語](ja.md) · [한국어](ko.md) · [Nederlands](nl.md) · [Polski](pl.md) · **Português** · [Русский](ru.md) · [ไทย](th.md) · [Türkçe](tr.md) · [Tiếng Việt](vi.md)
 
-`dsh-files-workbench` · v0.6.2 · DSH `>= 0.2.2-rc.5` · MIT
+`dsh-files-workbench` · v0.7.0 · DSH `>= 0.2.2-rc.5` · MIT
 
 ## O que ele resolve
 
@@ -17,6 +17,7 @@ Este plugin cobre essa lacuna sem substituir nada:
 - **Fixada ao abrir**: assim que a aba da árvore aparece, a fixação acende e a barra lateral direita se divide em dois painéis: árvore à esquerda, visualização à direita. O estado da fixação é lembrado por sessão.
 - **Visualização nativa**: o conteúdo dos arquivos é renderizado pelos tipos de visualização nativos do DSH (Markdown, realce de sintaxe, imagens, PDF, Office…). O plugin não lê nenhum arquivo, não converte conteúdo e não pede permissão de escrita.
 - **Substituição no mesmo lugar**: cada painel mantém exatamente uma aba de visualização; clicar em outro arquivo troca o conteúdo dela, sem acumular abas e sem mover a árvore.
+- **Revelar com um clique**: enquanto a árvore está fixada, o cabeçalho da visualização ganha um botão de mira. Um clique expande a árvore fixada até esse arquivo, rola até ele ficar visível e realça a linha inteira. As pastas recolhidas abrem nível por nível, o realce acompanha quando outro arquivo é aberto na visualização, e desafixar oculta o botão.
 - **Sobre & apoio**: ♥ abre um diálogo integrado que indica a qual plugin pertence («Bancada de Arquivos do Espaço de Trabalho»), com o grupo QQ **391528810**, os QR codes de doação do autor, a versão do plugin e os repositórios GitHub / Gitee; **Detalhes do plugin ›** na parte inferior abre a página deste plugin no gerenciamento de plugins do DSH, onde ele pode ser ativado, desativado ou configurado; clicar em um QR code o amplia dentro do DSH em vez de abrir o navegador.
 - **19 idiomas de interface**, sem etapa de build, sem dependências extras: JavaScript puro.
 
@@ -50,8 +51,9 @@ Desinstalar: remova o plugin da lista **Plugins**, ou `plugin_manager` `remove_b
 2. A árvore abre, a fixação acende automaticamente e a barra lateral direita se divide em dois painéis (se já houver dois painéis ou não houver espaço, valem as regras de posicionamento do host e a fixação continua ativa).
 3. Clique em um arquivo da árvore → a visualização nativa abre no outro painel.
 4. Clique em outro arquivo → o conteúdo da visualização é substituído no mesmo lugar; a árvore continua fixada.
-5. Quer voltar ao comportamento do host? Clique na fixação para desafixar; clique de novo para fixar.
-6. Dúvidas, doações ou QR codes: clique em ♥ no cabeçalho.
+5. Enquanto a árvore está fixada, o cabeçalho da visualização mostra um botão de mira: clique nele para expandir a árvore até o arquivo em visualização, rolar até ele ficar visível e realçar a linha inteira (as pastas recolhidas abrem nível por nível).
+6. Quer voltar ao comportamento do host? Clique na fixação para desafixar; clique de novo para fixar.
+7. Dúvidas, doações ou QR codes: clique em ♥ no cabeçalho.
 
 ## Relação com a página «Arquivos» nativa
 

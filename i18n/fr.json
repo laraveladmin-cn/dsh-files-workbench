@@ -30,6 +30,7 @@
     "support.version": "Version",
     "support.repo": "Code source",
     "support.details": "Détails de l'extension",
-    "support.openOriginal": "Ouvrir l'original"
+    "support.openOriginal": "Ouvrir l'original",
+    "preview.locate": "Afficher dans l’arborescence"
   }
 }

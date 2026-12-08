@@ -30,6 +30,7 @@
     "support.version": "Phiên bản",
     "support.repo": "Mã nguồn",
     "support.details": "Chi tiết plugin",
-    "support.openOriginal": "Mở ảnh gốc"
+    "support.openOriginal": "Mở ảnh gốc",
+    "preview.locate": "Hiển thị trong cây tệp"
   }
 }

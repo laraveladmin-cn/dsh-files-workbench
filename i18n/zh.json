@@ -30,6 +30,7 @@
     "support.version": "版本",
     "support.repo": "开源仓库",
     "support.details": "插件详情",
-    "support.openOriginal": "打开原图"
+    "support.openOriginal": "打开原图",
+    "preview.locate": "在文件树中定位"
   }
 }

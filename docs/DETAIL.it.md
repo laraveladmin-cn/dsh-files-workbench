@@ -11,6 +11,7 @@
 - **Fissato all'apertura**: quando compare la scheda dell'albero la puntina si illumina e la barra laterale si divide (albero a sinistra, anteprima a destra); lo stato della puntina viene ricordato per sessione.
 - **Anteprima nativa**: rendering Markdown, evidenziazione della sintassi, immagini / PDF / Office usano tutti i tipi di anteprima dell'host; il plugin non legge né converte mai il contenuto dei file.
 - **Sostituzione sul posto**: ogni riquadro mantiene una sola scheda di anteprima, quindi cambiare file sostituisce il contenuto senza accumulare schede né spostare l'albero.
+- **Mostra nell'albero con un clic**: quando è fissato, la barra del titolo dell'anteprima offre un pulsante mirino; facendoci clic, l'albero fissato si espande fino a quel file, scorre in vista ed evidenzia l'intera riga. Le cartelle chiuse si aprono livello per livello e, rimuovendo il fissaggio, il pulsante scompare.
 - **Informazioni e supporto**: ♥ apre una finestra che indica a quale plugin appartiene, con il gruppo QQ, i codici QR per le donazioni Alipay / WeChat Pay, la versione del plugin e i repository GitHub / Gitee; **Dettagli del plugin ›** in fondo apre la pagina di questo plugin nel pannello **Plugins** di DSH per abilitarlo, disabilitarlo o configurarlo; i codici QR si ingrandiscono dentro DSH invece di aprire il browser.
 - **19 lingue dell'interfaccia**, in base alla lingua di DSH, incluso l'arabo da destra a sinistra; nessun passaggio di build, nessuna dipendenza aggiuntiva.
 
@@ -20,7 +21,8 @@
 2. La puntina si illumina automaticamente e la barra laterale destra si divide in due riquadri (se esistono già due riquadri o lo spazio non basta valgono le regole di posizionamento dell'host).
 3. Fai clic su un file nell'albero → si apre nell'anteprima nativa di DSH.
 4. Fai clic su un altro file → l'anteprima viene sostituita sul posto e l'albero resta fissato.
-5. Fai clic sulla puntina per rimuovere il fissaggio e riavere il comportamento dell'host; fallo di nuovo per fissare di nuovo. ♥ apre «Informazioni e supporto».
+5. Quando è fissato, fai clic sul pulsante mirino nella barra del titolo dell'anteprima per espandere l'albero fissato fino a quel file ed evidenziare l'intera riga (le cartelle chiuse si aprono livello per livello).
+6. Fai clic sulla puntina per rimuovere il fissaggio e riavere il comportamento dell'host; fallo di nuovo per fissare di nuovo. ♥ apre «Informazioni e supporto».
 
 ## Sicurezza e privacy
 
@@ -39,4 +41,4 @@ Gruppo QQ: **391528810** — scansiona per entrare.
 
 [![Codice QR del gruppo QQ LaravelAdmin](https://cdn.jsdelivr.net/gh/laraveladmin-cn/dsh-stay-awake@main/docs/images/qq-group.png)](https://cdn.jsdelivr.net/gh/laraveladmin-cn/dsh-stay-awake@main/docs/images/qq-group.png)
 
-Versione 0.6.2 · [GitHub](https://github.com/laraveladmin-cn/dsh-files-workbench) · [Gitee](https://gitee.com/zsping1989/dsh-files-workbench). La sezione «Sostieni il progetto» del README contiene i codici per le donazioni dell'autore; ♥ nella barra del titolo dei file apre la stessa finestra dentro DSH, dove i codici QR si possono ingrandire sul posto. Il pulsante **Dettagli del plugin ›** nella finestra porta alla pagina di questo plugin nel pannello **Plugins** di DSH, dove puoi abilitarlo, disabilitarlo o configurarlo.
+Versione 0.7.0 · [GitHub](https://github.com/laraveladmin-cn/dsh-files-workbench) · [Gitee](https://gitee.com/zsping1989/dsh-files-workbench). La sezione «Sostieni il progetto» del README contiene i codici per le donazioni dell'autore; ♥ nella barra del titolo dei file apre la stessa finestra dentro DSH, dove i codici QR si possono ingrandire sul posto. Il pulsante **Dettagli del plugin ›** nella finestra porta alla pagina di questo plugin nel pannello **Plugins** di DSH, dove puoi abilitarlo, disabilitarlo o configurarlo.

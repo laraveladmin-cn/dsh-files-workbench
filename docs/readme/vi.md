@@ -5,7 +5,7 @@
 <!--LANG_SWITCH-->
 [简体中文](../../README.md) · [繁體中文](zh-Hant.md) · [English](en.md) · [العربية](ar.md) · [Deutsch](de.md) · [Español](es.md) · [Français](fr.md) · [हिन्दी](hi.md) · [Bahasa Indonesia](id.md) · [Italiano](it.md) · [日本語](ja.md) · [한국어](ko.md) · [Nederlands](nl.md) · [Polski](pl.md) · [Português](pt.md) · [Русский](ru.md) · [ไทย](th.md) · [Türkçe](tr.md) · **Tiếng Việt**
 
-`dsh-files-workbench` · v0.6.2 · DSH `>= 0.2.2-rc.5` · MIT
+`dsh-files-workbench` · v0.7.0 · DSH `>= 0.2.2-rc.5` · MIT
 
 ## Vấn đề được giải quyết
 
@@ -17,6 +17,7 @@ Plugin này lấp khoảng trống đó mà không thay thế bất cứ thứ g
 - **Ghim khi mở**: ngay khi tab cây xuất hiện, ghim sáng lên và thanh bên phải chia thành hai khung — cây bên trái, bản xem trước bên phải. Trạng thái ghim được ghi nhớ theo phiên.
 - **Bản xem trước gốc**: nội dung tệp được hiển thị bởi chính các kiểu xem trước của DSH (Markdown, tô sáng cú pháp, hình ảnh, PDF, Office…). Plugin không đọc tệp, không chuyển đổi nội dung và không xin quyền ghi.
 - **Thay thế tại chỗ**: mỗi khung giữ đúng một tab xem trước; nhấp tệp khác sẽ hoán đổi nội dung, nên không có tab chồng chất và cây đứng yên.
+- **Hiển thị bằng một cú nhấp**: khi cây được ghim, thanh tiêu đề của bản xem trước có thêm nút tâm ngắm. Một cú nhấp mở rộng cây đã ghim đến tệp đó, cuộn đến vị trí nhìn thấy và tô sáng toàn bộ hàng. Các thư mục đã thu gọn mở dần từng cấp, phần tô sáng di chuyển theo khi xem trước tệp khác, và bỏ ghim sẽ ẩn nút.
 - **Giới thiệu & ủng hộ**: ♥ mở hộp thoại tích hợp cho biết hộp thoại này thuộc plugin nào, kèm nhóm QQ **391528810**, mã QR quyên góp của tác giả, phiên bản plugin và kho GitHub / Gitee; **Chi tiết plugin ›** ở cuối mở trang của plugin này trong mục **Plugins** của DSH để bật, tắt hoặc cấu hình, và nhấp vào mã QR sẽ phóng to ngay trong DSH thay vì mở trình duyệt.
 - **19 ngôn ngữ giao diện**, không có bước build, không phụ thuộc thêm — JavaScript thuần.
 
@@ -50,8 +51,9 @@ Gỡ cài đặt: xóa plugin khỏi danh sách **Plugins**, hoặc dùng `plugi
 2. Cây mở ra, ghim tự sáng và thanh bên phải chia thành hai khung (nếu đã có hai khung hoặc không đủ chỗ, quy tắc bố trí của host được áp dụng và ghim vẫn bật).
 3. Nhấp một tệp trong cây → bản xem trước gốc của DSH mở ở khung còn lại.
 4. Nhấp tệp khác → nội dung xem trước được thay tại chỗ; cây vẫn ghim.
-5. Muốn trả hành vi cho host? Nhấp ghim để bỏ ghim; nhấp lần nữa để ghim lại.
-6. Phản hồi, quyên góp hoặc mã QR: nhấp ♥ trên thanh tiêu đề.
+5. Khi cây được ghim, thanh tiêu đề của bản xem trước hiển thị nút tâm ngắm: nhấp vào đó để mở rộng cây đến tệp đang xem trước, cuộn đến vị trí nhìn thấy và tô sáng toàn bộ hàng (các thư mục đã thu gọn mở dần từng cấp).
+6. Muốn trả hành vi cho host? Nhấp ghim để bỏ ghim; nhấp lần nữa để ghim lại.
+7. Phản hồi, quyên góp hoặc mã QR: nhấp ♥ trên thanh tiêu đề.
 
 ## Quan hệ với trang “Tệp” gốc
 

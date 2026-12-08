@@ -5,7 +5,7 @@
 <!--LANG_SWITCH-->
 [简体中文](../../README.md) · [繁體中文](zh-Hant.md) · [English](en.md) · [العربية](ar.md) · [Deutsch](de.md) · [Español](es.md) · [Français](fr.md) · [हिन्दी](hi.md) · [Bahasa Indonesia](id.md) · **Italiano** · [日本語](ja.md) · [한국어](ko.md) · [Nederlands](nl.md) · [Polski](pl.md) · [Português](pt.md) · [Русский](ru.md) · [ไทย](th.md) · [Türkçe](tr.md) · [Tiếng Việt](vi.md)
 
-`dsh-files-workbench` · v0.6.2 · DSH `>= 0.2.2-rc.5` · MIT
+`dsh-files-workbench` · v0.7.0 · DSH `>= 0.2.2-rc.5` · MIT
 
 ## Quale problema risolve
 
@@ -17,6 +17,7 @@ Questo plugin colma questa lacuna senza sostituire nulla:
 - **Fissato all'apertura**: appena compare la scheda dell'albero la puntina si illumina e la barra laterale destra si divide in due riquadri — l'albero a sinistra, l'anteprima a destra. Lo stato della puntina viene ricordato per sessione.
 - **Anteprima nativa**: il contenuto dei file è reso dai tipi di anteprima di DSH stesso (Markdown, evidenziazione della sintassi, immagini, PDF, Office…). Il plugin non legge mai un file, non converte contenuti e non chiede permessi di scrittura.
 - **Sostituzione sul posto**: ogni riquadro mantiene esattamente una scheda di anteprima; facendo clic su un altro file se ne sostituisce il contenuto, quindi le schede non si accumulano e l'albero resta fermo.
+- **Mostra con un clic**: quando l'albero è fissato, la barra del titolo dell'anteprima guadagna un pulsante con il mirino. Un clic espande l'albero fissato fino a quel file, lo scorre fino a renderlo visibile ed evidenzia l'intera riga. Le cartelle chiuse si aprono livello per livello, l'evidenziazione segue quando un altro file viene aperto nell'anteprima e rimuovere il fissaggio nasconde il pulsante.
 - **Informazioni e supporto**: ♥ apre una finestra integrata che indica a quale plugin appartiene, con il gruppo QQ **391528810**, i codici QR per le donazioni dell'autore, la versione del plugin e i repository GitHub / Gitee; **Dettagli del plugin ›** in fondo apre la pagina di questo plugin nel pannello **Plugins** di DSH per abilitarlo, disabilitarlo o configurarlo, e facendo clic su un codice QR lo si ingrandisce dentro DSH invece di aprire il browser.
 - **19 lingue dell'interfaccia**, nessun passaggio di build, nessuna dipendenza aggiuntiva — JavaScript puro.
 
@@ -50,8 +51,9 @@ Disinstallazione: rimuovi il plugin dall'elenco **Plugins**, oppure usa `plugin_
 2. L'albero si apre, la puntina si illumina automaticamente e la barra laterale destra si divide in due riquadri (se esistono già due riquadri o lo spazio non basta valgono le regole di posizionamento dell'host e la puntina resta attiva).
 3. Fai clic su un file nell'albero → l'anteprima nativa si apre nell'altro riquadro.
 4. Fai clic su un altro file → il contenuto dell'anteprima viene sostituito sul posto; l'albero resta fissato.
-5. Vuoi tornare al comportamento dell'host? Fai clic sulla puntina per rimuovere il fissaggio; fallo di nuovo per fissare di nuovo.
-6. Feedback, donazioni o codici QR: fai clic su ♥ nella barra del titolo.
+5. Quando l'albero è fissato, la barra del titolo dell'anteprima mostra un pulsante con il mirino: fai clic per espandere l'albero fino al file visualizzato, scorrerlo fino a renderlo visibile ed evidenziare l'intera riga (le cartelle chiuse si aprono livello per livello).
+6. Vuoi tornare al comportamento dell'host? Fai clic sulla puntina per rimuovere il fissaggio; fallo di nuovo per fissare di nuovo.
+7. Feedback, donazioni o codici QR: fai clic su ♥ nella barra del titolo.
 
 ## Relazione con la pagina «File» nativa
 

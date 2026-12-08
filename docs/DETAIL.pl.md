@@ -11,6 +11,7 @@
 - **Przypięte przy otwarciu**: gdy pojawi się karta drzewa, pinezka zapala się, a pasek boczny dzieli się (drzewo po lewej, podgląd po prawej); stan pinezki jest zapamiętywany dla sesji.
 - **Natywny podgląd**: renderowanie Markdown, kolorowanie składni, obrazy / PDF / Office korzystają z własnych typów podglądu hosta; wtyczka nigdy nie czyta ani nie konwertuje zawartości plików.
 - **Podmiana w miejscu**: każdy panel ma jedną kartę podglądu, więc zmiana pliku podmienia zawartość bez gromadzenia kart i przesuwania drzewa.
+- **Pokazanie jednym kliknięciem**: w stanie przypięcia nagłówek podglądu ma przycisk celownika; kliknięcie go rozwija przypięte drzewo do tego pliku, przewija je do widoku i podświetla cały wiersz. Złożone foldery otwierają się poziom po poziomie, a odpięcie ukrywa przycisk.
 - **O wtyczce i wsparcie**: ♥ otwiera okno, które informuje, do której wtyczki należy, wraz z grupą QQ, kodami QR na darowizny Alipay / WeChat Pay, wersją wtyczki i repozytoriami GitHub / Gitee; **Szczegóły wtyczki ›** na dole otwiera stronę tej wtyczki w panelu **Plugins** DSH, gdzie można ją włączyć, wyłączyć lub skonfigurować; kody QR powiększają się w DSH zamiast otwierać przeglądarkę.
 - **19 języków interfejsu**, zgodnie z językiem DSH, w tym arabski od prawej do lewej; bez etapu budowania i bez dodatkowych zależności.
 
@@ -20,7 +21,8 @@
 2. Pinezka zapala się automatycznie, a prawy pasek boczny dzieli się na dwa panele (jeśli są już dwa panele lub brakuje miejsca, obowiązują reguły rozmieszczania hosta).
 3. Kliknij plik w drzewie → otworzy się w natywnym podglądzie DSH.
 4. Kliknij inny plik → podgląd zostanie podmieniony w miejscu, a drzewo pozostanie przypięte.
-5. Kliknij pinezkę, aby odpiąć i odzyskać zachowanie hosta; kliknij ponownie, aby znów przypiąć. ♥ otwiera „O wtyczce i wsparcie”.
+5. W stanie przypięcia kliknij przycisk celownika w nagłówku podglądu, aby rozwinąć przypięte drzewo do tego pliku i podświetlić cały wiersz (złożone foldery otwierają się poziom po poziomie).
+6. Kliknij pinezkę, aby odpiąć i odzyskać zachowanie hosta; kliknij ponownie, aby znów przypiąć. ♥ otwiera „O wtyczce i wsparcie”.
 
 ## Bezpieczeństwo i prywatność
 
@@ -39,4 +41,4 @@ Grupa QQ: **391528810** — zeskanuj, aby dołączyć.
 
 [![Kod QR grupy QQ LaravelAdmin](https://cdn.jsdelivr.net/gh/laraveladmin-cn/dsh-stay-awake@main/docs/images/qq-group.png)](https://cdn.jsdelivr.net/gh/laraveladmin-cn/dsh-stay-awake@main/docs/images/qq-group.png)
 
-Wersja 0.6.2 · [GitHub](https://github.com/laraveladmin-cn/dsh-files-workbench) · [Gitee](https://gitee.com/zsping1989/dsh-files-workbench). Sekcja „Wesprzyj projekt” w README zawiera kody na darowizny autora; ♥ w nagłówku plików otwiera to samo okno w DSH, gdzie kody QR można powiększyć na miejscu. Przycisk **Szczegóły wtyczki ›** w oknie prowadzi do strony tej wtyczki w panelu **Plugins** DSH, gdzie można ją włączyć, wyłączyć lub skonfigurować.
+Wersja 0.7.0 · [GitHub](https://github.com/laraveladmin-cn/dsh-files-workbench) · [Gitee](https://gitee.com/zsping1989/dsh-files-workbench). Sekcja „Wesprzyj projekt” w README zawiera kody na darowizny autora; ♥ w nagłówku plików otwiera to samo okno w DSH, gdzie kody QR można powiększyć na miejscu. Przycisk **Szczegóły wtyczki ›** w oknie prowadzi do strony tej wtyczki w panelu **Plugins** DSH, gdzie można ją włączyć, wyłączyć lub skonfigurować.

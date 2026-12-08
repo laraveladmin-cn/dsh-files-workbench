@@ -30,6 +30,7 @@
     "support.version": "संस्करण",
     "support.repo": "स्रोत कोड",
     "support.details": "प्लगइन विवरण",
-    "support.openOriginal": "मूल खोलें"
+    "support.openOriginal": "मूल खोलें",
+    "preview.locate": "फ़ाइल ट्री में दिखाएँ"
   }
 }

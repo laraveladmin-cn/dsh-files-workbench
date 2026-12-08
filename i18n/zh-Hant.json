@@ -30,6 +30,7 @@
     "support.version": "版本",
     "support.repo": "開源倉庫",
     "support.details": "外掛詳情",
-    "support.openOriginal": "開啟原圖"
+    "support.openOriginal": "開啟原圖",
+    "preview.locate": "在檔案樹中定位"
   }
 }

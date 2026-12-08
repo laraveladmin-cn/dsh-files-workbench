@@ -30,6 +30,7 @@
     "support.version": "Versión",
     "support.repo": "Código fuente",
     "support.details": "Detalles del complemento",
-    "support.openOriginal": "Abrir original"
+    "support.openOriginal": "Abrir original",
+    "preview.locate": "Mostrar en el árbol de archivos"
   }
 }

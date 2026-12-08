@@ -30,6 +30,7 @@
     "support.version": "Versie",
     "support.repo": "Broncode",
     "support.details": "Plug-in details",
-    "support.openOriginal": "Origineel openen"
+    "support.openOriginal": "Origineel openen",
+    "preview.locate": "Tonen in bestandsboom"
   }
 }

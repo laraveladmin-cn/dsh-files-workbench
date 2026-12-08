@@ -11,6 +11,7 @@
 - **Beim Öffnen angeheftet**: Sobald der Baum-Tab erscheint, leuchtet die Anheftung auf und die Seitenleiste wird geteilt (Baum links, Vorschau rechts); der Status wird pro Sitzung gemerkt.
 - **Native Vorschau**: Markdown-Rendering, Syntaxhervorhebung, Bilder / PDF / Office nutzen alle die Vorschautypen des Hosts; das Plugin liest oder konvertiert keine Dateiinhalte.
 - **Ersetzen an Ort und Stelle**: Jeder Bereich behält einen Vorschau-Tab, sodass ein Dateiwechsel dessen Inhalt tauscht, ohne Tabs zu stapeln oder den Baum zu bewegen.
+- **Mit einem Klick sichtbar**: Im angehefteten Zustand bietet die Kopfzeile der Vorschau eine Schaltfläche mit Fadenkreuz; ein Klick darauf klappt den angehefteten Baum bis zu dieser Datei auf, scrollt sie in den sichtbaren Bereich und hebt die gesamte Zeile hervor. Zugeklappte Ordner öffnen sich Ebene für Ebene, und beim Lösen der Anheftung verschwindet die Schaltfläche.
 - **Info & Unterstützung**: ♥ öffnet einen Dialog, der angibt, zu welchem Plugin er gehört („Workbench für Arbeitsbereichsdateien“), mit der QQ-Gruppe, den Alipay-/WeChat-Spenden-QR-Codes, der Plugin-Version und den Repositories GitHub / Gitee; **Plugin-Details ›** unten öffnet die Seite dieses Plugins in der Plugin-Verwaltung von DSH, wo es aktiviert, deaktiviert oder konfiguriert werden kann; QR-Codes werden in DSH vergrößert, statt einen Browser zu öffnen.
 - **19 Oberflächensprachen**, gefolgt von der DSH-Sprache, einschließlich Arabisch (RTL); kein Build-Schritt, keine zusätzlichen Abhängigkeiten.
 
@@ -20,7 +21,8 @@
 2. Die Anheftung leuchtet automatisch auf und die rechte Seitenleiste teilt sich in zwei Bereiche (gibt es bereits zwei Bereiche oder keinen Platz, gelten die Platzierungsregeln des Hosts).
 3. Auf eine Datei im Baum klicken → sie öffnet sich in der nativen Vorschau von DSH.
 4. Auf eine andere Datei klicken → die Vorschau wird an Ort und Stelle ersetzt und der Baum bleibt angeheftet.
-5. Auf die Anheftung klicken, um zu lösen und das Host-Verhalten zurückzubekommen; erneut klicken, um wieder anzupinnen. ♥ öffnet „Info & Unterstützung“.
+5. Im angehefteten Zustand auf die Schaltfläche mit dem Fadenkreuz in der Kopfzeile der Vorschau klicken, um den angehefteten Baum bis zu dieser Datei aufzuklappen und die gesamte Zeile hervorzuheben (zugeklappte Ordner öffnen sich Ebene für Ebene).
+6. Auf die Anheftung klicken, um zu lösen und das Host-Verhalten zurückzubekommen; erneut klicken, um wieder anzupinnen. ♥ öffnet „Info & Unterstützung“.
 
 ## Sicherheit und Datenschutz
 
@@ -39,4 +41,4 @@ QQ-Gruppe: **391528810** – scannen und beitreten.
 
 [![QR-Code der LaravelAdmin-QQ-Gruppe](https://cdn.jsdelivr.net/gh/laraveladmin-cn/dsh-stay-awake@main/docs/images/qq-group.png)](https://cdn.jsdelivr.net/gh/laraveladmin-cn/dsh-stay-awake@main/docs/images/qq-group.png)
 
-Version 0.6.2 · [GitHub](https://github.com/laraveladmin-cn/dsh-files-workbench) · [Gitee](https://gitee.com/zsping1989/dsh-files-workbench). Der Abschnitt „Projekt unterstützen“ im README enthält die Spenden-Codes des Autors; ♥ in der Kopfzeile der Dateien-Seite öffnet denselben Dialog in DSH, in dem QR-Codes direkt vergrößert werden können. „Plugin-Details ›“ unten im Dialog öffnet die Seite dieses Plugins in der Plugin-Verwaltung von DSH, wo es aktiviert, deaktiviert oder konfiguriert werden kann.
+Version 0.7.0 · [GitHub](https://github.com/laraveladmin-cn/dsh-files-workbench) · [Gitee](https://gitee.com/zsping1989/dsh-files-workbench). Der Abschnitt „Projekt unterstützen“ im README enthält die Spenden-Codes des Autors; ♥ in der Kopfzeile der Dateien-Seite öffnet denselben Dialog in DSH, in dem QR-Codes direkt vergrößert werden können. „Plugin-Details ›“ unten im Dialog öffnet die Seite dieses Plugins in der Plugin-Verwaltung von DSH, wo es aktiviert, deaktiviert oder konfiguriert werden kann.

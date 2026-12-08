@@ -11,6 +11,7 @@
 - **Tersemat saat dibuka**: saat tab pohon muncul, sematan menyala dan bilah samping terbagi (pohon di kiri, pratinjau di kanan); status sematan diingat per sesi.
 - **Pratinjau asli**: render Markdown, penyorotan sintaks, gambar / PDF / Office semuanya memakai tipe pratinjau milik host; plugin tidak pernah membaca atau mengonversi isi file.
 - **Penggantian di tempat**: setiap panel menyimpan satu tab pratinjau, sehingga berpindah file menukar isinya tanpa menumpuk tab atau menggeser pohon.
+- **Menampilkan dengan sekali klik**: saat tersemat, header pratinjau menyediakan tombol bidik; mengkliknya akan memperluas pohon tersemat ke file tersebut, menggulirnya hingga terlihat, dan menyorot seluruh baris. Folder yang terlipat terbuka tingkat demi tingkat, dan melepas sematan menyembunyikan tombol itu.
 - **Tentang & dukungan**: ♥ membuka dialog yang menyebutkan nama plugin pemiliknya, berisi grup QQ, kode QR donasi Alipay / WeChat, versi plugin, dan repositori GitHub / Gitee; **Detail plugin ›** di bagian bawah membuka halaman plugin ini di panel **Plugins** DSH untuk mengaktifkan, menonaktifkan, atau mengonfigurasinya; kode QR diperbesar di dalam DSH alih-alih membuka peramban.
 - **19 bahasa antarmuka**, mengikuti bahasa DSH, termasuk Arab kanan-ke-kiri; tanpa langkah build, tanpa dependensi tambahan.
 
@@ -20,7 +21,8 @@
 2. Sematan menyala otomatis dan bilah samping kanan terbagi menjadi dua panel (jika dua panel sudah ada atau ruang tidak cukup, aturan penempatan host berlaku).
 3. Klik file di pohon → file terbuka di pratinjau asli DSH.
 4. Klik file lain → pratinjau diganti di tempat dan pohon tetap tersemat.
-5. Klik sematan untuk melepasnya dan mendapatkan perilaku host kembali; klik lagi untuk menyematkan kembali. ♥ membuka “Tentang & dukungan”.
+5. Saat tersemat, klik tombol bidik di header pratinjau untuk memperluas pohon tersemat ke file tersebut dan menyorot seluruh baris (folder yang terlipat terbuka tingkat demi tingkat).
+6. Klik sematan untuk melepasnya dan mendapatkan perilaku host kembali; klik lagi untuk menyematkan kembali. ♥ membuka “Tentang & dukungan”.
 
 ## Keamanan dan privasi
 
@@ -39,4 +41,4 @@ Grup QQ: **391528810** — pindai untuk bergabung.
 
 [![Kode QR grup QQ LaravelAdmin](https://cdn.jsdelivr.net/gh/laraveladmin-cn/dsh-stay-awake@main/docs/images/qq-group.png)](https://cdn.jsdelivr.net/gh/laraveladmin-cn/dsh-stay-awake@main/docs/images/qq-group.png)
 
-Versi 0.6.2 · [GitHub](https://github.com/laraveladmin-cn/dsh-files-workbench) · [Gitee](https://gitee.com/zsping1989/dsh-files-workbench). Bagian “Dukung proyek ini” di README memuat kode donasi penulis; ♥ di header File membuka dialog yang sama di dalam DSH, tempat kode QR dapat diperbesar di tempat. **Detail plugin ›** di dialog membuka halaman plugin ini di panel **Plugins** DSH untuk mengaktifkan, menonaktifkan, atau mengonfigurasinya.
+Versi 0.7.0 · [GitHub](https://github.com/laraveladmin-cn/dsh-files-workbench) · [Gitee](https://gitee.com/zsping1989/dsh-files-workbench). Bagian “Dukung proyek ini” di README memuat kode donasi penulis; ♥ di header File membuka dialog yang sama di dalam DSH, tempat kode QR dapat diperbesar di tempat. **Detail plugin ›** di dialog membuka halaman plugin ini di panel **Plugins** DSH untuk mengaktifkan, menonaktifkan, atau mengonfigurasinya.

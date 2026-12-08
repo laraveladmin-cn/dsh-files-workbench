@@ -30,6 +30,7 @@
     "support.version": "Wersja",
     "support.repo": "Kod źródłowy",
     "support.details": "Szczegóły wtyczki",
-    "support.openOriginal": "Otwórz oryginał"
+    "support.openOriginal": "Otwórz oryginał",
+    "preview.locate": "Pokaż w drzewie plików"
   }
 }

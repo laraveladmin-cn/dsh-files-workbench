@@ -11,6 +11,7 @@
 - **Épinglée à l’ouverture** : dès que l’onglet de l’arborescence apparaît, l’épingle s’allume et la barre latérale se divise (arborescence à gauche, aperçu à droite) ; l’état est mémorisé par session.
 - **Aperçu natif** : le rendu Markdown, la coloration syntaxique, les images / PDF / Office utilisent tous les types d’aperçu de l’hôte ; le plugin ne lit ni ne convertit aucun contenu de fichier.
 - **Remplacement sur place** : chaque volet conserve un onglet d’aperçu, si bien que changer de fichier échange son contenu sans empiler les onglets ni déplacer l’arborescence.
+- **Révélation en un clic** : une fois épinglé, l’en-tête de l’aperçu propose un bouton viseur ; un clic déploie l’arborescence épinglée jusqu’à ce fichier, la fait défiler pour la rendre visible et surligne toute la ligne. Les dossiers repliés s’ouvrent niveau par niveau, et le désépinglage masque le bouton.
 - **À propos & soutien** : ♥ ouvre une boîte de dialogue qui indique le plugin auquel elle se rapporte (« Atelier de fichiers de l’espace de travail »), avec le groupe QQ, les QR codes de don Alipay / WeChat, la version du plugin et les dépôts GitHub / Gitee ; **Détails de l'extension ›** en bas ouvre la page de ce plugin dans la gestion des plugins de DSH, où il peut être activé, désactivé ou configuré ; les QR codes s’agrandissent dans DSH au lieu d’ouvrir un navigateur.
 - **19 langues d’interface**, selon la langue de DSH, y compris l’arabe (RTL) ; aucune étape de compilation, aucune dépendance supplémentaire.
 
@@ -20,7 +21,8 @@
 2. L’épingle s’allume automatiquement et la barre latérale droite se divise en deux volets (si deux volets existent déjà ou s’il n’y a pas de place, les règles de placement de l’hôte s’appliquent).
 3. Cliquer sur un fichier de l’arborescence → il s’ouvre dans l’aperçu natif de DSH.
 4. Cliquer sur un autre fichier → l’aperçu est remplacé sur place et l’arborescence reste épinglée.
-5. Cliquer sur l’épingle pour désépingler et retrouver le comportement de l’hôte ; cliquer à nouveau pour réépingler. ♥ ouvre « À propos & soutien ».
+5. Une fois épinglé, cliquer sur le bouton viseur de l’en-tête de l’aperçu pour déployer l’arborescence épinglée jusqu’à ce fichier et surligner toute la ligne (les dossiers repliés s’ouvrent niveau par niveau).
+6. Cliquer sur l’épingle pour désépingler et retrouver le comportement de l’hôte ; cliquer à nouveau pour réépingler. ♥ ouvre « À propos & soutien ».
 
 ## Sécurité et confidentialité
 
@@ -39,4 +41,4 @@ Groupe QQ : **391528810** — scannez pour le rejoindre.
 
 [![QR code du groupe QQ LaravelAdmin](https://cdn.jsdelivr.net/gh/laraveladmin-cn/dsh-stay-awake@main/docs/images/qq-group.png)](https://cdn.jsdelivr.net/gh/laraveladmin-cn/dsh-stay-awake@main/docs/images/qq-group.png)
 
-Version 0.6.2 · [GitHub](https://github.com/laraveladmin-cn/dsh-files-workbench) · [Gitee](https://gitee.com/zsping1989/dsh-files-workbench). La section « Soutenir le projet » du README contient les codes de don de l’auteur ; ♥ dans l’en-tête de la page Fichiers ouvre la même boîte de dialogue dans DSH, où les QR codes peuvent être agrandis sur place. « Détails de l'extension › » en bas de la boîte de dialogue ouvre la page de ce plugin dans la gestion des plugins de DSH, où il peut être activé, désactivé ou configuré.
+Version 0.7.0 · [GitHub](https://github.com/laraveladmin-cn/dsh-files-workbench) · [Gitee](https://gitee.com/zsping1989/dsh-files-workbench). La section « Soutenir le projet » du README contient les codes de don de l’auteur ; ♥ dans l’en-tête de la page Fichiers ouvre la même boîte de dialogue dans DSH, où les QR codes peuvent être agrandis sur place. « Détails de l'extension › » en bas de la boîte de dialogue ouvre la page de ce plugin dans la gestion des plugins de DSH, où il peut être activé, désactivé ou configuré.

@@ -5,7 +5,7 @@
 <!--LANG_SWITCH-->
 [简体中文](../../README.md) · [繁體中文](zh-Hant.md) · [English](en.md) · [العربية](ar.md) · [Deutsch](de.md) · [Español](es.md) · [Français](fr.md) · [हिन्दी](hi.md) · **Bahasa Indonesia** · [Italiano](it.md) · [日本語](ja.md) · [한국어](ko.md) · [Nederlands](nl.md) · [Polski](pl.md) · [Português](pt.md) · [Русский](ru.md) · [ไทย](th.md) · [Türkçe](tr.md) · [Tiếng Việt](vi.md)
 
-`dsh-files-workbench` · v0.6.2 · DSH `>= 0.2.2-rc.5` · MIT
+`dsh-files-workbench` · v0.7.0 · DSH `>= 0.2.2-rc.5` · MIT
 
 ## Masalah yang dipecahkan
 
@@ -17,6 +17,7 @@ Plugin ini mengisi celah itu tanpa menggantikan apa pun:
 - **Tersemat saat dibuka**: begitu tab pohon muncul, sematan menyala dan bilah samping kanan terbagi menjadi dua panel — pohon di kiri, pratinjau di kanan. Status sematan diingat per sesi.
 - **Pratinjau asli**: isi file dirender oleh tipe pratinjau milik DSH sendiri (Markdown, penyorotan sintaks, gambar, PDF, Office…). Plugin tidak pernah membaca file, mengonversi isi, atau meminta akses tulis.
 - **Penggantian di tempat**: setiap panel menyimpan tepat satu tab pratinjau; mengklik file lain menukar isinya, jadi tidak ada tab menumpuk dan pohon tetap di tempatnya.
+- **Tampilkan dengan satu klik**: saat tersemat, header pratinjau mendapat tombol crosshair. Satu klik membuka pohon tersemat hingga file tersebut, menggulirnya ke tampilan dan menyorot seluruh baris. Folder yang terlipat terbuka tingkat demi tingkat, sorotan mengikuti saat file lain dipratinjau, dan melepas sematan menyembunyikan tombol.
 - **Tentang & dukungan**: ♥ membuka dialog bawaan yang menyebutkan nama plugin pemiliknya, berisi grup QQ **391528810**, kode QR donasi penulis, versi plugin, dan repositori GitHub / Gitee; **Detail plugin ›** di bagian bawah membuka halaman plugin ini di panel **Plugins** DSH untuk mengaktifkan, menonaktifkan, atau mengonfigurasinya, dan mengklik kode QR memperbesarnya di dalam DSH alih-alih membuka peramban.
 - **19 bahasa antarmuka**, tanpa langkah build, tanpa dependensi tambahan — JavaScript murni.
 
@@ -50,8 +51,9 @@ Hapus: singkirkan plugin dari daftar **Plugins**, atau `plugin_manager` `remove_
 2. Pohon terbuka, sematannya menyala otomatis, dan bilah samping kanan terbagi menjadi dua panel (jika dua panel sudah ada atau ruang tidak cukup, aturan penempatan host berlaku dan sematan tetap aktif).
 3. Klik file di pohon → pratinjau asli DSH terbuka di panel lain.
 4. Klik file lain → isi pratinjau diganti di tempat; pohon tetap tersemat.
-5. Ingin perilaku host kembali? Klik sematan untuk melepasnya; klik lagi untuk menyematkan kembali.
-6. Masukan, donasi, atau kode QR: klik ♥ di header.
+5. Saat tersemat, header pratinjau menampilkan tombol crosshair: klik untuk membuka pohon hingga file yang sedang dipratinjau, menggulirnya ke tampilan dan menyorot seluruh baris (folder yang terlipat terbuka tingkat demi tingkat).
+6. Ingin perilaku host kembali? Klik sematan untuk melepasnya; klik lagi untuk menyematkan kembali.
+7. Masukan, donasi, atau kode QR: klik ♥ di header.
 
 ## Hubungan dengan halaman “File” asli
 

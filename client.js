@@ -69,7 +69,8 @@ window.__ModuleLoader__.load({
         "support.version": "版本",
         "support.repo": "开源仓库",
         "support.details": "插件详情",
-        "support.openOriginal": "打开原图"
+        "support.openOriginal": "打开原图",
+        "preview.locate": "在文件树中定位"
       },
       "zh-Hant": {
         "type.tree": "工作區檔案",
@@ -94,7 +95,8 @@ window.__ModuleLoader__.load({
         "support.version": "版本",
         "support.repo": "開源倉庫",
         "support.details": "外掛詳情",
-        "support.openOriginal": "開啟原圖"
+        "support.openOriginal": "開啟原圖",
+        "preview.locate": "在檔案樹中定位"
       },
       "en": {
         "type.tree": "Workspace files",
@@ -119,7 +121,8 @@ window.__ModuleLoader__.load({
         "support.version": "Version",
         "support.repo": "Source code",
         "support.details": "Plugin details",
-        "support.openOriginal": "Open original"
+        "support.openOriginal": "Open original",
+        "preview.locate": "Reveal in file tree"
       },
       "ar": {
         "type.tree": "ملفات مساحة العمل",
@@ -144,7 +147,8 @@ window.__ModuleLoader__.load({
         "support.version": "الإصدار",
         "support.repo": "الكود المصدري",
         "support.details": "تفاصيل الإضافة",
-        "support.openOriginal": "فتح الأصل"
+        "support.openOriginal": "فتح الأصل",
+        "preview.locate": "إظهار في شجرة الملفات"
       },
       "de": {
         "type.tree": "Arbeitsbereichsdateien",
@@ -169,7 +173,8 @@ window.__ModuleLoader__.load({
         "support.version": "Version",
         "support.repo": "Quellcode",
         "support.details": "Plugin-Details",
-        "support.openOriginal": "Original öffnen"
+        "support.openOriginal": "Original öffnen",
+        "preview.locate": "Im Dateibaum anzeigen"
       },
       "es": {
         "type.tree": "Archivos del espacio de trabajo",
@@ -194,7 +199,8 @@ window.__ModuleLoader__.load({
         "support.version": "Versión",
         "support.repo": "Código fuente",
         "support.details": "Detalles del complemento",
-        "support.openOriginal": "Abrir original"
+        "support.openOriginal": "Abrir original",
+        "preview.locate": "Mostrar en el árbol de archivos"
       },
       "fr": {
         "type.tree": "Fichiers de l’espace de travail",
@@ -219,7 +225,8 @@ window.__ModuleLoader__.load({
         "support.version": "Version",
         "support.repo": "Code source",
         "support.details": "Détails de l'extension",
-        "support.openOriginal": "Ouvrir l'original"
+        "support.openOriginal": "Ouvrir l'original",
+        "preview.locate": "Afficher dans l’arborescence"
       },
       "hi": {
         "type.tree": "वर्कस्पेस फ़ाइलें",
@@ -244,7 +251,8 @@ window.__ModuleLoader__.load({
         "support.version": "संस्करण",
         "support.repo": "स्रोत कोड",
         "support.details": "प्लगइन विवरण",
-        "support.openOriginal": "मूल खोलें"
+        "support.openOriginal": "मूल खोलें",
+        "preview.locate": "फ़ाइल ट्री में दिखाएँ"
       },
       "id": {
         "type.tree": "File ruang kerja",
@@ -269,7 +277,8 @@ window.__ModuleLoader__.load({
         "support.version": "Versi",
         "support.repo": "Kode sumber",
         "support.details": "Detail plugin",
-        "support.openOriginal": "Buka asli"
+        "support.openOriginal": "Buka asli",
+        "preview.locate": "Tampilkan di pohon berkas"
       },
       "it": {
         "type.tree": "File dell'area di lavoro",
@@ -294,7 +303,8 @@ window.__ModuleLoader__.load({
         "support.version": "Versione",
         "support.repo": "Codice sorgente",
         "support.details": "Dettagli del plugin",
-        "support.openOriginal": "Apri originale"
+        "support.openOriginal": "Apri originale",
+        "preview.locate": "Mostra nell’albero dei file"
       },
       "ja": {
         "type.tree": "ワークスペースのファイル",
@@ -319,7 +329,8 @@ window.__ModuleLoader__.load({
         "support.version": "バージョン",
         "support.repo": "ソースコード",
         "support.details": "プラグインの詳細",
-        "support.openOriginal": "原画像を開く"
+        "support.openOriginal": "原画像を開く",
+        "preview.locate": "ファイルツリーで表示"
       },
       "ko": {
         "type.tree": "워크스페이스 파일",
@@ -344,7 +355,8 @@ window.__ModuleLoader__.load({
         "support.version": "버전",
         "support.repo": "소스 코드",
         "support.details": "플러그인 정보",
-        "support.openOriginal": "원본 열기"
+        "support.openOriginal": "원본 열기",
+        "preview.locate": "파일 트리에서 표시"
       },
       "nl": {
         "type.tree": "Werkruimtebestanden",
@@ -369,7 +381,8 @@ window.__ModuleLoader__.load({
         "support.version": "Versie",
         "support.repo": "Broncode",
         "support.details": "Plug-in details",
-        "support.openOriginal": "Origineel openen"
+        "support.openOriginal": "Origineel openen",
+        "preview.locate": "Tonen in bestandsboom"
       },
       "pl": {
         "type.tree": "Pliki obszaru roboczego",
@@ -394,7 +407,8 @@ window.__ModuleLoader__.load({
         "support.version": "Wersja",
         "support.repo": "Kod źródłowy",
         "support.details": "Szczegóły wtyczki",
-        "support.openOriginal": "Otwórz oryginał"
+        "support.openOriginal": "Otwórz oryginał",
+        "preview.locate": "Pokaż w drzewie plików"
       },
       "pt": {
         "type.tree": "Arquivos do espaço de trabalho",
@@ -419,7 +433,8 @@ window.__ModuleLoader__.load({
         "support.version": "Versão",
         "support.repo": "Código-fonte",
         "support.details": "Detalhes do plugin",
-        "support.openOriginal": "Abrir original"
+        "support.openOriginal": "Abrir original",
+        "preview.locate": "Mostrar na árvore de arquivos"
       },
       "ru": {
         "type.tree": "Файлы рабочей области",
@@ -444,7 +459,8 @@ window.__ModuleLoader__.load({
         "support.version": "Версия",
         "support.repo": "Исходный код",
         "support.details": "Сведения о плагине",
-        "support.openOriginal": "Открыть оригинал"
+        "support.openOriginal": "Открыть оригинал",
+        "preview.locate": "Показать в дереве файлов"
       },
       "th": {
         "type.tree": "ไฟล์พื้นที่ทำงาน",
@@ -469,7 +485,8 @@ window.__ModuleLoader__.load({
         "support.version": "เวอร์ชัน",
         "support.repo": "ซอร์สโค้ด",
         "support.details": "รายละเอียดปลั๊กอิน",
-        "support.openOriginal": "เปิดต้นฉบับ"
+        "support.openOriginal": "เปิดต้นฉบับ",
+        "preview.locate": "แสดงในแผนผังไฟล์"
       },
       "tr": {
         "type.tree": "Çalışma alanı dosyaları",
@@ -494,7 +511,8 @@ window.__ModuleLoader__.load({
         "support.version": "Sürüm",
         "support.repo": "Kaynak kodu",
         "support.details": "Eklenti ayrıntıları",
-        "support.openOriginal": "Orijinali aç"
+        "support.openOriginal": "Orijinali aç",
+        "preview.locate": "Dosya ağacında göster"
       },
       "vi": {
         "type.tree": "Tệp không gian làm việc",
@@ -519,7 +537,8 @@ window.__ModuleLoader__.load({
         "support.version": "Phiên bản",
         "support.repo": "Mã nguồn",
         "support.details": "Chi tiết plugin",
-        "support.openOriginal": "Mở ảnh gốc"
+        "support.openOriginal": "Mở ảnh gốc",
+        "preview.locate": "Hiển thị trong cây tệp"
       },
     }
 
@@ -532,7 +551,7 @@ window.__ModuleLoader__.load({
     /** The plugin's own preview tab type up to 0.3.x, retired in 0.4.0. */
     const LEGACY_PREVIEW_KIND = 'files-workbench-preview'
     const STORAGE_KEY = 'dsh-files-workbench.state.v1'
-    const PLUGIN_VERSION = '0.6.2'
+    const PLUGIN_VERSION = '0.7.0'
     /** The npm package name, also the id the Plugins panel knows the bundle by. */
     const PACKAGE_NAME = 'dsh-files-workbench'
     const CURRENT_KEY = 'current'
@@ -653,6 +672,19 @@ window.__ModuleLoader__.load({
       h('path', {
         d: 'M8 13.3 3.7 9a2.8 2.8 0 0 1 0-4 2.85 2.85 0 0 1 4.02 0L8 5.28l.28-.28a2.85 2.85 0 0 1 4.02 4L8 13.3Z',
       }))
+    }
+
+    /* The reveal glyph: a crosshair ring, so the action reads as "locate this
+     * file here" rather than "open" or "scroll". The host sprite has no such
+     * symbol, so it is drawn like the heart: currentColor stroke, 16px box. */
+    function IconLocate({ size = 16 }) {
+      return h('svg', {
+        width: size, height: size, viewBox: '0 0 16 16', fill: 'none', stroke: 'currentColor',
+        strokeWidth: 1.5, strokeLinecap: 'round', 'aria-hidden': 'true',
+      },
+      h('circle', { cx: 8, cy: 8, r: 4.2 }),
+      h('circle', { cx: 8, cy: 8, r: 0.6, fill: 'currentColor', stroke: 'none' }),
+      h('path', { d: 'M8 1.3v3.1M8 11.6v3.1M1.3 8h3.1M11.6 8h3.1' }))
     }
 
     /* --------------------------------------------------------------- styles */
@@ -962,6 +994,88 @@ window.__ModuleLoader__.load({
           return 'dsh-resource://file/session/' + encodeSegment(sessionId) + '/' + encodePath(absolute)
         }
 
+        /* ------------------------------------------------------- tree locating */
+
+        /**
+         * Reveal a file inside the native workspace-files page tree: expand each
+         * collapsed ancestor by pressing the host's own toggle, then scroll the
+         * row into view and mark it for the "located" highlight. The host keeps
+         * owning the tree and its data; this only presses the controls a user
+         * would press, so folders stream in exactly as they normally do.
+         */
+        async function locateFileInTree(absolutePath) {
+          try {
+            if (typeof absolutePath !== 'string' || absolutePath === '') return false
+
+            /* The page is the only thing the plugin can see: pick the one whose
+             * drawn root contains the previewed address (one page per pane). */
+            let page = null
+            let root = null
+            for (const candidate of document.querySelectorAll('[data-files-page]')) {
+              const rootNode = candidate.querySelector('[data-files-root]')
+              const candidateRoot = rootNode === null ? undefined : rootNode.getAttribute('data-files-root')
+              if (candidateRoot === null || candidateRoot === undefined || candidateRoot === '') continue
+              const prefix = candidateRoot.endsWith('/') ? candidateRoot : candidateRoot + '/'
+              if (absolutePath === candidateRoot || absolutePath.startsWith(prefix)) {
+                page = candidate
+                root = candidateRoot
+                break
+              }
+            }
+            if (page === null || root === null) return false
+
+            /* Query the document, not the captured page: a host re-render may
+             * replace the page element while the folders stream in. */
+            const findRow = path => {
+              for (const row of document.querySelectorAll('[data-files-page] li[data-files-path]')) {
+                if (row.getAttribute('data-files-path') === path) return row
+              }
+              return null
+            }
+            /* Folder contents arrive asynchronously through the host's remote
+             * listing, so wait for the row instead of assuming one tick. */
+            const waitForRow = (path, timeout) => new Promise(resolve => {
+              const startedAt = Date.now()
+              const tick = () => {
+                const row = findRow(path)
+                if (row !== null) { resolve(row); return }
+                if (Date.now() - startedAt >= timeout) { resolve(null); return }
+                setTimeout(tick, 40)
+              }
+              tick()
+            })
+
+            for (const row of document.querySelectorAll('[data-files-page] [data-files-workbench-located]')) {
+              row.removeAttribute('data-files-workbench-located')
+            }
+
+            const relative = absolutePath.slice(root.length).replace(/^\/+/, '')
+            const parts = relative.split('/').filter(part => part !== '')
+            const ancestors = parts.slice(0, -1).map((_part, index) => {
+              const joined = parts.slice(0, index + 1).join('/')
+              return root.endsWith('/') ? root + joined : root + '/' + joined
+            })
+
+            for (let index = 0; index < ancestors.length; index += 1) {
+              const directoryRow = findRow(ancestors[index]) ?? await waitForRow(ancestors[index], 2000)
+              if (directoryRow === null) return false
+              const toggle = directoryRow.querySelector('button[aria-expanded]')
+              if (toggle === null || toggle.getAttribute('aria-expanded') === 'true') continue
+              toggle.click()
+              const next = ancestors[index + 1] ?? absolutePath
+              if (await waitForRow(next, 3000) === null) return false
+            }
+
+            const fileRow = findRow(absolutePath) ?? await waitForRow(absolutePath, 2000)
+            if (fileRow === null) return false
+            fileRow.setAttribute('data-files-workbench-located', '')
+            fileRow.scrollIntoView({ block: 'nearest', inline: 'nearest' })
+            return true
+          } catch (_error) {
+            return false
+          }
+        }
+
         /* ------------------------------------------------------------ components */
 
         function IconAction({ title, onClick, children, probe }) {
@@ -1061,6 +1175,26 @@ window.__ModuleLoader__.load({
               probe: 'data-files-workbench-support',
               onClick: () => setSupportOpen(true),
             }, h(IconHeart)),
+          )
+        }
+
+        /**
+         * The action the plugin adds to the native file preview header while the
+         * session is pinned: reveal the previewed file in the fixed tree. Without
+         * the pin there is no fixed tree to reveal into, so the control hides.
+         */
+        function PreviewActions(props) {
+          const { sessionId, absolutePath, t: translate } = props
+          const state = useWorkbenchState()
+          const key = sessionId ?? CURRENT_KEY
+          if (state.pins[key] !== true) return null
+          if (typeof absolutePath !== 'string' || absolutePath === '') return null
+          return h('span', { style: style.actions, 'data-files-workbench-preview-actions': '' },
+            h(IconAction, {
+              title: translate('preview.locate'),
+              probe: 'data-files-workbench-locate',
+              onClick: () => { locateFileInTree(absolutePath) },
+            }, h(IconLocate)),
           )
         }
 
@@ -1339,6 +1473,10 @@ window.__ModuleLoader__.load({
           sheet.textContent = [
             '[data-files-workbench-actions] button:hover { background: var(--dsw-alias-interactive-bg-hover, rgba(127,127,127,0.12)); }',
             '[data-files-workbench-actions] button:focus-visible { outline: 2px solid var(--dsw-alias-state-business-primary, #4d6bfe); outline-offset: -2px; }',
+            '[data-files-workbench-preview-actions] button:hover { background: var(--dsw-alias-interactive-bg-hover, rgba(127,127,127,0.12)); }',
+            '[data-files-workbench-preview-actions] button:focus-visible { outline: 2px solid var(--dsw-alias-state-business-primary, #4d6bfe); outline-offset: -2px; }',
+            '[data-files-page] li[data-files-workbench-located] > div { background: var(--dsw-alias-interactive-bg-active, rgba(77,107,254,0.12)); border-radius: var(--dsw-radius-md, 6px); }',
+            '[data-files-page] li[data-files-workbench-located] button { color: var(--dsw-alias-label-primary, #1f2328); }',
           ].join('\n')
           document.head.appendChild(sheet)
           return () => { sheet.remove() }
@@ -1351,6 +1489,14 @@ window.__ModuleLoader__.load({
           { name: 'sidebar.right.tab.files.actions', id: 'dsh-files-workbench/actions', order: -10, locale: NS },
           FilesActions,
         )), 'files-workbench: files actions')
+
+        // The native preview header is a list slot owned by the document
+        // preview; the plugin adds one reveal control there, and only lights it
+        // while the session's tree is pinned.
+        ctx.effect(() => ctx.slots.inject('sidebar.right.tab.document.actions', () => ctx.slots.register(
+          { name: 'sidebar.right.tab.document.actions', id: 'dsh-files-workbench/locate', order: 10, locale: NS },
+          PreviewActions,
+        )), 'files-workbench: preview actions')
 
         ctx.effect(() => ctx.slots.inject('shell.overlay', () => ctx.slots.register(
           { name: 'shell.overlay', id: 'dsh-files-workbench/support', order: 40, locale: NS },

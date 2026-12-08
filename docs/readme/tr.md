@@ -5,7 +5,7 @@
 <!--LANG_SWITCH-->
 [简体中文](../../README.md) · [繁體中文](zh-Hant.md) · [English](en.md) · [العربية](ar.md) · [Deutsch](de.md) · [Español](es.md) · [Français](fr.md) · [हिन्दी](hi.md) · [Bahasa Indonesia](id.md) · [Italiano](it.md) · [日本語](ja.md) · [한국어](ko.md) · [Nederlands](nl.md) · [Polski](pl.md) · [Português](pt.md) · [Русский](ru.md) · [ไทย](th.md) · **Türkçe** · [Tiếng Việt](vi.md)
 
-`dsh-files-workbench` · v0.6.2 · DSH `>= 0.2.2-rc.5` · MIT
+`dsh-files-workbench` · v0.7.0 · DSH `>= 0.2.2-rc.5` · MIT
 
 ## Hangi sorunu çözer
 
@@ -17,6 +17,7 @@ Bu eklenti, hiçbir şeyin yerini almadan bu boşluğu doldurur:
 - **Açılışta sabit**: ağaç sekmesi göründüğü anda sabitleme iğnesi yanar ve sağ kenar çubuğu iki bölmeye ayrılır — solda ağaç, sağda önizleme. Sabitleme durumu oturum başına hatırlanır.
 - **Yerleşik önizleme**: dosya içeriği DSH'nin kendi önizleme türleriyle oluşturulur (Markdown, söz dizimi vurgulama, görseller, PDF, Office…). Eklenti hiçbir dosyayı okumaz, içeriği dönüştürmez ve yazma izni istemez.
 - **Yerinde değiştirme**: her bölme tam olarak bir önizleme sekmesi tutar; başka bir dosyaya tıklamak içeriğini değiştirir, böylece sekmeler birikmez ve ağaç yerinde kalır.
+- **Tek tıklamayla göster**: ağaç sabitken önizleme başlık çubuğuna bir nişangâh düğmesi eklenir. Tek tıklama, sabitlenmiş ağacı o dosyaya kadar açar, görünür alana kaydırır ve satırın tamamını vurgular. Katlanmış klasörler seviye seviye açılır, başka bir dosya önizlendiğinde vurgu onu takip eder ve sabitleme kaldırıldığında düğme gizlenir.
 - **Hakkında ve destek**: ♥, hangi eklentiye ait olduğunu belirten yerleşik bir iletişim kutusu açar; kutuda QQ grubu **391528810**, yazarın bağış QR kodları, eklenti sürümü ve GitHub / Gitee depoları yer alır; alttaki **Eklenti ayrıntıları ›** bağlantısı bu eklentinin sayfasını DSH'nin **Plugins** panelinde açar; buradan etkinleştirebilir, devre dışı bırakabilir veya yapılandırabilirsiniz; bir QR koda tıklandığında tarayıcı açılmak yerine DSH içinde büyütülür.
 - **19 arayüz dili**, derleme adımı yok, ek bağımlılık yok — saf JavaScript.
 
@@ -50,8 +51,9 @@ Kaldırma: eklentiyi **Plugins** listesinden çıkarın veya `plugin_manager` `r
 2. Ağaç açılır, sabitleme iğnesi otomatik yanar ve sağ kenar çubuğu iki bölmeye ayrılır (zaten iki bölme varsa veya yer yoksa host'un yerleştirme kuralları geçerli olur ve iğne açık kalır).
 3. Ağaçtaki bir dosyaya tıklayın → yerleşik önizleme diğer bölmede açılır.
 4. Başka bir dosyaya tıklayın → önizleme içeriği yerinde değişir; ağaç sabit kalır.
-5. Host davranışına dönmek ister misiniz? Sabitlemeyi kaldırmak için iğneye tıklayın; yeniden sabitlemek için tekrar tıklayın.
-6. Geri bildirim, bağış veya QR kodlar: başlık çubuğundaki ♥ düğmesine tıklayın.
+5. Ağaç sabitken önizleme başlık çubuğu bir nişangâh düğmesi gösterir: o anda önizlenen dosyaya kadar ağacı açmak, görünür alana kaydırmak ve satırın tamamını vurgulamak için tıklayın (katlanmış klasörler seviye seviye açılır).
+6. Host davranışına dönmek ister misiniz? Sabitlemeyi kaldırmak için iğneye tıklayın; yeniden sabitlemek için tekrar tıklayın.
+7. Geri bildirim, bağış veya QR kodlar: başlık çubuğundaki ♥ düğmesine tıklayın.
 
 ## Yerleşik “Dosyalar” sayfasıyla ilişkisi
 

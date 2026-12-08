@@ -11,6 +11,7 @@
 - **Ghim khi mở**: khi tab cây xuất hiện, ghim sáng lên và thanh bên chia đôi (cây bên trái, bản xem trước bên phải); trạng thái ghim được ghi nhớ theo phiên.
 - **Bản xem trước gốc**: hiển thị Markdown, tô sáng cú pháp, hình ảnh / PDF / Office đều dùng các kiểu xem trước của chính host; plugin không bao giờ đọc hay chuyển đổi nội dung tệp.
 - **Thay thế tại chỗ**: mỗi khung giữ một tab xem trước, nên chuyển tệp chỉ hoán đổi nội dung mà không chồng chất tab hay dịch chuyển cây.
+- **Hiển thị bằng một cú nhấp**: khi đã ghim, thanh tiêu đề của bản xem trước có nút tâm ngắm; nhấp vào đó sẽ mở rộng cây đã ghim đến tệp đó, cuộn tới vùng nhìn thấy và làm nổi bật toàn bộ dòng. Các thư mục đang thu gọn mở dần từng cấp, và khi bỏ ghim nút sẽ biến mất.
 - **Giới thiệu & ủng hộ**: ♥ mở hộp thoại cho biết hộp thoại này thuộc plugin nào, kèm nhóm QQ, mã QR quyên góp Alipay / WeChat, phiên bản plugin và kho GitHub / Gitee; **Chi tiết plugin ›** ở cuối mở trang của plugin này trong mục **Plugins** của DSH để bật, tắt hoặc cấu hình; mã QR phóng to ngay trong DSH thay vì mở trình duyệt.
 - **19 ngôn ngữ giao diện**, theo ngôn ngữ của DSH, bao gồm tiếng Ả Rập từ phải sang trái; không có bước build, không phụ thuộc thêm.
 
@@ -20,7 +21,8 @@
 2. Ghim tự sáng và thanh bên phải chia thành hai khung (nếu đã có hai khung hoặc không đủ chỗ, quy tắc bố trí của host được áp dụng).
 3. Nhấp một tệp trong cây → tệp mở trong bản xem trước gốc của DSH.
 4. Nhấp tệp khác → bản xem trước được thay tại chỗ và cây vẫn ghim.
-5. Nhấp ghim để bỏ ghim và nhận lại hành vi của host; nhấp lần nữa để ghim lại. ♥ mở “Giới thiệu & ủng hộ”.
+5. Khi đã ghim, nhấp nút tâm ngắm ở thanh tiêu đề của bản xem trước để mở rộng cây đã ghim đến tệp đó và làm nổi bật toàn bộ dòng (các thư mục thu gọn mở dần từng cấp).
+6. Nhấp ghim để bỏ ghim và nhận lại hành vi của host; nhấp lần nữa để ghim lại. ♥ mở “Giới thiệu & ủng hộ”.
 
 ## Bảo mật và quyền riêng tư
 
@@ -39,4 +41,4 @@ Nhóm QQ: **391528810** — quét mã để tham gia.
 
 [![Mã QR nhóm QQ LaravelAdmin](https://cdn.jsdelivr.net/gh/laraveladmin-cn/dsh-stay-awake@main/docs/images/qq-group.png)](https://cdn.jsdelivr.net/gh/laraveladmin-cn/dsh-stay-awake@main/docs/images/qq-group.png)
 
-Phiên bản 0.6.2 · [GitHub](https://github.com/laraveladmin-cn/dsh-files-workbench) · [Gitee](https://gitee.com/zsping1989/dsh-files-workbench). Mục “Ủng hộ dự án” trong README có mã quyên góp của tác giả; biểu tượng ♥ trên thanh tiêu đề trang Tệp mở cùng hộp thoại đó ngay trong DSH, nơi mã QR có thể được phóng to tại chỗ. **Chi tiết plugin ›** trong hộp thoại mở trang của plugin này trong mục **Plugins** của DSH để bật, tắt hoặc cấu hình.
+Phiên bản 0.7.0 · [GitHub](https://github.com/laraveladmin-cn/dsh-files-workbench) · [Gitee](https://gitee.com/zsping1989/dsh-files-workbench). Mục “Ủng hộ dự án” trong README có mã quyên góp của tác giả; biểu tượng ♥ trên thanh tiêu đề trang Tệp mở cùng hộp thoại đó ngay trong DSH, nơi mã QR có thể được phóng to tại chỗ. **Chi tiết plugin ›** trong hộp thoại mở trang của plugin này trong mục **Plugins** của DSH để bật, tắt hoặc cấu hình.

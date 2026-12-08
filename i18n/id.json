@@ -30,6 +30,7 @@
     "support.version": "Versi",
     "support.repo": "Kode sumber",
     "support.details": "Detail plugin",
-    "support.openOriginal": "Buka asli"
+    "support.openOriginal": "Buka asli",
+    "preview.locate": "Tampilkan di pohon berkas"
   }
 }

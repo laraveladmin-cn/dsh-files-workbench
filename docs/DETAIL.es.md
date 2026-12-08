@@ -11,6 +11,7 @@
 - **Anclado al abrir**: en cuanto aparece la pestaña del árbol, el anclaje se ilumina y la barra lateral se divide (árbol a la izquierda, vista previa a la derecha); el estado del anclaje se recuerda por sesión.
 - **Vista previa nativa**: el renderizado Markdown, el resaltado de sintaxis, las imágenes / PDF / Office usan los tipos de vista previa del propio host; el plugin nunca lee ni convierte el contenido de los archivos.
 - **Reemplazo en el mismo sitio**: cada panel conserva una sola pestaña de vista previa, de modo que cambiar de archivo intercambia su contenido sin acumular pestañas ni mover el árbol.
+- **Mostrar con un clic**: mientras está anclado, la cabecera de la vista previa ofrece un botón de mira; al hacer clic, expande el árbol anclado hasta ese archivo, lo desplaza a la vista y resalta toda la fila. Las carpetas plegadas se abren nivel a nivel, y al desanclar se oculta el botón.
 - **Acerca de & apoyo**: ♥ abre un diálogo que indica a qué plugin pertenece («Banco de trabajo de archivos del espacio de trabajo»), con el grupo QQ, los códigos QR de donación de Alipay / WeChat, la versión del plugin y los repositorios de GitHub / Gitee; **Detalles del complemento ›** en la parte inferior abre la página de este plugin en la gestión de plugins de DSH, donde se puede activar, desactivar o configurar; los códigos QR se amplían dentro de DSH en lugar de abrir un navegador.
 - **19 idiomas de interfaz**, siguiendo el idioma de DSH, incluido el árabe de derecha a izquierda; sin paso de compilación, sin dependencias adicionales.
 
@@ -20,7 +21,8 @@
 2. El anclaje se ilumina automáticamente y la barra lateral derecha se divide en dos paneles (si ya hay dos paneles o no hay espacio, se aplican las reglas de colocación del host).
 3. Hacer clic en un archivo del árbol → se abre en la vista previa nativa de DSH.
 4. Hacer clic en otro archivo → la vista previa se reemplaza en el mismo sitio y el árbol sigue anclado.
-5. Haz clic en el anclaje para desanclar y recuperar el comportamiento del host; vuelve a hacer clic para anclar de nuevo. ♥ abre «Acerca de & apoyo».
+5. Mientras está anclado, hacer clic en el botón de mira de la cabecera de la vista previa para expandir el árbol anclado hasta ese archivo y resaltar toda la fila (las carpetas plegadas se abren nivel a nivel).
+6. Haz clic en el anclaje para desanclar y recuperar el comportamiento del host; vuelve a hacer clic para anclar de nuevo. ♥ abre «Acerca de & apoyo».
 
 ## Seguridad y privacidad
 
@@ -39,4 +41,4 @@ Grupo QQ: **391528810** — escanea para unirte.
 
 [![Código QR del grupo QQ de LaravelAdmin](https://cdn.jsdelivr.net/gh/laraveladmin-cn/dsh-stay-awake@main/docs/images/qq-group.png)](https://cdn.jsdelivr.net/gh/laraveladmin-cn/dsh-stay-awake@main/docs/images/qq-group.png)
 
-Versión 0.6.2 · [GitHub](https://github.com/laraveladmin-cn/dsh-files-workbench) · [Gitee](https://gitee.com/zsping1989/dsh-files-workbench). La sección «Apoya el proyecto» del README contiene los códigos de donación del autor; ♥ en la cabecera de archivos abre el mismo diálogo dentro de DSH, donde los códigos QR se pueden ampliar en el mismo sitio. «Detalles del complemento ›» en la parte inferior del diálogo abre la página de este plugin en la gestión de plugins de DSH, donde se puede activar, desactivar o configurar.
+Versión 0.7.0 · [GitHub](https://github.com/laraveladmin-cn/dsh-files-workbench) · [Gitee](https://gitee.com/zsping1989/dsh-files-workbench). La sección «Apoya el proyecto» del README contiene los códigos de donación del autor; ♥ en la cabecera de archivos abre el mismo diálogo dentro de DSH, donde los códigos QR se pueden ampliar en el mismo sitio. «Detalles del complemento ›» en la parte inferior del diálogo abre la página de este plugin en la gestión de plugins de DSH, donde se puede activar, desactivar o configurar.

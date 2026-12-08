@@ -5,7 +5,7 @@
 <!--LANG_SWITCH-->
 **简体中文** · [繁體中文](docs/readme/zh-Hant.md) · [English](docs/readme/en.md) · [العربية](docs/readme/ar.md) · [Deutsch](docs/readme/de.md) · [Español](docs/readme/es.md) · [Français](docs/readme/fr.md) · [हिन्दी](docs/readme/hi.md) · [Bahasa Indonesia](docs/readme/id.md) · [Italiano](docs/readme/it.md) · [日本語](docs/readme/ja.md) · [한국어](docs/readme/ko.md) · [Nederlands](docs/readme/nl.md) · [Polski](docs/readme/pl.md) · [Português](docs/readme/pt.md) · [Русский](docs/readme/ru.md) · [ไทย](docs/readme/th.md) · [Türkçe](docs/readme/tr.md) · [Tiếng Việt](docs/readme/vi.md)
 
-`dsh-files-workbench` · v0.6.2 · DSH `>= 0.2.2-rc.5` · MIT
+`dsh-files-workbench` · v0.7.0 · DSH `>= 0.2.2-rc.5` · MIT
 
 ## 它解决什么
 
@@ -17,6 +17,7 @@
 - **打开即固定**：文件树标签一出现就自动点亮图钉，并把右侧栏拆成两栏——左边树、右边预览；图钉状态按会话记忆。
 - **原生预览**：文件内容交给 DSH 自己的预览类型渲染（Markdown、代码高亮、图片、PDF、Office……），插件不读取文件、不转换内容、没有任何写入权限。
 - **原位替换**：同一栏里始终只有一个预览标签，再点另一个文件就地下换内容，不会堆出一串标签，树保持不动。
+- **一键定位**：固定态下预览标题栏多一个瞄准器按钮，点一下就把固定树展开到该文件、滚动到可见并高亮整行；折叠的目录会逐级展开，点别的文件再点定位会跟着移动；取消固定后按钮消失。
 - **关于与支持**：♥ 打开内置对话框——插件说明（工作区文件工作台）、QQ 群 **391528810**、作者收款码、插件版本与 GitHub / Gitee 仓库；底部 **插件详情 ›** 直达 DSH 插件管理页，方便启用/停用/配置；点二维码会在 DSH 内放大，不跳浏览器。
 - **19 种界面语言**：文案随 DSH 语言实时切换；**无构建、无额外依赖**，纯 JavaScript。
 
@@ -50,8 +51,9 @@
 2. 文件树打开的同时图钉自动点亮，右侧栏分成两栏（右边若已两栏或空间不足，则按宿主规则放置并保持固定）。
 3. 点树里的文件 → 右栏用 DSH 原生预览打开。
 4. 再点另一个文件 → 预览在原标签内替换，树保持固定。
-5. 想交还给宿主：点标题上的图钉取消固定，之后点文件恢复原生行为；想恢复固定再点一次图钉。
-6. 反馈、赞助或拿二维码：点标题栏的 ♥。
+5. 固定态下预览标题栏有瞄准器按钮：点它，文件树会展开到当前预览的文件，滚动到可见并高亮整行（折叠的目录逐级展开）。
+6. 想交还给宿主：点标题上的图钉取消固定，之后点文件恢复原生行为；想恢复固定再点一次图钉。
+7. 反馈、赞助或拿二维码：点标题栏的 ♥。
 
 ## 与原生「文件」页的关系
 

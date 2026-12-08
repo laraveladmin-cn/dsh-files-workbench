@@ -30,6 +30,7 @@
     "support.version": "Версия",
     "support.repo": "Исходный код",
     "support.details": "Сведения о плагине",
-    "support.openOriginal": "Открыть оригинал"
+    "support.openOriginal": "Открыть оригинал",
+    "preview.locate": "Показать в дереве файлов"
   }
 }

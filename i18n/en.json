@@ -30,6 +30,7 @@
     "support.version": "Version",
     "support.repo": "Source code",
     "support.details": "Plugin details",
-    "support.openOriginal": "Open original"
+    "support.openOriginal": "Open original",
+    "preview.locate": "Reveal in file tree"
   }
 }

@@ -5,7 +5,7 @@
 <!--LANG_SWITCH-->
 [简体中文](../../README.md) · [繁體中文](zh-Hant.md) · [English](en.md) · [العربية](ar.md) · [Deutsch](de.md) · **Español** · [Français](fr.md) · [हिन्दी](hi.md) · [Bahasa Indonesia](id.md) · [Italiano](it.md) · [日本語](ja.md) · [한국어](ko.md) · [Nederlands](nl.md) · [Polski](pl.md) · [Português](pt.md) · [Русский](ru.md) · [ไทย](th.md) · [Türkçe](tr.md) · [Tiếng Việt](vi.md)
 
-`dsh-files-workbench` · v0.6.2 · DSH `>= 0.2.2-rc.5` · MIT
+`dsh-files-workbench` · v0.7.0 · DSH `>= 0.2.2-rc.5` · MIT
 
 ## Qué resuelve
 
@@ -17,6 +17,7 @@ Este plugin cubre ese hueco sin reemplazar nada:
 - **Anclado al abrir**: en cuanto aparece la pestaña del árbol, el anclaje se ilumina y la barra lateral derecha se divide en dos paneles: árbol a la izquierda, vista previa a la derecha. El estado del anclaje se recuerda por sesión.
 - **Vista previa nativa**: el contenido de los archivos lo renderizan los tipos de vista previa propios de DSH (Markdown, resaltado de sintaxis, imágenes, PDF, Office…). El plugin no lee ningún archivo, no convierte contenido ni pide permisos de escritura.
 - **Reemplazo en el mismo sitio**: cada panel conserva exactamente una pestaña de vista previa; al hacer clic en otro archivo se intercambia su contenido, sin acumular pestañas y sin mover el árbol.
+- **Mostrar con un clic**: mientras el árbol está anclado, la cabecera de la vista previa incorpora un botón de retícula. Un clic expande el árbol anclado hasta ese archivo, lo desplaza hasta dejarlo visible y resalta toda la fila. Las carpetas plegadas se abren nivel a nivel, el resaltado sigue al archivo cuando se previsualiza otro y el botón desaparece al desanclar.
 - **Acerca de & apoyo**: ♥ abre un diálogo integrado que indica a qué plugin pertenece («Banco de trabajo de archivos del espacio de trabajo»), con el grupo QQ **391528810**, los códigos QR de donación del autor, la versión del plugin y los repositorios de GitHub / Gitee; **Detalles del complemento ›** en la parte inferior abre la página de este plugin en la gestión de plugins de DSH, donde se puede activar, desactivar o configurar; al hacer clic en un QR se amplía dentro de DSH en lugar de abrir un navegador.
 - **19 idiomas de interfaz**, sin paso de compilación, sin dependencias adicionales: JavaScript puro.
 
@@ -50,8 +51,9 @@ Desinstalar: quitar el plugin de la lista **Plugins**, o `plugin_manager` `remov
 2. El árbol se abre, el anclaje se ilumina automáticamente y la barra lateral derecha se divide en dos paneles (si ya hay dos paneles o no hay espacio, se aplican las reglas de colocación del host y el anclaje sigue activo).
 3. Hacer clic en un archivo del árbol → la vista previa nativa se abre en el otro panel.
 4. Hacer clic en otro archivo → el contenido de la vista previa se reemplaza en el mismo sitio; el árbol sigue anclado.
-5. ¿Quieres recuperar el comportamiento del host? Haz clic en el anclaje para desanclar; vuelve a hacer clic para anclar de nuevo.
-6. Comentarios, donaciones o códigos QR: hacer clic en ♥ en la cabecera.
+5. Mientras el árbol está anclado, la cabecera de la vista previa muestra un botón de retícula: al hacer clic, el árbol se expande hasta el archivo que se está previsualizando, se desplaza hasta dejarlo visible y resalta toda la fila (las carpetas plegadas se abren nivel a nivel).
+6. ¿Quieres recuperar el comportamiento del host? Haz clic en el anclaje para desanclar; vuelve a hacer clic para anclar de nuevo.
+7. Comentarios, donaciones o códigos QR: hacer clic en ♥ en la cabecera.
 
 ## Relación con la página «Archivos» nativa
 

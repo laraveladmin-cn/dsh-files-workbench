@@ -5,7 +5,7 @@
 <!--LANG_SWITCH-->
 [简体中文](../../README.md) · [繁體中文](zh-Hant.md) · [English](en.md) · [العربية](ar.md) · [Deutsch](de.md) · [Español](es.md) · **Français** · [हिन्दी](hi.md) · [Bahasa Indonesia](id.md) · [Italiano](it.md) · [日本語](ja.md) · [한국어](ko.md) · [Nederlands](nl.md) · [Polski](pl.md) · [Português](pt.md) · [Русский](ru.md) · [ไทย](th.md) · [Türkçe](tr.md) · [Tiếng Việt](vi.md)
 
-`dsh-files-workbench` · v0.6.2 · DSH `>= 0.2.2-rc.5` · MIT
+`dsh-files-workbench` · v0.7.0 · DSH `>= 0.2.2-rc.5` · MIT
 
 ## Ce que cela résout
 
@@ -17,6 +17,7 @@ Ce plugin comble ce manque sans rien remplacer :
 - **Épinglée à l’ouverture** : dès que l’onglet de l’arborescence apparaît, l’épingle s’allume et la barre latérale droite se divise en deux volets — arborescence à gauche, aperçu à droite. L’état de l’épingle est mémorisé par session.
 - **Aperçu natif** : le contenu des fichiers est rendu par les types d’aperçu de DSH lui-même (Markdown, coloration syntaxique, images, PDF, Office…). Le plugin ne lit jamais un fichier, ne convertit aucun contenu et ne demande aucun droit d’écriture.
 - **Remplacement sur place** : chaque volet conserve exactement un onglet d’aperçu ; cliquer sur un autre fichier échange son contenu, sans empiler les onglets et sans déplacer l’arborescence.
+- **Révélation en un clic** : lorsque l’arborescence est épinglée, l’en-tête de l’aperçu gagne un bouton réticule. Un clic déploie l’arborescence épinglée jusqu’à ce fichier, la fait défiler jusqu’à le rendre visible et met toute la ligne en surbrillance. Les dossiers repliés s’ouvrent niveau par niveau, la surbrillance suit lorsqu’un autre fichier est affiché dans l’aperçu, et le désépinglage masque le bouton.
 - **À propos & soutien** : ♥ ouvre une boîte de dialogue intégrée qui indique le plugin auquel elle se rapporte (« Atelier de fichiers de l’espace de travail »), avec le groupe QQ **391528810**, les QR codes de don de l’auteur, la version du plugin et les dépôts GitHub / Gitee ; **Détails de l'extension ›** en bas ouvre la page de ce plugin dans la gestion des plugins de DSH, où il peut être activé, désactivé ou configuré ; cliquer sur un QR code l’agrandit dans DSH au lieu d’ouvrir un navigateur.
 - **19 langues d’interface**, aucune étape de compilation, aucune dépendance supplémentaire — JavaScript pur.
 
@@ -50,8 +51,9 @@ Désinstallation : retirer le plugin de la liste **Plugins**, ou `plugin_manager
 2. L’arborescence s’ouvre, son épingle s’allume automatiquement et la barre latérale droite se divise en deux volets (si deux volets existent déjà ou s’il n’y a pas de place, les règles de placement de l’hôte s’appliquent et l’épingle reste active).
 3. Cliquer sur un fichier de l’arborescence → l’aperçu natif s’ouvre dans l’autre volet.
 4. Cliquer sur un autre fichier → le contenu de l’aperçu est remplacé sur place ; l’arborescence reste épinglée.
-5. Envie de retrouver le comportement de l’hôte ? Cliquer sur l’épingle pour désépingler ; cliquer à nouveau pour réépingler.
-6. Retour, don ou QR codes : cliquer sur ♥ dans l’en-tête.
+5. Lorsque l’arborescence est épinglée, l’en-tête de l’aperçu affiche un bouton réticule : un clic déploie l’arborescence jusqu’au fichier en cours d’aperçu, la fait défiler jusqu’à le rendre visible et met toute la ligne en surbrillance (les dossiers repliés s’ouvrent niveau par niveau).
+6. Envie de retrouver le comportement de l’hôte ? Cliquer sur l’épingle pour désépingler ; cliquer à nouveau pour réépingler.
+7. Retour, don ou QR codes : cliquer sur ♥ dans l’en-tête.
 
 ## Rapport à la page « Fichiers » native
 

@@ -30,6 +30,7 @@
     "support.version": "バージョン",
     "support.repo": "ソースコード",
     "support.details": "プラグインの詳細",
-    "support.openOriginal": "原画像を開く"
+    "support.openOriginal": "原画像を開く",
+    "preview.locate": "ファイルツリーで表示"
   }
 }

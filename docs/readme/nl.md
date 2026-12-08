@@ -5,7 +5,7 @@
 <!--LANG_SWITCH-->
 [简体中文](../../README.md) · [繁體中文](zh-Hant.md) · [English](en.md) · [العربية](ar.md) · [Deutsch](de.md) · [Español](es.md) · [Français](fr.md) · [हिन्दी](hi.md) · [Bahasa Indonesia](id.md) · [Italiano](it.md) · [日本語](ja.md) · [한국어](ko.md) · **Nederlands** · [Polski](pl.md) · [Português](pt.md) · [Русский](ru.md) · [ไทย](th.md) · [Türkçe](tr.md) · [Tiếng Việt](vi.md)
 
-`dsh-files-workbench` · v0.6.2 · DSH `>= 0.2.2-rc.5` · MIT
+`dsh-files-workbench` · v0.7.0 · DSH `>= 0.2.2-rc.5` · MIT
 
 ## Welk probleem het oplost
 
@@ -17,6 +17,7 @@ Deze plug-in vult die leemte zonder iets te vervangen:
 - **Vastgezet bij openen**: zodra het tabblad van de boom verschijnt, licht de pin op en splitst de rechterzijbalk in twee panelen — boom links, voorbeeld rechts. De pin-status wordt per sessie onthouden.
 - **Native voorbeeld**: de inhoud van bestanden wordt weergegeven door de eigen voorbeeldtypen van DSH (Markdown, syntaxiskleuring, afbeeldingen, pdf, Office …). De plug-in leest nooit een bestand, converteert niets en vraagt geen schrijfrechten.
 - **Ter plekke vervangen**: elk paneel houdt precies één voorbeeldtabblad; klikken op een ander bestand vervangt de inhoud, zodat tabbladen zich niet opstapelen en de boom blijft staan.
+- **Met één klik tonen**: in vastgezette toestand krijgt de titelbalk van het voorbeeld een vizierknop. Eén klik klapt de vastgezette boom uit tot dat bestand, scrolt het in beeld en markeert de hele rij. Ingeklapte mappen openen niveau voor niveau, de markering volgt wanneer een ander bestand in het voorbeeld wordt geopend, en losmaken verbergt de knop.
 - **Over en ondersteuning**: ♥ opent een ingebouwd dialoogvenster dat aangeeft bij welke plug-in het hoort, met de QQ-groep **391528810**, de donatie-QR-codes van de auteur, de plug-inversie en de repositories op GitHub / Gitee; **Plug-in details ›** onderaan opent de pagina van deze plug-in in het paneel **Plugins** van DSH om hem in te schakelen, uit te schakelen of te configureren, en een klik op een QR-code vergroot hem binnen DSH in plaats van een browser te openen.
 - **19 interfacetalen**, geen buildstap, geen extra afhankelijkheden — gewoon JavaScript.
 
@@ -50,8 +51,9 @@ Verwijderen: verwijder de plug-in uit de lijst **Plugins**, of gebruik `plugin_m
 2. De boom opent, de pin licht automatisch op en de rechterzijbalk splitst in twee panelen (als er al twee panelen zijn of er is geen ruimte, gelden de plaatsingsregels van de host en blijft de pin aan).
 3. Klik op een bestand in de boom → het native voorbeeld opent in het andere paneel.
 4. Klik op een ander bestand → de inhoud van het voorbeeld wordt ter plekke vervangen; de boom blijft vastgezet.
-5. Wilt u het gedrag van de host terug? Klik op de pin om los te maken; klik nogmaals om weer vast te zetten.
-6. Feedback, donatie of QR-codes: klik op ♥ in de titelbalk.
+5. In vastgezette toestand toont de titelbalk van het voorbeeld een vizierknop: klik erop om de boom uit te klappen tot het bestand dat u nu bekijkt, het in beeld te scrollen en de hele rij te markeren (ingeklapte mappen openen niveau voor niveau).
+6. Wilt u het gedrag van de host terug? Klik op de pin om los te maken; klik nogmaals om weer vast te zetten.
+7. Feedback, donatie of QR-codes: klik op ♥ in de titelbalk.
 
 ## Relatie tot de native pagina ‘Bestanden’
 

@@ -1,5 +1,16 @@
 # 变更记录 · Changelog
 
+## 0.7.0 — 2026-12-08
+
+### 预览标签里新增「在文件树中定位」
+
+- **在哪**：固定态下，DSH 原生文件预览的头部（路径行右侧）多一个瞄准器圆圈图标；点击后，左侧固定的「工作区文件」树会展开到该文件所在位置、滚动到可见处，并用宿主「当前文件」同款底色标出这一行。取消固定后图标消失，因为此时没有固定的树可定位。
+- **怎么实现**：只按宿主的公开接口与现有 DOM 约定操作——在页面里按 `[data-files-root]` 找到包含该文件的树，逐个按下宿主自己的目录展开按钮（`button[aria-expanded]`），等远程目录列表把子行渲染出来，再 `scrollIntoView({ block: 'nearest' })` 并把行标记为 `data-files-workbench-located`；高亮来自插件注入的一条 scoped 样式，使用宿主 `--dsw-alias-interactive-bg-active`（与原生 `.current` 相同）。不复制宿主的树组件、不改它的数据流。
+- **槽位**：`sidebar.right.tab.document.actions`（原生预览头部的动作列表），注册 id `dsh-files-workbench/locate`、`order: 10`；仅在 `pins[session] === true` 时渲染。
+- **异步边界**：目录展开后子项由宿主远程列目录返回，定位逻辑以 40ms 轮询等待目标行（逐级 2s、展开子级 3s 上限），找不到就安静退出，不影响宿主。
+- **19 语言**：`i18n/*.json` 新增 `preview.locate` 一键（共 24 键）；`node scripts/build-i18n.mjs` 重新生成 `client.js` 词典段。
+- **测试**：`test/client.test.mjs` 新增定位控件契约（槽位、仅固定态渲染、按宿主按钮展开、标记行、样式变量、瞄准器图标）；`node --test` 18 项全绿。
+
 ## 0.6.2 — 2026-12-08
 
 ### 修插件详情页的语言切换链接点了没反应

@@ -5,7 +5,7 @@
 <!--LANG_SWITCH-->
 [简体中文](../../README.md) · [繁體中文](zh-Hant.md) · **English** · [العربية](ar.md) · [Deutsch](de.md) · [Español](es.md) · [Français](fr.md) · [हिन्दी](hi.md) · [Bahasa Indonesia](id.md) · [Italiano](it.md) · [日本語](ja.md) · [한국어](ko.md) · [Nederlands](nl.md) · [Polski](pl.md) · [Português](pt.md) · [Русский](ru.md) · [ไทย](th.md) · [Türkçe](tr.md) · [Tiếng Việt](vi.md)
 
-`dsh-files-workbench` · v0.6.2 · DSH `>= 0.2.2-rc.5` · MIT
+`dsh-files-workbench` · v0.7.0 · DSH `>= 0.2.2-rc.5` · MIT
 
 ## What it solves
 
@@ -17,6 +17,7 @@ This plugin fills that gap without replacing anything:
 - **Pinned on open**: as soon as the tree tab appears the pin lights up and the right sidebar splits into two panes — tree on the left, preview on the right. The pin state is remembered per session.
 - **Native preview**: file contents are rendered by DSH's own preview types (Markdown, syntax highlighting, images, PDF, Office…). The plugin never reads a file, converts content or asks for write access.
 - **In-place replacement**: each pane keeps exactly one preview tab; clicking another file swaps its content, so no tab pile-up and the tree stays put.
+- **One-click reveal**: while pinned, the preview header gains a crosshair button. One click expands the pinned tree to that file, scrolls it into view and highlights the whole row. Folded folders open level by level, the highlight follows when you preview another file, and unpinning hides the button.
 - **About & support**: ♥ opens a built-in dialog that says which plugin it belongs to, with the QQ group **391528810**, the author's donation QR codes, the plugin version and the GitHub / Gitee repositories; **Plugin details ›** at the bottom opens the bundle's page in DSH's Plugins panel for enabling, disabling or configuring it, and clicking a QR code enlarges it inside DSH instead of opening a browser.
 - **19 UI languages**, no build step, no extra dependencies — plain JavaScript.
 
@@ -50,8 +51,9 @@ Uninstall: remove the plugin from the **Plugins** list, or `plugin_manager` `rem
 2. The tree opens, its pin lights up automatically and the right sidebar splits into two panes (if two panes already exist or there is no room, the host's placement rules apply and the pin stays on).
 3. Click a file in the tree → the native preview opens in the other pane.
 4. Click another file → the preview content is replaced in place; the tree stays pinned.
-5. Want the host behaviour back? Click the pin to unpin; click it again to pin again.
-6. Feedback, donation or QR codes: click ♥ in the header.
+5. While pinned, the preview header shows a crosshair button: click it to expand the tree to the file being previewed, scroll it into view and highlight the whole row (folded folders open level by level).
+6. Want the host behaviour back? Click the pin to unpin; click it again to pin again.
+7. Feedback, donation or QR codes: click ♥ in the header.
 
 ## Relation to the native "Files" page
 
