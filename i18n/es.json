@@ -4,7 +4,7 @@
   "fallback": "en",
   "meta": {
     "title": "Banco de trabajo de archivos del espacio de trabajo",
-    "description": "Mejora la página «Archivos» nativa de DeepSeek Harness: añade a su cabecera 📌 anclar, 🔀 modo de vista previa y ♥ Acerca de & apoyo. Al abrir el árbol se ancla automáticamente y la barra lateral derecha se divide en dos paneles; al hacer clic en un archivo se entrega a la vista previa nativa de DSH — por defecto, cada archivo abre una nueva pestaña de vista previa como en un editor, hacer clic en un archivo ya abierto solo enfoca su pestaña, y el botón «modo de vista previa» vuelve a una sola pestaña con reemplazo en el mismo sitio. Sin reemplazar la página nativa, solo lectura, 19 idiomas de interfaz. Grupo QQ de discusión: 391528810.",
+    "description": "Barra lateral derecha de DSH «Archivos del espacio de trabajo»: en la cabecera solo se añade un icono; su menú permite anclar o desanclar el árbol, abrir «Donaciones & apoyo» y cambiar entre «Nueva pestaña por archivo» y «Vista previa en el lugar». Al abrir el árbol de archivos se ancla automáticamente y la barra lateral derecha se divide en dos columnas; al hacer clic en un archivo se entrega a la vista previa nativa de DSH. Por defecto, cada archivo abre su propia pestaña de vista previa como en un editor (hacer clic en un archivo ya abierto solo enfoca su pestaña), y con un clic se puede volver al reemplazo en el mismo sitio en una sola pestaña. 19 idiomas de interfaz. Grupo QQ: 391528810.",
     "detail": "docs/DETAIL.es.md"
   },
   "strings": {
@@ -33,6 +33,12 @@
     "support.repo": "Código fuente",
     "support.details": "Detalles del complemento",
     "support.openOriginal": "Abrir original",
-    "preview.locate": "Mostrar en el árbol de archivos"
+    "preview.locate": "Mostrar en el árbol de archivos",
+    "menu.open": "Opciones del árbol",
+    "menu.pin": "Fijar",
+    "menu.pinned": "Fijado",
+    "menu.unpinned": "Sin fijar",
+    "menu.modeTabs": "Nueva pestaña por archivo",
+    "menu.modeReplace": "Vista previa en el lugar (reemplaza en esta pestaña)"
   }
 }

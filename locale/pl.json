@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Warsztat plików obszaru roboczego",
-    "description": "Ulepsza natywną stronę „Pliki” w DeepSeek Harness: dodaje do jej nagłówka 📌 przypnij, 🔀 tryb podglądu i ♥ O wtyczce i wsparcie. Otwarcie drzewa automatycznie je przypina i dzieli prawy pasek boczny na dwa panele; kliknięcie pliku przekazuje go do natywnego podglądu DSH — domyślnie każdy plik otwiera nową kartę podglądu, jak w edytorze, kliknięcie już otwartego pliku tylko aktywuje jego kartę, a przycisk „tryb podglądu” przywraca pojedynczą kartę z podmianą w miejscu. Bez zastępowania natywnej strony, tylko do odczytu, 19 języków interfejsu. Grupa QQ do dyskusji: 391528810.",
+    "description": "Prawy pasek boczny DSH „Pliki obszaru roboczego”: w nagłówku pojawia się tylko jedna ikona — jej menu przypina lub odpina drzewo, otwiera „Darowizny i wsparcie” i przełącza między „nową kartą dla każdego pliku” a „podglądem w miejscu”. Otwarcie drzewa plików automatycznie je przypina i dzieli prawy pasek boczny na dwie kolumny; kliknięcie pliku przekazuje go do natywnego podglądu DSH. Domyślnie każdy plik otwiera własną kartę podglądu, jak w edytorze (kliknięcie już otwartego pliku tylko aktywuje jego kartę), a jednym kliknięciem można wrócić do podmiany w miejscu w jednej karcie. 19 języków interfejsu. Grupa QQ: 391528810.",
     "detail": "docs/DETAIL.pl.md"
   }
 }

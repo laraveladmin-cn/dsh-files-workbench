@@ -1,0 +1,120 @@
+        /* ------------------------------------------------------------ registration */
+
+        // The DSH locale service owns the active interface language. Locales the
+        // client does not ship (everything but zh/en/ja/es/fr/de/ru/pt) are added
+        // to the shared catalog first; every dictionary registers in one call so
+        // `t` resolves the active locale and falls back to English per key.
+        ctx.effect(() => {
+          const disposers = []
+          for (const definition of LOCALE_DEFS) {
+            if (definition.builtin) continue
+            try {
+              disposers.push(ctx.locale.addLanguage({
+                id: definition.id,
+                label: definition.label,
+                fallback: definition.fallback,
+              }))
+            } catch (_error) {
+              // A newer client may already ship this language; keep the dictionary.
+            }
+          }
+          try {
+            disposers.push(ctx.locale.register(NS, DICTS))
+          } catch (_error) {
+            // A second plugin instance owns the namespace; leave it in charge.
+          }
+          return () => {
+            for (const dispose of disposers.reverse()) {
+              try { dispose() } catch (_error) { /* already disposed */ }
+            }
+          }
+        }, 'files-workbench: locales')
+
+        // The Plugins panel exposes a tiny cross-plugin navigation service.
+        // Capture it so the support dialog can link to this bundle's detail
+        // page; the panel itself stays in charge of what that page offers.
+        ctx.inject(['pluginNavigation'], scoped => {
+          pluginNavigation = scoped.pluginNavigation
+          if (snapshot.pluginNavigation !== true) publish({ ...snapshot, pluginNavigation: true })
+          return () => {
+            pluginNavigation = null
+            if (snapshot.pluginNavigation !== false) publish({ ...snapshot, pluginNavigation: false })
+          }
+        })
+
+        // Watch every tab the sidebar commits. The observer has two jobs: close
+        // the plugin's own retired tab kinds from older layouts, and move a
+        // native preview that the pinned workspace-files page opened into the
+        // split pane on the right (the official page itself cannot be hooked).
+        ctx.effect(() => {
+          const sidebar = ctx.sidebarRight
+          const seen = new Set()
+          let busy = false
+          let dirty = false
+
+          const reconcile = () => {
+            if (busy) {
+              dirty = true
+              return
+            }
+            busy = true
+            try {
+              const tabs = sidebar.openTabs.getSnapshot()
+              const fresh = tabs.filter(tab => !seen.has(tab.tabId))
+              for (const tab of fresh) {
+                if (tab.kind !== TREE_KIND && tab.kind !== LEGACY_PREVIEW_KIND) continue
+                seen.add(tab.tabId)
+                safeClose(sidebar, tab.tabId)
+              }
+              for (const tab of fresh) {
+                if (seen.has(tab.tabId)) continue
+                seen.add(tab.tabId)
+                if (typeof tab.contentId !== 'string' || !tab.contentId.startsWith(FILE_PREFIX)) continue
+                const key = sessionKey(tab.sessionId)
+                if (getSnapshot().pins[key] !== true) continue
+                const routedAt_ = routedAt.get(tab.contentId)
+                if (routedAt_ !== undefined && Date.now() - routedAt_ < 3000) continue
+                /* Route out of the notification: opening and closing tabs inside
+                 * the commit that produced them crashes the sidebar render. */
+                setTimeout(() => {
+                  try { routePreview(key, tab) } catch (_error) { /* leave native placement */ }
+                }, 0)
+              }
+              const alive = new Set(tabs.map(tab => tab.tabId))
+              for (const tabId of seen) if (!alive.has(tabId)) seen.delete(tabId)
+            } finally {
+              busy = false
+              if (dirty) {
+                dirty = false
+                queueMicrotask(reconcile)
+              }
+            }
+          }
+
+          const off = sidebar.openTabs.subscribe(reconcile)
+          reconcile()
+          return () => { off() }
+        }, 'files-workbench: native preview router')
+
+        ctx.effect(() => installActionStyles(), 'files-workbench: header action styles')
+
+        // The plugin adds one entry to the official workspace-files page header;
+        // the native page keeps its path, refresh, search and every other action
+        // other plugins contribute.
+        ctx.effect(() => ctx.slots.inject('sidebar.right.tab.files.actions', () => ctx.slots.register(
+          { name: 'sidebar.right.tab.files.actions', id: 'dsh-files-workbench/actions', order: -10, locale: NS },
+          FilesActions,
+        )), 'files-workbench: files actions')
+
+        // The native preview header is a list slot owned by the document
+        // preview; the plugin adds one reveal control there, and only lights it
+        // while the session's tree is pinned.
+        ctx.effect(() => ctx.slots.inject('sidebar.right.tab.document.actions', () => ctx.slots.register(
+          { name: 'sidebar.right.tab.document.actions', id: 'dsh-files-workbench/locate', order: 10, locale: NS },
+          PreviewActions,
+        )), 'files-workbench: preview actions')
+
+        ctx.effect(() => ctx.slots.inject('shell.overlay', () => ctx.slots.register(
+          { name: 'shell.overlay', id: 'dsh-files-workbench/support', order: 40, locale: NS },
+          SupportOverlay,
+        )), 'files-workbench: support overlay')

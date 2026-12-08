@@ -1,7 +1,7 @@
 {
   "name": "dsh-files-workbench",
-  "version": "0.8.0",
-  "description": "DSH 右侧栏「工作区文件」标签页：标题栏注入 📌 固定、🔀 预览方式与 ♥ 关于与支持，打开即固定并分栏，点击文件交给 DSH 原生预览渲染；默认像编辑器一样每个文件一个新预览标签、点已开文件只聚焦，可一键切回单标签原位替换；支持 19 种界面语言。",
+  "version": "0.8.2",
+  "description": "DSH 右侧栏「工作区文件」：标题栏只注入一个图标，点开菜单即可固定/取消固定、切换「新标签预览 / 原位预览」与打开关于与支持。打开文件树即自动固定并把右侧栏分成两栏，点击文件交给 DSH 原生预览渲染；默认像编辑器一样每个文件开一个新预览标签、点已开文件只聚焦，可切回单标签原位替换；支持 19 种界面语言。",
   "type": "module",
   "license": "MIT",
   "keywords": [
@@ -22,6 +22,7 @@
   "files": [
     "index.js",
     "client.js",
+    "src",
     "cordis.patch.yml",
     "locale",
     "icon.svg",
@@ -40,7 +41,9 @@
     "check:i18n": "node scripts/build-i18n.mjs --check",
     "docs": "node scripts/build-lang-switch.mjs",
     "check:docs": "node scripts/build-lang-switch.mjs --check",
-    "check": "node --check client.js && node scripts/build-i18n.mjs --check && node scripts/build-lang-switch.mjs --check && node --test test/*.test.mjs"
+    "check": "node --check client.js && node scripts/build-client.mjs --check && node scripts/build-i18n.mjs --check && node scripts/build-lang-switch.mjs --check && node --test",
+    "build": "node scripts/build-i18n.mjs && node scripts/build-client.mjs",
+    "check:client": "node scripts/build-client.mjs --check"
   },
   "engines": {
     "dsh": ">=0.2.2-rc.5"

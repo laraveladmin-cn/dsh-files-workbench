@@ -1,11 +1,11 @@
 # Bàn làm việc tệp của không gian làm việc · dsh-files-workbench
 
-**Plugin không vẽ lại trang “Tệp” của DeepSeek Harness — nó chỉ thêm ba biểu tượng vào chính thanh tiêu đề của trang đó: 📌 ghim, 🔀 chế độ xem trước và ♥ ủng hộ. Mở cây tệp sẽ tự ghim cây và chia thanh bên phải thành hai khung; nhấp vào một tệp sẽ giao tệp đó cho bản xem trước gốc của DSH — mặc định mỗi tệp mở trong một tab mới như trình soạn thảo, và một cú nhấp chuyển lại kiểu thay thế tại chỗ — nên cây không bao giờ dịch chuyển còn hiển thị Markdown, tô sáng mã, hình ảnh, PDF và Office đều giữ nguyên bản gốc.**
+**Plugin không vẽ lại trang “Tệp” của DeepSeek Harness — nó chỉ thêm một biểu tượng vào chính thanh tiêu đề của trang đó: menu của nó gồm ghim/bỏ ghim, “Quyên góp & ủng hộ” và chế độ xem trước. Mở cây tệp sẽ tự ghim cây và chia thanh bên phải thành hai khung; nhấp vào một tệp sẽ giao tệp đó cho bản xem trước gốc của DSH — mặc định mỗi tệp mở trong một tab mới như trình soạn thảo, và một cú nhấp chuyển lại kiểu thay thế tại chỗ — nên cây không bao giờ dịch chuyển còn hiển thị Markdown, tô sáng mã, hình ảnh, PDF và Office đều giữ nguyên bản gốc.**
 
 <!--LANG_SWITCH-->
 [简体中文](../../README.md) · [繁體中文](zh-Hant.md) · [English](en.md) · [العربية](ar.md) · [Deutsch](de.md) · [Español](es.md) · [Français](fr.md) · [हिन्दी](hi.md) · [Bahasa Indonesia](id.md) · [Italiano](it.md) · [日本語](ja.md) · [한국어](ko.md) · [Nederlands](nl.md) · [Polski](pl.md) · [Português](pt.md) · [Русский](ru.md) · [ไทย](th.md) · [Türkçe](tr.md) · **Tiếng Việt**
 
-`dsh-files-workbench` · v0.8.0 · DSH `>= 0.2.2-rc.5` · MIT
+`dsh-files-workbench` · v0.8.2 · DSH `>= 0.2.2-rc.5` · MIT
 
 ## Vấn đề được giải quyết
 
@@ -13,20 +13,20 @@ Trên trang “Tệp” gốc của DSH, cây nhường chỗ cho bản xem trư
 
 Plugin này lấp khoảng trống đó mà không thay thế bất cứ thứ gì:
 
-- **Trang gốc được tăng cường**: đường dẫn, làm mới, tìm kiếm và menu VS Code giữ nguyên vị trí; bổ sung duy nhất là ba biểu tượng ở bên phải thanh tiêu đề đó: **📌 ghim** (hiển thị trạng thái hiện tại), **🔀 chế độ xem trước** và **♥ ủng hộ**.
+- **Trang gốc được tăng cường**: đường dẫn, làm mới, tìm kiếm và menu VS Code giữ nguyên vị trí; bổ sung duy nhất là **biểu tượng “cây không gian làm việc”** ở bên phải thanh tiêu đề đó. Biểu tượng mở một menu nhỏ với ba lựa chọn: “Ghim cây”/“Bỏ ghim” (dấu kiểm cho biết trạng thái hiện tại), **“Quyên góp & ủng hộ”**, và một hàng chế độ xem trước chuyển đổi giữa “Tab mới cho mỗi tệp” và “Xem trước tại chỗ” (hàng chế độ này chỉ có ý nghĩa khi đã ghim).
 - **Ghim khi mở**: ngay khi tab cây xuất hiện, ghim sáng lên và thanh bên phải chia thành hai khung — cây bên trái, bản xem trước bên phải. Trạng thái ghim được ghi nhớ theo phiên.
 - **Bản xem trước gốc**: nội dung tệp được hiển thị bởi chính các kiểu xem trước của DSH (Markdown, tô sáng cú pháp, hình ảnh, PDF, Office…). Plugin không đọc tệp, không chuyển đổi nội dung và không xin quyền ghi.
 - **Tab mới theo mặc định, như trong trình soạn thảo**: mỗi lần nhấp tệp sẽ mở một tab mới trong khung xem trước và giữ các tab trước đó; nhấp vào tệp đã mở chỉ tập trung vào tab của nó. Trang mặc định mà host đặt khi chia chỉ được bản xem trước đầu tiên đảm nhận.
-- **Thay thế tại chỗ khi cần**: nhấp **🔀 chế độ xem trước** để trở lại hành vi cũ — một tab xem trước cho mỗi khung, và nhấp tệp khác sẽ hoán đổi nội dung. Trong chế độ này **⌘/Ctrl+nhấp** vẫn mở tab mới. Chế độ được ghi nhớ theo phiên và tồn tại sau khi khởi động lại.
+- **Thay thế tại chỗ khi cần**: nhấp vào hàng chế độ xem trước trong menu của biểu tượng và chuyển sang **Xem trước tại chỗ** để trở lại hành vi cũ — một tab xem trước cho mỗi khung, và nhấp tệp khác sẽ hoán đổi nội dung. Trong chế độ này **⌘/Ctrl+nhấp** vẫn mở tab mới. Chế độ được ghi nhớ theo phiên và tồn tại sau khi khởi động lại.
 - **Hiển thị bằng một cú nhấp**: khi cây được ghim, thanh tiêu đề của bản xem trước có thêm nút tâm ngắm. Một cú nhấp mở rộng cây đã ghim đến tệp đó, cuộn đến vị trí nhìn thấy và tô sáng toàn bộ hàng. Các thư mục đã thu gọn mở dần từng cấp, phần tô sáng di chuyển theo khi xem trước tệp khác, và bỏ ghim sẽ ẩn nút.
-- **Giới thiệu & ủng hộ**: ♥ mở hộp thoại tích hợp cho biết hộp thoại này thuộc plugin nào, kèm nhóm QQ **391528810**, mã QR quyên góp của tác giả, phiên bản plugin và kho GitHub / Gitee; **Chi tiết plugin ›** ở cuối mở trang của plugin này trong mục **Plugins** của DSH để bật, tắt hoặc cấu hình, và nhấp vào mã QR sẽ phóng to ngay trong DSH thay vì mở trình duyệt.
+- **Quyên góp & ủng hộ**: mục thứ hai trong menu của biểu tượng mở hộp thoại tích hợp cho biết hộp thoại này thuộc plugin nào, kèm nhóm QQ **391528810**, mã QR quyên góp của tác giả, phiên bản plugin và kho GitHub / Gitee; **Chi tiết plugin ›** ở cuối mở trang của plugin này trong mục **Plugins** của DSH để bật, tắt hoặc cấu hình, và nhấp vào mã QR sẽ phóng to ngay trong DSH thay vì mở trình duyệt.
 - **19 ngôn ngữ giao diện**, không có bước build, không phụ thuộc thêm — JavaScript thuần.
 
 ## Ảnh chụp màn hình
 
-![Khung đỏ: thanh tiêu đề trang Tệp gốc có thêm ba nút ghim, chế độ xem trước và ủng hộ; khung bên phải là bản xem trước gốc của DSH](../images/window.en.png)
+![Khung đỏ: thanh tiêu đề trang Tệp gốc có thêm một biểu tượng “cây không gian làm việc” với menu gồm ghim, “Quyên góp & ủng hộ” và chế độ xem trước; khung bên phải là bản xem trước gốc của DSH](../images/window.en.png)
 
-> Chú thích: ① ba biểu tượng được thêm vào thanh tiêu đề của trang gốc (📌 ghim / 🔀 chế độ xem trước / ♥ giới thiệu & ủng hộ); ② trang “Tệp” gốc — ghim khi mở; ③ bản xem trước gốc của DeepSeek Harness — mặc định một tab cho mỗi tệp, có thể chuyển sang thay thế tại chỗ.
+> Chú thích: ① một biểu tượng “cây không gian làm việc” được thêm vào thanh tiêu đề của trang gốc cùng menu của nó (ghim / quyên góp & ủng hộ / chế độ xem trước); ② trang “Tệp” gốc — ghim khi mở; ③ bản xem trước gốc của DeepSeek Harness — mặc định một tab cho mỗi tệp, có thể chuyển sang thay thế tại chỗ.
 
 | Giới thiệu & ủng hộ | Mã QR phóng to trong ứng dụng |
 | --- | --- |
@@ -51,21 +51,21 @@ Gỡ cài đặt: xóa plugin khỏi danh sách **Plugins**, hoặc dùng `plugi
 1. Mở thanh bên phải, nhấp **+** ở trên cùng, rồi chọn thẻ **Cây tệp đã ghim** ở trang hướng dẫn.
 2. Cây mở ra, ghim tự sáng và thanh bên phải chia thành hai khung (nếu đã có hai khung hoặc không đủ chỗ, quy tắc bố trí của host được áp dụng và ghim vẫn bật).
 3. Nhấp một tệp trong cây → bản xem trước gốc của DSH mở ở khung còn lại (mặc định trong một tab xem trước mới).
-4. Nhấp tệp khác → một tab nữa mở ra và mọi tab trước đó vẫn còn; nhấp vào tệp đã mở chỉ tập trung vào nó. Để quay lại “một tab duy nhất thay thế tại chỗ”, nhấp **🔀 chế độ xem trước** trên thanh tiêu đề (trong chế độ đó ⌘/Ctrl+nhấp vẫn mở tab mới).
+4. Nhấp tệp khác → một tab nữa mở ra và mọi tab trước đó vẫn còn; nhấp vào tệp đã mở chỉ tập trung vào nó. Để quay lại “một tab duy nhất thay thế tại chỗ”, mở menu của **biểu tượng “cây không gian làm việc”** và nhấp vào hàng chế độ để chuyển sang **Xem trước tại chỗ** (trong chế độ đó ⌘/Ctrl+nhấp vẫn mở tab mới).
 5. Khi cây được ghim, thanh tiêu đề của bản xem trước hiển thị nút tâm ngắm: nhấp vào đó để mở rộng cây đến tệp đang xem trước, cuộn đến vị trí nhìn thấy và tô sáng toàn bộ hàng (các thư mục đã thu gọn mở dần từng cấp).
-6. Muốn trả hành vi cho host? Nhấp ghim để bỏ ghim; nhấp lần nữa để ghim lại.
-7. Phản hồi, quyên góp hoặc mã QR: nhấp ♥ trên thanh tiêu đề.
+6. Muốn trả hành vi cho host? Bỏ dấu kiểm **Ghim cây** trong menu; đánh dấu lại để ghim lại.
+7. Phản hồi, quyên góp hoặc mã QR: **Quyên góp & ủng hộ**, mục thứ hai trong menu.
 
 ## Quan hệ với trang “Tệp” gốc
 
 - **Tăng cường, không thay thế**: không có kiểu trang riêng, không có trình xem tự vẽ, không có logic đọc tệp.
-- Bổ sung trực quan duy nhất là ba biểu tượng trên thanh tiêu đề trang gốc; ghim chỉ sắp xếp bố cục và bỏ ghim là trả toàn bộ quyền điều khiển về host.
+- Bổ sung trực quan duy nhất là một biểu tượng và menu của nó trên thanh tiêu đề trang gốc; ghim chỉ sắp xếp bố cục và bỏ ghim là trả toàn bộ quyền điều khiển về host.
 - Plugin không chiếm tab khác, không đọc DOM của plugin khác và không thay đổi quyền của host hay ranh giới không gian làm việc.
 
 ## Cách hoạt động (dành cho người đóng góp)
 
-- Ba nút được tiêm vào thanh tiêu đề tệp gốc qua `ctx.slots.inject('sidebar.right.tab.files.actions', …)` — slot này do gói files gốc khai báo bên trong `FilesBody` và mang `absolutePath` theo phiên.
-- Trạng thái ghim chỉ nằm trong `localStorage` (theo phiên); mặc định là không ghim và biểu tượng thể hiện trạng thái qua `aria-pressed`.
+- Một nút lối vào được tiêm vào thanh tiêu đề tệp gốc qua `ctx.slots.inject('sidebar.right.tab.files.actions', …)` — slot này do gói files gốc khai báo bên trong `FilesBody` và mang `absolutePath` theo phiên. Nút mở menu do plugin tự vẽ (`role="menu"` + `menuitemcheckbox`).
+- Trạng thái ghim chỉ nằm trong `localStorage` (theo phiên); mặc định là không ghim và các hàng trong menu thể hiện trạng thái qua `aria-checked`.
 - Khi cây được ghim, plugin chặn thao tác nhấp trên các hàng tệp ở trang “Tệp” gốc trong giai đoạn capture (hàng thư mục, trạng thái không ghim và các cú nhấp khác không bị ảnh hưởng), phân giải địa chỉ `dsh-resource://file/session/<sid>/<path>` rồi gọi trực tiếp `ctx.sidebarRight.openResource(address, { paneId, revealIfOpened: false })` vào khung xem trước, nên khung của cây không bao giờ nhấp nháy. Khi cú nhấp không bị chặn (ví dụ khi host mở tệp bằng chương trình), plugin chuyển sang đường quan sát: tìm tab của host trong ảnh chụp `ctx.sidebarRight.openTabs`, mở lại bằng `openResource(..., { replaceTab })` trong khung đã ghim rồi đóng bản sao của host trong `setTimeout` — thay đổi bố cục ngay trong cùng thông báo sẽ khiến surface bị crash.
 - Chế độ xem trước: `localStorage` lưu `modes[sessionId]` theo phiên (giá trị mặc định `tabs` không bao giờ được ghi). Ở chế độ `tabs`, plugin ghi nhớ các tab xem trước do nó mở (`opened`, tối đa 64) để chỉ tập trung vào tab của mình; ở chế độ `replace`, nó trỏ `replaceTab` tới tab xem trước hiện tại của khung đó để thay thế tại chỗ.
 - Việc chia dùng `ctx.sidebarRight.split()` rồi dọn tab mồi của khung mới bằng hiệu `openTabs`; host cho tối đa hai khung, nên khi không đủ chỗ plugin từ bỏ việc chia và trả về cách bố trí gốc.
@@ -91,7 +91,7 @@ Nếu Bàn làm việc tệp của không gian làm việc giúp ích cho bạn,
 | --- | --- |
 | [![Mã QR Alipay](https://www.laraveladmin.cn/dist/img/alipay.jpg)](https://www.laraveladmin.cn/dist/img/alipay.jpg) | [![Mã QR WeChat Pay](https://www.laraveladmin.cn/dist/img/wxpay-2026.jpg)](https://www.laraveladmin.cn/dist/img/wxpay-2026.jpg) |
 
-Lối vào tương tự cũng có trong plugin: ♥ trên thanh tiêu đề trang Tệp → “Giới thiệu & ủng hộ”, nơi có phiên bản, mã QR nhóm QQ và mã quyên góp; nhấp vào mã QR sẽ phóng to ngay trong DSH thay vì mở trình duyệt.
+Lối vào tương tự cũng có trong plugin: biểu tượng trên thanh tiêu đề trang Tệp → “Quyên góp & ủng hộ” trong menu, nơi có phiên bản, mã QR nhóm QQ và mã quyên góp; nhấp vào mã QR sẽ phóng to ngay trong DSH thay vì mở trình duyệt.
 
 ## Giấy phép
 

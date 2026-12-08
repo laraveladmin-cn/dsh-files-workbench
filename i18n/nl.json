@@ -4,7 +4,7 @@
   "fallback": "en",
   "meta": {
     "title": "Werkbank voor werkruimtebestanden",
-    "description": "Verbetert de native pagina ‘Bestanden’ van DeepSeek Harness: voegt 📌 vastzetten, 🔀 voorbeeldmodus en ♥ Over en ondersteuning toe aan de titelbalk. De boom openen zet hem automatisch vast en splitst de rechterzijbalk in twee panelen; een klik op een bestand geeft het door aan het native voorbeeld van DSH — standaard opent elk bestand een nieuw voorbeeldtabblad, zoals in een editor, een klik op een al geopend bestand focust alleen dat tabblad, en de knop ‘voorbeeldmodus’ schakelt terug naar één tabblad met vervangen ter plekke. Geen vervanging van de native pagina, alleen-lezen, 19 interfacetalen. QQ-groep voor discussie: 391528810.",
+    "description": "Rechterzijbalk van DSH ‘Werkruimtebestanden’: de titelbalk krijgt één pictogram — via het menu zet je de boom vast of los, open je ‘Doneren en ondersteuning’ en schakel je tussen ‘nieuw tabblad per bestand’ en ‘inline-voorbeeld’. De bestandsboom openen zet hem automatisch vast en splitst de rechterzijbalk in twee kolommen; een klik op een bestand geeft het door aan het native voorbeeld van DSH. Standaard opent elk bestand zijn eigen voorbeeldtabblad, zoals in een editor (een klik op een al geopend bestand focust alleen dat tabblad), en met één klik schakel je terug naar vervangen ter plekke in één tabblad. 19 interfacetalen. QQ-groep: 391528810.",
     "detail": "docs/DETAIL.nl.md"
   },
   "strings": {
@@ -33,6 +33,12 @@
     "support.repo": "Broncode",
     "support.details": "Plug-in details",
     "support.openOriginal": "Origineel openen",
-    "preview.locate": "Tonen in bestandsboom"
+    "preview.locate": "Tonen in bestandsboom",
+    "menu.open": "Boomopties",
+    "menu.pin": "Vastmaken",
+    "menu.pinned": "Vastgemaakt",
+    "menu.unpinned": "Niet vastgemaakt",
+    "menu.modeTabs": "Nieuw tabblad per bestand",
+    "menu.modeReplace": "Inline-voorbeeld (vervangt in dit tabblad)"
   }
 }

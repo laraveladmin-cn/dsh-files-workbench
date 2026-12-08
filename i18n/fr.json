@@ -4,7 +4,7 @@
   "fallback": "en",
   "meta": {
     "title": "Atelier de fichiers de l’espace de travail",
-    "description": "Améliore la page « Fichiers » native de DeepSeek Harness : ajoute à son en-tête 📌 épingler, 🔀 mode d’aperçu et ♥ À propos & soutien. Ouvrir l’arborescence l’épingle et divise la barre latérale droite en deux volets ; un clic sur un fichier le confie à l’aperçu natif de DSH — par défaut, chaque fichier ouvre un nouvel onglet d’aperçu, comme dans un éditeur, un clic sur un fichier déjà ouvert ne fait que mettre son onglet au premier plan, et le bouton « mode d’aperçu » repasse à un onglet unique avec remplacement sur place. Sans remplacer la page native, lecture seule, 19 langues d’interface. Groupe QQ de discussion : 391528810.",
+    "description": "Barre latérale droite de DSH « Fichiers de l’espace de travail » : l’en-tête ne reçoit qu’une seule icône — son menu permet d’épingler ou de désépingler l’arborescence, d’ouvrir « Dons & soutien », et de basculer entre « Nouvel onglet par fichier » et « Aperçu sur place ». Ouvrir l’arborescence des fichiers l’épingle automatiquement et divise la barre latérale droite en deux colonnes ; un clic sur un fichier le confie à l’aperçu natif de DSH. Par défaut, chaque fichier ouvre son propre onglet d’aperçu, comme dans un éditeur (un clic sur un fichier déjà ouvert ne fait que mettre son onglet au premier plan), et un clic suffit pour revenir au remplacement sur place dans un seul onglet. 19 langues d’interface. Groupe QQ : 391528810.",
     "detail": "docs/DETAIL.fr.md"
   },
   "strings": {
@@ -33,6 +33,12 @@
     "support.repo": "Code source",
     "support.details": "Détails de l'extension",
     "support.openOriginal": "Ouvrir l'original",
-    "preview.locate": "Afficher dans l’arborescence"
+    "preview.locate": "Afficher dans l’arborescence",
+    "menu.open": "Options de l’arborescence",
+    "menu.pin": "Épingler",
+    "menu.pinned": "Épinglé",
+    "menu.unpinned": "Non épinglé",
+    "menu.modeTabs": "Nouvel onglet par fichier",
+    "menu.modeReplace": "Aperçu sur place (remplace dans cet onglet)"
   }
 }

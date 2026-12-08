@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Bàn làm việc tệp của không gian làm việc",
-    "description": "Nâng cao trang “Tệp” gốc của DeepSeek Harness: thêm 📌 ghim, 🔀 chế độ xem trước và ♥ Giới thiệu & ủng hộ vào thanh tiêu đề. Mở cây tệp sẽ tự động ghim cây và chia thanh bên phải thành hai khung; nhấp vào một tệp sẽ giao tệp đó cho bản xem trước gốc của DSH — mặc định mỗi tệp mở một tab xem trước mới như trong trình soạn thảo, nhấp vào tệp đã mở chỉ chuyển tiêu điểm đến tab đó, và nút “chế độ xem trước” chuyển lại về một tab duy nhất với thay thế tại chỗ. Không thay thế trang gốc, chỉ đọc, 19 ngôn ngữ giao diện. Nhóm thảo luận QQ: 391528810.",
+    "description": "Thanh bên phải của DSH “Tệp không gian làm việc”: thanh tiêu đề chỉ được thêm một biểu tượng — menu của nó ghim hoặc bỏ ghim cây, mở “Quyên góp & ủng hộ”, và chuyển đổi giữa “tab mới cho mỗi tệp” và “xem trước tại chỗ”. Mở cây tệp sẽ tự động ghim cây và chia thanh bên phải thành hai cột; nhấp vào một tệp sẽ giao tệp đó cho bản xem trước gốc của DSH. Theo mặc định, mỗi tệp mở tab xem trước riêng như trong trình soạn thảo (nhấp vào tệp đã mở chỉ chuyển tiêu điểm đến tab đó), và có thể quay lại chế độ thay thế tại chỗ trong một tab chỉ bằng một cú nhấp. 19 ngôn ngữ giao diện. Nhóm QQ: 391528810.",
     "detail": "docs/DETAIL.vi.md"
   }
 }

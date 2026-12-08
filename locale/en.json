@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Workspace Files Workbench",
-    "description": "Enhances DeepSeek Harness's native Files page: adds 📌 pin, 🔀 preview mode and ♥ about & support to its header. Opening the tree pins it and splits the right sidebar; clicking a file hands it to DSH's native preview — every file opens a new preview tab by default, like an editor, clicking an open file only focuses it, and the preview-mode button switches back to a single in-place tab. No native page replacement, read-only, 19 interface languages. Discussion QQ group: 391528810.",
+    "description": "DSH right sidebar “Workspace Files”: the header gets a single icon whose menu pins/unpins the tree, opens donate & support, and toggles “new tab per file” / “in-place preview”. Opening the file tree pins it automatically and splits the sidebar into two columns; clicking a file hands it to DSH's native preview. By default every file opens in its own preview tab like an editor (clicking an open file just focuses it), with a one-click switch back to single-tab in-place replacement. Ships 19 interface languages. QQ group: 391528810.",
     "detail": "docs/DETAIL.en.md"
   }
 }

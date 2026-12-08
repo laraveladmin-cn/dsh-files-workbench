@@ -4,7 +4,7 @@
   "fallback": "en",
   "meta": {
     "title": "Çalışma Alanı Dosya Tezgahı",
-    "description": "DeepSeek Harness'ın yerleşik “Dosyalar” sayfasını geliştirir: başlık çubuğuna 📌 sabitle, 🔀 önizleme modu ve ♥ Hakkında ve destek ekler. Ağacı açmak onu otomatik olarak sabitler ve sağ kenar çubuğunu iki panele böler; bir dosyaya tıklamak dosyayı DSH'nin yerleşik önizlemesine devreder — varsayılan olarak her dosya bir düzenleyicideki gibi yeni bir önizleme sekmesinde açılır, zaten açık olan bir dosyaya tıklamak yalnızca o sekmeye odaklanır ve “önizleme modu” düğmesi yerinde değiştirme yapan tek bir sekmeye geri döner. Yerleşik sayfa değiştirilmez, salt okunur, 19 arayüz dili. Tartışma için QQ grubu: 391528810.",
+    "description": "DSH sağ kenar çubuğu “Çalışma alanı dosyaları”: başlık çubuğuna yalnızca tek bir simge eklenir — menüsü ağacı sabitler ya da sabitlemeyi kaldırır, “Bağış ve destek”i açar ve “dosya başına yeni sekme” ile “yerinde önizleme” arasında geçiş yapar. Dosya ağacını açmak onu otomatik olarak sabitler ve sağ kenar çubuğunu iki sütuna böler; bir dosyaya tıklamak dosyayı DSH'nin yerleşik önizlemesine devreder. Varsayılan olarak her dosya, bir düzenleyicideki gibi kendi önizleme sekmesinde açılır (açık bir dosyaya tıklamak yalnızca o sekmeye odaklanır) ve tek tıkla tek sekmeli yerinde değiştirmeye geri dönülebilir. 19 arayüz dili. QQ grubu: 391528810.",
     "detail": "docs/DETAIL.tr.md"
   },
   "strings": {
@@ -33,6 +33,12 @@
     "support.repo": "Kaynak kodu",
     "support.details": "Eklenti ayrıntıları",
     "support.openOriginal": "Orijinali aç",
-    "preview.locate": "Dosya ağacında göster"
+    "preview.locate": "Dosya ağacında göster",
+    "menu.open": "Ağaç seçenekleri",
+    "menu.pin": "Sabitle",
+    "menu.pinned": "Sabitlendi",
+    "menu.unpinned": "Sabit değil",
+    "menu.modeTabs": "Dosya başına yeni sekme",
+    "menu.modeReplace": "Yerinde önizleme (bu sekmede değiştirir)"
   }
 }

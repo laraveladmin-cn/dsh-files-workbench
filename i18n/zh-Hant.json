@@ -4,7 +4,7 @@
   "fallback": "zh",
   "meta": {
     "title": "工作區檔案工作台",
-    "description": "增強 DeepSeek Harness 原生「檔案」頁：標題列加入 📌 固定圖釘、🔀 預覽方式與 ♥ 關於與支援。打開檔案樹即自動固定並把右側欄分成兩欄，點擊檔案交給 DSH 原生預覽渲染；預設像編輯器一樣每個檔案開一個新預覽分頁、點已開啟的檔案只聚焦該分頁，點「預覽方式」可切回單一分頁原位替換。不替換原生頁面、唯讀、支援 19 種介面語言。交流 QQ 群：391528810。",
+    "description": "DSH 右側欄「工作區檔案」：標題列只注入一個圖示，點開選單即可釘選／取消釘選、開啟捐贈與關於支援、切換「新分頁預覽／原位預覽」。打開檔案樹即自動釘選並把右側欄分成兩欄，點擊檔案交給 DSH 原生預覽渲染；預設像編輯器一樣每個檔案開一個新預覽分頁、點已開啟的檔案只聚焦，可切回單一分頁原位替換；支援 19 種介面語言。交流 QQ 群：391528810。",
     "detail": "docs/DETAIL.zh-Hant.md"
   },
   "strings": {
@@ -33,6 +33,12 @@
     "support.repo": "開源倉庫",
     "support.details": "外掛詳情",
     "support.openOriginal": "開啟原圖",
-    "preview.locate": "在檔案樹中定位"
+    "preview.locate": "在檔案樹中定位",
+    "menu.open": "目錄樹選項",
+    "menu.pin": "固定",
+    "menu.pinned": "已固定",
+    "menu.unpinned": "未固定",
+    "menu.modeTabs": "新分頁預覽",
+    "menu.modeReplace": "原位預覽（同一分頁內替換）"
   }
 }

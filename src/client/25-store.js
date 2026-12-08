@@ -1,0 +1,110 @@
+    /* ---------------------------------------------------------------- store */
+
+    function asRecord(value) {
+      return value !== null && typeof value === 'object' && !Array.isArray(value) ? value : {}
+    }
+
+    const PREVIEW_MODES = ['tabs', 'replace']
+
+    function loadState() {
+      const empty = { pins: {}, previews: {}, modes: {} }
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY)
+        if (raw === null) return empty
+        const parsed = JSON.parse(raw)
+        const pins = asRecord(asRecord(parsed).pins)
+        const previews = {}
+        for (const [key, value] of Object.entries(asRecord(asRecord(parsed).previews))) {
+          const entry = asRecord(value)
+          const paneId = typeof entry.paneId === 'string' ? entry.paneId : undefined
+          if (paneId === undefined) continue
+          previews[key] = {
+            paneId,
+            tabId: typeof entry.tabId === 'string' ? entry.tabId : undefined,
+            seedTabId: typeof entry.seedTabId === 'string' ? entry.seedTabId : undefined,
+            /* Preview tabs this plugin opened in the remembered pane. Used to
+             * focus an already open file instead of stacking a duplicate. */
+            opened: Array.isArray(entry.opened) ? entry.opened.filter(id => typeof id === 'string').slice(-64) : [],
+          }
+        }
+        const modes = {}
+        for (const [key, value] of Object.entries(asRecord(asRecord(parsed).modes))) {
+          if (PREVIEW_MODES.includes(value)) modes[key] = value
+        }
+        return { pins, previews, modes }
+      } catch (_error) {
+        return empty
+      }
+    }
+
+    let snapshot = { ...loadState(), supportOpen: false, pluginNavigation: false }
+    const listeners = new Set()
+    /* Sessions whose tree tab has already turned the pin on by itself: a manual
+     * unpin must survive remounting the body. */
+    const autoPinned = new Set()
+    /* The Plugins panel's navigation service, once its client plugin is loaded.
+     * `openBundle` is how the support dialog links to this bundle's own page. */
+    let pluginNavigation = null
+
+    function getSnapshot() {
+      return snapshot
+    }
+
+    function subscribe(listener) {
+      listeners.add(listener)
+      return () => { listeners.delete(listener) }
+    }
+
+    function publish(next) {
+      snapshot = next
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          pins: snapshot.pins,
+          previews: snapshot.previews,
+          modes: snapshot.modes,
+        }))
+      } catch (_error) { /* storage unavailable: state is session-only */ }
+      for (const listener of [...listeners]) listener()
+    }
+
+    function setPinned(key, value) {
+      const pins = { ...snapshot.pins }
+      if (value) pins[key] = true
+      else {
+        delete pins[key]
+        /* A manual unpin is a decision; do not undo it on the next mount. */
+        autoPinned.add(key)
+      }
+      publish({ ...snapshot, pins })
+    }
+
+    function rememberPreview(key, entry) {
+      const previews = { ...snapshot.previews }
+      if (entry === undefined || (entry.tabId === undefined && entry.paneId === undefined)) delete previews[key]
+      else previews[key] = entry
+      publish({ ...snapshot, previews })
+    }
+
+    /* How a pinned tree opens files in the preview pane:
+     * - 'tabs'    (default) every file gets its own tab, like an editor;
+     * - 'replace' the pane keeps one preview tab and rewrites its content.
+     * Only the non-default choice is stored. */
+    function previewModeOf(key) {
+      return snapshot.modes[key] === 'replace' ? 'replace' : 'tabs'
+    }
+
+    function setPreviewMode(key, mode) {
+      const modes = { ...snapshot.modes }
+      if (mode === 'replace') modes[key] = 'replace'
+      else delete modes[key]
+      publish({ ...snapshot, modes })
+    }
+
+    function setSupportOpen(open) {
+      if (snapshot.supportOpen === open) return
+      publish({ ...snapshot, supportOpen: open })
+    }
+
+    function useWorkbenchState() {
+      return React.useSyncExternalStore(subscribe, getSnapshot, getSnapshot)
+    }

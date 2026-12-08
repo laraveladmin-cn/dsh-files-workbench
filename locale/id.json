@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Meja Kerja File Ruang Kerja",
-    "description": "Meningkatkan halaman “File” asli DeepSeek Harness: menambahkan 📌 sematan, 🔀 mode pratinjau, dan ♥ Tentang & dukungan ke header-nya. Membuka pohon akan menyematkannya secara otomatis dan membagi bilah samping kanan menjadi dua panel; mengklik file menyerahkannya ke pratinjau asli DSH — secara default setiap file membuka tab pratinjau baru seperti di editor, mengklik file yang sudah terbuka hanya memfokuskan tabnya, dan tombol “mode pratinjau” mengembalikan ke satu tab dengan penggantian di tempat. Bukan penggantian halaman asli, hanya-baca, 19 bahasa antarmuka. Grup diskusi QQ: 391528810.",
+    "description": "Bilah samping kanan DSH “File ruang kerja”: header hanya mendapat satu ikon — menunya menyematkan atau melepas sematan pohon, membuka “Donasi & dukungan”, serta beralih antara “tab baru per file” dan “pratinjau di tempat”. Membuka pohon file akan menyematkannya secara otomatis dan membagi bilah samping kanan menjadi dua kolom; mengklik file menyerahkannya ke pratinjau asli DSH. Secara default setiap file membuka tab pratinjaunya sendiri seperti di editor (mengklik file yang sudah terbuka hanya memfokuskan tabnya), dan dengan satu klik dapat kembali ke penggantian di tempat dalam satu tab. 19 bahasa antarmuka. Grup QQ: 391528810.",
     "detail": "docs/DETAIL.id.md"
   }
 }

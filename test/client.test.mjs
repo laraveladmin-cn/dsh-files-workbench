@@ -25,6 +25,19 @@ test('the plugin adds its actions to the official files page instead of drawing 
   assert.ok(client.includes("ctx.slots.inject('sidebar.right.tab.files.actions'"), 'files.actions slot is not used')
   assert.ok(client.includes("data-files-workbench-pin"), 'pin button markup is missing')
   assert.ok(client.includes("data-files-workbench-support"), 'support button markup is missing')
+  // One header entry only: the rest of the controls live in its menu.
+  assert.match(client, /function FilesActions\(props\)/)
+  assert.match(client, /data-files-workbench-entry/)
+  assert.match(client, /'aria-haspopup': 'menu'/)
+  assert.match(client, /role: 'menu'/)
+  assert.match(client, /'aria-checked': checked === true/)
+  assert.match(client, /dsw-icon-workspace-tree-outline-regular/)
+  assert.match(client, /function IconCheck/)
+  // The menu closes when the page around it is used.
+  assert.match(client, /document\.addEventListener\('pointerdown', onPointerDown, true\)/)
+  assert.match(client, /event\.key !== 'Escape'/)
+  // No leftover debug hook may ship.
+  assert.ok(!client.includes('window.__fw'), 'the temporary debug hook is still present')
   // The native page keeps its own tree, preview, path, refresh and search.
   assert.ok(!client.includes('remote.workspaceFiles'), 'client still reads files itself')
   assert.ok(!client.includes('sidebar.files.navigator'), 'plugin still draws the tree itself')
@@ -36,10 +49,10 @@ test('the pin lights itself and moves the native preview into the split pane', (
   assert.match(client, /paneId = sidebar\.split\(\)/)
   assert.match(client, /sidebar\.openTabs\.subscribe\(reconcile\)/)
   assert.match(client, /sidebar\.openResource\(address, replaceTab === undefined/)
-  assert.match(client, /sidebar\.close\(sourceTab\.tabId\)/)
+  assert.match(client, /safeClose\(sidebar, sourceTab\.tabId\)/)
 })
 
-test('the two header icons use the host icon set, sit 28px wide, and pin comes first', () => {
+test('the single header entry uses the host icon set and the native 28px footprint', () => {
   // Native sprite icons instead of hand-drawn shapes for the pin state.
   assert.match(client, /dsw-icon-pin-fill-regular/)
   assert.match(client, /dsw-icon-pin-outline-regular/)
@@ -84,10 +97,12 @@ test('preview mode defaults to tabs, remembers replace per session, and a modifi
   assert.match(client, /const PREVIEW_MODES = \['tabs', 'replace'\]/)
   assert.match(client, /state\.modes\[key\] === 'replace' \? 'replace' : 'tabs'/, 'tabs must be the default mode')
   assert.match(client, /function setPreviewMode\(key, mode\)/)
-  // Both modes are reachable from the third header button.
-  assert.match(client, /function ModeButton\(\{ tabs, title, onClick \}\)/)
-  assert.match(client, /data-files-workbench-mode': tabs \? 'tabs' : 'replace'/)
-  assert.match(client, /'aria-pressed': tabs/)
+  // The menu keeps a single slot in the native header: the pin first, then the
+  // two preview-mode rows, a separator, and about & support last. The mode rows
+  // only appear while pinned — without a fixed tree they change nothing.
+  assert.match(client, /function MenuItem\(\{ label, icon, checked, state, onClick, probe \}\)/)
+  assert.match(client, /data-files-workbench-mode-tabs/)
+  assert.match(client, /data-files-workbench-mode-replace/)
   assert.match(client, /function IconTabs\(/)
   assert.match(client, /function IconInPlace\(/)
   // Replace mode only reuses the tab it opened itself; tab mode dedupes by address.
@@ -97,4 +112,17 @@ test('preview mode defaults to tabs, remembers replace per session, and a modifi
   // ⌘/Ctrl click keeps the in-place mode but opens a new tab.
   assert.match(client, /const forceTabs = event\.metaKey \|\| event\.ctrlKey/)
   assert.match(client, /openInPreviewPane\(key, fileAddressOf\(sessionId, root, path\), \{ forceTabs \}\)/)
+})
+
+test('the pin row states the current status in words, not only as an action', () => {
+  // A stable label plus the live status, so "pin / unpin" wording can no longer
+  // leave the user guessing which state the tree is in.
+  assert.match(client, /label: translate\('menu\.pin'\)/)
+  assert.match(client, /state: pinned \? translate\('menu\.pinned'\) : translate\('menu\.unpinned'\)/)
+  assert.match(client, /data-files-workbench-menu-state/)
+  // The entry button carries a dot while pinned, so the state is visible even
+  // before the menu is opened.
+  assert.match(client, /'data-files-workbench-pinned': pinned \? '' : undefined/)
+  assert.match(client, /data-files-workbench-pinned-badge/)
+  assert.match(client, /style\.pinnedBadge/)
 })

@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Workbench für Arbeitsbereichsdateien",
-    "description": "Erweitert die native „Dateien“-Seite von DeepSeek Harness: fügt ihrer Kopfzeile 📌 Anheften, 🔀 Vorschaumodus und ♥ Info & Unterstützung hinzu. Beim Öffnen des Baums wird er automatisch angeheftet und die rechte Seitenleiste teilt sich in zwei Bereiche; ein Klick auf eine Datei übergibt sie an die native Vorschau von DSH – standardmäßig öffnet jede Datei wie in einem Editor einen neuen Vorschau-Tab, ein Klick auf eine bereits geöffnete Datei fokussiert nur deren Tab, und die Schaltfläche „Vorschaumodus“ schaltet zurück auf einen einzelnen Tab mit Ersetzen an Ort und Stelle. Kein Ersetzen der nativen Seite, schreibgeschützt, 19 Oberflächensprachen. Diskussions-QQ-Gruppe: 391528810.",
+    "description": "DSH rechte Seitenleiste „Arbeitsbereichsdateien“: In der Kopfzeile erscheint nur ein einziges Symbol – sein Menü heftet den Baum an oder löst ihn, öffnet „Spenden & Unterstützung“ und wechselt zwischen „Neuer Tab pro Datei“ und „Inline-Vorschau“. Beim Öffnen des Dateibaums wird er automatisch angeheftet und die rechte Seitenleiste teilt sich in zwei Spalten; ein Klick auf eine Datei übergibt sie an die native Vorschau von DSH. Standardmäßig öffnet jede Datei wie in einem Editor einen eigenen Vorschau-Tab (ein Klick auf eine bereits geöffnete Datei fokussiert nur deren Tab); mit einem Klick lässt sich zurück auf das Ersetzen an Ort und Stelle in einem einzigen Tab wechseln. Unterstützt 19 Oberflächensprachen. QQ-Gruppe: 391528810.",
     "detail": "docs/DETAIL.de.md"
   }
 }

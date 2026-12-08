@@ -1,0 +1,59 @@
+    /* ---------------------------------------------------------------- icons */
+
+    /* The header draws its icons from the host's SVG sprite. Reusing the
+     * shipped <symbol> entries keeps the size, stroke weight and currentColor
+     * treatment identical to every other control in that row; the pin simply
+     * swaps its outline variant for the filled one while it is pinned. */
+    function IconSprite({ id, size = 16 }) {
+      return h('svg', {
+        width: size, height: size, 'data-icon': id, 'aria-hidden': 'true',
+      }, h('use', { href: '#' + id }))
+    }
+
+    function IconPin({ pinned }) {
+      return h(IconSprite, { id: pinned ? 'dsw-icon-pin-fill-regular' : 'dsw-icon-pin-outline-regular' })
+    }
+
+    function IconHeart({ size = 16 }) {
+      return h('svg', {
+        width: size, height: size, viewBox: '0 0 16 16', fill: 'none', stroke: 'currentColor',
+        strokeWidth: 1.5, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': 'true',
+      },
+      h('path', {
+        d: 'M8 13.3 3.7 9a2.8 2.8 0 0 1 0-4 2.85 2.85 0 0 1 4.02 0L8 5.28l.28-.28a2.85 2.85 0 0 1 4.02 4L8 13.3Z',
+      }))
+    }
+
+    /* The reveal glyph: a crosshair ring, so the action reads as "locate this
+     * file here" rather than "open" or "scroll". The host sprite has no such
+     * symbol, so it is drawn like the heart: currentColor stroke, 16px box. */
+    function IconLocate({ size = 16 }) {
+      return h('svg', {
+        width: size, height: size, viewBox: '0 0 16 16', fill: 'none', stroke: 'currentColor',
+        strokeWidth: 1.5, strokeLinecap: 'round', 'aria-hidden': 'true',
+      },
+      h('circle', { cx: 8, cy: 8, r: 4.2 }),
+      h('circle', { cx: 8, cy: 8, r: 0.6, fill: 'currentColor', stroke: 'none' }),
+      h('path', { d: 'M8 1.3v3.1M8 11.6v3.1M1.3 8h3.1M11.6 8h3.1' }))
+    }
+
+    /* The preview-mode control: stacked tabs mean "every file its own tab",
+     * one framed tab means "rewrite this tab in place". Both are drawn like the
+     * reveal glyph, in the same 16px stroke box as the host's sprite icons. */
+    function IconTabs({ size = 16 }) {
+      return h('svg', {
+        width: size, height: size, viewBox: '0 0 16 16', fill: 'none', stroke: 'currentColor',
+        strokeWidth: 1.4, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': 'true',
+      },
+      h('rect', { x: 2.2, y: 2.2, width: 7.6, height: 7.6, rx: 1.5 }),
+      h('rect', { x: 6.2, y: 6.2, width: 7.6, height: 7.6, rx: 1.5, fill: 'var(--dsw-alias-bg-layer-1, #fff)' }))
+    }
+
+    function IconInPlace({ size = 16 }) {
+      return h('svg', {
+        width: size, height: size, viewBox: '0 0 16 16', fill: 'none', stroke: 'currentColor',
+        strokeWidth: 1.4, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': 'true',
+      },
+      h('rect', { x: 2.2, y: 3.4, width: 11.6, height: 9.2, rx: 1.6 }),
+      h('path', { d: 'M8 6.1v3.8M6.3 8.1 8 9.9l1.7-1.8' }))
+    }

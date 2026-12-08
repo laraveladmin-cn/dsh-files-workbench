@@ -8,7 +8,8 @@
  * - every other `i18n/<locale>.json` must translate exactly that key set.
  *
  * Outputs (generated; do not edit by hand):
- * - the `// i18n:begin` … `// i18n:end` block inside `client.js`
+ * - `src/client/10-i18n.js`, the `// i18n:begin` … `// i18n:end` section that
+ *   `scripts/build-client.mjs` assembles into `client.js`
  * - `locale/<locale>.json`, holding only `meta.title`, `meta.description` and
  *   `meta.detail` (the Plugin Manager / market display metadata)
  *
@@ -24,7 +25,7 @@ import process from 'node:process'
 const ROOT = path.resolve(new URL('..', import.meta.url).pathname)
 const I18N_DIR = path.join(ROOT, 'i18n')
 const LOCALE_DIR = path.join(ROOT, 'locale')
-const CLIENT_FILE = path.join(ROOT, 'client.js')
+const I18N_FILE = path.join(ROOT, 'src', 'client', '10-i18n.js')
 const BEGIN = '// i18n:begin'
 const END = '// i18n:end'
 
@@ -203,16 +204,7 @@ function buildBlock(sources) {
 }
 
 function applyBlock(block) {
-  const text = fs.readFileSync(CLIENT_FILE, 'utf8')
-  const begin = text.indexOf(BEGIN)
-  const end = text.indexOf(END)
-  if (begin === -1 || end === -1 || end < begin) {
-    throw new Error(`client.js: ${BEGIN} / ${END} markers are missing`)
-  }
-  const lineStart = text.lastIndexOf('\n', begin) + 1
-  const afterEnd = text.indexOf('\n', end)
-  const tail = afterEnd === -1 ? '\n' : text.slice(afterEnd + 1)
-  return text.slice(0, lineStart) + block + '\n' + tail
+  return block + '\n'
 }
 
 function main() {
@@ -224,7 +216,7 @@ function main() {
 
   const block = buildBlock(sources)
   const outputs = new Map()
-  outputs.set(CLIENT_FILE, applyBlock(block))
+  outputs.set(I18N_FILE, applyBlock(block))
   for (const { locale, source } of sources.locales) {
     const meta = { meta: { title: source.meta.title, description: source.meta.description, detail: source.meta.detail } }
     outputs.set(path.join(LOCALE_DIR, `${locale}.json`), JSON.stringify(meta, null, 2) + '\n')
@@ -247,6 +239,7 @@ function main() {
   }
 
   fs.mkdirSync(LOCALE_DIR, { recursive: true })
+  fs.mkdirSync(path.dirname(I18N_FILE), { recursive: true })
   for (const [file, content] of outputs) fs.writeFileSync(file, content)
   if (stale.length === 0) {
     console.log(`build-i18n: ${sources.locales.length} locales already up to date (${sources.baseKeys.length} keys each)`)

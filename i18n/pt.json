@@ -4,7 +4,7 @@
   "fallback": null,
   "meta": {
     "title": "Bancada de Arquivos do Espaço de Trabalho",
-    "description": "Melhora a página «Arquivos» nativa do DeepSeek Harness: adiciona ao cabeçalho 📌 fixar, 🔀 modo de visualização e ♥ Sobre & apoio. Ao abrir a árvore ela é fixada automaticamente e a barra lateral direita se divide em dois painéis; clicar em um arquivo o entrega à visualização nativa do DSH — por padrão, cada arquivo abre uma nova aba de visualização, como em um editor, clicar em um arquivo já aberto apenas focaliza a aba dele, e o botão «modo de visualização» volta a uma única aba com substituição no mesmo lugar. Sem substituir a página nativa, somente leitura, 19 idiomas de interface. Grupo QQ de discussão: 391528810.",
+    "description": "Barra lateral direita do DSH «Arquivos do espaço de trabalho»: no cabeçalho é adicionado apenas um ícone — seu menu fixa ou desafixa a árvore, abre «Doações & apoio» e alterna entre «nova aba por arquivo» e «prévia no lugar». Abrir a árvore de arquivos a fixa automaticamente e divide a barra lateral direita em duas colunas; clicar em um arquivo o entrega à prévia nativa do DSH. Por padrão, cada arquivo abre sua própria aba de prévia, como em um editor (clicar em um arquivo já aberto apenas focaliza a aba dele), e um clique volta à substituição no lugar numa única aba. 19 idiomas de interface. Grupo QQ: 391528810.",
     "detail": "docs/DETAIL.pt.md"
   },
   "strings": {
@@ -33,6 +33,12 @@
     "support.repo": "Código-fonte",
     "support.details": "Detalhes do plugin",
     "support.openOriginal": "Abrir original",
-    "preview.locate": "Mostrar na árvore de arquivos"
+    "preview.locate": "Mostrar na árvore de arquivos",
+    "menu.open": "Opções da árvore",
+    "menu.pin": "Fixar",
+    "menu.pinned": "Fixado",
+    "menu.unpinned": "Não fixado",
+    "menu.modeTabs": "Nova aba por arquivo",
+    "menu.modeReplace": "Prévia no lugar (substitui nesta aba)"
   }
 }
