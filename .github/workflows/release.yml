@@ -1,0 +1,39 @@
+name: release
+
+# Tag pushes publish a GitHub Release whose notes are the matching CHANGELOG
+# section. The workflow uses the repository's own GITHUB_TOKEN (contents:write),
+# so no personal access token is needed for this step.
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Extract release notes
+        run: |
+          python3 - "${{ github.ref_name }}" <<'PY'
+          import pathlib, re, sys
+          tag = sys.argv[1]
+          version = tag.lstrip('v')
+          text = pathlib.Path('CHANGELOG.md').read_text(encoding='utf-8')
+          match = re.search(rf'^## {re.escape(version)} — .*?$(.*?)(?=^## |\Z)', text, re.M | re.S)
+          body = match.group(1).strip() if match else ''
+          if not body:
+              raise SystemExit(f'no CHANGELOG section for {version}')
+          pathlib.Path('RELEASE_NOTES.md').write_text(
+              body + '\n\n---\n\n安装：`npm i dsh-files-workbench` / `dsh plugin add dsh-files-workbench`\n',
+              encoding='utf-8',
+          )
+          PY
+      - name: Create GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "${GITHUB_REF_NAME}" --title "${GITHUB_REF_NAME}" --notes-file RELEASE_NOTES.md --verify-tag
