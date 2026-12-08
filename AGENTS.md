@@ -24,7 +24,7 @@
 
 - 静态：`node --check client.js`；`npm test`。
 - 端到端：用 dsh CLI 在 `/tmp` 建隔离 profile（`DSH_HOME=/tmp/dsh-home-test`，`dsh --profile testfw --from-default-profile web`），`dsh plugin --profile testfw add <本目录>`，`dsh testfw --port 63888` 起真实宿主；细节见 `docs/实现记录.md` §3.2。
-- 页面实测清单 M1–M13 与需求文档 AC-01…AC-31 的对照见 `docs/实现记录.md` §4。
+- 页面实测清单 M1–M14 与需求文档 AC-01…AC-32 的对照见 `docs/实现记录.md` §4。
 
 ## 目录速览
 
@@ -36,8 +36,8 @@ locale/*.json             # 插件管理页标题/描述
 scripts/build-i18n.mjs    # i18n → client.js
 scripts/build-lang-switch.mjs  # 语言切换行生成
 docs/README.md            # 文档索引（先读这里）
-docs/需求文档.md           # 需求与验收（v0.12，§0 为 0.5.x 行为约定 + 0.6.x 增补）
-docs/实现记录.md           # 实现映射与验证记录（v1.10）
+docs/需求文档.md           # 需求与验收（v0.13，§0 为 0.5.x 行为约定 + 0.6.x/0.7.x 增补）
+docs/实现记录.md           # 实现映射与验证记录（v1.11）
 docs/readme/*.md          # 译文 README（18 份）
 docs/DETAIL.*.md          # 插件详情页（19 份）
 docs/images/              # 截图
