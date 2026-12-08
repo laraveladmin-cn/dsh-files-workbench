@@ -2,9 +2,10 @@
 
 **Ein Plugin für die rechte Seitenleiste von DeepSeek Harness: Hefte einen Tab mit dem Dateibaum „Arbeitsbereichsdateien“ an und halte Dateiinhalte in einem separaten Tab „Codevorschau“ — ein Klick auf eine Datei ersetzt nie den Baum, und das Anheften teilt die Seitenleiste, sodass beide nebeneinander bleiben.**
 
-<!--LANG_SWITCH--> [简体中文](../README.md) · [繁體中文](zh-Hant.md) · [English](en.md) · [العربية](ar.md) · **Deutsch** · [Español](es.md) · [Français](fr.md) · [हिन्दी](hi.md) · [Bahasa Indonesia](id.md) · [Italiano](it.md) · [日本語](ja.md) · [한국어](ko.md) · [Nederlands](nl.md) · [Polski](pl.md) · [Português](pt.md) · [Русский](ru.md) · [ไทย](th.md) · [Türkçe](tr.md) · [Tiếng Việt](vi.md)
+<!--LANG_SWITCH-->
+[简体中文](../README.md) · [繁體中文](zh-Hant.md) · [English](en.md) · [العربية](ar.md) · **Deutsch** · [Español](es.md) · [Français](fr.md) · [हिन्दी](hi.md) · [Bahasa Indonesia](id.md) · [Italiano](it.md) · [日本語](ja.md) · [한국어](ko.md) · [Nederlands](nl.md) · [Polski](pl.md) · [Português](pt.md) · [Русский](ru.md) · [ไทย](th.md) · [Türkçe](tr.md) · [Tiếng Việt](vi.md)
 
-`dsh-files-workbench` · v0.2.0 · DSH `>= 0.2.2-rc.5` · MIT
+`dsh-files-workbench` · v0.3.1 · DSH `>= 0.2.2-rc.5` · MIT
 
 ![Arbeitsbereichsbaum und Codevorschau nebeneinander](../images/window.en.png)
 

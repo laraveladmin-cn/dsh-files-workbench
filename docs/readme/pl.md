@@ -2,9 +2,10 @@
 
 **Wtyczka do prawego paska bocznego DeepSeek Harness: przypnij kartę drzewa „Pliki obszaru roboczego” i trzymaj zawartość plików na osobnej karcie „Podgląd kodu” — kliknięcie pliku nigdy nie zastępuje drzewa, a przypięcie dzieli pasek boczny, dzięki czemu oba pozostają obok siebie.**
 
-<!--LANG_SWITCH--> [简体中文](../README.md) · [繁體中文](zh-Hant.md) · [English](en.md) · [العربية](ar.md) · [Deutsch](de.md) · [Español](es.md) · [Français](fr.md) · [हिन्दी](hi.md) · [Bahasa Indonesia](id.md) · [Italiano](it.md) · [日本語](ja.md) · [한국어](ko.md) · [Nederlands](nl.md) · **Polski** · [Português](pt.md) · [Русский](ru.md) · [ไทย](th.md) · [Türkçe](tr.md) · [Tiếng Việt](vi.md)
+<!--LANG_SWITCH-->
+[简体中文](../README.md) · [繁體中文](zh-Hant.md) · [English](en.md) · [العربية](ar.md) · [Deutsch](de.md) · [Español](es.md) · [Français](fr.md) · [हिन्दी](hi.md) · [Bahasa Indonesia](id.md) · [Italiano](it.md) · [日本語](ja.md) · [한국어](ko.md) · [Nederlands](nl.md) · **Polski** · [Português](pt.md) · [Русский](ru.md) · [ไทย](th.md) · [Türkçe](tr.md) · [Tiếng Việt](vi.md)
 
-`dsh-files-workbench` · v0.2.0 · DSH `>= 0.2.2-rc.5` · MIT
+`dsh-files-workbench` · v0.3.1 · DSH `>= 0.2.2-rc.5` · MIT
 
 ![Drzewo obszaru roboczego i podgląd kodu obok siebie](../images/window.en.png)
 

@@ -2,9 +2,10 @@
 
 **Plugin thanh bên phải của DeepSeek Harness: ghim một tab cây "Tệp không gian làm việc" và giữ nội dung tệp trong một tab "Xem trước mã" riêng — nhấp vào tệp không bao giờ thay thế cây, và thao tác ghim sẽ chia thanh bên để cả hai nằm cạnh nhau.**
 
-<!--LANG_SWITCH--> [简体中文](../README.md) · [繁體中文](zh-Hant.md) · [English](en.md) · [العربية](ar.md) · [Deutsch](de.md) · [Español](es.md) · [Français](fr.md) · [हिन्दी](hi.md) · [Bahasa Indonesia](id.md) · [Italiano](it.md) · [日本語](ja.md) · [한국어](ko.md) · [Nederlands](nl.md) · [Polski](pl.md) · [Português](pt.md) · [Русский](ru.md) · [ไทย](th.md) · [Türkçe](tr.md) · **Tiếng Việt**
+<!--LANG_SWITCH-->
+[简体中文](../README.md) · [繁體中文](zh-Hant.md) · [English](en.md) · [العربية](ar.md) · [Deutsch](de.md) · [Español](es.md) · [Français](fr.md) · [हिन्दी](hi.md) · [Bahasa Indonesia](id.md) · [Italiano](it.md) · [日本語](ja.md) · [한국어](ko.md) · [Nederlands](nl.md) · [Polski](pl.md) · [Português](pt.md) · [Русский](ru.md) · [ไทย](th.md) · [Türkçe](tr.md) · **Tiếng Việt**
 
-`dsh-files-workbench` · v0.2.0 · DSH `>= 0.2.2-rc.5` · MIT
+`dsh-files-workbench` · v0.3.1 · DSH `>= 0.2.2-rc.5` · MIT
 
 ![Cây không gian làm việc và bản xem trước mã cạnh nhau](../images/window.en.png)
 

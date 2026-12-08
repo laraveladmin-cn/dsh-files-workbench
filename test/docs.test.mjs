@@ -19,6 +19,17 @@ const readmeFiles = new Map([
 
 const read = file => readFileSync(file, 'utf8')
 
+/**
+ * The switcher links must live on the line AFTER the `<!--LANG_SWITCH-->`
+ * comment: CommonMark parses a line starting with `<!--` as an HTML block, so
+ * links on the same line would not render as links on GitHub/Gitee.
+ */
+function switcherLine(source) {
+  const match = source.match(/<!--LANG_SWITCH-->\n([^\n]+)/)
+  assert.ok(match, 'switcher comment must be followed by a separate links line')
+  return match[1]
+}
+
 test('every locale has README, DETAIL page and i18n dictionaries', () => {
   for (const locale of LOCALES) {
     assert.ok(existsSync(readmeFiles.get(locale)), `missing README for ${locale}`)
@@ -31,13 +42,15 @@ test('every locale has README, DETAIL page and i18n dictionaries', () => {
 test('language switcher is generated in every README and detail page', () => {
   for (const locale of LOCALES) {
     const readme = read(readmeFiles.get(locale))
-    assert.match(readme, /<!--LANG_SWITCH--> /, `README ${locale} has no generated switcher line`)
+    assert.ok(!readme.includes('<!--LANG_SWITCH--> '), `README ${locale} still uses the legacy one-line switcher (links would not render)`)
+    switcherLine(readme)
     for (const other of LOCALES) {
       if (other === locale) continue // the current language is shown in bold, not linked
       assert.ok(readme.includes(`docs/readme/${other}.md`) || readme.includes(`${other}.md`), `README ${locale} misses a link to ${other}`)
     }
     const detail = read(join(ROOT, 'docs', `DETAIL.${locale}.md`))
-    assert.ok(detail.startsWith('<!--LANG_SWITCH--> '), `DETAIL ${locale} must start with the switcher line`)
+    assert.ok(detail.startsWith('<!--LANG_SWITCH-->\n'), `DETAIL ${locale} must start with the switcher comment on its own line`)
+    switcherLine(detail)
   }
 })
 

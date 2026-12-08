@@ -2,9 +2,10 @@
 
 **Un plugin pour la barre latérale droite de DeepSeek Harness : épinglez un onglet d’arborescence « Fichiers de l’espace de travail » et gardez le contenu des fichiers dans un onglet séparé « Aperçu du code » — cliquer sur un fichier ne remplace jamais l’arborescence, et l’épinglage divise la barre latérale pour que les deux restent côte à côte.**
 
-<!--LANG_SWITCH--> [简体中文](../README.md) · [繁體中文](zh-Hant.md) · [English](en.md) · [العربية](ar.md) · [Deutsch](de.md) · [Español](es.md) · **Français** · [हिन्दी](hi.md) · [Bahasa Indonesia](id.md) · [Italiano](it.md) · [日本語](ja.md) · [한국어](ko.md) · [Nederlands](nl.md) · [Polski](pl.md) · [Português](pt.md) · [Русский](ru.md) · [ไทย](th.md) · [Türkçe](tr.md) · [Tiếng Việt](vi.md)
+<!--LANG_SWITCH-->
+[简体中文](../README.md) · [繁體中文](zh-Hant.md) · [English](en.md) · [العربية](ar.md) · [Deutsch](de.md) · [Español](es.md) · **Français** · [हिन्दी](hi.md) · [Bahasa Indonesia](id.md) · [Italiano](it.md) · [日本語](ja.md) · [한국어](ko.md) · [Nederlands](nl.md) · [Polski](pl.md) · [Português](pt.md) · [Русский](ru.md) · [ไทย](th.md) · [Türkçe](tr.md) · [Tiếng Việt](vi.md)
 
-`dsh-files-workbench` · v0.2.0 · DSH `>= 0.2.2-rc.5` · MIT
+`dsh-files-workbench` · v0.3.1 · DSH `>= 0.2.2-rc.5` · MIT
 
 ![Arborescence de l’espace de travail et aperçu du code côte à côte](../images/window.en.png)
 

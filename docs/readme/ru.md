@@ -2,9 +2,10 @@
 
 **Плагин правой боковой панели DeepSeek Harness: закрепляет вкладку-дерево «Файлы рабочей области» и показывает содержимое файлов в отдельной вкладке «Просмотр кода» — щелчок по файлу никогда не заменяет дерево, а кнопка закрепления одним нажатием делит боковую панель, так что дерево и предпросмотр остаются рядом.**
 
-<!--LANG_SWITCH--> [简体中文](../README.md) · [繁體中文](zh-Hant.md) · [English](en.md) · [العربية](ar.md) · [Deutsch](de.md) · [Español](es.md) · [Français](fr.md) · [हिन्दी](hi.md) · [Bahasa Indonesia](id.md) · [Italiano](it.md) · [日本語](ja.md) · [한국어](ko.md) · [Nederlands](nl.md) · [Polski](pl.md) · [Português](pt.md) · **Русский** · [ไทย](th.md) · [Türkçe](tr.md) · [Tiếng Việt](vi.md)
+<!--LANG_SWITCH-->
+[简体中文](../README.md) · [繁體中文](zh-Hant.md) · [English](en.md) · [العربية](ar.md) · [Deutsch](de.md) · [Español](es.md) · [Français](fr.md) · [हिन्दी](hi.md) · [Bahasa Indonesia](id.md) · [Italiano](it.md) · [日本語](ja.md) · [한국어](ko.md) · [Nederlands](nl.md) · [Polski](pl.md) · [Português](pt.md) · **Русский** · [ไทย](th.md) · [Türkçe](tr.md) · [Tiếng Việt](vi.md)
 
-`dsh-files-workbench` · v0.2.0 · DSH `>= 0.2.2-rc.5` · MIT
+`dsh-files-workbench` · v0.3.1 · DSH `>= 0.2.2-rc.5` · MIT
 
 ![Дерево рабочей области и предпросмотр кода рядом](../images/window.en.png)
 

@@ -12,7 +12,7 @@
 
 1. **测试全绿才能提交**：`npm test`（`node --test test/*.test.mjs`）+ `npm run check:i18n` + `npm run check:docs`。失败先修。
 2. **i18n 只改源文件**：改 `i18n/<locale>.json`，然后 `node scripts/build-i18n.mjs`；不要手改 `client.js` 里 `// i18n:begin` 与 `// i18n:end` 之间的内容。新增文案键时**19 份词典必须同时补齐**，`--check` 会校验键集合。
-3. **README/详情页链接自动生成**：新增语言时加 `docs/readme/<locale>.md`、`docs/DETAIL.<locale>.md`、`i18n/<locale>.json`、`locale/<locale>.json`，在 `scripts/build-lang-switch.mjs` 的 `LOCALES` 加一行，再跑 `node scripts/build-lang-switch.mjs`；不要手写语言切换行。
+3. **README/详情页链接自动生成**：新增语言时加 `docs/readme/<locale>.md`、`docs/DETAIL.<locale>.md`、`i18n/<locale>.json`、`locale/<locale>.json`，在 `scripts/build-lang-switch.mjs` 的 `LOCALES` 加一行，再跑 `node scripts/build-lang-switch.mjs`；不要手写语言切换行。`<!--LANG_SWITCH-->` 注释必须独占一行、链接在下一行——Markdown 会把以 `<!--` 开头的行整体当 HTML 块，同一行的链接不会解析。
 4. **版本按 semver**：修 bug → patch，新功能 → minor，破坏性 → major；同时写 `CHANGELOG.md` 新节并更新 `package.json` version。
 5. **只用宿主公开 API**：右侧栏用 `ctx.sidebarRight` / `ctx.sidebarRightTabs`；文件读取用 `ctx.remote.workspaceFiles`（只读）；树用 `renderFactorySlot('sidebar.files.navigator', …)`。不替换宿主 UI、不读其它插件 DOM、不碰文件写入权限。
 6. **文档索引同步**：新增/修改需求相关文档后，更新 [`docs/README.md`](docs/README.md) 的表格与状态。

@@ -2,9 +2,10 @@
 
 **ปลั๊กอินแถบด้านข้างขวาของ DeepSeek Harness: ปักหมุดแท็บแผนผัง "ไฟล์พื้นที่ทำงาน" และเก็บเนื้อหาไฟล์ไว้ในแท็บ "ตัวอย่างโค้ด" แยกต่างหาก — การคลิกไฟล์จะไม่แทนที่แผนผัง และการปักหมุดจะแบ่งแถบด้านข้างให้ทั้งสองอยู่เคียงกัน**
 
-<!--LANG_SWITCH--> [简体中文](../README.md) · [繁體中文](zh-Hant.md) · [English](en.md) · [العربية](ar.md) · [Deutsch](de.md) · [Español](es.md) · [Français](fr.md) · [हिन्दी](hi.md) · [Bahasa Indonesia](id.md) · [Italiano](it.md) · [日本語](ja.md) · [한국어](ko.md) · [Nederlands](nl.md) · [Polski](pl.md) · [Português](pt.md) · [Русский](ru.md) · **ไทย** · [Türkçe](tr.md) · [Tiếng Việt](vi.md)
+<!--LANG_SWITCH-->
+[简体中文](../README.md) · [繁體中文](zh-Hant.md) · [English](en.md) · [العربية](ar.md) · [Deutsch](de.md) · [Español](es.md) · [Français](fr.md) · [हिन्दी](hi.md) · [Bahasa Indonesia](id.md) · [Italiano](it.md) · [日本語](ja.md) · [한국어](ko.md) · [Nederlands](nl.md) · [Polski](pl.md) · [Português](pt.md) · [Русский](ru.md) · **ไทย** · [Türkçe](tr.md) · [Tiếng Việt](vi.md)
 
-`dsh-files-workbench` · v0.2.0 · DSH `>= 0.2.2-rc.5` · MIT
+`dsh-files-workbench` · v0.3.1 · DSH `>= 0.2.2-rc.5` · MIT
 
 ![แผนผังพื้นที่ทำงานและตัวอย่างโค้ดเคียงกัน](../images/window.en.png)
 

@@ -7,6 +7,11 @@
  * this script regenerates the actual links so adding a language only means
  * adding a row to LOCALES and one translated file.
  *
+ * The placeholder MUST stay on a line of its own, with the switcher links on
+ * the next line: CommonMark treats a line starting with `<!--` as an HTML
+ * block, so markdown links sharing that line would render as literal text
+ * instead of links on GitHub/Gitee.
+ *
  * Usage:
  *   node scripts/build-lang-switch.mjs          # rewrite files in place
  *   node scripts/build-lang-switch.mjs --check  # verify only, exit 1 on drift
@@ -48,10 +53,18 @@ const HREF = {
 }
 
 function switcher(current, kind) {
-  return `<!--LANG_SWITCH--> ${LOCALES.map(([locale, label]) =>
+  return `<!--LANG_SWITCH-->\n${LOCALES.map(([locale, label]) =>
     locale === current ? `**${label}**` : `[${label}](${HREF[kind](locale)})`,
   ).join(' · ')}`
 }
+
+/**
+ * Matches both layouts this script has produced:
+ *   - legacy: `<!--LANG_SWITCH--> **简体中文** · …`  (links on the comment line)
+ *   - current: comment line, then the links line
+ * The current layout is the only one that renders as links in CommonMark.
+ */
+const PLACEHOLDER_LINE = /<!--LANG_SWITCH-->(?: [^\n]*)?(?:\n(?:\*\*|\[)[^\n]*)?/
 
 const check = process.argv.includes('--check')
 const problems = []
@@ -67,8 +80,8 @@ function apply(file, kind, current) {
     problems.push(`no ${PLACEHOLDER} in ${file}`)
     return
   }
-  // Replace the whole placeholder line so repeated runs stay idempotent.
-  const next = source.replace(/<!--LANG_SWITCH-->[^\n]*/, switcher(current, kind))
+  // Replace the whole placeholder block so repeated runs stay idempotent.
+  const next = source.replace(PLACEHOLDER_LINE, switcher(current, kind))
   if (next === source) return
   if (check) {
     problems.push(`out of date: ${file}`)

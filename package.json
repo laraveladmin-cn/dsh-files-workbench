@@ -1,6 +1,6 @@
 {
   "name": "dsh-files-workbench",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "固定工作区文件树标签页 + 独立代码预览标签页的 DSH 右侧栏工作台：点击文件原位更新预览，不替换文件树；支持固定分栏与 19 种界面语言。",
   "type": "module",
   "license": "MIT",

@@ -2,9 +2,10 @@
 
 **DeepSeek Harness के दाएँ साइडबार के लिए प्लगइन: "वर्कस्पेस फ़ाइलें" ट्री को एक टैब में पिन करें और फ़ाइल की सामग्री को अलग "कोड पूर्वावलोकन" टैब में रखें — किसी फ़ाइल पर क्लिक करने से ट्री कभी नहीं बदलता, और पिन करने पर साइडबार विभाजित हो जाता है ताकि दोनों साथ-साथ रहें।**
 
-<!--LANG_SWITCH--> [简体中文](../README.md) · [繁體中文](zh-Hant.md) · [English](en.md) · [العربية](ar.md) · [Deutsch](de.md) · [Español](es.md) · [Français](fr.md) · **हिन्दी** · [Bahasa Indonesia](id.md) · [Italiano](it.md) · [日本語](ja.md) · [한국어](ko.md) · [Nederlands](nl.md) · [Polski](pl.md) · [Português](pt.md) · [Русский](ru.md) · [ไทย](th.md) · [Türkçe](tr.md) · [Tiếng Việt](vi.md)
+<!--LANG_SWITCH-->
+[简体中文](../README.md) · [繁體中文](zh-Hant.md) · [English](en.md) · [العربية](ar.md) · [Deutsch](de.md) · [Español](es.md) · [Français](fr.md) · **हिन्दी** · [Bahasa Indonesia](id.md) · [Italiano](it.md) · [日本語](ja.md) · [한국어](ko.md) · [Nederlands](nl.md) · [Polski](pl.md) · [Português](pt.md) · [Русский](ru.md) · [ไทย](th.md) · [Türkçe](tr.md) · [Tiếng Việt](vi.md)
 
-`dsh-files-workbench` · v0.2.0 · DSH `>= 0.2.2-rc.5` · MIT
+`dsh-files-workbench` · v0.3.1 · DSH `>= 0.2.2-rc.5` · MIT
 
 ![वर्कस्पेस ट्री और कोड पूर्वावलोकन साथ-साथ](../images/window.en.png)
 
