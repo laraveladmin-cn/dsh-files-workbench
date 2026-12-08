@@ -17,6 +17,13 @@
 - **關於與支援**：圖示選單的最後一項開啟對話框，說明它屬於哪個外掛，並附上 QQ 群、支付寶 / 微信收款碼、外掛版本與 GitHub / Gitee 儲存庫；底部 **外掛詳情 ›** 會在 DSH 外掛管理面板中開啟本 bundle 的頁面，可啟用、停用或設定；二維碼會在 DSH 內按比例放大，不會開啟瀏覽器。
 - **19 種介面語言**：跟隨 DSH 語言，含由右至左書寫的阿拉伯語；發布物是單一 `client.js`——無建置步驟、無額外執行期相依。
 
+## 安裝
+
+- **外掛市集**：在 DSH 的外掛市集搜尋 `dsh-files-workbench`，然後在外掛清單中啟用。
+- **CLI**：`dsh plugin --profile <profile> add dsh-files-workbench`（任何 profile 皆可；執行後請重新啟動 DSH）。
+- **本機資料夾**：DSH → Plugins → 新增外掛 → 選擇此儲存庫；或讓 Agent 以 `plugin_manager` 的 `install_bundle` 指向此資料夾。
+- 安裝或升級後請重新啟動 DSH（macOS 按 `Cmd+Q` 後重新開啟）或重新整理（`Cmd+R`），以便載入新的用戶端 bundle。
+
 ## 使用
 
 1. 開啟右側欄，點 **+**，在引導頁選擇原生 **工作區檔案** 卡片（本外掛不新增自己的卡片）。
@@ -35,6 +42,7 @@
 ## 相容性
 
 - 需要 DSH `>= 0.2.2-rc.5`。
+- **平台**：在 DSH 能執行的 macOS、Windows 與 Linux 上皆可運作。本外掛是純用戶端 JavaScript：沒有原生模組、沒有作業系統特定程式碼，也沒有額外執行期相依（快速鍵：macOS 為 ⌘，Windows 與 Linux 為 Ctrl）。
 - 只用公開的右側欄 API；不替換宿主 UI，也不干擾其它外掛。
 
 ## 加入討論
@@ -43,4 +51,4 @@ QQ 群：**391528810**，掃碼加入。
 
 [![LaravelAdmin QQ 群二維碼](https://cdn.jsdelivr.net/gh/laraveladmin-cn/dsh-stay-awake@main/docs/images/qq-group.png)](https://cdn.jsdelivr.net/gh/laraveladmin-cn/dsh-stay-awake@main/docs/images/qq-group.png)
 
-版本 0.8.2 · [GitHub](https://github.com/laraveladmin-cn/dsh-files-workbench) · [Gitee](https://gitee.com/zsping1989/dsh-files-workbench)。README 的「支持專案」一節有作者收款碼；檔案頁標題列圖示選單裡的「關於與支援」在 DSH 內開啟同一個對話框，二維碼可在該處放大；對話框底部的「外掛詳情 ›」會跳到 DSH 外掛管理裡本外掛的頁面，可隨時啟用、停用或設定。
+版本 0.8.4 · [GitHub](https://github.com/laraveladmin-cn/dsh-files-workbench) · [Gitee](https://gitee.com/zsping1989/dsh-files-workbench)。README 的「支持專案」一節有作者收款碼；檔案頁標題列圖示選單裡的「關於與支援」在 DSH 內開啟同一個對話框，二維碼可在該處放大；對話框底部的「外掛詳情 ›」會跳到 DSH 外掛管理裡本外掛的頁面，可隨時啟用、停用或設定。

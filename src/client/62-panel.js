@@ -46,6 +46,9 @@
           const active = target.node.querySelector('[role="tab"][aria-selected="true"][data-dockkit-tab]')
           const activeId = active === null ? opened[opened.length - 1] : active.getAttribute('data-dockkit-tab')
           rememberPreview(key, { paneId: target.id, tabId: activeId, seedTabId: undefined, opened })
+          /* The host restores a two-pane layout without its dragged width, so
+           * an adopted split gets the remembered width back too. */
+          restoreSplitRatioLater(key)
           return target.id
         }
 

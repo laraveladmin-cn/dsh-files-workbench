@@ -17,6 +17,13 @@
 - **Over en ondersteuning**: de laatste optie in het menu van het pictogram opent een dialoogvenster dat aangeeft bij welke plug-in het hoort, met de QQ-groep, de donatie-QR-codes voor Alipay / WeChat Pay, de plug-inversie en de repositories op GitHub / Gitee; **Plug-in details ›** onderaan opent de pagina van deze plug-in in het paneel **Plugins** van DSH om hem in te schakelen, uit te schakelen of te configureren; QR-codes worden binnen DSH vergroot in plaats van een browser te openen.
 - **19 interfacetalen**, volgend op de DSH-taal, inclusief Arabisch van rechts naar links; het gepubliceerde artefact is één `client.js` — geen buildstap, geen extra afhankelijkheden.
 
+## Installatie
+
+- **Plug-inmarktplaats**: zoek `dsh-files-workbench` in de plug-inmarktplaats van DSH en schakel hem daarna in de lijst **Plugins** in.
+- **CLI**: `dsh plugin --profile <profile> add dsh-files-workbench` (elk profiel; start DSH daarna opnieuw).
+- **Lokale map**: DSH → **Plugins** → **Plug-in toevoegen** → kies deze repository; of laat een agent `install_bundle` van `plugin_manager` aanroepen met deze map.
+- Herstart DSH (macOS `Cmd+Q`, daarna opnieuw openen) of herlaad de pagina (`Cmd+R`) na het installeren of bijwerken, zodat de nieuwe clientbundle wordt geladen.
+
 ## Gebruik
 
 1. Open de rechterzijbalk, klik op **+** en kies de native kaart **Werkruimtebestanden** in de gids (de plug-in voegt geen eigen kaart toe).
@@ -35,6 +42,7 @@
 ## Compatibiliteit
 
 - Vereist DSH `>= 0.2.2-rc.5`.
+- **Platform**: werkt op macOS, Windows en Linux, overal waar DSH draait. De plug-in is gewone JavaScript aan de clientzijde: hij heeft geen native modules, geen OS-specifieke code en geen extra runtime-afhankelijkheden (sneltoetsen: ⌘ op macOS, Ctrl op Windows en Linux).
 - Gebruikt alleen de openbare API's van de rechterzijbalk; vervangt de hostinterface niet en interfereert niet met andere plug-ins.
 
 ## Doe mee aan de discussie
@@ -43,4 +51,4 @@ QQ-groep: **391528810** — scan om mee te doen.
 
 [![QR-code van de LaravelAdmin QQ-groep](https://cdn.jsdelivr.net/gh/laraveladmin-cn/dsh-stay-awake@main/docs/images/qq-group.png)](https://cdn.jsdelivr.net/gh/laraveladmin-cn/dsh-stay-awake@main/docs/images/qq-group.png)
 
-Versie 0.8.2 · [GitHub](https://github.com/laraveladmin-cn/dsh-files-workbench) · [Gitee](https://gitee.com/zsping1989/dsh-files-workbench). De sectie ‘Steun het project’ van de README bevat de donatiecodes van de auteur; **Over en ondersteuning** in het menu van het pictogram in de bestandstitelbalk opent hetzelfde dialoogvenster binnen DSH, waar QR-codes ter plekke vergroot kunnen worden; **Plug-in details ›** in het dialoogvenster springt naar de pagina van deze plug-in in het paneel **Plugins** van DSH, klaar om hem in te schakelen, uit te schakelen of te configureren.
+Versie 0.8.4 · [GitHub](https://github.com/laraveladmin-cn/dsh-files-workbench) · [Gitee](https://gitee.com/zsping1989/dsh-files-workbench). De sectie ‘Steun het project’ van de README bevat de donatiecodes van de auteur; **Over en ondersteuning** in het menu van het pictogram in de bestandstitelbalk opent hetzelfde dialoogvenster binnen DSH, waar QR-codes ter plekke vergroot kunnen worden; **Plug-in details ›** in het dialoogvenster springt naar de pagina van deze plug-in in het paneel **Plugins** van DSH, klaar om hem in te schakelen, uit te schakelen of te configureren.

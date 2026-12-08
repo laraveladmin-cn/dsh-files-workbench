@@ -5,7 +5,7 @@
 <!--LANG_SWITCH-->
 **简体中文** · [繁體中文](docs/readme/zh-Hant.md) · [English](docs/readme/en.md) · [العربية](docs/readme/ar.md) · [Deutsch](docs/readme/de.md) · [Español](docs/readme/es.md) · [Français](docs/readme/fr.md) · [हिन्दी](docs/readme/hi.md) · [Bahasa Indonesia](docs/readme/id.md) · [Italiano](docs/readme/it.md) · [日本語](docs/readme/ja.md) · [한국어](docs/readme/ko.md) · [Nederlands](docs/readme/nl.md) · [Polski](docs/readme/pl.md) · [Português](docs/readme/pt.md) · [Русский](docs/readme/ru.md) · [ไทย](docs/readme/th.md) · [Türkçe](docs/readme/tr.md) · [Tiếng Việt](docs/readme/vi.md)
 
-`dsh-files-workbench` · v0.8.3 · DSH `>= 0.2.2-rc.5` · MIT
+`dsh-files-workbench` · v0.8.4 · macOS / Windows / Linux · DSH `>= 0.2.2-rc.5` · MIT
 
 ## 它解决什么
 
@@ -43,7 +43,7 @@
 
 - **插件市场 / npm**：在 DSH 插件市场搜索 `dsh-files-workbench`，或在任意 profile 执行 `dsh plugin --profile <profile> add dsh-files-workbench`，然后启用。
 - **本地目录**：DSH 的 **插件**（Plugins）→ **添加插件** → 选择本仓库目录；或由 Agent 执行 `plugin_manager` 的 `install_bundle`，target 填本目录绝对路径。
-- 安装后**重启 DSH**（macOS `Cmd+Q` 再打开）或刷新页面（`Cmd+R`）让新的客户端 bundle 生效。
+- 安装后**重启 DSH**（macOS `Cmd+Q` 再打开；Windows / Linux 退出应用后重开）或刷新页面（macOS `Cmd+R`，Windows / Linux `Ctrl+R`）让新的客户端 bundle 生效。
 
 卸载：**插件**列表里移除本插件，或 `plugin_manager` 的 `remove_bundle`。
 

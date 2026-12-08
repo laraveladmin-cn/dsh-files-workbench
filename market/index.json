@@ -54,7 +54,11 @@
           "preview-tabs",
           "workspace",
           "sidebar",
-          "i18n"
+          "i18n",
+          "macos",
+          "windows",
+          "linux",
+          "cross-platform"
         ],
         "labels": [
           "file-tree",
@@ -66,7 +70,7 @@
       },
       "versions": [
         {
-          "version": "0.8.3",
+          "version": "0.8.4",
           "publishTimestamp": 1796737760,
           "source": {
             "type": "npm"

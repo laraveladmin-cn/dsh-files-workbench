@@ -17,6 +17,13 @@
 - **소개 및 지원**: 아이콘 메뉴의 마지막 항목은 어떤 플러그인인지 알려 주는 대화상자를 엽니다. QQ 그룹, 작성자의 Alipay / WeChat 후원 QR 코드, 플러그인 버전, GitHub / Gitee 저장소가 표시됩니다. 하단의 **플러그인 정보 ›**는 DSH 플러그인 관리에서 이 번들의 페이지를 열어 활성화/비활성화/설정을 할 수 있게 합니다. QR 코드는 브라우저를 열지 않고 DSH 안에서 비율을 유지한 채 확대됩니다.
 - **19개 UI 언어**: 오른쪽에서 왼쪽으로 쓰는 아랍어를 포함해 DSH 언어를 실시간으로 따릅니다. 배포물은 단일 `client.js`이며 빌드 단계나 추가 런타임 의존성이 없습니다.
 
+## 설치
+
+- **마켓플레이스**: DSH 플러그인 마켓에서 `dsh-files-workbench`를 검색한 뒤 플러그인 목록에서 활성화합니다.
+- **CLI**: `dsh plugin --profile <profile> add dsh-files-workbench` (프로필은 무엇이든 가능하며, 실행 후 DSH를 재시작하세요).
+- **로컬 폴더**: DSH → Plugins → 플러그인 추가 → 이 저장소를 선택합니다. 또는 에이전트가 이 폴더로 `plugin_manager`의 `install_bundle`을 호출하도록 합니다.
+- 설치 또는 업그레이드 후에는 새 클라이언트 번들이 로드되도록 DSH를 재시작하거나(macOS에서 `Cmd+Q`를 누른 뒤 다시 열기) 새로고침(`Cmd+R`)하세요.
+
 ## 사용법
 
 1. 오른쪽 사이드바를 열고 **+**를 클릭한 뒤 가이드 페이지에서 기본 **워크스페이스 파일** 카드를 선택합니다(플러그인은 자체 카드를 추가하지 않습니다).
@@ -35,6 +42,7 @@
 ## 호환성
 
 - DSH `>= 0.2.2-rc.5`가 필요합니다.
+- **플랫폼**: macOS, Windows, Linux에서 DSH가 실행되는 곳이면 어디서나 동작합니다. 이 플러그인은 순수 클라이언트 측 JavaScript입니다. 네이티브 모듈도, OS별 코드도, 추가 런타임 의존성도 없습니다(단축키: macOS에서는 ⌘, Windows와 Linux에서는 Ctrl).
 - 공개된 오른쪽 사이드바 API만 사용하며, 호스트 UI를 대체하거나 다른 플러그인에 간섭하지 않습니다.
 
 ## 토론 참여
@@ -43,4 +51,4 @@ QQ 그룹: **391528810** — 스캔해서 참여하세요.
 
 [![LaravelAdmin QQ 그룹 QR 코드](https://cdn.jsdelivr.net/gh/laraveladmin-cn/dsh-stay-awake@main/docs/images/qq-group.png)](https://cdn.jsdelivr.net/gh/laraveladmin-cn/dsh-stay-awake@main/docs/images/qq-group.png)
 
-버전 0.8.2 · [GitHub](https://github.com/laraveladmin-cn/dsh-files-workbench) · [Gitee](https://gitee.com/zsping1989/dsh-files-workbench). README의 '프로젝트 후원' 섹션에 작성자의 후원 QR 코드가 있습니다. 파일 헤더 아이콘 메뉴의 **소개 및 지원**에서 같은 대화상자를 열 수 있고 QR 코드는 그 자리에서 확대됩니다. 대화상자의 **플러그인 정보 ›**는 DSH 플러그인 관리에서 이 플러그인의 페이지를 열어 활성화/비활성화/설정을 할 수 있게 합니다.
+버전 0.8.4 · [GitHub](https://github.com/laraveladmin-cn/dsh-files-workbench) · [Gitee](https://gitee.com/zsping1989/dsh-files-workbench). README의 '프로젝트 후원' 섹션에 작성자의 후원 QR 코드가 있습니다. 파일 헤더 아이콘 메뉴의 **소개 및 지원**에서 같은 대화상자를 열 수 있고 QR 코드는 그 자리에서 확대됩니다. 대화상자의 **플러그인 정보 ›**는 DSH 플러그인 관리에서 이 플러그인의 페이지를 열어 활성화/비활성화/설정을 할 수 있게 합니다.

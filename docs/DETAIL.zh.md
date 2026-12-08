@@ -17,6 +17,13 @@
 - **关于与支持**：菜单最后一项打开对话框，顶部说明当前插件，含 QQ 群、支付宝 / 微信收款码、插件版本与 GitHub / Gitee 仓库；底部 **插件详情 ›** 直达 DSH 插件管理页，可启用/停用或配置；二维码按原图比例在 DSH 内放大，不跳浏览器。
 - **19 种界面语言**：跟随 DSH 语言切换，含阿拉伯语 RTL；发布物是单个 `client.js`，安装无需构建、无额外运行时依赖。
 
+## 安装
+
+- **插件市场**：在 DSH 插件市场搜索 `dsh-files-workbench`，安装后在插件列表启用。
+- **命令行**：`dsh plugin --profile <profile> add dsh-files-workbench`（任意 profile，装完重启 DSH）。
+- **本地目录**：DSH 的「插件」→「添加插件」选择本仓库目录；或让 Agent 用 `plugin_manager` 的 `install_bundle` 指向该目录。
+- 安装或更新后重启 DSH（macOS `Cmd+Q` 再打开）或刷新页面（`Cmd+R`）让新的客户端 bundle 生效。
+
 ## 使用
 
 1. 打开右侧栏，点栏顶「+」，在引导页点原生页面 **工作区文件**（本插件没有自己的新增卡片）。
@@ -35,6 +42,7 @@
 ## 兼容性
 
 - 需要 DSH `>= 0.2.2-rc.5`。
+- **平台**：macOS / Windows / Linux 上只要能跑 DSH 就能用。插件是纯客户端 JavaScript——没有原生模块、没有操作系统相关代码、没有额外运行时依赖（快捷键：macOS 用 ⌘，Windows / Linux 用 Ctrl）。
 - 只用宿主公开的右侧栏 API；不替换宿主 UI，不干扰其它插件。
 
 ## 加入讨论
@@ -43,4 +51,4 @@ QQ 群：**391528810**，扫码加入。
 
 [![LaravelAdmin QQ 群二维码](https://cdn.jsdelivr.net/gh/laraveladmin-cn/dsh-stay-awake@main/docs/images/qq-group.png)](https://cdn.jsdelivr.net/gh/laraveladmin-cn/dsh-stay-awake@main/docs/images/qq-group.png)
 
-版本 0.8.2 · [GitHub](https://github.com/laraveladmin-cn/dsh-files-workbench) · [Gitee](https://gitee.com/zsping1989/dsh-files-workbench)。README 的「支持项目」一节有作者收款码；文件页标题栏图标菜单里的「关于与支持」在 DSH 内打开同一个对话框，二维码可在应用内放大；对话框底部的「插件详情 ›」会跳到 DSH 插件管理里本插件的页面，方便随时启用/停用或配置。
+版本 0.8.4 · [GitHub](https://github.com/laraveladmin-cn/dsh-files-workbench) · [Gitee](https://gitee.com/zsping1989/dsh-files-workbench)。README 的「支持项目」一节有作者收款码；文件页标题栏图标菜单里的「关于与支持」在 DSH 内打开同一个对话框，二维码可在应用内放大；对话框底部的「插件详情 ›」会跳到 DSH 插件管理里本插件的页面，方便随时启用/停用或配置。

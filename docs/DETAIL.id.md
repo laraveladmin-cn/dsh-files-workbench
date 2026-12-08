@@ -17,6 +17,13 @@
 - **Tentang & dukungan**: item terakhir di menu ikon membuka dialog yang menyebutkan nama plugin pemiliknya, berisi grup QQ, kode QR donasi Alipay / WeChat, versi plugin, dan repositori GitHub / Gitee; **Detail plugin ›** di bagian bawah membuka halaman plugin ini di panel **Plugins** DSH untuk mengaktifkan, menonaktifkan, atau mengonfigurasinya; kode QR diperbesar secara proporsional di dalam DSH alih-alih membuka peramban.
 - **19 bahasa antarmuka**, mengikuti bahasa DSH, termasuk Arab kanan-ke-kiri; artefak yang diterbitkan adalah satu `client.js` — tanpa langkah build, tanpa dependensi runtime tambahan.
 
+## Instalasi
+
+- **Marketplace plugin**: cari `dsh-files-workbench` di marketplace plugin DSH, lalu aktifkan di daftar **Plugins**.
+- **CLI**: `dsh plugin --profile <profile> add dsh-files-workbench` (profil mana pun; setelah itu mulai ulang DSH).
+- **Folder lokal**: DSH → **Plugins** → **Tambah plugin** → pilih repositori ini; atau minta agen menjalankan `plugin_manager` `install_bundle` dengan folder ini.
+- Setelah memasang atau memperbarui, mulai ulang DSH (macOS `Cmd+Q`, lalu buka lagi) atau segarkan halaman (`Cmd+R`) agar bundel klien baru dimuat.
+
 ## Penggunaan
 
 1. Buka bilah samping kanan, klik **+** dan pilih kartu asli **“File ruang kerja”** di halaman panduan (plugin tidak menambahkan kartu sendiri).
@@ -35,6 +42,7 @@
 ## Kompatibilitas
 
 - Memerlukan DSH `>= 0.2.2-rc.5`.
+- **Platform**: berjalan di macOS, Windows, dan Linux di mana pun DSH berjalan. Plugin ini adalah JavaScript sisi klien biasa: tidak memiliki modul native, kode khusus sistem operasi, maupun dependensi runtime tambahan (pintasan: ⌘ di macOS, Ctrl di Windows dan Linux).
 - Hanya memakai API bilah samping kanan publik; tidak menggantikan UI host atau mengganggu plugin lain.
 
 ## Bergabung dalam diskusi
@@ -43,4 +51,4 @@ Grup QQ: **391528810** — pindai untuk bergabung.
 
 [![Kode QR grup QQ LaravelAdmin](https://cdn.jsdelivr.net/gh/laraveladmin-cn/dsh-stay-awake@main/docs/images/qq-group.png)](https://cdn.jsdelivr.net/gh/laraveladmin-cn/dsh-stay-awake@main/docs/images/qq-group.png)
 
-Versi 0.8.2 · [GitHub](https://github.com/laraveladmin-cn/dsh-files-workbench) · [Gitee](https://gitee.com/zsping1989/dsh-files-workbench). Bagian “Dukung proyek ini” di README memuat kode donasi penulis; **Tentang & dukungan** di menu ikon header File membuka dialog yang sama di dalam DSH, tempat kode QR dapat diperbesar di tempat; **Detail plugin ›** di dialog membuka halaman plugin ini di panel **Plugins** DSH untuk mengaktifkan, menonaktifkan, atau mengonfigurasinya.
+Versi 0.8.4 · [GitHub](https://github.com/laraveladmin-cn/dsh-files-workbench) · [Gitee](https://gitee.com/zsping1989/dsh-files-workbench). Bagian “Dukung proyek ini” di README memuat kode donasi penulis; **Tentang & dukungan** di menu ikon header File membuka dialog yang sama di dalam DSH, tempat kode QR dapat diperbesar di tempat; **Detail plugin ›** di dialog membuka halaman plugin ini di panel **Plugins** DSH untuk mengaktifkan, menonaktifkan, atau mengonfigurasinya.

@@ -17,6 +17,13 @@
 - **概要とサポート**: アイコンメニューの最後の項目は、どのプラグインのものかを示すダイアログを開きます。QQ グループ、作者の Alipay / WeChat 寄付用 QR コード、プラグインバージョン、GitHub / Gitee リポジトリを表示します。下部の **プラグインの詳細 ›** は DSH のプラグイン管理でこのバンドルのページを開き、有効化・無効化・設定ができます。QR コードはブラウザーを開かず DSH 内で比率を保って拡大されます。
 - **19 の UI 言語**: 右から左に書くアラビア語も含め、DSH の言語に即座に追従します。配布物は単一の `client.js` で、ビルド工程も追加の実行時依存もありません。
 
+## インストール
+
+- **マーケットプレイス**: DSH のプラグインマーケットで `dsh-files-workbench` を検索し、プラグイン一覧で有効にします。
+- **CLI**: `dsh plugin --profile <profile> add dsh-files-workbench`（プロファイルは任意。実行後は DSH を再起動してください）。
+- **ローカルフォルダー**: DSH → Plugins → プラグインを追加 → このリポジトリを選択します。または、エージェントに `plugin_manager` の `install_bundle` をこのフォルダーで呼ばせます。
+- インストールまたはアップグレードの後は、新しいクライアントバンドルを読み込むために DSH を再起動する（macOS では `Cmd+Q` を押してから再度開く）か、更新（`Cmd+R`）してください。
+
 ## 使い方
 
 1. 右サイドバーを開き、上部の **+** をクリックして、ガイドページで標準の **ワークスペースのファイル** カードを選びます（プラグイン独自のカードは追加しません）。
@@ -35,6 +42,7 @@
 ## 互換性
 
 - DSH `>= 0.2.2-rc.5` が必要です。
+- **プラットフォーム**: macOS、Windows、Linux で動作し、DSH が動く環境ならどこでも利用できます。プラグインは純粋なクライアントサイド JavaScript です。ネイティブモジュールも、OS 固有のコードも、追加の実行時依存もありません（ショートカット: macOS では ⌘、Windows と Linux では Ctrl）。
 - 公開されている右サイドバー API のみを使用し、ホスト UI を置き換えたり、他のプラグインに干渉したりしません。
 
 ## ディスカッションに参加
@@ -43,4 +51,4 @@ QQ グループ: **391528810** — スキャンして参加してください。
 
 [![LaravelAdmin QQ グループの QR コード](https://cdn.jsdelivr.net/gh/laraveladmin-cn/dsh-stay-awake@main/docs/images/qq-group.png)](https://cdn.jsdelivr.net/gh/laraveladmin-cn/dsh-stay-awake@main/docs/images/qq-group.png)
 
-バージョン 0.8.2 · [GitHub](https://github.com/laraveladmin-cn/dsh-files-workbench) · [Gitee](https://gitee.com/zsping1989/dsh-files-workbench)。README の「プロジェクトを支援する」セクションに作者の寄付用 QR コードがあります。ファイルヘッダーのアイコンメニューの **概要とサポート** からも同じダイアログを開け、QR コードはその場で拡大できます。ダイアログ内の **プラグインの詳細 ›** は DSH のプラグイン管理でこのプラグインのページを開き、有効化・無効化・設定を行えます。
+バージョン 0.8.4 · [GitHub](https://github.com/laraveladmin-cn/dsh-files-workbench) · [Gitee](https://gitee.com/zsping1989/dsh-files-workbench)。README の「プロジェクトを支援する」セクションに作者の寄付用 QR コードがあります。ファイルヘッダーのアイコンメニューの **概要とサポート** からも同じダイアログを開け、QR コードはその場で拡大できます。ダイアログ内の **プラグインの詳細 ›** は DSH のプラグイン管理でこのプラグインのページを開き、有効化・無効化・設定を行えます。

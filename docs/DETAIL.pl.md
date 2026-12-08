@@ -17,6 +17,13 @@
 - **O wtyczce i wsparcie**: ostatnia pozycja w menu ikony otwiera okno, które informuje, do której wtyczki należy, wraz z grupą QQ, kodami QR na darowizny Alipay / WeChat Pay, wersją wtyczki i repozytoriami GitHub / Gitee; **Szczegóły wtyczki ›** na dole otwiera stronę tej wtyczki w panelu **Plugins** DSH, gdzie można ją włączyć, wyłączyć lub skonfigurować; kody QR powiększają się w DSH zamiast otwierać przeglądarkę.
 - **19 języków interfejsu**, zgodnie z językiem DSH, w tym arabski od prawej do lewej; publikowany artefakt to jeden `client.js` — bez etapu budowania i bez dodatkowych zależności.
 
+## Instalacja
+
+- **Marketplace wtyczek**: wyszukaj `dsh-files-workbench` w marketplace wtyczek DSH, a następnie włącz wtyczkę na liście **Plugins**.
+- **CLI**: `dsh plugin --profile <profile> add dsh-files-workbench` (dowolny profil; potem uruchom DSH ponownie).
+- **Katalog lokalny**: DSH → **Plugins** → **Dodaj wtyczkę** → wybierz to repozytorium; lub pozwól agentowi uruchomić `plugin_manager` `install_bundle` z tym katalogiem.
+- Uruchom ponownie DSH (macOS: `Cmd+Q`, a następnie otwórz ponownie) lub odśwież stronę (`Cmd+R`) po instalacji lub aktualizacji, aby wczytał się nowy pakiet klienta.
+
 ## Użycie
 
 1. Otwórz prawy pasek boczny, kliknij **+** i wybierz natywną kartę **Pliki obszaru roboczego** na stronie przewodnika (wtyczka nie dodaje własnej karty).
@@ -35,6 +42,7 @@
 ## Zgodność
 
 - Wymaga DSH `>= 0.2.2-rc.5`.
+- **Platforma**: działa na systemach macOS, Windows i Linux wszędzie tam, gdzie działa DSH. Wtyczka to zwykły JavaScript po stronie klienta: nie ma natywnych modułów, kodu specyficznego dla systemu operacyjnego ani dodatkowych zależności środowiska uruchomieniowego (skróty: ⌘ na macOS, Ctrl w systemach Windows i Linux).
 - Używa wyłącznie publicznych API prawego paska bocznego; nie zastępuje interfejsu hosta i nie przeszkadza innym wtyczkom.
 
 ## Dołącz do dyskusji
@@ -43,4 +51,4 @@ Grupa QQ: **391528810** — zeskanuj, aby dołączyć.
 
 [![Kod QR grupy QQ LaravelAdmin](https://cdn.jsdelivr.net/gh/laraveladmin-cn/dsh-stay-awake@main/docs/images/qq-group.png)](https://cdn.jsdelivr.net/gh/laraveladmin-cn/dsh-stay-awake@main/docs/images/qq-group.png)
 
-Wersja 0.8.2 · [GitHub](https://github.com/laraveladmin-cn/dsh-files-workbench) · [Gitee](https://gitee.com/zsping1989/dsh-files-workbench). Sekcja „Wesprzyj projekt” w README zawiera kody na darowizny autora; **O wtyczce i wsparcie** w menu ikony w nagłówku plików otwiera to samo okno w DSH, gdzie kody QR można powiększyć na miejscu; **Szczegóły wtyczki ›** w oknie prowadzi do strony tej wtyczki w panelu **Plugins** DSH, gotowej do włączenia, wyłączenia lub skonfigurowania.
+Wersja 0.8.4 · [GitHub](https://github.com/laraveladmin-cn/dsh-files-workbench) · [Gitee](https://gitee.com/zsping1989/dsh-files-workbench). Sekcja „Wesprzyj projekt” w README zawiera kody na darowizny autora; **O wtyczce i wsparcie** w menu ikony w nagłówku plików otwiera to samo okno w DSH, gdzie kody QR można powiększyć na miejscu; **Szczegóły wtyczki ›** w oknie prowadzi do strony tej wtyczki w panelu **Plugins** DSH, gotowej do włączenia, wyłączenia lub skonfigurowania.

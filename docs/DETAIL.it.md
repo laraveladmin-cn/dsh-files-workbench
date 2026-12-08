@@ -17,6 +17,13 @@
 - **Informazioni e supporto**: l'ultima voce del menu dell'icona apre una finestra che indica a quale plugin appartiene, con il gruppo QQ, i codici QR per le donazioni Alipay / WeChat Pay, la versione del plugin e i repository GitHub / Gitee; **Dettagli del plugin ›** in fondo apre la pagina di questo plugin nel pannello **Plugins** di DSH per abilitarlo, disabilitarlo o configurarlo; i codici QR si ingrandiscono in proporzione dentro DSH invece di aprire il browser.
 - **19 lingue dell'interfaccia**, in base alla lingua di DSH, incluso l'arabo da destra a sinistra; l'artefatto pubblicato è un unico `client.js` — nessun passaggio di build, nessuna dipendenza di runtime aggiuntiva.
 
+## Installazione
+
+- **Marketplace dei plugin**: cerca `dsh-files-workbench` nel marketplace dei plugin di DSH, poi abilitalo nell'elenco **Plugins**.
+- **CLI**: `dsh plugin --profile <profile> add dsh-files-workbench` (qualsiasi profilo; riavvia DSH dopo).
+- **Directory locale**: DSH → **Plugins** → **Aggiungi plugin** → seleziona questo repository; oppure lascia che un agente chiami `install_bundle` di `plugin_manager` con questa cartella.
+- Riavvia DSH (macOS `Cmd+Q`, poi riaprilo) o ricarica la pagina (`Cmd+R`) dopo l'installazione o l'aggiornamento, in modo che venga caricato il nuovo bundle client.
+
 ## Utilizzo
 
 1. Apri la barra laterale destra, fai clic su **+** e scegli la scheda nativa **File dell'area di lavoro** nella pagina guida (il plugin non aggiunge una propria scheda).
@@ -35,6 +42,7 @@
 ## Compatibilità
 
 - Richiede DSH `>= 0.2.2-rc.5`.
+- **Piattaforma**: funziona su macOS, Windows e Linux ovunque venga eseguito DSH. Il plugin è puro JavaScript lato client: nessun modulo nativo, nessun codice specifico per il sistema operativo e nessuna dipendenza di runtime aggiuntiva (scorciatoie: ⌘ su macOS, Ctrl su Windows e Linux).
 - Usa solo le API pubbliche della barra laterale destra; non sostituisce l'interfaccia dell'host e non interferisce con altri plugin.
 
 ## Partecipa alla discussione
@@ -43,4 +51,4 @@ Gruppo QQ: **391528810** — scansiona per entrare.
 
 [![Codice QR del gruppo QQ LaravelAdmin](https://cdn.jsdelivr.net/gh/laraveladmin-cn/dsh-stay-awake@main/docs/images/qq-group.png)](https://cdn.jsdelivr.net/gh/laraveladmin-cn/dsh-stay-awake@main/docs/images/qq-group.png)
 
-Versione 0.8.2 · [GitHub](https://github.com/laraveladmin-cn/dsh-files-workbench) · [Gitee](https://gitee.com/zsping1989/dsh-files-workbench). La sezione «Sostieni il progetto» del README contiene i codici per le donazioni dell'autore; **Informazioni e supporto** nel menu dell'icona nella barra del titolo dei file apre la stessa finestra dentro DSH, dove i codici QR si possono ingrandire sul posto. Il pulsante **Dettagli del plugin ›** nella finestra porta alla pagina di questo plugin nel pannello **Plugins** di DSH, dove puoi abilitarlo, disabilitarlo o configurarlo.
+Versione 0.8.4 · [GitHub](https://github.com/laraveladmin-cn/dsh-files-workbench) · [Gitee](https://gitee.com/zsping1989/dsh-files-workbench). La sezione «Sostieni il progetto» del README contiene i codici per le donazioni dell'autore; **Informazioni e supporto** nel menu dell'icona nella barra del titolo dei file apre la stessa finestra dentro DSH, dove i codici QR si possono ingrandire sul posto. Il pulsante **Dettagli del plugin ›** nella finestra porta alla pagina di questo plugin nel pannello **Plugins** di DSH, dove puoi abilitarlo, disabilitarlo o configurarlo.

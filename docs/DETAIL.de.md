@@ -17,6 +17,13 @@
 - **Info & Unterstützung**: Der letzte Eintrag im Menü des Symbols öffnet einen Dialog, der angibt, zu welchem Plugin er gehört, mit der QQ-Gruppe, den Alipay-/WeChat-Spenden-QR-Codes, der Plugin-Version und den Repositories GitHub / Gitee; **Plugin-Details ›** unten öffnet die Seite dieses Plugins in der Plugin-Verwaltung von DSH, wo es aktiviert, deaktiviert oder konfiguriert werden kann; QR-Codes werden in DSH proportional vergrößert, statt einen Browser zu öffnen.
 - **19 Oberflächensprachen**, gefolgt von der DSH-Sprache, einschließlich Arabisch (RTL); das veröffentlichte Artefakt ist eine einzelne `client.js` – kein Build-Schritt, keine zusätzlichen Laufzeitabhängigkeiten.
 
+## Installation
+
+- **Marktplatz**: `dsh-files-workbench` im Plugin-Marktplatz von DSH suchen und anschließend in der Plugin-Liste aktivieren.
+- **CLI**: `dsh plugin --profile <profile> add dsh-files-workbench` (beliebiges Profil; DSH danach neu starten).
+- **Lokaler Ordner**: DSH → Plugins → Plugin hinzufügen → dieses Repository wählen; oder einen Agenten `install_bundle` aus `plugin_manager` mit diesem Ordner aufrufen lassen.
+- Nach der Installation oder einem Upgrade DSH neu starten (unter macOS `Cmd+Q`, dann erneut öffnen) oder die Seite neu laden (`Cmd+R`), damit das neue Client-Bundle geladen wird.
+
 ## Verwendung
 
 1. Rechte Seitenleiste öffnen, auf **+** klicken und auf der Leitseite die native Karte **Arbeitsbereichsdateien** wählen (das Plugin fügt keine eigene Karte hinzu).
@@ -35,6 +42,7 @@
 ## Kompatibilität
 
 - Erfordert DSH `>= 0.2.2-rc.5`.
+- **Plattform**: funktioniert unter macOS, Windows und Linux überall, wo DSH läuft. Das Plugin ist reines clientseitiges JavaScript: keine nativen Module, kein betriebssystemspezifischer Code und keine zusätzlichen Laufzeitabhängigkeiten (Tastenkürzel: ⌘ unter macOS, Ctrl unter Windows und Linux).
 - Verwendet nur öffentliche API der rechten Seitenleiste; ersetzt keine Host-Oberfläche und stört andere Plugins nicht.
 
 ## Mitreden
@@ -43,4 +51,4 @@ QQ-Gruppe: **391528810** – scannen und beitreten.
 
 [![QR-Code der LaravelAdmin-QQ-Gruppe](https://cdn.jsdelivr.net/gh/laraveladmin-cn/dsh-stay-awake@main/docs/images/qq-group.png)](https://cdn.jsdelivr.net/gh/laraveladmin-cn/dsh-stay-awake@main/docs/images/qq-group.png)
 
-Version 0.8.2 · [GitHub](https://github.com/laraveladmin-cn/dsh-files-workbench) · [Gitee](https://gitee.com/zsping1989/dsh-files-workbench). Der Abschnitt „Projekt unterstützen“ im README enthält die Spenden-Codes des Autors; **Info & Unterstützung** im Menü des Symbols in der Kopfzeile der Dateien-Seite öffnet denselben Dialog in DSH, in dem QR-Codes direkt vergrößert werden können. „Plugin-Details ›“ unten im Dialog öffnet die Seite dieses Plugins in der Plugin-Verwaltung von DSH, wo es aktiviert, deaktiviert oder konfiguriert werden kann.
+Version 0.8.4 · [GitHub](https://github.com/laraveladmin-cn/dsh-files-workbench) · [Gitee](https://gitee.com/zsping1989/dsh-files-workbench). Der Abschnitt „Projekt unterstützen“ im README enthält die Spenden-Codes des Autors; **Info & Unterstützung** im Menü des Symbols in der Kopfzeile der Dateien-Seite öffnet denselben Dialog in DSH, in dem QR-Codes direkt vergrößert werden können. „Plugin-Details ›“ unten im Dialog öffnet die Seite dieses Plugins in der Plugin-Verwaltung von DSH, wo es aktiviert, deaktiviert oder konfiguriert werden kann.

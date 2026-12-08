@@ -17,6 +17,13 @@
 - **Hakkında ve destek**: simgenin menüsündeki son öğe, hangi eklentiye ait olduğunu belirten bir iletişim kutusu açar; kutuda QQ grubu, Alipay / WeChat Pay bağış QR kodları, eklenti sürümü ve GitHub / Gitee depoları yer alır; alttaki **Eklenti ayrıntıları ›** bağlantısı bu eklentinin sayfasını DSH'nin **Plugins** panelinde açar; buradan etkinleştirebilir, devre dışı bırakabilir veya yapılandırabilirsiniz; QR kodlar orantılı olarak DSH içinde büyütülür, tarayıcı açılmaz.
 - **19 arayüz dili**, DSH dilini izler; sağdan sola Arapça dahil; yayımlanan ürün tek bir `client.js` dosyasıdır — derleme adımı yok, ek çalışma zamanı bağımlılığı yok.
 
+## Kurulum
+
+- **Eklenti mağazası**: DSH'nin eklenti mağazasında `dsh-files-workbench` araması yapın, ardından eklentiyi **Plugins** listesinde etkinleştirin.
+- **CLI**: `dsh plugin --profile <profile> add dsh-files-workbench` (herhangi bir profil; ardından DSH'yi yeniden başlatın).
+- **Yerel klasör**: DSH → **Plugins** → **Eklenti ekle** → bu depoyu seçin; ya da bir ajanın bu klasörle `plugin_manager` `install_bundle` çalıştırmasına izin verin.
+- Kurulumdan veya güncellemeden sonra yeni istemci paketinin yüklenmesi için DSH'yi yeniden başlatın (macOS'ta `Cmd+Q`, ardından yeniden açın) veya sayfayı yenileyin (`Cmd+R`).
+
 ## Kullanım
 
 1. Sağ kenar çubuğunu açın, **+** düğmesine tıklayın ve kılavuz sayfasındaki yerleşik **Çalışma alanı dosyaları** kartını seçin (eklenti kendi kartını eklemez).
@@ -35,6 +42,7 @@
 ## Uyumluluk
 
 - DSH `>= 0.2.2-rc.5` gerektirir.
+- **Platform**: macOS, Windows ve Linux üzerinde DSH'nin çalıştığı her yerde çalışır. Eklenti sade istemci tarafı JavaScript'tir: yerleşik modülü, işletim sistemine özgü kodu ve ek çalışma zamanı bağımlılığı yoktur (kısayollar: macOS'ta ⌘, Windows ve Linux'ta Ctrl).
 - Yalnızca sağ kenar çubuğunun genel API'lerini kullanır; host arayüzünü değiştirmez ve diğer eklentilere müdahale etmez.
 
 ## Tartışmaya katılın
@@ -43,4 +51,4 @@ QQ grubu: **391528810** — katılmak için tarayın.
 
 [![LaravelAdmin QQ grubu QR kodu](https://cdn.jsdelivr.net/gh/laraveladmin-cn/dsh-stay-awake@main/docs/images/qq-group.png)](https://cdn.jsdelivr.net/gh/laraveladmin-cn/dsh-stay-awake@main/docs/images/qq-group.png)
 
-Sürüm 0.8.2 · [GitHub](https://github.com/laraveladmin-cn/dsh-files-workbench) · [Gitee](https://gitee.com/zsping1989/dsh-files-workbench). README'nin “Projeyi destekleyin” bölümünde yazarın bağış kodları vardır; dosyalar başlık çubuğundaki simgenin menüsündeki **Hakkında ve destek** aynı iletişim kutusunu DSH içinde açar ve QR kodlar orada büyütülebilir. İletişim kutusundaki **Eklenti ayrıntıları ›** bağlantısı, bu eklentinin DSH'nin **Plugins** panelindeki sayfasına gider; oradan etkinleştirebilir, devre dışı bırakabilir veya yapılandırabilirsiniz.
+Sürüm 0.8.4 · [GitHub](https://github.com/laraveladmin-cn/dsh-files-workbench) · [Gitee](https://gitee.com/zsping1989/dsh-files-workbench). README'nin “Projeyi destekleyin” bölümünde yazarın bağış kodları vardır; dosyalar başlık çubuğundaki simgenin menüsündeki **Hakkında ve destek** aynı iletişim kutusunu DSH içinde açar ve QR kodlar orada büyütülebilir. İletişim kutusundaki **Eklenti ayrıntıları ›** bağlantısı, bu eklentinin DSH'nin **Plugins** panelindeki sayfasına gider; oradan etkinleştirebilir, devre dışı bırakabilir veya yapılandırabilirsiniz.

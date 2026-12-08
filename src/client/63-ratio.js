@@ -138,23 +138,30 @@
       }
     }
 
+    /** Everything needed to replay a remembered width, or undefined while the split is not drawn yet. */
+    function splitGeometryFor(key) {
+      const target = splitRatioOf(key)
+      if (target === undefined) return undefined
+      if (getSnapshot().pins[key] !== true) return undefined
+      const tree = treePaneNode()
+      const preview = paneNodeOf(getSnapshot().previews[key]?.paneId)
+      const pair = splitOfPair(tree, preview)
+      if (pair === undefined) return undefined
+      const widths = pair.cells.map(cell => cell.getBoundingClientRect().width)
+      const total = widths[0] + widths[1]
+      if (!(total > 0)) return undefined
+      const treeIndex = pair.cells[0].contains(tree) ? 0 : 1
+      return { target, pair, widths, total, treeIndex, current: widths[treeIndex] / total }
+    }
+
     /**
      * Move the divider so the tree takes back its remembered share.
      * @returns true when a drag was sent, false when there was nothing to do.
      */
     function restoreSplitRatio(key) {
-      const target = splitRatioOf(key)
-      if (target === undefined) return false
-      if (getSnapshot().pins[key] !== true) return false
-      const tree = treePaneNode()
-      const preview = paneNodeOf(getSnapshot().previews[key]?.paneId)
-      const pair = splitOfPair(tree, preview)
-      if (pair === undefined) return false
-      const widths = pair.cells.map(cell => cell.getBoundingClientRect().width)
-      const total = widths[0] + widths[1]
-      if (!(total > 0)) return false
-      const treeIndex = pair.cells[0].contains(tree) ? 0 : 1
-      const current = widths[treeIndex] / total
+      const geometry = splitGeometryFor(key)
+      if (geometry === undefined) return false
+      const { target, pair, widths, total, treeIndex, current } = geometry
       if (Math.abs(current - target) < SPLIT_RATIO_TOLERANCE) return false
       const divider = pair.split.querySelector(':scope > [data-dockkit-divider]')
       if (divider === null) return false
@@ -168,18 +175,53 @@
     }
 
     /**
-     * Apply the remembered width once the new pane has rendered, then once
-     * more after the layout settled: the sidebar may draw the split a frame
-     * after `split()` returns.
+     * Put the remembered width back the moment the split is drawn. A
+     * MutationObserver reacts to the divider being inserted, which happens
+     * before the browser paints that frame, so the split is laid out at the
+     * remembered width straight away instead of showing 50/50 first. One
+     * corrective frame is allowed in case the host had not measured the
+     * sidebar yet; a timer fallback covers browsers without observers.
      */
     function restoreSplitRatioLater(key) {
-      const attempt = (count) => {
-        const timer = setTimeout(() => {
-          if (getSnapshot().pins[key] !== true) return
-          if (restoreSplitRatio(key) === false) return
-          if (count < 1) attempt(count + 1)
-        }, count === 0 ? 80 : 240)
-        if (typeof timer !== 'object') return
+      const started = Date.now()
+      const frame = typeof requestAnimationFrame === 'function'
+        ? requestAnimationFrame
+        : (callback) => setTimeout(callback, 16)
+      let pending = false
+      let done = false
+      let corrections = 0
+      let observer
+      const finish = () => {
+        done = true
+        if (observer !== undefined) observer.disconnect()
       }
-      attempt(0)
+      const attempt = () => {
+        if (getSnapshot().pins[key] !== true) return 'done'
+        if (Date.now() - started > 600) return 'done'
+        if (splitGeometryFor(key) === undefined) return 'wait'
+        return restoreSplitRatio(key) ? 'acted' : 'done'
+      }
+      const kick = () => {
+        if (pending || done) return
+        const state = attempt()
+        if (state === 'done') {
+          finish()
+          return
+        }
+        if (corrections >= 2) {
+          finish()
+          return
+        }
+        corrections += 1
+        pending = true
+        frame(() => {
+          pending = false
+          kick()
+        })
+      }
+      if (typeof MutationObserver === 'function') {
+        observer = new MutationObserver(() => kick())
+        observer.observe(document.body, { childList: true, subtree: true })
+      }
+      frame(kick)
     }

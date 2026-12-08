@@ -142,4 +142,11 @@ test('a divider drag is remembered and restored when the split comes back', () =
   assert.match(client, /restoringSplit = true/)
   assert.match(client, /const proto = Element\.prototype/)
   assert.match(client, /proto\.setPointerCapture = noop/)
+  // 0.8.4: the replay starts the moment the divider is inserted (before that
+  // frame paints) instead of after fixed 80ms/240ms timers, so no 50/50 frame
+  // is shown; one or two corrective frames follow.
+  assert.match(client, /new MutationObserver\(\(\) => kick\(\)\)/)
+  assert.match(client, /observer\.observe\(document\.body, \{ childList: true, subtree: true \}\)/)
+  assert.doesNotMatch(client, /count === 0 \? 80 : 240/)
+  assert.match(client, /function adoptPreviewPane[\s\S]*?restoreSplitRatioLater\(key\)/)
 })

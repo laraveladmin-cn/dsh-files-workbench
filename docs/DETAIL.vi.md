@@ -17,6 +17,13 @@
 - **Giới thiệu & ủng hộ**: mục cuối trong menu của biểu tượng mở hộp thoại cho biết hộp thoại này thuộc plugin nào, kèm nhóm QQ, mã QR quyên góp Alipay / WeChat, phiên bản plugin và kho GitHub / Gitee; **Chi tiết plugin ›** ở cuối mở trang của plugin này trong mục **Plugins** của DSH để bật, tắt hoặc cấu hình; mã QR phóng to ngay trong DSH thay vì mở trình duyệt.
 - **19 ngôn ngữ giao diện**, theo ngôn ngữ của DSH, bao gồm tiếng Ả Rập từ phải sang trái; sản phẩm phát hành là một tệp `client.js` duy nhất — không có bước build, không phụ thuộc thêm.
 
+## Cài đặt
+
+- **Chợ plugin**: tìm `dsh-files-workbench` trong chợ plugin của DSH, rồi bật nó trong danh sách **Plugins**.
+- **CLI**: `dsh plugin --profile <profile> add dsh-files-workbench` (hồ sơ nào cũng được; sau đó khởi động lại DSH).
+- **Thư mục cục bộ**: DSH → **Plugins** → **Thêm plugin** → chọn kho lưu trữ này; hoặc để agent chạy `plugin_manager` `install_bundle` với thư mục này.
+- Sau khi cài đặt hoặc nâng cấp, hãy khởi động lại DSH (macOS `Cmd+Q`, rồi mở lại) hoặc tải lại trang (`Cmd+R`) để gói client mới được nạp.
+
 ## Cách dùng
 
 1. Mở thanh bên phải, nhấp **+** và chọn thẻ gốc **Tệp không gian làm việc** ở trang hướng dẫn (plugin không thêm thẻ riêng).
@@ -35,6 +42,7 @@
 ## Khả năng tương thích
 
 - Yêu cầu DSH `>= 0.2.2-rc.5`.
+- **Nền tảng**: hoạt động trên macOS, Windows và Linux ở bất cứ đâu DSH chạy. Plugin là JavaScript phía máy khách thuần túy: không có mô-đun native, không có mã riêng cho hệ điều hành và không có phụ thuộc runtime bổ sung (phím tắt: ⌘ trên macOS, Ctrl trên Windows và Linux).
 - Chỉ dùng API thanh bên phải công khai; không thay thế giao diện host hay can thiệp vào plugin khác.
 
 ## Tham gia thảo luận
@@ -43,4 +51,4 @@ Nhóm QQ: **391528810** — quét mã để tham gia.
 
 [![Mã QR nhóm QQ LaravelAdmin](https://cdn.jsdelivr.net/gh/laraveladmin-cn/dsh-stay-awake@main/docs/images/qq-group.png)](https://cdn.jsdelivr.net/gh/laraveladmin-cn/dsh-stay-awake@main/docs/images/qq-group.png)
 
-Phiên bản 0.8.2 · [GitHub](https://github.com/laraveladmin-cn/dsh-files-workbench) · [Gitee](https://gitee.com/zsping1989/dsh-files-workbench). Mục “Ủng hộ dự án” trong README có mã quyên góp của tác giả; **Giới thiệu & ủng hộ** trong menu của biểu tượng trên thanh tiêu đề trang Tệp mở cùng hộp thoại đó ngay trong DSH, nơi mã QR có thể được phóng to tại chỗ; **Chi tiết plugin ›** trong hộp thoại mở trang của plugin này trong mục **Plugins** của DSH, sẵn sàng để bật, tắt hoặc cấu hình.
+Phiên bản 0.8.4 · [GitHub](https://github.com/laraveladmin-cn/dsh-files-workbench) · [Gitee](https://gitee.com/zsping1989/dsh-files-workbench). Mục “Ủng hộ dự án” trong README có mã quyên góp của tác giả; **Giới thiệu & ủng hộ** trong menu của biểu tượng trên thanh tiêu đề trang Tệp mở cùng hộp thoại đó ngay trong DSH, nơi mã QR có thể được phóng to tại chỗ; **Chi tiết plugin ›** trong hộp thoại mở trang của plugin này trong mục **Plugins** của DSH, sẵn sàng để bật, tắt hoặc cấu hình.
