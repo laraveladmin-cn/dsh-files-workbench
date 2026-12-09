@@ -1,0 +1,32 @@
+/**
+ * Packaging and prompt-path guards: the install brief must point at a file that
+ * travels with the plugin (or the GitHub fallback), never at a developer path.
+ */
+import assert from 'node:assert/strict'
+import { existsSync, readFileSync, readdirSync } from 'node:fs'
+import { join } from 'node:path'
+import { test } from 'node:test'
+import { fileURLToPath } from 'node:url'
+
+const ROOT = fileURLToPath(new URL('..', import.meta.url))
+const pkg = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8'))
+
+test('the language-service guide is part of the npm package', () => {
+  assert.ok(Array.isArray(pkg.files) && pkg.files.includes('docs'))
+  assert.ok(pkg.files.every(entry => entry !== '!docs' && entry !== '!docs/语言服务.md'))
+  assert.ok(existsSync(join(ROOT, 'docs', '语言服务.md')))
+})
+
+test('runtime source never hardcodes a developer home path', () => {
+  const files = ['index.js', ...readdirSync(join(ROOT, 'host')).filter(name => name.endsWith('.js')).map(name => 'host/' + name),
+    ...readdirSync(join(ROOT, 'src', 'client')).filter(name => name.endsWith('.js')).map(name => 'src/client/' + name)]
+  for (const file of files) {
+    const text = readFileSync(join(ROOT, file), 'utf8')
+    assert.equal(text.includes('/Users/'), false, `${file}: must not embed /Users/ paths`)
+  }
+})
+
+test('the client keeps a GitHub fallback for the guide', () => {
+  const client = readFileSync(join(ROOT, 'client.js'), 'utf8')
+  assert.ok(client.includes('https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/'))
+})

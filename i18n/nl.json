@@ -26,12 +26,23 @@
     "support.details": "Plug-in details",
     "support.openOriginal": "Origineel openen",
     "preview.locate": "Tonen in bestandsboom",
+    "preview.copyPath": "Pad kopiëren",
+    "preview.copiedPath": "Pad gekopieerd",
+    "preview.copyPathFailed": "Pad kopiëren mislukt",
     "menu.open": "Boomopties",
     "menu.pin": "Vastmaken",
     "menu.pinned": "Vastgemaakt",
     "menu.unpinned": "Niet vastgemaakt",
     "menu.modeTabs": "Nieuw tabblad per bestand",
     "menu.modeReplace": "Inline-voorbeeld (vervangt in dit tabblad)",
-    "menu.showHidden": "Verborgen bestanden en mappen tonen"
+    "menu.showHidden": "Verborgen bestanden en mappen tonen",
+    "nav.back": "Terug",
+    "nav.forward": "Vooruit",
+    "nav.noDefinition": "Geen definitie gevonden",
+    "nav.unavailable": "Taaldienst niet beschikbaar",
+    "nav.failed": "Navigatie mislukt",
+    "nav.definitions": "Definities kiezen",
+    "nav.noProvider": "Er is geen taaldienst geconfigureerd voor dit bestandstype ({ext})",
+    "nav.noWorkspace": "Geen werkruimte gevonden voor deze sessie"
   }
 }

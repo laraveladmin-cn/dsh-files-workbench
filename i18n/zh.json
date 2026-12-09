@@ -26,12 +26,23 @@
     "support.details": "插件详情",
     "support.openOriginal": "打开原图",
     "preview.locate": "在文件树中定位",
+    "preview.copyPath": "复制路径",
+    "preview.copiedPath": "已复制路径",
+    "preview.copyPathFailed": "复制路径失败",
     "menu.open": "文件树选项",
     "menu.pin": "固定",
     "menu.pinned": "已固定",
     "menu.unpinned": "未固定",
     "menu.modeTabs": "新标签预览",
     "menu.modeReplace": "原位预览（同一标签内替换）",
-    "menu.showHidden": "显示隐藏文件/目录"
+    "menu.showHidden": "显示隐藏文件/目录",
+    "nav.back": "后退",
+    "nav.forward": "前进",
+    "nav.noDefinition": "未找到定义",
+    "nav.unavailable": "语言服务不可用",
+    "nav.failed": "跳转失败",
+    "nav.definitions": "选择定义",
+    "nav.noProvider": "该文件类型（{ext}）没有配置语言服务",
+    "nav.noWorkspace": "没有找到该会话的工作区"
   }
 }

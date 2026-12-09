@@ -218,7 +218,8 @@
             if (rect === undefined || rect === null) return
             /* Five rows and one divider while pinned; the estimate only shifts
              * the menu up when it would otherwise leave the window. */
-            const estimated = pinned ? 5 * 30 + 9 + 12 : 3 * 30 + 9 + 12
+            /* One row per entry, a hairline per divider, and the panel padding. */
+            const estimated = pinned ? 9 * 30 + 2 * 9 + 12 : 7 * 30 + 2 * 9 + 12
             const left = Math.max(8, Math.min(rect.right - MENU_WIDTH, window.innerWidth - MENU_WIDTH - 8))
             const below = rect.bottom + 6
             const top = below + estimated > window.innerHeight - 8
@@ -260,11 +261,24 @@
               const root = row.closest('[data-files-root]')?.getAttribute('data-files-root')
                 ?? page.querySelector('[data-files-root]')?.getAttribute('data-files-root')
               if (!path || !root) return
-              /* A modifier click asks for a new tab even in replace mode. */
-              const forceTabs = event.metaKey || event.ctrlKey
-              if (!openInPreviewPane(key, fileAddressOf(sessionId, root, path), { forceTabs })) return
+              /* Claim the row before resolving: the Host must not open the raw
+               * symlink address in parallel while we look for the real target. */
               event.preventDefault()
               event.stopPropagation()
+              /* A modifier click asks for a new tab even in replace mode. */
+              const forceTabs = event.metaKey || event.ctrlKey
+              const address = fileAddressOf(sessionId, root, path)
+              void navResolveFileAddress(address).then(outcome => {
+                if (outcome.code === 'broken-symlink') {
+                  navShowToast(navSymlinkNotice(outcome.target))
+                  return
+                }
+                if (!openInPreviewPane(key, outcome.address, { forceTabs })) {
+                  try { ctx.sidebarRight.openResource(outcome.address) } catch (_error) { /* the host decides */ }
+                }
+              }).catch(() => {
+                try { ctx.sidebarRight.openResource(address) } catch (_error) { /* the host decides */ }
+              })
             }
             page.addEventListener('click', intercept, true)
             return () => page.removeEventListener('click', intercept, true)
@@ -329,6 +343,38 @@
               checked: showHidden,
               probe: 'data-files-workbench-show-hidden',
               onClick: () => choose(toggleShowHidden),
+            }),
+            /* Preview feature switches: each turns off the plugin's own control
+             * for a capability the host or another plugin may provide too. The
+             * choice is global to the profile and persists. */
+            h('div', { style: style.menuDivider, role: 'separator' }),
+            h(MenuItem, {
+              label: navMenuText('copyPath'),
+              icon: h(IconCopy),
+              checked: state.features.copyPath !== false,
+              probe: 'data-files-workbench-toggle-copy-path',
+              onClick: () => choose(() => setFeature('copyPath', state.features.copyPath === false)),
+            }),
+            h(MenuItem, {
+              label: navMenuText('locate'),
+              icon: h(IconLocate),
+              checked: state.features.locate !== false,
+              probe: 'data-files-workbench-toggle-locate',
+              onClick: () => choose(() => setFeature('locate', state.features.locate === false)),
+            }),
+            h(MenuItem, {
+              label: navMenuText('navigation'),
+              icon: h(IconCode),
+              checked: state.features.navigation !== false,
+              probe: 'data-files-workbench-toggle-navigation',
+              onClick: () => choose(() => setFeature('navigation', state.features.navigation === false)),
+            }),
+            h(MenuItem, {
+              label: navMenuText('symlinks'),
+              icon: h(IconLink),
+              checked: state.features.symlinks !== false,
+              probe: 'data-files-workbench-toggle-symlinks',
+              onClick: () => choose(() => setFeature('symlinks', state.features.symlinks === false)),
             }),
             h('div', { style: style.menuDivider, role: 'separator' }),
             h(MenuItem, {

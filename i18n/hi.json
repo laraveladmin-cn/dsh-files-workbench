@@ -26,12 +26,23 @@
     "support.details": "प्लगइन विवरण",
     "support.openOriginal": "मूल खोलें",
     "preview.locate": "फ़ाइल ट्री में दिखाएँ",
+    "preview.copyPath": "पथ कॉपी करें",
+    "preview.copiedPath": "पथ कॉपी हो गया",
+    "preview.copyPathFailed": "पथ कॉपी नहीं हो सका",
     "menu.open": "ट्री विकल्प",
     "menu.pin": "पिन करें",
     "menu.pinned": "पिन किया गया",
     "menu.unpinned": "पिन नहीं किया गया",
     "menu.modeTabs": "प्रति फ़ाइल नया टैब",
     "menu.modeReplace": "इन-प्लेस पूर्वावलोकन (इस टैब में बदलें)",
-    "menu.showHidden": "छिपी फ़ाइलें और फ़ोल्डर दिखाएँ"
+    "menu.showHidden": "छिपी फ़ाइलें और फ़ोल्डर दिखाएँ",
+    "nav.back": "वापस",
+    "nav.forward": "आगे",
+    "nav.noDefinition": "कोई परिभाषा नहीं मिली",
+    "nav.unavailable": "भाषा सेवा उपलब्ध नहीं है",
+    "nav.failed": "नेविगेशन विफल",
+    "nav.definitions": "परिभाषा चुनें",
+    "nav.noProvider": "इस फ़ाइल प्रकार ({ext}) के लिए कोई भाषा सेवा कॉन्फ़िगर नहीं है",
+    "nav.noWorkspace": "इस सत्र के लिए कोई कार्यक्षेत्र नहीं मिला"
   }
 }

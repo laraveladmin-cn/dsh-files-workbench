@@ -26,12 +26,23 @@
     "support.details": "プラグインの詳細",
     "support.openOriginal": "原画像を開く",
     "preview.locate": "ファイルツリーで表示",
+    "preview.copyPath": "パスをコピー",
+    "preview.copiedPath": "パスをコピーしました",
+    "preview.copyPathFailed": "パスのコピーに失敗しました",
     "menu.open": "ツリーのオプション",
     "menu.pin": "固定",
     "menu.pinned": "固定済み",
     "menu.unpinned": "未固定",
     "menu.modeTabs": "ファイルごとに新しいタブ",
     "menu.modeReplace": "その場でプレビュー（同じタブ内で置き換え）",
-    "menu.showHidden": "隠しファイル/フォルダーを表示"
+    "menu.showHidden": "隠しファイル/フォルダーを表示",
+    "nav.back": "戻る",
+    "nav.forward": "進む",
+    "nav.noDefinition": "定義が見つかりません",
+    "nav.unavailable": "言語サービスを利用できません",
+    "nav.failed": "ジャンプに失敗しました",
+    "nav.definitions": "定義を選択",
+    "nav.noProvider": "このファイル形式（{ext}）には言語サービスが設定されていません",
+    "nav.noWorkspace": "このセッションのワークスペースが見つかりません"
   }
 }

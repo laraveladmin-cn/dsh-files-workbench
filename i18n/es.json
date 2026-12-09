@@ -26,12 +26,23 @@
     "support.details": "Detalles del complemento",
     "support.openOriginal": "Abrir original",
     "preview.locate": "Mostrar en el árbol de archivos",
+    "preview.copyPath": "Copiar ruta",
+    "preview.copiedPath": "Ruta copiada",
+    "preview.copyPathFailed": "No se pudo copiar la ruta",
     "menu.open": "Opciones del árbol",
     "menu.pin": "Fijar",
     "menu.pinned": "Fijado",
     "menu.unpinned": "Sin fijar",
     "menu.modeTabs": "Nueva pestaña por archivo",
     "menu.modeReplace": "Vista previa en el lugar (reemplaza en esta pestaña)",
-    "menu.showHidden": "Mostrar archivos y carpetas ocultos"
+    "menu.showHidden": "Mostrar archivos y carpetas ocultos",
+    "nav.back": "Atrás",
+    "nav.forward": "Adelante",
+    "nav.noDefinition": "No se encontró la definición",
+    "nav.unavailable": "Servicio de lenguaje no disponible",
+    "nav.failed": "Error de navegación",
+    "nav.definitions": "Elegir definición",
+    "nav.noProvider": "No hay servicio de lenguaje configurado para este tipo de archivo ({ext})",
+    "nav.noWorkspace": "No se encontró el espacio de trabajo de esta sesión"
   }
 }

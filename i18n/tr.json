@@ -26,12 +26,23 @@
     "support.details": "Eklenti ayrıntıları",
     "support.openOriginal": "Orijinali aç",
     "preview.locate": "Dosya ağacında göster",
+    "preview.copyPath": "Yolu kopyala",
+    "preview.copiedPath": "Yol kopyalandı",
+    "preview.copyPathFailed": "Yol kopyalanamadı",
     "menu.open": "Ağaç seçenekleri",
     "menu.pin": "Sabitle",
     "menu.pinned": "Sabitlendi",
     "menu.unpinned": "Sabit değil",
     "menu.modeTabs": "Dosya başına yeni sekme",
     "menu.modeReplace": "Yerinde önizleme (bu sekmede değiştirir)",
-    "menu.showHidden": "Gizli dosya ve klasörleri göster"
+    "menu.showHidden": "Gizli dosya ve klasörleri göster",
+    "nav.back": "Geri",
+    "nav.forward": "İleri",
+    "nav.noDefinition": "Tanım bulunamadı",
+    "nav.unavailable": "Dil hizmeti kullanılamıyor",
+    "nav.failed": "Geçiş başarısız",
+    "nav.definitions": "Tanım seç",
+    "nav.noProvider": "Bu dosya türü ({ext}) için dil hizmeti yapılandırılmamış",
+    "nav.noWorkspace": "Bu oturum için çalışma alanı bulunamadı"
   }
 }

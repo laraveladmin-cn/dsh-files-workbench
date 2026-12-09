@@ -16,6 +16,9 @@
 - **Chat links land in the preview pane**: while pinned, opening a file from an AI conversation (including a line-number reference) goes straight into the preview pane instead of flashing in the tree pane first; if only one pane exists the plugin splits it and opens the file directly in the new pane.
 - **One-click reveal**: while pinned, the preview header offers a crosshair button; clicking it expands the pinned tree to that file, scrolls it into view and highlights the whole row. Folded folders open level by level, and unpinning hides the button.
 - **Show hidden files/folders**: check it in the menu and the tree immediately lists dot-prefixed hidden files and directories such as `.git`, `.trae` and `.DS_Store`; unchecking hides them again. It is the same choice the host's own eye button in the search bar edits, kept per workspace and surviving a reload, so the menu checkmark always matches that switch.
+- **Code navigation**: while reading a file in the native preview, hold **⌘** (Windows / Linux: **Ctrl**) and click a function, class or method name to jump to its definition — same file scrolls to the line, another file opens according to the current preview mode (new tab in new-tab mode, in place in in-place mode) at that line; **⇧ + click** always opens a new tab and keeps the current file; the **← / →** controls in the preview header walk back and forward; several definitions open a picker. The plugin bundles no language server: whether a jump works depends on the profile's LSP setup.
+- **Symlinked files**: a workspace symlink that points at a real file (for example `docker-compose.yml -> .docker/docker-compose-local.yml`) is resolved before opening and handed to DSH's native preview, so it renders instead of failing; a dangling link reports the missing target. The tab title and Copy path show the real target path.
+- **Feature switches**: the tree-options menu can turn off **Copy path button / Locate icon / Code click navigation** independently (all on by default, stored globally). If DSH later ships the same capability or another plugin provides it, switch ours off instead of uninstalling the plugin.
 - **About & support**: the last item in the icon's menu opens a dialog that names the plugin it belongs to, with the QQ group, Alipay / WeChat donation QR codes, the plugin version and the GitHub / Gitee repositories; **Plugin details ›** at the bottom opens this bundle's page in DSH's Plugins panel for enabling, disabling or configuring it; QR codes enlarge in proportion inside DSH instead of opening a browser.
 - **19 UI languages**, following the DSH language, including right-to-left Arabic; the published artifact is a single `client.js` — no build step, no extra runtime dependencies.
 
@@ -34,18 +37,21 @@
 4. Click another file → another tab opens and the earlier ones stay; clicking an open file just focuses it. To go back to one in-place preview tab, open the **workspace-tree icon** menu and choose **In-place preview** (in that mode ⌘/Ctrl-click still opens a new tab). Choose **New tab per file** to switch back.
 5. While pinned, click the crosshair button in the preview header to expand the tree to that file and highlight the whole row (folded folders open level by level).
 6. To see hidden entries too, open the **workspace-tree icon** menu and check **Show hidden files/folders**: the tree lists dot-prefixed hidden files and directories at once; uncheck it to filter them out again.
-7. Choose **Pin** in the menu (it reads "Pinned" on the right) to hand control back to the host; choose it again to pin again. The last menu item — **About & support** — opens the feedback dialog.
+7. While reading code, hold **⌘** (Windows / Linux: **Ctrl**) and click a function, class or method name to jump to its definition; same-file jumps scroll, cross-file jumps open in the preview pane, **⇧ + click** opens a new tab, and the **← / →** controls go back and forward.
+8. Choose **Pin** in the menu (it reads "Pinned" on the right) to hand control back to the host; choose it again to pin again. The last menu item — **About & support** — opens the feedback dialog.
 
 ## Security and privacy
 
 - Read-only: the plugin has no write capability and never changes host file permissions.
 - It never reads file contents: it only hands file addresses to the native preview, which keeps the host's workspace and permission checks.
 - No data is collected or uploaded; the pin state and preview-mode memory live only in local `localStorage`.
+- Code navigation's Host half has two read-only routes: each query is scoped to the Session and its `cwd`, and the answer carries only definition paths and line numbers — never file contents, and nothing is written. The client only reads the rendered preview text to locate the click; it never modifies host nodes.
 
 ## Compatibility
 
 - Requires DSH `>= 0.2.2-rc.5`.
 - **Platform**: works on macOS, Windows and Linux wherever DSH runs. The plugin is plain client-side JavaScript: it has no native modules, no OS-specific code, and no extra runtime dependencies (shortcuts: ⌘ on macOS, Ctrl on Windows and Linux).
+- **Code navigation prerequisite**: the profile needs the language service (`@deepseek-ai/dsh-lsp` + `@deepseek-ai/dsh-lsp-stdio` plus a server per language, such as `dsh-lsp-php` or `typescript-language-server`; Vue is not supported because Volar needs an editor-side tsserver bridge. For an extension with no configured server, the plugin first detects a server already installed on the machine and registers it for the current session (no restart; the entry is also written to the profile); when nothing is installed, a "missing language service" dialog offers one-click install and enable, falling back to a copyable install brief for an AI assistant. Configuration templates live in `docs/语言服务.md`.
 - Uses only public right-sidebar APIs; it does not replace host UI or interfere with other plugins.
 
 ## Join the discussion

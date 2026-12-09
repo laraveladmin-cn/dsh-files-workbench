@@ -26,12 +26,23 @@
     "support.details": "플러그인 정보",
     "support.openOriginal": "원본 열기",
     "preview.locate": "파일 트리에서 표시",
+    "preview.copyPath": "경로 복사",
+    "preview.copiedPath": "경로 복사됨",
+    "preview.copyPathFailed": "경로 복사 실패",
     "menu.open": "트리 옵션",
     "menu.pin": "고정",
     "menu.pinned": "고정됨",
     "menu.unpinned": "고정 안 됨",
     "menu.modeTabs": "파일마다 새 탭",
     "menu.modeReplace": "현재 탭에서 미리보기(같은 탭에서 바꾸기)",
-    "menu.showHidden": "숨김 파일 및 폴더 표시"
+    "menu.showHidden": "숨김 파일 및 폴더 표시",
+    "nav.back": "뒤로",
+    "nav.forward": "앞으로",
+    "nav.noDefinition": "정의를 찾을 수 없습니다",
+    "nav.unavailable": "언어 서비스를 사용할 수 없습니다",
+    "nav.failed": "이동 실패",
+    "nav.definitions": "정의 선택",
+    "nav.noProvider": "이 파일 형식({ext})에 대한 언어 서비스가 구성되지 않았습니다",
+    "nav.noWorkspace": "이 세션의 작업 공간을 찾을 수 없습니다"
   }
 }

@@ -70,13 +70,24 @@ window.__ModuleLoader__.load({
         "support.details": "插件详情",
         "support.openOriginal": "打开原图",
         "preview.locate": "在文件树中定位",
+        "preview.copyPath": "复制路径",
+        "preview.copiedPath": "已复制路径",
+        "preview.copyPathFailed": "复制路径失败",
         "menu.open": "文件树选项",
         "menu.pin": "固定",
         "menu.pinned": "已固定",
         "menu.unpinned": "未固定",
         "menu.modeTabs": "新标签预览",
         "menu.modeReplace": "原位预览（同一标签内替换）",
-        "menu.showHidden": "显示隐藏文件/目录"
+        "menu.showHidden": "显示隐藏文件/目录",
+        "nav.back": "后退",
+        "nav.forward": "前进",
+        "nav.noDefinition": "未找到定义",
+        "nav.unavailable": "语言服务不可用",
+        "nav.failed": "跳转失败",
+        "nav.definitions": "选择定义",
+        "nav.noProvider": "该文件类型（{ext}）没有配置语言服务",
+        "nav.noWorkspace": "没有找到该会话的工作区"
       },
       "zh-Hant": {
         "support.open": "關於與支援",
@@ -97,13 +108,24 @@ window.__ModuleLoader__.load({
         "support.details": "外掛詳情",
         "support.openOriginal": "開啟原圖",
         "preview.locate": "在檔案樹中定位",
+        "preview.copyPath": "複製路徑",
+        "preview.copiedPath": "已複製路徑",
+        "preview.copyPathFailed": "複製路徑失敗",
         "menu.open": "目錄樹選項",
         "menu.pin": "固定",
         "menu.pinned": "已固定",
         "menu.unpinned": "未固定",
         "menu.modeTabs": "新分頁預覽",
         "menu.modeReplace": "原位預覽（同一分頁內替換）",
-        "menu.showHidden": "顯示隱藏檔案/資料夾"
+        "menu.showHidden": "顯示隱藏檔案/資料夾",
+        "nav.back": "後退",
+        "nav.forward": "前進",
+        "nav.noDefinition": "找不到定義",
+        "nav.unavailable": "語言服務無法使用",
+        "nav.failed": "跳轉失敗",
+        "nav.definitions": "選擇定義",
+        "nav.noProvider": "該檔案類型（{ext}）沒有設定語言服務",
+        "nav.noWorkspace": "找不到此工作階段的工作區"
       },
       "en": {
         "support.open": "About & support",
@@ -124,13 +146,24 @@ window.__ModuleLoader__.load({
         "support.details": "Plugin details",
         "support.openOriginal": "Open original",
         "preview.locate": "Reveal in file tree",
+        "preview.copyPath": "Copy path",
+        "preview.copiedPath": "Path copied",
+        "preview.copyPathFailed": "Copy path failed",
         "menu.open": "Tree options",
         "menu.pin": "Pin",
         "menu.pinned": "Pinned",
         "menu.unpinned": "Not pinned",
         "menu.modeTabs": "New tab per file",
         "menu.modeReplace": "In-place preview (replaces in this tab)",
-        "menu.showHidden": "Show hidden files/folders"
+        "menu.showHidden": "Show hidden files/folders",
+        "nav.back": "Back",
+        "nav.forward": "Forward",
+        "nav.noDefinition": "No definition found",
+        "nav.unavailable": "Language service unavailable",
+        "nav.failed": "Navigation failed",
+        "nav.definitions": "Choose a definition",
+        "nav.noProvider": "No language service is configured for this file type ({ext})",
+        "nav.noWorkspace": "No workspace found for this session"
       },
       "ar": {
         "support.open": "حول الإضافة والدعم",
@@ -151,13 +184,24 @@ window.__ModuleLoader__.load({
         "support.details": "تفاصيل الإضافة",
         "support.openOriginal": "فتح الأصل",
         "preview.locate": "إظهار في شجرة الملفات",
+        "preview.copyPath": "نسخ المسار",
+        "preview.copiedPath": "تم نسخ المسار",
+        "preview.copyPathFailed": "فشل نسخ المسار",
         "menu.open": "خيارات الشجرة",
         "menu.pin": "تثبيت",
         "menu.pinned": "مثبّت",
         "menu.unpinned": "غير مثبّت",
         "menu.modeTabs": "معاينة بعلامة تبويب جديدة",
         "menu.modeReplace": "معاينة في المكان (استبدال داخل التبويب)",
-        "menu.showHidden": "إظهار الملفات والمجلدات المخفية"
+        "menu.showHidden": "إظهار الملفات والمجلدات المخفية",
+        "nav.back": "رجوع",
+        "nav.forward": "تقدم",
+        "nav.noDefinition": "لم يتم العثور على تعريف",
+        "nav.unavailable": "خدمة اللغة غير متاحة",
+        "nav.failed": "فشل الانتقال",
+        "nav.definitions": "اختر تعريفًا",
+        "nav.noProvider": "لا توجد خدمة لغة مهيأة لهذا النوع من الملفات ({ext})",
+        "nav.noWorkspace": "لم يتم العثور على مساحة عمل لهذه الجلسة"
       },
       "de": {
         "support.open": "Info & Unterstützung",
@@ -178,13 +222,24 @@ window.__ModuleLoader__.load({
         "support.details": "Plugin-Details",
         "support.openOriginal": "Original öffnen",
         "preview.locate": "Im Dateibaum anzeigen",
+        "preview.copyPath": "Pfad kopieren",
+        "preview.copiedPath": "Pfad kopiert",
+        "preview.copyPathFailed": "Pfad kopieren fehlgeschlagen",
         "menu.open": "Baumoptionen",
         "menu.pin": "Anheften",
         "menu.pinned": "Angeheftet",
         "menu.unpinned": "Nicht angeheftet",
         "menu.modeTabs": "Neuer Tab pro Datei",
         "menu.modeReplace": "Inline-Vorschau (ersetzt in diesem Tab)",
-        "menu.showHidden": "Versteckte Dateien/Ordner anzeigen"
+        "menu.showHidden": "Versteckte Dateien/Ordner anzeigen",
+        "nav.back": "Zurück",
+        "nav.forward": "Vorwärts",
+        "nav.noDefinition": "Keine Definition gefunden",
+        "nav.unavailable": "Sprachdienst nicht verfügbar",
+        "nav.failed": "Navigation fehlgeschlagen",
+        "nav.definitions": "Definition auswählen",
+        "nav.noProvider": "Für diesen Dateityp ist kein Sprachdienst eingerichtet ({ext})",
+        "nav.noWorkspace": "Für diese Sitzung wurde kein Arbeitsbereich gefunden"
       },
       "es": {
         "support.open": "Acerca de & apoyo",
@@ -205,13 +260,24 @@ window.__ModuleLoader__.load({
         "support.details": "Detalles del complemento",
         "support.openOriginal": "Abrir original",
         "preview.locate": "Mostrar en el árbol de archivos",
+        "preview.copyPath": "Copiar ruta",
+        "preview.copiedPath": "Ruta copiada",
+        "preview.copyPathFailed": "No se pudo copiar la ruta",
         "menu.open": "Opciones del árbol",
         "menu.pin": "Fijar",
         "menu.pinned": "Fijado",
         "menu.unpinned": "Sin fijar",
         "menu.modeTabs": "Nueva pestaña por archivo",
         "menu.modeReplace": "Vista previa en el lugar (reemplaza en esta pestaña)",
-        "menu.showHidden": "Mostrar archivos y carpetas ocultos"
+        "menu.showHidden": "Mostrar archivos y carpetas ocultos",
+        "nav.back": "Atrás",
+        "nav.forward": "Adelante",
+        "nav.noDefinition": "No se encontró la definición",
+        "nav.unavailable": "Servicio de lenguaje no disponible",
+        "nav.failed": "Error de navegación",
+        "nav.definitions": "Elegir definición",
+        "nav.noProvider": "No hay servicio de lenguaje configurado para este tipo de archivo ({ext})",
+        "nav.noWorkspace": "No se encontró el espacio de trabajo de esta sesión"
       },
       "fr": {
         "support.open": "À propos & soutien",
@@ -232,13 +298,24 @@ window.__ModuleLoader__.load({
         "support.details": "Détails de l'extension",
         "support.openOriginal": "Ouvrir l'original",
         "preview.locate": "Afficher dans l’arborescence",
+        "preview.copyPath": "Copier le chemin",
+        "preview.copiedPath": "Chemin copié",
+        "preview.copyPathFailed": "Échec de la copie du chemin",
         "menu.open": "Options de l’arborescence",
         "menu.pin": "Épingler",
         "menu.pinned": "Épinglé",
         "menu.unpinned": "Non épinglé",
         "menu.modeTabs": "Nouvel onglet par fichier",
         "menu.modeReplace": "Aperçu sur place (remplace dans cet onglet)",
-        "menu.showHidden": "Afficher les fichiers et dossiers cachés"
+        "menu.showHidden": "Afficher les fichiers et dossiers cachés",
+        "nav.back": "Retour",
+        "nav.forward": "Avancer",
+        "nav.noDefinition": "Définition introuvable",
+        "nav.unavailable": "Service de langage indisponible",
+        "nav.failed": "Échec de la navigation",
+        "nav.definitions": "Choisir une définition",
+        "nav.noProvider": "Aucun service de langage n’est configuré pour ce type de fichier ({ext})",
+        "nav.noWorkspace": "Aucun espace de travail trouvé pour cette session"
       },
       "hi": {
         "support.open": "परिचय और समर्थन",
@@ -259,13 +336,24 @@ window.__ModuleLoader__.load({
         "support.details": "प्लगइन विवरण",
         "support.openOriginal": "मूल खोलें",
         "preview.locate": "फ़ाइल ट्री में दिखाएँ",
+        "preview.copyPath": "पथ कॉपी करें",
+        "preview.copiedPath": "पथ कॉपी हो गया",
+        "preview.copyPathFailed": "पथ कॉपी नहीं हो सका",
         "menu.open": "ट्री विकल्प",
         "menu.pin": "पिन करें",
         "menu.pinned": "पिन किया गया",
         "menu.unpinned": "पिन नहीं किया गया",
         "menu.modeTabs": "प्रति फ़ाइल नया टैब",
         "menu.modeReplace": "इन-प्लेस पूर्वावलोकन (इस टैब में बदलें)",
-        "menu.showHidden": "छिपी फ़ाइलें और फ़ोल्डर दिखाएँ"
+        "menu.showHidden": "छिपी फ़ाइलें और फ़ोल्डर दिखाएँ",
+        "nav.back": "वापस",
+        "nav.forward": "आगे",
+        "nav.noDefinition": "कोई परिभाषा नहीं मिली",
+        "nav.unavailable": "भाषा सेवा उपलब्ध नहीं है",
+        "nav.failed": "नेविगेशन विफल",
+        "nav.definitions": "परिभाषा चुनें",
+        "nav.noProvider": "इस फ़ाइल प्रकार ({ext}) के लिए कोई भाषा सेवा कॉन्फ़िगर नहीं है",
+        "nav.noWorkspace": "इस सत्र के लिए कोई कार्यक्षेत्र नहीं मिला"
       },
       "id": {
         "support.open": "Tentang & dukungan",
@@ -286,13 +374,24 @@ window.__ModuleLoader__.load({
         "support.details": "Detail plugin",
         "support.openOriginal": "Buka asli",
         "preview.locate": "Tampilkan di pohon berkas",
+        "preview.copyPath": "Salin jalur",
+        "preview.copiedPath": "Jalur disalin",
+        "preview.copyPathFailed": "Gagal menyalin jalur",
         "menu.open": "Opsi pohon",
         "menu.pin": "Sematkan",
         "menu.pinned": "Disematkan",
         "menu.unpinned": "Belum disematkan",
         "menu.modeTabs": "Tab baru per file",
         "menu.modeReplace": "Pratinjau di tempat (mengganti di tab ini)",
-        "menu.showHidden": "Tampilkan file dan folder tersembunyi"
+        "menu.showHidden": "Tampilkan file dan folder tersembunyi",
+        "nav.back": "Kembali",
+        "nav.forward": "Maju",
+        "nav.noDefinition": "Definisi tidak ditemukan",
+        "nav.unavailable": "Layanan bahasa tidak tersedia",
+        "nav.failed": "Navigasi gagal",
+        "nav.definitions": "Pilih definisi",
+        "nav.noProvider": "Tidak ada layanan bahasa yang dikonfigurasi untuk jenis file ini ({ext})",
+        "nav.noWorkspace": "Ruang kerja untuk sesi ini tidak ditemukan"
       },
       "it": {
         "support.open": "Informazioni e supporto",
@@ -313,13 +412,24 @@ window.__ModuleLoader__.load({
         "support.details": "Dettagli del plugin",
         "support.openOriginal": "Apri originale",
         "preview.locate": "Mostra nell’albero dei file",
+        "preview.copyPath": "Copia percorso",
+        "preview.copiedPath": "Percorso copiato",
+        "preview.copyPathFailed": "Copia del percorso non riuscita",
         "menu.open": "Opzioni albero",
         "menu.pin": "Fissa",
         "menu.pinned": "Fissato",
         "menu.unpinned": "Non fissato",
         "menu.modeTabs": "Nuova scheda per file",
         "menu.modeReplace": "Anteprima in sede (sostituisce in questa scheda)",
-        "menu.showHidden": "Mostra file e cartelle nascosti"
+        "menu.showHidden": "Mostra file e cartelle nascosti",
+        "nav.back": "Indietro",
+        "nav.forward": "Avanti",
+        "nav.noDefinition": "Definizione non trovata",
+        "nav.unavailable": "Servizio linguistico non disponibile",
+        "nav.failed": "Navigazione non riuscita",
+        "nav.definitions": "Scegli una definizione",
+        "nav.noProvider": "Nessun servizio linguistico configurato per questo tipo di file ({ext})",
+        "nav.noWorkspace": "Nessuna area di lavoro trovata per questa sessione"
       },
       "ja": {
         "support.open": "概要とサポート",
@@ -340,13 +450,24 @@ window.__ModuleLoader__.load({
         "support.details": "プラグインの詳細",
         "support.openOriginal": "原画像を開く",
         "preview.locate": "ファイルツリーで表示",
+        "preview.copyPath": "パスをコピー",
+        "preview.copiedPath": "パスをコピーしました",
+        "preview.copyPathFailed": "パスのコピーに失敗しました",
         "menu.open": "ツリーのオプション",
         "menu.pin": "固定",
         "menu.pinned": "固定済み",
         "menu.unpinned": "未固定",
         "menu.modeTabs": "ファイルごとに新しいタブ",
         "menu.modeReplace": "その場でプレビュー（同じタブ内で置き換え）",
-        "menu.showHidden": "隠しファイル/フォルダーを表示"
+        "menu.showHidden": "隠しファイル/フォルダーを表示",
+        "nav.back": "戻る",
+        "nav.forward": "進む",
+        "nav.noDefinition": "定義が見つかりません",
+        "nav.unavailable": "言語サービスを利用できません",
+        "nav.failed": "ジャンプに失敗しました",
+        "nav.definitions": "定義を選択",
+        "nav.noProvider": "このファイル形式（{ext}）には言語サービスが設定されていません",
+        "nav.noWorkspace": "このセッションのワークスペースが見つかりません"
       },
       "ko": {
         "support.open": "소개 및 지원",
@@ -367,13 +488,24 @@ window.__ModuleLoader__.load({
         "support.details": "플러그인 정보",
         "support.openOriginal": "원본 열기",
         "preview.locate": "파일 트리에서 표시",
+        "preview.copyPath": "경로 복사",
+        "preview.copiedPath": "경로 복사됨",
+        "preview.copyPathFailed": "경로 복사 실패",
         "menu.open": "트리 옵션",
         "menu.pin": "고정",
         "menu.pinned": "고정됨",
         "menu.unpinned": "고정 안 됨",
         "menu.modeTabs": "파일마다 새 탭",
         "menu.modeReplace": "현재 탭에서 미리보기(같은 탭에서 바꾸기)",
-        "menu.showHidden": "숨김 파일 및 폴더 표시"
+        "menu.showHidden": "숨김 파일 및 폴더 표시",
+        "nav.back": "뒤로",
+        "nav.forward": "앞으로",
+        "nav.noDefinition": "정의를 찾을 수 없습니다",
+        "nav.unavailable": "언어 서비스를 사용할 수 없습니다",
+        "nav.failed": "이동 실패",
+        "nav.definitions": "정의 선택",
+        "nav.noProvider": "이 파일 형식({ext})에 대한 언어 서비스가 구성되지 않았습니다",
+        "nav.noWorkspace": "이 세션의 작업 공간을 찾을 수 없습니다"
       },
       "nl": {
         "support.open": "Over en ondersteuning",
@@ -394,13 +526,24 @@ window.__ModuleLoader__.load({
         "support.details": "Plug-in details",
         "support.openOriginal": "Origineel openen",
         "preview.locate": "Tonen in bestandsboom",
+        "preview.copyPath": "Pad kopiëren",
+        "preview.copiedPath": "Pad gekopieerd",
+        "preview.copyPathFailed": "Pad kopiëren mislukt",
         "menu.open": "Boomopties",
         "menu.pin": "Vastmaken",
         "menu.pinned": "Vastgemaakt",
         "menu.unpinned": "Niet vastgemaakt",
         "menu.modeTabs": "Nieuw tabblad per bestand",
         "menu.modeReplace": "Inline-voorbeeld (vervangt in dit tabblad)",
-        "menu.showHidden": "Verborgen bestanden en mappen tonen"
+        "menu.showHidden": "Verborgen bestanden en mappen tonen",
+        "nav.back": "Terug",
+        "nav.forward": "Vooruit",
+        "nav.noDefinition": "Geen definitie gevonden",
+        "nav.unavailable": "Taaldienst niet beschikbaar",
+        "nav.failed": "Navigatie mislukt",
+        "nav.definitions": "Definities kiezen",
+        "nav.noProvider": "Er is geen taaldienst geconfigureerd voor dit bestandstype ({ext})",
+        "nav.noWorkspace": "Geen werkruimte gevonden voor deze sessie"
       },
       "pl": {
         "support.open": "O wtyczce i wsparcie",
@@ -421,13 +564,24 @@ window.__ModuleLoader__.load({
         "support.details": "Szczegóły wtyczki",
         "support.openOriginal": "Otwórz oryginał",
         "preview.locate": "Pokaż w drzewie plików",
+        "preview.copyPath": "Kopiuj ścieżkę",
+        "preview.copiedPath": "Skopiowano ścieżkę",
+        "preview.copyPathFailed": "Nie udało się skopiować ścieżki",
         "menu.open": "Opcje drzewa",
         "menu.pin": "Przypnij",
         "menu.pinned": "Przypięte",
         "menu.unpinned": "Nieprzypięte",
         "menu.modeTabs": "Nowa karta dla każdego pliku",
         "menu.modeReplace": "Podgląd w miejscu (zastępuje w tej karcie)",
-        "menu.showHidden": "Pokaż ukryte pliki i foldery"
+        "menu.showHidden": "Pokaż ukryte pliki i foldery",
+        "nav.back": "Wstecz",
+        "nav.forward": "Dalej",
+        "nav.noDefinition": "Nie znaleziono definicji",
+        "nav.unavailable": "Usługa językowa niedostępna",
+        "nav.failed": "Nawigacja nie powiodła się",
+        "nav.definitions": "Wybierz definicję",
+        "nav.noProvider": "Dla tego typu pliku ({ext}) nie skonfigurowano usługi językowej",
+        "nav.noWorkspace": "Nie znaleziono obszaru roboczego tej sesji"
       },
       "pt": {
         "support.open": "Sobre & apoio",
@@ -448,13 +602,24 @@ window.__ModuleLoader__.load({
         "support.details": "Detalhes do plugin",
         "support.openOriginal": "Abrir original",
         "preview.locate": "Mostrar na árvore de arquivos",
+        "preview.copyPath": "Copiar caminho",
+        "preview.copiedPath": "Caminho copiado",
+        "preview.copyPathFailed": "Falha ao copiar o caminho",
         "menu.open": "Opções da árvore",
         "menu.pin": "Fixar",
         "menu.pinned": "Fixado",
         "menu.unpinned": "Não fixado",
         "menu.modeTabs": "Nova aba por arquivo",
         "menu.modeReplace": "Prévia no lugar (substitui nesta aba)",
-        "menu.showHidden": "Mostrar arquivos e pastas ocultos"
+        "menu.showHidden": "Mostrar arquivos e pastas ocultos",
+        "nav.back": "Voltar",
+        "nav.forward": "Avançar",
+        "nav.noDefinition": "Definição não encontrada",
+        "nav.unavailable": "Serviço de linguagem indisponível",
+        "nav.failed": "Falha na navegação",
+        "nav.definitions": "Escolher definição",
+        "nav.noProvider": "Nenhum serviço de linguagem configurado para este tipo de arquivo ({ext})",
+        "nav.noWorkspace": "Workspace desta sessão não encontrado"
       },
       "ru": {
         "support.open": "О плагине и поддержке",
@@ -475,13 +640,24 @@ window.__ModuleLoader__.load({
         "support.details": "Сведения о плагине",
         "support.openOriginal": "Открыть оригинал",
         "preview.locate": "Показать в дереве файлов",
+        "preview.copyPath": "Скопировать путь",
+        "preview.copiedPath": "Путь скопирован",
+        "preview.copyPathFailed": "Не удалось скопировать путь",
         "menu.open": "Параметры дерева",
         "menu.pin": "Закрепить",
         "menu.pinned": "Закреплено",
         "menu.unpinned": "Не закреплено",
         "menu.modeTabs": "Новая вкладка для каждого файла",
         "menu.modeReplace": "Просмотр на месте (замена в этой вкладке)",
-        "menu.showHidden": "Показать скрытые файлы и папки"
+        "menu.showHidden": "Показать скрытые файлы и папки",
+        "nav.back": "Назад",
+        "nav.forward": "Вперёд",
+        "nav.noDefinition": "Определение не найдено",
+        "nav.unavailable": "Языковая служба недоступна",
+        "nav.failed": "Не удалось перейти",
+        "nav.definitions": "Выбрать определение",
+        "nav.noProvider": "Для этого типа файлов ({ext}) языковая служба не настроена",
+        "nav.noWorkspace": "Рабочая область этой сессии не найдена"
       },
       "th": {
         "support.open": "เกี่ยวกับและสนับสนุน",
@@ -502,13 +678,24 @@ window.__ModuleLoader__.load({
         "support.details": "รายละเอียดปลั๊กอิน",
         "support.openOriginal": "เปิดต้นฉบับ",
         "preview.locate": "แสดงในแผนผังไฟล์",
+        "preview.copyPath": "คัดลอกพาธ",
+        "preview.copiedPath": "คัดลอกพาธแล้ว",
+        "preview.copyPathFailed": "คัดลอกพาธไม่สำเร็จ",
         "menu.open": "ตัวเลือกต้นไม้",
         "menu.pin": "ปักหมุด",
         "menu.pinned": "ปักหมุดแล้ว",
         "menu.unpinned": "ยังไม่ปักหมุด",
         "menu.modeTabs": "แท็บใหม่ต่อไฟล์",
         "menu.modeReplace": "ตัวอย่างในตำแหน่งเดิม (แทนที่ในแท็บนี้)",
-        "menu.showHidden": "แสดงไฟล์และโฟลเดอร์ที่ซ่อนอยู่"
+        "menu.showHidden": "แสดงไฟล์และโฟลเดอร์ที่ซ่อนอยู่",
+        "nav.back": "ย้อนกลับ",
+        "nav.forward": "ถัดไป",
+        "nav.noDefinition": "ไม่พบคำจำกัดความ",
+        "nav.unavailable": "บริการภาษาไม่พร้อมใช้งาน",
+        "nav.failed": "การนำทางล้มเหลว",
+        "nav.definitions": "เลือกคำจำกัดความ",
+        "nav.noProvider": "ไม่ได้กำหนดค่าบริการภาษาสำหรับไฟล์ประเภทนี้ ({ext})",
+        "nav.noWorkspace": "ไม่พบพื้นที่ทำงานของเซสชันนี้"
       },
       "tr": {
         "support.open": "Hakkında ve destek",
@@ -529,13 +716,24 @@ window.__ModuleLoader__.load({
         "support.details": "Eklenti ayrıntıları",
         "support.openOriginal": "Orijinali aç",
         "preview.locate": "Dosya ağacında göster",
+        "preview.copyPath": "Yolu kopyala",
+        "preview.copiedPath": "Yol kopyalandı",
+        "preview.copyPathFailed": "Yol kopyalanamadı",
         "menu.open": "Ağaç seçenekleri",
         "menu.pin": "Sabitle",
         "menu.pinned": "Sabitlendi",
         "menu.unpinned": "Sabit değil",
         "menu.modeTabs": "Dosya başına yeni sekme",
         "menu.modeReplace": "Yerinde önizleme (bu sekmede değiştirir)",
-        "menu.showHidden": "Gizli dosya ve klasörleri göster"
+        "menu.showHidden": "Gizli dosya ve klasörleri göster",
+        "nav.back": "Geri",
+        "nav.forward": "İleri",
+        "nav.noDefinition": "Tanım bulunamadı",
+        "nav.unavailable": "Dil hizmeti kullanılamıyor",
+        "nav.failed": "Geçiş başarısız",
+        "nav.definitions": "Tanım seç",
+        "nav.noProvider": "Bu dosya türü ({ext}) için dil hizmeti yapılandırılmamış",
+        "nav.noWorkspace": "Bu oturum için çalışma alanı bulunamadı"
       },
       "vi": {
         "support.open": "Giới thiệu & ủng hộ",
@@ -556,18 +754,605 @@ window.__ModuleLoader__.load({
         "support.details": "Chi tiết plugin",
         "support.openOriginal": "Mở ảnh gốc",
         "preview.locate": "Hiển thị trong cây tệp",
+        "preview.copyPath": "Sao chép đường dẫn",
+        "preview.copiedPath": "Đã sao chép đường dẫn",
+        "preview.copyPathFailed": "Sao chép đường dẫn thất bại",
         "menu.open": "Tùy chọn cây",
         "menu.pin": "Ghim",
         "menu.pinned": "Đã ghim",
         "menu.unpinned": "Chưa ghim",
         "menu.modeTabs": "Tab mới cho mỗi tệp",
         "menu.modeReplace": "Xem trước tại chỗ (thay thế trong tab này)",
-        "menu.showHidden": "Hiển thị tệp và thư mục ẩn"
+        "menu.showHidden": "Hiển thị tệp và thư mục ẩn",
+        "nav.back": "Quay lại",
+        "nav.forward": "Tiếp theo",
+        "nav.noDefinition": "Không tìm thấy định nghĩa",
+        "nav.unavailable": "Dịch vụ ngôn ngữ không khả dụng",
+        "nav.failed": "Điều hướng thất bại",
+        "nav.definitions": "Chọn định nghĩa",
+        "nav.noProvider": "Chưa cấu hình dịch vụ ngôn ngữ cho loại tệp này ({ext})",
+        "nav.noWorkspace": "Không tìm thấy workspace của phiên này"
       },
     }
 
     const RTL_LOCALES = ["ar"]
 // i18n:end
+
+    /* ----------------------------------------- install-brief translations */
+
+    /* The missing-language-service dialog hands the reader a copyable brief for
+     * an AI assistant, and drives the one-click automatic setup. These are
+     * prose, not UI labels: keeping them out of the shared dictionary keeps
+     * the generated 10-i18n.js section inside its line budget, and a locale
+     * without an entry falls back to English. */
+    const NAV_INSTALL_STRINGS = {
+      'zh': {
+        title: '缺少语言服务',
+        intro: '点击的 {ext} 文件还没有配置语言服务。把下面的提示复制给任意 AI 助手（在 DSH 对话框里粘贴发送），它会在本机帮你安装并配置。',
+        copy: '复制安装提示',
+        copied: '已复制',
+        failed: '复制失败，请手动选择文本',
+        unknown: '对应的 LSP 服务器',
+        prompt: '请在这台机器上为 DSH 配置 {ext} 文件的语言服务，让预览代码的 ⌘/Ctrl+点击跳转可用。\n\n先读本机说明：{guide}\n\n步骤：\n1. 探测 DSH profile 目录、DSH 自带 node 的绝对路径、npm 全局包目录（npm root -g）。\n2. 安装 {server}（装到用户目录，不要 sudo；已安装则核对版本）。\n3. 在 profile 的 cordis.patch.yml 里，给 @deepseek-ai/dsh-lsp-stdio 的 config.servers 增加 {ext} 的映射；不要覆盖已有 server，不要重复 insert。\n4. 先手动启动服务器做 initialize 自测，再让我完全退出并重开 DSH。不要修改 DSH 应用本体和业务代码；完成后告诉我如何验证。',
+        autoSetup: '正在自动配置 {ext} 语言服务…',
+        autoInstalling: '正在安装 {server}…',
+        autoReady: '已自动配置 {ext} 语言服务',
+        autoFailed: '自动配置失败，可复制安装提示交给 AI 助手',
+        autoButton: '一键安装并启用',
+        lookupSlow: '正在查询定义（大项目首次会建索引，请稍候）…',
+      },
+      'zh-Hant': {
+        title: '缺少語言服務',
+        intro: '點擊的 {ext} 檔案還沒有設定語言服務。把下面的提示複製給任意 AI 助手（在 DSH 對話框裡貼上送出），它會在本機幫你安裝並設定。',
+        copy: '複製安裝提示',
+        copied: '已複製',
+        failed: '複製失敗，請手動選取文字',
+        unknown: '對應的 LSP 伺服器',
+        prompt: '請在這台機器上為 DSH 設定 {ext} 檔案的語言服務，讓預覽程式碼的 ⌘/Ctrl+點擊跳轉可用。\n\n先讀本機說明：{guide}\n\n步驟：\n1. 探測 DSH profile 目錄、DSH 內建 node 的絕對路徑、npm 全域套件目錄（npm root -g）。\n2. 安裝 {server}（裝到使用者目錄，不要 sudo；已安裝則核對版本）。\n3. 在 profile 的 cordis.patch.yml 裡，為 @deepseek-ai/dsh-lsp-stdio 的 config.servers 增加 {ext} 的對應；不要覆蓋既有 server，不要重複 insert。\n4. 先手動啟動伺服器做 initialize 自測，再讓我完全結束並重開 DSH。不要修改 DSH 本體與業務程式碼；完成後告訴我如何驗證。',
+        autoSetup: '正在自動設定 {ext} 語言服務…',
+        autoInstalling: '正在安裝 {server}…',
+        autoReady: '已自動設定 {ext} 語言服務',
+        autoFailed: '自動設定失敗，可複製安裝提示交給 AI 助手',
+        autoButton: '一鍵安裝並啟用',
+        lookupSlow: '正在查詢定義（大型專案首次會建索引，請稍候）…',
+      },
+      'en': {
+        title: 'Language service missing',
+        intro: 'No language service is configured for {ext} files. Copy the brief below into any AI assistant (paste it in a DSH chat); it will install and configure one on this machine.',
+        copy: 'Copy install brief',
+        copied: 'Copied',
+        failed: 'Copy failed — select the text manually',
+        unknown: 'the matching LSP server',
+        prompt: 'Please configure a language service for {ext} files in DSH on this machine so Cmd/Ctrl+click in the preview opens definitions.\n\nRead this local guide first: {guide}\n\nSteps:\n1. Find the DSH profile directory, the absolute path of DSH\'s bundled node, and the npm global package directory (npm root -g).\n2. Install {server} (into the user directory, no sudo; if already installed, check the version).\n3. In the profile\'s cordis.patch.yml, add the {ext} mapping under @deepseek-ai/dsh-lsp-stdio config.servers; do not overwrite existing servers and do not insert a duplicate row.\n4. Start the server by hand once and verify its initialize response, then ask me to fully quit and reopen DSH. Do not modify the DSH app or business code; when done, tell me how to verify.',
+        autoSetup: 'Setting up the {ext} language service…',
+        autoInstalling: 'Installing {server}…',
+        autoReady: 'The {ext} language service is ready',
+        autoFailed: 'Automatic setup failed — copy the install brief to an AI assistant',
+        autoButton: 'Install and enable',
+        lookupSlow: 'Looking up the definition (the first query in a large project builds an index)…',
+      },
+      'ar': {
+        title: 'خدمة اللغة مفقودة',
+        intro: 'لا توجد خدمة لغة مهيأة لملفات {ext}. انسخ النص أدناه إلى أي مساعد ذكاء اصطناعي (في محادثة DSH) وسيثبّتها ويهيّئها على هذا الجهاز.',
+        copy: 'نسخ إرشادات التثبيت',
+        copied: 'تم النسخ',
+        failed: 'فشل النسخ — حدّد النص يدويًا',
+        unknown: 'خادم LSP المطابق',
+        prompt: 'هيّئ خدمة لغوية لملفات {ext} في DSH على هذا الجهاز حتى ينتقل ⌘/Ctrl+النقر في المعاينة إلى التعريف.\n\nاقرأ أولاً الدليل المحلي: {guide}\n\nالخطوات:\n1. اكتشف مجلد ملف التعريف في DSH، والمسار المطلق لـ node المرفق، ومجلد حزم npm العام (npm root -g).\n2. ثبّت {server} (في مجلد المستخدم، بدون sudo؛ تحقق من الإصدار إن كان مثبتًا).\n3. في cordis.patch.yml للملف الشخصي أضف تعيين {ext} ضمن @deepseek-ai/dsh-lsp-stdio config.servers؛ لا تستبدل الخوادم الحالية ولا تكرر سطر insert.\n4. شغّل الخادم يدويًا مرة وتحقق من initialize، ثم اطلب مني إغلاق DSH بالكامل وإعادة فتحه. لا تعدّل تطبيق DSH أو كود العمل؛ وأخبرني لاحقًا بكيفية التحقق.',
+        autoSetup: 'يتم إعداد خدمة اللغة لـ {ext} تلقائيًا…',
+        autoInstalling: 'يتم تثبيت {server}…',
+        autoReady: 'تم إعداد خدمة اللغة لـ {ext} تلقائيًا',
+        autoFailed: 'فشل الإعداد التلقائي — انسخ إرشادات التثبيت إلى مساعد ذكاء اصطناعي',
+        autoButton: 'تثبيت وتمكين',
+        lookupSlow: 'جارٍ البحث عن التعريف (أول استعلام في مشروع كبير يبني فهرسًا)…',
+      },
+      'de': {
+        title: 'Sprachdienst fehlt',
+        intro: 'Für {ext}-Dateien ist noch kein Sprachdienst eingerichtet. Kopiere den Text unten in einen beliebigen KI-Assistenten (in einen DSH-Chat) — er installiert und konfiguriert ihn auf dieser Maschine.',
+        copy: 'Installationshinweis kopieren',
+        copied: 'Kopiert',
+        failed: 'Kopieren fehlgeschlagen — Text bitte manuell markieren',
+        unknown: 'der passende LSP-Server',
+        prompt: 'Bitte konfiguriere auf dieser Maschine einen Sprachdienst für {ext}-Dateien in DSH, damit ⌘/Ctrl+Klick in der Vorschau zur Definition springt.\n\nLies zuerst die lokale Anleitung: {guide}\n\nSchritte:\n1. DSH-Profilverzeichnis, absoluten Pfad des mitgelieferten node und globales npm-Paketverzeichnis (npm root -g) ermitteln.\n2. {server} installieren (Benutzerverzeichnis, kein sudo; vorhandene Version prüfen).\n3. In der cordis.patch.yml des Profils unter @deepseek-ai/dsh-lsp-stdio config.servers die {ext}-Zuordnung ergänzen; bestehende Server nicht überschreiben und keine insert-Zeile doppeln.\n4. Den Server einmal von Hand starten und initialize prüfen, dann mich bitten, DSH vollständig zu beenden und neu zu starten. Die DSH-App und den Geschäftscode nicht ändern; danach sagen, wie ich es prüfe.',
+        autoSetup: '{ext}-Sprachdienst wird automatisch eingerichtet…',
+        autoInstalling: '{server} wird installiert…',
+        autoReady: '{ext}-Sprachdienst ist eingerichtet',
+        autoFailed: 'Automatische Einrichtung fehlgeschlagen — Installationshinweis an einen KI-Assistenten kopieren',
+        autoButton: 'Installieren und aktivieren',
+        lookupSlow: 'Definition wird gesucht (beim ersten Mal wird in großen Projekten ein Index aufgebaut)…',
+      },
+      'es': {
+        title: 'Falta el servicio de lenguaje',
+        intro: 'No hay ningún servicio de lenguaje configurado para archivos {ext}. Copia el texto de abajo en un asistente de IA (en un chat de DSH) y lo instalará y configurará en esta máquina.',
+        copy: 'Copiar guía de instalación',
+        copied: 'Copiado',
+        failed: 'No se pudo copiar: selecciona el texto manualmente',
+        unknown: 'el servidor LSP correspondiente',
+        prompt: 'Configura en esta máquina un servicio de lenguaje para archivos {ext} en DSH, para que ⌘/Ctrl+clic en la vista previa abra la definición.\n\nLee primero la guía local: {guide}\n\nPasos:\n1. Detectar el directorio del perfil DSH, la ruta absoluta de node incluido y el directorio global de npm (npm root -g).\n2. Instalar {server} (directorio de usuario, sin sudo; comprobar la versión si ya existe).\n3. En el cordis.patch.yml del perfil, añadir la asignación de {ext} en @deepseek-ai/dsh-lsp-stdio config.servers; no sobrescribir servidores existentes ni duplicar la fila insert.\n4. Arrancar el servidor a mano una vez y comprobar initialize; luego pedirme que cierre DSH por completo y lo reabra. No modificar la app DSH ni el código de negocio; al terminar, indicar cómo verificar.',
+        autoSetup: 'Configurando automáticamente el servicio para {ext}…',
+        autoInstalling: 'Instalando {server}…',
+        autoReady: 'Servicio para {ext} configurado automáticamente',
+        autoFailed: 'La configuración automática falló; copia la guía en un asistente de IA',
+        autoButton: 'Instalar y activar',
+        lookupSlow: 'Buscando la definición (la primera consulta crea un índice en proyectos grandes)…',
+      },
+      'fr': {
+        title: 'Service de langage manquant',
+        intro: 'Aucun service de langage n’est configuré pour les fichiers {ext}. Copiez le texte ci-dessous dans un assistant IA (dans une conversation DSH) : il l’installera et le configurera sur cette machine.',
+        copy: 'Copier l’aide d’installation',
+        copied: 'Copié',
+        failed: 'Copie impossible — sélectionnez le texte manuellement',
+        unknown: 'le serveur LSP correspondant',
+        prompt: 'Configure un service de langage pour les fichiers {ext} dans DSH sur cette machine afin que ⌘/Ctrl+clic dans l’aperçu ouvre la définition.\n\nLis d’abord le guide local : {guide}\n\nÉtapes :\n1. Repérer le dossier du profil DSH, le chemin absolu de node fourni et le dossier global npm (npm root -g).\n2. Installer {server} (dossier utilisateur, sans sudo ; vérifier la version s’il est déjà présent).\n3. Dans cordis.patch.yml du profil, ajouter la correspondance {ext} sous @deepseek-ai/dsh-lsp-stdio config.servers ; ne pas écraser les serveurs existants et ne pas dupliquer la ligne insert.\n4. Lancer le serveur à la main une fois et vérifier initialize, puis me demander de quitter complètement DSH et de le relancer. Ne pas modifier l’application DSH ni le code métier ; indiquer ensuite comment vérifier.',
+        autoSetup: 'Configuration automatique du service {ext}…',
+        autoInstalling: 'Installation de {server}…',
+        autoReady: 'Service {ext} configuré automatiquement',
+        autoFailed: 'La configuration automatique a échoué — copiez l’aide d’installation dans un assistant IA',
+        autoButton: 'Installer et activer',
+        lookupSlow: 'Recherche de la définition (le premier appel crée un index dans un grand projet)…',
+      },
+      'hi': {
+        title: 'भाषा सेवा उपलब्ध नहीं',
+        intro: '{ext} फ़ाइलों के लिए अभी कोई भाषा सेवा कॉन्फ़िगर नहीं है। नीचे का टेक्स्ट किसी भी AI सहायक (DSH चैट) में पेस्ट करें; यह इस मशीन पर इंस्टॉल और कॉन्फ़िगर कर देगा।',
+        copy: 'इंस्टॉल निर्देश कॉपी करें',
+        copied: 'कॉपी हो गया',
+        failed: 'कॉपी विफल — टेक्स्ट मैन्युअल रूप से चुनें',
+        unknown: 'संबंधित LSP सर्वर',
+        prompt: 'इस मशीन पर DSH में {ext} फ़ाइलों के लिए भाषा सेवा कॉन्फ़िगर करें ताकि पूर्वावलोकन में ⌘/Ctrl+क्लिक से परिभाषा खुले।\n\nपहले स्थानीय गाइड पढ़ें: {guide}\n\nचरण:\n1. DSH प्रोफ़ाइल निर्देशिका, DSH के साथ आने वाले node का पूर्ण पथ, और npm वैश्विक पैकेज निर्देशिका (npm root -g) पता करें।\n2. {server} स्थापित करें (उपयोगकर्ता निर्देशिका, sudo नहीं; पहले से हो तो संस्करण जाँचें)।\n3. प्रोफ़ाइल के cordis.patch.yml में @deepseek-ai/dsh-lsp-stdio config.servers के अंतर्गत {ext} मैपिंग जोड़ें; मौजूदा सर्वर न बदलें और insert पंक्ति दोहराएँ नहीं।\n4. सर्वर को एक बार मैन्युअल रूप से चलाकर initialize जाँचें, फिर मुझसे DSH पूरी तरह बंद कर पुनः खोलने को कहें। DSH ऐप और व्यावसायिक कोड न बदलें; अंत में बताएँ कि सत्यापन कैसे करें।',
+        autoSetup: '{ext} भाषा सेवा स्वतः कॉन्फ़िगर हो रही है…',
+        autoInstalling: '{server} इंस्टॉल हो रहा है…',
+        autoReady: '{ext} भाषा सेवा स्वतः कॉन्फ़िगर हो गई',
+        autoFailed: 'स्वतः कॉन्फ़िगरेशन विफल — इंस्टॉल निर्देश AI सहायक को कॉपी करें',
+        autoButton: 'इंस्टॉल करें और सक्षम करें',
+        lookupSlow: 'परिभाषा खोजी जा रही है (बड़े प्रोजेक्ट में पहली क्वेरी इंडेक्स बनाती है)…',
+      },
+      'id': {
+        title: 'Layanan bahasa tidak ada',
+        intro: 'Belum ada layanan bahasa untuk file {ext}. Salin teks di bawah ke asisten AI mana pun (di obrolan DSH); asisten akan memasang dan mengonfigurasinya di mesin ini.',
+        copy: 'Salin panduan pemasangan',
+        copied: 'Disalin',
+        failed: 'Gagal menyalin — pilih teks secara manual',
+        unknown: 'server LSP yang sesuai',
+        prompt: 'Konfigurasikan layanan bahasa untuk file {ext} di DSH pada mesin ini agar ⌘/Ctrl+klik di pratinjau membuka definisi.\n\nBaca dulu panduan lokal: {guide}\n\nLangkah:\n1. Deteksi direktori profil DSH, path absolut node bawaan, dan direktori paket global npm (npm root -g).\n2. Pasang {server} (direktori pengguna, tanpa sudo; periksa versi jika sudah ada).\n3. Di cordis.patch.yml profil, tambahkan pemetaan {ext} pada @deepseek-ai/dsh-lsp-stdio config.servers; jangan menimpa server yang ada dan jangan menduplikasi baris insert.\n4. Jalankan server sekali secara manual dan periksa initialize, lalu minta saya menutup DSH sepenuhnya dan membukanya lagi. Jangan mengubah aplikasi DSH atau kode bisnis; beri tahu cara memverifikasi.',
+        autoSetup: 'Menyiapkan layanan bahasa {ext} secara otomatis…',
+        autoInstalling: 'Memasang {server}…',
+        autoReady: 'Layanan bahasa {ext} siap otomatis',
+        autoFailed: 'Penyiapan otomatis gagal — salin panduan ke asisten AI',
+        autoButton: 'Pasang dan aktifkan',
+        lookupSlow: 'Mencari definisi (kueri pertama di proyek besar membangun indeks)…',
+      },
+      'it': {
+        title: 'Servizio linguistico mancante',
+        intro: 'Nessun servizio linguistico è configurato per i file {ext}. Copia il testo qui sotto in un assistente AI (in una chat DSH): lo installerà e configurerà su questa macchina.',
+        copy: 'Copia guida all’installazione',
+        copied: 'Copiato',
+        failed: 'Copia non riuscita — seleziona il testo manualmente',
+        unknown: 'il server LSP corrispondente',
+        prompt: 'Configura su questa macchina un servizio linguistico per i file {ext} in DSH, così ⌘/Ctrl+clic nell’anteprima apre la definizione.\n\nLeggi prima la guida locale: {guide}\n\nPassi:\n1. Rileva la cartella del profilo DSH, il percorso assoluto di node incluso e la cartella globale npm (npm root -g).\n2. Installa {server} (cartella utente, senza sudo; verifica la versione se già presente).\n3. Nel cordis.patch.yml del profilo aggiungi la mappatura {ext} sotto @deepseek-ai/dsh-lsp-stdio config.servers; non sovrascrivere i server esistenti e non duplicare la riga insert.\n4. Avvia il server manualmente una volta e verifica initialize, poi chiedimi di chiudere completamente DSH e riaprirlo. Non modificare l’app DSH né il codice aziendale; alla fine indica come verificare.',
+        autoSetup: 'Configurazione automatica del servizio per {ext}…',
+        autoInstalling: 'Installazione di {server}…',
+        autoReady: 'Servizio per {ext} configurato automaticamente',
+        autoFailed: 'Configurazione automatica non riuscita — copia la guida in un assistente AI',
+        autoButton: 'Installa e attiva',
+        lookupSlow: 'Ricerca della definizione (la prima query in un progetto grande crea un indice)…',
+      },
+      'ja': {
+        title: '言語サービスがありません',
+        intro: 'クリックした {ext} ファイルにはまだ言語サービスが設定されていません。下の文面を任意の AI アシスタント（DSH のチャット）に貼り付けて送ると、このマシンにインストールと設定を行います。',
+        copy: 'インストール手順をコピー',
+        copied: 'コピーしました',
+        failed: 'コピーに失敗しました。手動で選択してください',
+        unknown: '対応する LSP サーバー',
+        prompt: 'このマシンの DSH に {ext} ファイルの言語サービスを設定し、プレビューの ⌘/Ctrl+クリックで定義へ移動できるようにしてください。\n\nまずローカルの手順を読む：{guide}\n\n手順：\n1. DSH の profile ディレクトリ、同梱 node の絶対パス、npm グローバルパッケージディレクトリ（npm root -g）を確認する。\n2. {server} をインストールする（ユーザーディレクトリ、sudo 禁止。既存ならバージョン確認）。\n3. profile の cordis.patch.yml で @deepseek-ai/dsh-lsp-stdio の config.servers に {ext} のマッピングを追加する。既存 server は上書きせず、insert を重複させない。\n4. 手動でサーバーを起動して initialize を確認したら、DSH を完全終了して再起動するよう伝える。DSH 本体と業務コードは変更しない。完了後に検証方法を教える。',
+        autoSetup: '{ext} の言語サービスを自動設定しています…',
+        autoInstalling: '{server} をインストールしています…',
+        autoReady: '{ext} の言語サービスを自動設定しました',
+        autoFailed: '自動設定に失敗しました。インストール手順を AI アシスタントにコピーしてください',
+        autoButton: 'インストールして有効化',
+        lookupSlow: '定義を検索しています（大きなプロジェクトでは初回に索引を作成します）…',
+      },
+      'ko': {
+        title: '언어 서비스가 없습니다',
+        intro: '클릭한 {ext} 파일에는 아직 언어 서비스가 설정되어 있지 않습니다. 아래 문구를 아무 AI 어시스턴트(DSH 대화)에 붙여넣어 보내면 이 머신에 설치·설정합니다.',
+        copy: '설치 안내 복사',
+        copied: '복사됨',
+        failed: '복사 실패 — 텍스트를 직접 선택하세요',
+        unknown: '해당 LSP 서버',
+        prompt: '이 머신의 DSH에 {ext} 파일 언어 서비스를 설정해 미리보기에서 ⌘/Ctrl+클릭 정의 이동이 되게 해주세요.\n\n먼저 로컬 안내를 읽으세요: {guide}\n\n단계:\n1. DSH profile 디렉터리, DSH 내장 node의 절대 경로, npm 전역 패키지 디렉터리(npm root -g)를 확인합니다.\n2. {server}를 설치합니다(사용자 디렉터리, sudo 금지. 이미 있으면 버전 확인).\n3. profile의 cordis.patch.yml에서 @deepseek-ai/dsh-lsp-stdio의 config.servers에 {ext} 매핑을 추가합니다. 기존 server를 덮어쓰지 말고 insert를 중복하지 마세요.\n4. 직접 서버를 띄워 initialize를 확인한 뒤 DSH를 완전히 종료·재시작하라고 알려주세요. DSH 본체와 업무 코드는 수정하지 않습니다. 완료 후 검증 방법을 알려주세요.',
+        autoSetup: '{ext} 언어 서비스를 자동 설정하는 중…',
+        autoInstalling: '{server} 설치 중…',
+        autoReady: '{ext} 언어 서비스가 자동 설정되었습니다',
+        autoFailed: '자동 설정에 실패했습니다. 설치 안내를 AI 어시스턴트에 복사하세요',
+        autoButton: '설치 후 사용',
+        lookupSlow: '정의를 찾는 중입니다(대형 프로젝트는 첫 조회 시 인덱스를 만듭니다)…',
+      },
+      'nl': {
+        title: 'Taaldienst ontbreekt',
+        intro: 'Voor {ext}-bestanden is nog geen taaldienst geconfigureerd. Kopieer de tekst hieronder naar een AI-assistent (in een DSH-gesprek); die installeert en configureert er een op deze machine.',
+        copy: 'Installatiehulp kopiëren',
+        copied: 'Gekopieerd',
+        failed: 'Kopiëren mislukt — selecteer de tekst handmatig',
+        unknown: 'de bijbehorende LSP-server',
+        prompt: 'Configureer op deze machine een taaldienst voor {ext}-bestanden in DSH, zodat ⌘/Ctrl+klik in de preview naar de definitie springt.\n\nLees eerst de lokale handleiding: {guide}\n\nStappen:\n1. Bepaal de DSH-profielmap, het absolute pad van de meegeleverde node en de globale npm-pakketmap (npm root -g).\n2. Installeer {server} (gebruikersmap, geen sudo; controleer de versie als die al bestaat).\n3. Voeg in cordis.patch.yml van het profiel de {ext}-toewijzing toe onder @deepseek-ai/dsh-lsp-stdio config.servers; overschrijf bestaande servers niet en dupliceer de insert-regel niet.\n4. Start de server één keer handmatig en controleer initialize, vraag mij daarna DSH volledig af te sluiten en opnieuw te openen. Wijzig de DSH-app en bedrijfscode niet; vertel daarna hoe ik het kan verifiëren.',
+        autoSetup: 'Taaldienst voor {ext} wordt automatisch ingesteld…',
+        autoInstalling: '{server} wordt geïnstalleerd…',
+        autoReady: 'Taaldienst voor {ext} is automatisch ingesteld',
+        autoFailed: 'Automatische installatie mislukt — kopieer de installatiehulp naar een AI-assistent',
+        autoButton: 'Installeren en inschakelen',
+        lookupSlow: 'Definitie opzoeken (de eerste query bouwt in grote projecten een index op)…',
+      },
+      'pl': {
+        title: 'Brak usługi językowej',
+        intro: 'Dla plików {ext} nie skonfigurowano jeszcze usługi językowej. Skopiuj poniższy tekst do dowolnego asystenta AI (w czacie DSH); zainstaluje i skonfiguruje ją na tej maszynie.',
+        copy: 'Kopiuj instrukcję instalacji',
+        copied: 'Skopiowano',
+        failed: 'Kopiowanie nie powiodło się — zaznacz tekst ręcznie',
+        unknown: 'odpowiedni serwer LSP',
+        prompt: 'Skonfiguruj na tej maszynie usługę językową dla plików {ext} w DSH, aby ⌘/Ctrl+kliknięcie w podglądzie przechodziło do definicji.\n\nNajpierw przeczytaj lokalny przewodnik: {guide}\n\nKroki:\n1. Ustal katalog profilu DSH, bezwzględną ścieżkę dołączonego node i globalny katalog pakietów npm (npm root -g).\n2. Zainstaluj {server} (katalog użytkownika, bez sudo; jeśli już jest, sprawdź wersję).\n3. W cordis.patch.yml profilu dodaj mapowanie {ext} w @deepseek-ai/dsh-lsp-stdio config.servers; nie nadpisuj istniejących serwerów i nie duplikuj wiersza insert.\n4. Uruchom serwer ręcznie raz i sprawdź initialize, potem poproś mnie o całkowite zamknięcie i ponowne otwarcie DSH. Nie zmieniaj aplikacji DSH ani kodu biznesowego; na końcu powiedz, jak zweryfikować.',
+        autoSetup: 'Automatyczne konfigurowanie usługi dla {ext}…',
+        autoInstalling: 'Instalowanie {server}…',
+        autoReady: 'Usługa dla {ext} skonfigurowana automatycznie',
+        autoFailed: 'Automatyczna konfiguracja nie powiodła się — skopiuj instrukcję do asystenta AI',
+        autoButton: 'Zainstaluj i włącz',
+        lookupSlow: 'Wyszukiwanie definicji (pierwsze zapytanie w dużym projekcie buduje indeks)…',
+      },
+      'pt': {
+        title: 'Serviço de linguagem ausente',
+        intro: 'Nenhum serviço de linguagem está configurado para arquivos {ext}. Copie o texto abaixo para qualquer assistente de IA (em um chat do DSH); ele instalará e configurará nesta máquina.',
+        copy: 'Copiar guia de instalação',
+        copied: 'Copiado',
+        failed: 'Falha ao copiar — selecione o texto manualmente',
+        unknown: 'o servidor LSP correspondente',
+        prompt: 'Configure nesta máquina um serviço de linguagem para arquivos {ext} no DSH, para que ⌘/Ctrl+clique na pré-visualização abra a definição.\n\nLeia primeiro o guia local: {guide}\n\nPassos:\n1. Detectar o diretório do perfil DSH, o caminho absoluto do node incluído e o diretório global do npm (npm root -g).\n2. Instalar {server} (diretório do usuário, sem sudo; verificar a versão se já existir).\n3. No cordis.patch.yml do perfil, adicionar o mapeamento de {ext} em @deepseek-ai/dsh-lsp-stdio config.servers; não sobrescrever servidores existentes nem duplicar a linha insert.\n4. Iniciar o servidor manualmente uma vez e verificar initialize; depois pedir para eu fechar o DSH por completo e reabrir. Não alterar o app DSH nem o código de negócio; ao final, dizer como verificar.',
+        autoSetup: 'Configurando automaticamente o serviço para {ext}…',
+        autoInstalling: 'Instalando {server}…',
+        autoReady: 'Serviço para {ext} configurado automaticamente',
+        autoFailed: 'A configuração automática falhou — copie o guia para um assistente de IA',
+        autoButton: 'Instalar e ativar',
+        lookupSlow: 'Procurando a definição (a primeira consulta cria um índice em projetos grandes)…',
+      },
+      'ru': {
+        title: 'Языковая служба отсутствует',
+        intro: 'Для файлов {ext} ещё не настроена языковая служба. Скопируйте текст ниже в любого ИИ-ассистента (в чат DSH) — он установит и настроит её на этой машине.',
+        copy: 'Скопировать инструкцию',
+        copied: 'Скопировано',
+        failed: 'Не удалось скопировать — выделите текст вручную',
+        unknown: 'соответствующий LSP-сервер',
+        prompt: 'Настрой на этой машине языковой сервис для файлов {ext} в DSH, чтобы ⌘/Ctrl+клик в предпросмотре переходил к определению.\n\nСначала прочитай локальную инструкцию: {guide}\n\nШаги:\n1. Найди каталог профиля DSH, абсолютный путь встроенного node и глобальный каталог npm (npm root -g).\n2. Установи {server} (в каталог пользователя, без sudo; если уже есть — проверь версию).\n3. В cordis.patch.yml профиля добавь сопоставление {ext} в @deepseek-ai/dsh-lsp-stdio config.servers; не перезаписывай существующие серверы и не дублируй строку insert.\n4. Запусти сервер вручную и проверь initialize, затем попроси меня полностью закрыть и снова открыть DSH. Не меняй приложение DSH и бизнес-код; в конце скажи, как проверить.',
+        autoSetup: 'Автоматическая настройка языковой службы {ext}…',
+        autoInstalling: 'Установка {server}…',
+        autoReady: 'Языковая служба {ext} настроена',
+        autoFailed: 'Автонастройка не удалась — скопируйте инструкцию в ИИ-ассистент',
+        autoButton: 'Установить и включить',
+        lookupSlow: 'Поиск определения (в большом проекте первый запрос строит индекс)…',
+      },
+      'th': {
+        title: 'ไม่มีบริการภาษา',
+        intro: 'ยังไม่ได้กำหนดค่าบริการภาษาสำหรับไฟล์ {ext} คัดลอกข้อความด้านล่างไปยังผู้ช่วย AI (ในแชท DSH) แล้วจะติดตั้งและกำหนดค่าให้บนเครื่องนี้',
+        copy: 'คัดลอกคำแนะนำการติดตั้ง',
+        copied: 'คัดลอกแล้ว',
+        failed: 'คัดลอกไม่สำเร็จ — เลือกข้อความด้วยตนเอง',
+        unknown: 'เซิร์ฟเวอร์ LSP ที่เกี่ยวข้อง',
+        prompt: 'กำหนดค่าบริการภาษาสำหรับไฟล์ {ext} ใน DSH บนเครื่องนี้ เพื่อให้ ⌘/Ctrl+คลิกในตัวอย่างเปิดไปยังคำจำกัดความ\n\nอ่านคู่มือในเครื่องก่อน: {guide}\n\nขั้นตอน:\n1. ตรวจหาโฟลเดอร์โปรไฟล์ DSH, พาธแบบเต็มของ node ที่มาพร้อม DSH และโฟลเดอร์แพ็กเกจ npm ส่วนกลาง (npm root -g)\n2. ติดตั้ง {server} (โฟลเดอร์ผู้ใช้ ไม่ใช้ sudo; ถ้ามีแล้วให้ตรวจเวอร์ชัน)\n3. ใน cordis.patch.yml ของโปรไฟล์ เพิ่มการแมป {ext} ใต้ @deepseek-ai/dsh-lsp-stdio config.servers โดยไม่เขียนทับเซิร์ฟเวอร์เดิมและไม่เพิ่มแถว insert ซ้ำ\n4. รันเซิร์ฟเวอร์ด้วยมือหนึ่งครั้งและตรวจ initialize แล้วให้ฉันปิด DSH ทั้งหมดแล้วเปิดใหม่ ห้ามแก้แอป DSH หรือโค้ดธุรกิจ และบอกวิธีตรวจสอบเมื่อเสร็จ',
+        autoSetup: 'กำลังตั้งค่าบริการภาษาสำหรับ {ext} โดยอัตโนมัติ…',
+        autoInstalling: 'กำลังติดตั้ง {server}…',
+        autoReady: 'ตั้งค่าบริการภาษาสำหรับ {ext} แล้ว',
+        autoFailed: 'ตั้งค่าอัตโนมัติไม่สำเร็จ — คัดลอกคำแนะนำไปยังผู้ช่วย AI',
+        autoButton: 'ติดตั้งและเปิดใช้งาน',
+        lookupSlow: 'กำลังค้นหาคำจำกัดความ (คำขอแรกในโปรเจกต์ใหญ่จะสร้างดัชนี)…',
+      },
+      'tr': {
+        title: 'Dil hizmeti yok',
+        intro: '{ext} dosyaları için henüz dil hizmeti yapılandırılmamış. Aşağıdaki metni herhangi bir yapay zekâ asistanına (DSH sohbetinde) yapıştırın; bu makinede kurup yapılandırsın.',
+        copy: 'Kurulum metnini kopyala',
+        copied: 'Kopyalandı',
+        failed: 'Kopyalanamadı — metni elle seçin',
+        unknown: 'ilgili LSP sunucusu',
+        prompt: 'Bu makinede DSH için {ext} dosyalarına dil hizmeti yapılandır; önizlemede ⌘/Ctrl+tıklama tanıma gitsin.\n\nÖnce yerel kılavuzu oku: {guide}\n\nAdımlar:\n1. DSH profil dizinini, paketle gelen node\'un tam yolunu ve genel npm paket dizinini (npm root -g) tespit et.\n2. {server} kur (kullanıcı dizini, sudo yok; zaten varsa sürümü kontrol et).\n3. Profilin cordis.patch.yml dosyasında @deepseek-ai/dsh-lsp-stdio config.servers altına {ext} eşlemesini ekle; mevcut sunucuların üzerine yazma ve insert satırını çoğaltma.\n4. Sunucuyu elle bir kez çalıştırıp initialize\'ı doğrula, sonra DSH\'yi tamamen kapatıp yeniden açmamı iste. DSH uygulamasını ve iş kodunu değiştirme; bitince nasıl doğrulayacağımı söyle.',
+        autoSetup: '{ext} dil hizmeti otomatik yapılandırılıyor…',
+        autoInstalling: '{server} kuruluyor…',
+        autoReady: '{ext} dil hizmeti otomatik yapılandırıldı',
+        autoFailed: 'Otomatik yapılandırma başarısız — kurulum metnini bir yapay zekâ asistanına kopyalayın',
+        autoButton: 'Kur ve etkinleştir',
+        lookupSlow: 'Tanım aranıyor (büyük projelerde ilk sorgu dizin oluşturur)…',
+      },
+      'vi': {
+        title: 'Thiếu dịch vụ ngôn ngữ',
+        intro: 'Chưa cấu hình dịch vụ ngôn ngữ cho tệp {ext}. Sao chép đoạn dưới đây vào trợ lý AI bất kỳ (trong trò chuyện DSH); nó sẽ cài đặt và cấu hình trên máy này.',
+        copy: 'Sao chép hướng dẫn cài đặt',
+        copied: 'Đã sao chép',
+        failed: 'Sao chép thất bại — hãy chọn văn bản thủ công',
+        unknown: 'máy chủ LSP tương ứng',
+        prompt: 'Cấu hình dịch vụ ngôn ngữ cho tệp {ext} trong DSH trên máy này để ⌘/Ctrl+nhấp trong bản xem trước mở tới định nghĩa.\n\nĐọc hướng dẫn cục bộ trước: {guide}\n\nCác bước:\n1. Xác định thư mục profile DSH, đường dẫn tuyệt đối của node đi kèm và thư mục gói npm toàn cục (npm root -g).\n2. Cài {server} (thư mục người dùng, không dùng sudo; kiểm tra phiên bản nếu đã có).\n3. Trong cordis.patch.yml của profile, thêm ánh xạ {ext} dưới @deepseek-ai/dsh-lsp-stdio config.servers; không ghi đè máy chủ hiện có và không lặp dòng insert.\n4. Chạy máy chủ thủ công một lần và kiểm tra initialize, sau đó bảo tôi thoát hoàn toàn DSH rồi mở lại. Không sửa ứng dụng DSH hay mã nghiệp vụ; khi xong hãy cho biết cách kiểm tra.',
+        autoSetup: 'Đang tự động cấu hình dịch vụ ngôn ngữ cho {ext}…',
+        autoInstalling: 'Đang cài {server}…',
+        autoReady: 'Đã tự động cấu hình dịch vụ cho {ext}',
+        autoFailed: 'Tự động cấu hình thất bại — hãy sao chép hướng dẫn vào trợ lý AI',
+        autoButton: 'Cài đặt và bật',
+        lookupSlow: 'Đang tìm định nghĩa (lần truy vấn đầu trong dự án lớn sẽ tạo chỉ mục)…',
+      },
+    }
+
+    /* Menu labels for the preview feature switches (kept out of the shared
+     * dictionary so 10-i18n.js stays inside its line budget). */
+    /* Menu labels and notices for the preview feature switches (kept out of
+     * the shared dictionary so 10-i18n.js stays inside its line budget). */
+    /* Menu labels and runtime notices for preview features (kept out of the
+     * shared dictionary so 10-i18n.js stays inside its line budget). */
+    /* Menu labels and runtime notices for preview features (kept out of the
+     * shared dictionary so 10-i18n.js stays inside its line budget). */
+    /* Menu labels and runtime notices for preview features (kept out of the
+     * shared dictionary so 10-i18n.js stays inside its line budget). */
+    /* Menu labels and runtime notices for preview features (kept out of the
+     * shared dictionary so 10-i18n.js stays inside its line budget). */
+    const NAV_MENU_STRINGS = {
+      'zh': {
+        copyPath: '复制路径按钮',
+        locate: '定位图标',
+        navigation: '代码点击跳转',
+        symlinks: '打开软链接目标',
+        brokenSymlink: '软链接目标不存在：{target}',
+        waiting: '正在查询定义…已等待 {seconds}s（语言服务器首次索引可能较慢）',
+        cancel: '取消',
+        cancelled: '已取消查询',
+        timeout: '查询超时（{seconds}s）：语言服务器未响应',
+        vueUnsupported: 'Vue 跳转需要兼容语言服务 @vue/language-server@1.8.27：请在安装对话框一键更新，并完全重启 DSH 后再试（Volar 3.x 无法在 DSH 通用通道中跳转）。',
+        dismiss: '关闭提示',
+        hostStale: '跳转功能已更新：请完全退出并重开 DSH 后生效（当前运行的是旧版核心）。',
+      },
+      'zh-Hant': {
+        copyPath: '複製路徑按鈕',
+        locate: '定位圖示',
+        navigation: '程式碼點擊跳轉',
+        symlinks: '開啟軟連結目標',
+        brokenSymlink: '軟連結目標不存在：{target}',
+        waiting: '正在查詢定義…已等待 {seconds}s（語言伺服器首次索引可能較慢）',
+        cancel: '取消',
+        cancelled: '已取消查詢',
+        timeout: '查詢逾時（{seconds}s）：語言伺服器未回應',
+        vueUnsupported: 'Vue 跳轉需要相容語言服務 @vue/language-server@1.8.27：請在安裝對話框一鍵更新，並完全重新啟動 DSH 後再試（Volar 3.x 無法在 DSH 通用通道中跳轉）。',
+        dismiss: '關閉提示',
+        hostStale: '跳轉功能已更新：請完全結束並重新開啟 DSH 後生效（目前執行的是舊版核心）。',
+      },
+      'en': {
+        copyPath: 'Copy path button',
+        locate: 'Locate icon',
+        navigation: 'Code click navigation',
+        symlinks: 'Follow symlinked files',
+        brokenSymlink: 'The symlink target does not exist: {target}',
+        waiting: 'Looking up the definition… {seconds}s elapsed (the first index can be slow)',
+        cancel: 'Cancel',
+        cancelled: 'Query cancelled',
+        timeout: 'Query timed out after {seconds}s: the language server did not respond',
+        vueUnsupported: 'Vue navigation needs @vue/language-server@1.8.27: use the install dialog to switch, then fully restart DSH and try again (Volar 3.x cannot navigate through DSH’s generic channel).',
+        dismiss: 'Dismiss',
+        hostStale: 'Navigation was updated: fully quit and reopen DSH for it to take effect (the running core is older).',
+      },
+      'ar': {
+        copyPath: 'زر نسخ المسار',
+        locate: 'أيقونة التحديد',
+        navigation: 'التنقل بالنقر في الكود',
+        symlinks: 'فتح هدف الرابط الرمزي',
+        brokenSymlink: 'هدف الرابط الرمزي غير موجود: {target}',
+        waiting: 'جارٍ البحث عن التعريف… مضى {seconds} ثانية (قد يكون الفهرس الأول بطيئًا)',
+        cancel: 'إلغاء',
+        cancelled: 'أُلغي الاستعلام',
+        timeout: 'انتهت مهلة الاستعلام بعد {seconds} ثانية: لم يستجب خادم اللغة',
+        vueUnsupported: 'يتطلب التنقل في Vue حزمة @vue/language-server@1.8.27: استخدم مربع حوار التثبيت ثم أعد تشغيل DSH بالكامل (Volar 3.x لا يعمل عبر قناة DSH العامة).',
+        dismiss: 'إغلاق',
+        hostStale: 'تم تحديث التنقل: أغلق DSH بالكامل وأعد فتحه ليصبح ساريًا (النواة العاملة أقدم).',
+      },
+      'de': {
+        copyPath: 'Pfad-kopieren-Schaltfläche',
+        locate: 'Positionieren-Symbol',
+        navigation: 'Klick-Navigation im Code',
+        symlinks: 'Symlink-Ziele öffnen',
+        brokenSymlink: 'Das Symlink-Ziel existiert nicht: {target}',
+        waiting: 'Definition wird gesucht… {seconds}s vergangen (der erste Index kann langsam sein)',
+        cancel: 'Abbrechen',
+        cancelled: 'Suche abgebrochen',
+        timeout: 'Zeitüberschreitung nach {seconds}s: Der Sprachdienst antwortet nicht',
+        vueUnsupported: 'Vue-Navigation benötigt @vue/language-server@1.8.27: im Installationsdialog wechseln, DSH vollständig neu starten (Volar 3.x funktioniert im allgemeinen DSH-Kanal nicht).',
+        dismiss: 'Schließen',
+        hostStale: 'Navigation wurde aktualisiert: DSH vollständig beenden und neu öffnen (der laufende Kern ist älter).',
+      },
+      'es': {
+        copyPath: 'Botón copiar ruta',
+        locate: 'Icono de localización',
+        navigation: 'Navegación al hacer clic en el código',
+        symlinks: 'Abrir destino del enlace simbólico',
+        brokenSymlink: 'El destino del enlace simbólico no existe: {target}',
+        waiting: 'Buscando la definición… {seconds}s transcurridos (el primer índice puede tardar)',
+        cancel: 'Cancelar',
+        cancelled: 'Consulta cancelada',
+        timeout: 'Tiempo de espera agotado tras {seconds}s: el servicio de lenguaje no responde',
+        vueUnsupported: 'La navegación de Vue requiere @vue/language-server@1.8.27: cambia desde el diálogo de instalación y reinicia DSH por completo (Volar 3.x no funciona en el canal genérico de DSH).',
+        dismiss: 'Cerrar',
+        hostStale: 'La navegación se actualizó: cierra DSH por completo y vuelve a abrirlo (el núcleo en ejecución es anterior).',
+      },
+      'fr': {
+        copyPath: 'Bouton copier le chemin',
+        locate: 'Icône de localisation',
+        navigation: 'Navigation au clic dans le code',
+        symlinks: 'Suivre les fichiers liés',
+        brokenSymlink: 'La cible du lien symbolique n’existe pas : {target}',
+        waiting: 'Recherche de la définition… {seconds}s écoulées (le premier index peut être lent)',
+        cancel: 'Annuler',
+        cancelled: 'Recherche annulée',
+        timeout: 'Délai dépassé après {seconds}s : le service de langage ne répond pas',
+        vueUnsupported: 'La navigation Vue nécessite @vue/language-server@1.8.27 : utilisez la boîte d’installation puis redémarrez complètement DSH (Volar 3.x ne fonctionne pas via le canal générique de DSH).',
+        dismiss: 'Fermer',
+        hostStale: 'La navigation a été mise à jour : quittez complètement DSH et rouvrez-le (le noyau en cours est plus ancien).',
+      },
+      'hi': {
+        copyPath: 'पथ कॉपी बटन',
+        locate: 'लोकेट आइकन',
+        navigation: 'कोड क्लिक नेविगेशन',
+        symlinks: 'सिमलिंक लक्ष्य खोलें',
+        brokenSymlink: 'सिमलिंक लक्ष्य मौजूद नहीं है: {target}',
+        waiting: 'परिभाषा खोजी जा रही है… {seconds} सेकंड बीते (पहला इंडेक्स धीमा हो सकता है)',
+        cancel: 'रद्द करें',
+        cancelled: 'क्वेरी रद्द की गई',
+        timeout: '{seconds} सेकंड बाद क्वेरी समय-सीमा समाप्त: भाषा सर्वर ने जवाब नहीं दिया',
+        vueUnsupported: 'Vue नेविगेशन के लिए @vue/language-server@1.8.27 चाहिए: इंस्टॉल डायलॉग से बदलें और DSH को पूरी तरह पुनः प्रारंभ करें (Volar 3.x सामान्य DSH चैनल में काम नहीं करता)।',
+        dismiss: 'बंद करें',
+        hostStale: 'नेविगेशन अपडेट हुआ: पूरी तरह DSH बंद कर फिर खोलें (चल रहा कोर पुराना है)।',
+      },
+      'id': {
+        copyPath: 'Tombol salin jalur',
+        locate: 'Ikon lokasi',
+        navigation: 'Navigasi klik kode',
+        symlinks: 'Buka target symlink',
+        brokenSymlink: 'Target symlink tidak ada: {target}',
+        waiting: 'Mencari definisi… {seconds} detik berlalu (indeks pertama bisa lambat)',
+        cancel: 'Batal',
+        cancelled: 'Kueri dibatalkan',
+        timeout: 'Kueri melewati batas waktu setelah {seconds} detik: server bahasa tidak merespons',
+        vueUnsupported: 'Navigasi Vue memerlukan @vue/language-server@1.8.27: ganti lewat dialog instalasi lalu mulai ulang DSH sepenuhnya (Volar 3.x tidak berfungsi di kanal DSH umum).',
+        dismiss: 'Tutup',
+        hostStale: 'Navigasi diperbarui: tutup DSH sepenuhnya lalu buka lagi (inti yang berjalan lebih lama).',
+      },
+      'it': {
+        copyPath: 'Pulsante copia percorso',
+        locate: 'Icona posizione',
+        navigation: 'Navigazione con clic nel codice',
+        symlinks: 'Apri destinazione del symlink',
+        brokenSymlink: 'La destinazione del symlink non esiste: {target}',
+        waiting: 'Ricerca della definizione… {seconds}s trascorsi (il primo indice può essere lento)',
+        cancel: 'Annulla',
+        cancelled: 'Ricerca annullata',
+        timeout: 'Timeout dopo {seconds}s: il servizio linguistico non risponde',
+        vueUnsupported: 'La navigazione Vue richiede @vue/language-server@1.8.27: usa la finestra di installazione e riavvia DSH completamente (Volar 3.x non funziona nel canale generico DSH).',
+        dismiss: 'Chiudi',
+        hostStale: 'Navigazione aggiornata: chiudi completamente DSH e riaprilo (il core in esecuzione è più vecchio).',
+      },
+      'ja': {
+        copyPath: 'パスをコピー',
+        locate: '位置アイコン',
+        navigation: 'コードクリック遷移',
+        symlinks: 'シンボリックリンク先を開く',
+        brokenSymlink: 'シンボリックリンクのリンク先が存在しません: {target}',
+        waiting: '定義を検索中… {seconds} 秒経過（初回インデックスは遅い場合があります）',
+        cancel: 'キャンセル',
+        cancelled: '検索をキャンセルしました',
+        timeout: '{seconds} 秒でタイムアウト: 言語サーバーが応答しません',
+        vueUnsupported: 'Vue の遷移には @vue/language-server@1.8.27 が必要です。インストールダイアログで切り替え、DSH を完全に再起動してください（Volar 3.x は DSH の汎用チャネルでは動作しません）。',
+        dismiss: '閉じる',
+        hostStale: 'ナビゲーションが更新されました。DSH を完全に終了して再起動してください（実行中のコアが古いままです）。',
+      },
+      'ko': {
+        copyPath: '경로 복사 버튼',
+        locate: '위치 아이콘',
+        navigation: '코드 클릭 이동',
+        symlinks: '심볼릭 링크 대상 열기',
+        brokenSymlink: '심볼릭 링크 대상이 없습니다: {target}',
+        waiting: '정의를 찾는 중… {seconds}초 경과 (첫 인덱싱은 느릴 수 있습니다)',
+        cancel: '취소',
+        cancelled: '검색 취소됨',
+        timeout: '{seconds}초 후 시간 초과: 언어 서버가 응답하지 않습니다',
+        vueUnsupported: 'Vue 탐색에는 @vue/language-server@1.8.27이 필요합니다. 설치 대화상자에서 전환한 뒤 DSH를 완전히 재시작하세요(Volar 3.x는 DSH 일반 채널에서 동작하지 않습니다).',
+        dismiss: '닫기',
+        hostStale: '탐색이 업데이트되었습니다. DSH를 완전히 종료했다가 다시 여세요(실행 중인 코어가 이전 버전입니다).',
+      },
+      'nl': {
+        copyPath: 'Knop pad kopiëren',
+        locate: 'Locatiepictogram',
+        navigation: 'Kliknavigatie in code',
+        symlinks: 'Symlinkdoel openen',
+        brokenSymlink: 'Het symlinkdoel bestaat niet: {target}',
+        waiting: 'Definitie opzoeken… {seconds}s verstreken (de eerste index kan traag zijn)',
+        cancel: 'Annuleren',
+        cancelled: 'Zoekopdracht geannuleerd',
+        timeout: 'Time-out na {seconds}s: de taaldienst reageert niet',
+        vueUnsupported: 'Vue-navigatie vereist @vue/language-server@1.8.27: wissel via het installatiedialoog en herstart DSH volledig (Volar 3.x werkt niet via het algemene DSH-kanaal).',
+        dismiss: 'Sluiten',
+        hostStale: 'Navigatie is bijgewerkt: sluit DSH volledig af en open opnieuw (de actieve kern is ouder).',
+      },
+      'pl': {
+        copyPath: 'Przycisk kopiowania ścieżki',
+        locate: 'Ikona lokalizacji',
+        navigation: 'Nawigacja kliknięciem w kodzie',
+        symlinks: 'Otwieraj cel dowiązania',
+        brokenSymlink: 'Cel dowiązania nie istnieje: {target}',
+        waiting: 'Wyszukiwanie definicji… minęło {seconds}s (pierwszy indeks może być wolny)',
+        cancel: 'Anuluj',
+        cancelled: 'Zapytanie anulowane',
+        timeout: 'Przekroczono limit {seconds}s: usługa językowa nie odpowiada',
+        vueUnsupported: 'Nawigacja Vue wymaga @vue/language-server@1.8.27: przełącz w oknie instalacji i uruchom DSH ponownie (Volar 3.x nie działa w ogólnym kanale DSH).',
+        dismiss: 'Zamknij',
+        hostStale: 'Nawigacja została zaktualizowana: zamknij całkowicie DSH i uruchom ponownie (działa starszy rdzeń).',
+      },
+      'pt': {
+        copyPath: 'Botão copiar caminho',
+        locate: 'Ícone de localização',
+        navigation: 'Navegação por clique no código',
+        symlinks: 'Abrir destino do link simbólico',
+        brokenSymlink: 'O destino do link simbólico não existe: {target}',
+        waiting: 'Procurando a definição… {seconds}s decorridos (o primeiro índice pode ser lento)',
+        cancel: 'Cancelar',
+        cancelled: 'Consulta cancelada',
+        timeout: 'Tempo esgotado após {seconds}s: o serviço de linguagem não responde',
+        vueUnsupported: 'A navegação Vue requer @vue/language-server@1.8.27: troque pela janela de instalação e reinicie o DSH por completo (Volar 3.x não funciona no canal genérico do DSH).',
+        dismiss: 'Fechar',
+        hostStale: 'A navegação foi atualizada: feche o DSH por completo e abra novamente (o núcleo em execução é antigo).',
+      },
+      'ru': {
+        copyPath: 'Кнопка копирования пути',
+        locate: 'Значок перехода',
+        navigation: 'Переход по клику в коде',
+        symlinks: 'Открывать цель символической ссылки',
+        brokenSymlink: 'Цель символической ссылки не существует: {target}',
+        waiting: 'Поиск определения… прошло {seconds} с (первая индексация может быть медленной)',
+        cancel: 'Отмена',
+        cancelled: 'Запрос отменён',
+        timeout: 'Тайм-аут через {seconds} с: языковая служба не отвечает',
+        vueUnsupported: 'Для переходов Vue нужен @vue/language-server@1.8.27: переключите в диалоге установки и полностью перезапустите DSH (Volar 3.x не работает в общем канале DSH).',
+        dismiss: 'Закрыть',
+        hostStale: 'Навигация обновлена: полностью закройте DSH и откройте снова (работает старое ядро).',
+      },
+      'th': {
+        copyPath: 'ปุ่มคัดลอกพาธ',
+        locate: 'ไอคอนระบุตำแหน่ง',
+        navigation: 'นำทางด้วยการคลิกโค้ด',
+        symlinks: 'เปิดปลายทางซิมลิงก์',
+        brokenSymlink: 'ปลายทางซิมลิงก์ไม่มีอยู่: {target}',
+        waiting: 'กำลังค้นหาคำจำกัดความ… ผ่านไป {seconds} วินาที (ดัชนีแรกอาจช้า)',
+        cancel: 'ยกเลิก',
+        cancelled: 'ยกเลิกคำขอแล้ว',
+        timeout: 'หมดเวลาหลัง {seconds} วินาที: เซิร์ฟเวอร์ภาษาไม่ตอบสนอง',
+        vueUnsupported: 'การนำทาง Vue ต้องใช้ @vue/language-server@1.8.27: เปลี่ยนผ่านกล่องติดตั้งแล้วเริ่ม DSH ใหม่ทั้งหมด (Volar 3.x ใช้ช่องทาง DSH ทั่วไปไม่ได้)',
+        dismiss: 'ปิด',
+        hostStale: 'การนำทางอัปเดตแล้ว: ปิด DSH ทั้งหมดแล้วเปิดใหม่ (คอร์ที่รันอยู่เป็นเวอร์ชันเก่า)',
+      },
+      'tr': {
+        copyPath: 'Yol kopyalama düğmesi',
+        locate: 'Konum simgesi',
+        navigation: 'Kod tıklama gezinmesi',
+        symlinks: 'Sembolik bağlantı hedefini aç',
+        brokenSymlink: 'Sembolik bağlantı hedefi yok: {target}',
+        waiting: 'Tanım aranıyor… {seconds} sn geçti (ilk dizin yavaş olabilir)',
+        cancel: 'İptal',
+        cancelled: 'Sorgu iptal edildi',
+        timeout: '{seconds} sn sonra zaman aşımı: dil hizmeti yanıt vermiyor',
+        vueUnsupported: 'Vue gezinmesi @vue/language-server@1.8.27 gerektirir: kurulum iletişim kutusundan değiştirin ve DSH’yi tamamen yeniden başlatın (Volar 3.x genel DSH kanalında çalışmaz).',
+        dismiss: 'Kapat',
+        hostStale: 'Gezinme güncellendi: DSH’yi tamamen kapatıp yeniden açın (çalışan çekirdek eski).',
+      },
+      'vi': {
+        copyPath: 'Nút sao chép đường dẫn',
+        locate: 'Biểu tượng định vị',
+        navigation: 'Điều hướng nhấp mã',
+        symlinks: 'Mở đích liên kết tượng trưng',
+        brokenSymlink: 'Đích liên kết tượng trưng không tồn tại: {target}',
+        waiting: 'Đang tìm định nghĩa… đã {seconds}s (lần lập chỉ mục đầu có thể chậm)',
+        cancel: 'Hủy',
+        cancelled: 'Đã hủy truy vấn',
+        timeout: 'Hết thời gian sau {seconds}s: dịch vụ ngôn ngữ không phản hồi',
+        vueUnsupported: 'Điều hướng Vue cần @vue/language-server@1.8.27: chuyển qua hộp thoại cài đặt rồi khởi động lại DSH hoàn toàn (Volar 3.x không hoạt động qua kênh DSH chung).',
+        dismiss: 'Đóng',
+        hostStale: 'Điều hướng đã được cập nhật: đóng hoàn toàn DSH rồi mở lại (lõi đang chạy là bản cũ).',
+      },
+    }
 
     const NS = 'filesWorkbench'
     /** The plugin's own page tab kind up to 0.4.x, retired in 0.5.0. */
@@ -575,7 +1360,7 @@ window.__ModuleLoader__.load({
     /** The plugin's own preview tab type up to 0.3.x, retired in 0.4.0. */
     const LEGACY_PREVIEW_KIND = 'files-workbench-preview'
     const STORAGE_KEY = 'dsh-files-workbench.state.v1'
-    const PLUGIN_VERSION = '0.9.0'
+    const PLUGIN_VERSION = '0.11.0'
     /** The npm package name, also the id the Plugins panel knows the bundle by. */
     const PACKAGE_NAME = 'dsh-files-workbench'
     const CURRENT_KEY = 'current'
@@ -607,8 +1392,13 @@ window.__ModuleLoader__.load({
 
     const PREVIEW_MODES = ['tabs', 'replace']
 
+    /* Feature switches live above the per-session state: disabling one here is
+     * how a reader avoids a clash with a host-native or third-party feature. */
+    const FEATURE_NAMES = ['copyPath', 'locate', 'navigation', 'symlinks']
+    const DEFAULT_FEATURES = { copyPath: true, locate: true, navigation: true, symlinks: true }
+
     function loadState() {
-      const empty = { pins: {}, previews: {}, modes: {}, ratios: {} }
+      const empty = { pins: {}, previews: {}, modes: {}, ratios: {}, features: { ...DEFAULT_FEATURES } }
       try {
         const raw = localStorage.getItem(STORAGE_KEY)
         if (raw === null) return empty
@@ -638,7 +1428,14 @@ window.__ModuleLoader__.load({
           if (typeof value !== 'number' || !Number.isFinite(value)) continue
           ratios[key] = Math.min(0.84, Math.max(0.16, value))
         }
-        return { pins, previews, modes, ratios }
+        /* Feature switches are global (not per Session) and default to on. */
+        const features = { ...DEFAULT_FEATURES }
+        for (const name of FEATURE_NAMES) {
+          if (parsed !== null && typeof parsed === 'object' && typeof parsed.features?.[name] === 'boolean') {
+            features[name] = parsed.features[name]
+          }
+        }
+        return { pins, previews, modes, ratios, features }
       } catch (_error) {
         return empty
       }
@@ -670,6 +1467,7 @@ window.__ModuleLoader__.load({
           previews: snapshot.previews,
           modes: snapshot.modes,
           ratios: snapshot.ratios,
+          features: snapshot.features,
         }))
       } catch (_error) { /* storage unavailable: state is session-only */ }
       for (const listener of [...listeners]) listener()
@@ -723,6 +1521,17 @@ window.__ModuleLoader__.load({
       publish({ ...snapshot, ratios })
     }
 
+    /* Whether one preview feature is on; an unknown name reads as on. */
+    function featureOf(name) {
+      return snapshot.features?.[name] !== false
+    }
+
+    function setFeature(name, value) {
+      if (!FEATURE_NAMES.includes(name)) return
+      const features = { ...snapshot.features, [name]: value !== false }
+      publish({ ...snapshot, features })
+    }
+
     function setSupportOpen(open) {
       if (snapshot.supportOpen === open) return
       publish({ ...snapshot, supportOpen: open })
@@ -756,6 +1565,12 @@ window.__ModuleLoader__.load({
       h('path', {
         d: 'M8 13.3 3.7 9a2.8 2.8 0 0 1 0-4 2.85 2.85 0 0 1 4.02 0L8 5.28l.28-.28a2.85 2.85 0 0 1 4.02 4L8 13.3Z',
       }))
+    }
+
+    /* The native copy glyph, reused from the host sprite so the header control
+     * matches the copy affordances in the host's own menus. */
+    function IconCopy({ size = 16 }) {
+      return h(IconSprite, { id: 'dsw-icon-copy-outline-regular', size })
     }
 
     /* The reveal glyph: a crosshair ring, so the action reads as "locate this
@@ -812,6 +1627,38 @@ window.__ModuleLoader__.load({
       h('path', { d: 'M6 3.8A6.9 6.9 0 0 1 8 3.5C11.4 3.5 14.3 8 14.3 8a12.4 12.4 0 0 1-2.4 2.8M2 2l12 12' }),
       h('path', { d: 'M3.6 4.8A12.1 12.1 0 0 0 1.7 8S4.6 12.5 8 12.5c.8 0 1.5-.2 2.2-.6' }),
       h('path', { d: 'M6.6 6.6a2 2 0 0 0 2.8 2.8' }))
+    }
+
+    /* Code navigation: plain chevrons for back and forward, drawn like the
+     * other hand-drawn controls (16px, currentColor stroke). */
+    function IconArrowLeft({ size = 16 }) {
+      return h('svg', {
+        width: size, height: size, viewBox: '0 0 16 16', fill: 'none', stroke: 'currentColor',
+        strokeWidth: 1.6, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': 'true',
+      }, h('path', { d: 'M12.8 8H3.4M7.2 3.8 3 8l4.2 4.2' }))
+    }
+
+    /* A chain glyph for the menu's symlink-following toggle. */
+    function IconLink({ size = 16 }) {
+      return h('svg', {
+        width: size, height: size, viewBox: '0 0 16 16', fill: 'none', stroke: 'currentColor',
+        strokeWidth: 1.5, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': 'true',
+      }, h('path', { d: 'M6.6 9.4 5.2 10.8a2.2 2.2 0 0 1-3.1-3.1l1.4-1.4M9.4 6.6l1.4-1.4a2.2 2.2 0 1 1 3.1 3.1l-1.4 1.4M5.6 10.4l4.8-4.8' }))
+    }
+
+    /* A code glyph for the menu's click-to-jump toggle: angle brackets. */
+    function IconCode({ size = 16 }) {
+      return h('svg', {
+        width: size, height: size, viewBox: '0 0 16 16', fill: 'none', stroke: 'currentColor',
+        strokeWidth: 1.5, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': 'true',
+      }, h('path', { d: 'm5.4 5.2-3 2.8 3 2.8M10.6 5.2l3 2.8-3 2.8' }))
+    }
+
+    function IconArrowRight({ size = 16 }) {
+      return h('svg', {
+        width: size, height: size, viewBox: '0 0 16 16', fill: 'none', stroke: 'currentColor',
+        strokeWidth: 1.6, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': 'true',
+      }, h('path', { d: 'M3.2 8h9.4M8.8 3.8 13 8l-4.2 4.2' }))
     }
 
     /* --------------------------------------------------------------- styles */
@@ -964,6 +1811,70 @@ window.__ModuleLoader__.load({
         display: 'block', padding: '10px 12px', borderRadius: 8, border: '1px dashed ' + COLORS.border,
         color: COLORS.muted, fontSize: 12, textDecoration: 'none', maxWidth: 240,
       },
+      /* Code navigation: the definition picker and its transient status line. */
+      navBackdrop: { position: 'fixed', inset: 0, zIndex: 1280, background: 'transparent' },
+      navPicker: {
+        position: 'fixed', zIndex: 1290, minWidth: 300, maxWidth: 420, maxHeight: 320, overflowY: 'auto',
+        padding: 4, borderRadius: 10, background: COLORS.elevated, border: '1px solid ' + COLORS.border,
+        boxShadow: '0 12px 32px rgba(0, 0, 0, 0.18)',
+      },
+      navPickerRow: {
+        display: 'flex', alignItems: 'baseline', gap: 8, width: '100%', padding: '6px 8px',
+        border: 'none', borderRadius: 6, background: 'transparent', color: COLORS.text,
+        fontSize: 12, cursor: 'pointer', textAlign: 'left',
+      },
+      navPickerName: { flex: '0 0 auto', fontWeight: 600 },
+      navPickerPath: {
+        flex: '1 1 auto', minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis',
+        whiteSpace: 'nowrap', color: COLORS.faint, fontSize: 11,
+      },
+      navPickerLine: { flex: '0 0 auto', color: COLORS.muted, fontSize: 11 },
+      navToast: {
+        position: 'fixed', left: '50%', bottom: 40, transform: 'translateX(-50%)', zIndex: 1300,
+        padding: '8px 14px', borderRadius: 8, background: COLORS.elevated, border: '1px solid ' + COLORS.border,
+        color: COLORS.text, fontSize: 12, boxShadow: '0 8px 24px rgba(0, 0, 0, 0.18)', pointerEvents: 'none',
+      },
+      /* The close control sits in the card's top-right corner. */
+      navToastClose: {
+        position: 'absolute', top: 2, right: 2, border: 'none', background: 'transparent',
+        color: 'inherit', opacity: 0.7, fontSize: 14, lineHeight: 1, cursor: 'pointer',
+        padding: '2px 5px',
+      },
+      navToastCancel: {
+        padding: '2px 8px', border: '1px solid ' + COLORS.border, borderRadius: 6,
+        background: 'transparent', color: COLORS.accent, fontSize: 11, cursor: 'pointer',
+      },
+      /* The missing-language-service dialog: a copyable install brief for an AI
+       * assistant, opened from a failed modifier click. */
+      navDialogOverlay: {
+        position: 'fixed', inset: 0, zIndex: 1400, display: 'flex',
+        alignItems: 'center', justifyContent: 'center', padding: 24,
+        background: COLORS.mask, pointerEvents: 'auto',
+      },
+      navInstallDialog: {
+        display: 'flex', flexDirection: 'column', gap: 12,
+        width: 'min(560px, calc(100vw - 48px))', maxHeight: 'calc(100vh - 96px)',
+        overflow: 'auto', padding: '16px 20px 18px', borderRadius: 12,
+        background: COLORS.elevated, border: '1px solid ' + COLORS.border,
+        boxShadow: '0 18px 50px rgba(0, 0, 0, 0.28)', color: COLORS.text,
+        fontSize: 13, lineHeight: 1.55,
+      },
+      navPrompt: {
+        margin: 0, padding: '10px 12px', maxHeight: 260, overflow: 'auto',
+        whiteSpace: 'pre-wrap', wordBreak: 'break-word', userSelect: 'text', cursor: 'text',
+        background: 'var(--dsw-alias-bg-layer-1, rgba(127,127,127,0.06))',
+        border: '1px solid ' + COLORS.border, borderRadius: 8,
+        color: COLORS.text, fontSize: 11.5, lineHeight: 1.5,
+      },
+      navDialogActions: { display: 'flex', justifyContent: 'flex-end', gap: 8 },
+      navPrimaryButton: {
+        padding: '6px 14px', border: 'none', borderRadius: 8, background: COLORS.accent,
+        color: '#ffffff', fontSize: 12, cursor: 'pointer',
+      },
+      navSecondaryButton: {
+        padding: '6px 14px', border: '1px solid ' + COLORS.border, borderRadius: 8,
+        background: 'transparent', color: COLORS.muted, fontSize: 12, cursor: 'pointer',
+      },
     }
 
     /* The host draws its own controls from module CSS we cannot import, so the
@@ -976,6 +1887,8 @@ window.__ModuleLoader__.load({
             '[data-files-workbench-menu] button:focus-visible { outline: 2px solid var(--dsw-alias-state-business-primary, #4d6bfe); outline-offset: -2px; }',
             '[data-files-workbench-preview-actions] button:hover { background: var(--dsw-alias-interactive-bg-hover, rgba(127,127,127,0.12)); }',
             '[data-files-workbench-preview-actions] button:focus-visible { outline: 2px solid var(--dsw-alias-state-business-primary, #4d6bfe); outline-offset: -2px; }',
+            '[data-files-workbench-nav] button:not(:disabled):hover { background: var(--dsw-alias-interactive-bg-hover, rgba(127,127,127,0.12)); }',
+            '[data-files-workbench-nav] button:focus-visible { outline: 2px solid var(--dsw-alias-state-business-primary, #4d6bfe); outline-offset: -2px; }',
             '[data-files-page] li[data-files-workbench-located] > div { background: var(--dsw-alias-interactive-bg-active, rgba(77,107,254,0.12)); border-radius: var(--dsw-radius-md, 6px); }',
             '[data-files-page] li[data-files-workbench-located] button { color: var(--dsw-alias-label-primary, #1f2328); }',
           ].join('\n')
@@ -1613,6 +2526,333 @@ window.__ModuleLoader__.load({
           return FILE_PREFIX + 'session/' + encodeSegment(sessionId) + '/' + encodePath(absolute)
         }
 
+        /* ------------------------------------------------------ navigation model */
+
+        /* Pure helpers for preview code navigation. They name no DOM node, no
+         * context service and no module constant, so `test/nav-model.test.mjs`
+         * can load this one section on its own and pin the rules that are easy
+         * to get wrong (UTF-16 columns, word boundaries, path decoding). */
+
+        /** One query may not outlive this, matching the Host route's own bound. */
+        const NAV_QUERY_TIMEOUT = 60000
+        /** Vue's standalone server delegates to a tsserver bridge that DSH lacks:
+         * never let a Vue click spin for the generic bound. */
+        const NAV_VUE_TIMEOUT = 20000
+        /** Bumped with the Host half; a running older Host gets a restart hint. */
+        const NAV_HOST_REVISION = 4
+        /** A resolved location stays warm this long; a repeated click is instant. */
+        const NAV_CACHE_TTL = 30000
+        /** Bounded caches keep a long session from growing without limit. */
+        const NAV_CACHE_SIZE = 200
+        /** Per-pane back/forward depth, like an editor's navigation history. */
+        const NAV_HISTORY_SIZE = 50
+
+        /**
+         * Whether a platform string names a Mac, where Command is the modifier.
+         * @param platform - `navigator.platform`-shaped value.
+         * @returns true for macOS and iPad-family strings.
+         */
+        function navPlatformIsMac(platform) {
+          return /mac|iphone|ipad/i.test(String(platform === undefined ? '' : platform))
+        }
+
+        /**
+         * Whether the event carries the platform's navigation modifier.
+         * @param mac - platform verdict from {@link navPlatformIsMac}.
+         * @param event - click or keyboard event.
+         * @returns true when Command (mac) or Control (elsewhere) is held.
+         */
+        function navModifierHeld(mac, event) {
+          if (event === undefined || event === null) return false
+          return mac ? event.metaKey === true : event.ctrlKey === true
+        }
+
+        /**
+         * Whether one character may appear inside a navigable word.
+         * Letters and digits are Unicode-aware; `_`, `$` and `\` cover PHP and
+         * namespaced languages, and `-` keeps Vue/CSS kebab names whole.
+         * @param character - one code unit.
+         * @returns true for word characters.
+         */
+        function navIsWordChar(character) {
+          return typeof character === 'string'
+            && character !== ''
+            && /[\p{L}\p{N}_$\\-]/u.test(character)
+        }
+
+        /**
+         * The word around one column of a source line.
+         * @param text - the whole line's text.
+         * @param index - column inside the line; clamped into range.
+         * @returns `{ word, start, end }` with 0-based half-open offsets, or undefined on whitespace or operators.
+         */
+        function navWordAt(text, index) {
+          if (typeof text !== 'string' || text.length === 0) return undefined
+          const numeric = Number(index)
+          const at = Math.max(0, Math.min(text.length - 1, Number.isFinite(numeric) ? Math.floor(numeric) : 0))
+          if (!navIsWordChar(text[at])) return undefined
+          /* A click on a separator is not a click on a symbol: `->`, `::` and a
+           * namespace's `\\` between segments must stay inert. */
+          if (text[at] === '-' || text[at] === '\\') return undefined
+          let start = at
+          while (start > 0 && navIsWordChar(text[start - 1])) start -= 1
+          let end = at + 1
+          while (end < text.length && navIsWordChar(text[end])) end += 1
+          /* A trailing `-` is an operator tail (`foo-bar` keeps the dash only
+           * between letters). A word made only of separators is not a symbol. */
+          while (end > start && text[end - 1] === '-') end -= 1
+          if (start >= end) return undefined
+          const word = text.slice(start, end)
+          if (/^[\\-]+$/.test(word)) return undefined
+          return { word, start, end }
+        }
+
+        /**
+         * The word a caret position points at.
+         * A click puts the caret on the nearer boundary, so the column after a
+         * word is still that word; try one column back before giving up.
+         * @param text - the line's text.
+         * @param index - caret column.
+         * @returns the word result, or undefined.
+         */
+        function navWordAtCaret(text, index) {
+          return navWordAt(text, index) || navWordAt(text, index - 1)
+        }
+
+        /**
+         * The line column a token starts at, tolerating a shifted approximation.
+         * A code renderer may put line numbers inside the row, so the caret
+         * measurement can be shifted; the clicked word's own occurrence is the
+         * truth when one contains the approximation.
+         * @param lineText - the row's text, possibly carrying a line-number prefix.
+         * @param approximate - measured column, possibly shifted.
+         * @param word - the clicked word.
+         * @returns the best 0-based column for the query.
+         */
+        function navColumnForToken(lineText, approximate, word) {
+          const text = typeof lineText === 'string' ? lineText : ''
+          const safe = Math.max(0, Math.min(Number.isFinite(approximate) ? Math.floor(approximate) : 0, text.length))
+          if (typeof word !== 'string' || word === '') return safe
+          let best = -1
+          let from = 0
+          while (from <= text.length) {
+            const at = text.indexOf(word, from)
+            if (at < 0) break
+            if (at <= safe && safe <= at + word.length) return at
+            if (best < 0 || Math.abs(at - safe) < Math.abs(best - safe)) best = at
+            from = at + 1
+          }
+          return best < 0 ? safe : best
+        }
+
+        /**
+         * Normalize a measured or supplied position into a query coordinate.
+         * @param line - candidate zero-based line.
+         * @param character - candidate zero-based UTF-16 column.
+         * @returns finite non-negative integers.
+         */
+        function navClampPosition(line, character) {
+          const safeLine = Number.isFinite(line) ? Math.max(0, Math.floor(line)) : 0
+          const safeCharacter = Number.isFinite(character) ? Math.max(0, Math.floor(character)) : 0
+          return { line: safeLine, character: safeCharacter }
+        }
+
+        /**
+         * The Session id one file address names.
+         * @param address - `dsh-resource://file/session/<id>/<encoded path>`.
+         * @param prefix - the resource scheme prefix; the runtime passes its own.
+         * @returns the decoded Session id, or undefined for a foreign address.
+         */
+        function navAddressSessionOf(address, prefix) {
+          const head = typeof prefix === 'string' && prefix !== '' ? prefix : 'dsh-resource://file/'
+          if (typeof address !== 'string' || !address.startsWith(head + 'session/')) return undefined
+          const rest = address.slice(head.length + 'session/'.length)
+          const cut = rest.indexOf('/')
+          if (cut <= 0) return undefined
+          try {
+            return decodeURIComponent(rest.slice(0, cut))
+          } catch (_error) {
+            return undefined
+          }
+        }
+
+        /**
+         * The absolute file path one file address names.
+         * @param address - `dsh-resource://file/session/<id>/<encoded path>`.
+         * @param prefix - the resource scheme prefix; the runtime passes its own.
+         * @returns the decoded absolute path, or undefined for a foreign address.
+         */
+        function navAddressPathOf(address, prefix) {
+          const head = typeof prefix === 'string' && prefix !== '' ? prefix : 'dsh-resource://file/'
+          if (typeof address !== 'string' || !address.startsWith(head)) return undefined
+          const rest = address.slice(head.length)
+          if (!rest.startsWith('session/')) return undefined
+          const tail = rest.slice('session/'.length)
+          const cut = tail.indexOf('/')
+          if (cut < 0) return undefined
+          const encoded = tail.slice(cut + 1)
+          if (encoded === '') return undefined
+          return encoded.split('/').map(segment => {
+            try {
+              return decodeURIComponent(segment)
+            } catch (_error) {
+              return segment
+            }
+          }).join('/')
+        }
+
+        /**
+         * Drop duplicate locations a server may repeat.
+         * @param locations - rows carrying `{ path, line, character }`.
+         * @returns deduplicated rows, order preserved.
+         */
+        function navDedupeLocations(locations) {
+          const seen = new Set()
+          const rows = []
+          for (const location of Array.isArray(locations) ? locations : []) {
+            if (location === null || typeof location !== 'object') continue
+            if (typeof location.path !== 'string' || !Number.isFinite(location.line)) continue
+            const line = Math.max(1, Math.floor(location.line))
+            const character = Number.isFinite(location.character) ? Math.max(0, Math.floor(location.character)) : 0
+            const key = location.path + ':' + line + ':' + character
+            if (seen.has(key)) continue
+            seen.add(key)
+            rows.push({ path: location.path, line, character })
+          }
+          return rows
+        }
+
+        /**
+         * The dictionary key one failed navigation deserves.
+         *
+         * The three cases look identical to a user but have different fixes:
+         * the seam is not installed (`lsp-unavailable`), the file type has no
+         * server in this profile (`LSP_UNAVAILABLE`), or the Session has no
+         * workspace root (`unknown-workspace`). Anything else is a real failure.
+         * @param code - Host or seam failure code.
+         * @returns a `nav.*` dictionary key.
+         */
+        function navMessageKeyFor(code) {
+          const value = String(code === undefined || code === null ? '' : code)
+          if (value === 'lsp-unavailable') return 'nav.unavailable'
+          if (value === 'LSP_UNAVAILABLE') return 'nav.noProvider'
+          if (value === 'unknown-workspace') return 'nav.noWorkspace'
+          return 'nav.failed'
+        }
+
+        /**
+         * The lowercase leading-dot extension of a file path.
+         * @param path - absolute or relative path.
+         * @returns `.ts` for `/a/b.TS`, or an empty string when there is none.
+         */
+        function navExtensionOf(path) {
+          const text = String(path === undefined ? '' : path)
+          const cut = text.lastIndexOf('.')
+          const separator = text.lastIndexOf('/')
+          const windowsSeparator = text.lastIndexOf('\\')
+          const lastSeparator = Math.max(separator, windowsSeparator)
+          /* A dotfile has no extension: the dot must follow the last separator
+           * with at least one character of its own. */
+          if (cut <= lastSeparator + 1 || cut === text.length - 1) return ''
+          return text.slice(cut).toLowerCase()
+        }
+
+        /**
+         * The package or program that usually provides one extension's server.
+         * The install dialog quotes it; the agent still decides how to install it.
+         * @param extension - leading-dot lowercase extension.
+         * @returns a package/program name, or an empty string when unknown.
+         */
+        function navServerHintFor(extension) {
+          const ext = String(extension === undefined ? '' : extension).toLowerCase()
+          if (ext === '.vue') return '@vue/language-server'
+          if (ext === '.ts' || ext === '.tsx' || ext === '.mts' || ext === '.cts'
+            || ext === '.js' || ext === '.jsx' || ext === '.mjs' || ext === '.cjs') return 'typescript-language-server'
+          if (ext === '.py' || ext === '.pyi') return 'pyright'
+          if (ext === '.php' || ext === '.phtml') return 'dsh-lsp-php'
+          if (ext === '.java') return 'dsh-lsp-java'
+          if (ext === '.go') return 'gopls'
+          if (ext === '.rs') return 'rust-analyzer'
+          if (ext === '.cs') return 'csharp-ls'
+          if (ext === '.rb') return 'ruby-lsp'
+          return ''
+        }
+
+        /**
+         * Substitute `{name}` placeholders in one template.
+         * @param template - text carrying optional `{name}` slots.
+         * @param values - placeholder values in any order.
+         * @returns the filled text; unknown placeholders stay untouched.
+         */
+        function navFillTemplate(template, values) {
+          if (typeof template !== 'string') return ''
+          if (values === undefined || values === null) return template
+          return template.replace(/\{(\w+)\}/g, (match, name) => (
+            Object.prototype.hasOwnProperty.call(values, name) ? String(values[name]) : match
+          ))
+        }
+
+        /**
+         * The key one pane's history is filed under.
+         * @param sessionId - Session owning the pane.
+         * @param paneId - docked or floating pane id; absent when unknown.
+         * @returns a stable string key.
+         */
+        function navKeyOf(sessionId, paneId) {
+          return String(sessionId === undefined ? '' : sessionId) + '|' + String(paneId === undefined ? '' : paneId)
+        }
+
+        /**
+         * A small time-bounded result cache.
+         * @returns `{ get, set, clear }` over one Map.
+         */
+        function createNavCache() {
+          const entries = new Map()
+          return {
+            get(key) {
+              const entry = entries.get(key)
+              if (entry === undefined) return undefined
+              if (Date.now() - entry.at > NAV_CACHE_TTL) {
+                entries.delete(key)
+                return undefined
+              }
+              return entry.value
+            },
+            set(key, value) {
+              entries.set(key, { at: Date.now(), value })
+              if (entries.size > NAV_CACHE_SIZE) {
+                const oldest = entries.keys().next()
+                if (oldest.done !== true) entries.delete(oldest.value)
+              }
+            },
+            clear() {
+              entries.clear()
+            },
+          }
+        }
+
+        /**
+         * The last path segment of a file path.
+         * @param path - absolute or relative path.
+         * @returns its display name.
+         */
+        function navBasename(path) {
+          const text = String(path === undefined ? '' : path)
+          const cut = Math.max(text.lastIndexOf('/'), text.lastIndexOf('\\'))
+          return cut < 0 ? text : text.slice(cut + 1)
+        }
+
+        /**
+         * The directory part of a file path, for disambiguating duplicate names.
+         * @param path - absolute or relative path.
+         * @returns the directory, or an empty string when there is none.
+         */
+        function navDirname(path) {
+          const text = String(path === undefined ? '' : path)
+          const cut = Math.max(text.lastIndexOf('/'), text.lastIndexOf('\\'))
+          return cut <= 0 ? '' : text.slice(0, cut)
+        }
+
         /* ------------------------------------------------------- tree locating */
 
         /**
@@ -1695,6 +2935,307 @@ window.__ModuleLoader__.load({
           }
         }
 
+        /* -------------------------------------------------------- navigation DOM */
+
+        /* The preview renderers are the host's, and this feature only reads the
+         * shape the host itself relies on for line navigation: the code body,
+         * its `pre .line` rows, the plain body's `[data-textpreview-line]`, and
+         * the tab wrapper that names the address. Nothing here writes a host
+         * node — the only element this section creates is its own underline,
+         * appended to `document.body` and marked with the plugin's attribute so
+         * it can never be mistaken for host UI. */
+
+        /** The host's highlighted-code preview root. */
+        const NAV_CODE_BODY = '[data-code-preview]'
+        /** The host's plain-text preview root. */
+        const NAV_PLAIN_BODY = '[data-textpreview-plain]'
+        /** The tab body wrapper that names the tab it renders. */
+        const NAV_TAB = '[data-sidebar-right-tab]'
+        /** A docked pane or a floating panel, either of which can hold previews. */
+        const NAV_PANE = '[data-dockkit-pane],[data-dockkit-float]'
+
+        /** Whether this page runs on a Mac, where Command is the modifier. */
+        function navIsMac() {
+          try {
+            const platform = navigator.userAgentData?.platform ?? navigator.platform ?? navigator.userAgent
+            return navPlatformIsMac(platform)
+          } catch (_error) {
+            return false
+          }
+        }
+
+        /**
+         * The caret under a viewport point, through whichever API this browser has.
+         * @param x - viewport x.
+         * @param y - viewport y.
+         * @returns `{ node, offset }`, or undefined when neither API answers.
+         */
+        function navCaretAt(x, y) {
+          try {
+            if (typeof document.caretRangeFromPoint === 'function') {
+              const range = document.caretRangeFromPoint(x, y)
+              if (range !== null && range !== undefined) return { node: range.startContainer, offset: range.startOffset }
+            }
+            if (typeof document.caretPositionFromPoint === 'function') {
+              const position = document.caretPositionFromPoint(x, y)
+              if (position !== null && position !== undefined && position.offsetNode !== undefined) {
+                return { node: position.offsetNode, offset: position.offset }
+              }
+            }
+          } catch (_error) {
+            /* A point outside the document is not an error worth surfacing. */
+          }
+          return undefined
+        }
+
+        /**
+         * The source row and its 1-based line under one element.
+         * @param element - clicked or hovered element inside a preview body.
+         * @returns `{ kind, row, line }` for a plain-text or highlighted-code row.
+         */
+        function navRowAndLine(element) {
+          const plain = element.closest('[data-textpreview-line]')
+          if (plain !== null && plain !== undefined && plain.closest(NAV_PLAIN_BODY) !== null) {
+            const line = Number(plain.getAttribute('data-textpreview-line'))
+            return Number.isFinite(line) ? { kind: 'plain', row: plain, line } : undefined
+          }
+          if (element.closest(NAV_CODE_BODY) === null) return undefined
+          const row = element.closest('.line')
+          if (row === null || row === undefined) return undefined
+          const pre = row.closest('pre')
+          if (pre === null || pre === undefined) return undefined
+          const index = Array.from(pre.querySelectorAll('.line')).indexOf(row)
+          return index < 0 ? undefined : { kind: 'code', row, line: index + 1 }
+        }
+
+        /**
+         * The UTF-16 column of a caret inside one row.
+         * @param row - the row element.
+         * @param caret - `{ node, offset }` from {@link navCaretAt}.
+         * @param lineText - the row's whole text.
+         * @returns a 0-based column clamped into the line.
+         */
+        function navColumnOfRow(row, caret, lineText) {
+          if (caret === undefined || caret === null) return 0
+          try {
+            if (!row.contains(caret.node)) return 0
+            const range = document.createRange()
+            range.setStart(row, 0)
+            range.setEnd(caret.node, caret.offset)
+            const column = range.toString().length
+            if (!Number.isFinite(column)) return 0
+            return Math.max(0, Math.min(column, lineText.length))
+          } catch (_error) {
+            return 0
+          }
+        }
+
+        /**
+         * A DOM range covering one word inside a row, for the hover underline.
+         * @param row - the row element.
+         * @param start - word start offset in the row's text.
+         * @param end - word end offset in the row's text.
+         * @returns the range, or undefined when the offsets do not resolve.
+         */
+        function navRangeForWord(row, start, end) {
+          try {
+            const range = document.createRange()
+            const walker = document.createTreeWalker(row, NodeFilter.SHOW_TEXT)
+            let cursor = 0
+            let started = false
+            let node = walker.nextNode()
+            while (node !== null) {
+              const length = node.data.length
+              const nodeStart = cursor
+              const nodeEnd = cursor + length
+              if (!started && end > nodeStart && start < nodeEnd) {
+                range.setStart(node, Math.max(0, start - nodeStart))
+                started = true
+              }
+              if (started && end <= nodeEnd) {
+                range.setEnd(node, Math.max(0, Math.min(length, end - nodeStart)))
+                return range
+              }
+              cursor = nodeEnd
+              node = walker.nextNode()
+            }
+          } catch (_error) {
+            /* A renderer rebuild between the hit test and this call. */
+          }
+          return undefined
+        }
+
+        /* The underline overlay: one node the plugin owns, positioned over the
+         * hovered word while the modifier is held. It never enters a host element. */
+        let navUnderline = null
+        let navHoverFrame = 0
+        let navHoverPoint = undefined
+        let navHoverModifier = false
+
+        /**
+         * The plugin-owned underline node, created on first use.
+         * @returns the node.
+         */
+        function navUnderlineNode() {
+          if (navUnderline !== null && navUnderline.isConnected === true) return navUnderline
+          const node = document.createElement('div')
+          node.setAttribute('data-files-workbench-underline', '')
+          node.setAttribute('aria-hidden', 'true')
+          node.style.position = 'fixed'
+          node.style.pointerEvents = 'none'
+          node.style.zIndex = '900'
+          node.style.display = 'none'
+          node.style.height = '0px'
+          node.style.borderBottom = '1px solid var(--dsw-alias-state-business-primary, #4d6bfe)'
+          document.body.append(node)
+          navUnderline = node
+          return node
+        }
+
+        /** Hide the underline and restore the ordinary cursor. */
+        function navHideUnderline() {
+          if (navUnderline !== null) {
+            navUnderline.style.display = 'none'
+            navUnderline.style.width = '0px'
+          }
+          if (document.body !== null && document.body.style.cursor === 'pointer') document.body.style.cursor = ''
+        }
+
+        /**
+         * Draw the underline over one word.
+         * @param row - the row holding it.
+         * @param start - word start offset.
+         * @param end - word end offset.
+         */
+        function navShowUnderline(row, start, end) {
+          const range = navRangeForWord(row, start, end)
+          if (range === undefined) {
+            navHideUnderline()
+            return
+          }
+          const rects = range.getClientRects()
+          if (rects.length === 0) {
+            navHideUnderline()
+            return
+          }
+          const rect = rects[0]
+          const node = navUnderlineNode()
+          node.style.display = 'block'
+          node.style.left = rect.left + 'px'
+          node.style.top = rect.bottom - 1 + 'px'
+          node.style.width = rect.width + 'px'
+          document.body.style.cursor = 'pointer'
+        }
+
+        /**
+         * Resolve the navigation target under one viewport point.
+         * @param event - a click-like `{ target, clientX, clientY }`.
+         * @returns the full hit, or undefined outside a preview or on whitespace.
+         */
+        function navHitTest(event) {
+          const target = event.target
+          if (!(target instanceof Element)) return undefined
+          const tabNode = target.closest(NAV_TAB)
+          if (tabNode === null || tabNode === undefined) return undefined
+          const tabId = tabNode.getAttribute('data-sidebar-right-tab')
+          if (typeof tabId !== 'string' || tabId === '') return undefined
+          const tab = ctx.sidebarRight.openTabs.getSnapshot().find(entry => entry.tabId === tabId)
+          if (tab === undefined || tab === null) return undefined
+          const address = tab.contentId
+          if (typeof address !== 'string' || !address.startsWith(FILE_PREFIX)) return undefined
+          const row = navRowAndLine(target)
+          if (row === undefined) return undefined
+          const lineText = row.row.textContent === null ? '' : row.row.textContent
+          if (lineText === '') return undefined
+          const caret = navCaretAt(event.clientX, event.clientY)
+          const approximate = navColumnOfRow(row.row, caret, lineText)
+          const found = navWordAtCaret(lineText, approximate)
+          if (found === undefined) return undefined
+          /* Query where the user clicked, not where the whole token starts:
+           * `\App\Foo` and `a\b` are a single token, but the segment under the
+           * pointer is the symbol. The token-start measurement corrects the
+           * column when a line-number gutter shifted it. */
+          const tokenStart = navColumnForToken(lineText, found.start, found.word)
+          const character = Math.max(0, Math.min(approximate + (tokenStart - found.start), lineText.length - 1))
+          const paneNode = tabNode.closest(NAV_PANE)
+          const paneId = paneNode === null || paneNode === undefined
+            ? undefined
+            : (paneNode.getAttribute('data-dockkit-pane') ?? paneNode.getAttribute('data-dockkit-float') ?? undefined)
+          return {
+            sessionId: tab.sessionId,
+            address,
+            tabId,
+            paneId,
+            line: row.line,
+            lineText,
+            row: row.row,
+            word: found.word,
+            wordStart: found.start,
+            wordEnd: found.end,
+            character,
+            x: event.clientX,
+            y: event.clientY,
+          }
+        }
+
+        /**
+         * Remember the pointer's last position for modifier-key refreshes.
+         * @param x - viewport x.
+         * @param y - viewport y.
+         */
+        function navTrackPointer(x, y) {
+          navHoverPoint = { x, y }
+        }
+
+        /**
+         * Remember whether the navigation modifier is held.
+         * @param held - modifier state.
+         */
+        function navTrackModifier(held) {
+          navHoverModifier = held === true
+        }
+
+        /**
+         * Recompute the hover affordance from the last pointer position on the
+         * next frame; pointer moves within one frame collapse into one pass.
+         */
+        function navRefreshHover() {
+          if (navHoverFrame !== 0) return
+          if (typeof requestAnimationFrame !== 'function') {
+            navRefreshHoverNow()
+            return
+          }
+          navHoverFrame = requestAnimationFrame(() => {
+            navHoverFrame = 0
+            navRefreshHoverNow()
+          })
+        }
+
+        /** Apply the current hover state to the underline and the cursor. */
+        function navRefreshHoverNow() {
+          const point = navHoverPoint
+          if (navHoverModifier !== true || point === undefined) {
+            navHideUnderline()
+            return
+          }
+          let element
+          try {
+            element = document.elementFromPoint(point.x, point.y)
+          } catch (_error) {
+            element = undefined
+          }
+          if (!(element instanceof Element)) {
+            navHideUnderline()
+            return
+          }
+          const hit = navHitTest({ target: element, clientX: point.x, clientY: point.y })
+          if (hit === undefined) {
+            navHideUnderline()
+            return
+          }
+          navShowUnderline(hit.row, hit.wordStart, hit.wordEnd)
+        }
+
         /* ------------------------------------------------------------ components */
 
         /** The `data-*` attribute a component-level test probe adds, if any. */
@@ -1702,13 +3243,21 @@ window.__ModuleLoader__.load({
           return probe === undefined ? {} : { [probe]: '' }
         }
 
-        function IconAction({ title, onClick, children, probe }) {
+        function IconAction({ title, onClick, children, probe, disabled }) {
+          const inactive = disabled === true
           return h('button', {
             type: 'button',
             title,
             'aria-label': title,
-            style: style.iconButton,
-            onClick: event => { event.stopPropagation(); onClick() },
+            disabled: inactive,
+            style: inactive
+              ? { ...style.iconButton, opacity: 0.38, cursor: 'default' }
+              : style.iconButton,
+            onClick: event => {
+              event.stopPropagation()
+              if (inactive) return
+              onClick()
+            },
             onPointerDown: event => { event.stopPropagation() },
             ...probeAttrs(probe),
           }, children)
@@ -1744,6 +3293,720 @@ window.__ModuleLoader__.load({
           state === undefined
             ? (checked === true ? h('span', { style: style.menuCheck }, h(IconCheck, {})) : null)
             : h('span', { style: style.menuState, 'data-files-workbench-menu-state': state }, state))
+        }
+
+        /* --------------------------------------------------------- navigation io */
+
+        /* Browser side of code navigation: query route, per-pane history, picker, toast. */
+
+        const NAV_ROUTE = '/files-workbench/lsp'
+        const NAV_STATUS_ROUTE = '/files-workbench/lsp/status'
+        const NAV_SETUP_ROUTE = '/files-workbench/lsp/setup'
+        const NAV_RESOLVE_ROUTE = '/files-workbench/resolve'
+        const NAV_TOAST_MS = 2600
+        const NAV_GUIDE_FALLBACK = 'https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/语言服务.md'
+
+        /* The local guide path the Host half reports, and the file types whose
+         * install dialog the reader already dismissed this page session. */
+        let navGuidePath = ''
+        const navInstallDismissed = new Set()
+        /* File types whose automatic provisioning already ran this page session. */
+        const navAutoAttempted = new Set()
+
+        let navState = { histories: {}, positions: {}, picker: undefined, toast: undefined, install: undefined }
+        const navListeners = new Set()
+
+        function navSnapshot() {
+          return navState
+        }
+
+        /** Observe navigation state changes. / */
+        function navSubscribe(listener) {
+          navListeners.add(listener)
+          return () => { navListeners.delete(listener) }
+        }
+
+        /** Publish one navigation state snapshot. / */
+        function navPublish(next) {
+          navState = next
+          for (const listener of [...navListeners]) listener()
+        }
+
+        function useNavState() {
+          return React.useSyncExternalStore(navSubscribe, navSnapshot, navSnapshot)
+        }
+
+        /** One pane's history; a pane without a record reads as empty. / */
+        function navHistoryOf(key) {
+          return navState.histories[key] ?? { back: [], forward: [] }
+        }
+
+        function navSetHistory(key, history) {
+          navPublish({ ...navState, histories: { ...navState.histories, [key]: history } })
+        }
+
+        function navSetPosition(key, position) {
+          navPublish({ ...navState, positions: { ...navState.positions, [key]: position } })
+        }
+
+        function navPushHistory(key, entry) {
+          const history = navHistoryOf(key)
+          navSetHistory(key, {
+            back: [...history.back, entry].slice(-NAV_HISTORY_SIZE),
+            forward: [],
+          })
+        }
+
+        let navToastTimer = 0
+        let navActiveQuery = null
+        let navVueChecked = false
+        let navStaleHostNotified = false
+
+        function navCancelQuery() {
+          const active = navActiveQuery
+          if (active === undefined || active === null) return
+          active.cancelled = true
+          navActiveQuery = null
+          try { active.controller.abort() } catch (_error) { /* already aborted */ }
+          navClearToast()
+          navShowToast(navMenuText('cancelled'))
+        }
+
+        function navShowToast(text, sticky, cancelable, durationMs, closable) {
+          if (typeof text !== 'string' || text === '') return
+          navPublish({
+            ...navState,
+            toast: {
+              text,
+              sticky: sticky === true,
+              cancelable: cancelable === true,
+              closable: closable === true,
+            },
+          })
+          if (navToastTimer !== 0) clearTimeout(navToastTimer)
+          if (sticky === true) {
+            navToastTimer = 0
+            return
+          }
+          navToastTimer = setTimeout(() => {
+            navToastTimer = 0
+            if (navState.toast !== undefined) navPublish({ ...navState, toast: undefined })
+          }, typeof durationMs === 'number' ? durationMs : NAV_TOAST_MS)
+        }
+
+        function navDismissToast() {
+          if (navState.toast === undefined) return
+          if (navToastTimer !== 0) clearTimeout(navToastTimer)
+          navToastTimer = 0
+          navPublish({ ...navState, toast: undefined })
+        }
+
+        function navClearToast() {
+          if (navState.toast === undefined || navState.toast.sticky !== true) return
+          if (navToastTimer !== 0) clearTimeout(navToastTimer)
+          navToastTimer = 0
+          navPublish({ ...navState, toast: undefined })
+        }
+
+        /** Ask the Host half to resolve one absolute path, following symlinks. / */
+        async function navRequestResolve(path) {
+          const controller = new AbortController()
+          const timer = setTimeout(() => controller.abort(), 10000)
+          try {
+            const response = await fetch(NAV_RESOLVE_ROUTE, {
+              method: 'POST',
+              headers: { 'content-type': 'application/json', accept: 'application/json' },
+              body: JSON.stringify({ path }),
+              signal: controller.signal,
+            })
+            if (response.ok !== true) return { ok: false, code: 'http-' + response.status }
+            const payload = await response.json()
+            return payload !== null && typeof payload === 'object' ? payload : { ok: false, code: 'error' }
+          } catch (_error) {
+            return { ok: false, code: 'network' }
+          } finally {
+            clearTimeout(timer)
+          }
+        }
+
+        /** The address to open for one file address: the symlink target when the Host resolves a link to a regular file, the same address otherwise. / */
+        async function navResolveFileAddress(address) {
+          if (getSnapshot().features?.symlinks === false) return { address }
+          if (typeof address !== 'string' || !address.startsWith(FILE_PREFIX + 'session/')) return { address }
+          const path = navAddressPathOf(address, FILE_PREFIX)
+          const sessionId = navAddressSessionOf(address, FILE_PREFIX)
+          if (typeof path !== 'string' || path === '' || sessionId === undefined) return { address }
+          const result = await navRequestResolve(path)
+          if (result.ok !== true) {
+            return { address, ...(result.code === 'broken-symlink' ? { code: 'broken-symlink', target: result.target } : {}) }
+          }
+          if (result.symlink !== true || result.kind !== 'file' || result.path === path) return { address }
+          return { address: fileAddressOf(sessionId, '', result.path), resolved: true, target: result.target }
+        }
+
+        function navSymlinkNotice(target) {
+          const table = NAV_MENU_STRINGS[navActiveLocale()] ?? NAV_MENU_STRINGS.en
+          const template = table.brokenSymlink ?? NAV_MENU_STRINGS.en.brokenSymlink ?? ''
+          return navFillTemplate(template, { target: String(target === undefined || target === null ? '' : target) })
+        }
+
+        /** Map one failure to the message the user sees, naming the file type when the profile simply has no server for it. / */
+        function navFailureText(code, extension) {
+          const key = navMessageKeyFor(code)
+          if (key === 'nav.noProvider' && extension !== '') return t(key, { ext: extension })
+          return t(key)
+        }
+
+        /** Print one failure for diagnosis; the user never needs it, but the Console row names the exact code and file the Host refused. / */
+        function navDebugFailure(code, filePath) {
+          try {
+            console.debug('files-workbench: navigation failed', { code, filePath })
+          } catch (_error) { /* a closed console is not a failure */ }
+        }
+
+        /** Whether a failure should open the install dialog instead of a toast. / */
+        function navWantsInstallDialog(code, extension) {
+          if (extension === '') return false
+          if (code !== 'LSP_UNAVAILABLE' && code !== 'lsp-unavailable') return false
+          return navInstallDismissed.has(extension) !== true
+        }
+
+        /** The page's active locale, falling back to English. / */
+        function navActiveLocale() {
+          try {
+            const active = ctx.locale.getLocale?.().active
+            return typeof active === 'string' && active !== '' ? active : 'en'
+          } catch (_error) {
+            return 'en'
+          }
+        }
+
+        /** One install-dialog string in the current language. / */
+        function navInstallText(key, values) {
+          const table = NAV_INSTALL_STRINGS[navActiveLocale()] ?? NAV_INSTALL_STRINGS.en
+          const template = table[key] ?? NAV_INSTALL_STRINGS.en[key] ?? ''
+          return navFillTemplate(template, values)
+        }
+
+        /** One feature-switch menu label in the current language. / */
+        function navMenuText(key) {
+          const table = NAV_MENU_STRINGS[navActiveLocale()] ?? NAV_MENU_STRINGS.en
+          return table[key] ?? NAV_MENU_STRINGS.en[key] ?? key
+        }
+
+        /** Open the missing-language-service dialog with a copyable install brief. / */
+        function navShowInstallDialog(extension, extra) {
+          const options = extra === undefined ? {} : extra
+          const baseServer = navServerHintFor(extension) || navInstallText('unknown')
+          /* Non-npm servers (gopls, rust-analyzer, …) carry the terminal command
+           * in the copyable brief, so a failed/one-click path still leaves the
+           * reader with something actionable. */
+          const manual = typeof options.manualCommand === 'string' && options.manualCommand !== ''
+            ? `（该语言服务器不是 npm 包，需要 ${options.manualRequires ?? '系统工具链'}；安装命令：${options.manualCommand}）`
+            : ''
+          const server = baseServer + manual
+          const guide = navGuidePath === '' ? NAV_GUIDE_FALLBACK : navGuidePath
+          const basePrompt = navInstallText('prompt', { ext: extension, server, guide })
+          const failure = typeof options.failure === 'string' && options.failure !== ''
+            ? `\n\n（上次自动安装失败：${options.failure}）`
+            : ''
+          navPublish({
+            ...navState,
+            install: {
+              ext: extension,
+              server: baseServer,
+              prompt: basePrompt + failure,
+              mode: options.mode === 'install'
+                && (typeof options.package === 'string'
+                  || (typeof options.manualCommand === 'string' && options.manualCommand !== ''))
+                ? 'install'
+                : 'copy',
+              packageName: options.package,
+              manualCommand: options.manualCommand,
+              hit: options.hit,
+              jumpOptions: options.options,
+              installing: false,
+              error: false,
+              copied: false,
+              copyFailed: false,
+            },
+          })
+        }
+
+        /** Run the one-click install-and-enable path for the open dialog. / */
+        async function navInstallAndEnable() {
+          const install = navState.install
+          if (install === undefined || install.mode !== 'install' || install.installing === true) return
+          navPublish({ ...navState, install: { ...install, installing: true, error: false, startedAt: Date.now() } })
+          const runManual = typeof install.manualCommand === 'string' && install.manualCommand !== ''
+          const result = await navRequestSetup(install.ext, true, { runManual })
+          if (result.ok === true) {
+            navPublish({ ...navState, install: undefined })
+            navAutoAttempted.add(install.ext)
+            navCache.clear()
+            if (install.ext === '.vue') {
+              /* The running Host still serves the old Vue flavor: the pinned
+               * one is in place for the next launch. */
+              navShowToast(navMenuText('vueUnsupported'), false, false, 15000, true)
+              return
+            }
+            navShowToast(navInstallText('autoReady', { ext: install.ext }))
+            if (install.hit !== undefined) void navJump(install.hit, install.jumpOptions, true)
+            return
+          }
+          /* Never dead-end: keep the dialog open with the exact command and a
+           * copyable AI brief so permissions/network failures can be resolved. */
+          navShowInstallDialog(install.ext, {
+            mode: 'copy',
+            manualCommand: typeof result.command === 'string' ? result.command : undefined,
+            package: result.package,
+            failure: result.status === 'install-failed' || result.status === 'install-unavailable'
+              ? result.status
+              : String(result.status ?? 'error'),
+            hit: install.hit,
+            options: install.jumpOptions,
+          })
+        }
+
+        function navDismissInstall() {
+          const install = navState.install
+          if (install === undefined) return
+          navInstallDismissed.add(install.ext)
+          navPublish({ ...navState, install: undefined })
+        }
+
+        /** Copy the install brief to the clipboard and report the outcome on the button itself (the dialog stays open for a manual selection fallback). / */
+        async function navCopyInstallPrompt() {
+          const install = navState.install
+          if (install === undefined) return
+          const copied = await navWriteClipboard(install.prompt)
+          navPublish({ ...navState, install: { ...install, copied, copyFailed: copied !== true } })
+        }
+
+        /** Write one string to the clipboard, preferring the async API. / */
+        async function navWriteClipboard(text) {
+          try {
+            if (navigator.clipboard !== undefined && typeof navigator.clipboard.writeText === 'function') {
+              await navigator.clipboard.writeText(text)
+              return true
+            }
+          } catch (_error) {
+            /* Permission denied or an insecure context: fall through. */
+          }
+          try {
+            const area = document.createElement('textarea')
+            area.value = text
+            area.setAttribute('readonly', '')
+            area.setAttribute('data-files-workbench-copy', '')
+            area.style.position = 'fixed'
+            area.style.top = '-1000px'
+            area.style.opacity = '0'
+            document.body.append(area)
+            area.select()
+            const copied = typeof document.execCommand === 'function' ? document.execCommand('copy') : false
+            area.remove()
+            return copied === true
+          } catch (_error) {
+            return false
+          }
+        }
+
+        const navCache = createNavCache()
+
+        /** Run one definition query through the Host bridge. / */
+        async function navRequestQuery(sessionId, filePath, position, options) {
+          const external = options === undefined ? undefined : options.signal
+          const timeoutMs = options !== undefined && typeof options.timeoutMs === 'number' ? options.timeoutMs : NAV_QUERY_TIMEOUT
+          const controller = new AbortController()
+          const timer = setTimeout(() => controller.abort(), timeoutMs)
+          const onAbort = () => { try { controller.abort() } catch (_error) { /* already aborted */ } }
+          if (external !== undefined) {
+            if (external.aborted === true) return { ok: false, code: 'cancelled' }
+            external.addEventListener('abort', onAbort, { once: true })
+          }
+          try {
+            const response = await fetch(NAV_ROUTE, {
+              method: 'POST',
+              headers: { 'content-type': 'application/json', accept: 'application/json' },
+              body: JSON.stringify({ sessionId, filePath, position }),
+              signal: controller.signal,
+            })
+            if (response.ok !== true) return { ok: false, code: 'http-' + response.status }
+            const payload = await response.json()
+            if (payload === null || typeof payload !== 'object' || payload.ok !== true) {
+              return { ok: false, code: payload !== null && typeof payload === 'object' && typeof payload.code === 'string' ? payload.code : 'lsp-failed' }
+            }
+            return { ok: true, locations: Array.isArray(payload.locations) ? payload.locations : [] }
+          } catch (error) {
+            if (external !== undefined && external.aborted === true) return { ok: false, code: 'cancelled' }
+            return { ok: false, code: error !== null && error !== undefined && error.name === 'AbortError' ? 'timeout' : 'network' }
+          } finally {
+            clearTimeout(timer)
+            if (external !== undefined) external.removeEventListener('abort', onAbort)
+          }
+        }
+
+        /** Ask the Host half to detect, optionally install, register, and persist one extension's language server. / */
+        async function navRequestSetup(extension, install, extra) {
+          const controller = new AbortController()
+          const timeout = install === true ? 900000 : 45000
+          const timer = setTimeout(() => controller.abort(), timeout)
+          try {
+            const response = await fetch(NAV_SETUP_ROUTE, {
+              method: 'POST',
+              headers: { 'content-type': 'application/json', accept: 'application/json' },
+              body: JSON.stringify({
+                extension,
+                install: install === true,
+                ...(extra !== undefined && extra.runManual === true ? { runManual: true } : {}),
+              }),
+              signal: controller.signal,
+            })
+            if (response.ok !== true) return { ok: false, status: 'http-' + response.status }
+            const payload = await response.json()
+            if (payload === null || typeof payload !== 'object') return { ok: false, status: 'error' }
+            return payload
+          } catch (error) {
+            return { ok: false, status: error !== null && error !== undefined && error.name === 'AbortError' ? 'timeout' : 'network' }
+          } finally {
+            clearTimeout(timer)
+          }
+        }
+
+        /** Resolve a click into definition rows, reusing a recent answer. / */
+        async function navLookup(hit, options) {
+          const filePath = navAddressPathOf(hit.address, FILE_PREFIX)
+          if (typeof filePath !== 'string' || filePath === '') return { ok: false, code: 'bad-address' }
+          const position = navClampPosition(hit.line - 1, hit.character)
+          const key = filePath + '|' + position.line + '|' + position.character
+          const cached = navCache.get(key)
+          if (cached !== undefined) return cached
+          const result = await navRequestQuery(hit.sessionId, filePath, position, options)
+          if (result.ok === true) navCache.set(key, result)
+          return result
+        }
+
+        /** Open one resolved location. A cross-file jump gives up the clicked tab in place (an editor's Go to Definition); `newTab` is the Shift variant that keeps both files open. / */
+        function navCommit(hit, target, options) {
+          const key = navKeyOf(hit.sessionId, hit.paneId)
+          /* A Windows host hands back `C:\\dir\\file.ts`; addresses are POSIX-shaped,
+           * so the target path is normalized before it becomes an address. */
+          const targetPath = typeof target.path === 'string' ? target.path.replace(/\\/g, '/') : ''
+          const address = fileAddressOf(hit.sessionId, '', targetPath)
+          navPushHistory(key, { address: hit.address, line: hit.line })
+          navSetPosition(key, { address, line: target.line })
+          /* The menu's preview mode decides how a cross-file jump lands: "tabs"
+           * opens the definition in its own tab, "replace" rewrites the current
+           * one. Shift always forces a new tab, and a same-file jump only moves
+           * the reader to the line. */
+          const newTab = (options !== undefined && options.newTab === true)
+            || (address !== hit.address && previewModeOf(sessionKey(hit.sessionId)) === 'tabs')
+          try {
+            if (address === hit.address) {
+              ctx.sidebarRight.openResource(address, { params: { line: target.line } })
+            } else if (newTab) {
+              routedAt.set(address, Date.now())
+              const openOptions = { params: { line: target.line } }
+              if (hit.paneId !== undefined) openOptions.paneId = hit.paneId
+              ctx.sidebarRight.openResource(address, openOptions)
+            } else {
+              ctx.sidebarRight.openResource(address, { replaceTab: hit.tabId, params: { line: target.line } })
+            }
+          } catch (_error) {
+            navShowToast(t('nav.failed'))
+          }
+        }
+
+        /** Run one click: no definition, one definition, or a picker. / */
+        async function navJump(hit, options, autoRetry) {
+          if (navState.picker !== undefined) return
+          const filePath = navAddressPathOf(hit.address, FILE_PREFIX) ?? ''
+          const extension = navExtensionOf(filePath)
+          /* Vue: check the installed flavor first. Volar 3.x cannot answer
+           * definitions through the generic channel; the setup route offers the
+           * pinned compatible Volar 1.x (in-process TypeScript) instead. */
+          if (extension === '.vue' && navVueChecked !== true) {
+            navVueChecked = true
+            const setup = await navRequestSetup(extension, false)
+            if (setup.status === 'needs-install') {
+              navShowInstallDialog(extension, { mode: 'install', package: setup.package, hit, options })
+              return
+            }
+            /* ready / already-served: the compatible server is in place (a
+             * persisted one is served by the profile provider), so fall through
+             * to the query instead of asking for another restart. */
+          }
+          const started = Date.now()
+          const controller = new AbortController()
+          const active = { controller, cancelled: false, started }
+          navActiveQuery = active
+          const waitingText = () => {
+            const seconds = Math.max(0, Math.round((Date.now() - started) / 1000))
+            return navFillTemplate(navMenuText('waiting'), { seconds })
+          }
+          const slowTimer = setTimeout(() => {
+            if (navActiveQuery === active) navShowToast(waitingText(), true, true)
+          }, 1200)
+          const interval = setInterval(() => {
+            if (navActiveQuery === active && navState.toast !== undefined && navState.toast.sticky === true) {
+              navShowToast(waitingText(), true, true)
+            }
+          }, 1000)
+          const timeoutMs = extension === '.vue' ? NAV_VUE_TIMEOUT : NAV_QUERY_TIMEOUT
+          const result = await navLookup(hit, { signal: controller.signal, timeoutMs })
+          clearTimeout(slowTimer)
+          clearInterval(interval)
+          if (navActiveQuery === active) navActiveQuery = undefined
+          if (active.cancelled === true || result.code === 'cancelled') return
+          if (result.ok !== true) {
+            navClearToast()
+            navDebugFailure(result.code, filePath)
+            if (result.code === 'timeout') {
+              if (extension === '.vue') {
+                navShowToast(navMenuText('vueUnsupported'), false, false, 15000, true)
+                return
+              }
+              const seconds = Math.max(1, Math.round((Date.now() - started) / 1000))
+              navShowToast(navFillTemplate(navMenuText('timeout'), { seconds }), false, false, 8000)
+              return
+            }
+            const noServer = result.code === 'LSP_UNAVAILABLE' || result.code === 'lsp-unavailable'
+            if (noServer && extension !== '' && autoRetry !== true && navAutoAttempted.has(extension) !== true) {
+              navAutoAttempted.add(extension)
+              navShowToast(navInstallText('autoSetup', { ext: extension }))
+              const setup = await navRequestSetup(extension, false)
+              if (setup.ok === true) {
+                navCache.clear()
+                void navJump(hit, options, true)
+                return
+              }
+              if (setup.status === 'needs-install') {
+                if (typeof setup.manualCommand === 'string') {
+                  navShowInstallDialog(extension, {
+                    mode: 'install',
+                    manualCommand: setup.manualCommand,
+                    manualRequires: setup.manualRequires,
+                    hit,
+                    options,
+                  })
+                  return
+                }
+                navShowInstallDialog(extension, { mode: 'install', package: setup.package, hit, options })
+                return
+              }
+              if (setup.status === 'needs-manual-install') {
+                navShowInstallDialog(extension, {
+                  mode: 'install',
+                  manualCommand: setup.command,
+                  manualRequires: setup.requires,
+                  hit,
+                  options,
+                })
+                return
+              }
+              if (setup.status !== 'unsupported') {
+                navShowToast(navInstallText('autoFailed'))
+              }
+              navShowInstallDialog(extension, { mode: 'copy', hit, options })
+              return
+            }
+            if (navWantsInstallDialog(result.code, extension)) {
+              navShowInstallDialog(extension, { mode: 'copy', hit, options })
+              return
+            }
+            navShowToast(navFailureText(result.code, extension))
+            return
+          }
+          navClearToast()
+          const locations = navDedupeLocations(result.locations)
+          if (locations.length === 0) {
+            navShowToast(t('nav.noDefinition'))
+            return
+          }
+          if (locations.length === 1) {
+            navCommit(hit, locations[0], options)
+            return
+          }
+          navPublish({ ...navState, picker: { hit, locations, options } })
+        }
+
+        /** Open one address at one line, replacing a tab when one is named. / */
+        function navOpenAddress(address, line, tabId) {
+          try {
+            if (typeof tabId === 'string' && tabId !== '') {
+              ctx.sidebarRight.openResource(address, { replaceTab: tabId, params: { line } })
+            } else {
+              ctx.sidebarRight.openResource(address, { params: { line } })
+            }
+          } catch (_error) {
+            navShowToast(t('nav.failed'))
+          }
+        }
+
+        /** Walk one pane's history backwards. / */
+        function navGoBack(key, tabId) {
+          const history = navHistoryOf(key)
+          const entry = history.back[history.back.length - 1]
+          if (entry === undefined) return
+          const current = navState.positions[key]
+          navSetHistory(key, {
+            back: history.back.slice(0, -1),
+            forward: current === undefined ? history.forward : [...history.forward, current].slice(-NAV_HISTORY_SIZE),
+          })
+          navSetPosition(key, entry)
+          navOpenAddress(entry.address, entry.line, tabId)
+        }
+
+        /** Walk one pane's history forwards. / */
+        function navGoForward(key, tabId) {
+          const history = navHistoryOf(key)
+          const entry = history.forward[history.forward.length - 1]
+          if (entry === undefined) return
+          const current = navState.positions[key]
+          navSetHistory(key, {
+            back: current === undefined ? history.back : [...history.back, current].slice(-NAV_HISTORY_SIZE),
+            forward: history.forward.slice(0, -1),
+          })
+          navSetPosition(key, entry)
+          navOpenAddress(entry.address, entry.line, tabId)
+        }
+
+        /** Pick one of several definitions. / */
+        function navChoosePicker(index) {
+          const picker = navState.picker
+          if (picker === undefined) return
+          const target = picker.locations[index]
+          if (target === undefined) return
+          navPublish({ ...navState, picker: undefined })
+          navCommit(picker.hit, target, picker.options)
+        }
+
+        function navDismissPicker() {
+          if (navState.picker !== undefined) navPublish({ ...navState, picker: undefined })
+        }
+
+        /** Attach the preview listeners; returns their disposer. / */
+        function navAttach() {
+          const mac = navIsMac()
+          let pressedMeta = false
+          let pressedControl = false
+
+          const onClick = event => {
+            if (event.button !== 0) return
+            if (event.altKey === true) return
+            if (!navModifierHeld(mac, event)) return
+            const hit = navHitTest(event)
+            if (hit === undefined) return
+            event.preventDefault()
+            event.stopPropagation()
+            navHideUnderline()
+            void navJump(hit, { newTab: event.shiftKey === true })
+          }
+
+          const onMove = event => {
+            navTrackPointer(event.clientX, event.clientY)
+            navTrackModifier(navModifierHeld(mac, event))
+            navRefreshHover()
+          }
+
+          const onKey = event => {
+            if (event.key !== 'Meta' && event.key !== 'Control') return
+            if (event.key === 'Meta') pressedMeta = event.type === 'keydown'
+            else pressedControl = event.type === 'keydown'
+            navTrackModifier(mac ? pressedMeta : pressedControl)
+            navRefreshHover()
+          }
+
+          const onScroll = () => { navHideUnderline() }
+          const onBlur = () => {
+            pressedMeta = false
+            pressedControl = false
+            navTrackModifier(false)
+            navHideUnderline()
+          }
+          const onLeave = event => {
+            if (event.relatedTarget === null || event.relatedTarget === undefined) navHideUnderline()
+          }
+
+          document.addEventListener('click', onClick, true)
+          document.addEventListener('mousemove', onMove, true)
+          document.addEventListener('keydown', onKey, true)
+          document.addEventListener('keyup', onKey, true)
+          document.addEventListener('scroll', onScroll, true)
+          document.addEventListener('mouseout', onLeave, true)
+          window.addEventListener('blur', onBlur)
+          return () => {
+            document.removeEventListener('click', onClick, true)
+            document.removeEventListener('mousemove', onMove, true)
+            document.removeEventListener('keydown', onKey, true)
+            document.removeEventListener('keyup', onKey, true)
+            document.removeEventListener('scroll', onScroll, true)
+            document.removeEventListener('mouseout', onLeave, true)
+            window.removeEventListener('blur', onBlur)
+            navHideUnderline()
+          }
+        }
+
+        function installNavigationFeature() {
+          let cleanup
+          let active = false
+          const sync = () => {
+            const want = getSnapshot().features?.navigation !== false
+            if (want === active) return
+            active = want
+            if (want) {
+              cleanup = installNavigation()
+              return
+            }
+            if (cleanup !== undefined) {
+              cleanup()
+              cleanup = undefined
+            }
+            navHideUnderline()
+            navDismissPicker()
+            navClearToast()
+            if (navState.install !== undefined) navPublish({ ...navState, install: undefined })
+          }
+          const off = subscribe(sync)
+          sync()
+          return () => {
+            off()
+            if (cleanup !== undefined) cleanup()
+          }
+        }
+
+        function installNavigation() {
+          let cleanup
+          let disposed = false
+          let probe
+          try {
+            probe = fetch(NAV_STATUS_ROUTE, { headers: { accept: 'application/json' } })
+          } catch (error) {
+            probe = Promise.reject(error)
+          }
+          Promise.resolve(probe)
+            .then(response => (response.ok === true ? response.json() : undefined))
+            .then(payload => {
+              if (payload === null || typeof payload !== 'object') return false
+              if (typeof payload.guide === 'string' && payload.guide !== '') navGuidePath = payload.guide
+              if (payload.hostRevision !== NAV_HOST_REVISION && navStaleHostNotified !== true) {
+                navStaleHostNotified = true
+                navShowToast(navMenuText('hostStale'), false, false, 15000, true)
+              }
+              return payload.available === true
+            })
+            .catch(() => false)
+            .then(available => {
+              if (disposed || available !== true) return
+              cleanup = navAttach()
+            })
+          return () => {
+            disposed = true
+            if (cleanup !== undefined) {
+              cleanup()
+              cleanup = undefined
+            }
+          }
         }
 
         /**
@@ -1966,7 +4229,8 @@ window.__ModuleLoader__.load({
             if (rect === undefined || rect === null) return
             /* Five rows and one divider while pinned; the estimate only shifts
              * the menu up when it would otherwise leave the window. */
-            const estimated = pinned ? 5 * 30 + 9 + 12 : 3 * 30 + 9 + 12
+            /* One row per entry, a hairline per divider, and the panel padding. */
+            const estimated = pinned ? 9 * 30 + 2 * 9 + 12 : 7 * 30 + 2 * 9 + 12
             const left = Math.max(8, Math.min(rect.right - MENU_WIDTH, window.innerWidth - MENU_WIDTH - 8))
             const below = rect.bottom + 6
             const top = below + estimated > window.innerHeight - 8
@@ -2008,11 +4272,24 @@ window.__ModuleLoader__.load({
               const root = row.closest('[data-files-root]')?.getAttribute('data-files-root')
                 ?? page.querySelector('[data-files-root]')?.getAttribute('data-files-root')
               if (!path || !root) return
-              /* A modifier click asks for a new tab even in replace mode. */
-              const forceTabs = event.metaKey || event.ctrlKey
-              if (!openInPreviewPane(key, fileAddressOf(sessionId, root, path), { forceTabs })) return
+              /* Claim the row before resolving: the Host must not open the raw
+               * symlink address in parallel while we look for the real target. */
               event.preventDefault()
               event.stopPropagation()
+              /* A modifier click asks for a new tab even in replace mode. */
+              const forceTabs = event.metaKey || event.ctrlKey
+              const address = fileAddressOf(sessionId, root, path)
+              void navResolveFileAddress(address).then(outcome => {
+                if (outcome.code === 'broken-symlink') {
+                  navShowToast(navSymlinkNotice(outcome.target))
+                  return
+                }
+                if (!openInPreviewPane(key, outcome.address, { forceTabs })) {
+                  try { ctx.sidebarRight.openResource(outcome.address) } catch (_error) { /* the host decides */ }
+                }
+              }).catch(() => {
+                try { ctx.sidebarRight.openResource(address) } catch (_error) { /* the host decides */ }
+              })
             }
             page.addEventListener('click', intercept, true)
             return () => page.removeEventListener('click', intercept, true)
@@ -2078,6 +4355,38 @@ window.__ModuleLoader__.load({
               probe: 'data-files-workbench-show-hidden',
               onClick: () => choose(toggleShowHidden),
             }),
+            /* Preview feature switches: each turns off the plugin's own control
+             * for a capability the host or another plugin may provide too. The
+             * choice is global to the profile and persists. */
+            h('div', { style: style.menuDivider, role: 'separator' }),
+            h(MenuItem, {
+              label: navMenuText('copyPath'),
+              icon: h(IconCopy),
+              checked: state.features.copyPath !== false,
+              probe: 'data-files-workbench-toggle-copy-path',
+              onClick: () => choose(() => setFeature('copyPath', state.features.copyPath === false)),
+            }),
+            h(MenuItem, {
+              label: navMenuText('locate'),
+              icon: h(IconLocate),
+              checked: state.features.locate !== false,
+              probe: 'data-files-workbench-toggle-locate',
+              onClick: () => choose(() => setFeature('locate', state.features.locate === false)),
+            }),
+            h(MenuItem, {
+              label: navMenuText('navigation'),
+              icon: h(IconCode),
+              checked: state.features.navigation !== false,
+              probe: 'data-files-workbench-toggle-navigation',
+              onClick: () => choose(() => setFeature('navigation', state.features.navigation === false)),
+            }),
+            h(MenuItem, {
+              label: navMenuText('symlinks'),
+              icon: h(IconLink),
+              checked: state.features.symlinks !== false,
+              probe: 'data-files-workbench-toggle-symlinks',
+              onClick: () => choose(() => setFeature('symlinks', state.features.symlinks === false)),
+            }),
             h('div', { style: style.menuDivider, role: 'separator' }),
             h(MenuItem, {
               label: translate('support.open'),
@@ -2093,6 +4402,332 @@ window.__ModuleLoader__.load({
             menuNode)
         }
 
+        /* ---------------------------------------------------------- navigation UI */
+
+        /**
+         * The active tab of one pane, read from the host's own tab strip.
+         * @param pane - pane element, or null to search the document.
+         * @returns the tab id, or undefined when the pane has no selected tab.
+         */
+        function navActiveTabId(pane) {
+          try {
+            const root = pane === null || pane === undefined ? document : pane
+            const active = root.querySelector('[role="tab"][aria-selected="true"]')
+            const id = active === null ? null : active.getAttribute('data-dockkit-tab')
+            return typeof id === 'string' && id !== '' ? id : undefined
+          } catch (_error) {
+            return undefined
+          }
+        }
+
+        /**
+         * Resolve the pane a preview header control sits in.
+         * @param node - the control's container.
+         * @returns the pane element (or null) and the history key suffix.
+         */
+        function navPaneOf(node) {
+          const pane = node === null || node === undefined ? null : node.closest(NAV_PANE)
+          if (pane === null || pane === undefined) return { pane: null, paneId: '' }
+          const paneId = pane.getAttribute('data-dockkit-pane') ?? pane.getAttribute('data-dockkit-float') ?? ''
+          return { pane, paneId }
+        }
+
+        /**
+         * Back and forward controls for the native preview header.
+         *
+         * The host renders this list slot once per previewed file; the pane is
+         * resolved from the rendered control at click time, so the history is
+         * always the history of the pane the user is looking at.
+         * @param props - standard slot props: session, copy, and file path.
+         * @returns the two controls.
+         */
+        function NavHistoryActions(props) {
+          const { sessionId, t: translate } = props
+          const nav = useNavState()
+          const containerRef = React.useRef(null)
+          const [key, setKey] = React.useState(undefined)
+          React.useEffect(() => {
+            const { paneId } = navPaneOf(containerRef.current)
+            setKey(navKeyOf(sessionId, paneId))
+          }, [sessionId])
+          const history = key === undefined ? undefined : nav.histories[key]
+          const back = history === undefined || history.back === undefined ? 0 : history.back.length
+          const forward = history === undefined || history.forward === undefined ? 0 : history.forward.length
+          const activate = direction => {
+            const { pane, paneId } = navPaneOf(containerRef.current)
+            const paneKey = navKeyOf(sessionId, paneId)
+            const tabId = navActiveTabId(pane)
+            if (direction === 'back') navGoBack(paneKey, tabId)
+            else navGoForward(paneKey, tabId)
+          }
+          return h('span', {
+            ref: containerRef,
+            style: style.actions,
+            'data-files-workbench-nav': '',
+          },
+          h(IconAction, {
+            title: translate('nav.back'),
+            probe: 'data-files-workbench-nav-back',
+            disabled: back === 0,
+            onClick: () => activate('back'),
+          }, h(IconArrowLeft, {})),
+          h(IconAction, {
+            title: translate('nav.forward'),
+            probe: 'data-files-workbench-nav-forward',
+            disabled: forward === 0,
+            onClick: () => activate('forward'),
+          }, h(IconArrowRight, {})))
+        }
+
+        /**
+         * The multi-definition picker and the feedback toast, both anchored in
+         * the shell overlay so they never reflow a pane.
+         * @param props - standard slot props; the overlay reads navigation state.
+         * @returns the picker, the toast, or nothing.
+         */
+        function NavOverlay(props) {
+          const nav = useNavState()
+          const picker = nav.picker
+          const toast = nav.toast
+          const install = nav.install
+          const installing = install !== undefined && install.installing === true
+          /* A toolchain bootstrap can take minutes; a ticking label proves the
+           * dialog is alive instead of looking frozen. */
+          const [, tickInstallElapsed] = React.useState(0)
+          React.useEffect(() => {
+            if (installing !== true) return undefined
+            const timer = setInterval(() => tickInstallElapsed(value => value + 1), 1000)
+            return () => clearInterval(timer)
+          }, [installing])
+          const [active, setActive] = React.useState(0)
+          React.useEffect(() => { setActive(0) }, [picker])
+          React.useEffect(() => {
+            if (picker === undefined) return
+            const onKey = event => {
+              if (event.key === 'Escape') {
+                event.preventDefault()
+                navDismissPicker()
+                return
+              }
+              if (event.key === 'ArrowDown') {
+                event.preventDefault()
+                setActive(value => Math.min(picker.locations.length - 1, value + 1))
+                return
+              }
+              if (event.key === 'ArrowUp') {
+                event.preventDefault()
+                setActive(value => Math.max(0, value - 1))
+                return
+              }
+              if (event.key === 'Enter') {
+                event.preventDefault()
+                navChoosePicker(active)
+              }
+            }
+            document.addEventListener('keydown', onKey, true)
+            return () => document.removeEventListener('keydown', onKey, true)
+          }, [picker, active])
+          React.useEffect(() => {
+            if (install === undefined) return
+            const onKey = event => {
+              if (event.key !== 'Escape') return
+              event.preventDefault()
+              navDismissInstall()
+            }
+            document.addEventListener('keydown', onKey, true)
+            return () => document.removeEventListener('keydown', onKey, true)
+          }, [install])
+          const pickerNode = picker === undefined ? null : h('div', {
+            style: style.navBackdrop,
+            'data-files-workbench-nav-backdrop': '',
+            onPointerDown: event => { event.stopPropagation(); navDismissPicker() },
+          },
+          h('div', {
+            style: {
+              ...style.navPicker,
+              left: Math.max(8, Math.min(picker.hit.x, (window.innerWidth || 1200) - 420)) + 'px',
+              top: Math.max(8, Math.min(picker.hit.y + 6, (window.innerHeight || 800) - 340)) + 'px',
+            },
+            role: 'menu',
+            'aria-label': props.t('nav.definitions'),
+            onPointerDown: event => { event.stopPropagation() },
+          },
+          picker.locations.map((location, index) => h('button', {
+            key: location.path + ':' + location.line + ':' + index,
+            type: 'button',
+            role: 'menuitem',
+            style: {
+              ...style.navPickerRow,
+              background: index === active ? COLORS.active : 'transparent',
+            },
+            onPointerDown: event => { event.stopPropagation() },
+            onMouseEnter: () => setActive(index),
+            onClick: () => navChoosePicker(index),
+          },
+          h('span', { style: style.navPickerName }, navBasename(location.path)),
+          h('span', { style: style.navPickerPath }, navDirname(location.path)),
+          h('span', { style: style.navPickerLine }, ':' + location.line)))))
+          const installMode = install !== undefined && install.mode === 'install'
+          const installError = install !== undefined && install.error === true
+          const installNode = install === undefined ? null : h('div', {
+            style: style.navDialogOverlay,
+            'data-files-workbench-nav-install': '',
+            onPointerDown: event => { event.stopPropagation(); navDismissInstall() },
+          },
+          h('div', {
+            role: 'dialog',
+            'aria-modal': 'true',
+            'aria-label': navInstallText('title'),
+            style: style.navInstallDialog,
+            onPointerDown: event => { event.stopPropagation() },
+          },
+          h('div', { style: style.dialogHeader },
+            h('h2', { style: style.dialogTitle }, navInstallText('title')),
+            h('button', {
+              type: 'button',
+              style: style.closeButton,
+              'aria-label': props.t('support.close'),
+              onClick: navDismissInstall,
+            }, '\u00d7')),
+          h('p', { style: style.dialogSubtitle, 'data-files-workbench-nav-install-intro': '' },
+            navInstallText('intro', { ext: install.ext })),
+          h('pre', {
+            style: style.navPrompt,
+            tabIndex: 0,
+            'data-files-workbench-nav-install-prompt': '',
+          }, install.prompt),
+          installError === true
+            ? h('p', {
+              style: { margin: 0, color: 'var(--dsw-alias-state-error-primary, #c0392b)', fontSize: 12 },
+              'data-files-workbench-nav-auto-error': '',
+            }, navInstallText('autoFailed'))
+            : null,
+          h('div', { style: style.navDialogActions },
+            installMode === true
+              ? h('button', {
+                type: 'button',
+                style: {
+                  ...style.navPrimaryButton,
+                  opacity: installing === true ? 0.6 : 1,
+                  cursor: installing === true ? 'default' : 'pointer',
+                },
+                disabled: installing === true,
+                'data-files-workbench-nav-auto': '',
+                onClick: () => { void navInstallAndEnable() },
+              }, installing === true
+                ? navInstallText('autoInstalling', { server: install.server })
+                  + (typeof install.startedAt === 'number'
+                    ? ' ' + Math.max(0, Math.round((Date.now() - install.startedAt) / 1000)) + 's'
+                    : '')
+                : navInstallText('autoButton'))
+              : h('button', {
+                type: 'button',
+                style: style.navPrimaryButton,
+                'data-files-workbench-nav-copy-prompt': '',
+                onClick: () => { void navCopyInstallPrompt() },
+              }, install.copied === true
+                ? navInstallText('copied')
+                : install.copyFailed === true
+                  ? navInstallText('failed')
+                  : navInstallText('copy')),
+            installMode === true
+              ? h('button', {
+                type: 'button',
+                style: style.navSecondaryButton,
+                'data-files-workbench-nav-copy-prompt': '',
+                onClick: () => { void navCopyInstallPrompt() },
+              }, install.copied === true
+                ? navInstallText('copied')
+                : install.copyFailed === true
+                  ? navInstallText('failed')
+                  : navInstallText('copy'))
+              : h('button', {
+                type: 'button',
+                style: style.navSecondaryButton,
+                onClick: navDismissInstall,
+              }, props.t('support.close')))))
+          const toastNode = toast === undefined ? null : h('div', {
+            style: {
+              ...style.navToast,
+              ...(toast.cancelable === true || toast.closable === true
+                ? { pointerEvents: 'auto', display: 'inline-flex', alignItems: 'center', gap: 10 }
+                : null),
+              ...(toast.closable === true ? { paddingRight: 26 } : null),
+            },
+            role: 'status',
+            'data-files-workbench-nav-toast': '',
+          }, toast.text,
+          toast.cancelable === true
+            ? h('button', {
+              type: 'button',
+              style: style.navToastCancel,
+              'data-files-workbench-nav-cancel': '',
+              onClick: event => { event.stopPropagation(); navCancelQuery() },
+            }, navMenuText('cancel'))
+            : null,
+          toast.closable === true
+            ? h('button', {
+              type: 'button',
+              style: style.navToastClose,
+              title: navMenuText('dismiss'),
+              'aria-label': navMenuText('dismiss'),
+              'data-files-workbench-nav-close': '',
+              onClick: event => { event.stopPropagation(); navDismissToast() },
+            }, '×')
+            : null)
+          if (pickerNode === null && toastNode === null && installNode === null) return null
+          return h(React.Fragment, null, pickerNode, installNode, toastNode)
+        }
+
+        /**
+         * Copy the previewed file's absolute path. It is registered before the
+         * host's "open in app" control (order 0), so in the native header it
+         * sits at the left edge of the action group on the right, immediately
+         * before the editor/open-with button. The button never depends on the
+         * pin: copying a path is useful in every preview.
+         *
+         * The label doubles as feedback — after a click it becomes "copied"
+         * (or "copy failed") for a moment, and the icon becomes a check on
+         * success. The click itself is the only side effect.
+         */
+        function CopyPathAction(props) {
+          const { absolutePath, t: translate } = props
+          const [status, setStatus] = React.useState('idle')
+          const state = useWorkbenchState()
+          const resetRef = React.useRef(null)
+          React.useEffect(() => () => {
+            if (resetRef.current !== null) clearTimeout(resetRef.current)
+          }, [])
+          if (state.features.copyPath === false) return null
+          if (typeof absolutePath !== 'string' || absolutePath === '') return null
+          const label = status === 'copied'
+            ? translate('preview.copiedPath')
+            : status === 'failed'
+              ? translate('preview.copyPathFailed')
+              : translate('preview.copyPath')
+          const copy = async () => {
+            /* The same clipboard path the navigation install brief uses: the
+             * async API first, a hidden textarea when the webview refuses it. */
+            const copied = await navWriteClipboard(absolutePath)
+            setStatus(copied === true ? 'copied' : 'failed')
+            if (resetRef.current !== null) clearTimeout(resetRef.current)
+            resetRef.current = setTimeout(() => {
+              resetRef.current = null
+              setStatus('idle')
+            }, 1600)
+          }
+          return h('span', {
+            style: style.actions,
+            'data-files-workbench-preview-actions': '',
+            'data-files-workbench-copy-state': status,
+          },
+          h(IconAction, {
+            title: label,
+            probe: 'data-files-workbench-copy-path',
+            onClick: copy,
+          }, status === 'copied' ? h(IconCheck, {}) : h(IconCopy, {})))
+        }
+
         /**
          * The action the plugin adds to the native file preview header while the
          * session is pinned: reveal the previewed file in the fixed tree. Without
@@ -2102,6 +4737,7 @@ window.__ModuleLoader__.load({
           const { sessionId, absolutePath, t: translate } = props
           const state = useWorkbenchState()
           const key = sessionKey(sessionId)
+          if (state.features.locate === false) return null
           if (state.pins[key] !== true) return null
           if (typeof absolutePath !== 'string' || absolutePath === '') return null
           return h('span', { style: style.actions, 'data-files-workbench-preview-actions': '' },
@@ -2459,7 +5095,8 @@ window.__ModuleLoader__.load({
           if (sidebar === undefined || typeof sidebar.openResource !== 'function') return
           const original = sidebar.openResource
           const hadOwn = Object.prototype.hasOwnProperty.call(sidebar, 'openResource')
-          const wrapped = function openResource(address, options) {
+          /* The plain-open reroute, run once the address is final. */
+          const openNow = function openNow(address, options) {
             try {
               if (typeof address === 'string'
                 && address.startsWith(FILE_PREFIX + 'session/')
@@ -2480,6 +5117,27 @@ window.__ModuleLoader__.load({
             }
             return original.call(sidebar, address, options)
           }
+          const wrapped = function openResource(address, options) {
+            /* The Host's file reader refuses a final symlink: resolve the address
+             * to its target before the preview tries to read it. A dangling link
+             * is explained instead of opening an unreadable preview. */
+            if (typeof address === 'string'
+              && address.startsWith(FILE_PREFIX + 'session/')
+              && plainSidebarOpen(options)
+              && getSnapshot().features?.symlinks !== false) {
+              void navResolveFileAddress(address).then(outcome => {
+                if (outcome.code === 'broken-symlink') {
+                  navShowToast(navSymlinkNotice(outcome.target))
+                  return
+                }
+                openNow(outcome.address, options)
+              }).catch(() => {
+                try { openNow(address, options) } catch (_error) { /* the host decides */ }
+              })
+              return undefined
+            }
+            return openNow(address, options)
+          }
           wrapped.__filesWorkbenchHostRoute = true
           sidebar.openResource = wrapped
           return () => {
@@ -2488,6 +5146,12 @@ window.__ModuleLoader__.load({
             else delete sidebar.openResource
           }
         }, 'files-workbench: host file opens')
+
+        // Code navigation: the preview stays the host's, but a modifier click
+        // asks the Host half where the symbol under the pointer is defined. The
+        // probe answers false in a profile without the LSP seam, and then this
+        // plugin installs no listener at all.
+        ctx.effect(() => installNavigationFeature(), 'files-workbench: code navigation')
 
         ctx.effect(() => installActionStyles(), 'files-workbench: header action styles')
 
@@ -2499,6 +5163,15 @@ window.__ModuleLoader__.load({
           FilesActions,
         )), 'files-workbench: files actions')
 
+        // Copy the previewed file's path from the header. The entry sorts before
+        // the host's open-in-app control (default order 0), so it is the leftmost
+        // control of the action group on the right, immediately before the
+        // editor/open-with button; unlike the reveal control it needs no pin.
+        ctx.effect(() => ctx.slots.inject('sidebar.right.tab.document.actions', () => ctx.slots.register(
+          { name: 'sidebar.right.tab.document.actions', id: 'dsh-files-workbench/copy-path', order: -5, locale: NS },
+          CopyPathAction,
+        )), 'files-workbench: copy path action')
+
         // The native preview header is a list slot owned by the document
         // preview; the plugin adds one reveal control there, and only lights it
         // while the session's tree is pinned.
@@ -2506,6 +5179,20 @@ window.__ModuleLoader__.load({
           { name: 'sidebar.right.tab.document.actions', id: 'dsh-files-workbench/locate', order: 10, locale: NS },
           PreviewActions,
         )), 'files-workbench: preview actions')
+
+        // Back/forward sit beside the reveal control: the same native header,
+        // one more list entry, disabled until the pane has a destination.
+        ctx.effect(() => ctx.slots.inject('sidebar.right.tab.document.actions', () => ctx.slots.register(
+          { name: 'sidebar.right.tab.document.actions', id: 'dsh-files-workbench/nav', order: 5, locale: NS },
+          NavHistoryActions,
+        )), 'files-workbench: navigation history actions')
+
+        // The definition picker and the status toast float in the shell like the
+        // support dialog; both render nothing until navigation needs them.
+        ctx.effect(() => ctx.slots.inject('shell.overlay', () => ctx.slots.register(
+          { name: 'shell.overlay', id: 'dsh-files-workbench/navigation', order: 35, locale: NS },
+          NavOverlay,
+        )), 'files-workbench: navigation overlay')
 
         ctx.effect(() => ctx.slots.inject('shell.overlay', () => ctx.slots.register(
           { name: 'shell.overlay', id: 'dsh-files-workbench/support', order: 40, locale: NS },

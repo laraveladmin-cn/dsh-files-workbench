@@ -148,6 +148,70 @@
         display: 'block', padding: '10px 12px', borderRadius: 8, border: '1px dashed ' + COLORS.border,
         color: COLORS.muted, fontSize: 12, textDecoration: 'none', maxWidth: 240,
       },
+      /* Code navigation: the definition picker and its transient status line. */
+      navBackdrop: { position: 'fixed', inset: 0, zIndex: 1280, background: 'transparent' },
+      navPicker: {
+        position: 'fixed', zIndex: 1290, minWidth: 300, maxWidth: 420, maxHeight: 320, overflowY: 'auto',
+        padding: 4, borderRadius: 10, background: COLORS.elevated, border: '1px solid ' + COLORS.border,
+        boxShadow: '0 12px 32px rgba(0, 0, 0, 0.18)',
+      },
+      navPickerRow: {
+        display: 'flex', alignItems: 'baseline', gap: 8, width: '100%', padding: '6px 8px',
+        border: 'none', borderRadius: 6, background: 'transparent', color: COLORS.text,
+        fontSize: 12, cursor: 'pointer', textAlign: 'left',
+      },
+      navPickerName: { flex: '0 0 auto', fontWeight: 600 },
+      navPickerPath: {
+        flex: '1 1 auto', minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis',
+        whiteSpace: 'nowrap', color: COLORS.faint, fontSize: 11,
+      },
+      navPickerLine: { flex: '0 0 auto', color: COLORS.muted, fontSize: 11 },
+      navToast: {
+        position: 'fixed', left: '50%', bottom: 40, transform: 'translateX(-50%)', zIndex: 1300,
+        padding: '8px 14px', borderRadius: 8, background: COLORS.elevated, border: '1px solid ' + COLORS.border,
+        color: COLORS.text, fontSize: 12, boxShadow: '0 8px 24px rgba(0, 0, 0, 0.18)', pointerEvents: 'none',
+      },
+      /* The close control sits in the card's top-right corner. */
+      navToastClose: {
+        position: 'absolute', top: 2, right: 2, border: 'none', background: 'transparent',
+        color: 'inherit', opacity: 0.7, fontSize: 14, lineHeight: 1, cursor: 'pointer',
+        padding: '2px 5px',
+      },
+      navToastCancel: {
+        padding: '2px 8px', border: '1px solid ' + COLORS.border, borderRadius: 6,
+        background: 'transparent', color: COLORS.accent, fontSize: 11, cursor: 'pointer',
+      },
+      /* The missing-language-service dialog: a copyable install brief for an AI
+       * assistant, opened from a failed modifier click. */
+      navDialogOverlay: {
+        position: 'fixed', inset: 0, zIndex: 1400, display: 'flex',
+        alignItems: 'center', justifyContent: 'center', padding: 24,
+        background: COLORS.mask, pointerEvents: 'auto',
+      },
+      navInstallDialog: {
+        display: 'flex', flexDirection: 'column', gap: 12,
+        width: 'min(560px, calc(100vw - 48px))', maxHeight: 'calc(100vh - 96px)',
+        overflow: 'auto', padding: '16px 20px 18px', borderRadius: 12,
+        background: COLORS.elevated, border: '1px solid ' + COLORS.border,
+        boxShadow: '0 18px 50px rgba(0, 0, 0, 0.28)', color: COLORS.text,
+        fontSize: 13, lineHeight: 1.55,
+      },
+      navPrompt: {
+        margin: 0, padding: '10px 12px', maxHeight: 260, overflow: 'auto',
+        whiteSpace: 'pre-wrap', wordBreak: 'break-word', userSelect: 'text', cursor: 'text',
+        background: 'var(--dsw-alias-bg-layer-1, rgba(127,127,127,0.06))',
+        border: '1px solid ' + COLORS.border, borderRadius: 8,
+        color: COLORS.text, fontSize: 11.5, lineHeight: 1.5,
+      },
+      navDialogActions: { display: 'flex', justifyContent: 'flex-end', gap: 8 },
+      navPrimaryButton: {
+        padding: '6px 14px', border: 'none', borderRadius: 8, background: COLORS.accent,
+        color: '#ffffff', fontSize: 12, cursor: 'pointer',
+      },
+      navSecondaryButton: {
+        padding: '6px 14px', border: '1px solid ' + COLORS.border, borderRadius: 8,
+        background: 'transparent', color: COLORS.muted, fontSize: 12, cursor: 'pointer',
+      },
     }
 
     /* The host draws its own controls from module CSS we cannot import, so the
@@ -160,6 +224,8 @@
             '[data-files-workbench-menu] button:focus-visible { outline: 2px solid var(--dsw-alias-state-business-primary, #4d6bfe); outline-offset: -2px; }',
             '[data-files-workbench-preview-actions] button:hover { background: var(--dsw-alias-interactive-bg-hover, rgba(127,127,127,0.12)); }',
             '[data-files-workbench-preview-actions] button:focus-visible { outline: 2px solid var(--dsw-alias-state-business-primary, #4d6bfe); outline-offset: -2px; }',
+            '[data-files-workbench-nav] button:not(:disabled):hover { background: var(--dsw-alias-interactive-bg-hover, rgba(127,127,127,0.12)); }',
+            '[data-files-workbench-nav] button:focus-visible { outline: 2px solid var(--dsw-alias-state-business-primary, #4d6bfe); outline-offset: -2px; }',
             '[data-files-page] li[data-files-workbench-located] > div { background: var(--dsw-alias-interactive-bg-active, rgba(77,107,254,0.12)); border-radius: var(--dsw-radius-md, 6px); }',
             '[data-files-page] li[data-files-workbench-located] button { color: var(--dsw-alias-label-primary, #1f2328); }',
           ].join('\n')

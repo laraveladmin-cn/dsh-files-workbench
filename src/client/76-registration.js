@@ -176,7 +176,8 @@
           if (sidebar === undefined || typeof sidebar.openResource !== 'function') return
           const original = sidebar.openResource
           const hadOwn = Object.prototype.hasOwnProperty.call(sidebar, 'openResource')
-          const wrapped = function openResource(address, options) {
+          /* The plain-open reroute, run once the address is final. */
+          const openNow = function openNow(address, options) {
             try {
               if (typeof address === 'string'
                 && address.startsWith(FILE_PREFIX + 'session/')
@@ -197,6 +198,27 @@
             }
             return original.call(sidebar, address, options)
           }
+          const wrapped = function openResource(address, options) {
+            /* The Host's file reader refuses a final symlink: resolve the address
+             * to its target before the preview tries to read it. A dangling link
+             * is explained instead of opening an unreadable preview. */
+            if (typeof address === 'string'
+              && address.startsWith(FILE_PREFIX + 'session/')
+              && plainSidebarOpen(options)
+              && getSnapshot().features?.symlinks !== false) {
+              void navResolveFileAddress(address).then(outcome => {
+                if (outcome.code === 'broken-symlink') {
+                  navShowToast(navSymlinkNotice(outcome.target))
+                  return
+                }
+                openNow(outcome.address, options)
+              }).catch(() => {
+                try { openNow(address, options) } catch (_error) { /* the host decides */ }
+              })
+              return undefined
+            }
+            return openNow(address, options)
+          }
           wrapped.__filesWorkbenchHostRoute = true
           sidebar.openResource = wrapped
           return () => {
@@ -205,6 +227,12 @@
             else delete sidebar.openResource
           }
         }, 'files-workbench: host file opens')
+
+        // Code navigation: the preview stays the host's, but a modifier click
+        // asks the Host half where the symbol under the pointer is defined. The
+        // probe answers false in a profile without the LSP seam, and then this
+        // plugin installs no listener at all.
+        ctx.effect(() => installNavigationFeature(), 'files-workbench: code navigation')
 
         ctx.effect(() => installActionStyles(), 'files-workbench: header action styles')
 
@@ -216,6 +244,15 @@
           FilesActions,
         )), 'files-workbench: files actions')
 
+        // Copy the previewed file's path from the header. The entry sorts before
+        // the host's open-in-app control (default order 0), so it is the leftmost
+        // control of the action group on the right, immediately before the
+        // editor/open-with button; unlike the reveal control it needs no pin.
+        ctx.effect(() => ctx.slots.inject('sidebar.right.tab.document.actions', () => ctx.slots.register(
+          { name: 'sidebar.right.tab.document.actions', id: 'dsh-files-workbench/copy-path', order: -5, locale: NS },
+          CopyPathAction,
+        )), 'files-workbench: copy path action')
+
         // The native preview header is a list slot owned by the document
         // preview; the plugin adds one reveal control there, and only lights it
         // while the session's tree is pinned.
@@ -223,6 +260,20 @@
           { name: 'sidebar.right.tab.document.actions', id: 'dsh-files-workbench/locate', order: 10, locale: NS },
           PreviewActions,
         )), 'files-workbench: preview actions')
+
+        // Back/forward sit beside the reveal control: the same native header,
+        // one more list entry, disabled until the pane has a destination.
+        ctx.effect(() => ctx.slots.inject('sidebar.right.tab.document.actions', () => ctx.slots.register(
+          { name: 'sidebar.right.tab.document.actions', id: 'dsh-files-workbench/nav', order: 5, locale: NS },
+          NavHistoryActions,
+        )), 'files-workbench: navigation history actions')
+
+        // The definition picker and the status toast float in the shell like the
+        // support dialog; both render nothing until navigation needs them.
+        ctx.effect(() => ctx.slots.inject('shell.overlay', () => ctx.slots.register(
+          { name: 'shell.overlay', id: 'dsh-files-workbench/navigation', order: 35, locale: NS },
+          NavOverlay,
+        )), 'files-workbench: navigation overlay')
 
         ctx.effect(() => ctx.slots.inject('shell.overlay', () => ctx.slots.register(
           { name: 'shell.overlay', id: 'dsh-files-workbench/support', order: 40, locale: NS },

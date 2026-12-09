@@ -26,12 +26,23 @@
     "support.details": "Chi tiết plugin",
     "support.openOriginal": "Mở ảnh gốc",
     "preview.locate": "Hiển thị trong cây tệp",
+    "preview.copyPath": "Sao chép đường dẫn",
+    "preview.copiedPath": "Đã sao chép đường dẫn",
+    "preview.copyPathFailed": "Sao chép đường dẫn thất bại",
     "menu.open": "Tùy chọn cây",
     "menu.pin": "Ghim",
     "menu.pinned": "Đã ghim",
     "menu.unpinned": "Chưa ghim",
     "menu.modeTabs": "Tab mới cho mỗi tệp",
     "menu.modeReplace": "Xem trước tại chỗ (thay thế trong tab này)",
-    "menu.showHidden": "Hiển thị tệp và thư mục ẩn"
+    "menu.showHidden": "Hiển thị tệp và thư mục ẩn",
+    "nav.back": "Quay lại",
+    "nav.forward": "Tiếp theo",
+    "nav.noDefinition": "Không tìm thấy định nghĩa",
+    "nav.unavailable": "Dịch vụ ngôn ngữ không khả dụng",
+    "nav.failed": "Điều hướng thất bại",
+    "nav.definitions": "Chọn định nghĩa",
+    "nav.noProvider": "Chưa cấu hình dịch vụ ngôn ngữ cho loại tệp này ({ext})",
+    "nav.noWorkspace": "Không tìm thấy workspace của phiên này"
   }
 }

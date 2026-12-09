@@ -24,6 +24,12 @@
       }))
     }
 
+    /* The native copy glyph, reused from the host sprite so the header control
+     * matches the copy affordances in the host's own menus. */
+    function IconCopy({ size = 16 }) {
+      return h(IconSprite, { id: 'dsw-icon-copy-outline-regular', size })
+    }
+
     /* The reveal glyph: a crosshair ring, so the action reads as "locate this
      * file here" rather than "open" or "scroll". The host sprite has no such
      * symbol, so it is drawn like the heart: currentColor stroke, 16px box. */
@@ -78,4 +84,36 @@
       h('path', { d: 'M6 3.8A6.9 6.9 0 0 1 8 3.5C11.4 3.5 14.3 8 14.3 8a12.4 12.4 0 0 1-2.4 2.8M2 2l12 12' }),
       h('path', { d: 'M3.6 4.8A12.1 12.1 0 0 0 1.7 8S4.6 12.5 8 12.5c.8 0 1.5-.2 2.2-.6' }),
       h('path', { d: 'M6.6 6.6a2 2 0 0 0 2.8 2.8' }))
+    }
+
+    /* Code navigation: plain chevrons for back and forward, drawn like the
+     * other hand-drawn controls (16px, currentColor stroke). */
+    function IconArrowLeft({ size = 16 }) {
+      return h('svg', {
+        width: size, height: size, viewBox: '0 0 16 16', fill: 'none', stroke: 'currentColor',
+        strokeWidth: 1.6, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': 'true',
+      }, h('path', { d: 'M12.8 8H3.4M7.2 3.8 3 8l4.2 4.2' }))
+    }
+
+    /* A chain glyph for the menu's symlink-following toggle. */
+    function IconLink({ size = 16 }) {
+      return h('svg', {
+        width: size, height: size, viewBox: '0 0 16 16', fill: 'none', stroke: 'currentColor',
+        strokeWidth: 1.5, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': 'true',
+      }, h('path', { d: 'M6.6 9.4 5.2 10.8a2.2 2.2 0 0 1-3.1-3.1l1.4-1.4M9.4 6.6l1.4-1.4a2.2 2.2 0 1 1 3.1 3.1l-1.4 1.4M5.6 10.4l4.8-4.8' }))
+    }
+
+    /* A code glyph for the menu's click-to-jump toggle: angle brackets. */
+    function IconCode({ size = 16 }) {
+      return h('svg', {
+        width: size, height: size, viewBox: '0 0 16 16', fill: 'none', stroke: 'currentColor',
+        strokeWidth: 1.5, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': 'true',
+      }, h('path', { d: 'm5.4 5.2-3 2.8 3 2.8M10.6 5.2l3 2.8-3 2.8' }))
+    }
+
+    function IconArrowRight({ size = 16 }) {
+      return h('svg', {
+        width: size, height: size, viewBox: '0 0 16 16', fill: 'none', stroke: 'currentColor',
+        strokeWidth: 1.6, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': 'true',
+      }, h('path', { d: 'M3.2 8h9.4M8.8 3.8 13 8l-4.2 4.2' }))
     }

@@ -74,6 +74,27 @@ test('the support dialog shows the version and both repositories, and enlarges Q
   assert.ok(!/h\('a', \{\s*href, target: '_blank'[\s\S]{0,120}style\.qrLink/.test(client), 'QR codes must not link away')
 })
 
+test('the preview header copies the file path at the left of the editor/open-with control', () => {
+  // Registered before the host's open-in-app control (default order 0), so it
+  // is the leftmost control of the action group at the right of the header.
+  assert.match(client, /id: 'dsh-files-workbench\/copy-path', order: -5/)
+  assert.match(client, /function CopyPathAction\(props\)/)
+  assert.match(client, /typeof absolutePath !== 'string' \|\| absolutePath === ''/)
+  // The absolute path goes through the same clipboard fallback as the install
+  // brief, and the label reports the outcome before returning to the action.
+  assert.match(client, /navWriteClipboard\(absolutePath\)/)
+  assert.match(client, /translate\('preview\.copyPath'\)/)
+  assert.match(client, /translate\('preview\.copiedPath'\)/)
+  assert.match(client, /translate\('preview\.copyPathFailed'\)/)
+  assert.match(client, /data-files-workbench-copy-path/)
+  assert.match(client, /data-files-workbench-copy-state/)
+  // The host's own copy glyph, so the control matches the native menus.
+  assert.match(client, /dsw-icon-copy-outline-regular/)
+  // Copying is independent from the pin: only the reveal control hides.
+  const copyBlock = client.slice(client.indexOf('function CopyPathAction'), client.indexOf('function PreviewActions'))
+  assert.ok(!copyBlock.includes('state.pins'), 'copy path must not depend on the pin')
+})
+
 test('the preview header gains a reveal control, but only while the tree is pinned', () => {
   assert.ok(client.includes("ctx.slots.inject('sidebar.right.tab.document.actions'"), 'document actions slot is not used')
   assert.match(client, /id: 'dsh-files-workbench\/locate'/)
@@ -111,7 +132,7 @@ test('preview mode defaults to tabs, remembers replace per session, and a modifi
   assert.match(client, /opened:/)
   // ⌘/Ctrl click keeps the in-place mode but opens a new tab.
   assert.match(client, /const forceTabs = event\.metaKey \|\| event\.ctrlKey/)
-  assert.match(client, /openInPreviewPane\(key, fileAddressOf\(sessionId, root, path\), \{ forceTabs \}\)/)
+  assert.match(client, /openInPreviewPane\(key, outcome\.address, \{ forceTabs \}\)/)
 })
 
 test('the pin row states the current status in words, not only as an action', () => {
@@ -214,4 +235,75 @@ test('plain host file opens go straight into the pinned preview pane', () => {
   // Navigation params (e.g. the line a chat link points at) survive the claim.
   assert.match(client, /\{ paneId, revealIfOpened: false, \.\.\.paramsOf\(options\) \}/)
   assert.match(client, /revealIfOpened: true, params: options\.params/)
+})
+
+test('code navigation uses the Host bridge and never takes over the preview', () => {
+  // The browser half reaches the LSP seam only through the plugin's Host routes.
+  assert.ok(client.includes("const NAV_ROUTE = '/files-workbench/lsp'"), 'query route is missing')
+  assert.ok(client.includes("const NAV_STATUS_ROUTE = '/files-workbench/lsp/status'"), 'status route is missing')
+  assert.match(client, /function installNavigation\(\)/)
+  // A jump is the host's own open: cross-file replaces the clicked tab, same-file
+  // only delivers the line, and the modifier-click keeps the preview type.
+  assert.match(client, /replaceTab: hit\.tabId/)
+  // The jump respects the menu's preview mode: new tab in "tabs" mode, the
+  // current tab in "replace" mode, and Shift always forces a new tab.
+  assert.match(client, /previewModeOf\(sessionKey\(hit\.sessionId\)\) === 'tabs'/)
+  assert.ok(!/documentPreviews\.register/.test(client), 'the plugin must not claim a preview renderer')
+  // The only node the plugin draws over the preview is its own underline.
+  assert.ok(client.includes('data-files-workbench-underline'), 'hover underline is missing')
+  assert.ok(client.includes('data-files-workbench-nav-back'), 'history back control is missing')
+  assert.ok(client.includes('data-files-workbench-nav-toast'), 'feedback toast is missing')
+  // The host's code body and line anchors are read, never rewritten.
+  assert.ok(client.includes("pre .line") || client.includes("querySelectorAll('.line')"))
+  assert.ok(client.includes('[data-textpreview-line'))
+  assert.ok(!client.includes('appendChild(row'), 'the plugin must not wrap host preview rows')
+  // A missing server for the file type opens a copyable install brief instead of
+  // a dead-end toast.
+  assert.ok(client.includes('data-files-workbench-nav-install'), 'install dialog markup is missing')
+  assert.ok(client.includes('data-files-workbench-nav-copy-prompt'), 'copy button is missing')
+  assert.ok(client.includes('NAV_INSTALL_STRINGS'), 'install brief translations are missing')
+  assert.ok(client.includes('navInstallText'), 'install dialog text helper is missing')
+  assert.ok(client.includes('navigator.clipboard'), 'clipboard copy is missing')
+  assert.ok(client.includes('navInstallDismissed'), 'install dialog must not nag after dismissal')
+  // A missing server is provisioned by the plugin itself: detect, register on
+  // the live seam, persist for the next launch, and offer one-click install.
+  assert.ok(client.includes("const NAV_SETUP_ROUTE = '/files-workbench/lsp/setup'"))
+  assert.ok(client.includes('navRequestSetup'))
+  assert.ok(client.includes('navInstallAndEnable'))
+  assert.ok(client.includes('data-files-workbench-nav-auto'))
+  // The menu carries feature switches so a reader can turn a control off when
+  // the host or another plugin provides the same capability.
+  assert.ok(client.includes('data-files-workbench-toggle-copy-path'))
+  assert.ok(client.includes('data-files-workbench-toggle-locate'))
+  assert.ok(client.includes('data-files-workbench-toggle-navigation'))
+  assert.ok(client.includes("const FEATURE_NAMES = ['copyPath', 'locate', 'navigation', 'symlinks']"))
+  assert.match(client, /DEFAULT_FEATURES = \{ copyPath: true, locate: true, navigation: true, symlinks: true \}/)
+  assert.ok(client.includes('function installNavigationFeature()'))
+  assert.match(client, /state\.features\.copyPath === false/)
+  assert.match(client, /state\.features\.locate === false/)
+  // Symlinked files: resolve the link on the Host before the native preview
+  // reads it, and let the menu switch turn that behavior off.
+  assert.ok(client.includes('data-files-workbench-toggle-symlinks'))
+  assert.ok(client.includes("const NAV_RESOLVE_ROUTE = '/files-workbench/resolve'"))
+  assert.ok(client.includes('navResolveFileAddress'))
+  assert.ok(client.includes('navSymlinkNotice'))
+  // A hung language server must show elapsed time, offer Cancel, and explain
+  // the Vue/Volar bridge limitation instead of waiting silently.
+  assert.ok(client.includes('data-files-workbench-nav-cancel'))
+  assert.ok(client.includes('navCancelQuery'))
+  assert.ok(client.includes('NAV_VUE_TIMEOUT'))
+  assert.ok(client.includes("navMenuText('vueUnsupported')"))
+  assert.ok(client.includes("navMenuText('waiting')"))
+  // A long notice must be dismissible and must not outlive a sticky progress
+  // toast (the Vue notice previously stayed on screen forever).
+  assert.ok(client.includes('data-files-workbench-nav-close'))
+  assert.ok(client.includes('navDismissToast'))
+  assert.ok(client.includes('needs-manual-install'))
+  assert.ok(client.includes('manualCommand'))
+  assert.ok(client.includes('runManual'))
+  assert.ok(client.includes('NAV_HOST_REVISION'))
+  assert.ok(client.includes('hostRevision'))
+  assert.ok(client.includes('navVueChecked'))
+  assert.match(client, /navRequestSetup\(extension, false\)/)
+  assert.ok(client.includes("navShowToast(navMenuText('vueUnsupported'), false, false, 15000, true)"))
 })

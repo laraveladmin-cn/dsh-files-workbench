@@ -1,5 +1,106 @@
 # 变更记录 · Changelog
 
+## 0.11.0 — 2026-12-09
+
+### 新增：预览路径栏一键复制路径
+
+- **功能**：DSH 原生文件预览的路径栏最右侧动作区新增一个「复制路径」图标，位置在宿主「用编辑器打开」按钮（open-in-app）的左边、整个动作组的最左端。单击直接把当前预览文件的**绝对路径**写入剪贴板，完整路径不再需要手动选中或从文件管理器里找。图标在任意预览里都显示，不依赖文件树固定；切换文件、刷新后仍在。
+- **反馈**：复制走宿主同款剪贴板实现（优先 `navigator.clipboard.writeText`，不可用时回退到隐藏 textarea + `execCommand`）。成功后按钮变成对勾并显示「已复制路径」，约 1.6 秒后恢复；失败显示「复制路径失败」，不弹窗、不改变预览内容。连续点击以最后一次为准。
+- **实现**：`src/client/40-icons.js` 复用宿主精灵 `dsw-icon-copy-outline-regular`；`src/client/72-preview-actions.js` 新增 `CopyPathAction`；`src/client/76-registration.js` 以 `order: -5` 注册到 `sidebar.right.tab.document.actions`（宿主 open-in-app 默认 order 0 在其右侧）。只读槽位 owner prop `absolutePath`，不读文件内容、不拼资源地址、不修改宿主节点。
+- **国际化**：19 语言新增 `preview.copyPath` / `preview.copiedPath` / `preview.copyPathFailed`（共 36 键）。
+- **验证**：`npm test` **74/74**（新增复制路径契约）；`npm run check` 全链通过。隔离宿主（`DSH_HOME=/tmp/dsh-home-test`，profile `testfw`，端口 63888）+ headless Chrome CDP：动作区顺序为「复制路径 → 用 Xcode 打开 → 更多打开方式 → 后退 → 前进 → 在文件树中定位」；点击后剪贴板探针收到 `/Users/zhangshiping/code/test/clean_system_logs.sh`，按钮显示「已复制路径」+ 对勾，1.8 秒后恢复；无插件相关 console error / exception。
+- **文档**：新增 [docs/需求-02-预览路径复制.md](docs/需求-02-预览路径复制.md)（DOC-05）、`docs/实现记录.md` §26 / M25，`docs/README.md`、`AGENTS.md` 同步。
+
+
+### 新增：菜单里的功能开关（避免与宿主或其它插件冲突）
+
+- **入口**：「工作区树」图标菜单在「显示隐藏文件/目录」与「关于与支持」之间新增一组开关，默认全部开启，勾选即启用：
+  - **复制路径按钮**：预览头部右侧的「复制路径」图标（0.11.0 新功能）；
+  - **定位图标**：固定态预览头部的「在文件树中定位」瞄准器（0.7.0）；
+  - **代码点击跳转**：预览里 ⌘/Ctrl+点击代码符号跳到定义（0.10.0，含悬停下划线、历史、多定义、自动配置语言服务）。
+- **目的**：当 DSH 后续原生提供同类能力，或其它插件提供同名按钮/跳转时，用户可以直接在本菜单关掉插件对应实现，避免两个实现同时响应或按钮重复；关掉后插件不再安装对应监听、不再渲染对应按钮，刷新/重启后保持。
+- **存储**：开关是**全局偏好**（不分会话），写入现有 `localStorage` 状态键的 `features` 字段（`{ copyPath, locate, navigation }`，默认 `true`）；旧状态没有该字段时按全开处理，互不影响。
+- **实现**：`25-store.js` 增加 `FEATURE_NAMES`/默认值/读取/`featureOf`/`setFeature`；`70-files-actions.js` 菜单新增三行 `menuitemcheckbox`（`data-files-workbench-toggle-*`）并更新菜单高度估算；`72-preview-actions.js` 两个头部动作按开关隐藏；`69-nav-io.js` 新增 `installNavigationFeature()` 订阅开关，关闭时移除监听、下划线、选择器与常驻提示，重新打开时重新探测/挂载；`12-nav-strings.js` 附 19 语言菜单文案（放在通用词典外币，避免 `10-i18n.js` 超出 800 行预算）。
+- **验证**：`npm test` **76/76**、`npm run check` 全链通过；新增开关契约测试（三行探针、默认值、导航开关订阅、两个头部动作的隐藏判断）与 19 语言菜单文案契约。
+
+
+### 新增：软链接文件跟随目标预览
+
+- **问题**：DSH 原生文件预览的 `file` 资源会拒绝"最终路径是符号链接"的文件，所以工作区里的软链接（例如 `hyperf-admin/docker-compose.yml -> .docker/docker-compose-local.yml`、`server/.env -> ../.env`）点开无法预览。
+- **修复**：Host half 新增只读 `POST /files-workbench/resolve`（`lstat`/`readlink`/`realpath`），客户端在打开前把软链接解析成真实目标路径，再交给原生预览读取；固定态的树点击拦截与宿主入口的纯文件打开（对话链接等）都走这条链路。只解析路径，不读文件内容、不改宿主权限；目标在工作区外时仍可预览。
+- **悬空链接**：解析失败时不打开空预览，提示「软链接目标不存在：{target}」（19 语言）。
+- **菜单开关**：功能开关组新增「打开软链接目标」（默认开，全局保存）；关闭后恢复宿主原行为。
+- **取舍**：预览标签标题与「复制路径」会显示/复制解析后的目标路径（真实文件），而不是软链接路径。
+- **验证**：`npm test` **82/82**（新增 `test/paths.test.mjs`：普通文件、有效软链接、悬空链接、非法/不存在路径、路由方法）；`npm run check` 全链通过；对 `hyperf-admin/docker-compose.yml` 实测解析到 `.../.docker/docker-compose-local.yml`。
+
+
+### 优化：定义跳转遵循预览模式（新标签 / 原位替换）
+
+- **变化**：之前 ⌘/Ctrl+点击跳转**总是原位让位**（跨文件替换当前标签）。现在按菜单里的预览方式决定：**新标签预览**模式下跨文件跳转在预览栏新开一个标签；**原位预览**模式下替换当前标签；`⇧`+点击始终强制新标签；同文件跳转只滚动定位、不换标签。
+- **实现**：`src/client/69-nav-io.js` 的 `navCommit()` 读取 `previewModeOf(sessionKey(...))` 决定 `openResource` 方式（`paneId` 新标签 vs `replaceTab`），开新标签前仍写 `routedAt` 防原生预览路由重复搬运；历史回退/前进维持"替换当前标签"不变。
+- **验证**：`npm test` 增加"跳转遵循预览模式"的契约断言；`npm run check` 全链通过（客户端改动，刷新页面即可生效）。
+
+
+### 体验：查询等待可取消 + 明确 Vue 限制
+
+- **等待可见**：定义查询超过约 1 秒后，提示会变成常驻状态并**每秒刷新已等待秒数**（「正在查询定义…已等待 Ns」），旁边有「取消」按钮；取消立即中止请求并提示「已取消查询」，不再让人对着不动的提示猜是不是 bug。
+- **超时有解释**：等待超过上限后显示「查询超时（Ns）：语言服务器未响应」，而不是笼统的「跳转失败」；所有失败分支都会先清掉等待提示。
+- **Vue 支持：固定 Volar 1.8.27**：Volar 3.x 的独立 `vue-language-server` 把 TypeScript 工作通过 `tsserver/request` 委托给编辑器客户端（VS Code 扩展负责起 tsserver 并回 `tsserver/response`），DSH 的通用通道无法完成定义查询（实测 `projectInfo` 桥接可通、定义仍为空）。插件改为自动检测并切换兼容版本 `@vue/language-server@1.8.27`（Volar 1.x 在进程内跑 TypeScript，标准 stdio 即可返回定义）：点击 `.vue` 时若检测到 3.x 或未安装，弹出安装对话框（包名带版本），一键安装后提示完全重启 DSH；重启后 `.vue` 定义跳转可用。
+- **提示卡片细节**：Vue/超时等长提示带 × 关闭图标（卡片右上角）、12 秒后自动消失；此前误用常驻提示会一直挂在界面上。
+- **模板组件跳转**：Volar 1.x 对 `<script setup>` 里的脚本符号返回定义，但对 `<template>` 里的组件标签返回空。Host 半新增回退：用**项目自己的官方 `vue/compiler-sfc` 解析模板**找到光标下的标签与对应 `import`，再让语言服务解析该 import 的定义。实测用户文件 `client/web/src/pages/admin/admins/edit.vue`：模板 `<AdminDetail>` → `detail.vue`、`<CrudForm>` → `CrudForm.vue`、`<CrudFormGroupCard>` → `CrudFormGroupCard.vue`，脚本 import 也正常。
+- **冷启动与无配置 JS 的点击跳转加固**：profile 的 TypeScript 服务在**每个新工作区根的第一次查询**会返回"本文件 import 行"的冷启动答案（实测第二次才正确）；此前重试只做一次且用字符串比较 URI，macOS 的 `/tmp`↔`/private/tmp` 会让重试失效。现在按 `realpath` 比较、空答案/冷答案最多做 3 轮退避重试；若仍无解（例如没有 tsconfig/jsconfig 的普通 `.js`，TypeScript 会一直返回 import 绑定），用**相对导入回退**：读取点击处的标识符与 `import … from './x'`，按 TS/Vue 的扩展名与 `index.*` 规则解析到真实文件并返回，不猜测 `@/` 别名。
+- **实测**：用 Volar 1.8.27 走插件自身 provider + 真实 Host 路由，`App.vue` 的 `greet` → `lib.ts:1`（734ms）；模板组件回退见上；无 jsconfig 的 JS fixture 与首次冷启动 TS fixture 均返回正确目标；`npm test` **94/94**。
+- **旧 Host 检测**：Host 状态路由新增 `hostRevision`；客户端检测到运行中的 Host 半是旧版本时，会弹出「跳转功能已更新：请完全退出并重开 DSH」提示（一次），避免把"没重启"误判成跳转仍失败。
+- **React / JSX 验证**：`.tsx`、`.jsx` 由 TypeScript 语言服务处理；实测 `App.tsx`/`App.jsx` 里 `<Button />` 与 `import { Button }` 均跳到 `Button.tsx`/`Button.jsx`；`npm run verify:languages` 覆盖到 **6 个用例 PASS**（Python/TS/JS/PHP/React TSX/React JSX）。
+- **HTML 里的 class/id 跳 CSS**：Vue SFC 内 `class="x"` → `<style>` 的 `.x` 由 Volar 直接支持（已实测）；独立 `.html` 新增回退：点击 `class`/`id` 里的 token，按文档的 `<link rel="stylesheet">` 与内联 `<style>` 查找对应选择器并跳转（支持多 class、连字符 class、id），不需要语言服务器。支持预处理器：`.scss`/`.less`（花括号语法、嵌套选择器）、缩进式 `.sass` 与 Stylus `.styl` 选择器行；会递归跟随 `@use`/`@forward`/`@import` 到 partial（深度 4，如 `_buttons.scss`）；Vue SFC `<style lang="scss|less|sass">` 的 class 跳转由 Volar 原生支持（已逐项实测）。限制：只覆盖该文档引用的样式表（不做全工作区 CSS 索引）；HTML 若链接的是编译后的 `.css`，会跳到编译文件而非 SCSS/LESS 源码；动态 `:class`、CSS Modules、Tailwind 工具类等没有本地选择器时显示"未找到定义"。
+- **HTML 里的文件引用也能跳**：点击 `<link href="...">` / `<script src="...">` / `<a href="...">` 里的文件路径，直接打开目标文件（相对路径；`#fragment`/`?query` 自动剥离；http(s)/`data:`/图片等非代码引用不响应）；在 `.css/.scss/.sass/.less/.styl` 预览里点击 `@use`/`@forward`/`@import` 的模块路径，打开被引用的文件（partial `_x.scss` 与 `index` 规则同 class 跳转）。Host 半 `host/html-css.js` 新增 `findHtmlFileReference`/`findStyleImportTarget`/`isStyleFile`，`host/lsp-route.js` 的 HTML 分支先 class/id 再文件引用、并新增样式文件分支（无需语言服务器、不弹安装框），`hostRevision` 升到 4。验证：真实 Host 路由 6 项 PASS（`advanced.html` 的 `href="advanced.scss"` → `advanced.scss`、`class="hero"` → `advanced.scss:3`、`class="btn"` → `_buttons.scss`、`class="card"` → `styles.css:7`、`advanced.scss` 的 `@use "partials/buttons"` → `_buttons.scss`、`styles.css` href → `styles.css`）；`npm test` **126/126**。
+- **一键工具链自动引导（Go / Rust / C#）**：系统语言服务器的安装按钮现在会先补齐工具链，而不是只执行命令：
+  - Go：从 go.dev 官方索引取 `go1.23.6`（按平台）下载并校验 SHA-256，解压到 `~/.dsh/toolchains/go`，安装 `gopls@v0.18.1`；
+  - Rust：下载官方 rustup-init（校验 SHA-256），以 `CARGO_HOME/RUSTUP_HOME` 装到 `~/.dsh/toolchains`，再 `rustup component add rust-analyzer`；
+  - C#：用微软官方 `dotnet-install.sh` 把 .NET 8 装到 `~/.dsh/toolchains/dotnet`，再 `dotnet tool install csharp-ls`。
+  全部写入 `~/.dsh/toolchains/bin/*-dsh` 包装脚本（固定 PATH/GOPATH/CARGO_HOME/DOTNET_ROOT），注册 provider 并持久化到 profile；**不需要 sudo、不改系统、不改仓库**。客户端安装等待上限提到 15 分钟。
+  - 不支持自动工具链的情况（Ruby 需 Ruby>=3.0、Windows 平台、网络/权限失败）仍回退到带命令的复制指引。
+- **旧 Host 检测跟进**：Host 半的跳转/安装行为有变，`hostRevision` 由 2 升到 3；页面刷新后如果 DSH 核心仍是旧进程（Host 半只在启动时加载），第一次点击跳转会提示「跳转功能已更新：请完全退出并重开 DSH」，不会静默地把新按钮当无效。
+- **工具链引导的真实端到端验证与四处修复（2026-12-10）**：
+  - Rust：真实联网安装耗时 **6.05 分钟**（Rust 1.100.1 stable + rust-analyzer 组件）。修复：rustup 按 `argv[0]` 分派，安装器下载物必须以 **`rustup-init`** 命名，此前用临时文件名会报 `unknown proxy name`；额外安装 `rust-src` 组件，否则 rust-analyzer 报 "can't load standard library"，`std` 定义不可用。装好后首次点击 `.rs` **1.8s** 跳到 `greeter.rs:19`。
+  - C#：真实联网安装耗时 **23s**（.NET 8 SDK 210MB + csharp-ls）。修复：① NuGet 上最新 csharp-ls（0.29）的目标框架是 `tools/net11.0`，用 .NET 8 SDK 安装会报误导性的「找不到 DotnetToolSettings.xml」，改为固定 **`csharp-ls@0.14.0`** + .NET 8 SDK；② dotnet CLI 的 first-run 状态和 NuGet 缓存默认写 `~/.dotnet`/`~/.nuget`，改为 `DOTNET_CLI_HOME`/`NUGET_PACKAGES` 指向 `~/.dsh/toolchains/{dotnet-cli-home,nuget-packages}`，不弄脏用户目录。装好后 `Program.cs` 的 `Greeter` → `Greeter.cs:8`（2.1s）。
+  - 冷启动重试：provider 的首次定义查询遇到 `-32801 content modified`（rust-analyzer 工作区尚未加载完）或空结果时，在首次成功前最多重试 6 次（250ms 递增退避）；此前第一次点 `.rs` 会直接显示「未找到定义」。
+  - 安装对话框在「正在安装」期间显示已等待秒数（每秒刷新），工具链下载要几分钟时不会看起来像卡死；× 按钮随时可关，安装继续在 Host 后台完成。
+  - 测试工程：新增 `rust-nav-demo`、`csharp-nav-demo` 并更新 `go-nav-demo` 的一键安装说明，装完可立即点符号验证。`npm test` **122/122**（新增 Rust basename/rust-src、C# 版本固定与 CLI home、provider 冷启动重试与真实错误不重试共 4 组回归）。
+- **系统语言服务器支持"一键执行安装命令"**：安装对话框对 gopls/rust-analyzer/csharp-ls/ruby-lsp 增加了主按钮（原为只可复制）：点击后由 Host 以**无 shell 的精确 argv** 执行 `server-catalog.manualInstall.command`，捕获输出；成功后重新探测并注册 provider，失败则保留可复制指引与输出。**后续（见上一条）主按钮改为先自动补齐工具链**（Go/Rust/.NET 装进 `~/.dsh/toolchains`，仍不 sudo、不改系统）：工具链完整后直接执行安装命令；Ruby（需 Ruby>=3.0）、Windows、下载/校验失败时才回退到带命令的复制指引，这是有意的权限边界。
+- **安装目录自动发现**：一键安装把 gopls 等装到 `~/go/bin`、`~/.cargo/bin`、`~/.dotnet/tools`、gem user bin 时，即使运行中的 DSH 进程 PATH 尚未包含这些目录，探测也能找到绝对路径，无需立即重启。
+- **Go 真实链路验证**：临时安装 Go 1.23.6 + `gopls@v0.18.1`（`/tmp`，验证后已清理），插件 catalog 识别 `gopls serve`，真实 Host 路由查询 `greeter.New()` → `greeter/greeter.go:13`（首次 3.19s 模块加载）。provider 的 `initialize` 现在带 `workspaceFolders` 与 workspace-folder 通知（gopls 建 view 需要；其它服务器无副作用）；gopls 子进程需要 Go 工具链在 PATH。
+- **非 npm 语言服务的安装流程修正（Go / Rust / C# / Ruby）**：这些服务器是系统二进制（gopls、rust-analyzer、csharp-ls、ruby-lsp），此前"一键安装"会执行无意义/失败的 npm 安装并进入死胡同。现在 `server-catalog` 为它们声明 `manualInstall`（含精确命令与工具链要求），Host setup 返回 `needs-manual-install`，客户端弹出**可复制的 AI 指引**（含具体命令，如 `go install golang.org/x/tools/gopls@latest`），不再盲目 npm 安装。
+- **安装失败不再死路**：npm 语言（如 Java 的 `dsh-lsp-java`）一键安装失败/缺少 npm 时，setup 返回 `install-failed`/`install-unavailable` 并带上 `npm install -g <pkg>` 命令；客户端把对话框切换到**复制模式**，保留错误状态和可复制指引，权限/网络问题可交给终端或 AI 助手处理。
+- **关于"一直提示索引"**：该提示只在**语言服务已存在、首次查询大项目**时出现（带已等待秒数与取消按钮）；缺少语言服务时不会显示索引提示，而是弹出安装/手动指引。
+- **端到端 UI 实测（真实点击）**：隔离宿主（desktop 同构 profile）+ headless Chrome CDP，真实 `⌘+点击` 预览代码：TS 函数 `add` → 新标签 `math.ts` ✅；无 jsconfig 的 JS `greet` → `lib.js` ✅；Vue 模板 `<Hello>` → `Hello.vue` ✅；PHP `Greeter` → `Greeter.php` ✅；Vue 模板表达式 `message` 同文件定位无报错，悬停下划线正常。
+- **实现**：`69-nav-io.js` 增加 `navActiveQuery`/`navCancelQuery`、等待计时器、超时/Vue 分支；`navRequestQuery` 支持外部 `AbortSignal` 与超时；`71-nav-ui.js` 的 Toast 增加取消按钮；`12-nav-strings.js` 增补 `waiting/cancel/cancelled/timeout/vueUnsupported` 19 语言文案；`65-nav-model.js` 新增 `NAV_VUE_TIMEOUT`。
+- **验证**：`npm test` **82/82**、`npm run check` 全链通过；Volar 实测记录见 `docs/实现记录.md` §30（initialize 200–300ms，definition 240s+ 无响应）。
+
+
+### 验证与修复：主流语言定义跳转实测
+
+- **实测**（真实语言服务器 + 真实 Host 路由，`npm run verify:languages`）：PHP ✅、TypeScript ✅、JavaScript ✅、Python ✅（各自跨文件定义定位正确，冷启动 0.3–0.6s）；Java / Go / Rust / C# / Ruby 本机**缺服务器或工具链**，点击会弹安装引导（后续条目的「一键工具链自动引导」把 Go/Rust/C# 的这步也变成点按钮自动完成，Ruby 仍回退复制命令）；Vue 为协议限制（见上）。
+- **修复：TypeScript / JavaScript 冷启动返回错误位置**。profile 里的 `dsh-lsp-stdio` 在 tsserver 尚未初始化完成时就会回答第一次查询，跨文件定义会变成"本文件 import 行"的位置。现在 Host 路由对 TypeScript 系扩展名**每个工作区首次查询做一次暖机重试**（仅当结果看起来是冷启动答案时：唯一位置在请求文件内且行号在点击位置之前），重试后返回真实定义；后续查询不再重试。实测冷启动答案 `main.ts:1` → 暖机后 `math.ts:1`。
+- **修复：插件自带 stdio provider 的初始化与语言 ID**。provider 现在声明 `window.workDoneProgress`、跟踪 `$/progress`，首次查询等待初始化进度结束再提问（避免 tsserver 把请求路由到语法服务器）；同时在 Host 请求未携带 `languageId` 时按扩展名映射推导（`languageIdFor`），否则 `didOpen` 缺少语言 ID 也会让 TS 服务器退化。
+- **验证入口**：新增 `scripts/verify-languages.mjs` 与 `npm run verify:languages`（临时项目 + 真实服务器 + 真实路由，输出 PASS/FAIL 与扩展名探测表）。`npm test` **85/85**、`npm run check` 全链通过。
+
+## 0.10.0 — 2026-12-09
+
+### 新增：预览里 ⌘/Ctrl+点击代码符号跳到定义
+
+- **功能**：在 DSH 原生文件预览里读代码时，按住平台修饰键（macOS `⌘`，Windows / Linux `Ctrl`）点击函数名、类名、方法名或组件名，跳到它的定义：同文件滚动到定义行并闪烁；跨文件时在预览分栏里原位打开目标文件并定位。⇧（Shift）+ 点击可保留当前文件、另开一个标签。原生菜单、文件树、预览渲染全部不变——插件仍然不新增页面、不自绘预览、不读取文件内容。
+- **语言**：插件本身与语言无关，能否跳转由 profile 的 `@deepseek-ai/dsh-lsp` + `@deepseek-ai/dsh-lsp-stdio` 决定；PHP（`dsh-lsp-php`）、Java（`dsh-lsp-java`）、TypeScript / JavaScript（`typescript-language-server`）、Vue（`@vue/language-server`）以及任意 stdio LSP 服务器都走同一条链路。没有语言服务时功能完全静默，预览行为不受影响。
+- **交互（对照主流编辑器）**：修饰键悬停在标识符上时给该词画下划线并切换手型光标；查询期间预览顶部显示细进度条；没有定义 / 没有语言服务 / 失败时用 3 秒轻提示说明。多定义（接口实现、`vendor` 或 `node_modules` 副本）弹出选择列表，↑↓/Enter/Esc 可选，不静默取第一个。每个预览栏维护一条内存历史（最多 50 条），预览标题栏新增 `← / →`，可回到跳转前的位置，历史不落磁盘。
+- **实现**：`index.js` 从空 Host half 变成一条只读桥：`ctx.inject(['webServer'])` 懒注入，注册 `GET /files-workbench/lsp/status` 与 `POST /files-workbench/lsp`；后者用 `ctx.get('sessions')` 取会话 `cwd` 做工作区校验，用 `ctx.get('lsp').query({ operation: 'goToDefinition' })` 查询，返回绝对路径 + 1-based 行。Web 载体缺失的 profile 照常加载插件，只是不注册路由。客户端新增 4 个分节（`65-nav-model` 纯规则、`67-nav-dom` 只读预览 DOM 与命中、`69-nav-io` 请求/导航/历史、`71-nav-ui` 历史按钮与浮层），每节 ≤ 400 行；跳转只用宿主公开的 `ctx.sidebarRight.openResource`——跨文件用 `replaceTab` 让被点击的标签原位让位，目标已打开则宿主自动聚焦，`params.line` 交给宿主完成滚动与高亮。
+- **缺语言服务时自动配置，点完即用**：`LSP_UNAVAILABLE`/`lsp-unavailable` 时插件自己完成配置——Host 半按扩展名在已知服务器目录里探测（pyright / typescript-language-server / @vue/language-server / dsh-lsp-php / dsh-lsp-java / gopls / rust-analyzer / csharp-ls / ruby-lsp），找到就**在运行时向 `ctx.lsp` 注册一个本插件自带的最小 stdio provider**（`host/stdio-provider.js`，不依赖导入 profile 里的其它包），当前会话**无需重启即可跳转**；同时把同一份服务器配置合并进 profile 的 `cordis.patch.yml`（专用 `lsp-stdio-auto` 行 + 标记块，改前自动备份 `.files-workbench-auto.bak`），下次启动继续生效。没有装服务器的语言（如 Vue）先弹对话框，点「一键安装并启用」后自动 `npm install -g`、重新探测、注册并持久化；npm 不可用或安装失败时，才退回「复制安装提示交给 AI 助手」的手动路径。自动探测/注册/持久化全部在插件 Host 半完成，用户只做了"点一下符号"这一个动作。
+- **修复：预览工作区外的文件时一律"跳转失败"**：之前查询路由要求文件必须落在会话 `cwd` 内，而宿主预览本身允许打开工作区外文件（例如在 `/Users/zhangshiping/code/test` 的会话里打开 `/Users/zhangshiping/code/hyperf-admin/.../PasskeyController.php`），于是返回 `path-outside-workspace`，客户端显示成笼统的"跳转失败"。现在查询根不再强制会话 cwd：文件在会话 cwd 内时**优先用 cwd 内更近的项目根**（如 monorepo 里的 `server/composer.json`，索引小得多），否则从文件所在目录**向上探测项目标记**（`composer.json` / `package.json` / `tsconfig.json` / `pyproject.toml` / `go.mod` / `Cargo.toml` / `.git` 等，最多 12 层），回退到文件所在目录；查询超时提到 60s，超过 1.2s 时显示"正在查询定义（大项目首次会建索引）"的常驻提示。实测 hyperf-admin（37,863 个 PHP 文件）首次定义查询约 8.6s 返回 `CrudController.php` 正确位置。
+- **失败提示仍按原因区分**：语言服务未挂载、该文件类型没有服务器、会话无工作区、服务器启动失败文案不同；Console 仍输出 `files-workbench: navigation failed`（code + filePath）。19 语言文案与安装提示放在独立分节 `12-nav-strings.js`，不占用通用词典的行数预算；Host 半的 `GET /files-workbench/lsp/status` 回报本机 `docs/语言服务.md` 绝对路径。
+- **降级与提示**：没有 Host 路由（旧版本）、没有 `ctx.lsp`、扩展名没有 provider、超时或没有定义，都只是静默或一条提示，不改变页面状态；宿主预览 DOM 契约探测失败时整功能不安装监听。**提示按原因区分**：语言服务未挂载、该文件类型没有配置服务器（提示里带扩展名，如「该文件类型（.vue）没有配置语言服务」）、会话无工作区、服务器启动/查询失败，四种情况文案不同；失败同时向浏览器 Console 打一条 `files-workbench: navigation failed`（含 code 与 filePath）便于排查。各语言 `lsp-stdio` 配置模板与错误码对照见新增的 `docs/语言服务.md`。
+- **验证**：`npm test` **73/73**（`nav-model` 11 项纯规则、`host-route` 11 项契约、`server-catalog` 8 项探测/启动、`auto-setup` 10 项自动配置流程、`nav-strings` 2 项 19 语言文案契约、客户端契约）；`npm run check` 全链通过（构建新鲜度、19 语言键集、语言切换、市场索引）。隔离宿主验证：`POST /files-workbench/lsp/setup {"extension":".py"}` 返回 `ready` 且把配置写入副本 profile（command 为 DSH 自带 node），二次调用幂等返回 `already-served`，`.md` 返回 `unsupported`；插件自带 provider 直接对接 pyright 的 definition 查询返回正确位置。真实宿主冒烟通过：隔离 profile 下 `/files-workbench/lsp/status` 返回 200、错误分支 405/400/200 符合预期；headless Chrome 加载页面无 console 错误且页面内 fetch 可达（Web 形态）。完整 UI 实测（含 PHP / TypeScript / Vue、macOS 与 Windows 修饰键、Desktop 形态）待真机验收。
+- **文档**：新增 `docs/需求-01-预览代码点击跳转.md`（DOC-01），`docs/README.md`、`README.md`、`docs/DETAIL.zh.md` / `DETAIL.en.md`、`AGENTS.md` 同步；`docs/需求文档.md` 不动（增量需求独立成文）。
+
+
 ## 0.9.0 — 2026-12-09
 
 ### 新增：菜单里「显示隐藏文件/目录」

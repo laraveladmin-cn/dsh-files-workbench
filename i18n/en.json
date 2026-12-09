@@ -26,12 +26,23 @@
     "support.details": "Plugin details",
     "support.openOriginal": "Open original",
     "preview.locate": "Reveal in file tree",
+    "preview.copyPath": "Copy path",
+    "preview.copiedPath": "Path copied",
+    "preview.copyPathFailed": "Copy path failed",
     "menu.open": "Tree options",
     "menu.pin": "Pin",
     "menu.pinned": "Pinned",
     "menu.unpinned": "Not pinned",
     "menu.modeTabs": "New tab per file",
     "menu.modeReplace": "In-place preview (replaces in this tab)",
-    "menu.showHidden": "Show hidden files/folders"
+    "menu.showHidden": "Show hidden files/folders",
+    "nav.back": "Back",
+    "nav.forward": "Forward",
+    "nav.noDefinition": "No definition found",
+    "nav.unavailable": "Language service unavailable",
+    "nav.failed": "Navigation failed",
+    "nav.definitions": "Choose a definition",
+    "nav.noProvider": "No language service is configured for this file type ({ext})",
+    "nav.noWorkspace": "No workspace found for this session"
   }
 }

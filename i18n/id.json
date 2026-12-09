@@ -26,12 +26,23 @@
     "support.details": "Detail plugin",
     "support.openOriginal": "Buka asli",
     "preview.locate": "Tampilkan di pohon berkas",
+    "preview.copyPath": "Salin jalur",
+    "preview.copiedPath": "Jalur disalin",
+    "preview.copyPathFailed": "Gagal menyalin jalur",
     "menu.open": "Opsi pohon",
     "menu.pin": "Sematkan",
     "menu.pinned": "Disematkan",
     "menu.unpinned": "Belum disematkan",
     "menu.modeTabs": "Tab baru per file",
     "menu.modeReplace": "Pratinjau di tempat (mengganti di tab ini)",
-    "menu.showHidden": "Tampilkan file dan folder tersembunyi"
+    "menu.showHidden": "Tampilkan file dan folder tersembunyi",
+    "nav.back": "Kembali",
+    "nav.forward": "Maju",
+    "nav.noDefinition": "Definisi tidak ditemukan",
+    "nav.unavailable": "Layanan bahasa tidak tersedia",
+    "nav.failed": "Navigasi gagal",
+    "nav.definitions": "Pilih definisi",
+    "nav.noProvider": "Tidak ada layanan bahasa yang dikonfigurasi untuk jenis file ini ({ext})",
+    "nav.noWorkspace": "Ruang kerja untuk sesi ini tidak ditemukan"
   }
 }

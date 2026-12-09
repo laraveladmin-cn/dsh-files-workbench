@@ -26,12 +26,23 @@
     "support.details": "Plugin-Details",
     "support.openOriginal": "Original öffnen",
     "preview.locate": "Im Dateibaum anzeigen",
+    "preview.copyPath": "Pfad kopieren",
+    "preview.copiedPath": "Pfad kopiert",
+    "preview.copyPathFailed": "Pfad kopieren fehlgeschlagen",
     "menu.open": "Baumoptionen",
     "menu.pin": "Anheften",
     "menu.pinned": "Angeheftet",
     "menu.unpinned": "Nicht angeheftet",
     "menu.modeTabs": "Neuer Tab pro Datei",
     "menu.modeReplace": "Inline-Vorschau (ersetzt in diesem Tab)",
-    "menu.showHidden": "Versteckte Dateien/Ordner anzeigen"
+    "menu.showHidden": "Versteckte Dateien/Ordner anzeigen",
+    "nav.back": "Zurück",
+    "nav.forward": "Vorwärts",
+    "nav.noDefinition": "Keine Definition gefunden",
+    "nav.unavailable": "Sprachdienst nicht verfügbar",
+    "nav.failed": "Navigation fehlgeschlagen",
+    "nav.definitions": "Definition auswählen",
+    "nav.noProvider": "Für diesen Dateityp ist kein Sprachdienst eingerichtet ({ext})",
+    "nav.noWorkspace": "Für diese Sitzung wurde kein Arbeitsbereich gefunden"
   }
 }

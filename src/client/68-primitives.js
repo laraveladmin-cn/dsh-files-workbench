@@ -5,13 +5,21 @@
           return probe === undefined ? {} : { [probe]: '' }
         }
 
-        function IconAction({ title, onClick, children, probe }) {
+        function IconAction({ title, onClick, children, probe, disabled }) {
+          const inactive = disabled === true
           return h('button', {
             type: 'button',
             title,
             'aria-label': title,
-            style: style.iconButton,
-            onClick: event => { event.stopPropagation(); onClick() },
+            disabled: inactive,
+            style: inactive
+              ? { ...style.iconButton, opacity: 0.38, cursor: 'default' }
+              : style.iconButton,
+            onClick: event => {
+              event.stopPropagation()
+              if (inactive) return
+              onClick()
+            },
             onPointerDown: event => { event.stopPropagation() },
             ...probeAttrs(probe),
           }, children)

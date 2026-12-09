@@ -6,8 +6,13 @@
 
     const PREVIEW_MODES = ['tabs', 'replace']
 
+    /* Feature switches live above the per-session state: disabling one here is
+     * how a reader avoids a clash with a host-native or third-party feature. */
+    const FEATURE_NAMES = ['copyPath', 'locate', 'navigation', 'symlinks']
+    const DEFAULT_FEATURES = { copyPath: true, locate: true, navigation: true, symlinks: true }
+
     function loadState() {
-      const empty = { pins: {}, previews: {}, modes: {}, ratios: {} }
+      const empty = { pins: {}, previews: {}, modes: {}, ratios: {}, features: { ...DEFAULT_FEATURES } }
       try {
         const raw = localStorage.getItem(STORAGE_KEY)
         if (raw === null) return empty
@@ -37,7 +42,14 @@
           if (typeof value !== 'number' || !Number.isFinite(value)) continue
           ratios[key] = Math.min(0.84, Math.max(0.16, value))
         }
-        return { pins, previews, modes, ratios }
+        /* Feature switches are global (not per Session) and default to on. */
+        const features = { ...DEFAULT_FEATURES }
+        for (const name of FEATURE_NAMES) {
+          if (parsed !== null && typeof parsed === 'object' && typeof parsed.features?.[name] === 'boolean') {
+            features[name] = parsed.features[name]
+          }
+        }
+        return { pins, previews, modes, ratios, features }
       } catch (_error) {
         return empty
       }
@@ -69,6 +81,7 @@
           previews: snapshot.previews,
           modes: snapshot.modes,
           ratios: snapshot.ratios,
+          features: snapshot.features,
         }))
       } catch (_error) { /* storage unavailable: state is session-only */ }
       for (const listener of [...listeners]) listener()
@@ -120,6 +133,17 @@
       else if (Math.abs(ratio - 0.5) < 0.005) delete ratios[key]
       else ratios[key] = Math.min(0.84, Math.max(0.16, ratio))
       publish({ ...snapshot, ratios })
+    }
+
+    /* Whether one preview feature is on; an unknown name reads as on. */
+    function featureOf(name) {
+      return snapshot.features?.[name] !== false
+    }
+
+    function setFeature(name, value) {
+      if (!FEATURE_NAMES.includes(name)) return
+      const features = { ...snapshot.features, [name]: value !== false }
+      publish({ ...snapshot, features })
     }
 
     function setSupportOpen(open) {

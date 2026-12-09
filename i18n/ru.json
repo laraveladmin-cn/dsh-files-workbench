@@ -26,12 +26,23 @@
     "support.details": "Сведения о плагине",
     "support.openOriginal": "Открыть оригинал",
     "preview.locate": "Показать в дереве файлов",
+    "preview.copyPath": "Скопировать путь",
+    "preview.copiedPath": "Путь скопирован",
+    "preview.copyPathFailed": "Не удалось скопировать путь",
     "menu.open": "Параметры дерева",
     "menu.pin": "Закрепить",
     "menu.pinned": "Закреплено",
     "menu.unpinned": "Не закреплено",
     "menu.modeTabs": "Новая вкладка для каждого файла",
     "menu.modeReplace": "Просмотр на месте (замена в этой вкладке)",
-    "menu.showHidden": "Показать скрытые файлы и папки"
+    "menu.showHidden": "Показать скрытые файлы и папки",
+    "nav.back": "Назад",
+    "nav.forward": "Вперёд",
+    "nav.noDefinition": "Определение не найдено",
+    "nav.unavailable": "Языковая служба недоступна",
+    "nav.failed": "Не удалось перейти",
+    "nav.definitions": "Выбрать определение",
+    "nav.noProvider": "Для этого типа файлов ({ext}) языковая служба не настроена",
+    "nav.noWorkspace": "Рабочая область этой сессии не найдена"
   }
 }

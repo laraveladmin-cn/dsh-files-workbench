@@ -27,12 +27,23 @@
     "support.details": "تفاصيل الإضافة",
     "support.openOriginal": "فتح الأصل",
     "preview.locate": "إظهار في شجرة الملفات",
+    "preview.copyPath": "نسخ المسار",
+    "preview.copiedPath": "تم نسخ المسار",
+    "preview.copyPathFailed": "فشل نسخ المسار",
     "menu.open": "خيارات الشجرة",
     "menu.pin": "تثبيت",
     "menu.pinned": "مثبّت",
     "menu.unpinned": "غير مثبّت",
     "menu.modeTabs": "معاينة بعلامة تبويب جديدة",
     "menu.modeReplace": "معاينة في المكان (استبدال داخل التبويب)",
-    "menu.showHidden": "إظهار الملفات والمجلدات المخفية"
+    "menu.showHidden": "إظهار الملفات والمجلدات المخفية",
+    "nav.back": "رجوع",
+    "nav.forward": "تقدم",
+    "nav.noDefinition": "لم يتم العثور على تعريف",
+    "nav.unavailable": "خدمة اللغة غير متاحة",
+    "nav.failed": "فشل الانتقال",
+    "nav.definitions": "اختر تعريفًا",
+    "nav.noProvider": "لا توجد خدمة لغة مهيأة لهذا النوع من الملفات ({ext})",
+    "nav.noWorkspace": "لم يتم العثور على مساحة عمل لهذه الجلسة"
   }
 }

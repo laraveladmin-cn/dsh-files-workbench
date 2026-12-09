@@ -26,12 +26,23 @@
     "support.details": "Dettagli del plugin",
     "support.openOriginal": "Apri originale",
     "preview.locate": "Mostra nell’albero dei file",
+    "preview.copyPath": "Copia percorso",
+    "preview.copiedPath": "Percorso copiato",
+    "preview.copyPathFailed": "Copia del percorso non riuscita",
     "menu.open": "Opzioni albero",
     "menu.pin": "Fissa",
     "menu.pinned": "Fissato",
     "menu.unpinned": "Non fissato",
     "menu.modeTabs": "Nuova scheda per file",
     "menu.modeReplace": "Anteprima in sede (sostituisce in questa scheda)",
-    "menu.showHidden": "Mostra file e cartelle nascosti"
+    "menu.showHidden": "Mostra file e cartelle nascosti",
+    "nav.back": "Indietro",
+    "nav.forward": "Avanti",
+    "nav.noDefinition": "Definizione non trovata",
+    "nav.unavailable": "Servizio linguistico non disponibile",
+    "nav.failed": "Navigazione non riuscita",
+    "nav.definitions": "Scegli una definizione",
+    "nav.noProvider": "Nessun servizio linguistico configurato per questo tipo di file ({ext})",
+    "nav.noWorkspace": "Nessuna area di lavoro trovata per questa sessione"
   }
 }

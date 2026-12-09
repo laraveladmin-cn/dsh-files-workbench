@@ -26,12 +26,23 @@
     "support.details": "รายละเอียดปลั๊กอิน",
     "support.openOriginal": "เปิดต้นฉบับ",
     "preview.locate": "แสดงในแผนผังไฟล์",
+    "preview.copyPath": "คัดลอกพาธ",
+    "preview.copiedPath": "คัดลอกพาธแล้ว",
+    "preview.copyPathFailed": "คัดลอกพาธไม่สำเร็จ",
     "menu.open": "ตัวเลือกต้นไม้",
     "menu.pin": "ปักหมุด",
     "menu.pinned": "ปักหมุดแล้ว",
     "menu.unpinned": "ยังไม่ปักหมุด",
     "menu.modeTabs": "แท็บใหม่ต่อไฟล์",
     "menu.modeReplace": "ตัวอย่างในตำแหน่งเดิม (แทนที่ในแท็บนี้)",
-    "menu.showHidden": "แสดงไฟล์และโฟลเดอร์ที่ซ่อนอยู่"
+    "menu.showHidden": "แสดงไฟล์และโฟลเดอร์ที่ซ่อนอยู่",
+    "nav.back": "ย้อนกลับ",
+    "nav.forward": "ถัดไป",
+    "nav.noDefinition": "ไม่พบคำจำกัดความ",
+    "nav.unavailable": "บริการภาษาไม่พร้อมใช้งาน",
+    "nav.failed": "การนำทางล้มเหลว",
+    "nav.definitions": "เลือกคำจำกัดความ",
+    "nav.noProvider": "ไม่ได้กำหนดค่าบริการภาษาสำหรับไฟล์ประเภทนี้ ({ext})",
+    "nav.noWorkspace": "ไม่พบพื้นที่ทำงานของเซสชันนี้"
   }
 }

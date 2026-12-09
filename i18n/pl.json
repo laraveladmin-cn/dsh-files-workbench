@@ -26,12 +26,23 @@
     "support.details": "Szczegóły wtyczki",
     "support.openOriginal": "Otwórz oryginał",
     "preview.locate": "Pokaż w drzewie plików",
+    "preview.copyPath": "Kopiuj ścieżkę",
+    "preview.copiedPath": "Skopiowano ścieżkę",
+    "preview.copyPathFailed": "Nie udało się skopiować ścieżki",
     "menu.open": "Opcje drzewa",
     "menu.pin": "Przypnij",
     "menu.pinned": "Przypięte",
     "menu.unpinned": "Nieprzypięte",
     "menu.modeTabs": "Nowa karta dla każdego pliku",
     "menu.modeReplace": "Podgląd w miejscu (zastępuje w tej karcie)",
-    "menu.showHidden": "Pokaż ukryte pliki i foldery"
+    "menu.showHidden": "Pokaż ukryte pliki i foldery",
+    "nav.back": "Wstecz",
+    "nav.forward": "Dalej",
+    "nav.noDefinition": "Nie znaleziono definicji",
+    "nav.unavailable": "Usługa językowa niedostępna",
+    "nav.failed": "Nawigacja nie powiodła się",
+    "nav.definitions": "Wybierz definicję",
+    "nav.noProvider": "Dla tego typu pliku ({ext}) nie skonfigurowano usługi językowej",
+    "nav.noWorkspace": "Nie znaleziono obszaru roboczego tej sesji"
   }
 }

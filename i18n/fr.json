@@ -26,12 +26,23 @@
     "support.details": "Détails de l'extension",
     "support.openOriginal": "Ouvrir l'original",
     "preview.locate": "Afficher dans l’arborescence",
+    "preview.copyPath": "Copier le chemin",
+    "preview.copiedPath": "Chemin copié",
+    "preview.copyPathFailed": "Échec de la copie du chemin",
     "menu.open": "Options de l’arborescence",
     "menu.pin": "Épingler",
     "menu.pinned": "Épinglé",
     "menu.unpinned": "Non épinglé",
     "menu.modeTabs": "Nouvel onglet par fichier",
     "menu.modeReplace": "Aperçu sur place (remplace dans cet onglet)",
-    "menu.showHidden": "Afficher les fichiers et dossiers cachés"
+    "menu.showHidden": "Afficher les fichiers et dossiers cachés",
+    "nav.back": "Retour",
+    "nav.forward": "Avancer",
+    "nav.noDefinition": "Définition introuvable",
+    "nav.unavailable": "Service de langage indisponible",
+    "nav.failed": "Échec de la navigation",
+    "nav.definitions": "Choisir une définition",
+    "nav.noProvider": "Aucun service de langage n’est configuré pour ce type de fichier ({ext})",
+    "nav.noWorkspace": "Aucun espace de travail trouvé pour cette session"
   }
 }

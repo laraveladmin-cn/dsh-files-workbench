@@ -26,12 +26,23 @@
     "support.details": "外掛詳情",
     "support.openOriginal": "開啟原圖",
     "preview.locate": "在檔案樹中定位",
+    "preview.copyPath": "複製路徑",
+    "preview.copiedPath": "已複製路徑",
+    "preview.copyPathFailed": "複製路徑失敗",
     "menu.open": "目錄樹選項",
     "menu.pin": "固定",
     "menu.pinned": "已固定",
     "menu.unpinned": "未固定",
     "menu.modeTabs": "新分頁預覽",
     "menu.modeReplace": "原位預覽（同一分頁內替換）",
-    "menu.showHidden": "顯示隱藏檔案/資料夾"
+    "menu.showHidden": "顯示隱藏檔案/資料夾",
+    "nav.back": "後退",
+    "nav.forward": "前進",
+    "nav.noDefinition": "找不到定義",
+    "nav.unavailable": "語言服務無法使用",
+    "nav.failed": "跳轉失敗",
+    "nav.definitions": "選擇定義",
+    "nav.noProvider": "該檔案類型（{ext}）沒有設定語言服務",
+    "nav.noWorkspace": "找不到此工作階段的工作區"
   }
 }

@@ -26,12 +26,23 @@
     "support.details": "Detalhes do plugin",
     "support.openOriginal": "Abrir original",
     "preview.locate": "Mostrar na árvore de arquivos",
+    "preview.copyPath": "Copiar caminho",
+    "preview.copiedPath": "Caminho copiado",
+    "preview.copyPathFailed": "Falha ao copiar o caminho",
     "menu.open": "Opções da árvore",
     "menu.pin": "Fixar",
     "menu.pinned": "Fixado",
     "menu.unpinned": "Não fixado",
     "menu.modeTabs": "Nova aba por arquivo",
     "menu.modeReplace": "Prévia no lugar (substitui nesta aba)",
-    "menu.showHidden": "Mostrar arquivos e pastas ocultos"
+    "menu.showHidden": "Mostrar arquivos e pastas ocultos",
+    "nav.back": "Voltar",
+    "nav.forward": "Avançar",
+    "nav.noDefinition": "Definição não encontrada",
+    "nav.unavailable": "Serviço de linguagem indisponível",
+    "nav.failed": "Falha na navegação",
+    "nav.definitions": "Escolher definição",
+    "nav.noProvider": "Nenhum serviço de linguagem configurado para este tipo de arquivo ({ext})",
+    "nav.noWorkspace": "Workspace desta sessão não encontrado"
   }
 }
