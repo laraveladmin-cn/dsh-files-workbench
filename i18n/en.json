@@ -31,6 +31,7 @@
     "menu.pinned": "Pinned",
     "menu.unpinned": "Not pinned",
     "menu.modeTabs": "New tab per file",
-    "menu.modeReplace": "In-place preview (replaces in this tab)"
+    "menu.modeReplace": "In-place preview (replaces in this tab)",
+    "menu.showHidden": "Show hidden files/folders"
   }
 }

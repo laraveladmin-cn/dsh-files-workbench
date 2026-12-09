@@ -31,6 +31,7 @@
     "menu.pinned": "Przypięte",
     "menu.unpinned": "Nieprzypięte",
     "menu.modeTabs": "Nowa karta dla każdego pliku",
-    "menu.modeReplace": "Podgląd w miejscu (zastępuje w tej karcie)"
+    "menu.modeReplace": "Podgląd w miejscu (zastępuje w tej karcie)",
+    "menu.showHidden": "Pokaż ukryte pliki i foldery"
   }
 }

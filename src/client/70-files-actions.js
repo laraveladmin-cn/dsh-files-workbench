@@ -1,9 +1,9 @@
         /**
          * The plugin's single entry in the official workspace-files header.
          * One icon opens a small menu with everything the plugin offers —
-         * pin/unpin, the preview mode (only meaningful while pinned) and the
-         * support dialog — so the native header stays as uncrowded as it was
-         * before the plugin was installed.
+         * pin/unpin, the preview mode (only meaningful while pinned), the
+         * tree's hidden entries and the support dialog — so the native header
+         * stays as uncrowded as it was before the plugin was installed.
          */
         /** The two preview placements the menu offers while the tree is pinned. */
         const MODE_ROWS = [
@@ -11,8 +11,71 @@
           { mode: 'replace', labelKey: 'menu.modeReplace', icon: IconInPlace, probe: 'data-files-workbench-mode-replace' },
         ]
 
+        /* Hidden entries are a property of the host's own tree, not a second
+         * listing: the host draws a control for them in its search bar and
+         * keeps the choice among the workspace's file-search preferences. The
+         * menu row forwards to that control instead of storing a copy, so the
+         * tree, the host's switch and this row can never disagree — and the
+         * choice survives a reload exactly where the host keeps it. */
+
+        /** Where the host files one workspace's tree-search preferences. */
+        const HOST_SEARCH_KEY = 'dsh.sidebar-files.workspace-search.v1'
+        /** The host's own hidden-entry switch, drawn only while its search bar is open. */
+        const HOST_HIDDEN_SWITCH = '[data-files-show-hidden]'
+        /** The native header control that opens that search bar. */
+        const HOST_SEARCH_TOGGLE = '[data-files-search-toggle]'
+        /** The native files page an action of this slot renders in. */
+        const HOST_FILES_PAGE = '[data-files-page]'
+
+        /**
+         * The key the host stores one workspace's preferences under: its root
+         * without trailing separators, except the separator that makes a
+         * filesystem root (`/`, `C:\`, `C:/`).
+         */
+        function hostWorkspaceKey(cwd) {
+          const root = String(cwd)
+          const trimmed = root.replace(/[/\\]+$/, '')
+          if (trimmed === '') return root.slice(0, 1)
+          if (/^[A-Za-z]:$/.test(trimmed) && root.length > trimmed.length) return root.slice(0, 3)
+          return trimmed
+        }
+
+        /**
+         * The host's stored hidden-entry choice for one workspace. The host
+         * draws its switch only while the search bar is open, so a closed bar
+         * would otherwise hide the current choice from the menu.
+         */
+        function storedShowHidden(cwd) {
+          if (typeof cwd !== 'string') return false
+          try {
+            const stored = JSON.parse(localStorage.getItem(HOST_SEARCH_KEY) ?? 'null')
+            if (stored === null || typeof stored !== 'object' || Array.isArray(stored)) return false
+            const entry = stored[hostWorkspaceKey(cwd)]
+            return entry !== null && typeof entry === 'object' && entry.showHidden === true
+          } catch (_error) {
+            return false
+          }
+        }
+
+        /** The native files page an element of this plugin renders in, if any. */
+        function hostFilesPageOf(node) {
+          if (node === null || node === undefined || typeof node.closest !== 'function') return undefined
+          return node.closest(HOST_FILES_PAGE) ?? undefined
+        }
+
+        /**
+         * The host's live hidden-entry choice, or `undefined` while the search
+         * bar (and with it the host's switch) is not drawn.
+         */
+        function hostShowHidden(page) {
+          if (page === undefined) return undefined
+          const button = page.querySelector(HOST_HIDDEN_SWITCH)
+          if (button === null || button === undefined) return undefined
+          return button.getAttribute('aria-pressed') === 'true'
+        }
+
         function FilesActions(props) {
-          const { sessionId, t: translate } = props
+          const { sessionId, absolutePath, t: translate } = props
           const state = useWorkbenchState()
           const key = sessionKey(sessionId)
           const pinned = state.pins[key] === true
@@ -21,6 +84,9 @@
           const buttonRef = React.useRef(null)
           const menuRef = React.useRef(null)
           const [menu, setMenu] = React.useState(null)
+          /* Whether the host tree currently draws hidden entries; only read
+           * while the menu is open, and always from the host's own switch. */
+          const [showHidden, setShowHidden] = React.useState(false)
 
           /* Opening the tree lights the pin by itself: a fixed tree with the
            * preview on the right is what this plugin is for, and a pinned
@@ -46,6 +112,71 @@
           /* The mode is a per-session preference: editor-like tabs for most
            * work, in-place rewriting when screen space matters. */
           const chooseMode = next => setPreviewMode(key, next)
+
+          /* Forward the hidden-entry choice to the host's own switch. The
+           * switch only exists while the host's search bar is open, so a
+           * closed bar is opened for that one press and closed again right
+           * away: the tree's layout stays exactly as the user left it, and
+           * the host keeps the only copy of the choice (per workspace). */
+          const toggleShowHidden = () => {
+            const page = hostFilesPageOf(pageRef.current)
+            if (page === undefined) return
+            let openedBar = false
+            let pressed = false
+            const press = () => {
+              const button = page.querySelector(HOST_HIDDEN_SWITCH)
+              if (button === null || button === undefined) return false
+              button.click()
+              pressed = true
+              return true
+            }
+            const settle = () => {
+              /* The host commits the new choice when its switch is pressed, so
+               * re-read what it stored for this workspace rather than the
+               * switch's `aria-pressed`, which React has not repainted yet; a
+               * press that never happened leaves the row as it was. */
+              if (pressed) {
+                if (typeof absolutePath === 'string') setShowHidden(storedShowHidden(absolutePath))
+                else setShowHidden(!showHidden)
+              }
+              if (openedBar) {
+                openedBar = false
+                page.querySelector(HOST_SEARCH_TOGGLE)?.click()
+              }
+              buttonRef.current?.focus?.()
+            }
+            if (press()) {
+              settle()
+              return
+            }
+            const opener = page.querySelector(HOST_SEARCH_TOGGLE)
+            if (opener === null || opener === undefined) return
+            /* A bar that is already open without a switch is not this row's to
+             * drive: leave the tree alone instead of toggling a foreign bar. */
+            if (opener.getAttribute('aria-expanded') === 'true') return
+            opener.click()
+            openedBar = true
+            if (press()) {
+              settle()
+              return
+            }
+            /* The bar mounts on the host's next commit: press its switch then,
+             * and give up quietly on a host that never draws one. */
+            let frames = 0
+            const awaitSwitch = () => {
+              if (press()) {
+                settle()
+                return
+              }
+              frames += 1
+              if (frames > 4) {
+                settle()
+                return
+              }
+              requestAnimationFrame(awaitSwitch)
+            }
+            requestAnimationFrame(awaitSwitch)
+          }
 
           /* A click anywhere else on the page, Escape, a scroll or a resize
            * dismisses the menu; the trigger itself is exempt so its own click
@@ -85,14 +216,20 @@
             }
             const rect = buttonRef.current?.getBoundingClientRect?.()
             if (rect === undefined || rect === null) return
-            /* Four rows and one divider while pinned; the estimate only shifts
+            /* Five rows and one divider while pinned; the estimate only shifts
              * the menu up when it would otherwise leave the window. */
-            const estimated = pinned ? 4 * 30 + 9 + 12 : 2 * 30 + 9 + 12
+            const estimated = pinned ? 5 * 30 + 9 + 12 : 3 * 30 + 9 + 12
             const left = Math.max(8, Math.min(rect.right - MENU_WIDTH, window.innerWidth - MENU_WIDTH - 8))
             const below = rect.bottom + 6
             const top = below + estimated > window.innerHeight - 8
               ? Math.max(8, rect.top - 6 - estimated)
               : below
+            /* The host owns the hidden-entry choice, so the row starts from
+             * what the host draws or, while its switch is unmounted, from what
+             * the host stored for this workspace. */
+            const page = hostFilesPageOf(pageRef.current)
+            const live = hostShowHidden(page)
+            setShowHidden(live === undefined ? storedShowHidden(absolutePath) : live)
             setMenu({ left, top })
           }
 
@@ -183,6 +320,16 @@
               probe: row.probe,
               onClick: () => choose(() => chooseMode(row.mode)),
             })) : null,
+            /* The tree's own visibility choice, in the same group as the
+             * preview placement rows: it changes what the tree lists, so it
+             * applies whether or not the tree is pinned. */
+            h(MenuItem, {
+              label: translate('menu.showHidden'),
+              icon: h(showHidden ? IconEye : IconEyeOff),
+              checked: showHidden,
+              probe: 'data-files-workbench-show-hidden',
+              onClick: () => choose(toggleShowHidden),
+            }),
             h('div', { style: style.menuDivider, role: 'separator' }),
             h(MenuItem, {
               label: translate('support.open'),

@@ -31,6 +31,7 @@
     "menu.pinned": "已固定",
     "menu.unpinned": "未固定",
     "menu.modeTabs": "新标签预览",
-    "menu.modeReplace": "原位预览（同一标签内替换）"
+    "menu.modeReplace": "原位预览（同一标签内替换）",
+    "menu.showHidden": "显示隐藏文件/目录"
   }
 }

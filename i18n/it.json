@@ -31,6 +31,7 @@
     "menu.pinned": "Fissato",
     "menu.unpinned": "Non fissato",
     "menu.modeTabs": "Nuova scheda per file",
-    "menu.modeReplace": "Anteprima in sede (sostituisce in questa scheda)"
+    "menu.modeReplace": "Anteprima in sede (sostituisce in questa scheda)",
+    "menu.showHidden": "Mostra file e cartelle nascosti"
   }
 }

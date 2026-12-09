@@ -57,3 +57,25 @@
       h('rect', { x: 2.2, y: 3.4, width: 11.6, height: 9.2, rx: 1.6 }),
       h('path', { d: 'M8 6.1v3.8M6.3 8.1 8 9.9l1.7-1.8' }))
     }
+
+    /* The hidden-entry row mirrors the host's own search-bar pair: an open eye
+     * while hidden entries are drawn, a struck-through one while they are not.
+     * Drawn like the reveal glyph, in the same 16px currentColor stroke box. */
+    function IconEye({ size = 16 }) {
+      return h('svg', {
+        width: size, height: size, viewBox: '0 0 16 16', fill: 'none', stroke: 'currentColor',
+        strokeWidth: 1.4, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': 'true',
+      },
+      h('path', { d: 'M1.7 8S4.6 3.5 8 3.5 14.3 8 14.3 8 11.4 12.5 8 12.5 1.7 8 1.7 8Z' }),
+      h('circle', { cx: 8, cy: 8, r: 2.1 }))
+    }
+
+    function IconEyeOff({ size = 16 }) {
+      return h('svg', {
+        width: size, height: size, viewBox: '0 0 16 16', fill: 'none', stroke: 'currentColor',
+        strokeWidth: 1.4, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': 'true',
+      },
+      h('path', { d: 'M6 3.8A6.9 6.9 0 0 1 8 3.5C11.4 3.5 14.3 8 14.3 8a12.4 12.4 0 0 1-2.4 2.8M2 2l12 12' }),
+      h('path', { d: 'M3.6 4.8A12.1 12.1 0 0 0 1.7 8S4.6 12.5 8 12.5c.8 0 1.5-.2 2.2-.6' }),
+      h('path', { d: 'M6.6 6.6a2 2 0 0 0 2.8 2.8' }))
+    }

@@ -31,6 +31,7 @@
     "menu.pinned": "고정됨",
     "menu.unpinned": "고정 안 됨",
     "menu.modeTabs": "파일마다 새 탭",
-    "menu.modeReplace": "현재 탭에서 미리보기(같은 탭에서 바꾸기)"
+    "menu.modeReplace": "현재 탭에서 미리보기(같은 탭에서 바꾸기)",
+    "menu.showHidden": "숨김 파일 및 폴더 표시"
   }
 }

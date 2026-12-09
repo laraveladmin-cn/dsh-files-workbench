@@ -31,6 +31,7 @@
     "menu.pinned": "Fixado",
     "menu.unpinned": "Não fixado",
     "menu.modeTabs": "Nova aba por arquivo",
-    "menu.modeReplace": "Prévia no lugar (substitui nesta aba)"
+    "menu.modeReplace": "Prévia no lugar (substitui nesta aba)",
+    "menu.showHidden": "Mostrar arquivos e pastas ocultos"
   }
 }

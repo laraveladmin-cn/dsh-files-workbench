@@ -31,6 +31,7 @@
     "menu.pinned": "Angeheftet",
     "menu.unpinned": "Nicht angeheftet",
     "menu.modeTabs": "Neuer Tab pro Datei",
-    "menu.modeReplace": "Inline-Vorschau (ersetzt in diesem Tab)"
+    "menu.modeReplace": "Inline-Vorschau (ersetzt in diesem Tab)",
+    "menu.showHidden": "Versteckte Dateien/Ordner anzeigen"
   }
 }

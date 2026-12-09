@@ -127,6 +127,31 @@ test('the pin row states the current status in words, not only as an action', ()
   assert.match(client, /style\.pinnedBadge/)
 })
 
+test('the menu reveals hidden entries through the host tree switch', () => {
+  // Hidden entries belong to the host's own tree, so the row forwards to the
+  // host's search-bar switch (and the host's per-workspace stored choice)
+  // instead of keeping a second copy that could disagree with the tree.
+  assert.match(client, /label: translate\('menu\.showHidden'\)/)
+  assert.match(client, /data-files-workbench-show-hidden/)
+  assert.match(client, /function IconEye\(/)
+  assert.match(client, /function IconEyeOff\(/)
+  assert.match(client, /const HOST_SEARCH_KEY = 'dsh\.sidebar-files\.workspace-search\.v1'/)
+  assert.match(client, /const HOST_HIDDEN_SWITCH = '\[data-files-show-hidden\]'/)
+  assert.match(client, /const HOST_SEARCH_TOGGLE = '\[data-files-search-toggle\]'/)
+  assert.match(client, /function hostWorkspaceKey\(cwd\)/)
+  assert.match(client, /function storedShowHidden\(cwd\)/)
+  assert.match(client, /function hostShowHidden\(page\)/)
+  assert.match(client, /button\.getAttribute\('aria-pressed'\) === 'true'/)
+  // The host's own switch is pressed; the search bar that owns it is opened
+  // for that one press and closed again, so the tree keeps the user's layout.
+  assert.match(client, /button\.click\(\)\s*\n\s*pressed = true/)
+  assert.match(client, /opener\.getAttribute\('aria-expanded'\) === 'true'/)
+  assert.match(client, /requestAnimationFrame\(awaitSwitch\)/)
+  // The choice is the host's (per workspace): opening the menu re-reads it,
+  // from the drawn switch first and from the stored preference otherwise.
+  assert.match(client, /setShowHidden\(live === undefined \? storedShowHidden\(absolutePath\) : live\)/)
+})
+
 test('a divider drag is remembered and restored when the split comes back', () => {
   // The tree/preview ratio the user dragged is kept per session, not per mount:
   // closing the preview pane merges the surface, and the next split replays it.

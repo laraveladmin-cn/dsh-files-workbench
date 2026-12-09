@@ -47,7 +47,8 @@
         "menu.pinned": "已固定",
         "menu.unpinned": "未固定",
         "menu.modeTabs": "新标签预览",
-        "menu.modeReplace": "原位预览（同一标签内替换）"
+        "menu.modeReplace": "原位预览（同一标签内替换）",
+        "menu.showHidden": "显示隐藏文件/目录"
       },
       "zh-Hant": {
         "support.open": "關於與支援",
@@ -73,7 +74,8 @@
         "menu.pinned": "已固定",
         "menu.unpinned": "未固定",
         "menu.modeTabs": "新分頁預覽",
-        "menu.modeReplace": "原位預覽（同一分頁內替換）"
+        "menu.modeReplace": "原位預覽（同一分頁內替換）",
+        "menu.showHidden": "顯示隱藏檔案/資料夾"
       },
       "en": {
         "support.open": "About & support",
@@ -99,7 +101,8 @@
         "menu.pinned": "Pinned",
         "menu.unpinned": "Not pinned",
         "menu.modeTabs": "New tab per file",
-        "menu.modeReplace": "In-place preview (replaces in this tab)"
+        "menu.modeReplace": "In-place preview (replaces in this tab)",
+        "menu.showHidden": "Show hidden files/folders"
       },
       "ar": {
         "support.open": "حول الإضافة والدعم",
@@ -125,7 +128,8 @@
         "menu.pinned": "مثبّت",
         "menu.unpinned": "غير مثبّت",
         "menu.modeTabs": "معاينة بعلامة تبويب جديدة",
-        "menu.modeReplace": "معاينة في المكان (استبدال داخل التبويب)"
+        "menu.modeReplace": "معاينة في المكان (استبدال داخل التبويب)",
+        "menu.showHidden": "إظهار الملفات والمجلدات المخفية"
       },
       "de": {
         "support.open": "Info & Unterstützung",
@@ -151,7 +155,8 @@
         "menu.pinned": "Angeheftet",
         "menu.unpinned": "Nicht angeheftet",
         "menu.modeTabs": "Neuer Tab pro Datei",
-        "menu.modeReplace": "Inline-Vorschau (ersetzt in diesem Tab)"
+        "menu.modeReplace": "Inline-Vorschau (ersetzt in diesem Tab)",
+        "menu.showHidden": "Versteckte Dateien/Ordner anzeigen"
       },
       "es": {
         "support.open": "Acerca de & apoyo",
@@ -177,7 +182,8 @@
         "menu.pinned": "Fijado",
         "menu.unpinned": "Sin fijar",
         "menu.modeTabs": "Nueva pestaña por archivo",
-        "menu.modeReplace": "Vista previa en el lugar (reemplaza en esta pestaña)"
+        "menu.modeReplace": "Vista previa en el lugar (reemplaza en esta pestaña)",
+        "menu.showHidden": "Mostrar archivos y carpetas ocultos"
       },
       "fr": {
         "support.open": "À propos & soutien",
@@ -203,7 +209,8 @@
         "menu.pinned": "Épinglé",
         "menu.unpinned": "Non épinglé",
         "menu.modeTabs": "Nouvel onglet par fichier",
-        "menu.modeReplace": "Aperçu sur place (remplace dans cet onglet)"
+        "menu.modeReplace": "Aperçu sur place (remplace dans cet onglet)",
+        "menu.showHidden": "Afficher les fichiers et dossiers cachés"
       },
       "hi": {
         "support.open": "परिचय और समर्थन",
@@ -229,7 +236,8 @@
         "menu.pinned": "पिन किया गया",
         "menu.unpinned": "पिन नहीं किया गया",
         "menu.modeTabs": "प्रति फ़ाइल नया टैब",
-        "menu.modeReplace": "इन-प्लेस पूर्वावलोकन (इस टैब में बदलें)"
+        "menu.modeReplace": "इन-प्लेस पूर्वावलोकन (इस टैब में बदलें)",
+        "menu.showHidden": "छिपी फ़ाइलें और फ़ोल्डर दिखाएँ"
       },
       "id": {
         "support.open": "Tentang & dukungan",
@@ -255,7 +263,8 @@
         "menu.pinned": "Disematkan",
         "menu.unpinned": "Belum disematkan",
         "menu.modeTabs": "Tab baru per file",
-        "menu.modeReplace": "Pratinjau di tempat (mengganti di tab ini)"
+        "menu.modeReplace": "Pratinjau di tempat (mengganti di tab ini)",
+        "menu.showHidden": "Tampilkan file dan folder tersembunyi"
       },
       "it": {
         "support.open": "Informazioni e supporto",
@@ -281,7 +290,8 @@
         "menu.pinned": "Fissato",
         "menu.unpinned": "Non fissato",
         "menu.modeTabs": "Nuova scheda per file",
-        "menu.modeReplace": "Anteprima in sede (sostituisce in questa scheda)"
+        "menu.modeReplace": "Anteprima in sede (sostituisce in questa scheda)",
+        "menu.showHidden": "Mostra file e cartelle nascosti"
       },
       "ja": {
         "support.open": "概要とサポート",
@@ -307,7 +317,8 @@
         "menu.pinned": "固定済み",
         "menu.unpinned": "未固定",
         "menu.modeTabs": "ファイルごとに新しいタブ",
-        "menu.modeReplace": "その場でプレビュー（同じタブ内で置き換え）"
+        "menu.modeReplace": "その場でプレビュー（同じタブ内で置き換え）",
+        "menu.showHidden": "隠しファイル/フォルダーを表示"
       },
       "ko": {
         "support.open": "소개 및 지원",
@@ -333,7 +344,8 @@
         "menu.pinned": "고정됨",
         "menu.unpinned": "고정 안 됨",
         "menu.modeTabs": "파일마다 새 탭",
-        "menu.modeReplace": "현재 탭에서 미리보기(같은 탭에서 바꾸기)"
+        "menu.modeReplace": "현재 탭에서 미리보기(같은 탭에서 바꾸기)",
+        "menu.showHidden": "숨김 파일 및 폴더 표시"
       },
       "nl": {
         "support.open": "Over en ondersteuning",
@@ -359,7 +371,8 @@
         "menu.pinned": "Vastgemaakt",
         "menu.unpinned": "Niet vastgemaakt",
         "menu.modeTabs": "Nieuw tabblad per bestand",
-        "menu.modeReplace": "Inline-voorbeeld (vervangt in dit tabblad)"
+        "menu.modeReplace": "Inline-voorbeeld (vervangt in dit tabblad)",
+        "menu.showHidden": "Verborgen bestanden en mappen tonen"
       },
       "pl": {
         "support.open": "O wtyczce i wsparcie",
@@ -385,7 +398,8 @@
         "menu.pinned": "Przypięte",
         "menu.unpinned": "Nieprzypięte",
         "menu.modeTabs": "Nowa karta dla każdego pliku",
-        "menu.modeReplace": "Podgląd w miejscu (zastępuje w tej karcie)"
+        "menu.modeReplace": "Podgląd w miejscu (zastępuje w tej karcie)",
+        "menu.showHidden": "Pokaż ukryte pliki i foldery"
       },
       "pt": {
         "support.open": "Sobre & apoio",
@@ -411,7 +425,8 @@
         "menu.pinned": "Fixado",
         "menu.unpinned": "Não fixado",
         "menu.modeTabs": "Nova aba por arquivo",
-        "menu.modeReplace": "Prévia no lugar (substitui nesta aba)"
+        "menu.modeReplace": "Prévia no lugar (substitui nesta aba)",
+        "menu.showHidden": "Mostrar arquivos e pastas ocultos"
       },
       "ru": {
         "support.open": "О плагине и поддержке",
@@ -437,7 +452,8 @@
         "menu.pinned": "Закреплено",
         "menu.unpinned": "Не закреплено",
         "menu.modeTabs": "Новая вкладка для каждого файла",
-        "menu.modeReplace": "Просмотр на месте (замена в этой вкладке)"
+        "menu.modeReplace": "Просмотр на месте (замена в этой вкладке)",
+        "menu.showHidden": "Показать скрытые файлы и папки"
       },
       "th": {
         "support.open": "เกี่ยวกับและสนับสนุน",
@@ -463,7 +479,8 @@
         "menu.pinned": "ปักหมุดแล้ว",
         "menu.unpinned": "ยังไม่ปักหมุด",
         "menu.modeTabs": "แท็บใหม่ต่อไฟล์",
-        "menu.modeReplace": "ตัวอย่างในตำแหน่งเดิม (แทนที่ในแท็บนี้)"
+        "menu.modeReplace": "ตัวอย่างในตำแหน่งเดิม (แทนที่ในแท็บนี้)",
+        "menu.showHidden": "แสดงไฟล์และโฟลเดอร์ที่ซ่อนอยู่"
       },
       "tr": {
         "support.open": "Hakkında ve destek",
@@ -489,7 +506,8 @@
         "menu.pinned": "Sabitlendi",
         "menu.unpinned": "Sabit değil",
         "menu.modeTabs": "Dosya başına yeni sekme",
-        "menu.modeReplace": "Yerinde önizleme (bu sekmede değiştirir)"
+        "menu.modeReplace": "Yerinde önizleme (bu sekmede değiştirir)",
+        "menu.showHidden": "Gizli dosya ve klasörleri göster"
       },
       "vi": {
         "support.open": "Giới thiệu & ủng hộ",
@@ -515,7 +533,8 @@
         "menu.pinned": "Đã ghim",
         "menu.unpinned": "Chưa ghim",
         "menu.modeTabs": "Tab mới cho mỗi tệp",
-        "menu.modeReplace": "Xem trước tại chỗ (thay thế trong tab này)"
+        "menu.modeReplace": "Xem trước tại chỗ (thay thế trong tab này)",
+        "menu.showHidden": "Hiển thị tệp và thư mục ẩn"
       },
     }
 

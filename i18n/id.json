@@ -31,6 +31,7 @@
     "menu.pinned": "Disematkan",
     "menu.unpinned": "Belum disematkan",
     "menu.modeTabs": "Tab baru per file",
-    "menu.modeReplace": "Pratinjau di tempat (mengganti di tab ini)"
+    "menu.modeReplace": "Pratinjau di tempat (mengganti di tab ini)",
+    "menu.showHidden": "Tampilkan file dan folder tersembunyi"
   }
 }

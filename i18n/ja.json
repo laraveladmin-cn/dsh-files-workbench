@@ -31,6 +31,7 @@
     "menu.pinned": "固定済み",
     "menu.unpinned": "未固定",
     "menu.modeTabs": "ファイルごとに新しいタブ",
-    "menu.modeReplace": "その場でプレビュー（同じタブ内で置き換え）"
+    "menu.modeReplace": "その場でプレビュー（同じタブ内で置き換え）",
+    "menu.showHidden": "隠しファイル/フォルダーを表示"
   }
 }

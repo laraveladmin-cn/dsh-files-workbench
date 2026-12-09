@@ -1,5 +1,15 @@
 # 变更记录 · Changelog
 
+## 0.9.0 — 2026-12-09
+
+### 新增：菜单里「显示隐藏文件/目录」
+
+- **功能**：原生文件页标题栏「工作区树」图标菜单新增一行「显示隐藏文件/目录」（`role="menuitemcheckbox"`，勾选表示当前显示隐藏项），固定与未固定时都在；勾选后固定树里立即出现 `.trae`、`.DS_Store` 之类的隐藏文件与目录，取消勾选立即隐藏。设置属于**工作区**（同一工作区的会话共享），刷新/重启后保持。
+- **实现（转发宿主开关，不复制状态）**：隐藏项是宿主树自己的过滤（`workspaceEntries(levels, showHidden)`），开关是宿主搜索栏里的眼睛按钮 `[data-files-show-hidden]`，选择存在宿主的 `dsh.sidebar-files.workspace-search.v1` 里。插件菜单行**转发**这一次点击：搜索栏未展开时先点开、按下眼睛、再收起（同一任务内完成，不留可见中间态），因此树、宿主眼睛按钮与菜单行三者永远不会不一致。菜单打开时按宿主眼睛的 `aria-pressed` 读当前值；搜索栏收起（眼睛不在 DOM）时按宿主存的该工作区偏好读，刷新后仍正确。
+- **降级**：宿主没有这个开关（更老版本），或搜索栏已展开却没有开关时，点菜单行不改变任何状态，也不报错。
+- **验证**：隔离宿主（`DSH_HOME=/tmp/dsh-home-test`，profile `testfw`，端口 63888）+ headless Chrome CDP：默认 `.fwe2e-hidden-file` / `.fwe2e-hidden-dir` 不在树中；点菜单行后两行出现（树行 24→29、`hiddenRows` 0→2），搜索栏保持收起（`aria-expanded=false`、眼睛不在 DOM），宿主偏好写为 `showHidden:true`，菜单行 `aria-checked` 变 `true`；再点一次全部还原；搜索栏已展开时切换后栏保持展开、眼睛 `aria-pressed` 同步翻转；刷新后勾选态从宿主偏好恢复（菜单行 `checked=true`，树仍显示隐藏项）；未固定时菜单为「固定 + 显示隐藏文件/目录 + 关于与支持」3 行；全程 `problems: []`。`npm test` **27/27**、`npm run check` 全链通过。
+- **文档**：`docs/需求文档.md` 升 v0.24（FR-12″、AC-46），`docs/实现记录.md` 升 v1.23（§24、M24），19 语言 README / 详情页 / `docs/README.md` / `AGENTS.md` 同步。
+
 ## 0.8.6 — 2026-12-09
 
 ### 优化：固定后从对话点文件链接直接进预览栏，不再闪

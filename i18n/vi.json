@@ -31,6 +31,7 @@
     "menu.pinned": "Đã ghim",
     "menu.unpinned": "Chưa ghim",
     "menu.modeTabs": "Tab mới cho mỗi tệp",
-    "menu.modeReplace": "Xem trước tại chỗ (thay thế trong tab này)"
+    "menu.modeReplace": "Xem trước tại chỗ (thay thế trong tab này)",
+    "menu.showHidden": "Hiển thị tệp và thư mục ẩn"
   }
 }

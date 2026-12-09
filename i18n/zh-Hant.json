@@ -31,6 +31,7 @@
     "menu.pinned": "已固定",
     "menu.unpinned": "未固定",
     "menu.modeTabs": "新分頁預覽",
-    "menu.modeReplace": "原位預覽（同一分頁內替換）"
+    "menu.modeReplace": "原位預覽（同一分頁內替換）",
+    "menu.showHidden": "顯示隱藏檔案/資料夾"
   }
 }

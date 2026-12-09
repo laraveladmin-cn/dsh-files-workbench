@@ -31,6 +31,7 @@
     "menu.pinned": "Vastgemaakt",
     "menu.unpinned": "Niet vastgemaakt",
     "menu.modeTabs": "Nieuw tabblad per bestand",
-    "menu.modeReplace": "Inline-voorbeeld (vervangt in dit tabblad)"
+    "menu.modeReplace": "Inline-voorbeeld (vervangt in dit tabblad)",
+    "menu.showHidden": "Verborgen bestanden en mappen tonen"
   }
 }

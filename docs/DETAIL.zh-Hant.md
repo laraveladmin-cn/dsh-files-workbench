@@ -1,9 +1,9 @@
 <!--LANG_SWITCH-->
 [简体中文](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.zh.md) · **繁體中文** · [English](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.en.md) · [العربية](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.ar.md) · [Deutsch](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.de.md) · [Español](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.es.md) · [Français](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.fr.md) · [हिन्दी](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.hi.md) · [Bahasa Indonesia](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.id.md) · [Italiano](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.it.md) · [日本語](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.ja.md) · [한국어](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.ko.md) · [Nederlands](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.nl.md) · [Polski](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.pl.md) · [Português](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.pt.md) · [Русский](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.ru.md) · [ไทย](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.th.md) · [Türkçe](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.tr.md) · [Tiếng Việt](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.vi.md)
 
-![原生「工作區檔案」頁標題列新增一個工作區目錄樹圖示，其選單包含固定、新分頁預覽、原位預覽與關於與支援；右欄顯示兩個 DSH 原生預覽分頁](images/window.en.png)
+![原生「工作區檔案」頁標題列新增一個工作區目錄樹圖示，點開是固定、預覽方式、顯示隱藏檔案等選項的選單，右欄顯示兩個 DSH 原生預覽分頁](images/window.en.png)
 
-**工作區檔案工作台** 不是另一個檔案瀏覽器：它增強 DeepSeek Harness 自帶的「工作區檔案」頁。外掛只在該頁標題列加上**一個**工作區目錄樹圖示，其選單有四項：固定、新分頁預覽、原位預覽與關於與支援（兩項預覽方式僅在固定後出現）。打開樹時圖釘點亮、右側欄分成兩欄，點擊檔案交給 DSH 原生預覽。預設像編輯器一樣每個檔案開一個新預覽分頁，一鍵即可切回單一分頁原位替換。路徑、重新整理、搜尋與 VS Code 選單全都不動。
+**工作區檔案工作台** 不是另一個檔案瀏覽器：它增強 DeepSeek Harness 自帶的「工作區檔案」頁。外掛只在該頁標題列加上**一個**工作區目錄樹圖示，其選單有五項：固定、新分頁預覽、原位預覽、顯示隱藏檔案/資料夾與關於與支援（兩項預覽方式僅在固定後出現）。打開樹時圖釘點亮、右側欄分成兩欄，點擊檔案交給 DSH 原生預覽。預設像編輯器一樣每個檔案開一個新預覽分頁，一鍵即可切回單一分頁原位替換。路徑、重新整理、搜尋與 VS Code 選單全都不動。
 
 ## 功能
 
@@ -14,6 +14,7 @@
 - **需要時才原位替換**：在圖示選單裡選擇**原位預覽**，即回到單一預覽分頁替換內容的行為（兩列彼此獨立、勾選表示目前模式，僅固定時有意義）；該模式下 ⌘/Ctrl 點擊仍會開新分頁。模式依工作階段記憶。
 - **重新載入後依然可用**：重新整理或重新啟動後，宿主會還原兩欄，而外掛記憶是空的；外掛會採用頁面上已畫出的預覽欄（只讀取頁面結構，絕不碰宿主版面儲存），因此點擊仍落在該欄，若兩欄被合併則再次拆欄。
 - **對話連結直達預覽欄**：固定狀態下，從 AI 對話等宿主入口開啟檔案連結（含行號定位）時，檔案直接在右側預覽欄開啟，不會先在檔案樹欄閃一下再被搬走；若只有一欄，外掛會先拆欄，再把檔案直接開在新欄裡。
+- **顯示隱藏檔案/資料夾**：選單裡勾選後，檔案樹立即把 `.git`、`.trae`、`.DS_Store` 這類以點開頭的隱藏檔案與目錄一併列出，取消勾選立即隱藏；這份選擇和宿主搜尋列裡的眼睛按鈕是同一份（依工作區記憶），重新整理/重新啟動後仍然保持，選單勾選狀態與宿主開關永遠一致。
 - **一鍵定位**：固定狀態下，預覽標題列提供瞄準器按鈕；點擊後把固定樹展開到該檔案、捲動到可見位置並高亮整列。摺疊的資料夾會逐層展開，取消固定後按鈕消失。
 - **關於與支援**：圖示選單的最後一項開啟對話框，說明它屬於哪個外掛，並附上 QQ 群、支付寶 / 微信收款碼、外掛版本與 GitHub / Gitee 儲存庫；底部 **外掛詳情 ›** 會在 DSH 外掛管理面板中開啟本 bundle 的頁面，可啟用、停用或設定；二維碼會在 DSH 內按比例放大，不會開啟瀏覽器。
 - **19 種介面語言**：跟隨 DSH 語言，含由右至左書寫的阿拉伯語；發布物是單一 `client.js`——無建置步驟、無額外執行期相依。
@@ -32,7 +33,8 @@
 3. 點樹裡的檔案 → 以 DSH 原生預覽開啟（預設新增預覽分頁）。
 4. 再點另一個檔案 → 再新增一個分頁，先前分頁保留；點已開啟的檔案只聚焦它。想恢復單一分頁原位替換：開啟**工作區目錄樹圖示**選單，選擇**原位預覽**（該模式下 ⌘/Ctrl 點擊仍會開新分頁）。想改回，選擇**新分頁預覽**。
 5. 固定狀態下，點預覽標題列的瞄準器按鈕，即可把固定樹展開到該檔案並高亮整列（摺疊的資料夾逐層展開）。
-6. 在選單裡選擇**固定**（右側顯示「已固定」）把控制權交還宿主；再選一次即可恢復固定。選單最後一項 **關於與支援** 開啟意見回饋對話框。
+6. 想讓隱藏檔案也出現：打開「工作區目錄樹圖示」選單，勾選「顯示隱藏檔案/資料夾」，樹立即列出以點開頭的隱藏檔案與目錄；取消勾選即恢復過濾。
+7. 在選單裡選擇**固定**（右側顯示「已固定」）把控制權交還宿主；再選一次即可恢復固定。選單最後一項 **關於與支援** 開啟意見回饋對話框。
 
 ## 安全與隱私
 
@@ -52,4 +54,4 @@ QQ 群：**391528810**，掃碼加入。
 
 [![LaravelAdmin QQ 群二維碼](https://cdn.jsdelivr.net/gh/laraveladmin-cn/dsh-stay-awake@main/docs/images/qq-group.png)](https://cdn.jsdelivr.net/gh/laraveladmin-cn/dsh-stay-awake@main/docs/images/qq-group.png)
 
-版本 0.8.6 · [GitHub](https://github.com/laraveladmin-cn/dsh-files-workbench) · [Gitee](https://gitee.com/zsping1989/dsh-files-workbench)。README 的「支持專案」一節有作者收款碼；檔案頁標題列圖示選單裡的「關於與支援」在 DSH 內開啟同一個對話框，二維碼可在該處放大；對話框底部的「外掛詳情 ›」會跳到 DSH 外掛管理裡本外掛的頁面，可隨時啟用、停用或設定。
+版本 0.9.0 · [GitHub](https://github.com/laraveladmin-cn/dsh-files-workbench) · [Gitee](https://gitee.com/zsping1989/dsh-files-workbench)。README 的「支持專案」一節有作者收款碼；檔案頁標題列圖示選單裡的「關於與支援」在 DSH 內開啟同一個對話框，二維碼可在該處放大；對話框底部的「外掛詳情 ›」會跳到 DSH 外掛管理裡本外掛的頁面，可隨時啟用、停用或設定。

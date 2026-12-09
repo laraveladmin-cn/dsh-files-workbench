@@ -31,6 +31,7 @@
     "menu.pinned": "Fijado",
     "menu.unpinned": "Sin fijar",
     "menu.modeTabs": "Nueva pestaña por archivo",
-    "menu.modeReplace": "Vista previa en el lugar (reemplaza en esta pestaña)"
+    "menu.modeReplace": "Vista previa en el lugar (reemplaza en esta pestaña)",
+    "menu.showHidden": "Mostrar archivos y carpetas ocultos"
   }
 }

@@ -1,9 +1,9 @@
 <!--LANG_SWITCH-->
 [简体中文](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.zh.md) · [繁體中文](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.zh-Hant.md) · [English](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.en.md) · [العربية](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.ar.md) · [Deutsch](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.de.md) · [Español](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.es.md) · [Français](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.fr.md) · [हिन्दी](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.hi.md) · [Bahasa Indonesia](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.id.md) · [Italiano](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.it.md) · **日本語** · [한국어](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.ko.md) · [Nederlands](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.nl.md) · [Polski](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.pl.md) · [Português](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.pt.md) · [Русский](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.ru.md) · [ไทย](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.th.md) · [Türkçe](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.tr.md) · [Tiếng Việt](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.vi.md)
 
-![標準の「ファイル」ページのヘッダーにワークスペースツリーのアイコンが 1 つ追加され、そのメニューに固定・新しいタブでのプレビュー・その場でのプレビュー・概要とサポートが並びます。右のペインには標準プレビューのタブが 2 つ表示されています](images/window.en.png)
+![標準の「ファイル」ページのヘッダーにワークスペースツリーのアイコンが 1 つ追加され、そのメニューに固定・プレビュー方式・隠しファイルの表示などのオプションが並びます。右のペインには標準プレビューのタブが 2 つ表示されています](images/window.en.png)
 
-**ワークスペースファイルワークベンチ** は、もうひとつのファイルブラウザーではありません。DeepSeek Harness 標準の「ファイル」ページそのものを強化します。ページのヘッダーに **ワークスペースツリーのアイコン** を 1 つ追加するだけで、そのメニューには固定・新しいタブでのプレビュー・その場でのプレビュー・概要とサポートの 4 項目が並びます（プレビュー方式の 2 行は固定中にのみ表示されます）。ツリーを開くとピンが点灯して右サイドバーが 2 つのペインに分かれ、ファイルをクリックすると DSH 標準のプレビューに渡されます。既定ではエディターのようにファイルごとに新しいプレビュータブで開き、ワンクリックで 1 つのタブをその場で置き換える方式にも戻せます。パス・更新・検索・VS Code メニューはそのまま残ります。
+**ワークスペースファイルワークベンチ** は、もうひとつのファイルブラウザーではありません。DeepSeek Harness 標準の「ファイル」ページそのものを強化します。ページのヘッダーに **ワークスペースツリーのアイコン** を 1 つ追加するだけで、そのメニューには固定・新しいタブでのプレビュー・その場でのプレビュー・隠しファイル/フォルダーを表示・概要とサポートの 5 項目が並びます（プレビュー方式の 2 行は固定中にのみ表示されます）。ツリーを開くとピンが点灯して右サイドバーが 2 つのペインに分かれ、ファイルをクリックすると DSH 標準のプレビューに渡されます。既定ではエディターのようにファイルごとに新しいプレビュータブで開き、ワンクリックで 1 つのタブをその場で置き換える方式にも戻せます。パス・更新・検索・VS Code メニューはそのまま残ります。
 
 ## 機能
 
@@ -14,6 +14,7 @@
 - **必要に応じてその場で置き換え**: アイコンのメニューで **その場でプレビュー** を選ぶと、1 つのプレビュータブの中身が切り替わる従来の動作に戻ります（2 行は独立しており、チェックマークが現在のモードを示します。固定中にのみ意味を持ちます）。このモードでも **⌘/Ctrl クリック** で新しいタブを開けます。モードはセッションごとに記憶されます。
 - **再読み込み後も動作**: ページを更新したり DSH を再起動すると、ホストが 2 ペインのレイアウトを復元しますが、プラグインのメモリは空です。ファイルを開く前に、プラグインはすでに描画されているペインを採用し（読むのはページ構造だけで、ホストのレイアウト保存領域には一切触れません）、クリックがそのペインに届くようにします。ペインが統合されていた場合は再び分割します。
 - **チャットのリンクはプレビューペインに直接開く**: 固定中は、AI との会話からファイルを開くと（行番号への参照を含む）、ツリーペインで一瞬表示されてから移動されるのではなく、プレビューペインに直接開きます。ペインが 1 つしかない場合は、プラグインがそのペインを分割し、新しいペインでファイルを直接開きます。
+- **隠しファイル/フォルダーを表示**: メニューでチェックすると、ツリーは `.git`、`.trae`、`.DS_Store` のようなドットで始まる隠しファイルとディレクトリをすぐに一覧表示し、チェックを外すとすぐに隠します。これはホストの検索バーにある目のボタンが変更するのと同じ選択です（ワークスペースごとに記憶され、再読み込み後も保持されるため、メニューのチェック状態は常にホストのスイッチと一致します）。
 - **ワンクリックで位置を表示**: 固定中はプレビューヘッダーに照準ボタンが表示されます。クリックすると固定したツリーがそのファイルまで展開され、画面内にスクロールして行全体がハイライトされます。折りたたまれたフォルダーは段階的に開きます。固定を解除するとボタンは消えます。
 - **概要とサポート**: アイコンメニューの最後の項目は、どのプラグインのものかを示すダイアログを開きます。QQ グループ、作者の Alipay / WeChat 寄付用 QR コード、プラグインバージョン、GitHub / Gitee リポジトリを表示します。下部の **プラグインの詳細 ›** は DSH のプラグイン管理でこのバンドルのページを開き、有効化・無効化・設定ができます。QR コードはブラウザーを開かず DSH 内で比率を保って拡大されます。
 - **19 の UI 言語**: 右から左に書くアラビア語も含め、DSH の言語に即座に追従します。配布物は単一の `client.js` で、ビルド工程も追加の実行時依存もありません。
@@ -32,7 +33,8 @@
 3. ツリーでファイルをクリック → DSH 標準のプレビューで開きます（既定では新しいプレビュータブ）。
 4. 別のファイルをクリック → さらにタブが開き、それまでのタブは残ります。開いているファイルをクリックすると、そのタブにフォーカスするだけです。1 つのタブをその場で置き換える方式に戻すには、**ワークスペースツリーのアイコン** のメニューで **その場でプレビュー** を選びます（このモードでも ⌘/Ctrl クリックで新しいタブを開けます）。戻すときは **ファイルごとに新しいタブ** を選びます。
 5. 固定中は、プレビューヘッダーの照準ボタンをクリックすると、ツリーがそのファイルまで展開され行全体がハイライトされます（折りたたまれたフォルダーは段階的に開きます）。
-6. ホストの動作に戻すには、メニューの **固定**（右側に「固定済み」と表示）を選びます。もう一度選ぶと再び固定されます。メニューの最後の項目 **概要とサポート** でフィードバック用ダイアログを開けます。
+6. 隠しファイルも表示したいとき: **ワークスペースツリーアイコン** のメニューを開き、**隠しファイル/フォルダーを表示** にチェックを入れます。ツリーはドットで始まる隠しファイルとディレクトリをすぐに一覧表示します。チェックを外すとフィルターに戻ります。
+7. ホストの動作に戻すには、メニューの **固定**（右側に「固定済み」と表示）を選びます。もう一度選ぶと再び固定されます。メニューの最後の項目 **概要とサポート** でフィードバック用ダイアログを開けます。
 
 ## 安全性とプライバシー
 
@@ -52,4 +54,4 @@ QQ グループ: **391528810** — スキャンして参加してください。
 
 [![LaravelAdmin QQ グループの QR コード](https://cdn.jsdelivr.net/gh/laraveladmin-cn/dsh-stay-awake@main/docs/images/qq-group.png)](https://cdn.jsdelivr.net/gh/laraveladmin-cn/dsh-stay-awake@main/docs/images/qq-group.png)
 
-バージョン 0.8.6 · [GitHub](https://github.com/laraveladmin-cn/dsh-files-workbench) · [Gitee](https://gitee.com/zsping1989/dsh-files-workbench)。README の「プロジェクトを支援する」セクションに作者の寄付用 QR コードがあります。ファイルヘッダーのアイコンメニューの **概要とサポート** からも同じダイアログを開け、QR コードはその場で拡大できます。ダイアログ内の **プラグインの詳細 ›** は DSH のプラグイン管理でこのプラグインのページを開き、有効化・無効化・設定を行えます。
+バージョン 0.9.0 · [GitHub](https://github.com/laraveladmin-cn/dsh-files-workbench) · [Gitee](https://gitee.com/zsping1989/dsh-files-workbench)。README の「プロジェクトを支援する」セクションに作者の寄付用 QR コードがあります。ファイルヘッダーのアイコンメニューの **概要とサポート** からも同じダイアログを開け、QR コードはその場で拡大できます。ダイアログ内の **プラグインの詳細 ›** は DSH のプラグイン管理でこのプラグインのページを開き、有効化・無効化・設定を行えます。

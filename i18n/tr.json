@@ -31,6 +31,7 @@
     "menu.pinned": "Sabitlendi",
     "menu.unpinned": "Sabit değil",
     "menu.modeTabs": "Dosya başına yeni sekme",
-    "menu.modeReplace": "Yerinde önizleme (bu sekmede değiştirir)"
+    "menu.modeReplace": "Yerinde önizleme (bu sekmede değiştirir)",
+    "menu.showHidden": "Gizli dosya ve klasörleri göster"
   }
 }
