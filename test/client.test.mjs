@@ -394,3 +394,23 @@ test('code navigation uses the Host bridge and never takes over the preview', ()
   assert.match(client, /navRequestSetup\(extension, false\)/)
   assert.ok(client.includes("navShowToast(navMenuText('vueUnsupported'), false, false, 15000, true)"))
 })
+
+test('selections in rendered and PDF previews reach the conversation too', () => {
+  // Markdown renders without source-line anchors and PDF/Office expose their
+  // selectable text through the pdf.js text layer: both open the same
+  // copy/paste menu, quoting the file path (and page range) instead of a
+  // line/column range that their rendered DOM cannot provide.
+  assert.ok(client.includes("const NAV_MARKDOWN_BODY = '[data-document-markdown]'"))
+  assert.ok(client.includes("const NAV_PDF_BODY = '[data-pdf-preview]'"))
+  assert.ok(client.includes("const NAV_PDF_PAGE = '[data-pdf-page]'"))
+  assert.match(client, /const renderedBody = sourceBody === null \|\| sourceBody === undefined/)
+  assert.match(client, /target\.closest\(NAV_MARKDOWN_BODY\) \?\? target\.closest\(NAV_PDF_BODY\)/)
+  assert.match(client, /textOnly: true/)
+  assert.match(client, /function navPdfPagesOf\(range\)/)
+  assert.match(client, /'Pages: ' \+ pages/)
+  assert.match(client, /value\.textOnly === true/)
+  // The same menu rows (copy / new conversation / recent conversation) are used.
+  assert.ok(client.includes("'dsh-files-workbench/selection'"))
+  // Rendered formats still carry the owning file path from the tab wrapper.
+  assert.match(client, /path: owner\.path,\n\s*text,/)
+})

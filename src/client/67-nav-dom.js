@@ -12,6 +12,12 @@
         const NAV_CODE_BODY = '[data-code-preview]'
         /** The host's plain-text preview root. */
         const NAV_PLAIN_BODY = '[data-textpreview-plain]'
+        /** The host's rendered-Markdown preview root; its text has no source-line anchors. */
+        const NAV_MARKDOWN_BODY = '[data-document-markdown]'
+        /** The host's PDF/Office preview root; text comes from the pdf.js text layer, without source lines. */
+        const NAV_PDF_BODY = '[data-pdf-preview]'
+        /** One page of a PDF/Office preview; the attribute is the 1-based page number. */
+        const NAV_PDF_PAGE = '[data-pdf-page]'
         /** The tab body wrapper that names the tab it renders. */
         const NAV_TAB = '[data-sidebar-right-tab]'
         /** A docked pane or a floating panel, either of which can hold previews. */

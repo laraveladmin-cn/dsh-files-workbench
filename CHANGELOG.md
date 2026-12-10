@@ -1,5 +1,15 @@
 # 变更记录 · Changelog
 
+## 0.14.0 — 2026-12-10
+
+### 新增：Markdown / PDF / Office 预览里选中的文本也能「复制 / 粘贴到对话」
+
+- **背景**：0.12.0 的选中右键菜单只挂在代码预览（`[data-code-preview] pre .line`）与纯文本预览（`[data-textpreview-plain] [data-textpreview-line]`）上；Markdown 渲染预览（`[data-document-markdown]`）没有源码行锚点，PDF/Office 预览（`[data-pdf-preview]` 的 pdf.js 文本层）也没有行锚，右键只会出宿主默认的「复制」，没法把选中的文字带进对话。
+- **新增**：`src/client/67-nav-dom.js` 增加渲染型预览的 DOM 契约常量（Markdown / PDF / Office 页面）；`src/client/73-selection-actions.js` 把右键接管扩展到这两类预览——选中非空文本后同样弹出「复制选中内容 / 粘贴到新会话 / 粘贴到最近会话」；引用格式为 `File: <绝对路径>` +（PDF/Office 另加 `Pages: <起>-<止>`）+ 选中文本，**不再编造行列**（渲染型预览没有源码行号）；预览头部操作组的「粘贴到…」也会带上当前渲染型预览里的选区。代码 / 纯文本预览仍是精确的 `Range: 起行:起列-止行:止列` + 围栏代码，行为不变。
+- **明确不支持**：HTML 预览（宿主用 `sandbox` 隔离子 iframe 渲染，父页面读不到框内选区）、Excel 预览（`@fortune-sheet/react` 画布，自有「复制」右键菜单）、图片 / 二进制预览（没有可选文本），仍走宿主默认行为。
+- **验证**：隔离宿主 + headless Chrome CDP（link 安装本仓库；临时 `window.__fw` 探针捕获 `insertQuote` 实参，验证后重建清除）：Markdown 选区右键 → 菜单三项，粘贴到最近会话得到 `File: …/fw-e2e-selection.md` + 选中文字（无 Range）；PDF 选区得到 `File: …/fw-e2e-selection.pdf` + `Pages: 1` + 文本；代码预览选中第 2 行回归得到 `Range: 2:1-2:17`；纯文本预览同样带 Range；全程 0 console error。`npm test` **148/148**、`npm run check` 全链通过。
+- **文档**：需求文档 v0.27（FR-14″、AC-48）、实现记录 v1.45（§43、M28）、DOC-08 更新支持范围、AGENTS、19 语言 README / 详情页 / docs/README 同步。
+
 ## 0.13.1 — 2026-12-10
 
 ### 修复：固定树后，对话里的网页链接会盖住左侧文件树

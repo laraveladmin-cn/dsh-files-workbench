@@ -2074,7 +2074,7 @@ window.__ModuleLoader__.load({
     /** The plugin's own preview tab type up to 0.3.x, retired in 0.4.0. */
     const LEGACY_PREVIEW_KIND = 'files-workbench-preview'
     const STORAGE_KEY = 'dsh-files-workbench.state.v1'
-    const PLUGIN_VERSION = '0.13.1'
+    const PLUGIN_VERSION = '0.14.0'
     /** The npm package name, also the id the Plugins panel knows the bundle by. */
     const PACKAGE_NAME = 'dsh-files-workbench'
     const CURRENT_KEY = 'current'
@@ -3849,6 +3849,12 @@ window.__ModuleLoader__.load({
         const NAV_CODE_BODY = '[data-code-preview]'
         /** The host's plain-text preview root. */
         const NAV_PLAIN_BODY = '[data-textpreview-plain]'
+        /** The host's rendered-Markdown preview root; its text has no source-line anchors. */
+        const NAV_MARKDOWN_BODY = '[data-document-markdown]'
+        /** The host's PDF/Office preview root; text comes from the pdf.js text layer, without source lines. */
+        const NAV_PDF_BODY = '[data-pdf-preview]'
+        /** One page of a PDF/Office preview; the attribute is the 1-based page number. */
+        const NAV_PDF_PAGE = '[data-pdf-page]'
         /** The tab body wrapper that names the tab it renders. */
         const NAV_TAB = '[data-sidebar-right-tab]'
         /** A docked pane or a floating panel, either of which can hold previews. */
@@ -5731,16 +5737,34 @@ window.__ModuleLoader__.load({
           const extension = dot < 0 ? '' : name.slice(dot + 1).toLowerCase()
           return NAV_FENCE_LANGUAGES[extension] ?? extension
         }
-        /** A quote whose text names the file and range around the code. */
+        /**
+         * A quote for one selection. Source text (the code and plain previews)
+         * carries the 1-based line/column range; rendered previews (Markdown,
+         * PDF and Office) have no source-line anchors, so their quote carries
+         * the file path and, for PDF/Office, the page range instead.
+         */
         function navSelectionQuote(value) {
           const code = typeof value.text === 'string' ? value.text : ''
+          const name = value.path.slice(value.path.lastIndexOf('/') + 1)
+          if (value.textOnly === true) {
+            const pages = typeof value.pages === 'string' && value.pages !== '' ? value.pages : undefined
+            const header = 'File: ' + value.path + '\n' + (pages === undefined ? '' : 'Pages: ' + pages + '\n')
+            return {
+              text: header + code,
+              summary: {
+                label: pages === undefined ? name : name + ' · ' + pages,
+                title: value.path,
+                detail: pages === undefined ? '' : pages,
+                body: code,
+              },
+            }
+          }
           const range = value.startLine + ':' + value.startColumn + '-' + value.endLine + ':' + value.endColumn
           let longest = 0
           for (const match of code.matchAll(/`+/g)) longest = Math.max(longest, match[0].length)
           const fence = '`'.repeat(Math.max(3, longest + 1))
           const header = 'File: ' + value.path + '\nRange: ' + range + '\n'
           const text = header + fence + navFenceLanguage(value.path) + '\n' + code + '\n' + fence
-          const name = value.path.slice(value.path.lastIndexOf('/') + 1)
           return {
             text,
             summary: { label: name + ' ' + range, title: value.path, detail: range, body: code },
@@ -5790,6 +5814,25 @@ window.__ModuleLoader__.load({
           const line = plain ? navPlainRowLine(row, index) : index + 1
           return { index, line, column: clamped, text, row }
         }
+        /**
+         * The 1-based page range one PDF/Office selection covers, when both
+         * corners sit inside the pdf.js text layer's page wrappers.
+         */
+        function navPdfPagesOf(range) {
+          const pageOf = node => {
+            const element = node !== null && node !== undefined && node.nodeType === 3 ? node.parentElement : node
+            if (!(element instanceof Element)) return undefined
+            const page = element.closest(NAV_PDF_PAGE)
+            if (page === null || page === undefined) return undefined
+            const value = Number(page.getAttribute('data-pdf-page'))
+            return Number.isFinite(value) && value > 0 ? value : undefined
+          }
+          const start = pageOf(range.startContainer)
+          if (start === undefined) return undefined
+          const end = pageOf(range.endContainer) ?? start
+          return start === end ? String(start) : start + '-' + end
+        }
+
         /** The text one selection covers, assembled from its row texts. */
         function navSelectionText(start, end, text) {
           if (start.index === end.index) return start.text.slice(start.column, end.column)
@@ -5825,7 +5868,11 @@ window.__ModuleLoader__.load({
         function navSelectionTarget(event) {
           const target = event !== undefined && event !== null ? event.target : undefined
           if (!(target instanceof Element)) return undefined
-          const body = target.closest(NAV_CODE_BODY) ?? target.closest(NAV_PLAIN_BODY)
+          const sourceBody = target.closest(NAV_CODE_BODY) ?? target.closest(NAV_PLAIN_BODY)
+          const renderedBody = sourceBody === null || sourceBody === undefined
+            ? (target.closest(NAV_MARKDOWN_BODY) ?? target.closest(NAV_PDF_BODY))
+            : undefined
+          const body = sourceBody ?? renderedBody
           if (body === null || body === undefined) return undefined
           const owner = navPreviewTabOf(target)
           if (owner === undefined) return undefined
@@ -5833,6 +5880,18 @@ window.__ModuleLoader__.load({
           if (selection === null || selection === undefined || selection.rangeCount === 0 || selection.isCollapsed === true) return undefined
           const range = selection.getRangeAt(0)
           if (body.contains(range.startContainer) !== true || body.contains(range.endContainer) !== true) return undefined
+          if (sourceBody === null || sourceBody === undefined) {
+            const text = typeof selection.toString === 'function' ? selection.toString() : ''
+            if (text.trim() === '') return undefined
+            const pages = navPdfPagesOf(range)
+            return {
+              sessionId: owner.sessionId,
+              path: owner.path,
+              text,
+              textOnly: true,
+              ...(pages === undefined ? {} : { pages }),
+            }
+          }
           const rows = navPreviewRows(body)
           if (rows.length === 0) return undefined
           const plain = body.matches(NAV_PLAIN_BODY)
