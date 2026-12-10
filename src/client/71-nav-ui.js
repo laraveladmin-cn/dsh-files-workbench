@@ -245,7 +245,7 @@
           const toastNode = toast === undefined ? null : h('div', {
             style: {
               ...style.navToast,
-              ...(toast.cancelable === true || toast.closable === true
+              ...(toast.cancelable === true || toast.closable === true || toast.action !== undefined
                 ? { pointerEvents: 'auto', display: 'inline-flex', alignItems: 'center', gap: 10 }
                 : null),
               ...(toast.closable === true ? { paddingRight: 26 } : null),
@@ -253,6 +253,19 @@
             role: 'status',
             'data-files-workbench-nav-toast': '',
           }, toast.text,
+          toast.action !== undefined
+            ? h('button', {
+              type: 'button',
+              style: style.navToastAction,
+              'data-files-workbench-nav-action': '',
+              onClick: event => {
+                event.stopPropagation()
+                const action = toast.action
+                navDismissToast()
+                if (action !== undefined && typeof action.onClick === 'function') action.onClick()
+              },
+            }, toast.action.label)
+            : null,
           toast.cancelable === true
             ? h('button', {
               type: 'button',

@@ -244,14 +244,21 @@
           FilesActions,
         )), 'files-workbench: files actions')
 
-        // Copy the previewed file's path from the header. The entry sorts before
-        // the host's open-in-app control (default order 0), so it is the leftmost
-        // control of the action group on the right, immediately before the
-        // editor/open-with button; unlike the reveal control it needs no pin.
+        // The preview header's own action group: copy path and "add to
+        // conversation" live behind one disclosure. The entry sorts before the
+        // host's open-in-app control (default order 0), so it is the leftmost
+        // control of the action group on the right; unlike the reveal control it
+        // needs no pin.
         ctx.effect(() => ctx.slots.inject('sidebar.right.tab.document.actions', () => ctx.slots.register(
-          { name: 'sidebar.right.tab.document.actions', id: 'dsh-files-workbench/copy-path', order: -5, locale: NS },
-          CopyPathAction,
-        )), 'files-workbench: copy path action')
+          { name: 'sidebar.right.tab.document.actions', id: 'dsh-files-workbench/preview-actions', order: -5, locale: NS },
+          PreviewActionGroup,
+        )), 'files-workbench: preview actions group')
+
+        // Selection actions: the preview body's right-click menu and the
+        // "add to conversation" items in the header group. The selectionMenu
+        // switch owns the right-click takeover (off restores the native menu);
+        // addToChat only removes the conversation rows.
+        ctx.effect(() => installSelectionActions(), 'files-workbench: selection actions')
 
         // The native preview header is a list slot owned by the document
         // preview; the plugin adds one reveal control there, and only lights it

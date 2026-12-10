@@ -799,6 +799,7 @@ window.__ModuleLoader__.load({
         autoReady: '已自动配置 {ext} 语言服务',
         autoFailed: '自动配置失败，可复制安装提示交给 AI 助手',
         autoButton: '一键安装并启用',
+        configure: '配置语言服务',
         lookupSlow: '正在查询定义（大项目首次会建索引，请稍候）…',
       },
       'zh-Hant': {
@@ -814,6 +815,7 @@ window.__ModuleLoader__.load({
         autoReady: '已自動設定 {ext} 語言服務',
         autoFailed: '自動設定失敗，可複製安裝提示交給 AI 助手',
         autoButton: '一鍵安裝並啟用',
+        configure: '設定語言服務',
         lookupSlow: '正在查詢定義（大型專案首次會建索引，請稍候）…',
       },
       'en': {
@@ -829,6 +831,7 @@ window.__ModuleLoader__.load({
         autoReady: 'The {ext} language service is ready',
         autoFailed: 'Automatic setup failed — copy the install brief to an AI assistant',
         autoButton: 'Install and enable',
+        configure: 'Configure language service',
         lookupSlow: 'Looking up the definition (the first query in a large project builds an index)…',
       },
       'ar': {
@@ -844,6 +847,7 @@ window.__ModuleLoader__.load({
         autoReady: 'تم إعداد خدمة اللغة لـ {ext} تلقائيًا',
         autoFailed: 'فشل الإعداد التلقائي — انسخ إرشادات التثبيت إلى مساعد ذكاء اصطناعي',
         autoButton: 'تثبيت وتمكين',
+        configure: 'تهيئة خدمة اللغة',
         lookupSlow: 'جارٍ البحث عن التعريف (أول استعلام في مشروع كبير يبني فهرسًا)…',
       },
       'de': {
@@ -859,6 +863,7 @@ window.__ModuleLoader__.load({
         autoReady: '{ext}-Sprachdienst ist eingerichtet',
         autoFailed: 'Automatische Einrichtung fehlgeschlagen — Installationshinweis an einen KI-Assistenten kopieren',
         autoButton: 'Installieren und aktivieren',
+        configure: 'Sprachdienst einrichten',
         lookupSlow: 'Definition wird gesucht (beim ersten Mal wird in großen Projekten ein Index aufgebaut)…',
       },
       'es': {
@@ -874,6 +879,7 @@ window.__ModuleLoader__.load({
         autoReady: 'Servicio para {ext} configurado automáticamente',
         autoFailed: 'La configuración automática falló; copia la guía en un asistente de IA',
         autoButton: 'Instalar y activar',
+        configure: 'Configurar servicio de lenguaje',
         lookupSlow: 'Buscando la definición (la primera consulta crea un índice en proyectos grandes)…',
       },
       'fr': {
@@ -889,6 +895,7 @@ window.__ModuleLoader__.load({
         autoReady: 'Service {ext} configuré automatiquement',
         autoFailed: 'La configuration automatique a échoué — copiez l’aide d’installation dans un assistant IA',
         autoButton: 'Installer et activer',
+        configure: 'Configurer le service de langage',
         lookupSlow: 'Recherche de la définition (le premier appel crée un index dans un grand projet)…',
       },
       'hi': {
@@ -904,6 +911,7 @@ window.__ModuleLoader__.load({
         autoReady: '{ext} भाषा सेवा स्वतः कॉन्फ़िगर हो गई',
         autoFailed: 'स्वतः कॉन्फ़िगरेशन विफल — इंस्टॉल निर्देश AI सहायक को कॉपी करें',
         autoButton: 'इंस्टॉल करें और सक्षम करें',
+        configure: 'भाषा सेवा कॉन्फ़िगर करें',
         lookupSlow: 'परिभाषा खोजी जा रही है (बड़े प्रोजेक्ट में पहली क्वेरी इंडेक्स बनाती है)…',
       },
       'id': {
@@ -919,6 +927,7 @@ window.__ModuleLoader__.load({
         autoReady: 'Layanan bahasa {ext} siap otomatis',
         autoFailed: 'Penyiapan otomatis gagal — salin panduan ke asisten AI',
         autoButton: 'Pasang dan aktifkan',
+        configure: 'Konfigurasikan layanan bahasa',
         lookupSlow: 'Mencari definisi (kueri pertama di proyek besar membangun indeks)…',
       },
       'it': {
@@ -934,6 +943,7 @@ window.__ModuleLoader__.load({
         autoReady: 'Servizio per {ext} configurato automaticamente',
         autoFailed: 'Configurazione automatica non riuscita — copia la guida in un assistente AI',
         autoButton: 'Installa e attiva',
+        configure: 'Configura il servizio linguistico',
         lookupSlow: 'Ricerca della definizione (la prima query in un progetto grande crea un indice)…',
       },
       'ja': {
@@ -949,6 +959,7 @@ window.__ModuleLoader__.load({
         autoReady: '{ext} の言語サービスを自動設定しました',
         autoFailed: '自動設定に失敗しました。インストール手順を AI アシスタントにコピーしてください',
         autoButton: 'インストールして有効化',
+        configure: '言語サービスを設定',
         lookupSlow: '定義を検索しています（大きなプロジェクトでは初回に索引を作成します）…',
       },
       'ko': {
@@ -964,6 +975,7 @@ window.__ModuleLoader__.load({
         autoReady: '{ext} 언어 서비스가 자동 설정되었습니다',
         autoFailed: '자동 설정에 실패했습니다. 설치 안내를 AI 어시스턴트에 복사하세요',
         autoButton: '설치 후 사용',
+        configure: '언어 서비스 설정',
         lookupSlow: '정의를 찾는 중입니다(대형 프로젝트는 첫 조회 시 인덱스를 만듭니다)…',
       },
       'nl': {
@@ -979,6 +991,7 @@ window.__ModuleLoader__.load({
         autoReady: 'Taaldienst voor {ext} is automatisch ingesteld',
         autoFailed: 'Automatische installatie mislukt — kopieer de installatiehulp naar een AI-assistent',
         autoButton: 'Installeren en inschakelen',
+        configure: 'Taaldienst configureren',
         lookupSlow: 'Definitie opzoeken (de eerste query bouwt in grote projecten een index op)…',
       },
       'pl': {
@@ -994,6 +1007,7 @@ window.__ModuleLoader__.load({
         autoReady: 'Usługa dla {ext} skonfigurowana automatycznie',
         autoFailed: 'Automatyczna konfiguracja nie powiodła się — skopiuj instrukcję do asystenta AI',
         autoButton: 'Zainstaluj i włącz',
+        configure: 'Skonfiguruj usługę językową',
         lookupSlow: 'Wyszukiwanie definicji (pierwsze zapytanie w dużym projekcie buduje indeks)…',
       },
       'pt': {
@@ -1009,6 +1023,7 @@ window.__ModuleLoader__.load({
         autoReady: 'Serviço para {ext} configurado automaticamente',
         autoFailed: 'A configuração automática falhou — copie o guia para um assistente de IA',
         autoButton: 'Instalar e ativar',
+        configure: 'Configurar serviço de linguagem',
         lookupSlow: 'Procurando a definição (a primeira consulta cria um índice em projetos grandes)…',
       },
       'ru': {
@@ -1024,6 +1039,7 @@ window.__ModuleLoader__.load({
         autoReady: 'Языковая служба {ext} настроена',
         autoFailed: 'Автонастройка не удалась — скопируйте инструкцию в ИИ-ассистент',
         autoButton: 'Установить и включить',
+        configure: 'Настроить языковую службу',
         lookupSlow: 'Поиск определения (в большом проекте первый запрос строит индекс)…',
       },
       'th': {
@@ -1039,6 +1055,7 @@ window.__ModuleLoader__.load({
         autoReady: 'ตั้งค่าบริการภาษาสำหรับ {ext} แล้ว',
         autoFailed: 'ตั้งค่าอัตโนมัติไม่สำเร็จ — คัดลอกคำแนะนำไปยังผู้ช่วย AI',
         autoButton: 'ติดตั้งและเปิดใช้งาน',
+        configure: 'ตั้งค่าบริการภาษา',
         lookupSlow: 'กำลังค้นหาคำจำกัดความ (คำขอแรกในโปรเจกต์ใหญ่จะสร้างดัชนี)…',
       },
       'tr': {
@@ -1054,6 +1071,7 @@ window.__ModuleLoader__.load({
         autoReady: '{ext} dil hizmeti otomatik yapılandırıldı',
         autoFailed: 'Otomatik yapılandırma başarısız — kurulum metnini bir yapay zekâ asistanına kopyalayın',
         autoButton: 'Kur ve etkinleştir',
+        configure: 'Dil hizmetini yapılandır',
         lookupSlow: 'Tanım aranıyor (büyük projelerde ilk sorgu dizin oluşturur)…',
       },
       'vi': {
@@ -1069,6 +1087,7 @@ window.__ModuleLoader__.load({
         autoReady: 'Đã tự động cấu hình dịch vụ cho {ext}',
         autoFailed: 'Tự động cấu hình thất bại — hãy sao chép hướng dẫn vào trợ lý AI',
         autoButton: 'Cài đặt và bật',
+        configure: 'Cấu hình dịch vụ ngôn ngữ',
         lookupSlow: 'Đang tìm định nghĩa (lần truy vấn đầu trong dự án lớn sẽ tạo chỉ mục)…',
       },
     }
@@ -1098,6 +1117,14 @@ window.__ModuleLoader__.load({
         timeout: '查询超时（{seconds}s）：语言服务器未响应',
         vueUnsupported: 'Vue 跳转需要兼容语言服务 @vue/language-server@1.8.27：请在安装对话框一键更新，并完全重启 DSH 后再试（Volar 3.x 无法在 DSH 通用通道中跳转）。',
         dismiss: '关闭提示',
+        copySelection: '复制选中内容',
+        selectionMenu: '选中右键菜单',
+        addToChat: '添加到对话',
+        newChat: '粘贴到新会话',
+        recentChat: '粘贴到最近会话',
+        previewActions: '预览操作',
+        chatFailed: '添加到对话失败（输入框忙碌或会话不可用）',
+        copyFailed: '复制失败',
         hostStale: '跳转功能已更新：请完全退出并重开 DSH 后生效（当前运行的是旧版核心）。',
       },
       'zh-Hant': {
@@ -1112,6 +1139,14 @@ window.__ModuleLoader__.load({
         timeout: '查詢逾時（{seconds}s）：語言伺服器未回應',
         vueUnsupported: 'Vue 跳轉需要相容語言服務 @vue/language-server@1.8.27：請在安裝對話框一鍵更新，並完全重新啟動 DSH 後再試（Volar 3.x 無法在 DSH 通用通道中跳轉）。',
         dismiss: '關閉提示',
+        copySelection: '複製選取內容',
+        selectionMenu: '選取右鍵選單',
+        addToChat: '新增到對話',
+        newChat: '貼到新對話',
+        recentChat: '貼到最近對話',
+        previewActions: '預覽操作',
+        chatFailed: '新增到對話失敗（輸入框忙碌或工作階段不可用）',
+        copyFailed: '複製失敗',
         hostStale: '跳轉功能已更新：請完全結束並重新開啟 DSH 後生效（目前執行的是舊版核心）。',
       },
       'en': {
@@ -1126,6 +1161,14 @@ window.__ModuleLoader__.load({
         timeout: 'Query timed out after {seconds}s: the language server did not respond',
         vueUnsupported: 'Vue navigation needs @vue/language-server@1.8.27: use the install dialog to switch, then fully restart DSH and try again (Volar 3.x cannot navigate through DSH’s generic channel).',
         dismiss: 'Dismiss',
+        copySelection: 'Copy selection',
+        selectionMenu: 'Selection context menu',
+        addToChat: 'Add to conversation',
+        newChat: 'Paste into new conversation',
+        recentChat: 'Paste into recent conversation',
+        previewActions: 'Preview actions',
+        chatFailed: 'Could not add to the conversation (composer busy or session unavailable)',
+        copyFailed: 'Copy failed',
         hostStale: 'Navigation was updated: fully quit and reopen DSH for it to take effect (the running core is older).',
       },
       'ar': {
@@ -1140,6 +1183,14 @@ window.__ModuleLoader__.load({
         timeout: 'انتهت مهلة الاستعلام بعد {seconds} ثانية: لم يستجب خادم اللغة',
         vueUnsupported: 'يتطلب التنقل في Vue حزمة @vue/language-server@1.8.27: استخدم مربع حوار التثبيت ثم أعد تشغيل DSH بالكامل (Volar 3.x لا يعمل عبر قناة DSH العامة).',
         dismiss: 'إغلاق',
+        copySelection: 'نسخ التحديد',
+        selectionMenu: 'قائمة سياق التحديد',
+        addToChat: 'إضافة إلى المحادثة',
+        newChat: 'لصق في محادثة جديدة',
+        recentChat: 'لصق في أحدث محادثة',
+        previewActions: 'إجراءات المعاينة',
+        chatFailed: 'تعذّرت الإضافة إلى المحادثة (المحرر مشغول أو الجلسة غير متاحة)',
+        copyFailed: 'فشل النسخ',
         hostStale: 'تم تحديث التنقل: أغلق DSH بالكامل وأعد فتحه ليصبح ساريًا (النواة العاملة أقدم).',
       },
       'de': {
@@ -1154,6 +1205,14 @@ window.__ModuleLoader__.load({
         timeout: 'Zeitüberschreitung nach {seconds}s: Der Sprachdienst antwortet nicht',
         vueUnsupported: 'Vue-Navigation benötigt @vue/language-server@1.8.27: im Installationsdialog wechseln, DSH vollständig neu starten (Volar 3.x funktioniert im allgemeinen DSH-Kanal nicht).',
         dismiss: 'Schließen',
+        copySelection: 'Auswahl kopieren',
+        selectionMenu: 'Kontextmenü für Auswahl',
+        addToChat: 'Zum Gespräch hinzufügen',
+        newChat: 'In neues Gespräch einfügen',
+        recentChat: 'In letztes Gespräch einfügen',
+        previewActions: 'Vorschauaktionen',
+        chatFailed: 'Konnte nicht zum Gespräch hinzufügen (Eingabe beschäftigt oder Sitzung nicht verfügbar)',
+        copyFailed: 'Kopieren fehlgeschlagen',
         hostStale: 'Navigation wurde aktualisiert: DSH vollständig beenden und neu öffnen (der laufende Kern ist älter).',
       },
       'es': {
@@ -1168,6 +1227,14 @@ window.__ModuleLoader__.load({
         timeout: 'Tiempo de espera agotado tras {seconds}s: el servicio de lenguaje no responde',
         vueUnsupported: 'La navegación de Vue requiere @vue/language-server@1.8.27: cambia desde el diálogo de instalación y reinicia DSH por completo (Volar 3.x no funciona en el canal genérico de DSH).',
         dismiss: 'Cerrar',
+        copySelection: 'Copiar selección',
+        selectionMenu: 'Menú contextual de selección',
+        addToChat: 'Añadir a la conversación',
+        newChat: 'Pegar en una conversación nueva',
+        recentChat: 'Pegar en la conversación reciente',
+        previewActions: 'Acciones de vista previa',
+        chatFailed: 'No se pudo añadir a la conversación (entrada ocupada o sesión no disponible)',
+        copyFailed: 'Error al copiar',
         hostStale: 'La navegación se actualizó: cierra DSH por completo y vuelve a abrirlo (el núcleo en ejecución es anterior).',
       },
       'fr': {
@@ -1182,6 +1249,14 @@ window.__ModuleLoader__.load({
         timeout: 'Délai dépassé après {seconds}s : le service de langage ne répond pas',
         vueUnsupported: 'La navigation Vue nécessite @vue/language-server@1.8.27 : utilisez la boîte d’installation puis redémarrez complètement DSH (Volar 3.x ne fonctionne pas via le canal générique de DSH).',
         dismiss: 'Fermer',
+        copySelection: 'Copier la sélection',
+        selectionMenu: 'Menu contextuel de sélection',
+        addToChat: 'Ajouter à la conversation',
+        newChat: 'Coller dans une nouvelle conversation',
+        recentChat: 'Coller dans la conversation récente',
+        previewActions: 'Actions d’aperçu',
+        chatFailed: 'Impossible d’ajouter à la conversation (saisie occupée ou session indisponible)',
+        copyFailed: 'Échec de la copie',
         hostStale: 'La navigation a été mise à jour : quittez complètement DSH et rouvrez-le (le noyau en cours est plus ancien).',
       },
       'hi': {
@@ -1196,6 +1271,14 @@ window.__ModuleLoader__.load({
         timeout: '{seconds} सेकंड बाद क्वेरी समय-सीमा समाप्त: भाषा सर्वर ने जवाब नहीं दिया',
         vueUnsupported: 'Vue नेविगेशन के लिए @vue/language-server@1.8.27 चाहिए: इंस्टॉल डायलॉग से बदलें और DSH को पूरी तरह पुनः प्रारंभ करें (Volar 3.x सामान्य DSH चैनल में काम नहीं करता)।',
         dismiss: 'बंद करें',
+        copySelection: 'चयन कॉपी करें',
+        selectionMenu: 'चयन संदर्भ मेनू',
+        addToChat: 'बातचीत में जोड़ें',
+        newChat: 'नई बातचीत में पेस्ट करें',
+        recentChat: 'हाल की बातचीत में पेस्ट करें',
+        previewActions: 'पूर्वावलोकन क्रियाएँ',
+        chatFailed: 'बातचीत में जोड़ नहीं सके (इनपुट व्यस्त या सत्र उपलब्ध नहीं)',
+        copyFailed: 'कॉपी विफल',
         hostStale: 'नेविगेशन अपडेट हुआ: पूरी तरह DSH बंद कर फिर खोलें (चल रहा कोर पुराना है)।',
       },
       'id': {
@@ -1210,6 +1293,14 @@ window.__ModuleLoader__.load({
         timeout: 'Kueri melewati batas waktu setelah {seconds} detik: server bahasa tidak merespons',
         vueUnsupported: 'Navigasi Vue memerlukan @vue/language-server@1.8.27: ganti lewat dialog instalasi lalu mulai ulang DSH sepenuhnya (Volar 3.x tidak berfungsi di kanal DSH umum).',
         dismiss: 'Tutup',
+        copySelection: 'Salin pilihan',
+        selectionMenu: 'Menu klik kanan pilihan',
+        addToChat: 'Tambahkan ke percakapan',
+        newChat: 'Tempel ke percakapan baru',
+        recentChat: 'Tempel ke percakapan terbaru',
+        previewActions: 'Tindakan pratinjau',
+        chatFailed: 'Gagal menambahkan ke percakapan (input sibuk atau sesi tidak tersedia)',
+        copyFailed: 'Gagal menyalin',
         hostStale: 'Navigasi diperbarui: tutup DSH sepenuhnya lalu buka lagi (inti yang berjalan lebih lama).',
       },
       'it': {
@@ -1224,6 +1315,14 @@ window.__ModuleLoader__.load({
         timeout: 'Timeout dopo {seconds}s: il servizio linguistico non risponde',
         vueUnsupported: 'La navigazione Vue richiede @vue/language-server@1.8.27: usa la finestra di installazione e riavvia DSH completamente (Volar 3.x non funziona nel canale generico DSH).',
         dismiss: 'Chiudi',
+        copySelection: 'Copia selezione',
+        selectionMenu: 'Menu contestuale della selezione',
+        addToChat: 'Aggiungi alla conversazione',
+        newChat: 'Incolla in una nuova conversazione',
+        recentChat: 'Incolla nella conversazione recente',
+        previewActions: 'Azioni di anteprima',
+        chatFailed: 'Impossibile aggiungere alla conversazione (input occupato o sessione non disponibile)',
+        copyFailed: 'Copia non riuscita',
         hostStale: 'Navigazione aggiornata: chiudi completamente DSH e riaprilo (il core in esecuzione è più vecchio).',
       },
       'ja': {
@@ -1238,6 +1337,14 @@ window.__ModuleLoader__.load({
         timeout: '{seconds} 秒でタイムアウト: 言語サーバーが応答しません',
         vueUnsupported: 'Vue の遷移には @vue/language-server@1.8.27 が必要です。インストールダイアログで切り替え、DSH を完全に再起動してください（Volar 3.x は DSH の汎用チャネルでは動作しません）。',
         dismiss: '閉じる',
+        copySelection: '選択範囲をコピー',
+        selectionMenu: '選択範囲の右クリックメニュー',
+        addToChat: '会話に追加',
+        newChat: '新しい会話に貼り付け',
+        recentChat: '最近の会話に貼り付け',
+        previewActions: 'プレビュー操作',
+        chatFailed: '会話に追加できませんでした（入力欄が使用中かセッションが利用できません）',
+        copyFailed: 'コピーに失敗しました',
         hostStale: 'ナビゲーションが更新されました。DSH を完全に終了して再起動してください（実行中のコアが古いままです）。',
       },
       'ko': {
@@ -1252,6 +1359,14 @@ window.__ModuleLoader__.load({
         timeout: '{seconds}초 후 시간 초과: 언어 서버가 응답하지 않습니다',
         vueUnsupported: 'Vue 탐색에는 @vue/language-server@1.8.27이 필요합니다. 설치 대화상자에서 전환한 뒤 DSH를 완전히 재시작하세요(Volar 3.x는 DSH 일반 채널에서 동작하지 않습니다).',
         dismiss: '닫기',
+        copySelection: '선택 항목 복사',
+        selectionMenu: '선택 영역 우클릭 메뉴',
+        addToChat: '대화에 추가',
+        newChat: '새 대화에 붙여넣기',
+        recentChat: '최근 대화에 붙여넣기',
+        previewActions: '미리보기 작업',
+        chatFailed: '대화에 추가하지 못했습니다(입력창이 사용 중이거나 세션을 사용할 수 없음)',
+        copyFailed: '복사 실패',
         hostStale: '탐색이 업데이트되었습니다. DSH를 완전히 종료했다가 다시 여세요(실행 중인 코어가 이전 버전입니다).',
       },
       'nl': {
@@ -1266,6 +1381,14 @@ window.__ModuleLoader__.load({
         timeout: 'Time-out na {seconds}s: de taaldienst reageert niet',
         vueUnsupported: 'Vue-navigatie vereist @vue/language-server@1.8.27: wissel via het installatiedialoog en herstart DSH volledig (Volar 3.x werkt niet via het algemene DSH-kanaal).',
         dismiss: 'Sluiten',
+        copySelection: 'Selectie kopiëren',
+        selectionMenu: 'Contextmenu voor selectie',
+        addToChat: 'Aan gesprek toevoegen',
+        newChat: 'Plakken in nieuw gesprek',
+        recentChat: 'Plakken in recent gesprek',
+        previewActions: 'Voorbeeldacties',
+        chatFailed: 'Kon niet aan het gesprek toevoegen (invoer bezet of sessie niet beschikbaar)',
+        copyFailed: 'Kopiëren mislukt',
         hostStale: 'Navigatie is bijgewerkt: sluit DSH volledig af en open opnieuw (de actieve kern is ouder).',
       },
       'pl': {
@@ -1280,6 +1403,14 @@ window.__ModuleLoader__.load({
         timeout: 'Przekroczono limit {seconds}s: usługa językowa nie odpowiada',
         vueUnsupported: 'Nawigacja Vue wymaga @vue/language-server@1.8.27: przełącz w oknie instalacji i uruchom DSH ponownie (Volar 3.x nie działa w ogólnym kanale DSH).',
         dismiss: 'Zamknij',
+        copySelection: 'Kopiuj zaznaczenie',
+        selectionMenu: 'Menu kontekstowe zaznaczenia',
+        addToChat: 'Dodaj do rozmowy',
+        newChat: 'Wklej do nowej rozmowy',
+        recentChat: 'Wklej do ostatniej rozmowy',
+        previewActions: 'Działania podglądu',
+        chatFailed: 'Nie udało się dodać do rozmowy (pole zajęte lub sesja niedostępna)',
+        copyFailed: 'Kopiowanie nie powiodło się',
         hostStale: 'Nawigacja została zaktualizowana: zamknij całkowicie DSH i uruchom ponownie (działa starszy rdzeń).',
       },
       'pt': {
@@ -1294,6 +1425,14 @@ window.__ModuleLoader__.load({
         timeout: 'Tempo esgotado após {seconds}s: o serviço de linguagem não responde',
         vueUnsupported: 'A navegação Vue requer @vue/language-server@1.8.27: troque pela janela de instalação e reinicie o DSH por completo (Volar 3.x não funciona no canal genérico do DSH).',
         dismiss: 'Fechar',
+        copySelection: 'Copiar seleção',
+        selectionMenu: 'Menu de contexto da seleção',
+        addToChat: 'Adicionar à conversa',
+        newChat: 'Colar em nova conversa',
+        recentChat: 'Colar na conversa recente',
+        previewActions: 'Ações de pré-visualização',
+        chatFailed: 'Não foi possível adicionar à conversa (entrada ocupada ou sessão indisponível)',
+        copyFailed: 'Falha ao copiar',
         hostStale: 'A navegação foi atualizada: feche o DSH por completo e abra novamente (o núcleo em execução é antigo).',
       },
       'ru': {
@@ -1308,6 +1447,14 @@ window.__ModuleLoader__.load({
         timeout: 'Тайм-аут через {seconds} с: языковая служба не отвечает',
         vueUnsupported: 'Для переходов Vue нужен @vue/language-server@1.8.27: переключите в диалоге установки и полностью перезапустите DSH (Volar 3.x не работает в общем канале DSH).',
         dismiss: 'Закрыть',
+        copySelection: 'Копировать выделение',
+        selectionMenu: 'Контекстное меню выделения',
+        addToChat: 'Добавить в диалог',
+        newChat: 'Вставить в новый диалог',
+        recentChat: 'Вставить в недавний диалог',
+        previewActions: 'Действия предпросмотра',
+        chatFailed: 'Не удалось добавить в диалог (ввод занят или сеанс недоступен)',
+        copyFailed: 'Не удалось скопировать',
         hostStale: 'Навигация обновлена: полностью закройте DSH и откройте снова (работает старое ядро).',
       },
       'th': {
@@ -1322,6 +1469,14 @@ window.__ModuleLoader__.load({
         timeout: 'หมดเวลาหลัง {seconds} วินาที: เซิร์ฟเวอร์ภาษาไม่ตอบสนอง',
         vueUnsupported: 'การนำทาง Vue ต้องใช้ @vue/language-server@1.8.27: เปลี่ยนผ่านกล่องติดตั้งแล้วเริ่ม DSH ใหม่ทั้งหมด (Volar 3.x ใช้ช่องทาง DSH ทั่วไปไม่ได้)',
         dismiss: 'ปิด',
+        copySelection: 'คัดลอกส่วนที่เลือก',
+        selectionMenu: 'เมนูคลิกขวาของข้อความที่เลือก',
+        addToChat: 'เพิ่มไปยังบทสนทนา',
+        newChat: 'วางในบทสนทนาใหม่',
+        recentChat: 'วางในบทสนทนาล่าสุด',
+        previewActions: 'การดำเนินการตัวอย่าง',
+        chatFailed: 'เพิ่มไปยังบทสนทนาไม่สำเร็จ (ช่องป้อนข้อมูลไม่ว่างหรือเซสชันไม่พร้อมใช้)',
+        copyFailed: 'คัดลอกไม่สำเร็จ',
         hostStale: 'การนำทางอัปเดตแล้ว: ปิด DSH ทั้งหมดแล้วเปิดใหม่ (คอร์ที่รันอยู่เป็นเวอร์ชันเก่า)',
       },
       'tr': {
@@ -1336,6 +1491,14 @@ window.__ModuleLoader__.load({
         timeout: '{seconds} sn sonra zaman aşımı: dil hizmeti yanıt vermiyor',
         vueUnsupported: 'Vue gezinmesi @vue/language-server@1.8.27 gerektirir: kurulum iletişim kutusundan değiştirin ve DSH’yi tamamen yeniden başlatın (Volar 3.x genel DSH kanalında çalışmaz).',
         dismiss: 'Kapat',
+        copySelection: 'Seçimi kopyala',
+        selectionMenu: 'Seçim sağ tık menüsü',
+        addToChat: 'Konuşmaya ekle',
+        newChat: 'Yeni konuşmaya yapıştır',
+        recentChat: 'Son konuşmaya yapıştır',
+        previewActions: 'Önizleme eylemleri',
+        chatFailed: 'Konuşmaya eklenemedi (giriş meşgul veya oturum kullanılamıyor)',
+        copyFailed: 'Kopyalama başarısız',
         hostStale: 'Gezinme güncellendi: DSH’yi tamamen kapatıp yeniden açın (çalışan çekirdek eski).',
       },
       'vi': {
@@ -1350,6 +1513,14 @@ window.__ModuleLoader__.load({
         timeout: 'Hết thời gian sau {seconds}s: dịch vụ ngôn ngữ không phản hồi',
         vueUnsupported: 'Điều hướng Vue cần @vue/language-server@1.8.27: chuyển qua hộp thoại cài đặt rồi khởi động lại DSH hoàn toàn (Volar 3.x không hoạt động qua kênh DSH chung).',
         dismiss: 'Đóng',
+        copySelection: 'Sao chép phần đã chọn',
+        selectionMenu: 'Menu chuột phải vùng chọn',
+        addToChat: 'Thêm vào cuộc trò chuyện',
+        newChat: 'Dán vào cuộc trò chuyện mới',
+        recentChat: 'Dán vào cuộc trò chuyện gần đây',
+        previewActions: 'Thao tác xem trước',
+        chatFailed: 'Không thể thêm vào cuộc trò chuyện (ô nhập đang bận hoặc phiên không khả dụng)',
+        copyFailed: 'Sao chép thất bại',
         hostStale: 'Điều hướng đã được cập nhật: đóng hoàn toàn DSH rồi mở lại (lõi đang chạy là bản cũ).',
       },
     }
@@ -1360,7 +1531,7 @@ window.__ModuleLoader__.load({
     /** The plugin's own preview tab type up to 0.3.x, retired in 0.4.0. */
     const LEGACY_PREVIEW_KIND = 'files-workbench-preview'
     const STORAGE_KEY = 'dsh-files-workbench.state.v1'
-    const PLUGIN_VERSION = '0.11.0'
+    const PLUGIN_VERSION = '0.12.0'
     /** The npm package name, also the id the Plugins panel knows the bundle by. */
     const PACKAGE_NAME = 'dsh-files-workbench'
     const CURRENT_KEY = 'current'
@@ -1394,8 +1565,8 @@ window.__ModuleLoader__.load({
 
     /* Feature switches live above the per-session state: disabling one here is
      * how a reader avoids a clash with a host-native or third-party feature. */
-    const FEATURE_NAMES = ['copyPath', 'locate', 'navigation', 'symlinks']
-    const DEFAULT_FEATURES = { copyPath: true, locate: true, navigation: true, symlinks: true }
+    const FEATURE_NAMES = ['copyPath', 'locate', 'navigation', 'selectionMenu', 'addToChat', 'symlinks']
+    const DEFAULT_FEATURES = { copyPath: true, locate: true, navigation: true, selectionMenu: true, addToChat: true, symlinks: true }
 
     function loadState() {
       const empty = { pins: {}, previews: {}, modes: {}, ratios: {}, features: { ...DEFAULT_FEATURES } }
@@ -1654,6 +1825,35 @@ window.__ModuleLoader__.load({
       }, h('path', { d: 'm5.4 5.2-3 2.8 3 2.8M10.6 5.2l3 2.8-3 2.8' }))
     }
 
+    /* A pointer glyph for the menu's selection-right-click switch: the custom
+     * menu replaces the host's native context menu, so it is drawn as a cursor
+     * arrow in the same 16px currentColor stroke box as the other switches. */
+    function IconCursor({ size = 16 }) {
+      return h('svg', {
+        width: size, height: size, viewBox: '0 0 16 16', fill: 'none', stroke: 'currentColor',
+        strokeWidth: 1.4, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': 'true',
+      }, h('path', { d: 'M4.2 2.2v9.6l2.1-2 1.5 3.4 1.8-.8-1.5-3.3 2.9-.2z' }))
+    }
+
+    /* A speech bubble for the "add to conversation" actions in the preview
+     * menus; drawn in the same 16px currentColor stroke box. */
+    function IconChat({ size = 16 }) {
+      return h('svg', {
+        width: size, height: size, viewBox: '0 0 16 16', fill: 'none', stroke: 'currentColor',
+        strokeWidth: 1.4, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': 'true',
+      },
+      h('path', { d: 'M13.4 9.1a2.4 2.4 0 0 1-2.4 2.4H6.4L3 14v-2.9A2.4 2.4 0 0 1 1.9 9V4.3a2.4 2.4 0 0 1 2.4-2.4h6.7a2.4 2.4 0 0 1 2.4 2.4Z' }))
+    }
+
+    /* The disclosure chevron on the grouped preview action: the group opens a
+     * menu instead of running one command. */
+    function IconChevronDown({ size = 10 }) {
+      return h('svg', {
+        width: size, height: size, viewBox: '0 0 16 16', fill: 'none', stroke: 'currentColor',
+        strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': 'true',
+      }, h('path', { d: 'm4 6.2 4 4 4-4' }))
+    }
+
     function IconArrowRight({ size = 16 }) {
       return h('svg', {
         width: size, height: size, viewBox: '0 0 16 16', fill: 'none', stroke: 'currentColor',
@@ -1844,6 +2044,11 @@ window.__ModuleLoader__.load({
         padding: '2px 8px', border: '1px solid ' + COLORS.border, borderRadius: 6,
         background: 'transparent', color: COLORS.accent, fontSize: 11, cursor: 'pointer',
       },
+      /* Action button on a light failure toast: reopens the language-service dialog. */
+      navToastAction: {
+        padding: '2px 8px', border: '1px solid ' + COLORS.accent, borderRadius: 6,
+        background: 'transparent', color: COLORS.accent, fontSize: 11, cursor: 'pointer',
+      },
       /* The missing-language-service dialog: a copyable install brief for an AI
        * assistant, opened from a failed modifier click. */
       navDialogOverlay: {
@@ -1904,7 +2109,7 @@ window.__ModuleLoader__.load({
     /* ----------------------------------------------------------------- apply */
 
     return {
-      inject: ['slots', 'locale', 'sidebarRight'],
+      inject: ['slots', 'locale', 'sidebarRight', 'contextMenus', 'sessions', 'workspaces', 'uiWorkspace'],
       apply(ctx) {
         const t = ctx.locale.bind(NS)
         const rtlOf = () => {
@@ -3372,7 +3577,7 @@ window.__ModuleLoader__.load({
           navShowToast(navMenuText('cancelled'))
         }
 
-        function navShowToast(text, sticky, cancelable, durationMs, closable) {
+        function navShowToast(text, sticky, cancelable, durationMs, closable, action) {
           if (typeof text !== 'string' || text === '') return
           navPublish({
             ...navState,
@@ -3381,6 +3586,7 @@ window.__ModuleLoader__.load({
               sticky: sticky === true,
               cancelable: cancelable === true,
               closable: closable === true,
+              ...(action === undefined || action === null ? {} : { action }),
             },
           })
           if (navToastTimer !== 0) clearTimeout(navToastTimer)
@@ -3462,6 +3668,51 @@ window.__ModuleLoader__.load({
           try {
             console.debug('files-workbench: navigation failed', { code, filePath })
           } catch (_error) { /* a closed console is not a failure */ }
+        }
+
+        /**
+         * Reopen the install/configure dialog for one extension on demand.
+         *
+         * The first click per extension does one automatic setup attempt and one
+         * dialog; after dismissal later clicks only show a light toast. That kept
+         * the page from nagging, but left no way back without reloading. The
+         * toast's action button calls this: it retries detection (never installs
+         * on its own) and shows the same dialog again.
+         */
+        async function navReopenInstall(extension, hit, options) {
+          navInstallDismissed.delete(extension)
+          const setup = await navRequestSetup(extension, false)
+          if (setup.ok === true) {
+            navCache.clear()
+            if (hit !== undefined) void navJump(hit, options, true)
+            else navShowToast(navInstallText('autoReady', { ext: extension }))
+            return
+          }
+          if (setup.status === 'needs-install') {
+            if (typeof setup.manualCommand === 'string') {
+              navShowInstallDialog(extension, {
+                mode: 'install',
+                manualCommand: setup.manualCommand,
+                manualRequires: setup.manualRequires,
+                hit,
+                options,
+              })
+              return
+            }
+            navShowInstallDialog(extension, { mode: 'install', package: setup.package, hit, options })
+            return
+          }
+          if (setup.status === 'needs-manual-install') {
+            navShowInstallDialog(extension, {
+              mode: 'install',
+              manualCommand: setup.command,
+              manualRequires: setup.requires,
+              hit,
+              options,
+            })
+            return
+          }
+          navShowInstallDialog(extension, { mode: 'copy', hit, options })
         }
 
         /** Whether a failure should open the install dialog instead of a toast. / */
@@ -3812,6 +4063,16 @@ window.__ModuleLoader__.load({
             }
             if (navWantsInstallDialog(result.code, extension)) {
               navShowInstallDialog(extension, { mode: 'copy', hit, options })
+              return
+            }
+            if (extension !== '' && (result.code === 'LSP_UNAVAILABLE' || result.code === 'lsp-unavailable')) {
+              /* The one-shot automatic attempt is used up or the dialog was
+               * dismissed: keep the light toast, but offer a way back into the
+               * dialog without reloading the page. */
+              navShowToast(navFailureText(result.code, extension), false, false, NAV_TOAST_MS, true, {
+                label: navInstallText('configure'),
+                onClick: () => { void navReopenInstall(extension, hit, options) },
+              })
               return
             }
             navShowToast(navFailureText(result.code, extension))
@@ -4227,10 +4488,11 @@ window.__ModuleLoader__.load({
             }
             const rect = buttonRef.current?.getBoundingClientRect?.()
             if (rect === undefined || rect === null) return
-            /* Five rows and one divider while pinned; the estimate only shifts
+            /* One row per entry, a hairline per divider, and the panel padding:
+             * pinned 11 rows (pin, two modes, hidden entries, six switches,
+             * support) or unpinned 9 (no mode rows). The estimate only shifts
              * the menu up when it would otherwise leave the window. */
-            /* One row per entry, a hairline per divider, and the panel padding. */
-            const estimated = pinned ? 9 * 30 + 2 * 9 + 12 : 7 * 30 + 2 * 9 + 12
+            const estimated = pinned ? 11 * 30 + 2 * 9 + 12 : 9 * 30 + 2 * 9 + 12
             const left = Math.max(8, Math.min(rect.right - MENU_WIDTH, window.innerWidth - MENU_WIDTH - 8))
             const below = rect.bottom + 6
             const top = below + estimated > window.innerHeight - 8
@@ -4379,6 +4641,20 @@ window.__ModuleLoader__.load({
               checked: state.features.navigation !== false,
               probe: 'data-files-workbench-toggle-navigation',
               onClick: () => choose(() => setFeature('navigation', state.features.navigation === false)),
+            }),
+            h(MenuItem, {
+              label: navMenuText('selectionMenu'),
+              icon: h(IconCursor),
+              checked: state.features.selectionMenu !== false,
+              probe: 'data-files-workbench-toggle-selection-menu',
+              onClick: () => choose(() => setFeature('selectionMenu', state.features.selectionMenu === false)),
+            }),
+            h(MenuItem, {
+              label: navMenuText('addToChat'),
+              icon: h(IconChat),
+              checked: state.features.addToChat !== false,
+              probe: 'data-files-workbench-toggle-add-to-chat',
+              onClick: () => choose(() => setFeature('addToChat', state.features.addToChat === false)),
             }),
             h(MenuItem, {
               label: navMenuText('symlinks'),
@@ -4649,7 +4925,7 @@ window.__ModuleLoader__.load({
           const toastNode = toast === undefined ? null : h('div', {
             style: {
               ...style.navToast,
-              ...(toast.cancelable === true || toast.closable === true
+              ...(toast.cancelable === true || toast.closable === true || toast.action !== undefined
                 ? { pointerEvents: 'auto', display: 'inline-flex', alignItems: 'center', gap: 10 }
                 : null),
               ...(toast.closable === true ? { paddingRight: 26 } : null),
@@ -4657,6 +4933,19 @@ window.__ModuleLoader__.load({
             role: 'status',
             'data-files-workbench-nav-toast': '',
           }, toast.text,
+          toast.action !== undefined
+            ? h('button', {
+              type: 'button',
+              style: style.navToastAction,
+              'data-files-workbench-nav-action': '',
+              onClick: event => {
+                event.stopPropagation()
+                const action = toast.action
+                navDismissToast()
+                if (action !== undefined && typeof action.onClick === 'function') action.onClick()
+              },
+            }, toast.action.label)
+            : null,
           toast.cancelable === true
             ? h('button', {
               type: 'button',
@@ -4680,55 +4969,6 @@ window.__ModuleLoader__.load({
         }
 
         /**
-         * Copy the previewed file's absolute path. It is registered before the
-         * host's "open in app" control (order 0), so in the native header it
-         * sits at the left edge of the action group on the right, immediately
-         * before the editor/open-with button. The button never depends on the
-         * pin: copying a path is useful in every preview.
-         *
-         * The label doubles as feedback — after a click it becomes "copied"
-         * (or "copy failed") for a moment, and the icon becomes a check on
-         * success. The click itself is the only side effect.
-         */
-        function CopyPathAction(props) {
-          const { absolutePath, t: translate } = props
-          const [status, setStatus] = React.useState('idle')
-          const state = useWorkbenchState()
-          const resetRef = React.useRef(null)
-          React.useEffect(() => () => {
-            if (resetRef.current !== null) clearTimeout(resetRef.current)
-          }, [])
-          if (state.features.copyPath === false) return null
-          if (typeof absolutePath !== 'string' || absolutePath === '') return null
-          const label = status === 'copied'
-            ? translate('preview.copiedPath')
-            : status === 'failed'
-              ? translate('preview.copyPathFailed')
-              : translate('preview.copyPath')
-          const copy = async () => {
-            /* The same clipboard path the navigation install brief uses: the
-             * async API first, a hidden textarea when the webview refuses it. */
-            const copied = await navWriteClipboard(absolutePath)
-            setStatus(copied === true ? 'copied' : 'failed')
-            if (resetRef.current !== null) clearTimeout(resetRef.current)
-            resetRef.current = setTimeout(() => {
-              resetRef.current = null
-              setStatus('idle')
-            }, 1600)
-          }
-          return h('span', {
-            style: style.actions,
-            'data-files-workbench-preview-actions': '',
-            'data-files-workbench-copy-state': status,
-          },
-          h(IconAction, {
-            title: label,
-            probe: 'data-files-workbench-copy-path',
-            onClick: copy,
-          }, status === 'copied' ? h(IconCheck, {}) : h(IconCopy, {})))
-        }
-
-        /**
          * The action the plugin adds to the native file preview header while the
          * session is pinned: reveal the previewed file in the fixed tree. Without
          * the pin there is no fixed tree to reveal into, so the control hides.
@@ -4747,6 +4987,481 @@ window.__ModuleLoader__.load({
               onClick: () => { locateFileInTree(absolutePath) },
             }, h(IconLocate)),
           )
+        }
+
+        /* -------------------------------------------------- selection actions */
+
+        /* The preview's right-click menu and the grouped header control. Both
+         * read the reader's text selection from the host's preview DOM and hand
+         * a formatted code quote to a conversation composer through the host's
+         * public services (`ctx.contextMenus`, `ctx.sessions`,
+         * `ctx.uiWorkspace`, `ctx.conversation`). Nothing here writes a host
+         * node: the menu, the icons and the floating surfaces are the host's
+         * own slots, and the only DOM work is reading selection geometry. */
+
+        /** How long "add to conversation" waits for a composer to mount. */
+        const NAV_CHAT_WAIT_MS = 4000
+        /** Icon keys the plugin registers on the host's `contextMenu.icon` slot. */
+        const NAV_ICON_COPY = 'dsh-files-workbench/copy'
+        const NAV_ICON_CHAT = 'dsh-files-workbench/chat'
+        /** Fence languages for the common previewed code types. */
+        const NAV_FENCE_LANGUAGES = {
+          js: 'js', mjs: 'js', cjs: 'js', jsx: 'jsx', ts: 'ts', tsx: 'tsx', mts: 'ts', cts: 'ts',
+          vue: 'vue', php: 'php', py: 'python', rb: 'ruby', go: 'go', rs: 'rust', java: 'java',
+          kt: 'kotlin', cs: 'csharp', swift: 'swift', c: 'c', h: 'c', cpp: 'cpp', hpp: 'cpp',
+          html: 'html', htm: 'html', css: 'css', scss: 'scss', sass: 'sass', less: 'less',
+          styl: 'stylus', json: 'json', md: 'markdown', sh: 'bash', zsh: 'bash', yml: 'yaml',
+          yaml: 'yaml', sql: 'sql', xml: 'xml', toml: 'toml', txt: 'text',
+        }
+        /** The message shown when a menu action cannot reach a composer. */
+        function navChatFailure() {
+          const text = navMenuText('chatFailed')
+          try {
+            ctx.contextMenus.notify(text, false)
+          } catch (_error) {
+            navShowToast(text)
+          }
+        }
+        /** The markdown fence language for one path. */
+        function navFenceLanguage(path) {
+          const name = typeof path === 'string' ? path : ''
+          const dot = name.lastIndexOf('.')
+          const extension = dot < 0 ? '' : name.slice(dot + 1).toLowerCase()
+          return NAV_FENCE_LANGUAGES[extension] ?? extension
+        }
+        /** A quote whose text names the file and range around the code. */
+        function navSelectionQuote(value) {
+          const code = typeof value.text === 'string' ? value.text : ''
+          const range = value.startLine + ':' + value.startColumn + '-' + value.endLine + ':' + value.endColumn
+          let longest = 0
+          for (const match of code.matchAll(/`+/g)) longest = Math.max(longest, match[0].length)
+          const fence = '`'.repeat(Math.max(3, longest + 1))
+          const header = 'File: ' + value.path + '\nRange: ' + range + '\n'
+          const text = header + fence + navFenceLanguage(value.path) + '\n' + code + '\n' + fence
+          const name = value.path.slice(value.path.lastIndexOf('/') + 1)
+          return {
+            text,
+            summary: { label: name + ' ' + range, title: value.path, detail: range, body: code },
+          }
+        }
+        /** A quote for a file that has no text selection (header action). */
+        function navFileQuote(value) {
+          const name = value.path.slice(value.path.lastIndexOf('/') + 1)
+          return { text: 'File: ' + value.path, summary: { label: name, title: value.path, body: '' } }
+        }
+
+        /** The code/plain-text rows of one preview body, in source order. */
+        function navPreviewRows(body) {
+          const plain = body.matches(NAV_PLAIN_BODY)
+          const rows = plain ? body.querySelectorAll('[data-textpreview-line]') : body.querySelectorAll('pre .line')
+          return Array.from(rows)
+        }
+        /** The 1-based source line of one plain row. */
+        function navPlainRowLine(row, index) {
+          const value = Number(row.getAttribute('data-textpreview-line'))
+          return Number.isFinite(value) && value > 0 ? value : index + 1
+        }
+        /** One selection boundary mapped onto its preview row. */
+        function navSelectionBoundary(rows, plain, node, offset) {
+          const element = node !== null && node !== undefined && node.nodeType === 3 ? node.parentElement : node
+          if (element === null || element === undefined) return undefined
+          let index = -1
+          for (let step = 0; step < rows.length; step += 1) {
+            if (rows[step].contains(element)) {
+              index = step
+              break
+            }
+          }
+          if (index < 0) return undefined
+          const row = rows[index]
+          const text = row.textContent === null ? '' : row.textContent
+          let column = 0
+          try {
+            const range = document.createRange()
+            range.setStart(row, 0)
+            range.setEnd(node, offset)
+            column = range.toString().length
+          } catch (_error) {
+            column = 0
+          }
+          const clamped = Math.max(0, Math.min(column, text.length))
+          const line = plain ? navPlainRowLine(row, index) : index + 1
+          return { index, line, column: clamped, text, row }
+        }
+        /** The text one selection covers, assembled from its row texts. */
+        function navSelectionText(start, end, text) {
+          if (start.index === end.index) return start.text.slice(start.column, end.column)
+          const lines = [start.text.slice(start.column)]
+          for (let step = start.index + 1; step < end.index; step += 1) lines.push(text[step])
+          lines.push(end.text.slice(0, end.column))
+          return lines.join('\n')
+        }
+
+        /** The tab owning one preview node, with its address and session. */
+        function navPreviewTabOf(node) {
+          const element = node !== null && node !== undefined && node.nodeType === 3 ? node.parentElement : node
+          if (!(element instanceof Element)) return undefined
+          const tabNode = element.closest(NAV_TAB)
+          if (tabNode === null || tabNode === undefined) return undefined
+          const tabId = tabNode.getAttribute('data-sidebar-right-tab')
+          if (typeof tabId !== 'string' || tabId === '') return undefined
+          const tab = ctx.sidebarRight.openTabs.getSnapshot().find(entry => entry.tabId === tabId)
+          if (tab === undefined || tab === null) return undefined
+          const address = tab.contentId
+          if (typeof address !== 'string' || !address.startsWith(FILE_PREFIX + 'session/')) return undefined
+          const path = navAddressPathOf(address, FILE_PREFIX)
+          if (typeof path !== 'string' || path === '') return undefined
+          return { tab, sessionId: tab.sessionId, path }
+        }
+
+        /**
+         * Read the current preview text selection into a menu target value:
+         * the session and file it belongs to, its 1-based line/column corners
+         * and the selected text. Absent while the click is outside a preview
+         * body or there is no non-empty selection.
+         */
+        function navSelectionTarget(event) {
+          const target = event !== undefined && event !== null ? event.target : undefined
+          if (!(target instanceof Element)) return undefined
+          const body = target.closest(NAV_CODE_BODY) ?? target.closest(NAV_PLAIN_BODY)
+          if (body === null || body === undefined) return undefined
+          const owner = navPreviewTabOf(target)
+          if (owner === undefined) return undefined
+          const selection = typeof window.getSelection === 'function' ? window.getSelection() : null
+          if (selection === null || selection === undefined || selection.rangeCount === 0 || selection.isCollapsed === true) return undefined
+          const range = selection.getRangeAt(0)
+          if (body.contains(range.startContainer) !== true || body.contains(range.endContainer) !== true) return undefined
+          const rows = navPreviewRows(body)
+          if (rows.length === 0) return undefined
+          const plain = body.matches(NAV_PLAIN_BODY)
+          const forward = navSelectionBoundary(rows, plain, range.startContainer, range.startOffset)
+          const backward = navSelectionBoundary(rows, plain, range.endContainer, range.endOffset)
+          if (forward === undefined || backward === undefined) return undefined
+          const reversed = forward.index > backward.index
+            || (forward.index === backward.index && forward.column > backward.column)
+          const start = reversed ? backward : forward
+          const end = reversed ? forward : backward
+          const texts = rows.map(row => (row.textContent === null ? '' : row.textContent))
+          const text = navSelectionText(start, end, texts)
+          if (text.trim() === '') return undefined
+          return {
+            sessionId: owner.sessionId,
+            path: owner.path,
+            startLine: start.line,
+            startColumn: start.column + 1,
+            endLine: end.line,
+            endColumn: end.column + 1,
+            text,
+          }
+        }
+
+        /** Whether the target's own file has a live selection in the preview. */
+        function navSelectionForPath(filePath) {
+          if (typeof filePath !== 'string' || filePath === '') return undefined
+          const selection = typeof window.getSelection === 'function' ? window.getSelection() : null
+          if (selection === null || selection === undefined || selection.rangeCount === 0 || selection.isCollapsed === true) return undefined
+          const range = selection.getRangeAt(0)
+          for (const tabNode of document.querySelectorAll(NAV_TAB)) {
+            if (!tabNode.contains(range.startContainer)) continue
+            if (tabNode.contains(range.endContainer) !== true) continue
+            const value = navSelectionTarget({ target: range.startContainer.parentElement ?? range.startContainer })
+            if (value !== undefined && value.path === filePath) return value
+          }
+          return undefined
+        }
+
+        /** The composer facade of one session, once the host materialized it. */
+        function navComposerFor(sessionId) {
+          const scope = ctx.sessions.scope(sessionId)
+          if (scope === undefined || scope === null) return undefined
+          try {
+            const conversation = scope.get('conversation')
+            if (conversation === undefined || conversation === null) return undefined
+            if (conversation.input === undefined || typeof conversation.input.for !== 'function') return undefined
+            return conversation.input.for(scope)
+          } catch (_error) {
+            return undefined
+          }
+        }
+
+        /** Switch the UI to one session and append a quote to its composer. */
+        async function navAddQuoteToSession(sessionId, quote) {
+          try {
+            ctx.uiWorkspace.openSession(sessionId)
+          } catch (_error) {
+            /* Navigation is best effort; the composer wait decides the outcome. */
+          }
+          const started = Date.now()
+          for (;;) {
+            const input = navComposerFor(sessionId)
+            if (input !== undefined) {
+              try {
+                if (input.insertQuote(quote.text, quote.summary) === true) {
+                  try { input.focus() } catch (_focusError) { /* focus is optional */ }
+                  return true
+                }
+              } catch (_error) {
+                /* A disposing composer is retried until the bound expires. */
+              }
+            }
+            if (Date.now() - started > NAV_CHAT_WAIT_MS) return false
+            await new Promise(resolve => setTimeout(resolve, 50))
+          }
+        }
+
+        /** The most recent conversation of the same project as one session. */
+        function navRecentSessionOf(sessionId) {
+          let list
+          try {
+            list = ctx.sessions.list.getSnapshot()
+          } catch (_error) {
+            return undefined
+          }
+          if (list === null || list === undefined || !Array.isArray(list.ids)) return undefined
+          const current = list.byId[sessionId]
+          const cwd = current !== null && current !== undefined ? current.cwd : undefined
+          for (const id of list.ids) {
+            const row = list.byId[id]
+            if (row === null || row === undefined) continue
+            if (row.origin === 'subagent' || row.parentId !== undefined) continue
+            if (cwd !== undefined && row.cwd !== undefined && row.cwd !== cwd) continue
+            return { id, title: row.displayTitle }
+          }
+          if (current !== undefined) return { id: sessionId, title: current.displayTitle }
+          return undefined
+        }
+
+        /** The Workspace that owns one project directory, if it is listed. */
+        function navWorkspaceOf(cwd, filePath) {
+          try {
+            const items = ctx.workspaces.list.getSnapshot().items
+            if (!Array.isArray(items)) return undefined
+            for (const item of items) {
+              if (item.path === cwd) return item
+            }
+            const inside = items
+              .filter(item => typeof item.path === 'string' && typeof filePath === 'string'
+                && (filePath === item.path || filePath.startsWith(item.path + '/')))
+              .sort((left, right) => right.path.length - left.path.length)
+            return inside[0]
+          } catch (_error) {
+            return undefined
+          }
+        }
+
+        /** Create or reuse a blank conversation in the project and fill it. */
+        async function navAddToNewChat(value, quote) {
+          let sessionId
+          try {
+            let current
+            try {
+              current = ctx.sessions.list.getSnapshot().byId[value.sessionId]
+            } catch (_error) {
+              current = undefined
+            }
+            const cwd = current !== null && current !== undefined ? current.cwd : undefined
+            const workspace = navWorkspaceOf(cwd, value.path)
+            if (workspace !== undefined) sessionId = await ctx.uiWorkspace.connectWorkspace(workspace.workspaceId)
+            else sessionId = await ctx.sessions.create(cwd === undefined ? {} : { cwd })
+          } catch (_error) {
+            navChatFailure()
+            return
+          }
+          if (await navAddQuoteToSession(sessionId, quote) !== true) navChatFailure()
+        }
+
+        /** Append the quote to the project's most recent conversation. */
+        async function navAddToRecentChat(value, quote) {
+          const recent = navRecentSessionOf(value.sessionId)
+          const sessionId = recent === undefined ? value.sessionId : recent.id
+          if (await navAddQuoteToSession(sessionId, quote) !== true) navChatFailure()
+        }
+
+        /* The two conversation entries are FLAT menu rows shared by both
+         * menus: a submenu would make the reader go two levels deep for a
+         * three-item list (copy / new conversation / recent conversation). */
+        function navChatActions(value, quote) {
+          return [
+            {
+              id: 'new-chat',
+              label: navMenuText('newChat'),
+              icon: { key: NAV_ICON_CHAT },
+              run: () => { void navAddToNewChat(value, quote) },
+            },
+            {
+              id: 'recent-chat',
+              label: navMenuText('recentChat'),
+              icon: { key: NAV_ICON_CHAT },
+              run: () => { void navAddToRecentChat(value, quote) },
+            },
+          ]
+        }
+
+        /** Actions for a right-click inside a preview text selection. */
+        function navSelectionMenuActions(value) {
+          if (value === null || value === undefined || typeof value.text !== 'string' || value.text.trim() === '') return []
+          const quote = navSelectionQuote(value)
+          const actions = [
+            {
+              id: 'copy',
+              label: navMenuText('copySelection'),
+              icon: { key: NAV_ICON_COPY },
+              run: () => {
+                void navWriteClipboard(value.text).then(copied => {
+                  if (copied !== true) {
+                    try { ctx.contextMenus.notify(navMenuText('copyFailed'), false) } catch (_error) { /* dismissed */ }
+                  }
+                })
+              },
+            },
+          ]
+          /* The conversation rows follow the addToChat switch; the right-click
+           * takeover itself is the selectionMenu switch's job, so with this one
+           * off the menu still offers the copy row. */
+          if (getSnapshot().features?.addToChat !== false) actions.push(...navChatActions(value, quote))
+          return actions
+        }
+
+        /** Actions for the grouped control at the right of the preview header. */
+        function navPreviewFileActions(value) {
+          const state = getSnapshot()
+          const actions = []
+          if (state.features?.copyPath !== false) {
+            actions.push({
+              id: 'copy-path',
+              label: t('preview.copyPath'),
+              icon: { key: NAV_ICON_COPY },
+              run: () => {
+                void navWriteClipboard(value.path).then(copied => {
+                  if (copied !== true) {
+                    try { ctx.contextMenus.notify(t('preview.copyPathFailed'), false) } catch (_error) { /* dismissed */ }
+                  }
+                })
+              },
+            })
+          }
+          if (state.features?.addToChat !== false) {
+            const selection = navSelectionForPath(value.path)
+            const target = selection === undefined ? value : selection
+            const quote = selection === undefined ? navFileQuote(value) : navSelectionQuote(selection)
+            actions.push(...navChatActions(target, quote))
+          }
+          return actions
+        }
+
+        /** Register one preview feature's menu actions on the host's service. */
+        function navRegisterContextMenu(id, targetKind, resolve) {
+          return ctx.contextMenus.register({
+            id,
+            target: targetKind,
+            order: 100,
+            resolve: value => resolve(value),
+          })
+        }
+
+        /** Attach the preview-body right-click listener; returns its disposer. */
+        function navAttachSelectionMenu() {
+          const onContextMenu = event => {
+            if (event.defaultPrevented === true) return
+            if (event.button !== undefined && event.button !== 2) return
+            const value = navSelectionTarget(event)
+            if (value === undefined) return
+            event.preventDefault()
+            event.stopPropagation()
+            try {
+              ctx.contextMenus.open({ kind: 'previewSelection', value }, { x: event.clientX, y: event.clientY })
+            } catch (_error) {
+              navChatFailure()
+            }
+          }
+          document.addEventListener('contextmenu', onContextMenu, true)
+          return () => document.removeEventListener('contextmenu', onContextMenu, true)
+        }
+
+        /**
+         * Install the selection actions: the host context-menu contributions,
+         * the icon cells they reference, and the right-click listener gated by
+         * the selectionMenu switch (addToChat only trims the conversation rows).
+         * Returns one disposer for the whole registration.
+         */
+        function installSelectionActions() {
+          const disposers = []
+          try {
+            disposers.push(navRegisterContextMenu('dsh-files-workbench/selection', 'previewSelection', navSelectionMenuActions))
+            disposers.push(navRegisterContextMenu('dsh-files-workbench/preview-file', 'previewFile', navPreviewFileActions))
+          } catch (_error) {
+            /* The menu service is optional; the header group still works. */
+          }
+          try {
+            disposers.push(ctx.slots.inject('contextMenu.icon', () => [
+              ctx.slots.register({ name: 'contextMenu.icon', key: NAV_ICON_COPY }, () => h(IconCopy, { size: 14 })),
+              ctx.slots.register({ name: 'contextMenu.icon', key: NAV_ICON_CHAT }, () => h(IconChat, { size: 14 })),
+            ]))
+          } catch (_error) {
+            /* No icon cells: actions stay text-only. */
+          }
+          let cleanup
+          let active = false
+          const sync = () => {
+            /* The selectionMenu switch owns the takeover: off restores the
+             * host's native right-click menu. addToChat only trims the rows. */
+            const want = getSnapshot().features?.selectionMenu !== false
+            if (want === active) return
+            active = want
+            if (want) {
+              cleanup = navAttachSelectionMenu()
+              return
+            }
+            if (cleanup !== undefined) cleanup()
+            cleanup = undefined
+          }
+          const off = subscribe(sync)
+          sync()
+          return () => {
+            off()
+            if (cleanup !== undefined) cleanup()
+            for (const dispose of disposers.reverse()) {
+              try { dispose() } catch (_error) { /* already disposed */ }
+            }
+          }
+        }
+
+        /** The grouped control in the native preview header. */
+        function PreviewActionGroup(props) {
+          const { absolutePath, sessionId } = props
+          const state = useWorkbenchState()
+          const copyEnabled = state.features?.copyPath !== false
+          const chatEnabled = state.features?.addToChat !== false
+          if (typeof absolutePath !== 'string' || absolutePath === '') return null
+          if (copyEnabled !== true && chatEnabled !== true) return null
+          const label = navMenuText('previewActions')
+          const openMenu = event => {
+            event.stopPropagation()
+            const rect = event.currentTarget.getBoundingClientRect()
+            try {
+              ctx.contextMenus.open({ kind: 'previewFile', value: { sessionId, path: absolutePath } }, {
+                x: rect.left,
+                y: rect.bottom + 2,
+              })
+            } catch (_error) {
+              /* The menu service is optional: keep the control harmless. */
+            }
+          }
+          return h('span', {
+            style: style.actions,
+            'data-files-workbench-preview-actions': '',
+            'data-files-workbench-preview-menu': '',
+          },
+          h('button', {
+            type: 'button',
+            title: label,
+            'aria-label': label,
+            'aria-haspopup': 'menu',
+            'aria-expanded': false,
+            style: { ...style.iconButton, display: 'inline-flex', alignItems: 'center', gap: 1 },
+            onPointerDown: event => { event.stopPropagation() },
+            onClick: openMenu,
+          }, h(IconCopy, { size: 14 }), h(IconChevronDown, { size: 10 })))
         }
 
         /* -------------------------------------------------------- support dialog */
@@ -5163,14 +5878,21 @@ window.__ModuleLoader__.load({
           FilesActions,
         )), 'files-workbench: files actions')
 
-        // Copy the previewed file's path from the header. The entry sorts before
-        // the host's open-in-app control (default order 0), so it is the leftmost
-        // control of the action group on the right, immediately before the
-        // editor/open-with button; unlike the reveal control it needs no pin.
+        // The preview header's own action group: copy path and "add to
+        // conversation" live behind one disclosure. The entry sorts before the
+        // host's open-in-app control (default order 0), so it is the leftmost
+        // control of the action group on the right; unlike the reveal control it
+        // needs no pin.
         ctx.effect(() => ctx.slots.inject('sidebar.right.tab.document.actions', () => ctx.slots.register(
-          { name: 'sidebar.right.tab.document.actions', id: 'dsh-files-workbench/copy-path', order: -5, locale: NS },
-          CopyPathAction,
-        )), 'files-workbench: copy path action')
+          { name: 'sidebar.right.tab.document.actions', id: 'dsh-files-workbench/preview-actions', order: -5, locale: NS },
+          PreviewActionGroup,
+        )), 'files-workbench: preview actions group')
+
+        // Selection actions: the preview body's right-click menu and the
+        // "add to conversation" items in the header group. The selectionMenu
+        // switch owns the right-click takeover (off restores the native menu);
+        // addToChat only removes the conversation rows.
+        ctx.effect(() => installSelectionActions(), 'files-workbench: selection actions')
 
         // The native preview header is a list slot owned by the document
         // preview; the plugin adds one reveal control there, and only lights it

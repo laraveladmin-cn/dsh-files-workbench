@@ -111,6 +111,35 @@
       }, h('path', { d: 'm5.4 5.2-3 2.8 3 2.8M10.6 5.2l3 2.8-3 2.8' }))
     }
 
+    /* A pointer glyph for the menu's selection-right-click switch: the custom
+     * menu replaces the host's native context menu, so it is drawn as a cursor
+     * arrow in the same 16px currentColor stroke box as the other switches. */
+    function IconCursor({ size = 16 }) {
+      return h('svg', {
+        width: size, height: size, viewBox: '0 0 16 16', fill: 'none', stroke: 'currentColor',
+        strokeWidth: 1.4, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': 'true',
+      }, h('path', { d: 'M4.2 2.2v9.6l2.1-2 1.5 3.4 1.8-.8-1.5-3.3 2.9-.2z' }))
+    }
+
+    /* A speech bubble for the "add to conversation" actions in the preview
+     * menus; drawn in the same 16px currentColor stroke box. */
+    function IconChat({ size = 16 }) {
+      return h('svg', {
+        width: size, height: size, viewBox: '0 0 16 16', fill: 'none', stroke: 'currentColor',
+        strokeWidth: 1.4, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': 'true',
+      },
+      h('path', { d: 'M13.4 9.1a2.4 2.4 0 0 1-2.4 2.4H6.4L3 14v-2.9A2.4 2.4 0 0 1 1.9 9V4.3a2.4 2.4 0 0 1 2.4-2.4h6.7a2.4 2.4 0 0 1 2.4 2.4Z' }))
+    }
+
+    /* The disclosure chevron on the grouped preview action: the group opens a
+     * menu instead of running one command. */
+    function IconChevronDown({ size = 10 }) {
+      return h('svg', {
+        width: size, height: size, viewBox: '0 0 16 16', fill: 'none', stroke: 'currentColor',
+        strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': 'true',
+      }, h('path', { d: 'm4 6.2 4 4 4-4' }))
+    }
+
     function IconArrowRight({ size = 16 }) {
       return h('svg', {
         width: size, height: size, viewBox: '0 0 16 16', fill: 'none', stroke: 'currentColor',

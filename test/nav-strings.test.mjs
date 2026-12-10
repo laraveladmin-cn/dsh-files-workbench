@@ -14,7 +14,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 const source = readFileSync(join('src/client', '12-nav-strings.js'), 'utf8')
 const [table, menu] = new Function(`${source}\nreturn [NAV_INSTALL_STRINGS, NAV_MENU_STRINGS]`)()
 const LOCALES = ['zh', 'zh-Hant', 'en', 'ar', 'de', 'es', 'fr', 'hi', 'id', 'it', 'ja', 'ko', 'nl', 'pl', 'pt', 'ru', 'th', 'tr', 'vi']
-const FIELDS = ['title', 'intro', 'copy', 'copied', 'failed', 'unknown', 'prompt', 'autoSetup', 'autoInstalling', 'autoReady', 'autoFailed', 'autoButton', 'lookupSlow']
+const FIELDS = ['title', 'intro', 'copy', 'copied', 'failed', 'unknown', 'prompt', 'autoSetup', 'autoInstalling', 'autoReady', 'autoFailed', 'autoButton', 'configure', 'lookupSlow']
 
 /** Placeholder names in one template. */
 const placeholders = value => [...value.matchAll(/\{(\w+)\}/g)].map(match => match[1]).sort()
@@ -31,7 +31,7 @@ test('every locale carries the same install-brief fields', () => {
 })
 
 test('menu feature labels cover every locale', () => {
-  const fields = ['copyPath', 'locate', 'navigation', 'symlinks', 'brokenSymlink', 'waiting', 'cancel', 'cancelled', 'timeout', 'vueUnsupported', 'dismiss', 'hostStale']
+  const fields = ['copyPath', 'locate', 'navigation', 'selectionMenu', 'addToChat', 'symlinks', 'brokenSymlink', 'waiting', 'cancel', 'cancelled', 'timeout', 'vueUnsupported', 'dismiss', 'hostStale', 'copySelection', 'newChat', 'recentChat', 'previewActions', 'chatFailed', 'copyFailed']
   assert.deepEqual(Object.keys(menu).sort(), [...LOCALES].sort())
   for (const locale of LOCALES) {
     assert.deepEqual(Object.keys(menu[locale]).sort(), [...fields].sort(), `${locale}: menu fields`)

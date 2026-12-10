@@ -51,6 +51,7 @@ export const ORDER = [
   '70-files-actions.js',
   '71-nav-ui.js',
   '72-preview-actions.js',
+  '73-selection-actions.js',
   '74-support.js',
   '76-registration.js',
   '99-close.js',

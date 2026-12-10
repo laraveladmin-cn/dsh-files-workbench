@@ -216,10 +216,11 @@
             }
             const rect = buttonRef.current?.getBoundingClientRect?.()
             if (rect === undefined || rect === null) return
-            /* Five rows and one divider while pinned; the estimate only shifts
+            /* One row per entry, a hairline per divider, and the panel padding:
+             * pinned 11 rows (pin, two modes, hidden entries, six switches,
+             * support) or unpinned 9 (no mode rows). The estimate only shifts
              * the menu up when it would otherwise leave the window. */
-            /* One row per entry, a hairline per divider, and the panel padding. */
-            const estimated = pinned ? 9 * 30 + 2 * 9 + 12 : 7 * 30 + 2 * 9 + 12
+            const estimated = pinned ? 11 * 30 + 2 * 9 + 12 : 9 * 30 + 2 * 9 + 12
             const left = Math.max(8, Math.min(rect.right - MENU_WIDTH, window.innerWidth - MENU_WIDTH - 8))
             const below = rect.bottom + 6
             const top = below + estimated > window.innerHeight - 8
@@ -368,6 +369,20 @@
               checked: state.features.navigation !== false,
               probe: 'data-files-workbench-toggle-navigation',
               onClick: () => choose(() => setFeature('navigation', state.features.navigation === false)),
+            }),
+            h(MenuItem, {
+              label: navMenuText('selectionMenu'),
+              icon: h(IconCursor),
+              checked: state.features.selectionMenu !== false,
+              probe: 'data-files-workbench-toggle-selection-menu',
+              onClick: () => choose(() => setFeature('selectionMenu', state.features.selectionMenu === false)),
+            }),
+            h(MenuItem, {
+              label: navMenuText('addToChat'),
+              icon: h(IconChat),
+              checked: state.features.addToChat !== false,
+              probe: 'data-files-workbench-toggle-add-to-chat',
+              onClick: () => choose(() => setFeature('addToChat', state.features.addToChat === false)),
             }),
             h(MenuItem, {
               label: navMenuText('symlinks'),

@@ -75,7 +75,7 @@
           navShowToast(navMenuText('cancelled'))
         }
 
-        function navShowToast(text, sticky, cancelable, durationMs, closable) {
+        function navShowToast(text, sticky, cancelable, durationMs, closable, action) {
           if (typeof text !== 'string' || text === '') return
           navPublish({
             ...navState,
@@ -84,6 +84,7 @@
               sticky: sticky === true,
               cancelable: cancelable === true,
               closable: closable === true,
+              ...(action === undefined || action === null ? {} : { action }),
             },
           })
           if (navToastTimer !== 0) clearTimeout(navToastTimer)
@@ -165,6 +166,51 @@
           try {
             console.debug('files-workbench: navigation failed', { code, filePath })
           } catch (_error) { /* a closed console is not a failure */ }
+        }
+
+        /**
+         * Reopen the install/configure dialog for one extension on demand.
+         *
+         * The first click per extension does one automatic setup attempt and one
+         * dialog; after dismissal later clicks only show a light toast. That kept
+         * the page from nagging, but left no way back without reloading. The
+         * toast's action button calls this: it retries detection (never installs
+         * on its own) and shows the same dialog again.
+         */
+        async function navReopenInstall(extension, hit, options) {
+          navInstallDismissed.delete(extension)
+          const setup = await navRequestSetup(extension, false)
+          if (setup.ok === true) {
+            navCache.clear()
+            if (hit !== undefined) void navJump(hit, options, true)
+            else navShowToast(navInstallText('autoReady', { ext: extension }))
+            return
+          }
+          if (setup.status === 'needs-install') {
+            if (typeof setup.manualCommand === 'string') {
+              navShowInstallDialog(extension, {
+                mode: 'install',
+                manualCommand: setup.manualCommand,
+                manualRequires: setup.manualRequires,
+                hit,
+                options,
+              })
+              return
+            }
+            navShowInstallDialog(extension, { mode: 'install', package: setup.package, hit, options })
+            return
+          }
+          if (setup.status === 'needs-manual-install') {
+            navShowInstallDialog(extension, {
+              mode: 'install',
+              manualCommand: setup.command,
+              manualRequires: setup.requires,
+              hit,
+              options,
+            })
+            return
+          }
+          navShowInstallDialog(extension, { mode: 'copy', hit, options })
         }
 
         /** Whether a failure should open the install dialog instead of a toast. / */
@@ -515,6 +561,16 @@
             }
             if (navWantsInstallDialog(result.code, extension)) {
               navShowInstallDialog(extension, { mode: 'copy', hit, options })
+              return
+            }
+            if (extension !== '' && (result.code === 'LSP_UNAVAILABLE' || result.code === 'lsp-unavailable')) {
+              /* The one-shot automatic attempt is used up or the dialog was
+               * dismissed: keep the light toast, but offer a way back into the
+               * dialog without reloading the page. */
+              navShowToast(navFailureText(result.code, extension), false, false, NAV_TOAST_MS, true, {
+                label: navInstallText('configure'),
+                onClick: () => { void navReopenInstall(extension, hit, options) },
+              })
               return
             }
             navShowToast(navFailureText(result.code, extension))

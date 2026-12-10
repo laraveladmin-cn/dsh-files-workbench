@@ -74,25 +74,31 @@ test('the support dialog shows the version and both repositories, and enlarges Q
   assert.ok(!/h\('a', \{\s*href, target: '_blank'[\s\S]{0,120}style\.qrLink/.test(client), 'QR codes must not link away')
 })
 
-test('the preview header copies the file path at the left of the editor/open-with control', () => {
-  // Registered before the host's open-in-app control (default order 0), so it
-  // is the leftmost control of the action group at the right of the header.
-  assert.match(client, /id: 'dsh-files-workbench\/copy-path', order: -5/)
-  assert.match(client, /function CopyPathAction\(props\)/)
-  assert.match(client, /typeof absolutePath !== 'string' \|\| absolutePath === ''/)
-  // The absolute path goes through the same clipboard fallback as the install
-  // brief, and the label reports the outcome before returning to the action.
-  assert.match(client, /navWriteClipboard\(absolutePath\)/)
-  assert.match(client, /translate\('preview\.copyPath'\)/)
-  assert.match(client, /translate\('preview\.copiedPath'\)/)
-  assert.match(client, /translate\('preview\.copyPathFailed'\)/)
-  assert.match(client, /data-files-workbench-copy-path/)
-  assert.match(client, /data-files-workbench-copy-state/)
-  // The host's own copy glyph, so the control matches the native menus.
+test('the preview header groups copy path and add-to-conversation behind one disclosure', () => {
+  // One grouped control replaces the standalone copy button: it sorts before
+  // the host's open-in-app control (default order 0), so it is the leftmost
+  // control of the action group at the right of the header.
+  assert.match(client, /id: 'dsh-files-workbench\/preview-actions', order: -5/)
+  assert.match(client, /function PreviewActionGroup\(props\)/)
+  assert.match(client, /data-files-workbench-preview-menu/)
+  assert.match(client, /navMenuText\('previewActions'\)/)
+  // Opening it hands a previewFile target to the host's shared context menu.
+  assert.match(client, /ctx\.contextMenus\.open\(\{ kind: 'previewFile'/)
+  // The menu rows are the same capabilities the feature switches control.
+  assert.match(client, /state\.features\?\.copyPath !== false/)
+  assert.match(client, /state\.features\?\.addToChat !== false/)
+  assert.match(client, /navMenuText\('selectionMenu'\)/)
+  assert.match(client, /t\('preview\.copyPath'\)/)
+  assert.match(client, /t\('preview\.copyPathFailed'\)/)
+  assert.match(client, /navMenuText\('addToChat'\)/)
+  // The host's own copy glyph, so the control matches the native menus; the
+  // disclosure chevron is drawn by the plugin.
   assert.match(client, /dsw-icon-copy-outline-regular/)
+  assert.match(client, /function IconChevronDown/)
+  assert.ok(!client.includes('function CopyPathAction'), 'the standalone copy button must be folded into the group')
   // Copying is independent from the pin: only the reveal control hides.
-  const copyBlock = client.slice(client.indexOf('function CopyPathAction'), client.indexOf('function PreviewActions'))
-  assert.ok(!copyBlock.includes('state.pins'), 'copy path must not depend on the pin')
+  const groupBlock = client.slice(client.indexOf('function PreviewActionGroup'), client.indexOf('function PreviewActions'))
+  assert.ok(!groupBlock.includes('state.pins'), 'the preview action group must not depend on the pin')
 })
 
 test('the preview header gains a reveal control, but only while the tree is pinned', () => {
@@ -265,6 +271,11 @@ test('code navigation uses the Host bridge and never takes over the preview', ()
   assert.ok(client.includes('navInstallText'), 'install dialog text helper is missing')
   assert.ok(client.includes('navigator.clipboard'), 'clipboard copy is missing')
   assert.ok(client.includes('navInstallDismissed'), 'install dialog must not nag after dismissal')
+  // Dismissing the dialog used to hide the install path for the rest of the page
+  // session; the light toast now carries a "configure" action that reopens it.
+  assert.ok(client.includes('data-files-workbench-nav-action'), 'toast action button is missing')
+  assert.ok(client.includes('navReopenInstall'), 'reopen-install helper is missing')
+  assert.ok(client.includes("navInstallText('configure')"), 'the toast action must use the configure label')
   // A missing server is provisioned by the plugin itself: detect, register on
   // the live seam, persist for the next launch, and offer one-click install.
   assert.ok(client.includes("const NAV_SETUP_ROUTE = '/files-workbench/lsp/setup'"))
@@ -276,14 +287,38 @@ test('code navigation uses the Host bridge and never takes over the preview', ()
   assert.ok(client.includes('data-files-workbench-toggle-copy-path'))
   assert.ok(client.includes('data-files-workbench-toggle-locate'))
   assert.ok(client.includes('data-files-workbench-toggle-navigation'))
-  assert.ok(client.includes("const FEATURE_NAMES = ['copyPath', 'locate', 'navigation', 'symlinks']"))
-  assert.match(client, /DEFAULT_FEATURES = \{ copyPath: true, locate: true, navigation: true, symlinks: true \}/)
+  assert.ok(client.includes("const FEATURE_NAMES = ['copyPath', 'locate', 'navigation', 'selectionMenu', 'addToChat', 'symlinks']"))
+  assert.match(client, /DEFAULT_FEATURES = \{ copyPath: true, locate: true, navigation: true, selectionMenu: true, addToChat: true, symlinks: true \}/)
   assert.ok(client.includes('function installNavigationFeature()'))
   assert.match(client, /state\.features\.copyPath === false/)
   assert.match(client, /state\.features\.locate === false/)
   // Symlinked files: resolve the link on the Host before the native preview
   // reads it, and let the menu switch turn that behavior off.
   assert.ok(client.includes('data-files-workbench-toggle-symlinks'))
+  // Selection actions: right-click menu (copy selection + add to conversation)
+  // over the preview body, and the same add-to-conversation rows in the
+  // header group. The selectionMenu switch owns the right-click takeover;
+  // addToChat only trims the conversation rows.
+  assert.ok(client.includes('data-files-workbench-toggle-add-to-chat'))
+  assert.ok(client.includes('data-files-workbench-toggle-selection-menu'))
+  assert.match(client, /const want = getSnapshot\(\)\.features\?\.selectionMenu !== false/)
+  assert.ok(client.includes("'dsh-files-workbench/selection'"))
+  assert.ok(client.includes("'previewSelection'"))
+  assert.ok(client.includes('installSelectionActions'))
+  assert.ok(client.includes('function navSelectionTarget'))
+  assert.ok(client.includes('function navSelectionQuote'))
+  assert.ok(client.includes('function navRecentSessionOf'))
+  assert.ok(client.includes('function navAddToNewChat'))
+  assert.ok(client.includes('function navAddToRecentChat'))
+  assert.ok(client.includes('input.insertQuote('))
+  assert.ok(client.includes('connectWorkspace('))
+  assert.ok(client.includes('openSession('))
+  assert.ok(client.includes("ctx.slots.inject('contextMenu.icon'"))
+  // The selection menu is one flat list — copy / new conversation / recent
+  // conversation — with no nested submenu for the two conversation targets.
+  assert.ok(client.includes("id: 'new-chat'"))
+  assert.ok(client.includes("id: 'recent-chat'"))
+  assert.ok(!client.includes('children: navChatActions'))
   assert.ok(client.includes("const NAV_RESOLVE_ROUTE = '/files-workbench/resolve'"))
   assert.ok(client.includes('navResolveFileAddress'))
   assert.ok(client.includes('navSymlinkNotice'))

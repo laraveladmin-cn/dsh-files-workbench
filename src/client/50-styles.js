@@ -181,6 +181,11 @@
         padding: '2px 8px', border: '1px solid ' + COLORS.border, borderRadius: 6,
         background: 'transparent', color: COLORS.accent, fontSize: 11, cursor: 'pointer',
       },
+      /* Action button on a light failure toast: reopens the language-service dialog. */
+      navToastAction: {
+        padding: '2px 8px', border: '1px solid ' + COLORS.accent, borderRadius: 6,
+        background: 'transparent', color: COLORS.accent, fontSize: 11, cursor: 'pointer',
+      },
       /* The missing-language-service dialog: a copyable install brief for an AI
        * assistant, opened from a failed modifier click. */
       navDialogOverlay: {
