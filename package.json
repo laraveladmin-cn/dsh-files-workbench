@@ -1,6 +1,6 @@
 {
   "name": "dsh-files-workbench",
-  "version": "0.14.0",
+  "version": "0.15.0",
   "description": "DSH right-sidebar “Workspace Files” workbench: one header icon opens a menu to pin the tree, switch between new-tab and in-place preview, show hidden files/folders, preview files whose single page exceeds the host’s 2 MB text cap in bounded segments, and open about & support. Opening the tree pins it and splits the sidebar; clicking a file hands it to DSH's native preview, one tab per file by default (clicking an open file only focuses it). 19 UI languages. QQ group: 391528810.",
   "type": "module",
   "license": "MIT",

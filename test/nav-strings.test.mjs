@@ -31,7 +31,7 @@ test('every locale carries the same install-brief fields', () => {
 })
 
 test('menu feature labels cover every locale', () => {
-  const fields = ['copyPath', 'locate', 'navigation', 'selectionMenu', 'addToChat', 'symlinks', 'brokenSymlink', 'waiting', 'cancel', 'cancelled', 'timeout', 'vueUnsupported', 'dismiss', 'hostStale', 'copySelection', 'newChat', 'recentChat', 'previewActions', 'chatFailed', 'copyFailed']
+  const fields = ['copyPath', 'locate', 'navigation', 'selectionMenu', 'addToChat', 'symlinks', 'brokenSymlink', 'waiting', 'cancel', 'cancelled', 'timeout', 'vueUnsupported', 'dismiss', 'hostStale', 'copySelection', 'newChat', 'recentChat', 'previewActions', 'chatFailed', 'copyFailed', 'tableFailed']
   assert.deepEqual(Object.keys(menu).sort(), [...LOCALES].sort())
   for (const locale of LOCALES) {
     assert.deepEqual(Object.keys(menu[locale]).sort(), [...fields].sort(), `${locale}: menu fields`)

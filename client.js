@@ -1125,6 +1125,7 @@ window.__ModuleLoader__.load({
         previewActions: '预览操作',
         chatFailed: '粘贴到对话失败（输入框忙碌或会话不可用）',
         copyFailed: '复制失败',
+        tableFailed: '表格选区未复制：请先选中单元格并按 ⌘/Ctrl+C，再粘贴到对话',
         hostStale: '跳转功能已更新：请完全退出并重开 DSH 后生效（当前运行的是旧版核心）。',
       },
       'zh-Hant': {
@@ -1147,6 +1148,7 @@ window.__ModuleLoader__.load({
         previewActions: '預覽操作',
         chatFailed: '貼到對話失敗（輸入框忙碌或工作階段不可用）',
         copyFailed: '複製失敗',
+        tableFailed: '表格選取範圍未複製：請先選取儲存格並按 ⌘/Ctrl+C，再貼到對話',
         hostStale: '跳轉功能已更新：請完全結束並重新開啟 DSH 後生效（目前執行的是舊版核心）。',
       },
       'en': {
@@ -1169,6 +1171,7 @@ window.__ModuleLoader__.load({
         previewActions: 'Preview actions',
         chatFailed: 'Could not paste into the conversation (composer busy or session unavailable)',
         copyFailed: 'Copy failed',
+        tableFailed: 'No copied table range: select cells and press ⌘/Ctrl+C first, then paste into the conversation',
         hostStale: 'Navigation was updated: fully quit and reopen DSH for it to take effect (the running core is older).',
       },
       'ar': {
@@ -1191,6 +1194,7 @@ window.__ModuleLoader__.load({
         previewActions: 'إجراءات المعاينة',
         chatFailed: 'تعذّر اللصق في المحادثة (المحرر مشغول أو الجلسة غير متاحة)',
         copyFailed: 'فشل النسخ',
+        tableFailed: 'لم يتم نسخ نطاق الجدول: حدّد الخلايا واضغط ⌘/Ctrl+C أولاً ثم الصق في المحادثة',
         hostStale: 'تم تحديث التنقل: أغلق DSH بالكامل وأعد فتحه ليصبح ساريًا (النواة العاملة أقدم).',
       },
       'de': {
@@ -1213,6 +1217,7 @@ window.__ModuleLoader__.load({
         previewActions: 'Vorschauaktionen',
         chatFailed: 'Einfügen in das Gespräch fehlgeschlagen (Eingabe beschäftigt oder Sitzung nicht verfügbar)',
         copyFailed: 'Kopieren fehlgeschlagen',
+        tableFailed: 'Kein kopierter Tabellenbereich: Zellen auswählen, ⌘/Strg+C drücken und dann in die Unterhaltung einfügen',
         hostStale: 'Navigation wurde aktualisiert: DSH vollständig beenden und neu öffnen (der laufende Kern ist älter).',
       },
       'es': {
@@ -1235,6 +1240,7 @@ window.__ModuleLoader__.load({
         previewActions: 'Acciones de vista previa',
         chatFailed: 'No se pudo pegar en la conversación (entrada ocupada o sesión no disponible)',
         copyFailed: 'Error al copiar',
+        tableFailed: 'No hay rango de tabla copiado: selecciona celdas y pulsa ⌘/Ctrl+C antes de pegar en la conversación',
         hostStale: 'La navegación se actualizó: cierra DSH por completo y vuelve a abrirlo (el núcleo en ejecución es anterior).',
       },
       'fr': {
@@ -1257,6 +1263,7 @@ window.__ModuleLoader__.load({
         previewActions: 'Actions d’aperçu',
         chatFailed: 'Impossible de coller dans la conversation (saisie occupée ou session indisponible)',
         copyFailed: 'Échec de la copie',
+        tableFailed: 'Aucune plage de tableau copiée : sélectionnez des cellules et appuyez sur ⌘/Ctrl+C avant de coller dans la conversation',
         hostStale: 'La navigation a été mise à jour : quittez complètement DSH et rouvrez-le (le noyau en cours est plus ancien).',
       },
       'hi': {
@@ -1279,6 +1286,7 @@ window.__ModuleLoader__.load({
         previewActions: 'पूर्वावलोकन क्रियाएँ',
         chatFailed: 'बातचीत में पेस्ट नहीं हो सका (इनपुट व्यस्त या सत्र उपलब्ध नहीं)',
         copyFailed: 'कॉपी विफल',
+        tableFailed: 'तालिका की कोई प्रतिलिपि नहीं: पहले सेल चुनें और ⌘/Ctrl+C दबाएँ, फिर बातचीत में पेस्ट करें',
         hostStale: 'नेविगेशन अपडेट हुआ: पूरी तरह DSH बंद कर फिर खोलें (चल रहा कोर पुराना है)।',
       },
       'id': {
@@ -1301,6 +1309,7 @@ window.__ModuleLoader__.load({
         previewActions: 'Tindakan pratinjau',
         chatFailed: 'Gagal menempel ke percakapan (input sibuk atau sesi tidak tersedia)',
         copyFailed: 'Gagal menyalin',
+        tableFailed: 'Belum ada rentang tabel yang disalin: pilih sel lalu tekan ⌘/Ctrl+C, baru tempelkan ke percakapan',
         hostStale: 'Navigasi diperbarui: tutup DSH sepenuhnya lalu buka lagi (inti yang berjalan lebih lama).',
       },
       'it': {
@@ -1323,6 +1332,7 @@ window.__ModuleLoader__.load({
         previewActions: 'Azioni di anteprima',
         chatFailed: 'Impossibile incollare nella conversazione (input occupato o sessione non disponibile)',
         copyFailed: 'Copia non riuscita',
+        tableFailed: 'Nessun intervallo di tabella copiato: seleziona le celle e premi ⌘/Ctrl+C prima di incollare nella conversazione',
         hostStale: 'Navigazione aggiornata: chiudi completamente DSH e riaprilo (il core in esecuzione è più vecchio).',
       },
       'ja': {
@@ -1345,6 +1355,7 @@ window.__ModuleLoader__.load({
         previewActions: 'プレビュー操作',
         chatFailed: '会話に貼り付けできませんでした（入力欄が使用中かセッションが利用できません）',
         copyFailed: 'コピーに失敗しました',
+        tableFailed: '表の範囲がコピーされていません。セルを選択して ⌘/Ctrl+C を押してから会話に貼り付けてください',
         hostStale: 'ナビゲーションが更新されました。DSH を完全に終了して再起動してください（実行中のコアが古いままです）。',
       },
       'ko': {
@@ -1367,6 +1378,7 @@ window.__ModuleLoader__.load({
         previewActions: '미리보기 작업',
         chatFailed: '대화에 붙여넣지 못했습니다(입력창이 사용 중이거나 세션을 사용할 수 없음)',
         copyFailed: '복사 실패',
+        tableFailed: '복사된 표 범위가 없습니다. 먼저 셀을 선택하고 ⌘/Ctrl+C를 누른 뒤 대화에 붙여넣으세요',
         hostStale: '탐색이 업데이트되었습니다. DSH를 완전히 종료했다가 다시 여세요(실행 중인 코어가 이전 버전입니다).',
       },
       'nl': {
@@ -1389,6 +1401,7 @@ window.__ModuleLoader__.load({
         previewActions: 'Voorbeeldacties',
         chatFailed: 'Kan niet in het gesprek plakken (invoer bezet of sessie niet beschikbaar)',
         copyFailed: 'Kopiëren mislukt',
+        tableFailed: 'Geen gekopieerd tabelbereik: selecteer cellen en druk op ⌘/Ctrl+C voordat u in het gesprek plakt',
         hostStale: 'Navigatie is bijgewerkt: sluit DSH volledig af en open opnieuw (de actieve kern is ouder).',
       },
       'pl': {
@@ -1411,6 +1424,7 @@ window.__ModuleLoader__.load({
         previewActions: 'Działania podglądu',
         chatFailed: 'Nie udało się wkleić do rozmowy (pole zajęte lub sesja niedostępna)',
         copyFailed: 'Kopiowanie nie powiodło się',
+        tableFailed: 'Brak skopiowanego zakresu tabeli: zaznacz komórki i naciśnij ⌘/Ctrl+C, a następnie wklej do rozmowy',
         hostStale: 'Nawigacja została zaktualizowana: zamknij całkowicie DSH i uruchom ponownie (działa starszy rdzeń).',
       },
       'pt': {
@@ -1433,6 +1447,7 @@ window.__ModuleLoader__.load({
         previewActions: 'Ações de pré-visualização',
         chatFailed: 'Não foi possível colar na conversa (entrada ocupada ou sessão indisponível)',
         copyFailed: 'Falha ao copiar',
+        tableFailed: 'Nenhum intervalo de tabela copiado: selecione células e pressione ⌘/Ctrl+C antes de colar na conversa',
         hostStale: 'A navegação foi atualizada: feche o DSH por completo e abra novamente (o núcleo em execução é antigo).',
       },
       'ru': {
@@ -1455,6 +1470,7 @@ window.__ModuleLoader__.load({
         previewActions: 'Действия предпросмотра',
         chatFailed: 'Не удалось вставить в диалог (ввод занят или сеанс недоступен)',
         copyFailed: 'Не удалось скопировать',
+        tableFailed: 'Диапазон таблицы не скопирован: выделите ячейки и нажмите ⌘/Ctrl+C, затем вставьте в диалог',
         hostStale: 'Навигация обновлена: полностью закройте DSH и откройте снова (работает старое ядро).',
       },
       'th': {
@@ -1477,6 +1493,7 @@ window.__ModuleLoader__.load({
         previewActions: 'การดำเนินการตัวอย่าง',
         chatFailed: 'วางในบทสนทนาไม่สำเร็จ (ช่องป้อนข้อมูลไม่ว่างหรือเซสชันไม่พร้อมใช้)',
         copyFailed: 'คัดลอกไม่สำเร็จ',
+        tableFailed: 'ยังไม่ได้คัดลอกช่วงตาราง: เลือกเซลล์แล้วกด ⌘/Ctrl+C ก่อนวางในบทสนทนา',
         hostStale: 'การนำทางอัปเดตแล้ว: ปิด DSH ทั้งหมดแล้วเปิดใหม่ (คอร์ที่รันอยู่เป็นเวอร์ชันเก่า)',
       },
       'tr': {
@@ -1499,6 +1516,7 @@ window.__ModuleLoader__.load({
         previewActions: 'Önizleme eylemleri',
         chatFailed: 'Konuşmaya yapıştırılamadı (giriş meşgul veya oturum kullanılamıyor)',
         copyFailed: 'Kopyalama başarısız',
+        tableFailed: 'Kopyalanmış tablo aralığı yok: hücreleri seçip ⌘/Ctrl+C\'ye basın, sonra sohbete yapıştırın',
         hostStale: 'Gezinme güncellendi: DSH’yi tamamen kapatıp yeniden açın (çalışan çekirdek eski).',
       },
       'vi': {
@@ -1521,6 +1539,7 @@ window.__ModuleLoader__.load({
         previewActions: 'Thao tác xem trước',
         chatFailed: 'Không thể dán vào cuộc trò chuyện (ô nhập đang bận hoặc phiên không khả dụng)',
         copyFailed: 'Sao chép thất bại',
+        tableFailed: 'Chưa sao chép vùng bảng: hãy chọn ô và nhấn ⌘/Ctrl+C rồi dán vào cuộc trò chuyện',
         hostStale: 'Điều hướng đã được cập nhật: đóng hoàn toàn DSH rồi mở lại (lõi đang chạy là bản cũ).',
       },
     }
@@ -2074,7 +2093,7 @@ window.__ModuleLoader__.load({
     /** The plugin's own preview tab type up to 0.3.x, retired in 0.4.0. */
     const LEGACY_PREVIEW_KIND = 'files-workbench-preview'
     const STORAGE_KEY = 'dsh-files-workbench.state.v1'
-    const PLUGIN_VERSION = '0.14.0'
+    const PLUGIN_VERSION = '0.15.0'
     /** The npm package name, also the id the Plugins panel knows the bundle by. */
     const PACKAGE_NAME = 'dsh-files-workbench'
     const CURRENT_KEY = 'current'
@@ -3855,6 +3874,18 @@ window.__ModuleLoader__.load({
         const NAV_PDF_BODY = '[data-pdf-preview]'
         /** One page of a PDF/Office preview; the attribute is the 1-based page number. */
         const NAV_PDF_PAGE = '[data-pdf-page]'
+        /** The plugin's own segmented reader for oversized files. */
+        const NAV_SEGMENTED_BODY = '[data-files-workbench-segmented]'
+        /** One rendered row of the segmented reader; the attribute is the source line (or '' when unknown). */
+        const NAV_SEGMENTED_ROW = '[data-files-workbench-large-line]'
+        /** The text cell of a segmented row; the line-number gutter stays out of quotes. */
+        const NAV_SEGMENTED_TEXT = '[data-files-workbench-large-text]'
+        /** Marks a row that hard-wraps the same source line as the row above. */
+        const NAV_SEGMENTED_CONTINUATION = 'data-files-workbench-large-continuation'
+        /** The host's spreadsheet preview root (a canvas surface). */
+        const NAV_EXCEL_BODY = '[data-excel-preview]'
+        /** The temporary copy buffer the host spreadsheet fills on its own copy. */
+        const NAV_EXCEL_COPY = 'fortune-copy-content'
         /** The tab body wrapper that names the tab it renders. */
         const NAV_TAB = '[data-sidebar-right-tab]'
         /** A docked pane or a floating panel, either of which can hold previews. */
@@ -5709,6 +5740,10 @@ window.__ModuleLoader__.load({
 
         /** How long "add to conversation" waits for a composer to mount. */
         const NAV_CHAT_WAIT_MS = 4000
+        /** How long a copied spreadsheet range stays usable for a quote. */
+        const NAV_TABLE_CAPTURE_MS = 60000
+        /** The largest spreadsheet (TSV) quote the plugin accepts. */
+        const NAV_TABLE_TEXT_LIMIT = 512 * 1024
         /** Icon keys the plugin registers on the host's `contextMenu.icon` slot. */
         const NAV_ICON_COPY = 'dsh-files-workbench/copy'
         const NAV_ICON_CHAT = 'dsh-files-workbench/chat'
@@ -5737,6 +5772,12 @@ window.__ModuleLoader__.load({
           const extension = dot < 0 ? '' : name.slice(dot + 1).toLowerCase()
           return NAV_FENCE_LANGUAGES[extension] ?? extension
         }
+        /** The longest run of backticks inside one text, plus one, at least 3. */
+        function navFenceFor(text) {
+          let longest = 0
+          for (const match of text.matchAll(/`+/g)) longest = Math.max(longest, match[0].length)
+          return '`'.repeat(Math.max(3, longest + 1))
+        }
         /**
          * A quote for one selection. Source text (the code and plain previews)
          * carries the 1-based line/column range; rendered previews (Markdown,
@@ -5760,9 +5801,7 @@ window.__ModuleLoader__.load({
             }
           }
           const range = value.startLine + ':' + value.startColumn + '-' + value.endLine + ':' + value.endColumn
-          let longest = 0
-          for (const match of code.matchAll(/`+/g)) longest = Math.max(longest, match[0].length)
-          const fence = '`'.repeat(Math.max(3, longest + 1))
+          const fence = navFenceFor(code)
           const header = 'File: ' + value.path + '\nRange: ' + range + '\n'
           const text = header + fence + navFenceLanguage(value.path) + '\n' + code + '\n' + fence
           return {
@@ -5774,6 +5813,15 @@ window.__ModuleLoader__.load({
         function navFileQuote(value) {
           const name = value.path.slice(value.path.lastIndexOf('/') + 1)
           return { text: 'File: ' + value.path, summary: { label: name, title: value.path, body: '' } }
+        }
+        /** A quote for a copied spreadsheet range; the payload is TSV. */
+        function navTableQuote(filePath, text) {
+          const name = filePath.slice(filePath.lastIndexOf('/') + 1)
+          const fence = navFenceFor(text)
+          return {
+            text: 'File: ' + filePath + '\n' + fence + 'tsv\n' + text + '\n' + fence,
+            summary: { label: name, title: filePath, detail: '', body: text },
+          }
         }
 
         /** The code/plain-text rows of one preview body, in source order. */
@@ -5842,6 +5890,65 @@ window.__ModuleLoader__.load({
           return lines.join('\n')
         }
 
+        /** The segmented reader's rows, in reading order. */
+        function navSegmentedRows(body) {
+          return Array.from(body.querySelectorAll(NAV_SEGMENTED_ROW))
+        }
+        /** The text cell of one segmented row (the gutter stays out of quotes). */
+        function navSegmentedTextCell(row) {
+          const cell = row.querySelector(NAV_SEGMENTED_TEXT)
+          return cell === null ? row : cell
+        }
+        /** The display text of one segmented row; the NBSP empty-line placeholder reads as empty. */
+        function navSegmentedCellText(row) {
+          const cell = navSegmentedTextCell(row)
+          const text = cell.textContent === null ? '' : cell.textContent
+          return text === '\u00a0' ? '' : text
+        }
+        /** One selection boundary mapped onto a segmented row's text cell. */
+        function navSegmentedBoundary(rows, node, offset) {
+          const element = node !== null && node !== undefined && node.nodeType === 3 ? node.parentElement : node
+          if (element === null || element === undefined) return undefined
+          let index = -1
+          for (let step = 0; step < rows.length; step += 1) {
+            if (rows[step].contains(element)) {
+              index = step
+              break
+            }
+          }
+          if (index < 0) return undefined
+          const cell = navSegmentedTextCell(rows[index])
+          let column = 0
+          try {
+            const range = document.createRange()
+            range.setStart(cell, 0)
+            range.setEnd(node, offset)
+            column = range.toString().length
+          } catch (_error) {
+            column = 0
+          }
+          const text = navSegmentedCellText(rows[index])
+          return { index, column: Math.max(0, Math.min(column, text.length)), text }
+        }
+        /**
+         * The display text one segmented selection covers. Hard-wrapped
+         * continuation rows belong to the same source line, so they join
+         * without a newline; a new source line starts a new line.
+         */
+        function navSegmentedSelectionText(rows, start, end) {
+          if (start.index === end.index) return start.text.slice(start.column, Math.max(start.column, end.column))
+          const pieces = [start.text.slice(start.column)]
+          for (let step = start.index + 1; step < end.index; step += 1) pieces.push(navSegmentedCellText(rows[step]))
+          pieces.push(end.text.slice(0, end.column))
+          let text = pieces[0]
+          for (let step = 1; step < pieces.length; step += 1) {
+            const row = rows[start.index + step]
+            const continuation = row.hasAttribute(NAV_SEGMENTED_CONTINUATION)
+            text += (continuation ? '' : '\n') + pieces[step]
+          }
+          return text
+        }
+
         /** The tab owning one preview node, with its address and session. */
         function navPreviewTabOf(node) {
           const element = node !== null && node !== undefined && node.nodeType === 3 ? node.parentElement : node
@@ -5859,6 +5966,101 @@ window.__ModuleLoader__.load({
           return { tab, sessionId: tab.sessionId, path }
         }
 
+        /** The tab wrapper (title or body) that carries one id and, optionally, a marker. */
+        function navTabBodyOf(tabId, marker) {
+          if (typeof tabId !== 'string' || tabId === '') return undefined
+          for (const node of document.querySelectorAll(NAV_TAB)) {
+            if (node.getAttribute('data-sidebar-right-tab') !== tabId) continue
+            if (typeof marker === 'string' && marker !== '' && node.querySelector(marker) === null) continue
+            return node
+          }
+          return undefined
+        }
+
+        /** The spreadsheet tab one node belongs to, when it is inside an Excel preview. */
+        function navExcelTabOf(node) {
+          const element = node !== null && node !== undefined && node.nodeType === 3 ? node.parentElement : node
+          if (!(element instanceof Element)) return undefined
+          const tabNode = element.closest(NAV_TAB)
+          if (tabNode === null || tabNode === undefined) return undefined
+          if (tabNode.querySelector(NAV_EXCEL_BODY) === null) return undefined
+          const owner = navPreviewTabOf(tabNode)
+          if (owner === undefined) return undefined
+          const tabId = tabNode.getAttribute('data-sidebar-right-tab')
+          if (typeof tabId !== 'string' || tabId === '') return undefined
+          return { tabId, path: owner.path, sessionId: owner.sessionId }
+        }
+
+        /* The last Excel tab the reader interacted with, and the last range the
+         * host itself copied. Both live only in memory; the capture is never
+         * sent to a Host route or persisted. */
+        let navLastExcelTab = undefined
+        let navTableCaptureState = undefined
+
+        /** The copied range usable for one spreadsheet tab, when it is still fresh. */
+        function navTableCaptureFor(value) {
+          const state = navTableCaptureState
+          if (state === undefined) return undefined
+          if (typeof value.path !== 'string' || state.path !== value.path) return undefined
+          if (typeof value.tabId === 'string' && value.tabId !== '' && state.tabId !== value.tabId) return undefined
+          if (Date.now() - state.at > NAV_TABLE_CAPTURE_MS) return undefined
+          return state
+        }
+
+        /** Show the spreadsheet-source notice. */
+        function navTableFailure() {
+          const text = navMenuText('tableFailed')
+          try {
+            ctx.contextMenus.notify(text, false)
+          } catch (_error) {
+            navShowToast(text)
+          }
+        }
+
+        /**
+         * Follow the host's own copy of a spreadsheet range: the host writes
+         * its temporary copy buffer first, then dispatches the copy event, so
+         * this listener only reads what the host already produced. It never
+         * triggers or suppresses a copy, and never writes a host node.
+         */
+        function navInstallTableCapture() {
+          const onPointerDown = event => {
+            const target = event.target
+            if (!(target instanceof Element)) return
+            const tab = navExcelTabOf(target)
+            if (tab !== undefined) navLastExcelTab = { ...tab, at: Date.now() }
+          }
+          const onKeyDown = event => {
+            const target = event.target
+            if (!(target instanceof Element)) return
+            const tab = navExcelTabOf(target)
+            if (tab !== undefined) navLastExcelTab = { ...tab, at: Date.now() }
+          }
+          const onCopy = event => {
+            const target = event.target
+            if (!(target instanceof Element)) return
+            if (target.closest(NAV_EXCEL_BODY) === null) return
+            const touch = navLastExcelTab !== undefined && Date.now() - navLastExcelTab.at <= 5000
+              ? navLastExcelTab
+              : navExcelTabOf(target)
+            if (touch === undefined) return
+            const buffer = document.getElementById(NAV_EXCEL_COPY)
+            if (buffer === null) return
+            const raw = typeof buffer.innerText === 'string' ? buffer.innerText : (buffer.textContent ?? '')
+            if (raw.trim() === '') return
+            if (raw.length > NAV_TABLE_TEXT_LIMIT) return
+            navTableCaptureState = { tabId: touch.tabId, path: touch.path, sessionId: touch.sessionId, text: raw, at: Date.now() }
+          }
+          document.addEventListener('pointerdown', onPointerDown, true)
+          document.addEventListener('keydown', onKeyDown, true)
+          document.addEventListener('copy', onCopy, true)
+          return () => {
+            document.removeEventListener('pointerdown', onPointerDown, true)
+            document.removeEventListener('keydown', onKeyDown, true)
+            document.removeEventListener('copy', onCopy, true)
+          }
+        }
+
         /**
          * Read the current preview text selection into a menu target value:
          * the session and file it belongs to, its 1-based line/column corners
@@ -5869,10 +6071,13 @@ window.__ModuleLoader__.load({
           const target = event !== undefined && event !== null ? event.target : undefined
           if (!(target instanceof Element)) return undefined
           const sourceBody = target.closest(NAV_CODE_BODY) ?? target.closest(NAV_PLAIN_BODY)
+          const segmentedBody = sourceBody === null || sourceBody === undefined
+            ? target.closest(NAV_SEGMENTED_BODY)
+            : undefined
           const renderedBody = sourceBody === null || sourceBody === undefined
             ? (target.closest(NAV_MARKDOWN_BODY) ?? target.closest(NAV_PDF_BODY))
             : undefined
-          const body = sourceBody ?? renderedBody
+          const body = sourceBody ?? segmentedBody ?? renderedBody
           if (body === null || body === undefined) return undefined
           const owner = navPreviewTabOf(target)
           if (owner === undefined) return undefined
@@ -5880,6 +6085,20 @@ window.__ModuleLoader__.load({
           if (selection === null || selection === undefined || selection.rangeCount === 0 || selection.isCollapsed === true) return undefined
           const range = selection.getRangeAt(0)
           if (body.contains(range.startContainer) !== true || body.contains(range.endContainer) !== true) return undefined
+          if (segmentedBody !== null && segmentedBody !== undefined) {
+            const rows = navSegmentedRows(segmentedBody)
+            if (rows.length === 0) return undefined
+            const forward = navSegmentedBoundary(rows, range.startContainer, range.startOffset)
+            const backward = navSegmentedBoundary(rows, range.endContainer, range.endOffset)
+            if (forward === undefined || backward === undefined) return undefined
+            const reversed = forward.index > backward.index
+              || (forward.index === backward.index && forward.column > backward.column)
+            const start = reversed ? backward : forward
+            const end = reversed ? forward : backward
+            const text = navSegmentedSelectionText(rows, start, end)
+            if (text.trim() === '') return undefined
+            return { sessionId: owner.sessionId, path: owner.path, text, textOnly: true }
+          }
           if (sourceBody === null || sourceBody === undefined) {
             const text = typeof selection.toString === 'function' ? selection.toString() : ''
             if (text.trim() === '') return undefined
@@ -5916,13 +6135,17 @@ window.__ModuleLoader__.load({
           }
         }
 
-        /** Whether the target's own file has a live selection in the preview. */
-        function navSelectionForPath(filePath) {
+        /**
+         * Whether one preview tab has a live text selection. The tab id keeps
+         * two panes showing the same file from borrowing each other's range.
+         */
+        function navSelectionForPath(filePath, tabId) {
           if (typeof filePath !== 'string' || filePath === '') return undefined
           const selection = typeof window.getSelection === 'function' ? window.getSelection() : null
           if (selection === null || selection === undefined || selection.rangeCount === 0 || selection.isCollapsed === true) return undefined
           const range = selection.getRangeAt(0)
           for (const tabNode of document.querySelectorAll(NAV_TAB)) {
+            if (typeof tabId === 'string' && tabId !== '' && tabNode.getAttribute('data-sidebar-right-tab') !== tabId) continue
             if (!tabNode.contains(range.startContainer)) continue
             if (tabNode.contains(range.endContainer) !== true) continue
             const value = navSelectionTarget({ target: range.startContainer.parentElement ?? range.startContainer })
@@ -5986,6 +6209,10 @@ window.__ModuleLoader__.load({
             if (row === null || row === undefined) continue
             if (row.origin === 'subagent' || row.parentId !== undefined) continue
             if (cwd !== undefined && row.cwd !== undefined && row.cwd !== cwd) continue
+            /* A blank session is an unsent draft (the host creates one while
+             * the reader sits on the new-session page); quoting into it would
+             * hijack the draft instead of the last real conversation. */
+            if (row.blank === true) continue
             return { id, title: row.displayTitle }
           }
           if (current !== undefined) return { id: sessionId, title: current.displayTitle }
@@ -6042,18 +6269,21 @@ window.__ModuleLoader__.load({
          * menus: a submenu would make the reader go two levels deep for a
          * three-item list (copy / new conversation / recent conversation). */
         function navChatActions(value, quote) {
+          /* A lazy quote lets a spreadsheet action read the captured range at
+           * click time, before anything awaits or switches the session. */
+          const quoteOf = typeof quote === 'function' ? quote : () => quote
           return [
             {
               id: 'new-chat',
               label: navMenuText('newChat'),
               icon: { key: NAV_ICON_CHAT },
-              run: () => { void navAddToNewChat(value, quote) },
+              run: () => { void navAddToNewChat(value, quoteOf()) },
             },
             {
               id: 'recent-chat',
               label: navMenuText('recentChat'),
               icon: { key: NAV_ICON_CHAT },
-              run: () => { void navAddToRecentChat(value, quote) },
+              run: () => { void navAddToRecentChat(value, quoteOf()) },
             },
           ]
         }
@@ -6102,10 +6332,21 @@ window.__ModuleLoader__.load({
             })
           }
           if (state.features?.addToChat !== false) {
-            const selection = navSelectionForPath(value.path)
-            const target = selection === undefined ? value : selection
-            const quote = selection === undefined ? navFileQuote(value) : navSelectionQuote(selection)
-            actions.push(...navChatActions(target, quote))
+            const selection = navSelectionForPath(value.path, value.tabId)
+            if (selection !== undefined) {
+              actions.push(...navChatActions(selection, navSelectionQuote(selection)))
+            } else if (value.source === 'table') {
+              /* The spreadsheet has no DOM selection: quote the range the
+               * host itself copied, and fall back to the path alone. */
+              actions.push(...navChatActions(value, () => {
+                const capture = navTableCaptureFor(value)
+                if (capture !== undefined) return navTableQuote(value.path, capture.text)
+                navTableFailure()
+                return navFileQuote(value)
+              }))
+            } else {
+              actions.push(...navChatActions(value, navFileQuote(value)))
+            }
           }
           return actions
         }
@@ -6161,6 +6402,11 @@ window.__ModuleLoader__.load({
           } catch (_error) {
             /* No icon cells: actions stay text-only. */
           }
+          try {
+            disposers.push(navInstallTableCapture())
+          } catch (_error) {
+            /* The capture is optional: the header group still offers paths. */
+          }
           let cleanup
           let active = false
           const sync = () => {
@@ -6199,8 +6445,21 @@ window.__ModuleLoader__.load({
           const openMenu = event => {
             event.stopPropagation()
             const rect = event.currentTarget.getBoundingClientRect()
+            const tabNode = event.currentTarget.closest(NAV_TAB)
+            const tabId = tabNode === null || tabNode === undefined ? undefined : tabNode.getAttribute('data-sidebar-right-tab')
+            /* The spreadsheet header quotes its own copied range; every other
+             * preview keeps the DOM-selection path. */
+            const source = tabNode !== null && tabNode !== undefined && tabNode.querySelector(NAV_EXCEL_BODY) !== null
+              ? 'table'
+              : 'dom'
+            const value = {
+              sessionId,
+              path: absolutePath,
+              ...(typeof tabId === 'string' && tabId !== '' ? { tabId } : {}),
+              source,
+            }
             try {
-              ctx.contextMenus.open({ kind: 'previewFile', value: { sessionId, path: absolutePath } }, {
+              ctx.contextMenus.open({ kind: 'previewFile', value }, {
                 x: rect.left,
                 y: rect.bottom + 2,
               })
@@ -7105,10 +7364,11 @@ window.__ModuleLoader__.load({
         key: index,
         style: style.largeRow,
         'data-files-workbench-large-line': row.line === null ? '' : row.line,
+        ...(row.continuation === true ? { 'data-files-workbench-large-continuation': '' } : {}),
       },
       h('span', { style: style.largeGutter, 'aria-hidden': 'true' },
         row.continuation ? '' : row.line === null ? '·' : String(row.line)),
-      h('span', { style: style.largeText }, row.text === '' ? '\u00a0' : row.text))), [view.rows])
+      h('span', { style: style.largeText, 'data-files-workbench-large-text': '' }, row.text === '' ? '\u00a0' : row.text))), [view.rows])
       const errorNote = view.phase === 'error' && view.rows.length > 0
         ? h('div', { style: style.largeNote },
           h('span', null, failureText),

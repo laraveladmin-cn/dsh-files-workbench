@@ -1,5 +1,18 @@
 # 变更记录 · Changelog
 
+## 0.15.0 — 2026-12-10
+
+### 新增：选中内容入对话覆盖分段预览与电子表格；HTML 场景推荐 `dsh-builtin-browser`
+
+- **背景**：0.14.0 让代码 / 纯文本 / Markdown / PDF-Office 的选中内容可入对话，但两类常见预览仍没有入口——单行超限文件的**分段预览**是插件自绘的 DOM，不在右键接管选择器里；**Excel / CSV / TSV** 用 `@fortune-sheet/react` 画在 canvas 上，没有可读文本；HTML 用 sandbox 隔离子 iframe，父页面读不到选区。
+- **分段预览**：`src/client/75-large-preview.js` 给正文 span 加 `data-files-workbench-large-text`、给续行加 `data-files-workbench-large-continuation`；`src/client/73-selection-actions.js` 新增分段选区解析——只从正文取文本（不含行号 gutter），长行硬切的续行之间不插换行、换源码行才插 `\n`，空行还原为空格；右键菜单与代码 / 纯文本一样出现三项，引用为 `File: <绝对路径>` + 选中文本（`textOnly`，不编造行列）。分段预览没有宿主 `sidebar.right.tab.document.actions` 头部操作组，因此只做右键。
+- **电子表格（xlsx / xls / csv / tsv）**：Excel 画布没有 DOM 选区，但宿主自己的复制会把选区写进临时节点 `#fortune-copy-content`（TSV）。插件**只读监听**宿主的 `copy` 事件并读取该节点，不派发合成事件、不抑制或改写剪贴板、不写宿主节点、不读 `sessionStorage`；用户在表格里选中并按 ⌘/Ctrl+C 后，预览头部操作组的「粘贴到新会话 / 粘贴到最近会话」写入 `File: <绝对路径>` + ```tsv 围栏的 TSV。捕获有效期 60 秒、上限 512 KiB、按「复制前最后一次在 Excel 预览内的交互 tab」归因；无捕获或归因失败时 toast「表格选区未复制…」并回退 0.14.0 的「仅路径」引用，**绝不使用旧内容**。新增文案 `tableFailed`（19 语言）。
+- **修复**：「粘贴到最近会话」会命中宿主新建但尚未发送的空白草稿会话（`blank: true`），把引用插进草稿而不是最近的真实对话；现在跳过空白会话。
+- **HTML**：默认视图仍只提供「仅路径」引用（父页面读不到 iframe 选区）；网页选区的场景推荐安装社区插件 `dsh-builtin-browser`（侧栏浏览器，划选网页内容即可加入对话并保留段落/链接/表格/公式），README / 详情页给出 `dsh plugin --profile desktop add dsh-builtin-browser` 安装命令；本地 `.html` 文件可切「打开方式 › 代码/纯文本」后用现有精确 Range。
+- **只读边界**：两条新通道都只读——插件不新增 Host 路由、不读文件内容、不写宿主节点、不新增运行时依赖；`73-selection-actions.js` 仍然只通过宿主的公开服务写对话草稿。
+- **验证**：隔离宿主（应用运行时 0.2.2-rc.5）+ headless Chrome CDP，用临时 `window.__fw` 探针捕获 `insertQuote` 实参（验证后重建清除）；CSV 复制后粘贴得到 `File: …/fw-e2e-table.csv` + `tsv` 围栏 `85\tsecond\n70\tthird`；无捕获时得到 `File: …/fw-e2e-table2.csv` 并 toast；分段预览跨行得到 `File: …/fw-e2e-long2.txt` + `rt first line\nBBBBB`（无 Range、无行号、续行不产生假换行）；代码预览回归 `Range: 1:1-2:15`；Markdown 回归 textOnly；`npm test` **149/149**、`npm run check` 全链通过。
+- **文档**：需求文档 v0.28（FR-15″、AC-49）、DOC-10 v0.3、DOC-08 v0.3、实现记录 v1.46（§44、M29）、AGENTS、README / 详情页 19 语言、`docs/README.md` 同步。
+
 ## 0.14.0 — 2026-12-10
 
 ### 新增：Markdown / PDF / Office 预览里选中的文本也能「复制 / 粘贴到对话」

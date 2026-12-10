@@ -18,6 +18,18 @@
         const NAV_PDF_BODY = '[data-pdf-preview]'
         /** One page of a PDF/Office preview; the attribute is the 1-based page number. */
         const NAV_PDF_PAGE = '[data-pdf-page]'
+        /** The plugin's own segmented reader for oversized files. */
+        const NAV_SEGMENTED_BODY = '[data-files-workbench-segmented]'
+        /** One rendered row of the segmented reader; the attribute is the source line (or '' when unknown). */
+        const NAV_SEGMENTED_ROW = '[data-files-workbench-large-line]'
+        /** The text cell of a segmented row; the line-number gutter stays out of quotes. */
+        const NAV_SEGMENTED_TEXT = '[data-files-workbench-large-text]'
+        /** Marks a row that hard-wraps the same source line as the row above. */
+        const NAV_SEGMENTED_CONTINUATION = 'data-files-workbench-large-continuation'
+        /** The host's spreadsheet preview root (a canvas surface). */
+        const NAV_EXCEL_BODY = '[data-excel-preview]'
+        /** The temporary copy buffer the host spreadsheet fills on its own copy. */
+        const NAV_EXCEL_COPY = 'fortune-copy-content'
         /** The tab body wrapper that names the tab it renders. */
         const NAV_TAB = '[data-sidebar-right-tab]'
         /** A docked pane or a floating panel, either of which can hold previews. */

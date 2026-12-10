@@ -345,6 +345,7 @@
         previewActions: '预览操作',
         chatFailed: '粘贴到对话失败（输入框忙碌或会话不可用）',
         copyFailed: '复制失败',
+        tableFailed: '表格选区未复制：请先选中单元格并按 ⌘/Ctrl+C，再粘贴到对话',
         hostStale: '跳转功能已更新：请完全退出并重开 DSH 后生效（当前运行的是旧版核心）。',
       },
       'zh-Hant': {
@@ -367,6 +368,7 @@
         previewActions: '預覽操作',
         chatFailed: '貼到對話失敗（輸入框忙碌或工作階段不可用）',
         copyFailed: '複製失敗',
+        tableFailed: '表格選取範圍未複製：請先選取儲存格並按 ⌘/Ctrl+C，再貼到對話',
         hostStale: '跳轉功能已更新：請完全結束並重新開啟 DSH 後生效（目前執行的是舊版核心）。',
       },
       'en': {
@@ -389,6 +391,7 @@
         previewActions: 'Preview actions',
         chatFailed: 'Could not paste into the conversation (composer busy or session unavailable)',
         copyFailed: 'Copy failed',
+        tableFailed: 'No copied table range: select cells and press ⌘/Ctrl+C first, then paste into the conversation',
         hostStale: 'Navigation was updated: fully quit and reopen DSH for it to take effect (the running core is older).',
       },
       'ar': {
@@ -411,6 +414,7 @@
         previewActions: 'إجراءات المعاينة',
         chatFailed: 'تعذّر اللصق في المحادثة (المحرر مشغول أو الجلسة غير متاحة)',
         copyFailed: 'فشل النسخ',
+        tableFailed: 'لم يتم نسخ نطاق الجدول: حدّد الخلايا واضغط ⌘/Ctrl+C أولاً ثم الصق في المحادثة',
         hostStale: 'تم تحديث التنقل: أغلق DSH بالكامل وأعد فتحه ليصبح ساريًا (النواة العاملة أقدم).',
       },
       'de': {
@@ -433,6 +437,7 @@
         previewActions: 'Vorschauaktionen',
         chatFailed: 'Einfügen in das Gespräch fehlgeschlagen (Eingabe beschäftigt oder Sitzung nicht verfügbar)',
         copyFailed: 'Kopieren fehlgeschlagen',
+        tableFailed: 'Kein kopierter Tabellenbereich: Zellen auswählen, ⌘/Strg+C drücken und dann in die Unterhaltung einfügen',
         hostStale: 'Navigation wurde aktualisiert: DSH vollständig beenden und neu öffnen (der laufende Kern ist älter).',
       },
       'es': {
@@ -455,6 +460,7 @@
         previewActions: 'Acciones de vista previa',
         chatFailed: 'No se pudo pegar en la conversación (entrada ocupada o sesión no disponible)',
         copyFailed: 'Error al copiar',
+        tableFailed: 'No hay rango de tabla copiado: selecciona celdas y pulsa ⌘/Ctrl+C antes de pegar en la conversación',
         hostStale: 'La navegación se actualizó: cierra DSH por completo y vuelve a abrirlo (el núcleo en ejecución es anterior).',
       },
       'fr': {
@@ -477,6 +483,7 @@
         previewActions: 'Actions d’aperçu',
         chatFailed: 'Impossible de coller dans la conversation (saisie occupée ou session indisponible)',
         copyFailed: 'Échec de la copie',
+        tableFailed: 'Aucune plage de tableau copiée : sélectionnez des cellules et appuyez sur ⌘/Ctrl+C avant de coller dans la conversation',
         hostStale: 'La navigation a été mise à jour : quittez complètement DSH et rouvrez-le (le noyau en cours est plus ancien).',
       },
       'hi': {
@@ -499,6 +506,7 @@
         previewActions: 'पूर्वावलोकन क्रियाएँ',
         chatFailed: 'बातचीत में पेस्ट नहीं हो सका (इनपुट व्यस्त या सत्र उपलब्ध नहीं)',
         copyFailed: 'कॉपी विफल',
+        tableFailed: 'तालिका की कोई प्रतिलिपि नहीं: पहले सेल चुनें और ⌘/Ctrl+C दबाएँ, फिर बातचीत में पेस्ट करें',
         hostStale: 'नेविगेशन अपडेट हुआ: पूरी तरह DSH बंद कर फिर खोलें (चल रहा कोर पुराना है)।',
       },
       'id': {
@@ -521,6 +529,7 @@
         previewActions: 'Tindakan pratinjau',
         chatFailed: 'Gagal menempel ke percakapan (input sibuk atau sesi tidak tersedia)',
         copyFailed: 'Gagal menyalin',
+        tableFailed: 'Belum ada rentang tabel yang disalin: pilih sel lalu tekan ⌘/Ctrl+C, baru tempelkan ke percakapan',
         hostStale: 'Navigasi diperbarui: tutup DSH sepenuhnya lalu buka lagi (inti yang berjalan lebih lama).',
       },
       'it': {
@@ -543,6 +552,7 @@
         previewActions: 'Azioni di anteprima',
         chatFailed: 'Impossibile incollare nella conversazione (input occupato o sessione non disponibile)',
         copyFailed: 'Copia non riuscita',
+        tableFailed: 'Nessun intervallo di tabella copiato: seleziona le celle e premi ⌘/Ctrl+C prima di incollare nella conversazione',
         hostStale: 'Navigazione aggiornata: chiudi completamente DSH e riaprilo (il core in esecuzione è più vecchio).',
       },
       'ja': {
@@ -565,6 +575,7 @@
         previewActions: 'プレビュー操作',
         chatFailed: '会話に貼り付けできませんでした（入力欄が使用中かセッションが利用できません）',
         copyFailed: 'コピーに失敗しました',
+        tableFailed: '表の範囲がコピーされていません。セルを選択して ⌘/Ctrl+C を押してから会話に貼り付けてください',
         hostStale: 'ナビゲーションが更新されました。DSH を完全に終了して再起動してください（実行中のコアが古いままです）。',
       },
       'ko': {
@@ -587,6 +598,7 @@
         previewActions: '미리보기 작업',
         chatFailed: '대화에 붙여넣지 못했습니다(입력창이 사용 중이거나 세션을 사용할 수 없음)',
         copyFailed: '복사 실패',
+        tableFailed: '복사된 표 범위가 없습니다. 먼저 셀을 선택하고 ⌘/Ctrl+C를 누른 뒤 대화에 붙여넣으세요',
         hostStale: '탐색이 업데이트되었습니다. DSH를 완전히 종료했다가 다시 여세요(실행 중인 코어가 이전 버전입니다).',
       },
       'nl': {
@@ -609,6 +621,7 @@
         previewActions: 'Voorbeeldacties',
         chatFailed: 'Kan niet in het gesprek plakken (invoer bezet of sessie niet beschikbaar)',
         copyFailed: 'Kopiëren mislukt',
+        tableFailed: 'Geen gekopieerd tabelbereik: selecteer cellen en druk op ⌘/Ctrl+C voordat u in het gesprek plakt',
         hostStale: 'Navigatie is bijgewerkt: sluit DSH volledig af en open opnieuw (de actieve kern is ouder).',
       },
       'pl': {
@@ -631,6 +644,7 @@
         previewActions: 'Działania podglądu',
         chatFailed: 'Nie udało się wkleić do rozmowy (pole zajęte lub sesja niedostępna)',
         copyFailed: 'Kopiowanie nie powiodło się',
+        tableFailed: 'Brak skopiowanego zakresu tabeli: zaznacz komórki i naciśnij ⌘/Ctrl+C, a następnie wklej do rozmowy',
         hostStale: 'Nawigacja została zaktualizowana: zamknij całkowicie DSH i uruchom ponownie (działa starszy rdzeń).',
       },
       'pt': {
@@ -653,6 +667,7 @@
         previewActions: 'Ações de pré-visualização',
         chatFailed: 'Não foi possível colar na conversa (entrada ocupada ou sessão indisponível)',
         copyFailed: 'Falha ao copiar',
+        tableFailed: 'Nenhum intervalo de tabela copiado: selecione células e pressione ⌘/Ctrl+C antes de colar na conversa',
         hostStale: 'A navegação foi atualizada: feche o DSH por completo e abra novamente (o núcleo em execução é antigo).',
       },
       'ru': {
@@ -675,6 +690,7 @@
         previewActions: 'Действия предпросмотра',
         chatFailed: 'Не удалось вставить в диалог (ввод занят или сеанс недоступен)',
         copyFailed: 'Не удалось скопировать',
+        tableFailed: 'Диапазон таблицы не скопирован: выделите ячейки и нажмите ⌘/Ctrl+C, затем вставьте в диалог',
         hostStale: 'Навигация обновлена: полностью закройте DSH и откройте снова (работает старое ядро).',
       },
       'th': {
@@ -697,6 +713,7 @@
         previewActions: 'การดำเนินการตัวอย่าง',
         chatFailed: 'วางในบทสนทนาไม่สำเร็จ (ช่องป้อนข้อมูลไม่ว่างหรือเซสชันไม่พร้อมใช้)',
         copyFailed: 'คัดลอกไม่สำเร็จ',
+        tableFailed: 'ยังไม่ได้คัดลอกช่วงตาราง: เลือกเซลล์แล้วกด ⌘/Ctrl+C ก่อนวางในบทสนทนา',
         hostStale: 'การนำทางอัปเดตแล้ว: ปิด DSH ทั้งหมดแล้วเปิดใหม่ (คอร์ที่รันอยู่เป็นเวอร์ชันเก่า)',
       },
       'tr': {
@@ -719,6 +736,7 @@
         previewActions: 'Önizleme eylemleri',
         chatFailed: 'Konuşmaya yapıştırılamadı (giriş meşgul veya oturum kullanılamıyor)',
         copyFailed: 'Kopyalama başarısız',
+        tableFailed: 'Kopyalanmış tablo aralığı yok: hücreleri seçip ⌘/Ctrl+C\'ye basın, sonra sohbete yapıştırın',
         hostStale: 'Gezinme güncellendi: DSH’yi tamamen kapatıp yeniden açın (çalışan çekirdek eski).',
       },
       'vi': {
@@ -741,6 +759,7 @@
         previewActions: 'Thao tác xem trước',
         chatFailed: 'Không thể dán vào cuộc trò chuyện (ô nhập đang bận hoặc phiên không khả dụng)',
         copyFailed: 'Sao chép thất bại',
+        tableFailed: 'Chưa sao chép vùng bảng: hãy chọn ô và nhấn ⌘/Ctrl+C rồi dán vào cuộc trò chuyện',
         hostStale: 'Điều hướng đã được cập nhật: đóng hoàn toàn DSH rồi mở lại (lõi đang chạy là bản cũ).',
       },
     }

@@ -16,7 +16,7 @@
 - **對話連結直達預覽欄**：固定狀態下，從 AI 對話等宿主入口開啟檔案連結（含行號定位）時，檔案直接在右側預覽欄開啟，不會先在檔案樹欄閃一下再被搬走；若只有一欄，外掛會先拆欄，再把檔案直接開在新欄裡。聊天裡的網頁連結（HTTP/HTTPS，宿主以瀏覽器分頁開啟）也落在右側預覽欄，不會蓋住左側固定樹。
 - **顯示隱藏檔案/資料夾**：選單裡勾選後，檔案樹立即把 `.git`、`.trae`、`.DS_Store` 這類以點開頭的隱藏檔案與目錄一併列出，取消勾選立即隱藏；這份選擇和宿主搜尋列裡的眼睛按鈕是同一份（依工作區記憶），重新整理/重新啟動後仍然保持，選單勾選狀態與宿主開關永遠一致。
 - **一鍵定位**：固定狀態下，預覽標題列提供瞄準器按鈕；點擊後把固定樹展開到該檔案、捲動到可見位置並高亮整列。摺疊的資料夾會逐層展開，取消固定後按鈕消失。
-- **選取文字操作**：在預覽裡選取文字後按右鍵，選單有「複製選取內容」「貼到新對話」「貼到最近對話」（只填草稿、不自動傳送）；程式碼與純文字預覽帶精確行列，0.14.0 起 Markdown、PDF 與 Office 預覽也支援（引用帶檔案路徑、PDF/Office 另帶頁碼，不編造行列）；HTML（隔離 iframe）、Excel（畫布）與圖片預覽仍走宿主預設右鍵選單。
+- **選取文字操作**：在預覽裡選取文字後按右鍵，選單是「複製選取內容」「貼到新對話」「貼到最近對話」一級三項、沒有子選單（只填草稿、不自動傳送）；程式碼與純文字預覽帶精確行列，Markdown、PDF 與 Office 預覽引用檔案路徑（PDF/Office 另帶頁碼），不編造行列；超限檔案的**分段預覽**只取正文、不含行號邊欄，硬切續行之間不插假換行。**Excel / CSV / TSV** 畫在畫布上沒有 DOM 選取區：先在表格選取儲存格、按 **⌘/Ctrl+C** 複製，再從標題列動作群組把複製的範圍以 `tsv` 圍欄引用貼進對話；沒有新複製時只引用檔案路徑。HTML（隔離 iframe）與圖片仍只提供「僅路徑」引用，而預設 HTML 預覽無法把選取帶進對話；網頁場景建議安裝社群外掛 **`dsh-builtin-browser`**（`dsh plugin --profile desktop add dsh-builtin-browser`），本機 `.html` 檔可切「開啟方式 › 程式碼/純文字」取得精確引用。
 - **關於與支援**：圖示選單的最後一項開啟對話框，說明它屬於哪個外掛，並附上 QQ 群、支付寶 / 微信收款碼、外掛版本與 GitHub / Gitee 儲存庫；底部 **外掛詳情 ›** 會在 DSH 外掛管理面板中開啟本 bundle 的頁面，可啟用、停用或設定；二維碼會在 DSH 內按比例放大，不會開啟瀏覽器。
 - **19 種介面語言**：跟隨 DSH 語言，含由右至左書寫的阿拉伯語；發布物是單一 `client.js`——無建置步驟、無額外執行期相依。
 
@@ -55,4 +55,4 @@ QQ 群：**391528810**，掃碼加入。
 
 [![LaravelAdmin QQ 群二維碼](https://cdn.jsdelivr.net/gh/laraveladmin-cn/dsh-stay-awake@main/docs/images/qq-group.png)](https://cdn.jsdelivr.net/gh/laraveladmin-cn/dsh-stay-awake@main/docs/images/qq-group.png)
 
-版本 0.14.0 · [GitHub](https://github.com/laraveladmin-cn/dsh-files-workbench) · [Gitee](https://gitee.com/zsping1989/dsh-files-workbench)。README 的「支持專案」一節有作者收款碼；檔案頁標題列圖示選單裡的「關於與支援」在 DSH 內開啟同一個對話框，二維碼可在該處放大；對話框底部的「外掛詳情 ›」會跳到 DSH 外掛管理裡本外掛的頁面，可隨時啟用、停用或設定。
+版本 0.15.0 · [GitHub](https://github.com/laraveladmin-cn/dsh-files-workbench) · [Gitee](https://gitee.com/zsping1989/dsh-files-workbench)。README 的「支持專案」一節有作者收款碼；檔案頁標題列圖示選單裡的「關於與支援」在 DSH 內開啟同一個對話框，二維碼可在該處放大；對話框底部的「外掛詳情 ›」會跳到 DSH 外掛管理裡本外掛的頁面，可隨時啟用、停用或設定。

@@ -414,3 +414,43 @@ test('selections in rendered and PDF previews reach the conversation too', () =>
   // Rendered formats still carry the owning file path from the tab wrapper.
   assert.match(client, /path: owner\.path,\n\s*text,/)
 })
+
+test('spreadsheet copies and the segmented reader join the selection actions', () => {
+  // The segmented reader is the plugin's own DOM: its text cell is marked so
+  // the line-number gutter never enters a quote, and hard-wrapped rows are
+  // marked so they join without inventing a newline.
+  assert.ok(client.includes("const NAV_SEGMENTED_BODY = '[data-files-workbench-segmented]'"))
+  assert.ok(client.includes("const NAV_SEGMENTED_ROW = '[data-files-workbench-large-line]'"))
+  assert.ok(client.includes("const NAV_SEGMENTED_TEXT = '[data-files-workbench-large-text]'"))
+  assert.ok(client.includes("const NAV_SEGMENTED_CONTINUATION = 'data-files-workbench-large-continuation'"))
+  assert.ok(client.includes("'data-files-workbench-large-text': ''"))
+  assert.ok(client.includes("'data-files-workbench-large-continuation': ''"))
+  assert.match(client, /function navSegmentedRows\(body\)/)
+  assert.match(client, /function navSegmentedSelectionText\(rows, start, end\)/)
+  assert.match(client, /hasAttribute\(NAV_SEGMENTED_CONTINUATION\)/)
+  // The spreadsheet has no DOM text; the plugin follows the host's own copy
+  // (the temporary buffer) and never triggers or suppresses one.
+  assert.ok(client.includes("const NAV_EXCEL_BODY = '[data-excel-preview]'"))
+  assert.ok(client.includes("const NAV_EXCEL_COPY = 'fortune-copy-content'"))
+  assert.match(client, /function navInstallTableCapture\(\)/)
+  assert.match(client, /document\.addEventListener\('copy', onCopy, true\)/)
+  assert.match(client, /document\.getElementById\(NAV_EXCEL_COPY\)/)
+  assert.match(client, /function navTableCaptureFor\(value\)/)
+  assert.match(client, /function navTableQuote\(filePath, text\)/)
+  assert.ok(client.includes("navMenuText('tableFailed')"))
+  // The quote must be built synchronously at click time: lazy quote factory.
+  assert.match(client, /typeof quote === 'function' \? quote : \(\) => quote/)
+  // No synthetic keyboard events, no sessionStorage, no clipboard writes.
+  assert.ok(!client.includes('new KeyboardEvent'), 'spreadsheet capture must not dispatch synthetic keys')
+  assert.ok(!client.includes('sessionStorage'), 'the private clipboard mirror is not read')
+  // The header group names the tab and the spreadsheet source when it opens.
+  assert.match(client, /const tabId = tabNode === null \|\| tabNode === undefined \? undefined : tabNode\.getAttribute\('data-sidebar-right-tab'\)/)
+  assert.match(client, /const source = tabNode !== null && tabNode !== undefined && tabNode\.querySelector\(NAV_EXCEL_BODY\) !== null/)
+  // Two panes may show the same file: the range lookup is scoped by tab id.
+  assert.match(client, /function navSelectionForPath\(filePath, tabId\)/)
+  assert.match(client, /function navTabBodyOf\(tabId, marker\)/)
+  // Fences grow around backtick runs so a TSV cell cannot cut the quote short.
+  assert.match(client, /function navFenceFor\(text\)/)
+  // An unsent draft session is never the "recent conversation".
+  assert.match(client, /row\.blank === true/)
+})

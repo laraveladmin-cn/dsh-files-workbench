@@ -450,10 +450,11 @@
         key: index,
         style: style.largeRow,
         'data-files-workbench-large-line': row.line === null ? '' : row.line,
+        ...(row.continuation === true ? { 'data-files-workbench-large-continuation': '' } : {}),
       },
       h('span', { style: style.largeGutter, 'aria-hidden': 'true' },
         row.continuation ? '' : row.line === null ? '·' : String(row.line)),
-      h('span', { style: style.largeText }, row.text === '' ? '\u00a0' : row.text))), [view.rows])
+      h('span', { style: style.largeText, 'data-files-workbench-large-text': '' }, row.text === '' ? '\u00a0' : row.text))), [view.rows])
       const errorNote = view.phase === 'error' && view.rows.length > 0
         ? h('div', { style: style.largeNote },
           h('span', null, failureText),
