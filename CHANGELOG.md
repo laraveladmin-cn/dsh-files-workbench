@@ -1,5 +1,20 @@
 # 变更记录 · Changelog
 
+## 0.13.0 — 2026-12-10
+
+### 新增：单行超过 2 MB 的「分段预览」
+
+- **入口**：宿主文本预览按行分页，单行 > 2 MiB 时返回 `workspace-file/too-large`，空态只显示「单页内容超过 2 MB 上限，无法读取」和宿主的「打开」控件。插件现在在这个空态**同一行右侧**加一个「分段预览」按钮；只在 `too-large` 出现，`not-text`、二进制容器、普通文件都不显示。**触发条件不是文件类型，而是单行字节数**（压缩 JSON、单行 SQL/CSV、base64 等最常见）。
+- **打开**：点击后用同一个文件地址、以插件新增的 tab 类型 `files-workbench-large-preview` 替换掉失败的原生预览标签；普通文件点击、对话文件链接、其它插件的打开仍然 100% 走宿主原生预览（`canOpen` 只认显式请求或已经打开的分段标签）。
+- **读取**：只调用宿主既有的只读 `remote.workspaceFiles.readBytes(sessionId, path, { range: { offset, length } })`，**不新增 Host 路由、不写文件**。每次窗口 256 KiB；Host 的 `maxBytes` 更小时捕获 `too-large` 减半到最低 16 KiB；一次只允许一个在途请求，翻页/跳转/关标签 abort，20 s 超时；文件版本变化且不在首段时清空历史并从头重读。
+- **不卡死**：每段最多 2,000 个显示行（预留长行硬切预算）、每个显示行最多 2,000 code point、单段文本 ≤256 KiB；超长单行被硬切成多个显示行，不把数 MB 文本塞进一个 DOM 节点；只保留当前窗口，不累积整文件；不做语法高亮/搜索/编辑。
+- **交互**：头部显示文件名/目录/字节区间/百分比；工具栏有上一段、下一段、从头重读、复制本段、跳到字节（输入 + 跳转/Enter）；顺序翻页绝对行号，跳转后显示段内占位并提示不显示累计行号；非法 UTF-8、NUL、BOM、CRLF、段尾未结束、文件末尾都有就地提示；复制本段复制当前窗口原文。19 语言文案放在独立命名空间 `filesWorkbenchLarge`（26 键 × 19 语言）。
+- **视觉统一**：分段入口按钮与宿主空态里的「打开」split button 对齐——同 36px 高、12px 圆角、14px 字号、border-l2 边框、透明底、18px 图标；宿主 slot wrapper 默认 inline `display: contents`，插件用 `:has` + `!important` 只在入口可见时把它改成居中的 flex row，让「打开」与「分段预览」左右并排（10px 间距），入口隐藏时恢复宿主纵向布局。查看器工具栏/输入框改用 `--dsw-radius-sm`（8px），警告用 `--dsw-alias-state-warn-*`，徽标用 `--dsw-alias-state-business-*`，代码字体用 `--ds-font-family-code`，亮/暗主题均由 token 解析，不再硬编码黄/蓝色块。
+- **文案优化**：0.12.0 的功能开关「添加到对话」显示名改为「粘贴到对话」（内部 `features.addToChat` 键不变），失败提示同步改为「粘贴到对话失败」；与菜单里两个实际动作「粘贴到新会话 / 粘贴到最近会话」保持一致，避免把开关误读成一次点击动作。
+- **功能开关**：「工作区树」菜单的功能开关增至**七个**，新增「分段预览超限文件」（`features.segmentedPreview`，默认开，全局持久化）。关闭后入口消失、普通打开回到宿主原生预览；已打开的分段标签保留。菜单高度估算改为固定 12 行/未固定 10 行，并给菜单加 `maxHeight` 滚动兜底。
+- **实现**：新增客户端分节 `13-large-strings.js`（19 语言）、`75-large-model.js`（UTF-8 窗口/行号/硬切/预算纯模型）、`75-large-preview.js`（入口/分段 tab/UI）；`25-store.js` 增加 `segmentedPreview`；`40-icons.js` 增加 `IconSegment`；`50-styles.js` 增加入口与查看器样式；`62-panel.js` 在原位预览去重时按开关过滤分段标签；`70-files-actions.js` 增加第七个开关行；`76-registration.js` 注册入口、tab 类型、tab body 与语言命名空间；`scripts/build-client.mjs` 顺序加入三个分节。宿主 `data-textpreview-failed` / `sidebar.right.tab.document.unpreviewable` 两个渲染契约只读，不改宿主 DOM；宿主升级改名时入口自然消失（不会误开）。
+- **参考的主流思路**：VS Code 对大文件关闭 tokenization/限制超长行并提示内存上限；GitHub >1 MB 只给纯文本、>5 MB 只给 raw；CodeMirror 用 line gap/硬切避免超长行撑爆浏览器布局；Monaco 视口渲染。本功能对应为「纯文本降级 + 有界字节窗口 + 硬切长行 + 显式翻页 + 开关」。
+- **验证**：`npm test` 146/146（新增 `test/large-model.test.mjs` 12 项、`test/large-strings.test.mjs` 4 项；客户端契约测试更新）；`node --check client.js`、`npm run check` 全链通过。隔离宿主 + headless Chrome/CDP（`DSH_HOME=/tmp/dsh-home-test`，2026-12-10）：2.5 MiB 单行文件 → `too-large` 空态出现分段按钮；点击后首段 132 行 / `0 B – 256 KB` / 10%；下一段 20%、上一段回 1 行；跳转 1 MiB 显示「跳转后不显示累计行号」；复制本段变「已复制」；2.2 MiB 巨行 + 10,000 短行文件的行数保持在 1,974/1,979（≤2,000）并到达「已到文件末尾」；第七个开关关闭后入口消失、重新打开后立即恢复；`not-text`/`.bin` 不出现按钮；刷新后分段标签恢复并自动读取；0 console error。详见 `docs/实现记录.md` §41。
 ## 0.12.0 — 2026-12-10
 
 ### 新增：选中代码的操作菜单与「添加到对话」

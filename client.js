@@ -1119,11 +1119,11 @@ window.__ModuleLoader__.load({
         dismiss: '关闭提示',
         copySelection: '复制选中内容',
         selectionMenu: '选中右键菜单',
-        addToChat: '添加到对话',
+        addToChat: '粘贴到对话',
         newChat: '粘贴到新会话',
         recentChat: '粘贴到最近会话',
         previewActions: '预览操作',
-        chatFailed: '添加到对话失败（输入框忙碌或会话不可用）',
+        chatFailed: '粘贴到对话失败（输入框忙碌或会话不可用）',
         copyFailed: '复制失败',
         hostStale: '跳转功能已更新：请完全退出并重开 DSH 后生效（当前运行的是旧版核心）。',
       },
@@ -1141,11 +1141,11 @@ window.__ModuleLoader__.load({
         dismiss: '關閉提示',
         copySelection: '複製選取內容',
         selectionMenu: '選取右鍵選單',
-        addToChat: '新增到對話',
+        addToChat: '貼到對話',
         newChat: '貼到新對話',
         recentChat: '貼到最近對話',
         previewActions: '預覽操作',
-        chatFailed: '新增到對話失敗（輸入框忙碌或工作階段不可用）',
+        chatFailed: '貼到對話失敗（輸入框忙碌或工作階段不可用）',
         copyFailed: '複製失敗',
         hostStale: '跳轉功能已更新：請完全結束並重新開啟 DSH 後生效（目前執行的是舊版核心）。',
       },
@@ -1163,11 +1163,11 @@ window.__ModuleLoader__.load({
         dismiss: 'Dismiss',
         copySelection: 'Copy selection',
         selectionMenu: 'Selection context menu',
-        addToChat: 'Add to conversation',
+        addToChat: 'Paste into conversation',
         newChat: 'Paste into new conversation',
         recentChat: 'Paste into recent conversation',
         previewActions: 'Preview actions',
-        chatFailed: 'Could not add to the conversation (composer busy or session unavailable)',
+        chatFailed: 'Could not paste into the conversation (composer busy or session unavailable)',
         copyFailed: 'Copy failed',
         hostStale: 'Navigation was updated: fully quit and reopen DSH for it to take effect (the running core is older).',
       },
@@ -1185,11 +1185,11 @@ window.__ModuleLoader__.load({
         dismiss: 'إغلاق',
         copySelection: 'نسخ التحديد',
         selectionMenu: 'قائمة سياق التحديد',
-        addToChat: 'إضافة إلى المحادثة',
+        addToChat: 'لصق في المحادثة',
         newChat: 'لصق في محادثة جديدة',
         recentChat: 'لصق في أحدث محادثة',
         previewActions: 'إجراءات المعاينة',
-        chatFailed: 'تعذّرت الإضافة إلى المحادثة (المحرر مشغول أو الجلسة غير متاحة)',
+        chatFailed: 'تعذّر اللصق في المحادثة (المحرر مشغول أو الجلسة غير متاحة)',
         copyFailed: 'فشل النسخ',
         hostStale: 'تم تحديث التنقل: أغلق DSH بالكامل وأعد فتحه ليصبح ساريًا (النواة العاملة أقدم).',
       },
@@ -1207,11 +1207,11 @@ window.__ModuleLoader__.load({
         dismiss: 'Schließen',
         copySelection: 'Auswahl kopieren',
         selectionMenu: 'Kontextmenü für Auswahl',
-        addToChat: 'Zum Gespräch hinzufügen',
+        addToChat: 'In Gespräch einfügen',
         newChat: 'In neues Gespräch einfügen',
         recentChat: 'In letztes Gespräch einfügen',
         previewActions: 'Vorschauaktionen',
-        chatFailed: 'Konnte nicht zum Gespräch hinzufügen (Eingabe beschäftigt oder Sitzung nicht verfügbar)',
+        chatFailed: 'Einfügen in das Gespräch fehlgeschlagen (Eingabe beschäftigt oder Sitzung nicht verfügbar)',
         copyFailed: 'Kopieren fehlgeschlagen',
         hostStale: 'Navigation wurde aktualisiert: DSH vollständig beenden und neu öffnen (der laufende Kern ist älter).',
       },
@@ -1229,11 +1229,11 @@ window.__ModuleLoader__.load({
         dismiss: 'Cerrar',
         copySelection: 'Copiar selección',
         selectionMenu: 'Menú contextual de selección',
-        addToChat: 'Añadir a la conversación',
+        addToChat: 'Pegar en la conversación',
         newChat: 'Pegar en una conversación nueva',
         recentChat: 'Pegar en la conversación reciente',
         previewActions: 'Acciones de vista previa',
-        chatFailed: 'No se pudo añadir a la conversación (entrada ocupada o sesión no disponible)',
+        chatFailed: 'No se pudo pegar en la conversación (entrada ocupada o sesión no disponible)',
         copyFailed: 'Error al copiar',
         hostStale: 'La navegación se actualizó: cierra DSH por completo y vuelve a abrirlo (el núcleo en ejecución es anterior).',
       },
@@ -1251,11 +1251,11 @@ window.__ModuleLoader__.load({
         dismiss: 'Fermer',
         copySelection: 'Copier la sélection',
         selectionMenu: 'Menu contextuel de sélection',
-        addToChat: 'Ajouter à la conversation',
+        addToChat: 'Coller dans la conversation',
         newChat: 'Coller dans une nouvelle conversation',
         recentChat: 'Coller dans la conversation récente',
         previewActions: 'Actions d’aperçu',
-        chatFailed: 'Impossible d’ajouter à la conversation (saisie occupée ou session indisponible)',
+        chatFailed: 'Impossible de coller dans la conversation (saisie occupée ou session indisponible)',
         copyFailed: 'Échec de la copie',
         hostStale: 'La navigation a été mise à jour : quittez complètement DSH et rouvrez-le (le noyau en cours est plus ancien).',
       },
@@ -1273,11 +1273,11 @@ window.__ModuleLoader__.load({
         dismiss: 'बंद करें',
         copySelection: 'चयन कॉपी करें',
         selectionMenu: 'चयन संदर्भ मेनू',
-        addToChat: 'बातचीत में जोड़ें',
+        addToChat: 'बातचीत में पेस्ट करें',
         newChat: 'नई बातचीत में पेस्ट करें',
         recentChat: 'हाल की बातचीत में पेस्ट करें',
         previewActions: 'पूर्वावलोकन क्रियाएँ',
-        chatFailed: 'बातचीत में जोड़ नहीं सके (इनपुट व्यस्त या सत्र उपलब्ध नहीं)',
+        chatFailed: 'बातचीत में पेस्ट नहीं हो सका (इनपुट व्यस्त या सत्र उपलब्ध नहीं)',
         copyFailed: 'कॉपी विफल',
         hostStale: 'नेविगेशन अपडेट हुआ: पूरी तरह DSH बंद कर फिर खोलें (चल रहा कोर पुराना है)।',
       },
@@ -1295,11 +1295,11 @@ window.__ModuleLoader__.load({
         dismiss: 'Tutup',
         copySelection: 'Salin pilihan',
         selectionMenu: 'Menu klik kanan pilihan',
-        addToChat: 'Tambahkan ke percakapan',
+        addToChat: 'Tempel ke percakapan',
         newChat: 'Tempel ke percakapan baru',
         recentChat: 'Tempel ke percakapan terbaru',
         previewActions: 'Tindakan pratinjau',
-        chatFailed: 'Gagal menambahkan ke percakapan (input sibuk atau sesi tidak tersedia)',
+        chatFailed: 'Gagal menempel ke percakapan (input sibuk atau sesi tidak tersedia)',
         copyFailed: 'Gagal menyalin',
         hostStale: 'Navigasi diperbarui: tutup DSH sepenuhnya lalu buka lagi (inti yang berjalan lebih lama).',
       },
@@ -1317,11 +1317,11 @@ window.__ModuleLoader__.load({
         dismiss: 'Chiudi',
         copySelection: 'Copia selezione',
         selectionMenu: 'Menu contestuale della selezione',
-        addToChat: 'Aggiungi alla conversazione',
+        addToChat: 'Incolla nella conversazione',
         newChat: 'Incolla in una nuova conversazione',
         recentChat: 'Incolla nella conversazione recente',
         previewActions: 'Azioni di anteprima',
-        chatFailed: 'Impossibile aggiungere alla conversazione (input occupato o sessione non disponibile)',
+        chatFailed: 'Impossibile incollare nella conversazione (input occupato o sessione non disponibile)',
         copyFailed: 'Copia non riuscita',
         hostStale: 'Navigazione aggiornata: chiudi completamente DSH e riaprilo (il core in esecuzione è più vecchio).',
       },
@@ -1339,11 +1339,11 @@ window.__ModuleLoader__.load({
         dismiss: '閉じる',
         copySelection: '選択範囲をコピー',
         selectionMenu: '選択範囲の右クリックメニュー',
-        addToChat: '会話に追加',
+        addToChat: '会話に貼り付け',
         newChat: '新しい会話に貼り付け',
         recentChat: '最近の会話に貼り付け',
         previewActions: 'プレビュー操作',
-        chatFailed: '会話に追加できませんでした（入力欄が使用中かセッションが利用できません）',
+        chatFailed: '会話に貼り付けできませんでした（入力欄が使用中かセッションが利用できません）',
         copyFailed: 'コピーに失敗しました',
         hostStale: 'ナビゲーションが更新されました。DSH を完全に終了して再起動してください（実行中のコアが古いままです）。',
       },
@@ -1361,11 +1361,11 @@ window.__ModuleLoader__.load({
         dismiss: '닫기',
         copySelection: '선택 항목 복사',
         selectionMenu: '선택 영역 우클릭 메뉴',
-        addToChat: '대화에 추가',
+        addToChat: '대화에 붙여넣기',
         newChat: '새 대화에 붙여넣기',
         recentChat: '최근 대화에 붙여넣기',
         previewActions: '미리보기 작업',
-        chatFailed: '대화에 추가하지 못했습니다(입력창이 사용 중이거나 세션을 사용할 수 없음)',
+        chatFailed: '대화에 붙여넣지 못했습니다(입력창이 사용 중이거나 세션을 사용할 수 없음)',
         copyFailed: '복사 실패',
         hostStale: '탐색이 업데이트되었습니다. DSH를 완전히 종료했다가 다시 여세요(실행 중인 코어가 이전 버전입니다).',
       },
@@ -1383,11 +1383,11 @@ window.__ModuleLoader__.load({
         dismiss: 'Sluiten',
         copySelection: 'Selectie kopiëren',
         selectionMenu: 'Contextmenu voor selectie',
-        addToChat: 'Aan gesprek toevoegen',
+        addToChat: 'In gesprek plakken',
         newChat: 'Plakken in nieuw gesprek',
         recentChat: 'Plakken in recent gesprek',
         previewActions: 'Voorbeeldacties',
-        chatFailed: 'Kon niet aan het gesprek toevoegen (invoer bezet of sessie niet beschikbaar)',
+        chatFailed: 'Kan niet in het gesprek plakken (invoer bezet of sessie niet beschikbaar)',
         copyFailed: 'Kopiëren mislukt',
         hostStale: 'Navigatie is bijgewerkt: sluit DSH volledig af en open opnieuw (de actieve kern is ouder).',
       },
@@ -1405,11 +1405,11 @@ window.__ModuleLoader__.load({
         dismiss: 'Zamknij',
         copySelection: 'Kopiuj zaznaczenie',
         selectionMenu: 'Menu kontekstowe zaznaczenia',
-        addToChat: 'Dodaj do rozmowy',
+        addToChat: 'Wklej do rozmowy',
         newChat: 'Wklej do nowej rozmowy',
         recentChat: 'Wklej do ostatniej rozmowy',
         previewActions: 'Działania podglądu',
-        chatFailed: 'Nie udało się dodać do rozmowy (pole zajęte lub sesja niedostępna)',
+        chatFailed: 'Nie udało się wkleić do rozmowy (pole zajęte lub sesja niedostępna)',
         copyFailed: 'Kopiowanie nie powiodło się',
         hostStale: 'Nawigacja została zaktualizowana: zamknij całkowicie DSH i uruchom ponownie (działa starszy rdzeń).',
       },
@@ -1427,11 +1427,11 @@ window.__ModuleLoader__.load({
         dismiss: 'Fechar',
         copySelection: 'Copiar seleção',
         selectionMenu: 'Menu de contexto da seleção',
-        addToChat: 'Adicionar à conversa',
+        addToChat: 'Colar na conversa',
         newChat: 'Colar em nova conversa',
         recentChat: 'Colar na conversa recente',
         previewActions: 'Ações de pré-visualização',
-        chatFailed: 'Não foi possível adicionar à conversa (entrada ocupada ou sessão indisponível)',
+        chatFailed: 'Não foi possível colar na conversa (entrada ocupada ou sessão indisponível)',
         copyFailed: 'Falha ao copiar',
         hostStale: 'A navegação foi atualizada: feche o DSH por completo e abra novamente (o núcleo em execução é antigo).',
       },
@@ -1449,11 +1449,11 @@ window.__ModuleLoader__.load({
         dismiss: 'Закрыть',
         copySelection: 'Копировать выделение',
         selectionMenu: 'Контекстное меню выделения',
-        addToChat: 'Добавить в диалог',
+        addToChat: 'Вставить в диалог',
         newChat: 'Вставить в новый диалог',
         recentChat: 'Вставить в недавний диалог',
         previewActions: 'Действия предпросмотра',
-        chatFailed: 'Не удалось добавить в диалог (ввод занят или сеанс недоступен)',
+        chatFailed: 'Не удалось вставить в диалог (ввод занят или сеанс недоступен)',
         copyFailed: 'Не удалось скопировать',
         hostStale: 'Навигация обновлена: полностью закройте DSH и откройте снова (работает старое ядро).',
       },
@@ -1471,11 +1471,11 @@ window.__ModuleLoader__.load({
         dismiss: 'ปิด',
         copySelection: 'คัดลอกส่วนที่เลือก',
         selectionMenu: 'เมนูคลิกขวาของข้อความที่เลือก',
-        addToChat: 'เพิ่มไปยังบทสนทนา',
+        addToChat: 'วางในบทสนทนา',
         newChat: 'วางในบทสนทนาใหม่',
         recentChat: 'วางในบทสนทนาล่าสุด',
         previewActions: 'การดำเนินการตัวอย่าง',
-        chatFailed: 'เพิ่มไปยังบทสนทนาไม่สำเร็จ (ช่องป้อนข้อมูลไม่ว่างหรือเซสชันไม่พร้อมใช้)',
+        chatFailed: 'วางในบทสนทนาไม่สำเร็จ (ช่องป้อนข้อมูลไม่ว่างหรือเซสชันไม่พร้อมใช้)',
         copyFailed: 'คัดลอกไม่สำเร็จ',
         hostStale: 'การนำทางอัปเดตแล้ว: ปิด DSH ทั้งหมดแล้วเปิดใหม่ (คอร์ที่รันอยู่เป็นเวอร์ชันเก่า)',
       },
@@ -1493,11 +1493,11 @@ window.__ModuleLoader__.load({
         dismiss: 'Kapat',
         copySelection: 'Seçimi kopyala',
         selectionMenu: 'Seçim sağ tık menüsü',
-        addToChat: 'Konuşmaya ekle',
+        addToChat: 'Konuşmaya yapıştır',
         newChat: 'Yeni konuşmaya yapıştır',
         recentChat: 'Son konuşmaya yapıştır',
         previewActions: 'Önizleme eylemleri',
-        chatFailed: 'Konuşmaya eklenemedi (giriş meşgul veya oturum kullanılamıyor)',
+        chatFailed: 'Konuşmaya yapıştırılamadı (giriş meşgul veya oturum kullanılamıyor)',
         copyFailed: 'Kopyalama başarısız',
         hostStale: 'Gezinme güncellendi: DSH’yi tamamen kapatıp yeniden açın (çalışan çekirdek eski).',
       },
@@ -1515,13 +1515,556 @@ window.__ModuleLoader__.load({
         dismiss: 'Đóng',
         copySelection: 'Sao chép phần đã chọn',
         selectionMenu: 'Menu chuột phải vùng chọn',
-        addToChat: 'Thêm vào cuộc trò chuyện',
+        addToChat: 'Dán vào cuộc trò chuyện',
         newChat: 'Dán vào cuộc trò chuyện mới',
         recentChat: 'Dán vào cuộc trò chuyện gần đây',
         previewActions: 'Thao tác xem trước',
-        chatFailed: 'Không thể thêm vào cuộc trò chuyện (ô nhập đang bận hoặc phiên không khả dụng)',
+        chatFailed: 'Không thể dán vào cuộc trò chuyện (ô nhập đang bận hoặc phiên không khả dụng)',
         copyFailed: 'Sao chép thất bại',
         hostStale: 'Điều hướng đã được cập nhật: đóng hoàn toàn DSH rồi mở lại (lõi đang chạy là bản cũ).',
+      },
+    }
+
+    /* ------------------------------------------- segmented preview copy */
+
+    /* The 256 KiB segmented viewer has its own namespace and table instead of
+     * growing 10-i18n.js or 12-nav-strings.js over their line budget. Every
+     * shipped locale carries the same keys; a missing key falls back to English
+     * through the locale service, but the tests keep the tables complete. */
+    const LARGE_PREVIEW_NS = 'filesWorkbenchLarge'
+
+    const LARGE_PREVIEW_STRINGS = {
+      zh: {
+        menuToggle: '分段预览超限文件',
+        button: '分段预览',
+        tabSuffix: '分段',
+        loading: '正在读取…',
+        timeout: '读取超时，请重试',
+        failed: '读取失败：{message}',
+        retry: '重试',
+        unavailable: '分段预览不可用：当前会话没有文件读取服务。',
+        empty: '空文件',
+        prev: '上一段',
+        next: '下一段',
+        reload: '从头重读',
+        copySegment: '复制本段',
+        copied: '已复制',
+        copyFailed: '复制失败',
+        jumpLabel: '跳到字节',
+        jumpGo: '跳转',
+        jumpInvalid: '请输入 0 到 {total} 之间的字节偏移。',
+        segmentRange: '字节 {start} – {end} / {total}',
+        readOnly: '只读分段预览 · 每次最多读取 {size} · 不会把整个文件读入内存',
+        partial: '本段结尾的行未结束，下一段继续。',
+        lineUnknown: '跳转后不显示累计行号。',
+        warningInvalid: '文件包含无效 UTF-8 字节，已用替换字符显示。',
+        warningNul: '文件包含 NUL 字节，已用可见符号显示。',
+        changed: '文件已在磁盘上更改，已从头重新读取。',
+        eof: '已到文件末尾',
+      },
+      'zh-Hant': {
+        menuToggle: '分段預覽超限檔案',
+        button: '分段預覽',
+        tabSuffix: '分段',
+        loading: '正在讀取…',
+        timeout: '讀取逾時，請重試',
+        failed: '讀取失敗：{message}',
+        retry: '重試',
+        unavailable: '分段預覽不可用：目前工作階段沒有檔案讀取服務。',
+        empty: '空檔案',
+        prev: '上一段',
+        next: '下一段',
+        reload: '從頭重讀',
+        copySegment: '複製本段',
+        copied: '已複製',
+        copyFailed: '複製失敗',
+        jumpLabel: '跳到位元組',
+        jumpGo: '跳轉',
+        jumpInvalid: '請輸入 0 到 {total} 之間的位元組位移。',
+        segmentRange: '位元組 {start} – {end} / {total}',
+        readOnly: '唯讀分段預覽 · 每次最多讀取 {size} · 不會把整個檔案讀入記憶體',
+        partial: '本段結尾的行未結束，下一段繼續。',
+        lineUnknown: '跳轉後不顯示累計行號。',
+        warningInvalid: '檔案包含無效 UTF-8 位元組，已用取代字元顯示。',
+        warningNul: '檔案包含 NUL 位元組，已用可見符號顯示。',
+        changed: '檔案已在磁碟上變更，已從頭重新讀取。',
+        eof: '已到檔案結尾',
+      },
+      en: {
+        menuToggle: 'Segmented preview for oversized files',
+        button: 'Preview in segments',
+        tabSuffix: 'segments',
+        loading: 'Reading…',
+        timeout: 'Read timed out; try again.',
+        failed: 'Read failed: {message}',
+        retry: 'Retry',
+        unavailable: 'Segmented preview is unavailable: this session has no file-reading service.',
+        empty: 'Empty file',
+        prev: 'Previous segment',
+        next: 'Next segment',
+        reload: 'Read from start',
+        copySegment: 'Copy segment',
+        copied: 'Copied',
+        copyFailed: 'Copy failed',
+        jumpLabel: 'Jump to byte',
+        jumpGo: 'Go',
+        jumpInvalid: 'Enter a byte offset between 0 and {total}.',
+        segmentRange: 'Bytes {start} – {end} / {total}',
+        readOnly: 'Read-only segmented preview · at most {size} per read · the whole file is never loaded',
+        partial: 'The last line of this segment is cut off; it continues in the next segment.',
+        lineUnknown: 'Cumulative line numbers are hidden after a jump.',
+        warningInvalid: 'The file contains invalid UTF-8 bytes; replacement characters are shown.',
+        warningNul: 'The file contains NUL bytes; visible symbols are shown.',
+        changed: 'The file changed on disk; it was read again from the start.',
+        eof: 'End of file',
+      },
+      ar: {
+        menuToggle: 'معاينة مُقسّمة للملفات الكبيرة',
+        button: 'معاينة مُقسّمة',
+        tabSuffix: 'مقاطع',
+        loading: 'جارٍ القراءة…',
+        timeout: 'انتهت مهلة القراءة؛ حاول مرة أخرى.',
+        failed: 'فشلت القراءة: {message}',
+        retry: 'إعادة المحاولة',
+        unavailable: 'المعاينة المُقسّمة غير متاحة: لا توجد خدمة قراءة ملفات في هذه الجلسة.',
+        empty: 'ملف فارغ',
+        prev: 'المقطع السابق',
+        next: 'المقطع التالي',
+        reload: 'القراءة من البداية',
+        copySegment: 'نسخ هذا المقطع',
+        copied: 'تم النسخ',
+        copyFailed: 'فشل النسخ',
+        jumpLabel: 'الانتقال إلى البايت',
+        jumpGo: 'انتقال',
+        jumpInvalid: 'أدخل إزاحة بايت بين 0 و {total}.',
+        segmentRange: 'البايتات {start} – {end} / {total}',
+        readOnly: 'معاينة مُقسّمة للقراءة فقط · حتى {size} في كل قراءة · لا يتم تحميل الملف كاملًا',
+        partial: 'السطر الأخير من هذا المقطع غير مكتمل؛ يتبع في المقطع التالي.',
+        lineUnknown: 'لا تُعرض أرقام الأسطر التراكمية بعد الانتقال.',
+        warningInvalid: 'يحتوي الملف على بايتات UTF-8 غير صالحة؛ تُعرض أحرف بديلة.',
+        warningNul: 'يحتوي الملف على بايتات NUL؛ تُعرض رموز مرئية.',
+        changed: 'تغيّر الملف على القرص؛ أُعيدت قراءته من البداية.',
+        eof: 'نهاية الملف',
+      },
+      de: {
+        menuToggle: 'Segmentierte Vorschau für übergroße Dateien',
+        button: 'Segmentiert ansehen',
+        tabSuffix: 'Segmente',
+        loading: 'Wird gelesen…',
+        timeout: 'Zeitüberschreitung beim Lesen; bitte erneut versuchen.',
+        failed: 'Lesen fehlgeschlagen: {message}',
+        retry: 'Erneut versuchen',
+        unavailable: 'Segmentierte Vorschau nicht verfügbar: In dieser Sitzung gibt es keinen Dateidienst.',
+        empty: 'Leere Datei',
+        prev: 'Vorheriges Segment',
+        next: 'Nächstes Segment',
+        reload: 'Von vorne lesen',
+        copySegment: 'Segment kopieren',
+        copied: 'Kopiert',
+        copyFailed: 'Kopieren fehlgeschlagen',
+        jumpLabel: 'Zu Byte springen',
+        jumpGo: 'Springen',
+        jumpInvalid: 'Geben Sie einen Byte-Offset zwischen 0 und {total} ein.',
+        segmentRange: 'Bytes {start} – {end} / {total}',
+        readOnly: 'Schreibgeschützte segmentierte Vorschau · höchstens {size} pro Lesevorgang · die Datei wird nie vollständig geladen',
+        partial: 'Die letzte Zeile dieses Segments ist abgeschnitten; sie wird im nächsten Segment fortgesetzt.',
+        lineUnknown: 'Nach einem Sprung werden keine kumulativen Zeilennummern angezeigt.',
+        warningInvalid: 'Die Datei enthält ungültige UTF-8-Bytes; Ersatzzeichen werden angezeigt.',
+        warningNul: 'Die Datei enthält NUL-Bytes; sichtbare Symbole werden angezeigt.',
+        changed: 'Die Datei wurde auf dem Datenträger geändert und von vorne gelesen.',
+        eof: 'Dateiende',
+      },
+      es: {
+        menuToggle: 'Vista previa por segmentos para archivos grandes',
+        button: 'Ver por segmentos',
+        tabSuffix: 'segmentos',
+        loading: 'Leyendo…',
+        timeout: 'Se agotó el tiempo de lectura; inténtalo de nuevo.',
+        failed: 'Error de lectura: {message}',
+        retry: 'Reintentar',
+        unavailable: 'La vista por segmentos no está disponible: esta sesión no tiene servicio de lectura de archivos.',
+        empty: 'Archivo vacío',
+        prev: 'Segmento anterior',
+        next: 'Segmento siguiente',
+        reload: 'Leer desde el inicio',
+        copySegment: 'Copiar segmento',
+        copied: 'Copiado',
+        copyFailed: 'No se pudo copiar',
+        jumpLabel: 'Saltar al byte',
+        jumpGo: 'Ir',
+        jumpInvalid: 'Introduce un desplazamiento de bytes entre 0 y {total}.',
+        segmentRange: 'Bytes {start} – {end} / {total}',
+        readOnly: 'Vista por segmentos de solo lectura · máximo {size} por lectura · el archivo completo nunca se carga',
+        partial: 'La última línea de este segmento está cortada; continúa en el siguiente segmento.',
+        lineUnknown: 'Las líneas acumuladas no se muestran después de un salto.',
+        warningInvalid: 'El archivo contiene bytes UTF-8 no válidos; se muestran caracteres de reemplazo.',
+        warningNul: 'El archivo contiene bytes NUL; se muestran símbolos visibles.',
+        changed: 'El archivo cambió en el disco; se volvió a leer desde el inicio.',
+        eof: 'Fin del archivo',
+      },
+      fr: {
+        menuToggle: 'Aperçu par segments pour les fichiers volumineux',
+        button: 'Voir par segments',
+        tabSuffix: 'segments',
+        loading: 'Lecture…',
+        timeout: 'Délai de lecture dépassé ; réessayez.',
+        failed: 'Échec de lecture : {message}',
+        retry: 'Réessayer',
+        unavailable: 'Aperçu par segments indisponible : cette session n’a pas de service de lecture de fichiers.',
+        empty: 'Fichier vide',
+        prev: 'Segment précédent',
+        next: 'Segment suivant',
+        reload: 'Lire depuis le début',
+        copySegment: 'Copier le segment',
+        copied: 'Copié',
+        copyFailed: 'Échec de la copie',
+        jumpLabel: 'Aller à l’octet',
+        jumpGo: 'Aller',
+        jumpInvalid: 'Saisissez un décalage en octets entre 0 et {total}.',
+        segmentRange: 'Octets {start} – {end} / {total}',
+        readOnly: 'Aperçu par segments en lecture seule · {size} au maximum par lecture · le fichier entier n’est jamais chargé',
+        partial: 'La dernière ligne de ce segment est coupée ; elle continue dans le segment suivant.',
+        lineUnknown: 'Les numéros de ligne cumulés ne sont pas affichés après un saut.',
+        warningInvalid: 'Le fichier contient des octets UTF-8 invalides ; des caractères de remplacement sont affichés.',
+        warningNul: 'Le fichier contient des octets NUL ; des symboles visibles sont affichés.',
+        changed: 'Le fichier a changé sur le disque ; il a été relu depuis le début.',
+        eof: 'Fin du fichier',
+      },
+      hi: {
+        menuToggle: 'बड़ी फ़ाइलों के लिए खंडित पूर्वावलोकन',
+        button: 'खंडों में देखें',
+        tabSuffix: 'खंड',
+        loading: 'पढ़ा जा रहा है…',
+        timeout: 'पढ़ने का समय समाप्त; फिर से प्रयास करें।',
+        failed: 'पढ़ना विफल: {message}',
+        retry: 'फिर से प्रयास करें',
+        unavailable: 'खंडित पूर्वावलोकन उपलब्ध नहीं: इस सत्र में फ़ाइल पढ़ने की सेवा नहीं है।',
+        empty: 'खाली फ़ाइल',
+        prev: 'पिछला खंड',
+        next: 'अगला खंड',
+        reload: 'शुरू से पढ़ें',
+        copySegment: 'यह खंड कॉपी करें',
+        copied: 'कॉपी किया गया',
+        copyFailed: 'कॉपी विफल',
+        jumpLabel: 'बाइट पर जाएँ',
+        jumpGo: 'जाएँ',
+        jumpInvalid: '0 और {total} के बीच बाइट ऑफ़सेट दर्ज करें।',
+        segmentRange: 'बाइट {start} – {end} / {total}',
+        readOnly: 'केवल-पढ़ने योग्य खंडित पूर्वावलोकन · प्रति पढ़ाई अधिकतम {size} · पूरी फ़ाइल कभी लोड नहीं होती',
+        partial: 'इस खंड की अंतिम पंक्ति कटी हुई है; यह अगले खंड में जारी रहेगी।',
+        lineUnknown: 'कूदने के बाद संचित पंक्ति संख्याएँ नहीं दिखाई जाती हैं।',
+        warningInvalid: 'फ़ाइल में अमान्य UTF-8 बाइट्स हैं; प्रतिस्थापन अक्षर दिखाए गए हैं।',
+        warningNul: 'फ़ाइल में NUL बाइट्स हैं; दृश्य प्रतीक दिखाए गए हैं।',
+        changed: 'फ़ाइल डिस्क पर बदल गई; इसे शुरू से फिर पढ़ा गया।',
+        eof: 'फ़ाइल का अंत',
+      },
+      id: {
+        menuToggle: 'Pratinjau tersegmentasi untuk file besar',
+        button: 'Lihat per segmen',
+        tabSuffix: 'segmen',
+        loading: 'Membaca…',
+        timeout: 'Batas waktu baca; coba lagi.',
+        failed: 'Gagal membaca: {message}',
+        retry: 'Coba lagi',
+        unavailable: 'Pratinjau tersegmentasi tidak tersedia: sesi ini tidak memiliki layanan baca file.',
+        empty: 'File kosong',
+        prev: 'Segmen sebelumnya',
+        next: 'Segmen berikutnya',
+        reload: 'Baca dari awal',
+        copySegment: 'Salin segmen',
+        copied: 'Disalin',
+        copyFailed: 'Gagal menyalin',
+        jumpLabel: 'Lompat ke byte',
+        jumpGo: 'Lompat',
+        jumpInvalid: 'Masukkan offset byte antara 0 dan {total}.',
+        segmentRange: 'Byte {start} – {end} / {total}',
+        readOnly: 'Pratinjau tersegmentasi hanya-baca · maksimal {size} per baca · file utuh tidak pernah dimuat',
+        partial: 'Baris terakhir segmen ini terpotong; berlanjut di segmen berikutnya.',
+        lineUnknown: 'Nomor baris kumulatif tidak ditampilkan setelah lompatan.',
+        warningInvalid: 'File berisi byte UTF-8 tidak valid; karakter pengganti ditampilkan.',
+        warningNul: 'File berisi byte NUL; simbol yang terlihat ditampilkan.',
+        changed: 'File berubah di disk; dibaca ulang dari awal.',
+        eof: 'Akhir file',
+      },
+      it: {
+        menuToggle: 'Anteprima segmentata per file di grandi dimensioni',
+        button: 'Anteprima a segmenti',
+        tabSuffix: 'segmenti',
+        loading: 'Lettura…',
+        timeout: 'Timeout di lettura; riprova.',
+        failed: 'Lettura non riuscita: {message}',
+        retry: 'Riprova',
+        unavailable: 'Anteprima segmentata non disponibile: questa sessione non ha un servizio di lettura file.',
+        empty: 'File vuoto',
+        prev: 'Segmento precedente',
+        next: 'Segmento successivo',
+        reload: 'Leggi dall’inizio',
+        copySegment: 'Copia segmento',
+        copied: 'Copiato',
+        copyFailed: 'Copia non riuscita',
+        jumpLabel: 'Vai al byte',
+        jumpGo: 'Vai',
+        jumpInvalid: 'Inserisci un offset in byte tra 0 e {total}.',
+        segmentRange: 'Byte {start} – {end} / {total}',
+        readOnly: 'Anteprima segmentata in sola lettura · massimo {size} per lettura · il file intero non viene mai caricato',
+        partial: 'L’ultima riga di questo segmento è troncata; continua nel segmento successivo.',
+        lineUnknown: 'I numeri di riga cumulativi non vengono mostrati dopo un salto.',
+        warningInvalid: 'Il file contiene byte UTF-8 non validi; vengono mostrati caratteri di sostituzione.',
+        warningNul: 'Il file contiene byte NUL; vengono mostrati simboli visibili.',
+        changed: 'Il file è cambiato su disco; è stato riletto dall’inizio.',
+        eof: 'Fine del file',
+      },
+      ja: {
+        menuToggle: '大きすぎるファイルの分割プレビュー',
+        button: '分割プレビュー',
+        tabSuffix: '分割',
+        loading: '読み込み中…',
+        timeout: '読み込みがタイムアウトしました。再試行してください。',
+        failed: '読み込みに失敗しました: {message}',
+        retry: '再試行',
+        unavailable: '分割プレビューを利用できません: このセッションにはファイル読み込みサービスがありません。',
+        empty: '空のファイル',
+        prev: '前のセグメント',
+        next: '次のセグメント',
+        reload: '先頭から読み直す',
+        copySegment: 'このセグメントをコピー',
+        copied: 'コピーしました',
+        copyFailed: 'コピーに失敗しました',
+        jumpLabel: 'バイト位置へ移動',
+        jumpGo: '移動',
+        jumpInvalid: '0 から {total} までのバイト位置を入力してください。',
+        segmentRange: 'バイト {start} – {end} / {total}',
+        readOnly: '読み取り専用の分割プレビュー · 1 回あたり最大 {size} · ファイル全体は読み込みません',
+        partial: 'このセグメントの末尾の行は途中で切れており、次のセグメントに続きます。',
+        lineUnknown: '移動後は累積行番号を表示しません。',
+        warningInvalid: 'ファイルに無効な UTF-8 バイトが含まれるため、置換文字で表示しています。',
+        warningNul: 'ファイルに NUL バイトが含まれるため、可視記号で表示しています。',
+        changed: 'ファイルがディスク上で変更されたため、先頭から読み直しました。',
+        eof: 'ファイルの末尾',
+      },
+      ko: {
+        menuToggle: '큰 파일 분할 미리보기',
+        button: '분할 미리보기',
+        tabSuffix: '분할',
+        loading: '읽는 중…',
+        timeout: '읽기 시간이 초과되었습니다. 다시 시도하세요.',
+        failed: '읽기 실패: {message}',
+        retry: '다시 시도',
+        unavailable: '분할 미리보기를 사용할 수 없습니다: 이 세션에 파일 읽기 서비스가 없습니다.',
+        empty: '빈 파일',
+        prev: '이전 세그먼트',
+        next: '다음 세그먼트',
+        reload: '처음부터 다시 읽기',
+        copySegment: '이 세그먼트 복사',
+        copied: '복사됨',
+        copyFailed: '복사 실패',
+        jumpLabel: '바이트로 이동',
+        jumpGo: '이동',
+        jumpInvalid: '0에서 {total} 사이의 바이트 오프셋을 입력하세요.',
+        segmentRange: '바이트 {start} – {end} / {total}',
+        readOnly: '읽기 전용 분할 미리보기 · 읽기당 최대 {size} · 전체 파일을 읽지 않습니다',
+        partial: '이 세그먼트의 마지막 줄이 잘렸으며 다음 세그먼트에서 계속됩니다.',
+        lineUnknown: '이동 후에는 누적 줄 번호를 표시하지 않습니다.',
+        warningInvalid: '파일에 잘못된 UTF-8 바이트가 있어 대체 문자로 표시합니다.',
+        warningNul: '파일에 NUL 바이트가 있어 보이는 기호로 표시합니다.',
+        changed: '파일이 디스크에서 변경되어 처음부터 다시 읽었습니다.',
+        eof: '파일 끝',
+      },
+      nl: {
+        menuToggle: 'Gesegmenteerde voorbeeldweergave voor te grote bestanden',
+        button: 'Gesegmenteerd bekijken',
+        tabSuffix: 'segmenten',
+        loading: 'Lezen…',
+        timeout: 'Lezen verlopen; probeer opnieuw.',
+        failed: 'Lezen mislukt: {message}',
+        retry: 'Opnieuw proberen',
+        unavailable: 'Gesegmenteerde voorbeeldweergave niet beschikbaar: deze sessie heeft geen bestandsleesdienst.',
+        empty: 'Leeg bestand',
+        prev: 'Vorig segment',
+        next: 'Volgend segment',
+        reload: 'Vanaf het begin lezen',
+        copySegment: 'Segment kopiëren',
+        copied: 'Gekopieerd',
+        copyFailed: 'Kopiëren mislukt',
+        jumpLabel: 'Naar byte gaan',
+        jumpGo: 'Gaan',
+        jumpInvalid: 'Voer een byte-offset tussen 0 en {total} in.',
+        segmentRange: 'Bytes {start} – {end} / {total}',
+        readOnly: 'Alleen-lezen gesegmenteerde voorbeeldweergave · maximaal {size} per keer · het hele bestand wordt nooit geladen',
+        partial: 'De laatste regel van dit segment is afgekapt; deze loopt door in het volgende segment.',
+        lineUnknown: 'Na een sprong worden geen cumulatieve regelnummers getoond.',
+        warningInvalid: 'Het bestand bevat ongeldige UTF-8-bytes; vervangende tekens worden getoond.',
+        warningNul: 'Het bestand bevat NUL-bytes; zichtbare symbolen worden getoond.',
+        changed: 'Het bestand is op schijf gewijzigd en opnieuw vanaf het begin gelezen.',
+        eof: 'Einde van het bestand',
+      },
+      pl: {
+        menuToggle: 'Podgląd segmentowy dużych plików',
+        button: 'Pokaż segmentami',
+        tabSuffix: 'segmenty',
+        loading: 'Odczyt…',
+        timeout: 'Przekroczono limit czasu odczytu; spróbuj ponownie.',
+        failed: 'Odczyt nie powiódł się: {message}',
+        retry: 'Ponów',
+        unavailable: 'Podgląd segmentowy niedostępny: ta sesja nie ma usługi odczytu plików.',
+        empty: 'Pusty plik',
+        prev: 'Poprzedni segment',
+        next: 'Następny segment',
+        reload: 'Czytaj od początku',
+        copySegment: 'Kopiuj segment',
+        copied: 'Skopiowano',
+        copyFailed: 'Kopiowanie nie powiodło się',
+        jumpLabel: 'Przejdź do bajtu',
+        jumpGo: 'Przejdź',
+        jumpInvalid: 'Podaj przesunięcie w bajtach od 0 do {total}.',
+        segmentRange: 'Bajty {start} – {end} / {total}',
+        readOnly: 'Podgląd segmentowy tylko do odczytu · maks. {size} na odczyt · cały plik nigdy nie jest ładowany',
+        partial: 'Ostatni wiersz tego segmentu jest ucięty; będzie kontynuowany w następnym segmencie.',
+        lineUnknown: 'Po przeskoku nie są wyświetlane skumulowane numery wierszy.',
+        warningInvalid: 'Plik zawiera nieprawidłowe bajty UTF-8; wyświetlane są znaki zastępcze.',
+        warningNul: 'Plik zawiera bajty NUL; wyświetlane są widoczne symbole.',
+        changed: 'Plik zmienił się na dysku; odczytano go ponownie od początku.',
+        eof: 'Koniec pliku',
+      },
+      pt: {
+        menuToggle: 'Pré-visualização segmentada para arquivos grandes',
+        button: 'Ver em segmentos',
+        tabSuffix: 'segmentos',
+        loading: 'Lendo…',
+        timeout: 'Tempo de leitura esgotado; tente novamente.',
+        failed: 'Falha na leitura: {message}',
+        retry: 'Tentar novamente',
+        unavailable: 'Pré-visualização segmentada indisponível: esta sessão não tem serviço de leitura de arquivos.',
+        empty: 'Arquivo vazio',
+        prev: 'Segmento anterior',
+        next: 'Próximo segmento',
+        reload: 'Ler desde o início',
+        copySegment: 'Copiar segmento',
+        copied: 'Copiado',
+        copyFailed: 'Falha ao copiar',
+        jumpLabel: 'Ir para o byte',
+        jumpGo: 'Ir',
+        jumpInvalid: 'Digite um deslocamento em bytes entre 0 e {total}.',
+        segmentRange: 'Bytes {start} – {end} / {total}',
+        readOnly: 'Pré-visualização segmentada somente leitura · no máximo {size} por leitura · o arquivo inteiro nunca é carregado',
+        partial: 'A última linha deste segmento está cortada; continua no próximo segmento.',
+        lineUnknown: 'Números de linha acumulados não são exibidos após um salto.',
+        warningInvalid: 'O arquivo contém bytes UTF-8 inválidos; caracteres de substituição são exibidos.',
+        warningNul: 'O arquivo contém bytes NUL; símbolos visíveis são exibidos.',
+        changed: 'O arquivo mudou no disco; foi lido novamente desde o início.',
+        eof: 'Fim do arquivo',
+      },
+      ru: {
+        menuToggle: 'Сегментированный просмотр больших файлов',
+        button: 'Смотреть по сегментам',
+        tabSuffix: 'сегменты',
+        loading: 'Чтение…',
+        timeout: 'Время чтения истекло; повторите попытку.',
+        failed: 'Ошибка чтения: {message}',
+        retry: 'Повторить',
+        unavailable: 'Сегментированный просмотр недоступен: в этом сеансе нет службы чтения файлов.',
+        empty: 'Пустой файл',
+        prev: 'Предыдущий сегмент',
+        next: 'Следующий сегмент',
+        reload: 'Читать с начала',
+        copySegment: 'Копировать сегмент',
+        copied: 'Скопировано',
+        copyFailed: 'Не удалось скопировать',
+        jumpLabel: 'Перейти к байту',
+        jumpGo: 'Перейти',
+        jumpInvalid: 'Введите смещение в байтах от 0 до {total}.',
+        segmentRange: 'Байты {start} – {end} / {total}',
+        readOnly: 'Сегментированный просмотр только для чтения · не более {size} за чтение · файл никогда не загружается целиком',
+        partial: 'Последняя строка этого сегмента обрезана; она продолжится в следующем сегменте.',
+        lineUnknown: 'После перехода накопленные номера строк не отображаются.',
+        warningInvalid: 'Файл содержит недопустимые байты UTF-8; показаны символы замены.',
+        warningNul: 'Файл содержит байты NUL; показаны видимые символы.',
+        changed: 'Файл изменился на диске; он прочитан заново с начала.',
+        eof: 'Конец файла',
+      },
+      th: {
+        menuToggle: 'ตัวอย่างแบบแบ่งส่วนสำหรับไฟล์ขนาดใหญ่',
+        button: 'ดูแบบแบ่งส่วน',
+        tabSuffix: 'ส่วน',
+        loading: 'กำลังอ่าน…',
+        timeout: 'อ่านหมดเวลา โปรดลองอีกครั้ง',
+        failed: 'อ่านไม่สำเร็จ: {message}',
+        retry: 'ลองใหม่',
+        unavailable: 'ตัวอย่างแบบแบ่งส่วนไม่พร้อมใช้งาน: เซสชันนี้ไม่มีบริการอ่านไฟล์',
+        empty: 'ไฟล์ว่าง',
+        prev: 'ส่วนก่อนหน้า',
+        next: 'ส่วนถัดไป',
+        reload: 'อ่านตั้งแต่ต้น',
+        copySegment: 'คัดลอกส่วนนี้',
+        copied: 'คัดลอกแล้ว',
+        copyFailed: 'คัดลอกไม่สำเร็จ',
+        jumpLabel: 'ไปยังไบต์',
+        jumpGo: 'ไป',
+        jumpInvalid: 'ป้อนออฟเซตไบต์ระหว่าง 0 ถึง {total}',
+        segmentRange: 'ไบต์ {start} – {end} / {total}',
+        readOnly: 'ตัวอย่างแบบแบ่งส่วนอ่านอย่างเดียว · อ่านได้สูงสุด {size} ต่อครั้ง · ไม่โหลดไฟล์ทั้งหมด',
+        partial: 'บรรทัดสุดท้ายของส่วนนี้ถูกตัด จะต่อในส่วนถัดไป',
+        lineUnknown: 'ไม่แสดงเลขบรรทัดสะสมหลังการข้าม',
+        warningInvalid: 'ไฟล์มีไบต์ UTF-8 ที่ไม่ถูกต้อง จึงแสดงอักขระแทน',
+        warningNul: 'ไฟล์มีไบต์ NUL จึงแสดงสัญลักษณ์ที่มองเห็นได้',
+        changed: 'ไฟล์เปลี่ยนบนดิสก์ จึงอ่านใหม่ตั้งแต่ต้น',
+        eof: 'สิ้นสุดไฟล์',
+      },
+      tr: {
+        menuToggle: 'Büyük dosyalar için bölümlü önizleme',
+        button: 'Bölümler halinde görüntüle',
+        tabSuffix: 'bölümler',
+        loading: 'Okunuyor…',
+        timeout: 'Okuma zaman aşımına uğradı; yeniden deneyin.',
+        failed: 'Okuma başarısız: {message}',
+        retry: 'Yeniden dene',
+        unavailable: 'Bölümlü önizleme kullanılamıyor: bu oturumda dosya okuma hizmeti yok.',
+        empty: 'Boş dosya',
+        prev: 'Önceki bölüm',
+        next: 'Sonraki bölüm',
+        reload: 'Baştan oku',
+        copySegment: 'Bölümü kopyala',
+        copied: 'Kopyalandı',
+        copyFailed: 'Kopyalama başarısız',
+        jumpLabel: 'Bayta git',
+        jumpGo: 'Git',
+        jumpInvalid: '0 ile {total} arasında bir bayt konumu girin.',
+        segmentRange: 'Bayt {start} – {end} / {total}',
+        readOnly: 'Salt okunur bölümlü önizleme · okuma başına en fazla {size} · dosyanın tamamı hiçbir zaman yüklenmez',
+        partial: 'Bu bölümün son satırı kesildi; sonraki bölümde devam eder.',
+        lineUnknown: 'Atlama sonrasında birikimli satır numaraları gösterilmez.',
+        warningInvalid: 'Dosya geçersiz UTF-8 baytları içeriyor; değiştirme karakterleri gösteriliyor.',
+        warningNul: 'Dosya NUL baytları içeriyor; görünür simgeler gösteriliyor.',
+        changed: 'Dosya diskte değişti; baştan yeniden okundu.',
+        eof: 'Dosya sonu',
+      },
+      vi: {
+        menuToggle: 'Xem trước theo phân đoạn cho tệp lớn',
+        button: 'Xem theo phân đoạn',
+        tabSuffix: 'phân đoạn',
+        loading: 'Đang đọc…',
+        timeout: 'Hết thời gian đọc; hãy thử lại.',
+        failed: 'Đọc thất bại: {message}',
+        retry: 'Thử lại',
+        unavailable: 'Không thể xem theo phân đoạn: phiên này không có dịch vụ đọc tệp.',
+        empty: 'Tệp trống',
+        prev: 'Phân đoạn trước',
+        next: 'Phân đoạn tiếp theo',
+        reload: 'Đọc lại từ đầu',
+        copySegment: 'Sao chép phân đoạn',
+        copied: 'Đã sao chép',
+        copyFailed: 'Sao chép thất bại',
+        jumpLabel: 'Chuyển đến byte',
+        jumpGo: 'Đi',
+        jumpInvalid: 'Nhập độ lệch byte từ 0 đến {total}.',
+        segmentRange: 'Byte {start} – {end} / {total}',
+        readOnly: 'Xem trước theo phân đoạn chỉ đọc · tối đa {size} mỗi lần đọc · không bao giờ tải toàn bộ tệp',
+        partial: 'Dòng cuối của phân đoạn này bị cắt; sẽ tiếp tục ở phân đoạn sau.',
+        lineUnknown: 'Số dòng tích lũy không được hiển thị sau khi chuyển.',
+        warningInvalid: 'Tệp chứa byte UTF-8 không hợp lệ; ký tự thay thế được hiển thị.',
+        warningNul: 'Tệp chứa byte NUL; ký hiệu hiển thị được dùng thay thế.',
+        changed: 'Tệp đã thay đổi trên đĩa; đã đọc lại từ đầu.',
+        eof: 'Cuối tệp',
       },
     }
 
@@ -1531,7 +2074,7 @@ window.__ModuleLoader__.load({
     /** The plugin's own preview tab type up to 0.3.x, retired in 0.4.0. */
     const LEGACY_PREVIEW_KIND = 'files-workbench-preview'
     const STORAGE_KEY = 'dsh-files-workbench.state.v1'
-    const PLUGIN_VERSION = '0.12.0'
+    const PLUGIN_VERSION = '0.13.0'
     /** The npm package name, also the id the Plugins panel knows the bundle by. */
     const PACKAGE_NAME = 'dsh-files-workbench'
     const CURRENT_KEY = 'current'
@@ -1565,8 +2108,8 @@ window.__ModuleLoader__.load({
 
     /* Feature switches live above the per-session state: disabling one here is
      * how a reader avoids a clash with a host-native or third-party feature. */
-    const FEATURE_NAMES = ['copyPath', 'locate', 'navigation', 'selectionMenu', 'addToChat', 'symlinks']
-    const DEFAULT_FEATURES = { copyPath: true, locate: true, navigation: true, selectionMenu: true, addToChat: true, symlinks: true }
+    const FEATURE_NAMES = ['copyPath', 'locate', 'navigation', 'selectionMenu', 'addToChat', 'symlinks', 'segmentedPreview']
+    const DEFAULT_FEATURES = { copyPath: true, locate: true, navigation: true, selectionMenu: true, addToChat: true, symlinks: true, segmentedPreview: true }
 
     function loadState() {
       const empty = { pins: {}, previews: {}, modes: {}, ratios: {}, features: { ...DEFAULT_FEATURES } }
@@ -1817,6 +2360,15 @@ window.__ModuleLoader__.load({
       }, h('path', { d: 'M6.6 9.4 5.2 10.8a2.2 2.2 0 0 1-3.1-3.1l1.4-1.4M9.4 6.6l1.4-1.4a2.2 2.2 0 1 1 3.1 3.1l-1.4 1.4M5.6 10.4l4.8-4.8' }))
     }
 
+    /* A page with stacked rows for the segmented preview switch and entry. */
+    function IconSegment({ size = 16 }) {
+      return h('svg', {
+        width: size, height: size, viewBox: '0 0 16 16', fill: 'none', stroke: 'currentColor',
+        strokeWidth: 1.4, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': 'true',
+      }, h('rect', { x: 2.4, y: 2, width: 11.2, height: 12, rx: 1.6 }),
+      h('path', { d: 'M5 5.2h6M5 8h4.2M5 10.8h6' }))
+    }
+
     /* A code glyph for the menu's click-to-jump toggle: angle brackets. */
     function IconCode({ size = 16 }) {
       return h('svg', {
@@ -1899,6 +2451,7 @@ window.__ModuleLoader__.load({
        * coordinates so the header's flex row cannot clip it. */
       menu: {
         position: 'fixed', zIndex: 1200, minWidth: 224, maxWidth: 280,
+        maxHeight: 'calc(100vh - 16px)', overflowY: 'auto',
         padding: 4, borderRadius: 10, background: COLORS.elevated,
         border: '1px solid ' + COLORS.border,
         boxShadow: '0 10px 30px rgba(0,0,0,0.18), 0 2px 6px rgba(0,0,0,0.10)',
@@ -2080,6 +2633,115 @@ window.__ModuleLoader__.load({
         padding: '6px 14px', border: '1px solid ' + COLORS.border, borderRadius: 8,
         background: 'transparent', color: COLORS.muted, fontSize: 12, cursor: 'pointer',
       },
+      /* The oversized-file entry sits in the host document preview's empty
+       * state, under its own "show file location" control. */
+      segmentEntry: {
+        display: 'inline-flex', flexDirection: 'column', alignItems: 'center',
+        gap: 6,
+      },
+      /* Matches the host's 36px split button in the same empty state: same
+       * height, border token, 12px corner and 14px label as its "open" main
+       * segment, so the two controls read as one action group. */
+      segmentButton: {
+        display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 6,
+        boxSizing: 'border-box', height: 36, padding: '0 14px',
+        border: '1px solid ' + COLORS.border,
+        borderRadius: 'var(--dsw-radius-md, 12px)', background: 'transparent',
+        color: COLORS.text, fontFamily: 'inherit', fontSize: 14, fontWeight: 400,
+        lineHeight: '16px', cursor: 'pointer', whiteSpace: 'nowrap',
+      },
+      /* The fallback viewer: the whole tab body, header → segment bar → text. */
+      largeRoot: {
+        display: 'flex', flexDirection: 'column', height: '100%', minHeight: 0,
+        color: COLORS.text, fontFamily: 'var(--dsw-font-family)', fontSize: 13,
+        background: 'transparent',
+      },
+      largeHeader: {
+        display: 'flex', alignItems: 'flex-start', gap: 8,
+        padding: '10px 12px 4px', minWidth: 0, flex: '0 0 auto',
+      },
+      largePathBlock: { flex: '1 1 auto', minWidth: 0, display: 'flex', flexDirection: 'column', gap: 1 },
+      largePathLine: { display: 'flex', alignItems: 'baseline', gap: 8, minWidth: 0 },
+      largeName: {
+        flex: '0 1 auto', minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis',
+        whiteSpace: 'nowrap', fontWeight: 500, fontSize: 13,
+      },
+      largeDir: {
+        flex: '1 1 auto', minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis',
+        whiteSpace: 'nowrap', color: COLORS.faint, fontSize: 11.5,
+        direction: 'ltr', textAlign: 'start',
+      },
+      largeHeaderActions: { display: 'inline-flex', alignItems: 'center', gap: 2, flex: '0 0 auto' },
+      largeMeta: {
+        display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: 8,
+        padding: '0 12px 6px', color: COLORS.muted, fontSize: 11.5, lineHeight: '16px',
+      },
+      largeBadge: {
+        display: 'inline-flex', alignItems: 'center', height: 18, padding: '0 7px',
+        borderRadius: 9, background: 'var(--dsw-alias-state-business-tertiary, rgba(77,107,254,0.12))',
+        color: 'var(--dsw-alias-state-business-primary, ' + COLORS.accent + ')',
+        fontSize: 11, fontWeight: 600, whiteSpace: 'nowrap',
+      },
+      largeToolbar: {
+        display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: 6,
+        padding: '6px 12px 8px', borderTop: '1px solid ' + COLORS.border,
+        borderBottom: '1px solid ' + COLORS.border, flex: '0 0 auto',
+      },
+      largeButton: {
+        display: 'inline-flex', alignItems: 'center', gap: 4, height: 28,
+        padding: '0 10px', border: '1px solid ' + COLORS.border,
+        borderRadius: 'var(--dsw-radius-sm, 8px)', background: 'transparent',
+        color: COLORS.text, fontFamily: 'inherit', fontSize: 12,
+        cursor: 'pointer', whiteSpace: 'nowrap',
+      },
+      largeButtonDisabled: { opacity: 0.4, cursor: 'default' },
+      largeJumpRow: { display: 'inline-flex', alignItems: 'center', gap: 4, marginInlineStart: 'auto' },
+      largeJumpLabel: { color: COLORS.muted, fontSize: 11.5, whiteSpace: 'nowrap' },
+      largeInput: {
+        width: 108, height: 28, padding: '0 8px', border: '1px solid ' + COLORS.border,
+        borderRadius: 'var(--dsw-radius-sm, 8px)', background: 'transparent',
+        color: COLORS.text, fontFamily: 'inherit', fontSize: 12, direction: 'ltr',
+      },
+      largeScroll: {
+        flex: '1 1 auto', minHeight: 0, overflow: 'auto', position: 'relative',
+        padding: '6px 0 10px', overscrollBehavior: 'contain',
+      },
+      largeRow: { display: 'flex', alignItems: 'flex-start', gap: 8, padding: '0 12px', minWidth: 0 },
+      largeGutter: {
+        flex: '0 0 auto', width: 64, paddingTop: 1, textAlign: 'end',
+        color: COLORS.faint, fontSize: 11, lineHeight: '18px',
+        fontFamily: 'var(--ds-font-family-code, ui-monospace, SFMono-Regular, Menlo, monospace)',
+        userSelect: 'none', whiteSpace: 'nowrap', direction: 'ltr',
+      },
+      largeText: {
+        flex: '1 1 auto', minWidth: 0, whiteSpace: 'pre-wrap',
+        overflowWrap: 'anywhere', wordBreak: 'break-word',
+        fontFamily: 'var(--ds-font-family-code, ui-monospace, SFMono-Regular, Menlo, monospace)',
+        fontSize: 12.5, lineHeight: '18px', tabSize: 4, color: COLORS.text,
+        direction: 'ltr', unicodeBidi: 'plaintext',
+      },
+      largeNote: { padding: '8px 12px', color: COLORS.muted, fontSize: 11.5, lineHeight: '16px' },
+      largeWarning: {
+        margin: '0 12px 6px', padding: '6px 8px',
+        borderRadius: 'var(--dsw-radius-sm, 8px)',
+        background: 'var(--dsw-alias-state-warn-tertiary, rgba(245,158,11,0.12))',
+        color: 'var(--dsw-alias-state-warn-label, #b45309)',
+        fontSize: 11.5, lineHeight: '16px',
+      },
+      largeEmpty: {
+        display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center',
+        gap: 10, height: '100%', padding: 24, color: COLORS.muted, textAlign: 'center',
+      },
+      largeCenter: {
+        display: 'flex', alignItems: 'center', justifyContent: 'center',
+        height: '100%', color: COLORS.muted, fontSize: 12,
+      },
+      largeLoadingBar: { height: 2, background: COLORS.accent, opacity: 0.35, flex: '0 0 auto' },
+      largeFooter: {
+        display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '2px 10px',
+        padding: '6px 12px', borderTop: '1px solid ' + COLORS.border,
+        color: COLORS.faint, fontSize: 11, lineHeight: '15px', flex: '0 0 auto',
+      },
     }
 
     /* The host draws its own controls from module CSS we cannot import, so the
@@ -2096,6 +2758,18 @@ window.__ModuleLoader__.load({
             '[data-files-workbench-nav] button:focus-visible { outline: 2px solid var(--dsw-alias-state-business-primary, #4d6bfe); outline-offset: -2px; }',
             '[data-files-page] li[data-files-workbench-located] > div { background: var(--dsw-alias-interactive-bg-active, rgba(77,107,254,0.12)); border-radius: var(--dsw-radius-md, 6px); }',
             '[data-files-page] li[data-files-workbench-located] button { color: var(--dsw-alias-label-primary, #1f2328); }',
+            '[data-files-workbench-segmented] button:not(:disabled):hover { background: var(--dsw-alias-interactive-bg-hover, rgba(127,127,127,0.12)); }',
+            '[data-files-workbench-segmented] button:focus-visible { outline: 2px solid var(--dsw-alias-state-business-primary, #4d6bfe); outline-offset: -2px; }',
+            '[data-files-workbench-segmented] input:focus-visible { outline: 2px solid var(--dsw-alias-state-business-primary, #4d6bfe); outline-offset: -2px; }',
+            '[data-files-workbench-segmented-open]:hover { background: var(--dsw-alias-interactive-bg-hover, rgba(127,127,127,0.12)); }',
+            '[data-files-workbench-segmented-open]:focus-visible { outline: 2px solid var(--dsw-alias-state-business-primary, #4d6bfe); outline-offset: -2px; }',
+            /* The host's unpreviewable slot wrapper is inline `display: contents`,
+             * so its contributions stack in the empty state's column. When our
+             * entry is present, turn the wrapper into a centered action row so
+             * "open" and "segmented preview" sit side by side; without our
+             * attribute (feature off, not-text, or a changed host slot) the
+             * inline contents layout remains and the host decides. */
+            '[data-textpreview-failed="workspace-file/too-large"] > [data-slot="sidebar.right.tab.document.unpreviewable"]:has(> [data-files-workbench-segmented-entry]) { display: flex !important; flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; }',
           ].join('\n')
 
     function installActionStyles() {
@@ -2109,7 +2783,7 @@ window.__ModuleLoader__.load({
     /* ----------------------------------------------------------------- apply */
 
     return {
-      inject: ['slots', 'locale', 'sidebarRight', 'contextMenus', 'sessions', 'workspaces', 'uiWorkspace'],
+      inject: ['slots', 'locale', 'sidebarRight', 'sidebarRightTabs', 'contextMenus', 'sessions', 'workspaces', 'uiWorkspace', 'remote', 'remote.workspaceFiles'],
       apply(ctx) {
         const t = ctx.locale.bind(NS)
         const rtlOf = () => {
@@ -2278,11 +2952,18 @@ window.__ModuleLoader__.load({
           const known = getSnapshot().previews[key] ?? {}
           const alive = openTabIds(sidebar)
           const opened = Array.isArray(known.opened) ? known.opened : []
-          return sidebar.openTabs.getSnapshot().find(tab => tab.sessionId === key
+          const segmentedEnabled = getSnapshot().features?.segmentedPreview !== false
+          const matches = sidebar.openTabs.getSnapshot().filter(tab => tab.sessionId === key
             && tab.contentId === address
             && tab.tabId !== sourceTabId
             && opened.includes(tab.tabId)
-            && alive.has(tab.tabId))
+            && alive.has(tab.tabId)
+            /* With the switch off, the fallback tab must not shadow the host
+             * preview a normal click should now open again. */
+            && (segmentedEnabled || tab.kind !== LARGE_PREVIEW_KIND))
+          /* When both the host's error tab and the fallback are open, the
+           * fallback is the view the reader asked for. */
+          return matches.find(tab => tab.kind === LARGE_PREVIEW_KIND) ?? matches[0]
         }
 
         function rememberOpenedTab(key, entry, alive, tabId) {
@@ -4489,10 +5170,10 @@ window.__ModuleLoader__.load({
             const rect = buttonRef.current?.getBoundingClientRect?.()
             if (rect === undefined || rect === null) return
             /* One row per entry, a hairline per divider, and the panel padding:
-             * pinned 11 rows (pin, two modes, hidden entries, six switches,
-             * support) or unpinned 9 (no mode rows). The estimate only shifts
+             * pinned 12 rows (pin, two modes, hidden entries, seven switches,
+             * support) or unpinned 10 (no mode rows). The estimate only shifts
              * the menu up when it would otherwise leave the window. */
-            const estimated = pinned ? 11 * 30 + 2 * 9 + 12 : 9 * 30 + 2 * 9 + 12
+            const estimated = pinned ? 12 * 30 + 2 * 9 + 12 : 10 * 30 + 2 * 9 + 12
             const left = Math.max(8, Math.min(rect.right - MENU_WIDTH, window.innerWidth - MENU_WIDTH - 8))
             const below = rect.bottom + 6
             const top = below + estimated > window.innerHeight - 8
@@ -4662,6 +5343,13 @@ window.__ModuleLoader__.load({
               checked: state.features.symlinks !== false,
               probe: 'data-files-workbench-toggle-symlinks',
               onClick: () => choose(() => setFeature('symlinks', state.features.symlinks === false)),
+            }),
+            h(MenuItem, {
+              label: largeText('menuToggle'),
+              icon: h(IconSegment),
+              checked: state.features.segmentedPreview !== false,
+              probe: 'data-files-workbench-toggle-segmented',
+              onClick: () => choose(() => setFeature('segmentedPreview', state.features.segmentedPreview === false)),
             }),
             h('div', { style: style.menuDivider, role: 'separator' }),
             h(MenuItem, {
@@ -5632,6 +6320,840 @@ window.__ModuleLoader__.load({
           return h(React.Fragment, null, dialog, zoomLayer)
         }
 
+    /* ------------------------------------------- segmented preview model */
+
+    /* The host's text reader pages by lines, so a single line above the page
+     * byte cap cannot be read at all. This viewer pages by *bytes* instead:
+     * one bounded window per request, decoded as UTF-8, hard-wrapped into
+     * display rows and never accumulated. The rules are pure so they can be
+     * unit-tested without React or a host. */
+    const LARGE_PREVIEW_MAX_BYTES = 256 * 1024
+    const LARGE_PREVIEW_MIN_BYTES = 16 * 1024
+    const LARGE_PREVIEW_MAX_ROWS = 2000
+    const LARGE_PREVIEW_MAX_CHARS = 2000
+    const LARGE_PREVIEW_DECODER_FATAL = new TextDecoder('utf-8', { fatal: true })
+    const LARGE_PREVIEW_DECODER_LOOSE = new TextDecoder('utf-8')
+
+    /**
+     * Cut one raw window before its (maxRows + 1)-th newline, so a file with
+     * many short lines cannot create an unbounded row list. A window without
+     * enough newlines is consumed whole; long lines are wrapped later.
+     * @param bytes - raw window.
+     * @param maxRows - largest number of newline-terminated lines to admit.
+     * @returns the number of bytes to consume from the start of the window.
+     */
+    function largeCutAtRows(bytes, maxRows) {
+      if (maxRows <= 0) return bytes.length
+      let rows = 0
+      for (let index = 0; index < bytes.length; index += 1) {
+        if (bytes[index] !== 10) continue
+        rows += 1
+        if (rows >= maxRows) return index + 1
+      }
+      return bytes.length
+    }
+
+    /**
+     * Find an incomplete multi-byte code point at the end of a prefix. Only
+     * such a tail may be trimmed; an invalid byte in the middle must instead
+     * be replaced and consumed, or the reader would re-read it forever.
+     * @param bytes - raw window.
+     * @param take - candidate prefix length.
+     * @returns the prefix length before the incomplete code point, or undefined.
+     */
+    function largeTrimBoundary(bytes, take) {
+      if (take <= 0) return undefined
+      let index = take - 1
+      let continuations = 0
+      while (index >= 0 && (bytes[index] & 0xC0) === 0x80 && continuations < 3) {
+        index -= 1
+        continuations += 1
+      }
+      if (index < 0) return undefined
+      const lead = bytes[index]
+      let need = 0
+      if (lead >= 0xC2 && lead <= 0xDF) need = 2
+      else if (lead >= 0xE0 && lead <= 0xEF) need = 3
+      else if (lead >= 0xF0 && lead <= 0xF4) need = 4
+      else return undefined
+      if (take - index >= need) return undefined
+      for (let position = index + 1; position < take; position += 1) {
+        if ((bytes[position] & 0xC0) !== 0x80) return undefined
+      }
+      return index
+    }
+
+    /**
+     * Decode a window prefix as valid UTF-8. When the prefix ends inside a
+     * multi-byte code point, the incomplete tail is left for the next window
+     * (so no character is lost and the next read starts before it). Invalid
+     * bytes inside the window are replaced once, and the whole prefix is
+     * consumed so the reader still makes progress.
+     * @param bytes - raw window.
+     * @param take - candidate prefix length.
+     * @returns decoded text, bytes consumed, and whether invalid bytes were replaced.
+     */
+    function largeDecodePrefix(bytes, take) {
+      if (bytes.length === 0 || take <= 0) return { text: '', take: 0, invalid: false }
+      const original = Math.min(take, bytes.length)
+      try {
+        return {
+          text: LARGE_PREVIEW_DECODER_FATAL.decode(bytes.subarray(0, original)),
+          take: original,
+          invalid: false,
+        }
+      } catch (_error) {
+        /* Either the window ends inside a code point, or the data is invalid. */
+      }
+      const boundary = largeTrimBoundary(bytes, original)
+      if (boundary !== undefined && boundary > 0) {
+        try {
+          return {
+            text: LARGE_PREVIEW_DECODER_FATAL.decode(bytes.subarray(0, boundary)),
+            take: boundary,
+            invalid: false,
+          }
+        } catch (_error) {
+          /* Invalid bytes before the incomplete tail: fall through to replace them. */
+        }
+      }
+      return {
+        text: LARGE_PREVIEW_DECODER_LOOSE.decode(bytes.subarray(0, original)),
+        take: original,
+        invalid: true,
+      }
+    }
+
+    /**
+     * Split one logical line into display rows of at most `maxChars` code
+     * points. Hard wrapping is what keeps a multi-megabyte single line from
+     * becoming one enormous DOM line (the same reason CodeMirror inserts line
+     * gaps for overlong lines).
+     * @param text - one logical line.
+     * @param maxChars - maximum code points per display row.
+     * @returns one or more display chunks; an empty line yields one empty chunk.
+     */
+    function largeChunkText(text, maxChars) {
+      const cap = Number.isFinite(maxChars) && maxChars > 0 ? Math.floor(maxChars) : LARGE_PREVIEW_MAX_CHARS
+      if (text.length <= cap) return [text]
+      const chunks = []
+      let chunk = ''
+      let count = 0
+      for (const character of text) {
+        if (count >= cap) {
+          chunks.push(chunk)
+          chunk = ''
+          count = 0
+        }
+        chunk += character
+        count += 1
+      }
+      if (chunk !== '' || chunks.length === 0) chunks.push(chunk)
+      return chunks
+    }
+
+    /**
+     * Turn decoded text into display rows carrying source line numbers.
+     * @param text - decoded window text.
+     * @param options - line base (null after a jump), whether the first line
+     * continues the previous segment, and the display-row character cap.
+     * @returns rows plus the newline facts the next segment needs.
+     */
+    function largeTextRows(text, options) {
+      const settings = options === undefined ? {} : options
+      const lineBase = settings.lineBase === null ? null : (Number.isFinite(settings.lineBase) ? settings.lineBase : 1)
+      const startsMidLine = settings.startsMidLine === true
+      const maxChars = settings.maxChars
+      if (text === '') return { rows: [], newlines: 0, endsWithNewline: false }
+      const parts = text.split('\n')
+      const newlines = parts.length - 1
+      const endsWithNewline = text.endsWith('\n')
+      if (endsWithNewline) parts.pop()
+      const rows = []
+      for (let index = 0; index < parts.length; index += 1) {
+        const line = lineBase === null ? null : lineBase + index
+        const content = parts[index].replace(/\r$/, '')
+        const chunks = largeChunkText(content, maxChars)
+        for (let chunk = 0; chunk < chunks.length; chunk += 1) {
+          rows.push({
+            line,
+            text: chunks[chunk],
+            continuation: chunk > 0 || (index === 0 && startsMidLine),
+          })
+        }
+      }
+      return { rows, newlines, endsWithNewline }
+    }
+
+    /**
+     * Plan one view segment from a raw byte window.
+     * @param input - window bytes, start offset, host EOF flag, cursor, and caps.
+     * @returns display rows, the next byte offset, EOF, warnings, and the next cursor.
+     */
+    function largeSegmentPlan(input) {
+      const settings = input === undefined ? {} : input
+      const bytes = settings.bytes instanceof Uint8Array ? settings.bytes : new Uint8Array(0)
+      const start = Number.isFinite(settings.offset) ? Math.max(0, Math.floor(settings.offset)) : 0
+      const maxBytes = Number.isFinite(settings.maxBytes) && settings.maxBytes > 0
+        ? Math.floor(settings.maxBytes)
+        : LARGE_PREVIEW_MAX_BYTES
+      const maxRows = Number.isFinite(settings.maxRows) && settings.maxRows > 0
+        ? Math.floor(settings.maxRows)
+        : LARGE_PREVIEW_MAX_ROWS
+      const maxChars = Number.isFinite(settings.maxChars) && settings.maxChars > 0
+        ? Math.floor(settings.maxChars)
+        : LARGE_PREVIEW_MAX_CHARS
+      const lineBase = settings.lineBase === null
+        ? null
+        : (Number.isFinite(settings.lineBase) ? Math.max(1, Math.floor(settings.lineBase)) : 1)
+      const startsMidLine = settings.startsMidLine === true
+      /* Reserve room for the wrapped chunks of the lines that are kept: a
+       * 256 KiB window can add at most ceil(bytes / maxChars) extra rows, so
+       * the newline budget alone must be smaller. This keeps the rendered row
+       * count at or below maxRows even when a giant line sits before many short
+       * ones. */
+      const windowBytes = Math.min(bytes.length, maxBytes)
+      const chunkBudget = Math.ceil(windowBytes / maxChars)
+      const newlineBudget = Math.max(1, maxRows - chunkBudget)
+      let take = Math.min(bytes.length, maxBytes)
+      take = Math.min(take, largeCutAtRows(bytes, newlineBudget))
+      const decoded = largeDecodePrefix(bytes, take)
+      take = decoded.take
+      let text = decoded.text
+      if (start === 0 && text.charCodeAt(0) === 0xFEFF) text = text.slice(1)
+      const nul = text.indexOf('\u0000') >= 0
+      const display = nul ? text.replace(/\u0000/g, '\u2400') : text
+      const lines = largeTextRows(display, { lineBase, startsMidLine, maxChars })
+      return {
+        offset: start,
+        endOffset: start + take,
+        take,
+        text: display,
+        rows: lines.rows,
+        newlines: lines.newlines,
+        endsWithNewline: lines.endsWithNewline,
+        lineBase,
+        nextLineBase: lineBase === null ? null : lineBase + lines.newlines,
+        nextStartsMidLine: !lines.endsWithNewline,
+        eof: settings.hostEof === true && take >= bytes.length,
+        invalid: decoded.invalid,
+        nul,
+      }
+    }
+
+    /**
+     * Format a byte count for the segment bar.
+     * @param value - bytes, or undefined while the host has not reported the size.
+     * @returns a short, locale-neutral size.
+     */
+    function largeFormatBytes(value) {
+      const bytes = typeof value === 'number' && Number.isFinite(value) ? Math.max(0, value) : 0
+      if (bytes < 1024) return bytes + ' B'
+      if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(bytes < 10 * 1024 ? 1 : 0) + ' KB'
+      if (bytes < 1024 * 1024 * 1024) return (bytes / (1024 * 1024)).toFixed(bytes < 10 * 1024 * 1024 ? 1 : 0) + ' MB'
+      return (bytes / (1024 * 1024 * 1024)).toFixed(1) + ' GB'
+    }
+
+    /**
+     * Parse the byte-offset box.
+     * @param value - user text; spaces, commas and underscores are ignored.
+     * @param total - complete file size when known.
+     * @returns a non-negative integer, or undefined for invalid/out-of-range input.
+     */
+    function largeParseOffset(value, total) {
+      const text = String(value === undefined || value === null ? '' : value).replace(/[\s,_]/g, '')
+      if (!/^\d+$/.test(text)) return undefined
+      const number = Number(text)
+      if (!Number.isSafeInteger(number) || number < 0) return undefined
+      if (typeof total === 'number' && Number.isFinite(total) && total >= 0 && number > total) return undefined
+      return number
+    }
+
+    /**
+     * Percentage of the file consumed by one segment.
+     * @param end - exclusive end offset.
+     * @param total - complete file size when known.
+     * @returns 0–100, or undefined without a size.
+     */
+    function largePercentOf(end, total) {
+      if (typeof total !== 'number' || !Number.isFinite(total) || total <= 0) return undefined
+      return Math.max(0, Math.min(100, Math.round((end / total) * 100)))
+    }
+
+    /* ------------------------------------------ segmented preview viewer */
+
+    /* The host document preview reads UTF-8 text by lines. A single line above
+     * its 2 MiB page cap therefore fails as `workspace-file/too-large` and no
+     * amount of retrying can help. This fallback is deliberately narrow:
+     *
+     * - it is offered only in that failure's empty state, never for ordinary
+     *   files, other failures or binary data;
+     * - it is a separate tab type opened on demand, so the host keeps owning
+     *   every preview it can render;
+     * - each read is one bounded byte window (256 KiB) through the host's
+     *   existing readBytes remote, decoded as UTF-8 and hard-wrapped into at
+     *   most 2,000 display rows — no whole-file buffer, no highlighting, no
+     *   automatic continuation, so a pathological file cannot freeze the pane.
+     */
+    const LARGE_PREVIEW_ID = 'dsh-files-workbench/large-preview'
+    const LARGE_PREVIEW_KIND = 'files-workbench-large-preview'
+    const LARGE_PREVIEW_ENTRY_ID = LARGE_PREVIEW_ID + '/entry'
+    const LARGE_PREVIEW_PATTERNS = [FILE_PREFIX + '**']
+    const LARGE_PREVIEW_TAB_ATTR = '[data-sidebar-right-tab]'
+    const LARGE_PREVIEW_FAILED_ATTR = '[data-textpreview-failed]'
+    const LARGE_PREVIEW_TIMEOUT_MS = 20000
+    const LARGE_PREVIEW_HISTORY_MAX = 100
+    /* Addresses the user explicitly asked to open as segmented previews. The
+     * router's canOpen checks this set (and already-open fallback tabs) so a
+     * normal file click still goes to the host's own preview. */
+    const largePendingOpen = new Set()
+
+    /** One string from the segmented preview's own 19-locale table. */
+    function largeText(key, vars) {
+      const table = LARGE_PREVIEW_STRINGS[navActiveLocale()] ?? LARGE_PREVIEW_STRINGS.en
+      const template = table[key] ?? LARGE_PREVIEW_STRINGS.en[key] ?? key
+      if (vars === undefined || vars === null) return template
+      return template.replace(/\{(\w+)\}/g, (match, name) => {
+        const value = vars[name]
+        return value === undefined || value === null ? match : String(value)
+      })
+    }
+
+    /** Read one bounded byte window through the host's existing file remote. */
+    function largeReadWindow(sessionId, path, offset, length, signal) {
+      const service = ctx.remote === undefined ? undefined : ctx.remote.workspaceFiles
+      if (service === undefined || service === null || typeof service.readBytes !== 'function') {
+        const failure = new Error('workspace-files-unavailable')
+        failure.code = 'files-workbench/unavailable'
+        return Promise.reject(failure)
+      }
+      // Remote calls resolve with a RemoteResult envelope; a declared Host
+      // failure (including `workspace-file/too-large`) is in `result.error`.
+      try {
+        return Promise.resolve(service.readBytes(sessionId, path, { range: { offset, length } }, signal)).then(result => {
+          if (result === null || typeof result !== 'object' || result.ok !== true) {
+            throw result !== null && typeof result === 'object' && result.error !== undefined
+              ? result.error
+              : new Error('invalid-read')
+          }
+          return result.value
+        })
+      } catch (error) {
+        return Promise.reject(error)
+      }
+    }
+
+    /** The tab holding one node, if it is still in the sidebar inventory. */
+    function largeTabOfNode(node) {
+      const element = node !== null && node !== undefined && node.nodeType === 3 ? node.parentElement : node
+      if (!(element instanceof Element)) return undefined
+      const holder = element.closest(LARGE_PREVIEW_TAB_ATTR)
+      const tabId = holder === null || holder === undefined ? undefined : holder.getAttribute('data-sidebar-right-tab')
+      if (typeof tabId !== 'string' || tabId === '') return undefined
+      return ctx.sidebarRight.openTabs.getSnapshot().find(tab => tab.tabId === tabId)
+    }
+
+    /** The file address the failed host preview already named. */
+    function largeAddressOf(props, tab) {
+      if (tab !== undefined && typeof tab.contentId === 'string' && tab.contentId.startsWith(FILE_PREFIX)) {
+        return tab.contentId
+      }
+      const absolute = props.absolutePath
+      const sessionId = props.sessionId
+      if (typeof absolute !== 'string' || absolute === '' || typeof sessionId !== 'string' || sessionId === '') return undefined
+      return fileAddressOf(sessionId, '', absolute)
+    }
+
+    /** Whether the segmented type may claim this address right now. */
+    function largePreviewCanOpen(address) {
+      if (getSnapshot().features?.segmentedPreview === false) return false
+      if (largePendingOpen.has(address)) return true
+      return ctx.sidebarRight.openTabs.getSnapshot().some(tab => tab.kind === LARGE_PREVIEW_KIND && tab.contentId === address)
+    }
+
+    /** The tab chip title for the fallback type. */
+    function largePreviewTitle(address) {
+      const name = navBasename(navAddressPathOf(address)) || 'file'
+      return name + ' · ' + largeText('tabSuffix')
+    }
+
+    /** Replace the failed host tab with the segmented view, or reveal one already open. */
+    function largeOpenFromEntry(props, node) {
+      if (getSnapshot().features?.segmentedPreview === false) return
+      const tab = largeTabOfNode(node)
+      const address = largeAddressOf(props, tab)
+      if (address === undefined) return
+      largePendingOpen.add(address)
+      try {
+        ctx.sidebarRight.openResource(address, {
+          kind: LARGE_PREVIEW_KIND,
+          ...(tab === undefined ? {} : { replaceTab: tab.tabId }),
+        })
+      } catch (error) {
+        navShowToast(largeText('failed', { message: error instanceof Error ? error.message : String(error) }))
+      } finally {
+        // The open commits synchronously; the open-tab lookup keeps canOpen
+        // true afterwards, so the pending marker can be dropped in a microtask.
+        queueMicrotask(() => { largePendingOpen.delete(address) })
+      }
+    }
+
+    /**
+     * The oversized-file entry in the host preview's empty state. The host
+     * renders this slot for `not-text` and `too-large`; only the latter gets a
+     * button, decided from the host's documented failure marker on the
+     * enclosing empty state. The marker is read, never written.
+     */
+    function LargePreviewEntry(props) {
+      const state = useWorkbenchState()
+      const holderRef = React.useRef(null)
+      const [tooLarge, setTooLarge] = React.useState(false)
+      const translate = typeof props.t === 'function' ? props.t : (key, vars) => largeText(key, vars)
+      React.useLayoutEffect(() => {
+        const holder = holderRef.current
+        const host = holder === null || holder === undefined ? null : holder.closest(LARGE_PREVIEW_FAILED_ATTR)
+        if (host === null || host === undefined) {
+          setTooLarge(false)
+          return undefined
+        }
+        const sync = () => {
+          setTooLarge(host.getAttribute('data-textpreview-failed') === 'workspace-file/too-large')
+        }
+        sync()
+        if (typeof MutationObserver !== 'function') return undefined
+        const observer = new MutationObserver(sync)
+        observer.observe(host, { attributes: true, attributeFilter: ['data-textpreview-failed'] })
+        return () => { observer.disconnect() }
+      }, [props.absolutePath])
+      const enabled = state.features?.segmentedPreview !== false
+      const path = props.absolutePath
+      if (enabled === false || tooLarge === false || typeof path !== 'string' || path === '') {
+        return h('span', { ref: holderRef, style: { display: 'none' } })
+      }
+      const label = translate('button')
+      return h('span', { ref: holderRef, style: style.segmentEntry, 'data-files-workbench-segmented-entry': '' },
+        h('button', {
+          type: 'button',
+          style: style.segmentButton,
+          title: label,
+          'aria-label': label,
+          'data-files-workbench-segmented-open': '',
+          onClick: event => {
+            event.preventDefault()
+            event.stopPropagation()
+            largeOpenFromEntry(props, event.currentTarget)
+          },
+        }, h(IconSegment, { size: 18 }), h('span', null, label)))
+    }
+
+    /** The optional "locate in the pinned tree" action, kept small so the
+     * 2,000-row reader does not subscribe to every workbench state change. */
+    function LargePreviewLocate(props) {
+      const state = useWorkbenchState()
+      if (props.path === '' || state.features?.locate === false || state.pins[props.pageKey] !== true) return null
+      return h(IconAction, {
+        title: navMenuText('locate'),
+        probe: 'data-files-workbench-segmented-locate',
+        onClick: () => { void locateFileInTree(props.path) },
+      }, h(IconLocate))
+    }
+
+    /**
+     * The segmented reader itself. It owns only the current window and a small
+     * back stack of cursor snapshots; closing or navigating away aborts the one
+     * in-flight request.
+     */
+    function LargePreviewBody(props) {
+      const info = props.useTabInfo()
+      const tab = info.tab
+      const translate = typeof props.t === 'function' ? props.t : (key, vars) => largeText(key, vars)
+      const address = typeof tab.contentId === 'string' ? tab.contentId : ''
+      const path = navAddressPathOf(address) ?? ''
+      const sessionId = navAddressSessionOf(address) ?? ''
+      const pageKey = sessionKey(sessionId)
+      const scrollRef = React.useRef(null)
+      const abortRef = React.useRef(null)
+      const cleanupRef = React.useRef(null)
+      const requestRef = React.useRef(0)
+      const chunkRef = React.useRef(LARGE_PREVIEW_MAX_BYTES)
+      const loadedRef = React.useRef(undefined)
+      const lastRequestRef = React.useRef(undefined)
+      const nextRef = React.useRef({ lineBase: 1, startsMidLine: false, version: undefined, total: undefined })
+      const historyRef = React.useRef([])
+      const signalRef = React.useRef(tab.signal)
+      signalRef.current = tab.signal
+      const jumpRef = React.useRef(null)
+      const [historyDepth, setHistoryDepth] = React.useState(0)
+      const [copyState, setCopyState] = React.useState('')
+      const [view, setView] = React.useState({
+        phase: 'loading',
+        rows: [],
+        text: '',
+        start: 0,
+        end: 0,
+        eof: false,
+        total: undefined,
+        invalid: false,
+        nul: false,
+        partial: false,
+        changed: false,
+        relative: false,
+        error: undefined,
+      })
+
+      const load = React.useCallback((offset, cursor) => {
+        if (path === '' || sessionId === '') {
+          setView(previous => ({ ...previous, phase: 'error', error: { kind: 'unavailable' } }))
+          return
+        }
+        const requestId = requestRef.current + 1
+        requestRef.current = requestId
+        lastRequestRef.current = { offset, cursor }
+        if (cleanupRef.current !== null) cleanupRef.current()
+        if (abortRef.current !== null) abortRef.current.abort()
+        const controller = new AbortController()
+        abortRef.current = controller
+        const signal = signalRef.current
+        const onAbort = () => { controller.abort() }
+        if (signal !== undefined && signal.aborted !== true) signal.addEventListener('abort', onAbort, { once: true })
+        let timedOut = false
+        const timer = setTimeout(() => {
+          timedOut = true
+          controller.abort()
+        }, LARGE_PREVIEW_TIMEOUT_MS)
+        const finish = () => {
+          clearTimeout(timer)
+          if (signal !== undefined) signal.removeEventListener('abort', onAbort)
+          if (abortRef.current === controller) abortRef.current = null
+          if (cleanupRef.current === finish) cleanupRef.current = null
+        }
+        cleanupRef.current = finish
+        setView(previous => ({ ...previous, phase: 'loading' }))
+        const attempt = length => largeReadWindow(sessionId, path, offset, length, controller.signal).catch(error => {
+          if (error !== null && typeof error === 'object'
+            && error.code === 'workspace-file/too-large'
+            && length > LARGE_PREVIEW_MIN_BYTES) {
+            const limit = error.details === undefined ? undefined : Number(error.details.limit)
+            const next = Number.isFinite(limit) && limit > LARGE_PREVIEW_MIN_BYTES
+              ? Math.min(length, Math.max(LARGE_PREVIEW_MIN_BYTES, Math.floor(limit / 2)))
+              : Math.max(LARGE_PREVIEW_MIN_BYTES, Math.floor(length / 2))
+            chunkRef.current = next
+            return attempt(next)
+          }
+          throw error
+        })
+        attempt(chunkRef.current).then(result => {
+          if (requestRef.current !== requestId) {
+            finish()
+            return
+          }
+          finish()
+          const data = result === undefined || result === null ? undefined : result.data
+          if (!(data instanceof Uint8Array)) {
+            setView(previous => ({ ...previous, phase: 'error', error: { kind: 'failed', message: 'invalid-read' } }))
+            return
+          }
+          const start = Number.isFinite(result.offset) ? result.offset : offset
+          const total = Number.isFinite(result.bytes) ? result.bytes : cursor.total
+          const version = typeof result.version === 'string' ? result.version : cursor.version
+          let active = cursor
+          let changed = cursor.changed === true
+          if (active.version !== undefined && version !== undefined && active.version !== version) {
+            if (start > 0) {
+              historyRef.current = []
+              setHistoryDepth(0)
+              load(0, { lineBase: 1, startsMidLine: false, version, total, changed: true })
+              return
+            }
+            changed = true
+          }
+          active = { ...active, version }
+          const plan = largeSegmentPlan({
+            bytes: data,
+            offset: start,
+            hostEof: result.eof === true,
+            lineBase: active.lineBase,
+            startsMidLine: active.startsMidLine,
+            maxBytes: chunkRef.current,
+            maxRows: LARGE_PREVIEW_MAX_ROWS,
+            maxChars: LARGE_PREVIEW_MAX_CHARS,
+          })
+          loadedRef.current = { offset: start, cursor: active, plan, version, total }
+          nextRef.current = {
+            lineBase: plan.nextLineBase,
+            startsMidLine: plan.nextStartsMidLine,
+            version,
+            total,
+          }
+          setView({
+            phase: 'ready',
+            rows: plan.rows,
+            text: plan.text,
+            start,
+            end: plan.endOffset,
+            eof: plan.eof,
+            total,
+            invalid: plan.invalid,
+            nul: plan.nul,
+            partial: !plan.endsWithNewline && !plan.eof,
+            changed,
+            relative: plan.lineBase === null,
+            error: undefined,
+          })
+        }, error => {
+          if (requestRef.current !== requestId) {
+            finish()
+            return
+          }
+          finish()
+          if (timedOut === false && controller.signal.aborted) return
+          const kind = timedOut
+            ? 'timeout'
+            : error !== null && typeof error === 'object' && error.code === 'files-workbench/unavailable'
+              ? 'unavailable'
+              : 'failed'
+          const message = error !== null && typeof error === 'object' && typeof error.message === 'string'
+            ? error.message
+            : String(error)
+          setView(previous => ({ ...previous, phase: 'error', error: { kind, message } }))
+        })
+      }, [path, sessionId])
+
+      React.useEffect(() => {
+        load(0, { lineBase: 1, startsMidLine: false, version: undefined, total: undefined })
+        return () => {
+          requestRef.current += 1
+          if (cleanupRef.current !== null) cleanupRef.current()
+          if (abortRef.current !== null) abortRef.current.abort()
+        }
+      }, [load])
+
+      React.useLayoutEffect(() => {
+        if (scrollRef.current !== null) scrollRef.current.scrollTop = 0
+      }, [view.start, view.phase])
+
+      const goNext = () => {
+        const current = loadedRef.current
+        if (current === undefined || view.phase === 'loading' || view.eof) return
+        historyRef.current.push({ offset: current.offset, cursor: current.cursor })
+        if (historyRef.current.length > LARGE_PREVIEW_HISTORY_MAX) historyRef.current.shift()
+        setHistoryDepth(historyRef.current.length)
+        load(current.plan.endOffset, nextRef.current)
+      }
+
+      const goPrev = () => {
+        if (view.phase === 'loading') return
+        const entry = historyRef.current.pop()
+        if (entry === undefined) {
+          setHistoryDepth(0)
+          return
+        }
+        setHistoryDepth(historyRef.current.length)
+        load(entry.offset, entry.cursor)
+      }
+
+      const reloadFromStart = () => {
+        if (view.phase === 'loading') return
+        historyRef.current = []
+        setHistoryDepth(0)
+        load(0, {
+          lineBase: 1,
+          startsMidLine: false,
+          version: nextRef.current.version,
+          total: nextRef.current.total,
+        })
+      }
+
+      const jumpTo = () => {
+        if (view.phase === 'loading') return
+        const input = jumpRef.current
+        const target = largeParseOffset(input === null ? '' : input.value, view.total)
+        if (target === undefined) {
+          navShowToast(translate('jumpInvalid', { total: totalLabel }))
+          return
+        }
+        if (input !== null) input.value = ''
+        historyRef.current = []
+        setHistoryDepth(0)
+        load(target, {
+          lineBase: null,
+          startsMidLine: true,
+          version: nextRef.current.version,
+          total: nextRef.current.total,
+        })
+      }
+
+      const retry = () => {
+        const last = lastRequestRef.current
+        if (last === undefined) {
+          load(0, { lineBase: 1, startsMidLine: false, version: undefined, total: undefined })
+          return
+        }
+        load(last.offset, last.cursor)
+      }
+
+      const copySegment = () => {
+        if (view.text === '' || view.phase === 'loading') return
+        void navWriteClipboard(view.text).then(copied => {
+          if (!copied) {
+            navShowToast(translate('copyFailed'))
+            return
+          }
+          setCopyState('copied')
+          setTimeout(() => { setCopyState('') }, 1600)
+        }).catch(() => { navShowToast(translate('copyFailed')) })
+      }
+
+      const copyPath = () => {
+        if (path === '') return
+        void navWriteClipboard(path).then(copied => {
+          navShowToast(copied ? translate('copied') : translate('copyFailed'))
+        }).catch(() => { navShowToast(translate('copyFailed')) })
+      }
+
+      const totalLabel = view.total === undefined ? '—' : largeFormatBytes(view.total)
+      const failureText = view.error === undefined
+        ? ''
+        : view.error.kind === 'timeout'
+          ? translate('timeout')
+          : view.error.kind === 'unavailable'
+            ? translate('unavailable')
+            : translate('failed', { message: view.error.message ?? '' })
+      const percent = largePercentOf(view.end, view.total)
+      const busy = view.phase === 'loading'
+      const canPrev = historyDepth > 0 && busy === false
+      const canNext = view.eof === false && busy === false && loadedRef.current !== undefined
+      const canCopy = view.text !== '' && busy === false
+      const warnings = []
+      if (view.changed) warnings.push(h('div', { key: 'changed', style: style.largeWarning }, translate('changed')))
+      if (view.invalid) warnings.push(h('div', { key: 'invalid', style: style.largeWarning }, translate('warningInvalid')))
+      if (view.nul) warnings.push(h('div', { key: 'nul', style: style.largeWarning }, translate('warningNul')))
+      const rows = React.useMemo(() => view.rows.map((row, index) => h('div', {
+        key: index,
+        style: style.largeRow,
+        'data-files-workbench-large-line': row.line === null ? '' : row.line,
+      },
+      h('span', { style: style.largeGutter, 'aria-hidden': 'true' },
+        row.continuation ? '' : row.line === null ? '·' : String(row.line)),
+      h('span', { style: style.largeText }, row.text === '' ? '\u00a0' : row.text))), [view.rows])
+      const errorNote = view.phase === 'error' && view.rows.length > 0
+        ? h('div', { style: style.largeNote },
+          h('span', null, failureText),
+          view.error.kind === 'unavailable' ? null : h('button', {
+            type: 'button',
+            style: style.largeButton,
+            onClick: retry,
+          }, translate('retry')))
+        : null
+      const loadingNote = view.phase === 'loading' && view.rows.length > 0
+        ? h('div', { style: style.largeNote }, translate('loading'))
+        : null
+      const bodyRows = view.rows.length === 0
+        ? h('div', { style: style.largeEmpty },
+          view.phase === 'error'
+            ? h(React.Fragment, null,
+              h('span', null, failureText),
+              view.error.kind === 'unavailable' ? null : h('button', {
+                type: 'button',
+                style: style.largeButton,
+                onClick: retry,
+              }, translate('retry')))
+            : h('span', null, view.phase === 'ready' && view.eof
+              ? (view.total === 0 || view.start === 0 ? translate('empty') : translate('eof'))
+              : translate('loading')))
+        : h(React.Fragment, null, errorNote, loadingNote, rows)
+
+      return h('div', {
+        style: style.largeRoot,
+        'data-files-workbench-segmented': '',
+        'aria-label': translate('button'),
+        dir: 'auto',
+      },
+      h('div', { style: style.largeHeader },
+        h('div', { style: style.largePathBlock },
+          h('div', { style: style.largePathLine },
+            h('span', { style: style.largeName, title: path }, navBasename(path) || path || address),
+            h('span', { style: style.largeDir, title: path }, navDirname(path))),
+          h('div', { style: style.largeMeta },
+            h('span', { style: style.largeBadge }, translate('tabSuffix')),
+            h('span', null, translate('segmentRange', {
+              start: largeFormatBytes(view.start),
+              end: largeFormatBytes(view.end),
+              total: totalLabel,
+            })),
+            percent === undefined ? null : h('span', null, percent + '%'),
+            view.relative ? h('span', null, translate('lineUnknown')) : null)),
+        h('div', { style: style.largeHeaderActions },
+          h(LargePreviewLocate, { path, pageKey }),
+          h(IconAction, {
+            title: navMenuText('copyPath'),
+            probe: 'data-files-workbench-segmented-copy-path',
+            onClick: copyPath,
+          }, h(IconCopy)))),
+      h('div', { style: style.largeToolbar },
+        h('button', {
+          type: 'button',
+          style: { ...style.largeButton, ...(canPrev ? {} : style.largeButtonDisabled) },
+          disabled: canPrev === false,
+          onClick: goPrev,
+          'data-files-workbench-segmented-prev': '',
+        }, h(IconArrowLeft, { size: 13 }), translate('prev')),
+        h('button', {
+          type: 'button',
+          style: { ...style.largeButton, ...(canNext ? {} : style.largeButtonDisabled) },
+          disabled: canNext === false,
+          onClick: goNext,
+          'data-files-workbench-segmented-next': '',
+        }, translate('next'), h(IconArrowRight, { size: 13 })),
+        h('button', {
+          type: 'button',
+          style: { ...style.largeButton, color: COLORS.muted, ...(busy ? style.largeButtonDisabled : {}) },
+          disabled: busy,
+          onClick: reloadFromStart,
+        }, translate('reload')),
+        h('button', {
+          type: 'button',
+          style: { ...style.largeButton, color: COLORS.muted, ...(canCopy ? {} : style.largeButtonDisabled) },
+          disabled: canCopy === false,
+          onClick: copySegment,
+        }, copyState === 'copied' ? translate('copied') : translate('copySegment')),
+        h('div', { style: style.largeJumpRow },
+          h('span', { style: style.largeJumpLabel }, translate('jumpLabel')),
+          h('input', {
+            ref: jumpRef,
+            type: 'text',
+            inputMode: 'numeric',
+            defaultValue: '',
+            placeholder: String(view.start),
+            'aria-label': translate('jumpLabel'),
+            style: style.largeInput,
+            onKeyDown: event => {
+              if (event.key === 'Enter') {
+                event.preventDefault()
+                jumpTo()
+              }
+            },
+          }),
+          h('button', {
+            type: 'button',
+            style: { ...style.largeButton, ...(busy ? style.largeButtonDisabled : {}) },
+            disabled: busy,
+            onClick: jumpTo,
+          }, translate('jumpGo')))),
+      warnings,
+      busy ? h('div', { style: style.largeLoadingBar, 'data-files-workbench-large-loading': '' }) : null,
+      h('div', {
+        ref: scrollRef,
+        style: style.largeScroll,
+        tabIndex: 0,
+        'aria-busy': busy,
+      }, bodyRows),
+      h('div', { style: style.largeFooter },
+        h('span', null, translate('readOnly', { size: largeFormatBytes(LARGE_PREVIEW_MAX_BYTES) })),
+        view.partial ? h('span', null, translate('partial')) : null,
+        view.eof ? h('span', null, translate('eof')) : null))
+    }
+
         /* ------------------------------------------------------------ registration */
 
         // The DSH locale service owns the active interface language. Locales the
@@ -5656,6 +7178,11 @@ window.__ModuleLoader__.load({
             disposers.push(ctx.locale.register(NS, DICTS))
           } catch (_error) {
             // A second plugin instance owns the namespace; leave it in charge.
+          }
+          try {
+            disposers.push(ctx.locale.register(LARGE_PREVIEW_NS, LARGE_PREVIEW_STRINGS))
+          } catch (_error) {
+            // A second plugin instance owns the segmented-view namespace.
           }
           return () => {
             for (const dispose of disposers.reverse()) {
@@ -5920,6 +7447,31 @@ window.__ModuleLoader__.load({
           { name: 'shell.overlay', id: 'dsh-files-workbench/support', order: 40, locale: NS },
           SupportOverlay,
         )), 'files-workbench: support overlay')
+
+        // The segmented fallback for oversized single-line files. The type is
+        // registered for file addresses but `canOpen` claims only an address
+        // the entry just asked for (or one whose fallback tab is already open),
+        // so ordinary files keep going to the host's own preview. The entry
+        // lives in the host document preview's "cannot render" empty state and
+        // opens the fallback in place of the failed tab.
+        ctx.effect(() => ctx.sidebarRightTabs.register({
+          id: LARGE_PREVIEW_ID,
+          kind: LARGE_PREVIEW_KIND,
+          patterns: LARGE_PREVIEW_PATTERNS,
+          canOpen: largePreviewCanOpen,
+          title: largePreviewTitle,
+          keepMounted: true,
+        }), 'files-workbench: segmented preview type')
+
+        ctx.effect(() => ctx.slots.inject('sidebar.right.pane.tab', () => ctx.slots.register(
+          { name: 'sidebar.right.pane.tab', key: LARGE_PREVIEW_ID, locale: LARGE_PREVIEW_NS },
+          LargePreviewBody,
+        )), 'files-workbench: segmented preview body')
+
+        ctx.effect(() => ctx.slots.inject('sidebar.right.tab.document.unpreviewable', () => ctx.slots.register(
+          { name: 'sidebar.right.tab.document.unpreviewable', id: LARGE_PREVIEW_ENTRY_ID, order: 20, locale: LARGE_PREVIEW_NS },
+          LargePreviewEntry,
+        )), 'files-workbench: segmented preview entry')
 
       },
     }

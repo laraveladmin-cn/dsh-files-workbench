@@ -1,7 +1,7 @@
     /* ----------------------------------------------------------------- apply */
 
     return {
-      inject: ['slots', 'locale', 'sidebarRight', 'contextMenus', 'sessions', 'workspaces', 'uiWorkspace'],
+      inject: ['slots', 'locale', 'sidebarRight', 'sidebarRightTabs', 'contextMenus', 'sessions', 'workspaces', 'uiWorkspace', 'remote', 'remote.workspaceFiles'],
       apply(ctx) {
         const t = ctx.locale.bind(NS)
         const rtlOf = () => {

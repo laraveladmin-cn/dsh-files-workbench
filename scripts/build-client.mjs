@@ -35,6 +35,7 @@ export const ORDER = [
   '01-factory-open.js',
   '10-i18n.js',
   '12-nav-strings.js',
+  '13-large-strings.js',
   '20-meta.js',
   '25-store.js',
   '40-icons.js',
@@ -53,6 +54,8 @@ export const ORDER = [
   '72-preview-actions.js',
   '73-selection-actions.js',
   '74-support.js',
+  '75-large-model.js',
+  '75-large-preview.js',
   '76-registration.js',
   '99-close.js',
 ]

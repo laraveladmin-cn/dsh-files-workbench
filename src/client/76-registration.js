@@ -23,6 +23,11 @@
           } catch (_error) {
             // A second plugin instance owns the namespace; leave it in charge.
           }
+          try {
+            disposers.push(ctx.locale.register(LARGE_PREVIEW_NS, LARGE_PREVIEW_STRINGS))
+          } catch (_error) {
+            // A second plugin instance owns the segmented-view namespace.
+          }
           return () => {
             for (const dispose of disposers.reverse()) {
               try { dispose() } catch (_error) { /* already disposed */ }
@@ -286,3 +291,28 @@
           { name: 'shell.overlay', id: 'dsh-files-workbench/support', order: 40, locale: NS },
           SupportOverlay,
         )), 'files-workbench: support overlay')
+
+        // The segmented fallback for oversized single-line files. The type is
+        // registered for file addresses but `canOpen` claims only an address
+        // the entry just asked for (or one whose fallback tab is already open),
+        // so ordinary files keep going to the host's own preview. The entry
+        // lives in the host document preview's "cannot render" empty state and
+        // opens the fallback in place of the failed tab.
+        ctx.effect(() => ctx.sidebarRightTabs.register({
+          id: LARGE_PREVIEW_ID,
+          kind: LARGE_PREVIEW_KIND,
+          patterns: LARGE_PREVIEW_PATTERNS,
+          canOpen: largePreviewCanOpen,
+          title: largePreviewTitle,
+          keepMounted: true,
+        }), 'files-workbench: segmented preview type')
+
+        ctx.effect(() => ctx.slots.inject('sidebar.right.pane.tab', () => ctx.slots.register(
+          { name: 'sidebar.right.pane.tab', key: LARGE_PREVIEW_ID, locale: LARGE_PREVIEW_NS },
+          LargePreviewBody,
+        )), 'files-workbench: segmented preview body')
+
+        ctx.effect(() => ctx.slots.inject('sidebar.right.tab.document.unpreviewable', () => ctx.slots.register(
+          { name: 'sidebar.right.tab.document.unpreviewable', id: LARGE_PREVIEW_ENTRY_ID, order: 20, locale: LARGE_PREVIEW_NS },
+          LargePreviewEntry,
+        )), 'files-workbench: segmented preview entry')

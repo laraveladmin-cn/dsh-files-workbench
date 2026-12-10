@@ -48,6 +48,13 @@ test('menu feature labels cover every locale', () => {
   }
 })
 
+test('the add-to-conversation switch reads as a paste action', () => {
+  assert.equal(menu.zh.addToChat, '粘贴到对话')
+  assert.match(menu.zh.chatFailed, /^粘贴到对话失败/)
+  assert.equal(menu.en.addToChat, 'Paste into conversation')
+  assert.match(menu.en.chatFailed, /^Could not paste into the conversation/)
+})
+
 test('placeholders match the Chinese baseline', () => {
   for (const field of FIELDS) {
     const baseline = placeholders(table.zh[field])

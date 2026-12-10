@@ -14,10 +14,15 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 const client = readFileSync(join(ROOT, 'client.js'), 'utf8')
 const pkg = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8'))
 
-test('the plugin adds its actions to the official files page instead of drawing one', () => {
-  // No tab type or tab body of its own any more.
-  assert.ok(!/sidebarRightTabs\.register/.test(client), 'the plugin still registers a tab type')
-  assert.ok(!/name: 'sidebar\.right\.pane\.tab'/.test(client), 'the plugin still registers a tab body')
+test('the plugin decorates the official files page and adds one narrow fallback viewer', () => {
+  // The only tab type is the oversized-file fallback: it recognizes file
+  // addresses but canOpen claims them only when the entry asked for one (or
+  // its tab is already open), so ordinary files stay with the host's preview.
+  const registrations = client.match(/sidebarRightTabs\.register\(/g) ?? []
+  assert.equal(registrations.length, 1, 'exactly one fallback tab type')
+  assert.ok(client.includes("const LARGE_PREVIEW_KIND = 'files-workbench-large-preview'"), 'fallback kind is missing')
+  assert.ok(client.includes('canOpen: largePreviewCanOpen'), 'fallback must gate claims')
+  assert.ok(client.includes("name: 'sidebar.right.pane.tab', key: LARGE_PREVIEW_ID"), 'fallback body is missing')
   assert.ok(!/const TREE_ID\s*=/.test(client), 'the retired tree tab id is still declared')
   assert.ok(!client.includes('FilesTreeBody'), 'the custom tree page is still present')
   assert.ok(!client.includes('FilePreviewBody'), 'a custom preview body is still present')
@@ -39,8 +44,27 @@ test('the plugin adds its actions to the official files page instead of drawing 
   // No leftover debug hook may ship.
   assert.ok(!client.includes('window.__fw'), 'the temporary debug hook is still present')
   // The native page keeps its own tree, preview, path, refresh and search.
-  assert.ok(!client.includes('remote.workspaceFiles'), 'client still reads files itself')
+  // The fallback reads only bounded byte windows through the host remote; it
+  // never buffers the complete file or uses the line pager.
+  assert.ok(client.includes('readBytes(sessionId, path, { range: { offset, length } }'), 'bounded byte-window read is missing')
+  assert.ok(!client.includes('remote.workspaceFiles.read('), 'fallback must not use the line pager')
   assert.ok(!client.includes('sidebar.files.navigator'), 'plugin still draws the tree itself')
+})
+
+test('the segmented entry matches the host empty-state action and uses theme tokens', () => {
+  // The entry sits in the host preview's "cannot render" empty state, under
+  // its 36px / 12px-corner "open" split button. Keep the same box, border and
+  // label size, and keep the viewer's colors and code font on host tokens.
+  assert.match(client, /height: 36, padding: '0 14px'/)
+  assert.match(client, /borderRadius: 'var\(--dsw-radius-md, 12px\)'/)
+  assert.match(client, /fontSize: 14, fontWeight: 400/)
+  assert.ok(client.includes('var(--dsw-alias-state-warn-tertiary'))
+  assert.ok(client.includes('var(--dsw-alias-state-warn-label'))
+  assert.ok(client.includes('var(--ds-font-family-code'))
+  // The host's unpreviewable slot wrapper uses inline display: contents, so
+  // the entry adds a scoped row rule that only applies while it is visible.
+  assert.ok(client.includes('data-slot="sidebar.right.tab.document.unpreviewable"'))
+  assert.match(client, /display: flex !important; flex-direction: row/)
 })
 
 test('the pin lights itself and moves the native preview into the split pane', () => {
@@ -287,8 +311,9 @@ test('code navigation uses the Host bridge and never takes over the preview', ()
   assert.ok(client.includes('data-files-workbench-toggle-copy-path'))
   assert.ok(client.includes('data-files-workbench-toggle-locate'))
   assert.ok(client.includes('data-files-workbench-toggle-navigation'))
-  assert.ok(client.includes("const FEATURE_NAMES = ['copyPath', 'locate', 'navigation', 'selectionMenu', 'addToChat', 'symlinks']"))
-  assert.match(client, /DEFAULT_FEATURES = \{ copyPath: true, locate: true, navigation: true, selectionMenu: true, addToChat: true, symlinks: true \}/)
+  assert.ok(client.includes("const FEATURE_NAMES = ['copyPath', 'locate', 'navigation', 'selectionMenu', 'addToChat', 'symlinks', 'segmentedPreview']"))
+  assert.match(client, /DEFAULT_FEATURES = \{ copyPath: true, locate: true, navigation: true, selectionMenu: true, addToChat: true, symlinks: true, segmentedPreview: true \}/)
+  assert.ok(client.includes('data-files-workbench-toggle-segmented'), 'segmented-preview toggle is missing')
   assert.ok(client.includes('function installNavigationFeature()'))
   assert.match(client, /state\.features\.copyPath === false/)
   assert.match(client, /state\.features\.locate === false/)
@@ -302,6 +327,14 @@ test('code navigation uses the Host bridge and never takes over the preview', ()
   assert.ok(client.includes('data-files-workbench-toggle-add-to-chat'))
   assert.ok(client.includes('data-files-workbench-toggle-selection-menu'))
   assert.match(client, /const want = getSnapshot\(\)\.features\?\.selectionMenu !== false/)
+  // Oversized single-line fallback: the entry is offered only inside the host's
+  // `too-large` empty state, opens the same file address with an explicit kind,
+  // and reads bounded windows instead of the full file.
+  assert.ok(client.includes("ctx.slots.inject('sidebar.right.tab.document.unpreviewable'"), 'fallback entry slot is missing')
+  assert.ok(client.includes("host.getAttribute('data-textpreview-failed') === 'workspace-file/too-large'"), 'fallback must key off the host failure marker')
+  assert.ok(client.includes('data-files-workbench-segmented-open'), 'fallback entry markup is missing')
+  assert.ok(client.includes('kind: LARGE_PREVIEW_KIND'), 'fallback open does not name its kind')
+  assert.ok(client.includes('largePendingOpen.add(address)'), 'fallback open does not gate canOpen')
   assert.ok(client.includes("'dsh-files-workbench/selection'"))
   assert.ok(client.includes("'previewSelection'"))
   assert.ok(client.includes('installSelectionActions'))

@@ -217,10 +217,10 @@
             const rect = buttonRef.current?.getBoundingClientRect?.()
             if (rect === undefined || rect === null) return
             /* One row per entry, a hairline per divider, and the panel padding:
-             * pinned 11 rows (pin, two modes, hidden entries, six switches,
-             * support) or unpinned 9 (no mode rows). The estimate only shifts
+             * pinned 12 rows (pin, two modes, hidden entries, seven switches,
+             * support) or unpinned 10 (no mode rows). The estimate only shifts
              * the menu up when it would otherwise leave the window. */
-            const estimated = pinned ? 11 * 30 + 2 * 9 + 12 : 9 * 30 + 2 * 9 + 12
+            const estimated = pinned ? 12 * 30 + 2 * 9 + 12 : 10 * 30 + 2 * 9 + 12
             const left = Math.max(8, Math.min(rect.right - MENU_WIDTH, window.innerWidth - MENU_WIDTH - 8))
             const below = rect.bottom + 6
             const top = below + estimated > window.innerHeight - 8
@@ -390,6 +390,13 @@
               checked: state.features.symlinks !== false,
               probe: 'data-files-workbench-toggle-symlinks',
               onClick: () => choose(() => setFeature('symlinks', state.features.symlinks === false)),
+            }),
+            h(MenuItem, {
+              label: largeText('menuToggle'),
+              icon: h(IconSegment),
+              checked: state.features.segmentedPreview !== false,
+              probe: 'data-files-workbench-toggle-segmented',
+              onClick: () => choose(() => setFeature('segmentedPreview', state.features.segmentedPreview === false)),
             }),
             h('div', { style: style.menuDivider, role: 'separator' }),
             h(MenuItem, {

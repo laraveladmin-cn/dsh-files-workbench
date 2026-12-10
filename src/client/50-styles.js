@@ -36,6 +36,7 @@
        * coordinates so the header's flex row cannot clip it. */
       menu: {
         position: 'fixed', zIndex: 1200, minWidth: 224, maxWidth: 280,
+        maxHeight: 'calc(100vh - 16px)', overflowY: 'auto',
         padding: 4, borderRadius: 10, background: COLORS.elevated,
         border: '1px solid ' + COLORS.border,
         boxShadow: '0 10px 30px rgba(0,0,0,0.18), 0 2px 6px rgba(0,0,0,0.10)',
@@ -217,6 +218,115 @@
         padding: '6px 14px', border: '1px solid ' + COLORS.border, borderRadius: 8,
         background: 'transparent', color: COLORS.muted, fontSize: 12, cursor: 'pointer',
       },
+      /* The oversized-file entry sits in the host document preview's empty
+       * state, under its own "show file location" control. */
+      segmentEntry: {
+        display: 'inline-flex', flexDirection: 'column', alignItems: 'center',
+        gap: 6,
+      },
+      /* Matches the host's 36px split button in the same empty state: same
+       * height, border token, 12px corner and 14px label as its "open" main
+       * segment, so the two controls read as one action group. */
+      segmentButton: {
+        display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 6,
+        boxSizing: 'border-box', height: 36, padding: '0 14px',
+        border: '1px solid ' + COLORS.border,
+        borderRadius: 'var(--dsw-radius-md, 12px)', background: 'transparent',
+        color: COLORS.text, fontFamily: 'inherit', fontSize: 14, fontWeight: 400,
+        lineHeight: '16px', cursor: 'pointer', whiteSpace: 'nowrap',
+      },
+      /* The fallback viewer: the whole tab body, header → segment bar → text. */
+      largeRoot: {
+        display: 'flex', flexDirection: 'column', height: '100%', minHeight: 0,
+        color: COLORS.text, fontFamily: 'var(--dsw-font-family)', fontSize: 13,
+        background: 'transparent',
+      },
+      largeHeader: {
+        display: 'flex', alignItems: 'flex-start', gap: 8,
+        padding: '10px 12px 4px', minWidth: 0, flex: '0 0 auto',
+      },
+      largePathBlock: { flex: '1 1 auto', minWidth: 0, display: 'flex', flexDirection: 'column', gap: 1 },
+      largePathLine: { display: 'flex', alignItems: 'baseline', gap: 8, minWidth: 0 },
+      largeName: {
+        flex: '0 1 auto', minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis',
+        whiteSpace: 'nowrap', fontWeight: 500, fontSize: 13,
+      },
+      largeDir: {
+        flex: '1 1 auto', minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis',
+        whiteSpace: 'nowrap', color: COLORS.faint, fontSize: 11.5,
+        direction: 'ltr', textAlign: 'start',
+      },
+      largeHeaderActions: { display: 'inline-flex', alignItems: 'center', gap: 2, flex: '0 0 auto' },
+      largeMeta: {
+        display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: 8,
+        padding: '0 12px 6px', color: COLORS.muted, fontSize: 11.5, lineHeight: '16px',
+      },
+      largeBadge: {
+        display: 'inline-flex', alignItems: 'center', height: 18, padding: '0 7px',
+        borderRadius: 9, background: 'var(--dsw-alias-state-business-tertiary, rgba(77,107,254,0.12))',
+        color: 'var(--dsw-alias-state-business-primary, ' + COLORS.accent + ')',
+        fontSize: 11, fontWeight: 600, whiteSpace: 'nowrap',
+      },
+      largeToolbar: {
+        display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: 6,
+        padding: '6px 12px 8px', borderTop: '1px solid ' + COLORS.border,
+        borderBottom: '1px solid ' + COLORS.border, flex: '0 0 auto',
+      },
+      largeButton: {
+        display: 'inline-flex', alignItems: 'center', gap: 4, height: 28,
+        padding: '0 10px', border: '1px solid ' + COLORS.border,
+        borderRadius: 'var(--dsw-radius-sm, 8px)', background: 'transparent',
+        color: COLORS.text, fontFamily: 'inherit', fontSize: 12,
+        cursor: 'pointer', whiteSpace: 'nowrap',
+      },
+      largeButtonDisabled: { opacity: 0.4, cursor: 'default' },
+      largeJumpRow: { display: 'inline-flex', alignItems: 'center', gap: 4, marginInlineStart: 'auto' },
+      largeJumpLabel: { color: COLORS.muted, fontSize: 11.5, whiteSpace: 'nowrap' },
+      largeInput: {
+        width: 108, height: 28, padding: '0 8px', border: '1px solid ' + COLORS.border,
+        borderRadius: 'var(--dsw-radius-sm, 8px)', background: 'transparent',
+        color: COLORS.text, fontFamily: 'inherit', fontSize: 12, direction: 'ltr',
+      },
+      largeScroll: {
+        flex: '1 1 auto', minHeight: 0, overflow: 'auto', position: 'relative',
+        padding: '6px 0 10px', overscrollBehavior: 'contain',
+      },
+      largeRow: { display: 'flex', alignItems: 'flex-start', gap: 8, padding: '0 12px', minWidth: 0 },
+      largeGutter: {
+        flex: '0 0 auto', width: 64, paddingTop: 1, textAlign: 'end',
+        color: COLORS.faint, fontSize: 11, lineHeight: '18px',
+        fontFamily: 'var(--ds-font-family-code, ui-monospace, SFMono-Regular, Menlo, monospace)',
+        userSelect: 'none', whiteSpace: 'nowrap', direction: 'ltr',
+      },
+      largeText: {
+        flex: '1 1 auto', minWidth: 0, whiteSpace: 'pre-wrap',
+        overflowWrap: 'anywhere', wordBreak: 'break-word',
+        fontFamily: 'var(--ds-font-family-code, ui-monospace, SFMono-Regular, Menlo, monospace)',
+        fontSize: 12.5, lineHeight: '18px', tabSize: 4, color: COLORS.text,
+        direction: 'ltr', unicodeBidi: 'plaintext',
+      },
+      largeNote: { padding: '8px 12px', color: COLORS.muted, fontSize: 11.5, lineHeight: '16px' },
+      largeWarning: {
+        margin: '0 12px 6px', padding: '6px 8px',
+        borderRadius: 'var(--dsw-radius-sm, 8px)',
+        background: 'var(--dsw-alias-state-warn-tertiary, rgba(245,158,11,0.12))',
+        color: 'var(--dsw-alias-state-warn-label, #b45309)',
+        fontSize: 11.5, lineHeight: '16px',
+      },
+      largeEmpty: {
+        display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center',
+        gap: 10, height: '100%', padding: 24, color: COLORS.muted, textAlign: 'center',
+      },
+      largeCenter: {
+        display: 'flex', alignItems: 'center', justifyContent: 'center',
+        height: '100%', color: COLORS.muted, fontSize: 12,
+      },
+      largeLoadingBar: { height: 2, background: COLORS.accent, opacity: 0.35, flex: '0 0 auto' },
+      largeFooter: {
+        display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: '2px 10px',
+        padding: '6px 12px', borderTop: '1px solid ' + COLORS.border,
+        color: COLORS.faint, fontSize: 11, lineHeight: '15px', flex: '0 0 auto',
+      },
     }
 
     /* The host draws its own controls from module CSS we cannot import, so the
@@ -233,6 +343,18 @@
             '[data-files-workbench-nav] button:focus-visible { outline: 2px solid var(--dsw-alias-state-business-primary, #4d6bfe); outline-offset: -2px; }',
             '[data-files-page] li[data-files-workbench-located] > div { background: var(--dsw-alias-interactive-bg-active, rgba(77,107,254,0.12)); border-radius: var(--dsw-radius-md, 6px); }',
             '[data-files-page] li[data-files-workbench-located] button { color: var(--dsw-alias-label-primary, #1f2328); }',
+            '[data-files-workbench-segmented] button:not(:disabled):hover { background: var(--dsw-alias-interactive-bg-hover, rgba(127,127,127,0.12)); }',
+            '[data-files-workbench-segmented] button:focus-visible { outline: 2px solid var(--dsw-alias-state-business-primary, #4d6bfe); outline-offset: -2px; }',
+            '[data-files-workbench-segmented] input:focus-visible { outline: 2px solid var(--dsw-alias-state-business-primary, #4d6bfe); outline-offset: -2px; }',
+            '[data-files-workbench-segmented-open]:hover { background: var(--dsw-alias-interactive-bg-hover, rgba(127,127,127,0.12)); }',
+            '[data-files-workbench-segmented-open]:focus-visible { outline: 2px solid var(--dsw-alias-state-business-primary, #4d6bfe); outline-offset: -2px; }',
+            /* The host's unpreviewable slot wrapper is inline `display: contents`,
+             * so its contributions stack in the empty state's column. When our
+             * entry is present, turn the wrapper into a centered action row so
+             * "open" and "segmented preview" sit side by side; without our
+             * attribute (feature off, not-text, or a changed host slot) the
+             * inline contents layout remains and the host decides. */
+            '[data-textpreview-failed="workspace-file/too-large"] > [data-slot="sidebar.right.tab.document.unpreviewable"]:has(> [data-files-workbench-segmented-entry]) { display: flex !important; flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; }',
           ].join('\n')
 
     function installActionStyles() {

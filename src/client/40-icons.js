@@ -103,6 +103,15 @@
       }, h('path', { d: 'M6.6 9.4 5.2 10.8a2.2 2.2 0 0 1-3.1-3.1l1.4-1.4M9.4 6.6l1.4-1.4a2.2 2.2 0 1 1 3.1 3.1l-1.4 1.4M5.6 10.4l4.8-4.8' }))
     }
 
+    /* A page with stacked rows for the segmented preview switch and entry. */
+    function IconSegment({ size = 16 }) {
+      return h('svg', {
+        width: size, height: size, viewBox: '0 0 16 16', fill: 'none', stroke: 'currentColor',
+        strokeWidth: 1.4, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': 'true',
+      }, h('rect', { x: 2.4, y: 2, width: 11.2, height: 12, rx: 1.6 }),
+      h('path', { d: 'M5 5.2h6M5 8h4.2M5 10.8h6' }))
+    }
+
     /* A code glyph for the menu's click-to-jump toggle: angle brackets. */
     function IconCode({ size = 16 }) {
       return h('svg', {

@@ -4,7 +4,7 @@
   "fallback": null,
   "meta": {
     "title": "Workspace Files Workbench",
-    "description": "DSH right sidebar “Workspace Files”: the native page's header gains a single icon whose menu pins/unpins the tree, switches between “new tab per file” and “in-place preview”, and opens about & support. Opening the tree pins it automatically and splits the sidebar into two columns; clicking a file hands it to DSH's native preview. By default every file opens in its own preview tab like an editor (clicking an open file just focuses it), with a one-click switch back to single-tab in-place replacement. Ships 19 interface languages. QQ group: 391528810.",
+    "description": "DSH right sidebar “Workspace Files”: the native page's header gains a single icon whose menu pins/unpins the tree, switches between “new tab per file” and “in-place preview”, and opens about & support. Opening the tree pins it automatically and splits the sidebar into two columns; clicking a file hands it to DSH's native preview; a text file whose single line exceeds 2 MB gets a Segmented preview button under the host too-large state, reading bounded 256 KiB windows;  By default every file opens in its own preview tab like an editor (clicking an open file just focuses it), with a one-click switch back to single-tab in-place replacement. Ships 19 interface languages. QQ group: 391528810.",
     "detail": "docs/DETAIL.en.md"
   },
   "strings": {

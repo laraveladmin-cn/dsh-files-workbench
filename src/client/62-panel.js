@@ -152,11 +152,18 @@
           const known = getSnapshot().previews[key] ?? {}
           const alive = openTabIds(sidebar)
           const opened = Array.isArray(known.opened) ? known.opened : []
-          return sidebar.openTabs.getSnapshot().find(tab => tab.sessionId === key
+          const segmentedEnabled = getSnapshot().features?.segmentedPreview !== false
+          const matches = sidebar.openTabs.getSnapshot().filter(tab => tab.sessionId === key
             && tab.contentId === address
             && tab.tabId !== sourceTabId
             && opened.includes(tab.tabId)
-            && alive.has(tab.tabId))
+            && alive.has(tab.tabId)
+            /* With the switch off, the fallback tab must not shadow the host
+             * preview a normal click should now open again. */
+            && (segmentedEnabled || tab.kind !== LARGE_PREVIEW_KIND))
+          /* When both the host's error tab and the fallback are open, the
+           * fallback is the view the reader asked for. */
+          return matches.find(tab => tab.kind === LARGE_PREVIEW_KIND) ?? matches[0]
         }
 
         function rememberOpenedTab(key, entry, alive, tabId) {
