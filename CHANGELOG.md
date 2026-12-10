@@ -1,5 +1,14 @@
 # 变更记录 · Changelog
 
+## 0.13.1 — 2026-12-10
+
+### 修复：固定树后，对话里的网页链接会盖住左侧文件树
+
+- **问题**：DSH 把聊天里的 HTTP(S) 链接当作浏览器标签打开（设置里链接打开方式为「侧栏」时调用 `ctx.sidebarRight.openTab('browser', { params: { url } })`），宿主默认把它放在**当前活动栏**；固定文件树后活动栏通常就是树所在栏，于是网页标签盖住左侧树，看起来像"在菜单树的分栏里打开"。插件此前只接管了工作区文件链接（`dsh-resource://file/…`），没有接管浏览器标签。
+- **修复**：`src/client/62-panel.js` 新增 `plainTabOpen(options)`（无 `paneId`/`replaceTab`/`preferNewPane` 才算宿主默认放置）；`src/client/76-registration.js` 新增 `files-workbench: host browser links` 效果——固定态下，把满足默认放置且带 `url` 参数的 `openTab('browser', { params })` 在宿主落笔前重定向到记忆中的预览栏（复用 `ensurePreviewPane` 的 adopt/重新分栏；新分栏带出的空白种子页让位，已打开的预览标签保留）。未固定、显式指定栏位/替换、其它页面类型一律走宿主原逻辑；任何异常静默回退；链接打开方式为「新标签页（系统浏览器）」时不产生浏览器标签，行为不变。
+- **验证**：隔离宿主（`DSH_HOME=/tmp/dsh-home-test`，启用 desktop 专属 browser 标签的 e2e profile）+ headless Chrome CDP：固定两栏后把树栏设为活动栏，调用与聊天完全相同的 `ctx.sidebarRight.openTab('browser', { params: { url } })` → 网页标签出现在**右侧预览栏**（`example.com`），左侧 `[data-files-page]` 文件树仍在、未被盖住；再调用一次在预览栏追加第二个标签（`example.org`）；拦截包装标记 `__filesWorkbenchHostRoute` 存在、`openTab` 为自有包装方法；全程 0 console error / exception。
+- **文档**：需求文档 v0.26（FR-13″、AC-47），实现记录 v1.44（§42、M27），AGENTS、README / 详情页 / `docs/README.md` 同步。
+
 ## 0.13.0 — 2026-12-10
 
 ### 新增：单行超过 2 MB 的「分段预览」

@@ -2074,7 +2074,7 @@ window.__ModuleLoader__.load({
     /** The plugin's own preview tab type up to 0.3.x, retired in 0.4.0. */
     const LEGACY_PREVIEW_KIND = 'files-workbench-preview'
     const STORAGE_KEY = 'dsh-files-workbench.state.v1'
-    const PLUGIN_VERSION = '0.13.0'
+    const PLUGIN_VERSION = '0.13.1'
     /** The npm package name, also the id the Plugins panel knows the bundle by. */
     const PACKAGE_NAME = 'dsh-files-workbench'
     const CURRENT_KEY = 'current'
@@ -2984,6 +2984,20 @@ window.__ModuleLoader__.load({
             && options.replaceTab === undefined
             && options.preferNewPane !== true
             && options.destination === undefined
+        }
+
+        /**
+         * Whether a page open leaves the pane choice to the host: no pane, no
+         * tab replacement, no preferred split. The chat renders assistant HTTP(S)
+         * links through exactly that call (`openTab('browser', { params: { url } })`),
+         * so this is the shape the plugin can claim before the host draws the
+         * browser tab in the tree's own pane.
+         */
+        function plainTabOpen(options) {
+          if (options === undefined) return false
+          return options.paneId === undefined
+            && options.replaceTab === undefined
+            && options.preferNewPane !== true
         }
 
         /** Forward navigation params (e.g. a line number) to the host preview. */
@@ -7388,6 +7402,59 @@ window.__ModuleLoader__.load({
             else delete sidebar.openResource
           }
         }, 'files-workbench: host file opens')
+
+        // Chat HTTP(S) links open a Browser page at the host's default
+        // placement: the active docked pane, which is the tree's own pane while
+        // the session is pinned. That browser tab would cover the fixed tree
+        // instead of sitting beside it in the preview column, so claim those
+        // plain browser opens before the host places them (the same rule the
+        // file opens above use) and land them in the remembered preview pane.
+        ctx.effect(() => {
+          const sidebar = ctx.sidebarRight
+          if (sidebar === undefined || typeof sidebar.openTab !== 'function') return undefined
+          const original = sidebar.openTab
+          const hadOwn = Object.prototype.hasOwnProperty.call(sidebar, 'openTab')
+          const wrapped = function openTab(kind, options) {
+            try {
+              if (kind === 'browser'
+                && plainTabOpen(options)
+                && options !== undefined
+                && options.params !== undefined
+                && typeof options.params.url === 'string') {
+                const key = sessionKey(sidebar.mounted.getSnapshot())
+                if (key !== undefined && getSnapshot().pins[key] === true && treePaneNode() !== undefined) {
+                  const paneId = ensurePreviewPane(key)
+                  if (paneId !== undefined) {
+                    const known = getSnapshot().previews[key] ?? {}
+                    const alive = openTabIds(sidebar)
+                    /* Only the empty seed page a split left behind gives way;
+                     * an already open preview tab stays, whatever the preview
+                     * mode says. */
+                    const replaceTab = known.seedTabId !== undefined
+                      && known.seedTabId === known.tabId
+                      && alive.has(known.seedTabId)
+                      ? known.seedTabId
+                      : undefined
+                    original.call(sidebar, kind, replaceTab === undefined
+                      ? { ...options, paneId }
+                      : { ...options, paneId, replaceTab })
+                    return undefined
+                  }
+                }
+              }
+            } catch (_error) {
+              /* A surface that is not ready: leave the open to the host. */
+            }
+            return original.call(sidebar, kind, options)
+          }
+          wrapped.__filesWorkbenchHostRoute = true
+          sidebar.openTab = wrapped
+          return () => {
+            if (sidebar.openTab !== wrapped) return
+            if (hadOwn) sidebar.openTab = original
+            else delete sidebar.openTab
+          }
+        }, 'files-workbench: host browser links')
 
         // Code navigation: the preview stays the host's, but a modifier click
         // asks the Host half where the symbol under the pointer is defined. The

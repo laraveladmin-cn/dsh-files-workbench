@@ -267,6 +267,25 @@ test('plain host file opens go straight into the pinned preview pane', () => {
   assert.match(client, /revealIfOpened: true, params: options\.params/)
 })
 
+test('plain chat browser links land beside the pinned tree, not in its pane', () => {
+  // Chat HTTP(S) links call openTab('browser', { params: { url } }); the host
+  // places that page in the active pane, which is the tree's own pane while the
+  // session is pinned. Claim the plain browser open so it lands beside the tree
+  // in the remembered preview pane instead of covering the fixed tree.
+  assert.match(client, /function plainTabOpen\(options\)/)
+  assert.match(client, /kind === 'browser'/)
+  assert.match(client, /typeof options\.params\.url === 'string'/)
+  assert.match(client, /const wrapped = function openTab\(kind, options\)/)
+  assert.match(client, /'files-workbench: host browser links'/)
+  assert.match(client, /const key = sessionKey\(sidebar\.mounted\.getSnapshot\(\)\)/)
+  assert.match(client, /const hadOwn = Object\.prototype\.hasOwnProperty\.call\(sidebar, 'openTab'\)/)
+  assert.match(client, /else delete sidebar\.openTab/)
+  // Navigation params travel with the claimed open, and only an empty seed page
+  // gives way; an already open preview tab stays.
+  assert.match(client, /original\.call\(sidebar, kind, replaceTab === undefined/)
+  assert.match(client, /known\.seedTabId === known\.tabId/)
+})
+
 test('code navigation uses the Host bridge and never takes over the preview', () => {
   // The browser half reaches the LSP seam only through the plugin's Host routes.
   assert.ok(client.includes("const NAV_ROUTE = '/files-workbench/lsp'"), 'query route is missing')

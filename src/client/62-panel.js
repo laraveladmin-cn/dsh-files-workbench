@@ -186,6 +186,20 @@
             && options.destination === undefined
         }
 
+        /**
+         * Whether a page open leaves the pane choice to the host: no pane, no
+         * tab replacement, no preferred split. The chat renders assistant HTTP(S)
+         * links through exactly that call (`openTab('browser', { params: { url } })`),
+         * so this is the shape the plugin can claim before the host draws the
+         * browser tab in the tree's own pane.
+         */
+        function plainTabOpen(options) {
+          if (options === undefined) return false
+          return options.paneId === undefined
+            && options.replaceTab === undefined
+            && options.preferNewPane !== true
+        }
+
         /** Forward navigation params (e.g. a line number) to the host preview. */
         function paramsOf(options) {
           return options !== undefined && options.params !== undefined ? { params: options.params } : {}
