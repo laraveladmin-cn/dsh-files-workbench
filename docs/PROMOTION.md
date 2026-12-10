@@ -26,6 +26,7 @@
 ## 3. GitHub Discussions（Show and tell）
 
 - **已完成（2026-12-08）**：https://github.com/laraveladmin-cn/dsh-files-workbench/discussions/1
+- **0.13.0 更新（2026-12-10，跟帖）**：https://github.com/laraveladmin-cn/dsh-files-workbench/discussions/1#discussioncomment-20279225
 - 标题：`[Plugin] Workspace Files Workbench — pinned file tree + native preview tabs for DSH`
 
 正文（可直接用）：
@@ -47,6 +48,7 @@ Screenshots and details: <repo link>
 ## 4. 官方仓库「Show Your Plugins!」讨论帖
 
 - **已完成（2026-12-08）**：https://github.com/deepseek-ai/deepseek-harness/discussions/15184
+- **0.13.0 更新（2026-12-10，在已有帖下跟帖，未新开帖）**：https://github.com/deepseek-ai/deepseek-harness/discussions/15184#discussioncomment-20279227
 - 方式：在官方仓库 `Show Your Plugins!` 分类下**新开一帖**（标题 `DSH | dsh-files-workbench | ...`，正文含「非官方声明 / 项目链接 / 功能 / 安装 / 截图」）。
 - 注意：`#15047` 是本仓库守夜的专属展示帖，不是通用征集帖；不要往别人的插件帖下面贴自己的插件（首次误发的一条评论已删除）。
 
