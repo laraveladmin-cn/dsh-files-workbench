@@ -5,7 +5,7 @@
 <!--LANG_SWITCH-->
 [简体中文](../../README.md) · [繁體中文](zh-Hant.md) · [English](en.md) · [العربية](ar.md) · [Deutsch](de.md) · [Español](es.md) · [Français](fr.md) · [हिन्दी](hi.md) · [Bahasa Indonesia](id.md) · [Italiano](it.md) · [日本語](ja.md) · [한국어](ko.md) · [Nederlands](nl.md) · [Polski](pl.md) · [Português](pt.md) · [Русский](ru.md) · [ไทย](th.md) · [Türkçe](tr.md) · **Tiếng Việt**
 
-`dsh-files-workbench` · v0.15.1 · macOS / Windows / Linux · DSH `>= 0.2.2-rc.5` · MIT
+`dsh-files-workbench` · v0.15.2 · macOS / Windows / Linux · DSH `>= 0.2.2-rc.5` · MIT
 
 ## Vấn đề được giải quyết
 
@@ -28,13 +28,15 @@ Plugin này lấp khoảng trống đó mà không thay thế bất cứ thứ g
 
 ## Ảnh chụp màn hình
 
-![Khung đỏ: thanh tiêu đề trang Tệp gốc có thêm một biểu tượng “cây không gian làm việc” với menu gồm ghim, các chế độ xem trước, hiển thị tệp ẩn và các tùy chọn khác; khung bên phải là bản xem trước gốc của DSH](../images/window.en.png)
+![Ảnh chụp màn hình: cây thư mục được ghim bên trái, bản xem trước mã gốc của DSH bên phải, mặc định một tab cho mỗi tệp](../images/preview-pinned.en.jpg)
 
-> Chú thích: ① một biểu tượng “cây không gian làm việc” được thêm vào thanh tiêu đề của trang gốc cùng menu của nó (Ghim · Đã ghim / Tab mới cho mỗi tệp / Xem trước tại chỗ / Hiển thị tệp ẩn / …); ② trang “Tệp” gốc — ghim khi mở; ③ bản xem trước gốc của DeepSeek Harness — mặc định một tab cho mỗi tệp, có thể chuyển sang thay thế tại chỗ.
-
-| Giới thiệu & ủng hộ | Mã QR phóng to trong ứng dụng |
+| ② Menu cây không gian làm việc | ③ Nhấp chuột phải sau khi chọn |
 | --- | --- |
-| ![Hộp thoại Giới thiệu & ủng hộ](../images/support.en.png) | ![Mã QR đã phóng to](../images/zoom.en.png) |
+| ![Ảnh chụp màn hình: menu cây không gian làm việc gồm ghim, xem trước tab mới/tại chỗ, hiển thị tệp ẩn, bảy công tắc tính năng và Giới thiệu & ủng hộ](../images/preview-menu.en.jpg) | ![Ảnh chụp màn hình: sau khi chọn mã, menu chuột phải ba mục — Sao chép phần đã chọn / Dán vào cuộc trò chuyện mới / Dán vào cuộc trò chuyện gần đây](../images/preview-selection.en.jpg) |
+
+| ④ Trích dẫn đi vào ô nhập trò chuyện | ⑤ Xem trước theo phân đoạn cho tệp vượt hạn mức |
+| --- | --- |
+| ![Ảnh chụp màn hình: trích dẫn mã hiện dưới dạng viên nang trong ô nhập trò chuyện — chỉ là bản nháp, không bao giờ tự động gửi](../images/preview-chat.en.jpg) | ![Ảnh chụp màn hình: xem trước theo phân đoạn của tệp vượt hạn mức, mỗi phân đoạn chỉ đọc 256 KiB, với phân đoạn trước / tiếp theo / chuyển đến byte / sao chép phân đoạn này](../images/preview-segmented.en.jpg) |
 
 **Cách mở**
 
@@ -97,6 +99,10 @@ Nếu Bàn làm việc tệp của không gian làm việc giúp ích cho bạn,
 | Alipay | WeChat Pay |
 | --- | --- |
 | [![Mã QR Alipay](https://www.laraveladmin.cn/dist/img/alipay.jpg)](https://www.laraveladmin.cn/dist/img/alipay.jpg) | [![Mã QR WeChat Pay](https://www.laraveladmin.cn/dist/img/wxpay-2026.jpg)](https://www.laraveladmin.cn/dist/img/wxpay-2026.jpg) |
+
+| Giới thiệu & ủng hộ | Mã QR phóng to trong ứng dụng |
+| --- | --- |
+| ![Hộp thoại Giới thiệu & ủng hộ](../images/support.en.png) | ![Mã QR đã phóng to](../images/zoom.en.png) |
 
 Lối vào tương tự cũng có trong plugin: biểu tượng trên thanh tiêu đề trang Tệp → “Giới thiệu & ủng hộ” trong menu, nơi có phiên bản, mã QR nhóm QQ và mã quyên góp; nhấp vào mã QR sẽ phóng to ngay trong DSH thay vì mở trình duyệt.
 

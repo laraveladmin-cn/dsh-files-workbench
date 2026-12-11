@@ -1,7 +1,15 @@
 <!--LANG_SWITCH-->
 [简体中文](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.zh.md) · [繁體中文](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.zh-Hant.md) · [English](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.en.md) · [العربية](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.ar.md) · [Deutsch](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.de.md) · [Español](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.es.md) · [Français](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.fr.md) · [हिन्दी](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.hi.md) · [Bahasa Indonesia](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.id.md) · [Italiano](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.it.md) · [日本語](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.ja.md) · [한국어](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.ko.md) · [Nederlands](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.nl.md) · [Polski](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.pl.md) · **Português** · [Русский](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.ru.md) · [ไทย](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.th.md) · [Türkçe](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.tr.md) · [Tiếng Việt](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.vi.md)
 
-![O cabeçalho da página «Arquivos» nativa ganha um único ícone de árvore do espaço de trabalho, cujo menu contém fixar, os modos de prévia, mostrar arquivos ocultos e outras opções; o painel direito mostra duas abas de visualização nativa do DSH](images/window.en.png)
+![Captura de tela: árvore de diretórios fixada à esquerda, visualização de código nativa do DSH à direita, uma aba por arquivo por padrão](https://raw.githubusercontent.com/laraveladmin-cn/dsh-files-workbench/main/docs/images/preview-pinned.en.jpg)
+
+| ② Menu da árvore | ③ Clique com o botão direito após selecionar |
+| --- | --- |
+| ![Captura de tela: o menu da árvore com Fixar, prévia em nova aba/no lugar, mostrar arquivos ocultos, sete chaves de recursos e Sobre & apoio](https://raw.githubusercontent.com/laraveladmin-cn/dsh-files-workbench/main/docs/images/preview-menu.en.jpg) | ![Captura de tela: após selecionar o código, o menu de contexto com três itens — Copiar seleção / Colar em nova conversa / Colar na conversa recente](https://raw.githubusercontent.com/laraveladmin-cn/dsh-files-workbench/main/docs/images/preview-selection.en.jpg) |
+
+| ④ A referência entra no campo da conversa | ⑤ Visualização em segmentos para arquivos acima do limite |
+| --- | --- |
+| ![Captura de tela: a referência ao código aparece como uma cápsula no campo da conversa — apenas rascunho, nunca enviada automaticamente](https://raw.githubusercontent.com/laraveladmin-cn/dsh-files-workbench/main/docs/images/preview-chat.en.jpg) | ![Captura de tela: visualização em segmentos de um arquivo acima do limite, apenas 256 KiB por segmento, com segmento anterior / próximo / ir para o byte / copiar este segmento](https://raw.githubusercontent.com/laraveladmin-cn/dsh-files-workbench/main/docs/images/preview-segmented.en.jpg) |
 
 **Bancada de Arquivos do Espaço de Trabalho** não é outro navegador de arquivos: aprimora a página «Arquivos» do próprio DeepSeek Harness. Adiciona apenas um **ícone de árvore do espaço de trabalho** no cabeçalho dessa página, cujo menu tem cinco itens: fixar, nova aba por arquivo, prévia no lugar, mostrar arquivos e pastas ocultos e sobre & apoio (as duas linhas de prévia só aparecem enquanto a árvore está fixada). Abrir a árvore acende a fixação e divide a barra lateral direita em dois painéis; clicar em um arquivo entrega-o à visualização nativa do DSH. Por padrão, cada arquivo abre em uma nova aba de visualização, como em um editor; um clique volta para uma única aba com substituição no mesmo lugar. Caminho, atualizar, pesquisa e o menu do VS Code permanecem intactos.
 
@@ -53,6 +61,16 @@
 
 Grupo QQ: **391528810** — escaneie para entrar.
 
+Versão 0.15.2 · [GitHub](https://github.com/laraveladmin-cn/dsh-files-workbench) · [Gitee](https://gitee.com/zsping1989/dsh-files-workbench). A seção «Apoie o projeto» do README tem os códigos de doação do autor; **Sobre & apoio** no menu do ícone do cabeçalho de arquivos abre o mesmo diálogo dentro do DSH, onde os QR codes podem ser ampliados no próprio lugar; **Detalhes do plugin ›** no diálogo leva à página deste plugin no painel **Plugins** do DSH, pronta para ativar, desativar ou configurar.
+
+## Apoio
+
+| Sobre & apoio | QR code ampliado no aplicativo |
+| --- | --- |
+| ![Diálogo «Sobre & apoio»](https://raw.githubusercontent.com/laraveladmin-cn/dsh-files-workbench/main/docs/images/support.en.png) | ![QR code ampliado](https://raw.githubusercontent.com/laraveladmin-cn/dsh-files-workbench/main/docs/images/zoom.en.png) |
+
 [![QR code do grupo QQ do LaravelAdmin](https://cdn.jsdelivr.net/gh/laraveladmin-cn/dsh-stay-awake@main/docs/images/qq-group.png)](https://cdn.jsdelivr.net/gh/laraveladmin-cn/dsh-stay-awake@main/docs/images/qq-group.png)
 
-Versão 0.15.1 · [GitHub](https://github.com/laraveladmin-cn/dsh-files-workbench) · [Gitee](https://gitee.com/zsping1989/dsh-files-workbench). A seção «Apoie o projeto» do README tem os códigos de doação do autor; **Sobre & apoio** no menu do ícone do cabeçalho de arquivos abre o mesmo diálogo dentro do DSH, onde os QR codes podem ser ampliados no próprio lugar; **Detalhes do plugin ›** no diálogo leva à página deste plugin no painel **Plugins** do DSH, pronta para ativar, desativar ou configurar.
+| Alipay | WeChat Pay |
+| --- | --- |
+| [![QR code do Alipay](https://www.laraveladmin.cn/dist/img/alipay.jpg)](https://www.laraveladmin.cn/dist/img/alipay.jpg) | [![QR code do WeChat Pay](https://www.laraveladmin.cn/dist/img/wxpay-2026.jpg)](https://www.laraveladmin.cn/dist/img/wxpay-2026.jpg) |

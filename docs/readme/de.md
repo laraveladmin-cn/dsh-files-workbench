@@ -5,7 +5,7 @@
 <!--LANG_SWITCH-->
 [简体中文](../../README.md) · [繁體中文](zh-Hant.md) · [English](en.md) · [العربية](ar.md) · **Deutsch** · [Español](es.md) · [Français](fr.md) · [हिन्दी](hi.md) · [Bahasa Indonesia](id.md) · [Italiano](it.md) · [日本語](ja.md) · [한국어](ko.md) · [Nederlands](nl.md) · [Polski](pl.md) · [Português](pt.md) · [Русский](ru.md) · [ไทย](th.md) · [Türkçe](tr.md) · [Tiếng Việt](vi.md)
 
-`dsh-files-workbench` · v0.15.1 · macOS / Windows / Linux · DSH `>= 0.2.2-rc.5` · MIT
+`dsh-files-workbench` · v0.15.2 · macOS / Windows / Linux · DSH `>= 0.2.2-rc.5` · MIT
 
 ## Was es löst
 
@@ -28,13 +28,15 @@ Dieses Plugin schließt diese Lücke, ohne etwas zu ersetzen:
 
 ## Screenshots
 
-![Rote Kästen: Die Kopfzeile der nativen Dateien-Seite erhält ein einziges Symbol „Arbeitsbereichsbaum“, dessen Menü Anheften, die Vorschau-Modi, versteckte Dateien anzeigen und weitere Optionen enthält; der rechte Bereich ist die native Vorschau von DSH](../images/window.en.png)
+![Screenshot: links der angeheftete Verzeichnisbaum, rechts die native Code-Vorschau von DSH, standardmäßig ein Tab pro Datei](../images/preview-pinned.en.jpg)
 
-> Legende: ① das eine in die Kopfzeile der nativen Seite eingefügte Symbol „Arbeitsbereichsbaum“ und sein Menü (Anheften · Angeheftet / Neuer Tab pro Datei / Inline-Vorschau / Versteckte Dateien anzeigen / …); ② die native „Dateien“-Seite, beim Öffnen angeheftet; ③ die native Vorschau von DeepSeek Harness – standardmäßig ein Tab pro Datei, umschaltbar auf Ersetzen an Ort und Stelle.
-
-| Info & Unterstützung | QR-Code in der App vergrößert |
+| ② Menü des Arbeitsbereichsbaums | ③ Rechtsklick auf eine Auswahl |
 | --- | --- |
-| ![Dialog „Info & Unterstützung“](../images/support.en.png) | ![Vergrößerter QR-Code](../images/zoom.en.png) |
+| ![Screenshot: das Menü des Arbeitsbereichsbaums mit Anheften, Vorschau im neuen Tab/inline, versteckten Dateien, sieben Funktionsschaltern sowie Info & Unterstützung](../images/preview-menu.en.jpg) | ![Screenshot: nach Auswahl von Code das Rechtsklick-Menü mit drei Einträgen – Auswahl kopieren / In neues Gespräch einfügen / In letztes Gespräch einfügen](../images/preview-selection.en.jpg) |
+
+| ④ Verweis im Gesprächsfeld | ⑤ Segmentierte Vorschau für Übergrößen |
+| --- | --- |
+| ![Screenshot: der Code-Verweis erscheint als Pille im Gesprächsfeld – nur als Entwurf, wird nie automatisch gesendet](../images/preview-chat.en.jpg) | ![Screenshot: segmentierte Vorschau einer übergroßen Datei – pro Segment nur 256 KiB, mit vorherigem/nächstem Segment, Sprung zum Byte und Segment kopieren](../images/preview-segmented.en.jpg) |
 
 **So öffnest du es**
 
@@ -97,6 +99,10 @@ Wenn dir die Workbench für Arbeitsbereichsdateien hilft, kannst du dem Autor ei
 | Alipay | WeChat Pay |
 | --- | --- |
 | [![Alipay-QR-Code](https://www.laraveladmin.cn/dist/img/alipay.jpg)](https://www.laraveladmin.cn/dist/img/alipay.jpg) | [![WeChat-Pay-QR-Code](https://www.laraveladmin.cn/dist/img/wxpay-2026.jpg)](https://www.laraveladmin.cn/dist/img/wxpay-2026.jpg) |
+
+| Info & Unterstützung | QR-Code in der App vergrößert |
+| --- | --- |
+| ![Dialog „Info & Unterstützung“](../images/support.en.png) | ![Vergrößerter QR-Code](../images/zoom.en.png) |
 
 Denselben Einstieg gibt es im Plugin: das Symbol in der Kopfzeile der Dateien-Seite → **Info & Unterstützung** in seinem Menü, mit Version, QR-Code der QQ-Gruppe und den Spenden-Codes; ein QR-Code wird in DSH vergrößert, statt einen Browser zu öffnen.
 

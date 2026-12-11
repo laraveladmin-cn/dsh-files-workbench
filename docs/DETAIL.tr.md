@@ -1,7 +1,15 @@
 <!--LANG_SWITCH-->
 [简体中文](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.zh.md) · [繁體中文](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.zh-Hant.md) · [English](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.en.md) · [العربية](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.ar.md) · [Deutsch](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.de.md) · [Español](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.es.md) · [Français](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.fr.md) · [हिन्दी](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.hi.md) · [Bahasa Indonesia](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.id.md) · [Italiano](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.it.md) · [日本語](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.ja.md) · [한국어](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.ko.md) · [Nederlands](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.nl.md) · [Polski](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.pl.md) · [Português](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.pt.md) · [Русский](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.ru.md) · [ไทย](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.th.md) · **Türkçe** · [Tiếng Việt](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.vi.md)
 
-![Yerleşik “Dosyalar” sayfasının başlık çubuğuna, menüsünde sabitle, önizleme modları, gizli dosyaları göster ve diğer seçenekler bulunan tek bir çalışma alanı ağacı simgesi eklendi; sağ bölme DSH'nin yerleşik önizlemesinin iki sekmesini gösterir](images/window.en.png)
+![Ekran görüntüsü: solda sabitlenmiş dizin ağacı, sağda DSH'nin yerleşik kod önizlemesi, varsayılan olarak dosya başına bir sekme](https://raw.githubusercontent.com/laraveladmin-cn/dsh-files-workbench/main/docs/images/preview-pinned.en.jpg)
+
+| ② Çalışma alanı ağacı menüsü | ③ Seçimden sonra sağ tıklama |
+| --- | --- |
+| ![Ekran görüntüsü: çalışma alanı ağacı menüsünde sabitle, yeni sekmede/yerinde önizleme, gizli dosyaları göster, yedi özellik anahtarı ve Hakkında ve destek](https://raw.githubusercontent.com/laraveladmin-cn/dsh-files-workbench/main/docs/images/preview-menu.en.jpg) | ![Ekran görüntüsü: kod seçildikten sonra sağ tık menüsünde üç satır — Seçimi kopyala / Yeni konuşmaya yapıştır / Son konuşmaya yapıştır](https://raw.githubusercontent.com/laraveladmin-cn/dsh-files-workbench/main/docs/images/preview-selection.en.jpg) |
+
+| ④ Başvuru sohbet giriş alanına ulaşır | ⑤ Sınırı aşan dosyalar için bölümlü önizleme |
+| --- | --- |
+| ![Ekran görüntüsü: kod başvurusu sohbet giriş alanında bir kapsül olarak görünür — yalnızca taslak, otomatik gönderilmez](https://raw.githubusercontent.com/laraveladmin-cn/dsh-files-workbench/main/docs/images/preview-chat.en.jpg) | ![Ekran görüntüsü: sınırı aşan dosyanın bölümlü önizlemesi, bölüm başına yalnızca 256 KiB, önceki/sonraki bölüm, bayta git ve bu bölümü kopyala](https://raw.githubusercontent.com/laraveladmin-cn/dsh-files-workbench/main/docs/images/preview-segmented.en.jpg) |
 
 **Çalışma Alanı Dosya Tezgahı** yeni bir dosya tarayıcısı değildir: DeepSeek Harness'ın kendi “Dosyalar” sayfasını iyileştirir. O sayfanın başlık çubuğuna yalnızca tek bir **çalışma alanı ağacı simgesi** ekler — menüsünde beş öğe bulunur: sabitle, dosya başına yeni sekme, yerinde önizleme, gizli dosya ve klasörleri göster ve hakkında ve destek (iki önizleme satırı yalnızca sabitlendiğinde görünür). Ağacı açmak sabitleme iğnesini yakar ve sağ kenar çubuğunu iki bölmeye ayırır; bir dosyaya tıklamak dosyayı DSH'nin yerleşik önizlemesine devreder. Varsayılan olarak her dosya, bir düzenleyicideki gibi yeni bir önizleme sekmesinde açılır; tek tıklamayla tek sekmede yerinde değiştirmeye dönülebilir. Yol, yenile, arama ve VS Code menüsü olduğu gibi kalır.
 
@@ -53,6 +61,16 @@
 
 QQ grubu: **391528810** — katılmak için tarayın.
 
+Sürüm 0.15.2 · [GitHub](https://github.com/laraveladmin-cn/dsh-files-workbench) · [Gitee](https://gitee.com/zsping1989/dsh-files-workbench). README'nin “Projeyi destekleyin” bölümünde yazarın bağış kodları vardır; dosyalar başlık çubuğundaki simgenin menüsündeki **Hakkında ve destek** aynı iletişim kutusunu DSH içinde açar ve QR kodlar orada büyütülebilir. İletişim kutusundaki **Eklenti ayrıntıları ›** bağlantısı, bu eklentinin DSH'nin **Plugins** panelindeki sayfasına gider; oradan etkinleştirebilir, devre dışı bırakabilir veya yapılandırabilirsiniz.
+
+## Destek
+
+| Hakkında ve destek | Uygulama içinde büyütülmüş QR kod |
+| --- | --- |
+| ![Hakkında ve destek iletişim kutusu](https://raw.githubusercontent.com/laraveladmin-cn/dsh-files-workbench/main/docs/images/support.en.png) | ![Büyütülmüş QR kod](https://raw.githubusercontent.com/laraveladmin-cn/dsh-files-workbench/main/docs/images/zoom.en.png) |
+
 [![LaravelAdmin QQ grubu QR kodu](https://cdn.jsdelivr.net/gh/laraveladmin-cn/dsh-stay-awake@main/docs/images/qq-group.png)](https://cdn.jsdelivr.net/gh/laraveladmin-cn/dsh-stay-awake@main/docs/images/qq-group.png)
 
-Sürüm 0.15.1 · [GitHub](https://github.com/laraveladmin-cn/dsh-files-workbench) · [Gitee](https://gitee.com/zsping1989/dsh-files-workbench). README'nin “Projeyi destekleyin” bölümünde yazarın bağış kodları vardır; dosyalar başlık çubuğundaki simgenin menüsündeki **Hakkında ve destek** aynı iletişim kutusunu DSH içinde açar ve QR kodlar orada büyütülebilir. İletişim kutusundaki **Eklenti ayrıntıları ›** bağlantısı, bu eklentinin DSH'nin **Plugins** panelindeki sayfasına gider; oradan etkinleştirebilir, devre dışı bırakabilir veya yapılandırabilirsiniz.
+| Alipay | WeChat Pay |
+| --- | --- |
+| [![Alipay QR kodu](https://www.laraveladmin.cn/dist/img/alipay.jpg)](https://www.laraveladmin.cn/dist/img/alipay.jpg) | [![WeChat Pay QR kodu](https://www.laraveladmin.cn/dist/img/wxpay-2026.jpg)](https://www.laraveladmin.cn/dist/img/wxpay-2026.jpg) |

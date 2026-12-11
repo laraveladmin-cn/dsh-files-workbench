@@ -5,7 +5,7 @@
 <!--LANG_SWITCH-->
 [简体中文](../../README.md) · [繁體中文](zh-Hant.md) · [English](en.md) · [العربية](ar.md) · [Deutsch](de.md) · [Español](es.md) · [Français](fr.md) · [हिन्दी](hi.md) · **Bahasa Indonesia** · [Italiano](it.md) · [日本語](ja.md) · [한국어](ko.md) · [Nederlands](nl.md) · [Polski](pl.md) · [Português](pt.md) · [Русский](ru.md) · [ไทย](th.md) · [Türkçe](tr.md) · [Tiếng Việt](vi.md)
 
-`dsh-files-workbench` · v0.15.1 · macOS / Windows / Linux · DSH `>= 0.2.2-rc.5` · MIT
+`dsh-files-workbench` · v0.15.2 · macOS / Windows / Linux · DSH `>= 0.2.2-rc.5` · MIT
 
 ## Masalah yang dipecahkan
 
@@ -28,13 +28,15 @@ Plugin ini mengisi celah itu tanpa menggantikan apa pun:
 
 ## Tangkapan layar
 
-![Kotak merah: header halaman File asli mendapat satu ikon “pohon ruang kerja” yang menunya berisi sematan, mode pratinjau, tampilkan file tersembunyi, dan opsi lain; panel kanan adalah pratinjau asli DSH](../images/window.en.png)
+![Tangkapan layar: pohon direktori tersemat di kiri, pratinjau kode asli DSH di kanan, satu tab per file secara default](../images/preview-pinned.en.jpg)
 
-> Keterangan: ① satu ikon “pohon ruang kerja” yang ditambahkan ke header halaman asli beserta menunya (Sematkan · Disematkan / Tab baru per file / Pratinjau di tempat / Tampilkan file tersembunyi / …); ② halaman “File” asli — tersemat saat dibuka; ③ pratinjau asli DeepSeek Harness — satu tab per file secara default, dapat dialihkan ke penggantian di tempat.
-
-| Tentang & dukungan | Kode QR diperbesar di aplikasi |
+| ② Menu pohon ruang kerja | ③ Klik kanan setelah memilih |
 | --- | --- |
-| ![Dialog tentang & dukungan](../images/support.en.png) | ![Kode QR diperbesar](../images/zoom.en.png) |
+| ![Tangkapan layar: menu pohon ruang kerja berisi sematan, pratinjau tab baru/di tempat, tampilkan file tersembunyi, tujuh sakelar fitur, dan Tentang & dukungan](../images/preview-menu.en.jpg) | ![Tangkapan layar: setelah memilih kode, menu klik kanan tiga item — Salin pilihan / Tempel ke percakapan baru / Tempel ke percakapan terbaru](../images/preview-selection.en.jpg) |
+
+| ④ Referensi masuk ke kotak percakapan | ⑤ Pratinjau segmen untuk file melebihi batas |
+| --- | --- |
+| ![Tangkapan layar: referensi kode muncul sebagai kapsul di kotak percakapan — hanya draf, tidak pernah terkirim otomatis](../images/preview-chat.en.jpg) | ![Tangkapan layar: pratinjau segmen file melebihi batas, hanya 256 KiB per segmen, dengan segmen sebelumnya / berikutnya / lompat ke byte / salin segmen ini](../images/preview-segmented.en.jpg) |
 
 **Cara membukanya**
 
@@ -97,6 +99,10 @@ Jika Meja Kerja File Ruang Kerja membantu Anda, Anda bisa mentraktir penulisnya 
 | Alipay | WeChat Pay |
 | --- | --- |
 | [![Kode QR Alipay](https://www.laraveladmin.cn/dist/img/alipay.jpg)](https://www.laraveladmin.cn/dist/img/alipay.jpg) | [![Kode QR WeChat Pay](https://www.laraveladmin.cn/dist/img/wxpay-2026.jpg)](https://www.laraveladmin.cn/dist/img/wxpay-2026.jpg) |
+
+| Tentang & dukungan | Kode QR diperbesar di aplikasi |
+| --- | --- |
+| ![Dialog tentang & dukungan](../images/support.en.png) | ![Kode QR diperbesar](../images/zoom.en.png) |
 
 Pintu masuk yang sama ada di dalam plugin: ikon di header File → “Tentang & dukungan” di menunya, berisi versi, kode QR grup QQ, dan kode donasi; kode QR diperbesar di dalam DSH, bukan membuka peramban.
 

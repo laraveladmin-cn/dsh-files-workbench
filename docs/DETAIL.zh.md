@@ -1,7 +1,15 @@
 <!--LANG_SWITCH-->
 **简体中文** · [繁體中文](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.zh-Hant.md) · [English](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.en.md) · [العربية](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.ar.md) · [Deutsch](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.de.md) · [Español](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.es.md) · [Français](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.fr.md) · [हिन्दी](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.hi.md) · [Bahasa Indonesia](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.id.md) · [Italiano](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.it.md) · [日本語](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.ja.md) · [한국어](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.ko.md) · [Nederlands](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.nl.md) · [Polski](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.pl.md) · [Português](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.pt.md) · [Русский](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.ru.md) · [ไทย](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.th.md) · [Türkçe](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.tr.md) · [Tiếng Việt](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.vi.md)
 
-![原生「工作区文件」页标题栏只多一个「工作区树」图标，点开是固定、预览方式、显示隐藏文件等选项的菜单，右栏是 DSH 原生预览的两个文件标签](images/window.zh.png)
+![预览截图：左侧固定目录树，右侧 DSH 原生代码预览，默认每个文件一个标签](https://raw.githubusercontent.com/laraveladmin-cn/dsh-files-workbench/main/docs/images/preview-pinned.zh.jpg)
+
+| ② 「工作区树」菜单 | ③ 选中内容后右键 |
+| --- | --- |
+| ![预览截图：菜单包含固定、新标签/原位预览、显示隐藏文件、七个功能开关与关于与支持](https://raw.githubusercontent.com/laraveladmin-cn/dsh-files-workbench/main/docs/images/preview-menu.zh.jpg) | ![预览截图：选中代码后右键，菜单三项「复制选中内容 / 粘贴到新会话 / 粘贴到最近会话」](https://raw.githubusercontent.com/laraveladmin-cn/dsh-files-workbench/main/docs/images/preview-selection.zh.jpg) |
+
+| ④ 引用进入对话输入框 | ⑤ 超限文件分段预览 |
+| --- | --- |
+| ![预览截图：代码引用以胶囊出现在会话输入框，只填草稿不自动发送](https://raw.githubusercontent.com/laraveladmin-cn/dsh-files-workbench/main/docs/images/preview-chat.zh.jpg) | ![预览截图：分段预览每段只读 256 KiB，可上一段 / 下一段 / 跳转字节 / 复制本段](https://raw.githubusercontent.com/laraveladmin-cn/dsh-files-workbench/main/docs/images/preview-segmented.zh.jpg) |
 
 **工作区文件工作台**不是一个新的文件浏览器：它增强 DeepSeek Harness 自带的「工作区文件」页。插件只在该页标题栏右侧加**一个**「工作区树」图标——点开是「固定 / 新标签预览 / 原位预览 / 显示隐藏文件 / 七个功能开关 / 关于与支持」菜单（预览方式两项仅在固定后出现）；打开树时图钉自动点亮并把右侧栏分成两栏，点文件交给 DSH 原生预览渲染；默认像编辑器一样每个文件一个新标签，也可以一键切回单标签原位替换。路径、刷新、搜索、VS Code 下拉等原生按钮一个不少。
 
@@ -62,6 +70,18 @@
 
 QQ 群：**391528810**，扫码加入。
 
+
+版本 0.15.2 · [GitHub](https://github.com/laraveladmin-cn/dsh-files-workbench) · [Gitee](https://gitee.com/zsping1989/dsh-files-workbench)。README 的「支持项目」一节有作者收款码；文件页标题栏图标菜单里的「关于与支持」在 DSH 内打开同一个对话框，二维码可在应用内放大；对话框底部的「插件详情 ›」会跳到 DSH 插件管理里本插件的页面，方便随时启用/停用或配置。
+
+## 支持
+
+| 关于与支持 | 二维码应用内放大 |
+| --- | --- |
+| ![关于与支持对话框](https://raw.githubusercontent.com/laraveladmin-cn/dsh-files-workbench/main/docs/images/support.zh.png) | ![放大预览二维码](https://raw.githubusercontent.com/laraveladmin-cn/dsh-files-workbench/main/docs/images/zoom.zh.png) |
+
 [![LaravelAdmin QQ 群二维码](https://cdn.jsdelivr.net/gh/laraveladmin-cn/dsh-stay-awake@main/docs/images/qq-group.png)](https://cdn.jsdelivr.net/gh/laraveladmin-cn/dsh-stay-awake@main/docs/images/qq-group.png)
 
-版本 0.15.1 · [GitHub](https://github.com/laraveladmin-cn/dsh-files-workbench) · [Gitee](https://gitee.com/zsping1989/dsh-files-workbench)。README 的「支持项目」一节有作者收款码；文件页标题栏图标菜单里的「关于与支持」在 DSH 内打开同一个对话框，二维码可在应用内放大；对话框底部的「插件详情 ›」会跳到 DSH 插件管理里本插件的页面，方便随时启用/停用或配置。
+| 支付宝 | 微信支付 |
+| --- | --- |
+| [![支付宝收款码](https://www.laraveladmin.cn/dist/img/alipay.jpg)](https://www.laraveladmin.cn/dist/img/alipay.jpg) | [![微信支付收款码](https://www.laraveladmin.cn/dist/img/wxpay-2026.jpg)](https://www.laraveladmin.cn/dist/img/wxpay-2026.jpg) |
+

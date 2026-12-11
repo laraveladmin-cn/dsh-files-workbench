@@ -1,7 +1,15 @@
 <!--LANG_SWITCH-->
 [简体中文](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.zh.md) · [繁體中文](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.zh-Hant.md) · [English](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.en.md) · [العربية](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.ar.md) · [Deutsch](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.de.md) · [Español](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.es.md) · [Français](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.fr.md) · [हिन्दी](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.hi.md) · [Bahasa Indonesia](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.id.md) · [Italiano](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.it.md) · [日本語](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.ja.md) · [한국어](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.ko.md) · [Nederlands](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.nl.md) · [Polski](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.pl.md) · [Português](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.pt.md) · **Русский** · [ไทย](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.th.md) · [Türkçe](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.tr.md) · [Tiếng Việt](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.vi.md)
 
-![В заголовке штатной страницы «Файлы» появляется один значок дерева рабочей области, в его меню — закрепление, режимы просмотра, показ скрытых файлов и другие параметры; в правой панели две штатные вкладки просмотра](images/window.en.png)
+![Скриншот: слева закреплённое дерево каталогов, справа штатный просмотр кода DSH, по умолчанию по одной вкладке на файл](https://raw.githubusercontent.com/laraveladmin-cn/dsh-files-workbench/main/docs/images/preview-pinned.en.jpg)
+
+| ② Меню дерева рабочей области | ③ Правый клик после выделения |
+| --- | --- |
+| ![Скриншот: меню дерева рабочей области с закреплением, просмотром в новой вкладке/на месте, показом скрытых файлов, семью переключателями функций и пунктом «О плагине и поддержке»](https://raw.githubusercontent.com/laraveladmin-cn/dsh-files-workbench/main/docs/images/preview-menu.en.jpg) | ![Скриншот: после выделения кода контекстное меню из трёх пунктов — Копировать выделение / Вставить в новый диалог / Вставить в недавний диалог](https://raw.githubusercontent.com/laraveladmin-cn/dsh-files-workbench/main/docs/images/preview-selection.en.jpg) |
+
+| ④ Ссылка попадает в поле диалога | ⑤ Просмотр по сегментам для слишком больших файлов |
+| --- | --- |
+| ![Скриншот: ссылка на код появляется капсулой в поле диалога — только черновик, автоматически не отправляется](https://raw.githubusercontent.com/laraveladmin-cn/dsh-files-workbench/main/docs/images/preview-chat.en.jpg) | ![Скриншот: просмотр по сегментам слишком большого файла, не более 256 КиБ за сегмент, с переходом к предыдущему/следующему сегменту, к байту и копированием сегмента](https://raw.githubusercontent.com/laraveladmin-cn/dsh-files-workbench/main/docs/images/preview-segmented.en.jpg) |
 
 **Мастерская файлов рабочей области** — не ещё один файловый браузер, а расширение собственной страницы «Файлы» DeepSeek Harness. Она добавляет в заголовок этой страницы один **значок дерева рабочей области**, в меню которого пять пунктов: закрепить, новая вкладка для каждого файла, просмотр на месте, «Показать скрытые файлы и папки» и «О плагине и поддержке» (две строки просмотра видны только при закреплении). Открытие дерева включает закрепление и делит правую боковую панель на две части; щелчок по файлу передаёт его штатному просмотру DSH. По умолчанию каждый файл открывается в новой вкладке просмотра, как в редакторе; один щелчок возвращает к одной вкладке с заменой на месте. Путь, обновление, поиск и меню VS Code остаются нетронутыми.
 
@@ -53,6 +61,16 @@
 
 Группа QQ: **391528810** — отсканируйте, чтобы присоединиться.
 
+Версия 0.15.2 · [GitHub](https://github.com/laraveladmin-cn/dsh-files-workbench) · [Gitee](https://gitee.com/zsping1989/dsh-files-workbench). В разделе README «Поддержите проект» есть QR-коды автора для донатов; **О плагине и поддержке** в меню значка в заголовке файлов открывает тот же диалог внутри DSH, где QR-коды можно увеличить на месте; **Подробнее о плагине ›** в диалоге переходит на страницу этого плагина в панели плагинов DSH, где его можно включить, отключить или настроить.
+
+## Поддержка
+
+| О плагине и поддержке | QR-код, увеличенный в приложении |
+| --- | --- |
+| ![Диалог «О плагине и поддержке»](https://raw.githubusercontent.com/laraveladmin-cn/dsh-files-workbench/main/docs/images/support.en.png) | ![Увеличенный QR-код](https://raw.githubusercontent.com/laraveladmin-cn/dsh-files-workbench/main/docs/images/zoom.en.png) |
+
 [![QR-код группы QQ LaravelAdmin](https://cdn.jsdelivr.net/gh/laraveladmin-cn/dsh-stay-awake@main/docs/images/qq-group.png)](https://cdn.jsdelivr.net/gh/laraveladmin-cn/dsh-stay-awake@main/docs/images/qq-group.png)
 
-Версия 0.15.1 · [GitHub](https://github.com/laraveladmin-cn/dsh-files-workbench) · [Gitee](https://gitee.com/zsping1989/dsh-files-workbench). В разделе README «Поддержите проект» есть QR-коды автора для донатов; **О плагине и поддержке** в меню значка в заголовке файлов открывает тот же диалог внутри DSH, где QR-коды можно увеличить на месте; **Подробнее о плагине ›** в диалоге переходит на страницу этого плагина в панели плагинов DSH, где его можно включить, отключить или настроить.
+| Alipay | WeChat Pay |
+| --- | --- |
+| [![QR-код Alipay](https://www.laraveladmin.cn/dist/img/alipay.jpg)](https://www.laraveladmin.cn/dist/img/alipay.jpg) | [![QR-код WeChat Pay](https://www.laraveladmin.cn/dist/img/wxpay-2026.jpg)](https://www.laraveladmin.cn/dist/img/wxpay-2026.jpg) |

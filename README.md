@@ -5,7 +5,7 @@
 <!--LANG_SWITCH-->
 **简体中文** · [繁體中文](docs/readme/zh-Hant.md) · [English](docs/readme/en.md) · [العربية](docs/readme/ar.md) · [Deutsch](docs/readme/de.md) · [Español](docs/readme/es.md) · [Français](docs/readme/fr.md) · [हिन्दी](docs/readme/hi.md) · [Bahasa Indonesia](docs/readme/id.md) · [Italiano](docs/readme/it.md) · [日本語](docs/readme/ja.md) · [한국어](docs/readme/ko.md) · [Nederlands](docs/readme/nl.md) · [Polski](docs/readme/pl.md) · [Português](docs/readme/pt.md) · [Русский](docs/readme/ru.md) · [ไทย](docs/readme/th.md) · [Türkçe](docs/readme/tr.md) · [Tiếng Việt](docs/readme/vi.md)
 
-`dsh-files-workbench` · v0.15.1 · macOS / Windows / Linux · DSH `>= 0.2.2-rc.5` · MIT
+`dsh-files-workbench` · v0.15.2 · macOS / Windows / Linux · DSH `>= 0.2.2-rc.5` · MIT
 
 ## 它解决什么
 
@@ -30,13 +30,15 @@
 
 ## 截图
 
-![红框标注：原生文件页标题栏只多一个「工作区树」图标，点开是固定、预览方式、显示隐藏文件等选项的菜单；右栏是 DSH 原生预览的两个文件标签](docs/images/window.zh.png)
-
-> 图注：① 原生页标题栏新增的一个「工作区树」图标及其选项菜单（固定 · 已固定 / 新标签预览 / 原位预览 / 显示隐藏文件等）；② 原生「工作区文件」页——打开即固定在左栏；③ DeepSeek Harness 原生预览——默认每个文件一个标签，可切换为原位替换。
-
-| 关于与支持 | 二维码应用内放大 |
+| ① 固定树 + DSH 原生预览 | ② 「工作区树」菜单 |
 | --- | --- |
-| ![关于与支持对话框](docs/images/support.zh.png) | ![放大预览二维码](docs/images/zoom.zh.png) |
+| ![预览截图：左侧固定目录树，右侧 DSH 原生代码预览，默认每个文件一个标签](docs/images/preview-pinned.zh.jpg) | ![预览截图：标题栏菜单包含固定、新标签/原位预览、显示隐藏文件、七个功能开关与关于与支持](docs/images/preview-menu.zh.jpg) |
+
+| ③ 选中内容后右键 | ④ 引用进入对话输入框 |
+| --- | --- |
+| ![预览截图：代码选中后右键，菜单三项「复制选中内容 / 粘贴到新会话 / 粘贴到最近会话」](docs/images/preview-selection.zh.jpg) | ![预览截图：代码引用以胶囊出现在会话输入框，只填草稿不自动发送](docs/images/preview-chat.zh.jpg) |
+
+![预览截图：超限文件分段预览，每段只读 256 KiB，可上一段 / 下一段 / 跳转字节 / 复制本段](docs/images/preview-segmented.zh.jpg)
 
 **打开流程**
 
@@ -109,6 +111,10 @@ QQ 群：**391528810**，扫码加入，有问题、建议或者只是想聊聊 
 | 支付宝 | 微信支付 |
 | --- | --- |
 | [![支付宝收款码](https://www.laraveladmin.cn/dist/img/alipay.jpg)](https://www.laraveladmin.cn/dist/img/alipay.jpg) | [![微信支付收款码](https://www.laraveladmin.cn/dist/img/wxpay-2026.jpg)](https://www.laraveladmin.cn/dist/img/wxpay-2026.jpg) |
+
+| 关于与支持 | 二维码应用内放大 |
+| --- | --- |
+| ![关于与支持对话框](docs/images/support.zh.png) | ![放大预览二维码](docs/images/zoom.zh.png) |
 
 插件内也有同一个入口：文件页标题栏图标 → 菜单里的「关于与支持」，版本、QQ 群二维码与收款码都在里面；二维码点一下在 DSH 内放大，不跳浏览器。
 

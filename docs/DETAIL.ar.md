@@ -1,7 +1,15 @@
 <!--LANG_SWITCH-->
 [简体中文](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.zh.md) · [繁體中文](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.zh-Hant.md) · [English](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.en.md) · **العربية** · [Deutsch](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.de.md) · [Español](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.es.md) · [Français](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.fr.md) · [हिन्दी](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.hi.md) · [Bahasa Indonesia](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.id.md) · [Italiano](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.it.md) · [日本語](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.ja.md) · [한국어](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.ko.md) · [Nederlands](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.nl.md) · [Polski](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.pl.md) · [Português](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.pt.md) · [Русский](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.ru.md) · [ไทย](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.th.md) · [Türkçe](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.tr.md) · [Tiếng Việt](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.vi.md)
 
-![شريط عنوان صفحة «الملفات» الأصلية يكتسب أيقونة واحدة «شجرة مساحة العمل» تفتح قائمة تضم التثبيت وطرق المعاينة وإظهار الملفات المخفية وغيرها؛ والجزء الأيمن يعرض علامتَي تبويب للمعاينة الأصلية من DSH](images/window.en.png)
+![لقطة شاشة: شجرة الدليل مثبّتة على اليسار، ومعاينة الكود الأصلية من DSH على اليمين، مع علامة تبويب لكل ملف افتراضيًا](https://raw.githubusercontent.com/laraveladmin-cn/dsh-files-workbench/main/docs/images/preview-pinned.en.jpg)
+
+| ② قائمة شجرة مساحة العمل | ③ النقر بالزر الأيمن بعد التحديد |
+| --- | --- |
+| ![لقطة شاشة: قائمة الشجرة تضم التثبيت، ومعاينة بعلامة تبويب جديدة/معاينة في المكان، وإظهار الملفات المخفية، وسبعة مفاتيح ميزات، وحول الإضافة والدعم](https://raw.githubusercontent.com/laraveladmin-cn/dsh-files-workbench/main/docs/images/preview-menu.en.jpg) | ![لقطة شاشة: بعد تحديد الكود والنقر بالزر الأيمن، قائمة من ثلاثة بنود «نسخ التحديد / لصق في محادثة جديدة / لصق في أحدث محادثة»](https://raw.githubusercontent.com/laraveladmin-cn/dsh-files-workbench/main/docs/images/preview-selection.en.jpg) |
+
+| ④ الإشارة تدخل محرر المحادثة | ⑤ المعاينة المُقسّمة للملفات كبيرة الحجم |
+| --- | --- |
+| ![لقطة شاشة: تظهر إشارة الكود كحبّة في محرر المحادثة، وهي مسودة فقط ولا تُرسل تلقائيًا](https://raw.githubusercontent.com/laraveladmin-cn/dsh-files-workbench/main/docs/images/preview-chat.en.jpg) | ![لقطة شاشة: معاينة مُقسّمة لملف كبير الحجم، تقرأ 256 KiB فقط لكل مقطع، مع المقطع السابق / المقطع التالي / الانتقال إلى البايت / نسخ هذا المقطع](https://raw.githubusercontent.com/laraveladmin-cn/dsh-files-workbench/main/docs/images/preview-segmented.en.jpg) |
 
 **منضدة ملفات مساحة العمل** ليست متصفح ملفات آخر: إنها تُحسّن صفحة «الملفات» الخاصة بـ DeepSeek Harness نفسها. تضيف فقط أيقونة واحدة **«شجرة مساحة العمل»** إلى شريط عنوان تلك الصفحة، وتضم قائمتها خمسة بنود: التثبيت، ومعاينة بعلامة تبويب جديدة، ومعاينة في المكان، و«إظهار الملفات والمجلدات المخفية»، و«حول الإضافة والدعم» (يظهر بندا المعاينة فقط بعد التثبيت). فتح الشجرة يضيء التثبيت ويقسم الشريط الجانبي الأيمن إلى جزأين؛ النقر على ملف يسلّمه إلى معاينة DSH الأصلية. افتراضيًا يُفتح كل ملف في علامة تبويب معاينة جديدة مثل المحرر، وبنقرة واحدة يمكن العودة إلى علامة تبويب واحدة للاستبدال في المكان. وتبقى عناصر المسار والتحديث والبحث وقائمة VS Code دون تغيير.
 
@@ -53,6 +61,16 @@
 
 مجموعة QQ: **391528810** — امسح الرمز للانضمام.
 
+الإصدار 0.15.2 · [GitHub](https://github.com/laraveladmin-cn/dsh-files-workbench) · [Gitee](https://gitee.com/zsping1989/dsh-files-workbench). قسم «ادعم المشروع» في README يحمل رموز QR للتبرع الخاصة بالمؤلف؛ و**«حول الإضافة والدعم»** في قائمة أيقونة شريط عنوان صفحة الملفات يفتح الحوار نفسه داخل DSH، حيث يمكن تكبير رموز QR في مكانها؛ و**«تفاصيل الإضافة ›»** في الحوار ينتقل إلى صفحة هذه الإضافة في لوحة **الإضافات** (Plugins) في DSH، جاهزة للتمكين أو التعطيل أو التهيئة.
+
+## الدعم
+
+| حول الإضافة والدعم | تكبير رمز QR داخل التطبيق |
+| --- | --- |
+| ![حوار حول الإضافة والدعم](https://raw.githubusercontent.com/laraveladmin-cn/dsh-files-workbench/main/docs/images/support.en.png) | ![رمز QR مكبَّر](https://raw.githubusercontent.com/laraveladmin-cn/dsh-files-workbench/main/docs/images/zoom.en.png) |
+
 [![رمز QR لمجموعة LaravelAdmin على QQ](https://cdn.jsdelivr.net/gh/laraveladmin-cn/dsh-stay-awake@main/docs/images/qq-group.png)](https://cdn.jsdelivr.net/gh/laraveladmin-cn/dsh-stay-awake@main/docs/images/qq-group.png)
 
-الإصدار 0.15.1 · [GitHub](https://github.com/laraveladmin-cn/dsh-files-workbench) · [Gitee](https://gitee.com/zsping1989/dsh-files-workbench). قسم «ادعم المشروع» في README يحمل رموز QR للتبرع الخاصة بالمؤلف؛ و**«حول الإضافة والدعم»** في قائمة أيقونة شريط عنوان صفحة الملفات يفتح الحوار نفسه داخل DSH، حيث يمكن تكبير رموز QR في مكانها؛ و**«تفاصيل الإضافة ›»** في الحوار ينتقل إلى صفحة هذه الإضافة في لوحة **الإضافات** (Plugins) في DSH، جاهزة للتمكين أو التعطيل أو التهيئة.
+| Alipay | WeChat Pay |
+| --- | --- |
+| [![رمز QR لـ Alipay](https://www.laraveladmin.cn/dist/img/alipay.jpg)](https://www.laraveladmin.cn/dist/img/alipay.jpg) | [![رمز QR لـ WeChat Pay](https://www.laraveladmin.cn/dist/img/wxpay-2026.jpg)](https://www.laraveladmin.cn/dist/img/wxpay-2026.jpg) |

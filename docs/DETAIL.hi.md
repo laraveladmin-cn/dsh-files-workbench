@@ -1,7 +1,15 @@
 <!--LANG_SWITCH-->
 [简体中文](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.zh.md) · [繁體中文](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.zh-Hant.md) · [English](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.en.md) · [العربية](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.ar.md) · [Deutsch](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.de.md) · [Español](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.es.md) · [Français](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.fr.md) · **हिन्दी** · [Bahasa Indonesia](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.id.md) · [Italiano](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.it.md) · [日本語](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.ja.md) · [한국어](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.ko.md) · [Nederlands](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.nl.md) · [Polski](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.pl.md) · [Português](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.pt.md) · [Русский](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.ru.md) · [ไทย](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.th.md) · [Türkçe](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.tr.md) · [Tiếng Việt](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.vi.md)
 
-![मूल फ़ाइलें पेज के हेडर में एक ही “वर्कस्पेस ट्री” आइकन जुड़ता है जिसका मेन्यू पिन, पूर्वावलोकन के तरीके, छिपी फ़ाइलें दिखाना और अन्य विकल्प दिखाता है; दायाँ पैन DSH के मूल पूर्वावलोकन के दो टैब दिखाता है](images/window.en.png)
+![स्क्रीनशॉट: बाईं ओर पिन की गई डायरेक्टरी ट्री, दाईं ओर DSH का मूल कोड पूर्वावलोकन, डिफ़ॉल्ट रूप से प्रति फ़ाइल एक टैब](https://raw.githubusercontent.com/laraveladmin-cn/dsh-files-workbench/main/docs/images/preview-pinned.en.jpg)
+
+| ② वर्कस्पेस ट्री मेन्यू | ③ चयन के बाद राइट-क्लिक |
+| --- | --- |
+| ![स्क्रीनशॉट: वर्कस्पेस ट्री मेन्यू में पिन, नए टैब/इन-प्लेस पूर्वावलोकन, छिपी फ़ाइलें दिखाएँ, सात फ़ीचर स्विच और परिचय और समर्थन](https://raw.githubusercontent.com/laraveladmin-cn/dsh-files-workbench/main/docs/images/preview-menu.en.jpg) | ![स्क्रीनशॉट: कोड चुनने के बाद राइट-क्लिक मेन्यू में तीन विकल्प — चयन कॉपी करें / नई बातचीत में पेस्ट करें / हाल की बातचीत में पेस्ट करें](https://raw.githubusercontent.com/laraveladmin-cn/dsh-files-workbench/main/docs/images/preview-selection.en.jpg) |
+
+| ④ संदर्भ बातचीत इनपुट बॉक्स में | ⑤ अति-बड़ी फ़ाइलों का खंडित पूर्वावलोकन |
+| --- | --- |
+| ![स्क्रीनशॉट: कोड संदर्भ बातचीत इनपुट बॉक्स में कैप्सूल के रूप में दिखता है — केवल ड्राफ़्ट, कभी अपने आप नहीं भेजा जाता](https://raw.githubusercontent.com/laraveladmin-cn/dsh-files-workbench/main/docs/images/preview-chat.en.jpg) | ![स्क्रीनशॉट: अति-बड़ी फ़ाइल का खंडित पूर्वावलोकन, प्रति खंड केवल 256 KiB, पिछला / अगला खंड, बाइट पर जाएँ, यह खंड कॉपी करें](https://raw.githubusercontent.com/laraveladmin-cn/dsh-files-workbench/main/docs/images/preview-segmented.en.jpg) |
 
 **वर्कस्पेस फ़ाइल वर्कबेंच** कोई दूसरा फ़ाइल ब्राउज़र नहीं है: यह DeepSeek Harness के अपने “फ़ाइलें” पेज को बेहतर बनाता है। यह उस पेज के हेडर में बस एक **“वर्कस्पेस ट्री” आइकन** जोड़ता है, जिसके मेन्यू में पाँच आइटम हैं: पिन, नए टैब में पूर्वावलोकन, इन-प्लेस पूर्वावलोकन, छिपी फ़ाइलें और फ़ोल्डर दिखाएँ और परिचय और समर्थन (पूर्वावलोकन वाली दोनों पंक्तियाँ केवल पिन होने पर दिखती हैं)। ट्री खुलने पर पिन जल जाता है और दायाँ साइडबार दो पैन में बँट जाता है; किसी फ़ाइल पर क्लिक करने से वह DSH के मूल पूर्वावलोकन को सौंप दी जाती है। डिफ़ॉल्ट रूप से हर फ़ाइल एडिटर की तरह नए पूर्वावलोकन टैब में खुलती है, और एक क्लिक से वापस एक ही टैब पर जगह-पर-बदलाव पर लौटा जा सकता है। पथ, रीफ़्रेश, खोज और VS Code मेन्यू अछूते रहते हैं।
 
@@ -53,6 +61,16 @@
 
 QQ समूह: **391528810** — जुड़ने के लिए स्कैन करें।
 
+संस्करण 0.15.2 · [GitHub](https://github.com/laraveladmin-cn/dsh-files-workbench) · [Gitee](https://gitee.com/zsping1989/dsh-files-workbench)। README के “परियोजना का समर्थन करें” खंड में लेखक के दान कोड हैं; फ़ाइलें हेडर के आइकन के मेन्यू में **परिचय और समर्थन** वही डायलॉग DSH के भीतर खोलता है, जहाँ QR कोड मौके पर ही बड़े किए जा सकते हैं। डायलॉग में **प्लगइन विवरण ›** इस प्लगइन के पेज पर DSH के **Plugins** पैनल में ले जाता है, जहाँ इसे सक्षम, अक्षम या कॉन्फ़िगर किया जा सकता है।
+
+## समर्थन
+
+| परिचय और समर्थन | ऐप में बड़ा किया गया QR कोड |
+| --- | --- |
+| ![परिचय और समर्थन डायलॉग](https://raw.githubusercontent.com/laraveladmin-cn/dsh-files-workbench/main/docs/images/support.en.png) | ![बड़ा किया गया QR कोड](https://raw.githubusercontent.com/laraveladmin-cn/dsh-files-workbench/main/docs/images/zoom.en.png) |
+
 [![LaravelAdmin QQ समूह QR कोड](https://cdn.jsdelivr.net/gh/laraveladmin-cn/dsh-stay-awake@main/docs/images/qq-group.png)](https://cdn.jsdelivr.net/gh/laraveladmin-cn/dsh-stay-awake@main/docs/images/qq-group.png)
 
-संस्करण 0.15.1 · [GitHub](https://github.com/laraveladmin-cn/dsh-files-workbench) · [Gitee](https://gitee.com/zsping1989/dsh-files-workbench)। README के “परियोजना का समर्थन करें” खंड में लेखक के दान कोड हैं; फ़ाइलें हेडर के आइकन के मेन्यू में **परिचय और समर्थन** वही डायलॉग DSH के भीतर खोलता है, जहाँ QR कोड मौके पर ही बड़े किए जा सकते हैं। डायलॉग में **प्लगइन विवरण ›** इस प्लगइन के पेज पर DSH के **Plugins** पैनल में ले जाता है, जहाँ इसे सक्षम, अक्षम या कॉन्फ़िगर किया जा सकता है।
+| Alipay | WeChat Pay |
+| --- | --- |
+| [![Alipay QR कोड](https://www.laraveladmin.cn/dist/img/alipay.jpg)](https://www.laraveladmin.cn/dist/img/alipay.jpg) | [![WeChat Pay QR कोड](https://www.laraveladmin.cn/dist/img/wxpay-2026.jpg)](https://www.laraveladmin.cn/dist/img/wxpay-2026.jpg) |

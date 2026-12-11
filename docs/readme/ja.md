@@ -5,7 +5,7 @@
 <!--LANG_SWITCH-->
 [简体中文](../../README.md) · [繁體中文](zh-Hant.md) · [English](en.md) · [العربية](ar.md) · [Deutsch](de.md) · [Español](es.md) · [Français](fr.md) · [हिन्दी](hi.md) · [Bahasa Indonesia](id.md) · [Italiano](it.md) · **日本語** · [한국어](ko.md) · [Nederlands](nl.md) · [Polski](pl.md) · [Português](pt.md) · [Русский](ru.md) · [ไทย](th.md) · [Türkçe](tr.md) · [Tiếng Việt](vi.md)
 
-`dsh-files-workbench` · v0.15.1 · macOS / Windows / Linux · DSH `>= 0.2.2-rc.5` · MIT
+`dsh-files-workbench` · v0.15.2 · macOS / Windows / Linux · DSH `>= 0.2.2-rc.5` · MIT
 
 ## 解決する課題
 
@@ -28,13 +28,15 @@ DSH 標準の「ファイル」ページでは、ファイルを開くとツリ�
 
 ## スクリーンショット
 
-![赤枠: 標準の「ファイル」ページのヘッダーに追加されたワークスペースツリーアイコン 1 つと、固定・プレビュー方式・隠しファイルの表示などのオプションが並ぶそのメニュー、右ペインは DSH 標準のプレビュー](../images/window.en.png)
+![スクリーンショット: 左に固定されたディレクトリツリー、右に DSH 標準のコードプレビュー、既定ではファイルごとに 1 タブ](../images/preview-pinned.en.jpg)
 
-> 凡例: ① 標準ページのヘッダーに追加された 1 つのワークスペースツリーアイコンとそのメニュー（固定 · 固定済み / ファイルごとに新しいタブ / その場でプレビュー / 隠しファイルを表示 / …）。② 標準の「ファイル」ページ — 開くと固定されます。③ DeepSeek Harness の標準プレビュー — 既定ではファイルごとに 1 タブで、その場での置き換えに切り替えられます。
-
-| 概要とサポート | QR コードをアプリ内で拡大 |
+| ② ワークスペースツリーのメニュー | ③ 選択後の右クリック |
 | --- | --- |
-| ![概要とサポートのダイアログ](../images/support.en.png) | ![拡大表示した QR コード](../images/zoom.en.png) |
+| ![スクリーンショット: ワークスペースツリーのメニューに固定、新規タブ/その場でのプレビュー、隠しファイルの表示、7 つの機能スイッチ、概要とサポート](../images/preview-menu.en.jpg) | ![スクリーンショット: コードを選択して右クリックすると、3 項目のメニュー「選択範囲をコピー / 新しい会話に貼り付け / 最近の会話に貼り付け」](../images/preview-selection.en.jpg) |
+
+| ④ 引用が会話の入力欄に入る | ⑤ サイズ超過ファイルの分割プレビュー |
+| --- | --- |
+| ![スクリーンショット: コードの引用が会話の入力欄にカプセルとして表示され、下書きのみで自動送信されない](../images/preview-chat.en.jpg) | ![スクリーンショット: サイズ超過ファイルの分割プレビュー。1 セグメントあたり 256 KiB のみ読み取り、前のセグメント / 次のセグメント / バイト位置へ移動 / このセグメントをコピー](../images/preview-segmented.en.jpg) |
 
 **開き方**
 
@@ -97,6 +99,10 @@ QQ グループ: **391528810** — スキャンして参加。質問、提案、
 | Alipay | WeChat Pay |
 | --- | --- |
 | [![Alipay の QR コード](https://www.laraveladmin.cn/dist/img/alipay.jpg)](https://www.laraveladmin.cn/dist/img/alipay.jpg) | [![WeChat Pay の QR コード](https://www.laraveladmin.cn/dist/img/wxpay-2026.jpg)](https://www.laraveladmin.cn/dist/img/wxpay-2026.jpg) |
+
+| 概要とサポート | QR コードをアプリ内で拡大 |
+| --- | --- |
+| ![概要とサポートのダイアログ](../images/support.en.png) | ![拡大表示した QR コード](../images/zoom.en.png) |
 
 同じ入口はプラグイン内にもあります: ファイルページのヘッダーのアイコン → メニューの最後の項目「概要とサポート」。バージョン、QQ グループの QR コード、支援用の QR コードがすべてそこにあり、QR コードをクリックするとブラウザを開かずに DSH 内で拡大されます。
 

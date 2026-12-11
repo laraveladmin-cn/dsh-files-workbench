@@ -1,7 +1,15 @@
 <!--LANG_SWITCH-->
 [简体中文](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.zh.md) · [繁體中文](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.zh-Hant.md) · [English](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.en.md) · [العربية](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.ar.md) · [Deutsch](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.de.md) · [Español](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.es.md) · [Français](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.fr.md) · [हिन्दी](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.hi.md) · [Bahasa Indonesia](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.id.md) · [Italiano](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.it.md) · [日本語](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.ja.md) · **한국어** · [Nederlands](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.nl.md) · [Polski](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.pl.md) · [Português](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.pt.md) · [Русский](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.ru.md) · [ไทย](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.th.md) · [Türkçe](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.tr.md) · [Tiếng Việt](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.vi.md)
 
-![표준 '파일' 페이지 헤더에 워크스페이스 트리 아이콘 하나가 추가되고, 그 메뉴에 고정·미리보기 방식·숨김 파일 표시 등 옵션이 들어 있습니다. 오른쪽 칸에는 기본 미리보기 탭 두 개가 표시됩니다](images/window.en.png)
+![스크린샷: 왼쪽에 고정된 디렉터리 트리, 오른쪽에 DSH 기본 코드 미리보기, 기본적으로 파일마다 탭 하나](https://raw.githubusercontent.com/laraveladmin-cn/dsh-files-workbench/main/docs/images/preview-pinned.en.jpg)
+
+| ② 워크스페이스 트리 메뉴 | ③ 선택 후 마우스 오른쪽 버튼 |
+| --- | --- |
+| ![스크린샷: 워크스페이스 트리 메뉴에 고정, 새 탭/제자리 미리보기, 숨김 파일 표시, 일곱 가지 기능 스위치, 소개 및 지원](https://raw.githubusercontent.com/laraveladmin-cn/dsh-files-workbench/main/docs/images/preview-menu.en.jpg) | ![스크린샷: 코드를 선택한 뒤 마우스 오른쪽 버튼 메뉴에 세 항목 — 선택 항목 복사 / 새 대화에 붙여넣기 / 최근 대화에 붙여넣기](https://raw.githubusercontent.com/laraveladmin-cn/dsh-files-workbench/main/docs/images/preview-selection.en.jpg) |
+
+| ④ 인용이 대화 입력창으로 | ⑤ 용량 초과 파일 분할 미리보기 |
+| --- | --- |
+| ![스크린샷: 코드 인용이 대화 입력창에 캡슐로 표시되며 초안으로만 남고 자동 전송되지 않음](https://raw.githubusercontent.com/laraveladmin-cn/dsh-files-workbench/main/docs/images/preview-chat.en.jpg) | ![스크린샷: 용량 초과 파일 분할 미리보기, 세그먼트마다 256 KiB만 읽고 이전/다음 세그먼트, 바이트로 이동, 이 세그먼트 복사](https://raw.githubusercontent.com/laraveladmin-cn/dsh-files-workbench/main/docs/images/preview-segmented.en.jpg) |
 
 **워크스페이스 파일 워크벤치**는 또 하나의 파일 브라우저가 아니라 DeepSeek Harness 자체 '파일' 페이지를 강화합니다. 페이지 헤더에 **워크스페이스 트리 아이콘** 하나를 추가하고, 그 메뉴에 고정·새 탭 미리보기·제자리 미리보기·숨김 파일 및 폴더 표시·소개 및 지원 다섯 항목을 넣습니다(미리보기 방식 두 줄은 고정 중에만 표시됩니다). 트리를 열면 핀이 켜지고 오른쪽 사이드바가 두 칸으로 나뉘며, 파일을 클릭하면 DSH 기본 미리보기로 넘어갑니다. 기본적으로 편집기처럼 파일마다 새 미리보기 탭에서 열리고, 한 번의 클릭으로 탭 하나를 제자리에서 바꾸는 방식으로 되돌릴 수 있습니다. 경로, 새로고침, 검색, VS Code 메뉴는 그대로 유지됩니다.
 
@@ -53,6 +61,16 @@
 
 QQ 그룹: **391528810** — 스캔해서 참여하세요.
 
+버전 0.15.2 · [GitHub](https://github.com/laraveladmin-cn/dsh-files-workbench) · [Gitee](https://gitee.com/zsping1989/dsh-files-workbench). README의 '프로젝트 후원' 섹션에 작성자의 후원 QR 코드가 있습니다. 파일 헤더 아이콘 메뉴의 **소개 및 지원**에서 같은 대화상자를 열 수 있고 QR 코드는 그 자리에서 확대됩니다. 대화상자의 **플러그인 정보 ›**는 DSH 플러그인 관리에서 이 플러그인의 페이지를 열어 활성화/비활성화/설정을 할 수 있게 합니다.
+
+## 지원
+
+| 소개 및 지원 | 앱 안에서 확대한 QR 코드 |
+| --- | --- |
+| ![소개 및 지원 대화상자](https://raw.githubusercontent.com/laraveladmin-cn/dsh-files-workbench/main/docs/images/support.en.png) | ![확대한 QR 코드](https://raw.githubusercontent.com/laraveladmin-cn/dsh-files-workbench/main/docs/images/zoom.en.png) |
+
 [![LaravelAdmin QQ 그룹 QR 코드](https://cdn.jsdelivr.net/gh/laraveladmin-cn/dsh-stay-awake@main/docs/images/qq-group.png)](https://cdn.jsdelivr.net/gh/laraveladmin-cn/dsh-stay-awake@main/docs/images/qq-group.png)
 
-버전 0.15.1 · [GitHub](https://github.com/laraveladmin-cn/dsh-files-workbench) · [Gitee](https://gitee.com/zsping1989/dsh-files-workbench). README의 '프로젝트 후원' 섹션에 작성자의 후원 QR 코드가 있습니다. 파일 헤더 아이콘 메뉴의 **소개 및 지원**에서 같은 대화상자를 열 수 있고 QR 코드는 그 자리에서 확대됩니다. 대화상자의 **플러그인 정보 ›**는 DSH 플러그인 관리에서 이 플러그인의 페이지를 열어 활성화/비활성화/설정을 할 수 있게 합니다.
+| Alipay | WeChat Pay |
+| --- | --- |
+| [![Alipay QR 코드](https://www.laraveladmin.cn/dist/img/alipay.jpg)](https://www.laraveladmin.cn/dist/img/alipay.jpg) | [![WeChat Pay QR 코드](https://www.laraveladmin.cn/dist/img/wxpay-2026.jpg)](https://www.laraveladmin.cn/dist/img/wxpay-2026.jpg) |

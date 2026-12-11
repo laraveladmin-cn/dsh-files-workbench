@@ -77,7 +77,7 @@ test('detail pages exist for every locale with a screenshot', () => {
     // Full detail pages start with the generated language switcher and embed a
     // localized screenshot; the richer contract is checked in docs.test.mjs.
     assert.match(detail, /^<!--LANG_SWITCH-->/, `${locale}: detail page starts with switcher`)
-    assert.match(detail, /!\[[^\]]+\]\(images\/[^)]+\.png\)/, `${locale}: detail page embeds a screenshot`)
+    assert.match(detail, /!\[[^\]]+\]\((?:https?:\/\/[^)]+|images\/[^)]+\.(?:png|jpg))\)/, `${locale}: detail page embeds a screenshot`)
   }
 })
 

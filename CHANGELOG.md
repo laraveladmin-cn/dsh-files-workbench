@@ -1,5 +1,16 @@
 # 变更记录 · Changelog
 
+## 0.15.2 — 2026-12-11
+
+### 文档与市场截图：功能预览图补齐，支持/捐助图片移到文末
+
+- **问题**：插件市场安装详情的截图按 README 语义挑选，之前 README 只有一张主图，且「关于与支持 / 放大二维码」夹在截图区中间；DSH 插件管理详情页（`docs/DETAIL.*.md`）的图片用的是相对路径，宿主 Markdown 渲染器会丢弃相对链接，导致详情页预览图显示不全。
+- **截图重排**：新增中英各 5 张功能预览图（`docs/images/preview-*.zh.jpg` / `.en.jpg`）：固定树 + DSH 原生预览、工作区树菜单、选中右键三项、引用进入会话输入框、超限文件分段预览；README 的「截图 / Screenshots」重写为这 5 张 + 打开流程两图，市场会优先取到主功能图。
+- **支持图片移到文末**：README 里「关于与支持 / 二维码应用内放大」两图从截图区移到最后的支持章节；QQ 群、支付宝 / 微信收款码仍保留在文档末尾，捐助与支持图片不再和功能截图混在一起。
+- **详情页图片改为绝对地址**：19 份 `docs/DETAIL.*.md` 的首图与支持区图片改成 `https://raw.githubusercontent.com/laraveladmin-cn/dsh-files-workbench/main/docs/images/…`，并补上 5 张功能图；支持/捐助图片统一放在文末的 Support 小节。宿主详情页与市场都能正常加载。
+- **市场描述补充能力**：`market/index.json` 的 en/zh 描述加入「选中代码/文字可粘贴到对话（含 Markdown/PDF/Office 与 Excel/CSV/TSV 表格）、⌘/Ctrl+点击代码跳转、复制路径、软链接与超限分段预览」。
+- **验证**：新增/引用的 GitHub raw 图片 URL 均 200；`node --test test/docs.test.mjs` 与 `npm test` 全绿；`npm run check` 全链通过；19 语言文件同步。
+
 ## 0.15.1 — 2026-12-11
 
 ### 修复：Host 半的 HTTP 路由接入 DSH 连接准入层

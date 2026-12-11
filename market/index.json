@@ -5,8 +5,8 @@
     "zh": "工作区文件工作台"
   },
   "description": {
-    "en": "Turns the native “Workspace Files” page into an editor-style pinned tree plus preview tabs: a single header icon opens a menu to pin the tree, switch between new-tab and in-place preview, show hidden files/folders, preview files whose single page exceeds the host's 2 MB cap in bounded 256 KiB segments, and open about & support. Opening the tree pins it and splits the sidebar; clicking a file opens DSH's native preview, one tab per file by default. 19 UI languages. QQ group: 391528810.",
-    "zh": "把 DeepSeek Harness 原生「工作区文件」页变成编辑器式的固定树 + 预览标签：标题栏一个图标打开菜单，可固定/取消固定、切换「新标签预览 / 原位预览」、显示隐藏文件/目录、对单行超过 2 MB 的文件按 256 KiB 只读分段预览、打开关于与支持；打开即固定并自动分栏，点文件交给 DSH 原生预览，默认每个文件一个新标签。含 19 种界面语言。QQ 群：391528810。"
+    "en": "Turns the native “Workspace Files” page into an editor-style pinned tree plus preview tabs: one header icon opens a menu to pin the tree, switch new-tab/in-place preview, show hidden files/folders, toggle seven preview switches, and open about & support. Clicking a file opens DSH's native preview, one tab per file by default; ⌘/Ctrl-click code jumps to definitions, the copy-path control and selected code/text can be pasted into the conversation (including Markdown/PDF/Office and Excel/CSV/TSV tables), symlinked files open through their real target, and oversized single-line files get a bounded 256 KiB segmented reader. 19 UI languages. QQ group: 391528810.",
+    "zh": "把 DeepSeek Harness 原生「工作区文件」页变成编辑器式的固定树 + 预览标签：标题栏一个图标打开菜单，可固定/取消固定、切换「新标签预览 / 原位预览」、显示隐藏文件/目录、七个预览功能开关、打开关于与支持；打开即固定并自动分栏，点文件交给 DSH 原生预览，默认每个文件一个新标签；⌘/Ctrl+点击代码跳转定义，复制路径与选中的代码/文字可粘贴到对话（含 Markdown/PDF/Office 与 Excel/CSV/TSV 表格），软链接按真实目标预览，单行超限文件按 256 KiB 分段只读。含 19 种界面语言。QQ 群：391528810。"
   },
   "metadata": {
     "categories": {
@@ -33,8 +33,8 @@
         "zh": "工作区文件工作台"
       },
       "description": {
-        "en": "Turns the native “Workspace Files” page into an editor-style pinned tree plus preview tabs: a single header icon opens a menu to pin the tree, switch between new-tab and in-place preview, show hidden files/folders, preview files whose single page exceeds the host's 2 MB cap in bounded 256 KiB segments, and open about & support. Opening the tree pins it and splits the sidebar; clicking a file opens DSH's native preview, one tab per file by default. 19 UI languages. QQ group: 391528810.",
-        "zh": "把 DeepSeek Harness 原生「工作区文件」页变成编辑器式的固定树 + 预览标签：标题栏一个图标打开菜单，可固定/取消固定、切换「新标签预览 / 原位预览」、显示隐藏文件/目录、对单行超过 2 MB 的文件按 256 KiB 只读分段预览、打开关于与支持；打开即固定并自动分栏，点文件交给 DSH 原生预览，默认每个文件一个新标签。含 19 种界面语言。QQ 群：391528810。"
+        "en": "Turns the native “Workspace Files” page into an editor-style pinned tree plus preview tabs: one header icon opens a menu to pin the tree, switch new-tab/in-place preview, show hidden files/folders, toggle seven preview switches, and open about & support. Clicking a file opens DSH's native preview, one tab per file by default; ⌘/Ctrl-click code jumps to definitions, the copy-path control and selected code/text can be pasted into the conversation (including Markdown/PDF/Office and Excel/CSV/TSV tables), symlinked files open through their real target, and oversized single-line files get a bounded 256 KiB segmented reader. 19 UI languages. QQ group: 391528810.",
+        "zh": "把 DeepSeek Harness 原生「工作区文件」页变成编辑器式的固定树 + 预览标签：标题栏一个图标打开菜单，可固定/取消固定、切换「新标签预览 / 原位预览」、显示隐藏文件/目录、七个预览功能开关、打开关于与支持；打开即固定并自动分栏，点文件交给 DSH 原生预览，默认每个文件一个新标签；⌘/Ctrl+点击代码跳转定义，复制路径与选中的代码/文字可粘贴到对话（含 Markdown/PDF/Office 与 Excel/CSV/TSV 表格），软链接按真实目标预览，单行超限文件按 256 KiB 分段只读。含 19 种界面语言。QQ 群：391528810。"
       },
       "icon": "https://cdn.jsdelivr.net/npm/dsh-files-workbench/icon.svg",
       "author": "zhangshiping",
@@ -70,7 +70,7 @@
       },
       "versions": [
         {
-          "version": "0.15.1",
+          "version": "0.15.2",
           "publishTimestamp": 1796737760,
           "source": {
             "type": "npm"

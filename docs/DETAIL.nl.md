@@ -1,7 +1,15 @@
 <!--LANG_SWITCH-->
 [简体中文](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.zh.md) · [繁體中文](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.zh-Hant.md) · [English](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.en.md) · [العربية](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.ar.md) · [Deutsch](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.de.md) · [Español](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.es.md) · [Français](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.fr.md) · [हिन्दी](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.hi.md) · [Bahasa Indonesia](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.id.md) · [Italiano](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.it.md) · [日本語](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.ja.md) · [한국어](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.ko.md) · **Nederlands** · [Polski](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.pl.md) · [Português](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.pt.md) · [Русский](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.ru.md) · [ไทย](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.th.md) · [Türkçe](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.tr.md) · [Tiếng Việt](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.vi.md)
 
-![De titelbalk van de native pagina ‘Bestanden’ krijgt één pictogram van de werkruimteboom, met een menu voor vastmaken, de voorbeeldmodi, verborgen bestanden tonen en andere opties; het rechterpaneel toont twee native voorbeeldtabbladen van DSH](images/window.en.png)
+![Schermafbeelding: vastgemaakte mappenboom links, het native codevoorbeeld van DSH rechts, standaard één tabblad per bestand](https://raw.githubusercontent.com/laraveladmin-cn/dsh-files-workbench/main/docs/images/preview-pinned.en.jpg)
+
+| ② Menu van de werkruimteboom | ③ Rechtsklik na selectie |
+| --- | --- |
+| ![Schermafbeelding: het menu van de werkruimteboom met vastmaken, voorbeeld in nieuw tabblad/inline, verborgen bestanden tonen, zeven functieschakelaars en Over en ondersteuning](https://raw.githubusercontent.com/laraveladmin-cn/dsh-files-workbench/main/docs/images/preview-menu.en.jpg) | ![Schermafbeelding: na het selecteren van code het rechtsklikmenu met drie regels — Selectie kopiëren / Plakken in nieuw gesprek / Plakken in recent gesprek](https://raw.githubusercontent.com/laraveladmin-cn/dsh-files-workbench/main/docs/images/preview-selection.en.jpg) |
+
+| ④ Verwijzing in het gespreksveld | ⑤ Gesegmenteerd voorbeeld voor te grote bestanden |
+| --- | --- |
+| ![Schermafbeelding: de codewijzing verschijnt als een pil in het gespreksveld — alleen concept, wordt nooit automatisch verzonden](https://raw.githubusercontent.com/laraveladmin-cn/dsh-files-workbench/main/docs/images/preview-chat.en.jpg) | ![Schermafbeelding: gesegmenteerd voorbeeld van een te groot bestand, slechts 256 KiB per segment, met vorig/volgend segment, naar byte gaan en dit segment kopiëren](https://raw.githubusercontent.com/laraveladmin-cn/dsh-files-workbench/main/docs/images/preview-segmented.en.jpg) |
 
 **Werkbank voor werkruimtebestanden** is geen nieuwe bestandsbrowser: de plug-in verbetert de eigen pagina ‘Bestanden’ van DeepSeek Harness. Hij voegt slechts één **pictogram van de werkruimteboom** toe aan de titelbalk van die pagina — het menu bevat vijf items: vastmaken, nieuw tabblad per bestand, inline-voorbeeld, verborgen bestanden en mappen tonen en over en ondersteuning (de twee voorbeeldrijen verschijnen alleen als de boom is vastgemaakt). De boom openen laat de pin oplichten en splitst de rechterzijbalk in twee panelen; een klik op een bestand geeft het door aan het native voorbeeld van DSH. Standaard opent elk bestand een nieuw voorbeeldtabblad, zoals in een editor; met één klik schakel je terug naar één tabblad met vervangen ter plekke. Pad, vernieuwen, zoeken en het VS Code-menu blijven onaangeroerd.
 
@@ -53,6 +61,16 @@
 
 QQ-groep: **391528810** — scan om mee te doen.
 
+Versie 0.15.2 · [GitHub](https://github.com/laraveladmin-cn/dsh-files-workbench) · [Gitee](https://gitee.com/zsping1989/dsh-files-workbench). De sectie ‘Steun het project’ van de README bevat de donatiecodes van de auteur; **Over en ondersteuning** in het menu van het pictogram in de bestandstitelbalk opent hetzelfde dialoogvenster binnen DSH, waar QR-codes ter plekke vergroot kunnen worden; **Plug-in details ›** in het dialoogvenster springt naar de pagina van deze plug-in in het paneel **Plugins** van DSH, klaar om hem in te schakelen, uit te schakelen of te configureren.
+
+## Ondersteuning
+
+| Over en ondersteuning | QR-code vergroot in de app |
+| --- | --- |
+| ![Dialoogvenster Over en ondersteuning](https://raw.githubusercontent.com/laraveladmin-cn/dsh-files-workbench/main/docs/images/support.en.png) | ![Vergrote QR-code](https://raw.githubusercontent.com/laraveladmin-cn/dsh-files-workbench/main/docs/images/zoom.en.png) |
+
 [![QR-code van de LaravelAdmin QQ-groep](https://cdn.jsdelivr.net/gh/laraveladmin-cn/dsh-stay-awake@main/docs/images/qq-group.png)](https://cdn.jsdelivr.net/gh/laraveladmin-cn/dsh-stay-awake@main/docs/images/qq-group.png)
 
-Versie 0.15.1 · [GitHub](https://github.com/laraveladmin-cn/dsh-files-workbench) · [Gitee](https://gitee.com/zsping1989/dsh-files-workbench). De sectie ‘Steun het project’ van de README bevat de donatiecodes van de auteur; **Over en ondersteuning** in het menu van het pictogram in de bestandstitelbalk opent hetzelfde dialoogvenster binnen DSH, waar QR-codes ter plekke vergroot kunnen worden; **Plug-in details ›** in het dialoogvenster springt naar de pagina van deze plug-in in het paneel **Plugins** van DSH, klaar om hem in te schakelen, uit te schakelen of te configureren.
+| Alipay | WeChat Pay |
+| --- | --- |
+| [![QR-code voor Alipay](https://www.laraveladmin.cn/dist/img/alipay.jpg)](https://www.laraveladmin.cn/dist/img/alipay.jpg) | [![QR-code voor WeChat Pay](https://www.laraveladmin.cn/dist/img/wxpay-2026.jpg)](https://www.laraveladmin.cn/dist/img/wxpay-2026.jpg) |

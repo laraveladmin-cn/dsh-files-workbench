@@ -1,7 +1,15 @@
 <!--LANG_SWITCH-->
 [简体中文](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.zh.md) · [繁體中文](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.zh-Hant.md) · [English](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.en.md) · [العربية](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.ar.md) · [Deutsch](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.de.md) · [Español](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.es.md) · [Français](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.fr.md) · [हिन्दी](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.hi.md) · [Bahasa Indonesia](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.id.md) · [Italiano](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.it.md) · [日本語](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.ja.md) · [한국어](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.ko.md) · [Nederlands](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.nl.md) · **Polski** · [Português](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.pt.md) · [Русский](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.ru.md) · [ไทย](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.th.md) · [Türkçe](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.tr.md) · [Tiếng Việt](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.vi.md)
 
-![Nagłówek natywnej strony „Pliki” zyskuje jedną ikonę drzewa obszaru roboczego, której menu obejmuje przypnij, tryby podglądu, pokaż ukryte pliki i inne opcje; prawy panel pokazuje dwie karty natywnego podglądu DSH](images/window.en.png)
+![Zrzut ekranu: przypięte drzewo katalogów po lewej, natywny podgląd kodu DSH po prawej, domyślnie jedna karta na plik](https://raw.githubusercontent.com/laraveladmin-cn/dsh-files-workbench/main/docs/images/preview-pinned.en.jpg)
+
+| ② Menu drzewa obszaru roboczego | ③ Kliknięcie prawym po zaznaczeniu |
+| --- | --- |
+| ![Zrzut ekranu: menu drzewa obszaru roboczego z przypinaniem, podglądem w nowej karcie/w miejscu, pokazywaniem ukrytych plików, siedmioma przełącznikami funkcji i opcją O wtyczce i wsparcie](https://raw.githubusercontent.com/laraveladmin-cn/dsh-files-workbench/main/docs/images/preview-menu.en.jpg) | ![Zrzut ekranu: po zaznaczeniu kodu menu podręczne z trzema pozycjami — Kopiuj zaznaczenie / Wklej do nowej rozmowy / Wklej do ostatniej rozmowy](https://raw.githubusercontent.com/laraveladmin-cn/dsh-files-workbench/main/docs/images/preview-selection.en.jpg) |
+
+| ④ Odwołanie trafia do pola rozmowy | ⑤ Podgląd segmentami zbyt dużych plików |
+| --- | --- |
+| ![Zrzut ekranu: odwołanie do kodu pojawia się jako pigułka w polu rozmowy — tylko szkic, nigdy nie jest wysyłane automatycznie](https://raw.githubusercontent.com/laraveladmin-cn/dsh-files-workbench/main/docs/images/preview-chat.en.jpg) | ![Zrzut ekranu: podgląd segmentami zbyt dużego pliku, tylko 256 KiB na segment, z poprzednim/następnym segmentem, przejściem do bajtu i kopiowaniem segmentu](https://raw.githubusercontent.com/laraveladmin-cn/dsh-files-workbench/main/docs/images/preview-segmented.en.jpg) |
 
 **Warsztat plików obszaru roboczego** to nie kolejna przeglądarka plików: wzbogaca własną stronę „Pliki” DeepSeek Harness. Dodaje do jej nagłówka tylko jedną **ikonę drzewa obszaru roboczego** — jej menu zawiera pięć pozycji: przypnij, nowa karta dla każdego pliku, podgląd w miejscu, pokaż ukryte pliki i foldery oraz o wtyczce i wsparcie (dwa wiersze podglądu pojawiają się tylko przy przypiętym drzewie). Otwarcie drzewa zapala pinezkę i dzieli prawy pasek boczny na dwa panele; kliknięcie pliku przekazuje go do natywnego podglądu DSH. Domyślnie każdy plik otwiera się w nowej karcie podglądu, jak w edytorze; jedno kliknięcie przywraca pojedynczą kartę z podmianą w miejscu. Ścieżka, odświeżanie, wyszukiwanie i menu VS Code pozostają nietknięte.
 
@@ -53,6 +61,16 @@
 
 Grupa QQ: **391528810** — zeskanuj, aby dołączyć.
 
+Wersja 0.15.2 · [GitHub](https://github.com/laraveladmin-cn/dsh-files-workbench) · [Gitee](https://gitee.com/zsping1989/dsh-files-workbench). Sekcja „Wesprzyj projekt” w README zawiera kody na darowizny autora; **O wtyczce i wsparcie** w menu ikony w nagłówku plików otwiera to samo okno w DSH, gdzie kody QR można powiększyć na miejscu; **Szczegóły wtyczki ›** w oknie prowadzi do strony tej wtyczki w panelu **Plugins** DSH, gotowej do włączenia, wyłączenia lub skonfigurowania.
+
+## Wsparcie
+
+| O wtyczce i wsparcie | Kod QR powiększony w aplikacji |
+| --- | --- |
+| ![Okno O wtyczce i wsparcie](https://raw.githubusercontent.com/laraveladmin-cn/dsh-files-workbench/main/docs/images/support.en.png) | ![Powiększony kod QR](https://raw.githubusercontent.com/laraveladmin-cn/dsh-files-workbench/main/docs/images/zoom.en.png) |
+
 [![Kod QR grupy QQ LaravelAdmin](https://cdn.jsdelivr.net/gh/laraveladmin-cn/dsh-stay-awake@main/docs/images/qq-group.png)](https://cdn.jsdelivr.net/gh/laraveladmin-cn/dsh-stay-awake@main/docs/images/qq-group.png)
 
-Wersja 0.15.1 · [GitHub](https://github.com/laraveladmin-cn/dsh-files-workbench) · [Gitee](https://gitee.com/zsping1989/dsh-files-workbench). Sekcja „Wesprzyj projekt” w README zawiera kody na darowizny autora; **O wtyczce i wsparcie** w menu ikony w nagłówku plików otwiera to samo okno w DSH, gdzie kody QR można powiększyć na miejscu; **Szczegóły wtyczki ›** w oknie prowadzi do strony tej wtyczki w panelu **Plugins** DSH, gotowej do włączenia, wyłączenia lub skonfigurowania.
+| Alipay | WeChat Pay |
+| --- | --- |
+| [![Kod QR Alipay](https://www.laraveladmin.cn/dist/img/alipay.jpg)](https://www.laraveladmin.cn/dist/img/alipay.jpg) | [![Kod QR WeChat Pay](https://www.laraveladmin.cn/dist/img/wxpay-2026.jpg)](https://www.laraveladmin.cn/dist/img/wxpay-2026.jpg) |

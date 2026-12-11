@@ -1,7 +1,15 @@
 <!--LANG_SWITCH-->
 [简体中文](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.zh.md) · **繁體中文** · [English](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.en.md) · [العربية](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.ar.md) · [Deutsch](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.de.md) · [Español](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.es.md) · [Français](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.fr.md) · [हिन्दी](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.hi.md) · [Bahasa Indonesia](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.id.md) · [Italiano](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.it.md) · [日本語](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.ja.md) · [한국어](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.ko.md) · [Nederlands](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.nl.md) · [Polski](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.pl.md) · [Português](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.pt.md) · [Русский](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.ru.md) · [ไทย](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.th.md) · [Türkçe](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.tr.md) · [Tiếng Việt](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.vi.md)
 
-![原生「工作區檔案」頁標題列新增一個工作區目錄樹圖示，點開是固定、預覽方式、顯示隱藏檔案等選項的選單，右欄顯示兩個 DSH 原生預覽分頁](images/window.en.png)
+![預覽截圖：左側固定目錄樹，右側 DSH 原生程式碼預覽，預設每個檔案一個分頁](https://raw.githubusercontent.com/laraveladmin-cn/dsh-files-workbench/main/docs/images/preview-pinned.en.jpg)
+
+| ② 目錄樹選單 | ③ 選取內容後右鍵 |
+| --- | --- |
+| ![預覽截圖：選單包含固定、新分頁/原位預覽、顯示隱藏檔案、七個功能開關與關於與支援](https://raw.githubusercontent.com/laraveladmin-cn/dsh-files-workbench/main/docs/images/preview-menu.en.jpg) | ![預覽截圖：選取程式碼後右鍵，選單三項「複製選取內容 / 貼到新對話 / 貼到最近對話」](https://raw.githubusercontent.com/laraveladmin-cn/dsh-files-workbench/main/docs/images/preview-selection.en.jpg) |
+
+| ④ 引用進入對話輸入框 | ⑤ 超限檔案分段預覽 |
+| --- | --- |
+| ![預覽截圖：程式碼引用以膠囊出現在對話輸入框，只填草稿不自動送出](https://raw.githubusercontent.com/laraveladmin-cn/dsh-files-workbench/main/docs/images/preview-chat.en.jpg) | ![預覽截圖：超限檔案分段預覽，每段只讀 256 KiB，可上一段 / 下一段 / 跳到位元組 / 複製本段](https://raw.githubusercontent.com/laraveladmin-cn/dsh-files-workbench/main/docs/images/preview-segmented.en.jpg) |
 
 **工作區檔案工作台** 不是另一個檔案瀏覽器：它增強 DeepSeek Harness 自帶的「工作區檔案」頁。外掛只在該頁標題列加上**一個**工作區目錄樹圖示，其選單有五項：固定、新分頁預覽、原位預覽、顯示隱藏檔案/資料夾與關於與支援（兩項預覽方式僅在固定後出現）。打開樹時圖釘點亮、右側欄分成兩欄，點擊檔案交給 DSH 原生預覽。預設像編輯器一樣每個檔案開一個新預覽分頁，一鍵即可切回單一分頁原位替換。路徑、重新整理、搜尋與 VS Code 選單全都不動。
 
@@ -53,6 +61,16 @@
 
 QQ 群：**391528810**，掃碼加入。
 
+版本 0.15.2 · [GitHub](https://github.com/laraveladmin-cn/dsh-files-workbench) · [Gitee](https://gitee.com/zsping1989/dsh-files-workbench)。README 的「支持專案」一節有作者收款碼；檔案頁標題列圖示選單裡的「關於與支援」在 DSH 內開啟同一個對話框，二維碼可在該處放大；對話框底部的「外掛詳情 ›」會跳到 DSH 外掛管理裡本外掛的頁面，可隨時啟用、停用或設定。
+
+## 支持
+
+| 關於與支援 | 二維碼在應用程式內放大 |
+| --- | --- |
+| ![關於與支援對話框](https://raw.githubusercontent.com/laraveladmin-cn/dsh-files-workbench/main/docs/images/support.en.png) | ![放大顯示的二維碼](https://raw.githubusercontent.com/laraveladmin-cn/dsh-files-workbench/main/docs/images/zoom.en.png) |
+
 [![LaravelAdmin QQ 群二維碼](https://cdn.jsdelivr.net/gh/laraveladmin-cn/dsh-stay-awake@main/docs/images/qq-group.png)](https://cdn.jsdelivr.net/gh/laraveladmin-cn/dsh-stay-awake@main/docs/images/qq-group.png)
 
-版本 0.15.1 · [GitHub](https://github.com/laraveladmin-cn/dsh-files-workbench) · [Gitee](https://gitee.com/zsping1989/dsh-files-workbench)。README 的「支持專案」一節有作者收款碼；檔案頁標題列圖示選單裡的「關於與支援」在 DSH 內開啟同一個對話框，二維碼可在該處放大；對話框底部的「外掛詳情 ›」會跳到 DSH 外掛管理裡本外掛的頁面，可隨時啟用、停用或設定。
+| 支付寶 | 微信支付 |
+| --- | --- |
+| [![支付寶收款碼](https://www.laraveladmin.cn/dist/img/alipay.jpg)](https://www.laraveladmin.cn/dist/img/alipay.jpg) | [![微信支付收款碼](https://www.laraveladmin.cn/dist/img/wxpay-2026.jpg)](https://www.laraveladmin.cn/dist/img/wxpay-2026.jpg) |

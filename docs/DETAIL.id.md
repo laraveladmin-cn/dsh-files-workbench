@@ -1,7 +1,15 @@
 <!--LANG_SWITCH-->
 [简体中文](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.zh.md) · [繁體中文](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.zh-Hant.md) · [English](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.en.md) · [العربية](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.ar.md) · [Deutsch](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.de.md) · [Español](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.es.md) · [Français](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.fr.md) · [हिन्दी](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.hi.md) · **Bahasa Indonesia** · [Italiano](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.it.md) · [日本語](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.ja.md) · [한국어](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.ko.md) · [Nederlands](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.nl.md) · [Polski](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.pl.md) · [Português](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.pt.md) · [Русский](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.ru.md) · [ไทย](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.th.md) · [Türkçe](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.tr.md) · [Tiếng Việt](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.vi.md)
 
-![Header halaman File asli mendapat satu ikon “pohon ruang kerja” yang menunya berisi sematan, mode pratinjau, tampilkan file tersembunyi, dan opsi lain; panel kanan menampilkan dua tab pratinjau asli DSH](images/window.en.png)
+![Tangkapan layar: pohon direktori tersemat di kiri, pratinjau kode asli DSH di kanan, satu tab per file secara default](https://raw.githubusercontent.com/laraveladmin-cn/dsh-files-workbench/main/docs/images/preview-pinned.en.jpg)
+
+| ② Menu pohon ruang kerja | ③ Klik kanan setelah memilih |
+| --- | --- |
+| ![Tangkapan layar: menu pohon ruang kerja berisi sematan, pratinjau tab baru/di tempat, tampilkan file tersembunyi, tujuh sakelar fitur, dan Tentang & dukungan](https://raw.githubusercontent.com/laraveladmin-cn/dsh-files-workbench/main/docs/images/preview-menu.en.jpg) | ![Tangkapan layar: setelah memilih kode, menu klik kanan tiga item — Salin pilihan / Tempel ke percakapan baru / Tempel ke percakapan terbaru](https://raw.githubusercontent.com/laraveladmin-cn/dsh-files-workbench/main/docs/images/preview-selection.en.jpg) |
+
+| ④ Referensi masuk ke kotak percakapan | ⑤ Pratinjau segmen untuk file melebihi batas |
+| --- | --- |
+| ![Tangkapan layar: referensi kode muncul sebagai kapsul di kotak percakapan — hanya draf, tidak pernah terkirim otomatis](https://raw.githubusercontent.com/laraveladmin-cn/dsh-files-workbench/main/docs/images/preview-chat.en.jpg) | ![Tangkapan layar: pratinjau segmen file melebihi batas, hanya 256 KiB per segmen, dengan segmen sebelumnya / berikutnya / lompat ke byte / salin segmen ini](https://raw.githubusercontent.com/laraveladmin-cn/dsh-files-workbench/main/docs/images/preview-segmented.en.jpg) |
 
 **Meja Kerja File Ruang Kerja** bukan peramban file lain: plugin ini meningkatkan halaman “File” milik DeepSeek Harness sendiri. Ia hanya menambahkan satu **ikon “pohon ruang kerja”** ke header halaman itu, yang menunya berisi lima item: sematan, pratinjau tab baru, pratinjau di tempat, tampilkan file dan folder tersembunyi, dan tentang & dukungan (kedua baris pratinjau hanya muncul saat tersemat). Membuka pohon akan menyalakan sematan dan membagi bilah samping kanan menjadi dua panel; mengklik file menyerahkannya ke pratinjau asli DSH. Secara default setiap file terbuka di tab pratinjau baru seperti di editor; satu klik mengembalikannya ke satu tab dengan penggantian di tempat. Jalur, segarkan, pencarian, dan menu VS Code tidak tersentuh.
 
@@ -53,6 +61,16 @@
 
 Grup QQ: **391528810** — pindai untuk bergabung.
 
+Versi 0.15.2 · [GitHub](https://github.com/laraveladmin-cn/dsh-files-workbench) · [Gitee](https://gitee.com/zsping1989/dsh-files-workbench). Bagian “Dukung proyek ini” di README memuat kode donasi penulis; **Tentang & dukungan** di menu ikon header File membuka dialog yang sama di dalam DSH, tempat kode QR dapat diperbesar di tempat; **Detail plugin ›** di dialog membuka halaman plugin ini di panel **Plugins** DSH untuk mengaktifkan, menonaktifkan, atau mengonfigurasinya.
+
+## Dukungan
+
+| Tentang & dukungan | Kode QR diperbesar di aplikasi |
+| --- | --- |
+| ![Dialog tentang & dukungan](https://raw.githubusercontent.com/laraveladmin-cn/dsh-files-workbench/main/docs/images/support.en.png) | ![Kode QR diperbesar](https://raw.githubusercontent.com/laraveladmin-cn/dsh-files-workbench/main/docs/images/zoom.en.png) |
+
 [![Kode QR grup QQ LaravelAdmin](https://cdn.jsdelivr.net/gh/laraveladmin-cn/dsh-stay-awake@main/docs/images/qq-group.png)](https://cdn.jsdelivr.net/gh/laraveladmin-cn/dsh-stay-awake@main/docs/images/qq-group.png)
 
-Versi 0.15.1 · [GitHub](https://github.com/laraveladmin-cn/dsh-files-workbench) · [Gitee](https://gitee.com/zsping1989/dsh-files-workbench). Bagian “Dukung proyek ini” di README memuat kode donasi penulis; **Tentang & dukungan** di menu ikon header File membuka dialog yang sama di dalam DSH, tempat kode QR dapat diperbesar di tempat; **Detail plugin ›** di dialog membuka halaman plugin ini di panel **Plugins** DSH untuk mengaktifkan, menonaktifkan, atau mengonfigurasinya.
+| Alipay | WeChat Pay |
+| --- | --- |
+| [![Kode QR Alipay](https://www.laraveladmin.cn/dist/img/alipay.jpg)](https://www.laraveladmin.cn/dist/img/alipay.jpg) | [![Kode QR WeChat Pay](https://www.laraveladmin.cn/dist/img/wxpay-2026.jpg)](https://www.laraveladmin.cn/dist/img/wxpay-2026.jpg) |

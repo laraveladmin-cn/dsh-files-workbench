@@ -5,7 +5,7 @@
 <!--LANG_SWITCH-->
 [简体中文](../../README.md) · [繁體中文](zh-Hant.md) · [English](en.md) · [العربية](ar.md) · [Deutsch](de.md) · [Español](es.md) · [Français](fr.md) · [हिन्दी](hi.md) · [Bahasa Indonesia](id.md) · [Italiano](it.md) · [日本語](ja.md) · [한국어](ko.md) · [Nederlands](nl.md) · **Polski** · [Português](pt.md) · [Русский](ru.md) · [ไทย](th.md) · [Türkçe](tr.md) · [Tiếng Việt](vi.md)
 
-`dsh-files-workbench` · v0.15.1 · macOS / Windows / Linux · DSH `>= 0.2.2-rc.5` · MIT
+`dsh-files-workbench` · v0.15.2 · macOS / Windows / Linux · DSH `>= 0.2.2-rc.5` · MIT
 
 ## Jaki problem rozwiązuje
 
@@ -28,13 +28,15 @@ Ta wtyczka wypełnia tę lukę, niczego nie zastępując:
 
 ## Zrzuty ekranu
 
-![Czerwone ramki: nagłówek natywnej strony „Pliki” zyskuje jedną ikonę drzewa obszaru roboczego, której menu obejmuje przypnij, tryby podglądu, pokaż ukryte pliki i inne opcje; prawy panel to natywny podgląd DSH](../images/window.en.png)
+![Zrzut ekranu: przypięte drzewo katalogów po lewej, natywny podgląd kodu DSH po prawej, domyślnie jedna karta na plik](../images/preview-pinned.en.jpg)
 
-> Legenda: ① jedna ikona drzewa obszaru roboczego dodana do nagłówka natywnej strony i jej menu (Przypnij · Przypięte / Nowa karta dla każdego pliku / Podgląd w miejscu / Pokaż ukryte pliki / …); ② natywna strona „Pliki”, przypięta przy otwarciu; ③ natywny podgląd DeepSeek Harness — domyślnie jedna karta na plik, z możliwością przełączenia na podmianę w miejscu.
-
-| O wtyczce i wsparcie | Kod QR powiększony w aplikacji |
+| ② Menu drzewa obszaru roboczego | ③ Kliknięcie prawym po zaznaczeniu |
 | --- | --- |
-| ![Okno O wtyczce i wsparcie](../images/support.en.png) | ![Powiększony kod QR](../images/zoom.en.png) |
+| ![Zrzut ekranu: menu drzewa obszaru roboczego z przypinaniem, podglądem w nowej karcie/w miejscu, pokazywaniem ukrytych plików, siedmioma przełącznikami funkcji i opcją O wtyczce i wsparcie](../images/preview-menu.en.jpg) | ![Zrzut ekranu: po zaznaczeniu kodu menu podręczne z trzema pozycjami — Kopiuj zaznaczenie / Wklej do nowej rozmowy / Wklej do ostatniej rozmowy](../images/preview-selection.en.jpg) |
+
+| ④ Odwołanie trafia do pola rozmowy | ⑤ Podgląd segmentami zbyt dużych plików |
+| --- | --- |
+| ![Zrzut ekranu: odwołanie do kodu pojawia się jako pigułka w polu rozmowy — tylko szkic, nigdy nie jest wysyłane automatycznie](../images/preview-chat.en.jpg) | ![Zrzut ekranu: podgląd segmentami zbyt dużego pliku, tylko 256 KiB na segment, z poprzednim/następnym segmentem, przejściem do bajtu i kopiowaniem segmentu](../images/preview-segmented.en.jpg) |
 
 **Jak to otworzyć**
 
@@ -97,6 +99,10 @@ Jeśli Warsztat plików obszaru roboczego Ci pomaga, możesz postawić autorowi 
 | Alipay | WeChat Pay |
 | --- | --- |
 | [![Kod QR Alipay](https://www.laraveladmin.cn/dist/img/alipay.jpg)](https://www.laraveladmin.cn/dist/img/alipay.jpg) | [![Kod QR WeChat Pay](https://www.laraveladmin.cn/dist/img/wxpay-2026.jpg)](https://www.laraveladmin.cn/dist/img/wxpay-2026.jpg) |
+
+| O wtyczce i wsparcie | Kod QR powiększony w aplikacji |
+| --- | --- |
+| ![Okno O wtyczce i wsparcie](../images/support.en.png) | ![Powiększony kod QR](../images/zoom.en.png) |
 
 Ten sam punkt wejścia jest też we wtyczce: ikona w nagłówku plików → „O wtyczce i wsparcie” w jej menu, z wersją, kodem QR grupy QQ i kodami na darowizny; kod QR powiększa się w DSH zamiast otwierać przeglądarkę.
 

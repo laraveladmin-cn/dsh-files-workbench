@@ -5,7 +5,7 @@
 <!--LANG_SWITCH-->
 [简体中文](../../README.md) · [繁體中文](zh-Hant.md) · [English](en.md) · [العربية](ar.md) · [Deutsch](de.md) · [Español](es.md) · [Français](fr.md) · [हिन्दी](hi.md) · [Bahasa Indonesia](id.md) · [Italiano](it.md) · [日本語](ja.md) · [한국어](ko.md) · **Nederlands** · [Polski](pl.md) · [Português](pt.md) · [Русский](ru.md) · [ไทย](th.md) · [Türkçe](tr.md) · [Tiếng Việt](vi.md)
 
-`dsh-files-workbench` · v0.15.1 · macOS / Windows / Linux · DSH `>= 0.2.2-rc.5` · MIT
+`dsh-files-workbench` · v0.15.2 · macOS / Windows / Linux · DSH `>= 0.2.2-rc.5` · MIT
 
 ## Welk probleem het oplost
 
@@ -28,13 +28,15 @@ Deze plug-in vult die leemte zonder iets te vervangen:
 
 ## Schermafbeeldingen
 
-![Rode kaders: de titelbalk van de native pagina ‘Bestanden’ krijgt één pictogram van de werkruimteboom, met een menu voor vastmaken, de voorbeeldmodi, verborgen bestanden tonen en andere opties; het rechterpaneel is het native voorbeeld van DSH](../images/window.en.png)
+![Schermafbeelding: vastgemaakte mappenboom links, het native codevoorbeeld van DSH rechts, standaard één tabblad per bestand](../images/preview-pinned.en.jpg)
 
-> Legenda: ① het enkele pictogram van de werkruimteboom dat aan de titelbalk van de native pagina is toegevoegd, met het bijbehorende menu (Vastmaken · Vastgemaakt / Nieuw tabblad per bestand / Inline-voorbeeld / Verborgen bestanden tonen / …); ② de native pagina ‘Bestanden’, vastgezet bij openen; ③ het native voorbeeld van DeepSeek Harness — standaard één tabblad per bestand, omschakelbaar naar vervangen ter plekke.
-
-| Over en ondersteuning | QR-code vergroot in de app |
+| ② Menu van de werkruimteboom | ③ Rechtsklik na selectie |
 | --- | --- |
-| ![Dialoogvenster Over en ondersteuning](../images/support.en.png) | ![Vergrote QR-code](../images/zoom.en.png) |
+| ![Schermafbeelding: het menu van de werkruimteboom met vastmaken, voorbeeld in nieuw tabblad/inline, verborgen bestanden tonen, zeven functieschakelaars en Over en ondersteuning](../images/preview-menu.en.jpg) | ![Schermafbeelding: na het selecteren van code het rechtsklikmenu met drie regels — Selectie kopiëren / Plakken in nieuw gesprek / Plakken in recent gesprek](../images/preview-selection.en.jpg) |
+
+| ④ Verwijzing in het gespreksveld | ⑤ Gesegmenteerd voorbeeld voor te grote bestanden |
+| --- | --- |
+| ![Schermafbeelding: de codewijzing verschijnt als een pil in het gespreksveld — alleen concept, wordt nooit automatisch verzonden](../images/preview-chat.en.jpg) | ![Schermafbeelding: gesegmenteerd voorbeeld van een te groot bestand, slechts 256 KiB per segment, met vorig/volgend segment, naar byte gaan en dit segment kopiëren](../images/preview-segmented.en.jpg) |
 
 **Zo open je het**
 
@@ -97,6 +99,10 @@ Als de Werkbank voor werkruimtebestanden je helpt, kun je de auteur een kopje ko
 | Alipay | WeChat Pay |
 | --- | --- |
 | [![QR-code voor Alipay](https://www.laraveladmin.cn/dist/img/alipay.jpg)](https://www.laraveladmin.cn/dist/img/alipay.jpg) | [![QR-code voor WeChat Pay](https://www.laraveladmin.cn/dist/img/wxpay-2026.jpg)](https://www.laraveladmin.cn/dist/img/wxpay-2026.jpg) |
+
+| Over en ondersteuning | QR-code vergroot in de app |
+| --- | --- |
+| ![Dialoogvenster Over en ondersteuning](../images/support.en.png) | ![Vergrote QR-code](../images/zoom.en.png) |
 
 Dezelfde ingang zit ook in de plug-in: het pictogram in de bestandstitelbalk → ‘Over en ondersteuning’ in het menu, met de versie, de QR-code van de QQ-groep en de donatiecodes; een QR-code wordt binnen DSH vergroot in plaats van een browser te openen.
 

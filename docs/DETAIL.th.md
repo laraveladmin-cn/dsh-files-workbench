@@ -1,7 +1,15 @@
 <!--LANG_SWITCH-->
 [简体中文](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.zh.md) · [繁體中文](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.zh-Hant.md) · [English](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.en.md) · [العربية](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.ar.md) · [Deutsch](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.de.md) · [Español](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.es.md) · [Français](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.fr.md) · [हिन्दी](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.hi.md) · [Bahasa Indonesia](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.id.md) · [Italiano](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.it.md) · [日本語](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.ja.md) · [한국어](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.ko.md) · [Nederlands](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.nl.md) · [Polski](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.pl.md) · [Português](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.pt.md) · [Русский](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.ru.md) · **ไทย** · [Türkçe](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.tr.md) · [Tiếng Việt](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.vi.md)
 
-![แถบชื่อเรื่องของหน้าไฟล์ดั้งเดิมมีไอคอน “แผนผังพื้นที่ทำงาน” เพียงไอคอนเดียวซึ่งเปิดเมนูที่มีปักหมุด โหมดตัวอย่าง การแสดงไฟล์ที่ซ่อนอยู่ และตัวเลือกอื่น ๆ; บานหน้าต่างขวาแสดงแท็บตัวอย่างดั้งเดิมของ DSH สองแท็บ](images/window.en.png)
+![ภาพหน้าจอ: แผนผังไดเรกทอรีที่ปักหมุดทางซ้าย ตัวอย่างโค้ดดั้งเดิมของ DSH ทางขวา โดยค่าเริ่มต้นหนึ่งแท็บต่อไฟล์](https://raw.githubusercontent.com/laraveladmin-cn/dsh-files-workbench/main/docs/images/preview-pinned.en.jpg)
+
+| ② เมนูแผนผังพื้นที่ทำงาน | ③ คลิกขวาหลังเลือก |
+| --- | --- |
+| ![ภาพหน้าจอ: เมนูแผนผังพื้นที่ทำงานมีปักหมุด ตัวอย่างแท็บใหม่/ในตำแหน่งเดิม แสดงไฟล์ที่ซ่อนอยู่ สวิตช์ฟีเจอร์เจ็ดตัว และเกี่ยวกับและสนับสนุน](https://raw.githubusercontent.com/laraveladmin-cn/dsh-files-workbench/main/docs/images/preview-menu.en.jpg) | ![ภาพหน้าจอ: หลังเลือกโค้ดแล้วคลิกขวา เมนูสามรายการ — คัดลอกส่วนที่เลือก / วางในบทสนทนาใหม่ / วางในบทสนทนาล่าสุด](https://raw.githubusercontent.com/laraveladmin-cn/dsh-files-workbench/main/docs/images/preview-selection.en.jpg) |
+
+| ④ การอ้างอิงเข้าสู่ช่องสนทนา | ⑤ ตัวอย่างแบบแบ่งส่วนสำหรับไฟล์เกินขีดจำกัด |
+| --- | --- |
+| ![ภาพหน้าจอ: การอ้างอิงโค้ดแสดงเป็นแคปซูลในช่องสนทนา เป็นเพียงฉบับร่างและไม่ส่งอัตโนมัติ](https://raw.githubusercontent.com/laraveladmin-cn/dsh-files-workbench/main/docs/images/preview-chat.en.jpg) | ![ภาพหน้าจอ: ตัวอย่างแบบแบ่งส่วนของไฟล์เกินขีดจำกัด อ่านเพียง 256 KiB ต่อส่วน พร้อมส่วนก่อนหน้า / ส่วนถัดไป / ไปยังไบต์ / คัดลอกส่วนนี้](https://raw.githubusercontent.com/laraveladmin-cn/dsh-files-workbench/main/docs/images/preview-segmented.en.jpg) |
 
 **เวิร์กเบนช์ไฟล์ของพื้นที่ทำงาน** ไม่ใช่เบราว์เซอร์ไฟล์อีกตัว: มันเสริมหน้า “ไฟล์” ของ DeepSeek Harness เอง โดยเพิ่มเพียงไอคอนเดียว **“แผนผังพื้นที่ทำงาน”** ลงในแถบชื่อเรื่องของหน้านั้น ซึ่งเมนูมีห้ารายการ: ปักหมุด / แท็บใหม่ต่อไฟล์ / ตัวอย่างในตำแหน่งเดิม / แสดงไฟล์และโฟลเดอร์ที่ซ่อนอยู่ / เกี่ยวกับและสนับสนุน (สองรายการโหมดตัวอย่างจะแสดงเฉพาะเมื่อปักหมุดแล้ว) การเปิดแผนผังจะทำให้การปักหมุดสว่างขึ้นและแบ่งแถบด้านข้างขวาเป็นสองบานหน้าต่าง; การคลิกไฟล์จะส่งไฟล์นั้นให้ตัวอย่างดั้งเดิมของ DSH โดยค่าเริ่มต้นทุกไฟล์จะเปิดในแท็บตัวอย่างใหม่เหมือนในเอดิเตอร์ และคลิกครั้งเดียวก็กลับไปใช้แท็บเดียวแบบแทนที่ในตำแหน่งเดิมได้ พาธ รีเฟรช ค้นหา และเมนู VS Code ยังคงไม่ถูกแตะต้อง
 
@@ -53,6 +61,16 @@
 
 กลุ่ม QQ: **391528810** — สแกนเพื่อเข้าร่วม
 
+เวอร์ชัน 0.15.2 · [GitHub](https://github.com/laraveladmin-cn/dsh-files-workbench) · [Gitee](https://gitee.com/zsping1989/dsh-files-workbench) ส่วน “สนับสนุนโครงการ” ใน README มีรหัสบริจาคของผู้เขียน; **เกี่ยวกับและสนับสนุน** ในเมนูของไอคอนบนแถบชื่อเรื่องของหน้าไฟล์เปิดกล่องโต้ตอบเดียวกันภายใน DSH ซึ่งคิวอาร์โค้ดสามารถขยายได้ในตำแหน่งเดิม **รายละเอียดปลั๊กอิน ›** ในกล่องโต้ตอบจะเปิดหน้าของปลั๊กอินนี้ในแผง **Plugins** ของ DSH เพื่อให้เปิดใช้งาน ปิดใช้งาน หรือกำหนดค่าได้
+
+## การสนับสนุน
+
+| เกี่ยวกับและสนับสนุน | คิวอาร์โค้ดขยายในแอป |
+| --- | --- |
+| ![กล่องโต้ตอบเกี่ยวกับและสนับสนุน](https://raw.githubusercontent.com/laraveladmin-cn/dsh-files-workbench/main/docs/images/support.en.png) | ![คิวอาร์โค้ดที่ขยายแล้ว](https://raw.githubusercontent.com/laraveladmin-cn/dsh-files-workbench/main/docs/images/zoom.en.png) |
+
 [![คิวอาร์โค้ดกลุ่ม QQ LaravelAdmin](https://cdn.jsdelivr.net/gh/laraveladmin-cn/dsh-stay-awake@main/docs/images/qq-group.png)](https://cdn.jsdelivr.net/gh/laraveladmin-cn/dsh-stay-awake@main/docs/images/qq-group.png)
 
-เวอร์ชัน 0.15.1 · [GitHub](https://github.com/laraveladmin-cn/dsh-files-workbench) · [Gitee](https://gitee.com/zsping1989/dsh-files-workbench) ส่วน “สนับสนุนโครงการ” ใน README มีรหัสบริจาคของผู้เขียน; **เกี่ยวกับและสนับสนุน** ในเมนูของไอคอนบนแถบชื่อเรื่องของหน้าไฟล์เปิดกล่องโต้ตอบเดียวกันภายใน DSH ซึ่งคิวอาร์โค้ดสามารถขยายได้ในตำแหน่งเดิม **รายละเอียดปลั๊กอิน ›** ในกล่องโต้ตอบจะเปิดหน้าของปลั๊กอินนี้ในแผง **Plugins** ของ DSH เพื่อให้เปิดใช้งาน ปิดใช้งาน หรือกำหนดค่าได้
+| Alipay | WeChat Pay |
+| --- | --- |
+| [![คิวอาร์โค้ด Alipay](https://www.laraveladmin.cn/dist/img/alipay.jpg)](https://www.laraveladmin.cn/dist/img/alipay.jpg) | [![คิวอาร์โค้ด WeChat Pay](https://www.laraveladmin.cn/dist/img/wxpay-2026.jpg)](https://www.laraveladmin.cn/dist/img/wxpay-2026.jpg) |

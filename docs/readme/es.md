@@ -5,7 +5,7 @@
 <!--LANG_SWITCH-->
 [简体中文](../../README.md) · [繁體中文](zh-Hant.md) · [English](en.md) · [العربية](ar.md) · [Deutsch](de.md) · **Español** · [Français](fr.md) · [हिन्दी](hi.md) · [Bahasa Indonesia](id.md) · [Italiano](it.md) · [日本語](ja.md) · [한국어](ko.md) · [Nederlands](nl.md) · [Polski](pl.md) · [Português](pt.md) · [Русский](ru.md) · [ไทย](th.md) · [Türkçe](tr.md) · [Tiếng Việt](vi.md)
 
-`dsh-files-workbench` · v0.15.1 · macOS / Windows / Linux · DSH `>= 0.2.2-rc.5` · MIT
+`dsh-files-workbench` · v0.15.2 · macOS / Windows / Linux · DSH `>= 0.2.2-rc.5` · MIT
 
 ## Qué resuelve
 
@@ -28,13 +28,15 @@ Este plugin cubre ese hueco sin reemplazar nada:
 
 ## Capturas de pantalla
 
-![Recuadros rojos: la cabecera de la página Archivos nativa recibe un único icono de árbol del espacio de trabajo cuyo menú contiene Fijar, los modos de vista previa, mostrar archivos ocultos y otras opciones; el panel derecho es la vista previa nativa de DSH](../images/window.en.png)
+![Captura: árbol de directorios fijado a la izquierda, vista previa de código nativa de DSH a la derecha, una pestaña por archivo de forma predeterminada](../images/preview-pinned.en.jpg)
 
-> Leyenda: ① el único icono de árbol del espacio de trabajo añadido a la cabecera de la página nativa y su menú (Fijar · Fijado / Nueva pestaña por archivo / Vista previa en el lugar / Mostrar archivos ocultos / …); ② la página «Archivos» nativa, fijada al abrirse; ③ la vista previa nativa de DeepSeek Harness — una pestaña por archivo por defecto, conmutable a reemplazo en el mismo sitio.
-
-| Acerca de & apoyo | QR ampliado en la aplicación |
+| ② Menú del árbol | ③ Clic derecho tras seleccionar |
 | --- | --- |
-| ![Diálogo «Acerca de & apoyo»](../images/support.en.png) | ![Código QR ampliado](../images/zoom.en.png) |
+| ![Captura: el menú del árbol con Fijar, vista previa en pestaña nueva/en el lugar, mostrar archivos ocultos, siete interruptores de funciones y Acerca de & apoyo](../images/preview-menu.en.jpg) | ![Captura: tras seleccionar código, el menú contextual con tres entradas: Copiar selección / Pegar en una conversación nueva / Pegar en la conversación reciente](../images/preview-selection.en.jpg) |
+
+| ④ La referencia llega al campo de la conversación | ⑤ Vista por segmentos para archivos sobredimensionados |
+| --- | --- |
+| ![Captura: la referencia al código aparece como una píldora en el campo de la conversación — solo borrador, nunca se envía sola](../images/preview-chat.en.jpg) | ![Captura: vista por segmentos de un archivo sobredimensionado, solo 256 KiB por segmento, con segmento anterior / siguiente / saltar al byte / copiar este segmento](../images/preview-segmented.en.jpg) |
 
 **Cómo abrirlo**
 
@@ -97,6 +99,10 @@ Si el Banco de trabajo de archivos del espacio de trabajo te resulta útil, pued
 | Alipay | WeChat Pay |
 | --- | --- |
 | [![Código QR de Alipay](https://www.laraveladmin.cn/dist/img/alipay.jpg)](https://www.laraveladmin.cn/dist/img/alipay.jpg) | [![Código QR de WeChat Pay](https://www.laraveladmin.cn/dist/img/wxpay-2026.jpg)](https://www.laraveladmin.cn/dist/img/wxpay-2026.jpg) |
+
+| Acerca de & apoyo | QR ampliado en la aplicación |
+| --- | --- |
+| ![Diálogo «Acerca de & apoyo»](../images/support.en.png) | ![Código QR ampliado](../images/zoom.en.png) |
 
 La misma entrada está dentro del plugin: el icono de la cabecera de la página Archivos → **Acerca de & apoyo** en su menú, con la versión, el código QR del grupo QQ y los códigos de donación; un código QR se amplía dentro de DSH en lugar de abrir un navegador.
 

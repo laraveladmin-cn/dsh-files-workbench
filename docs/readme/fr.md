@@ -5,7 +5,7 @@
 <!--LANG_SWITCH-->
 [简体中文](../../README.md) · [繁體中文](zh-Hant.md) · [English](en.md) · [العربية](ar.md) · [Deutsch](de.md) · [Español](es.md) · **Français** · [हिन्दी](hi.md) · [Bahasa Indonesia](id.md) · [Italiano](it.md) · [日本語](ja.md) · [한국어](ko.md) · [Nederlands](nl.md) · [Polski](pl.md) · [Português](pt.md) · [Русский](ru.md) · [ไทย](th.md) · [Türkçe](tr.md) · [Tiếng Việt](vi.md)
 
-`dsh-files-workbench` · v0.15.1 · macOS / Windows / Linux · DSH `>= 0.2.2-rc.5` · MIT
+`dsh-files-workbench` · v0.15.2 · macOS / Windows / Linux · DSH `>= 0.2.2-rc.5` · MIT
 
 ## Ce que cela résout
 
@@ -28,13 +28,15 @@ Ce plugin comble ce manque sans rien remplacer :
 
 ## Captures d’écran
 
-![Encadrés rouges : l’en-tête de la page Fichiers native reçoit une seule icône d’arborescence de l’espace de travail dont le menu contient Épingler, les modes d’aperçu, l’affichage des fichiers cachés et d’autres options ; le volet droit est l’aperçu natif de DSH](../images/window.en.png)
+![Capture : arborescence de répertoires épinglée à gauche, aperçu de code natif de DSH à droite, un onglet par fichier par défaut](../images/preview-pinned.en.jpg)
 
-> Légende : ① l’unique icône d’arborescence de l’espace de travail ajoutée à l’en-tête de la page native et son menu (Épingler · Épinglé / Nouvel onglet par fichier / Aperçu sur place / Afficher les fichiers cachés / …) ; ② la page « Fichiers » native, épinglée à l’ouverture ; ③ l’aperçu natif de DeepSeek Harness — un onglet par fichier par défaut, commutable en remplacement sur place.
-
-| À propos & soutien | QR code agrandi dans l’application |
+| ② Menu de l’arborescence | ③ Clic droit sur une sélection |
 | --- | --- |
-| ![Boîte de dialogue « À propos & soutien »](../images/support.en.png) | ![QR code agrandi](../images/zoom.en.png) |
+| ![Capture : le menu de l’arborescence avec Épingler, aperçu en nouvel onglet/sur place, affichage des fichiers cachés, sept commutateurs de fonctions et À propos & soutien](../images/preview-menu.en.jpg) | ![Capture : après sélection de code, le menu contextuel à trois entrées — Copier la sélection / Coller dans une nouvelle conversation / Coller dans la conversation récente](../images/preview-selection.en.jpg) |
+
+| ④ La référence arrive dans la zone de saisie | ⑤ Aperçu par segments des fichiers surdimensionnés |
+| --- | --- |
+| ![Capture : la référence au code apparaît sous forme de pastille dans la zone de saisie — brouillon seulement, jamais envoyée automatiquement](../images/preview-chat.en.jpg) | ![Capture : aperçu par segments d’un fichier surdimensionné, seulement 256 Kio par segment, avec segment précédent / suivant / aller à l’octet / copier ce segment](../images/preview-segmented.en.jpg) |
 
 **Comment l’ouvrir**
 
@@ -97,6 +99,10 @@ Si l’Atelier de fichiers de l’espace de travail vous aide, vous pouvez offri
 | Alipay | WeChat Pay |
 | --- | --- |
 | [![QR code Alipay](https://www.laraveladmin.cn/dist/img/alipay.jpg)](https://www.laraveladmin.cn/dist/img/alipay.jpg) | [![QR code WeChat Pay](https://www.laraveladmin.cn/dist/img/wxpay-2026.jpg)](https://www.laraveladmin.cn/dist/img/wxpay-2026.jpg) |
+
+| À propos & soutien | QR code agrandi dans l’application |
+| --- | --- |
+| ![Boîte de dialogue « À propos & soutien »](../images/support.en.png) | ![QR code agrandi](../images/zoom.en.png) |
 
 La même entrée existe dans le plugin : l’icône de l’en-tête de la page Fichiers → **À propos & soutien** dans son menu, avec la version, le QR code du groupe QQ et les codes de don ; un QR code est agrandi dans DSH plutôt que d’ouvrir un navigateur.
 

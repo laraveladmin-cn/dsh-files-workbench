@@ -5,7 +5,7 @@
 <!--LANG_SWITCH-->
 [简体中文](../../README.md) · **繁體中文** · [English](en.md) · [العربية](ar.md) · [Deutsch](de.md) · [Español](es.md) · [Français](fr.md) · [हिन्दी](hi.md) · [Bahasa Indonesia](id.md) · [Italiano](it.md) · [日本語](ja.md) · [한국어](ko.md) · [Nederlands](nl.md) · [Polski](pl.md) · [Português](pt.md) · [Русский](ru.md) · [ไทย](th.md) · [Türkçe](tr.md) · [Tiếng Việt](vi.md)
 
-`dsh-files-workbench` · v0.15.1 · macOS / Windows / Linux · DSH `>= 0.2.2-rc.5` · MIT
+`dsh-files-workbench` · v0.15.2 · macOS / Windows / Linux · DSH `>= 0.2.2-rc.5` · MIT
 
 ## 它解決什麼
 
@@ -28,13 +28,15 @@
 
 ## 截圖
 
-![紅框標註：原生「檔案」頁標題列新增一個工作區目錄樹圖示，點開是固定、預覽方式、顯示隱藏檔案等選項的選單；右欄是 DSH 原生預覽](../images/window.en.png)
+![預覽截圖：左側固定目錄樹，右側 DSH 原生程式碼預覽，預設每個檔案一個分頁](../images/preview-pinned.en.jpg)
 
-> 圖說：① 加在原生頁標題列的一個工作區目錄樹圖示及其選單（固定 · 已固定 / 新分頁預覽 / 原位預覽 / 顯示隱藏檔案等）；② 原生「檔案」頁，開啟即固定；③ DeepSeek Harness 原生預覽——預設每個檔案一個分頁，可切換為原位替換。
-
-| 關於與支援 | 二維碼在應用程式內放大 |
+| ② 目錄樹選單 | ③ 選取內容後右鍵 |
 | --- | --- |
-| ![關於與支援對話框](../images/support.en.png) | ![放大顯示的二維碼](../images/zoom.en.png) |
+| ![預覽截圖：選單包含固定、新分頁/原位預覽、顯示隱藏檔案、七個功能開關與關於與支援](../images/preview-menu.en.jpg) | ![預覽截圖：選取程式碼後右鍵，選單三項「複製選取內容 / 貼到新對話 / 貼到最近對話」](../images/preview-selection.en.jpg) |
+
+| ④ 引用進入對話輸入框 | ⑤ 超限檔案分段預覽 |
+| --- | --- |
+| ![預覽截圖：程式碼引用以膠囊出現在對話輸入框，只填草稿不自動送出](../images/preview-chat.en.jpg) | ![預覽截圖：超限檔案分段預覽，每段只讀 256 KiB，可上一段 / 下一段 / 跳到位元組 / 複製本段](../images/preview-segmented.en.jpg) |
 
 **開啟方式**
 
@@ -97,6 +99,10 @@ QQ 群：**391528810**，掃碼加入；有問題、建議，或只是想聊聊 
 | 支付寶 | 微信支付 |
 | --- | --- |
 | [![支付寶收款碼](https://www.laraveladmin.cn/dist/img/alipay.jpg)](https://www.laraveladmin.cn/dist/img/alipay.jpg) | [![微信支付收款碼](https://www.laraveladmin.cn/dist/img/wxpay-2026.jpg)](https://www.laraveladmin.cn/dist/img/wxpay-2026.jpg) |
+
+| 關於與支援 | 二維碼在應用程式內放大 |
+| --- | --- |
+| ![關於與支援對話框](../images/support.en.png) | ![放大顯示的二維碼](../images/zoom.en.png) |
 
 同一個入口也內建在外掛裡：檔案頁標題列圖示 → 選單中的「關於與支援」，版本、QQ 群二維碼與收款碼都在裡面；二維碼會在 DSH 內放大，不會開啟瀏覽器。
 

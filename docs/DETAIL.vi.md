@@ -1,7 +1,15 @@
 <!--LANG_SWITCH-->
 [简体中文](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.zh.md) · [繁體中文](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.zh-Hant.md) · [English](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.en.md) · [العربية](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.ar.md) · [Deutsch](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.de.md) · [Español](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.es.md) · [Français](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.fr.md) · [हिन्दी](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.hi.md) · [Bahasa Indonesia](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.id.md) · [Italiano](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.it.md) · [日本語](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.ja.md) · [한국어](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.ko.md) · [Nederlands](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.nl.md) · [Polski](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.pl.md) · [Português](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.pt.md) · [Русский](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.ru.md) · [ไทย](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.th.md) · [Türkçe](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.tr.md) · **Tiếng Việt**
 
-![Thanh tiêu đề trang Tệp gốc có thêm một biểu tượng “cây không gian làm việc” với menu gồm ghim, các chế độ xem trước, hiển thị tệp ẩn và các tùy chọn khác; khung bên phải hiển thị hai tab xem trước gốc của DSH](images/window.en.png)
+![Ảnh chụp màn hình: cây thư mục được ghim bên trái, bản xem trước mã gốc của DSH bên phải, mặc định một tab cho mỗi tệp](https://raw.githubusercontent.com/laraveladmin-cn/dsh-files-workbench/main/docs/images/preview-pinned.en.jpg)
+
+| ② Menu cây không gian làm việc | ③ Nhấp chuột phải sau khi chọn |
+| --- | --- |
+| ![Ảnh chụp màn hình: menu cây không gian làm việc gồm ghim, xem trước tab mới/tại chỗ, hiển thị tệp ẩn, bảy công tắc tính năng và Giới thiệu & ủng hộ](https://raw.githubusercontent.com/laraveladmin-cn/dsh-files-workbench/main/docs/images/preview-menu.en.jpg) | ![Ảnh chụp màn hình: sau khi chọn mã, menu chuột phải ba mục — Sao chép phần đã chọn / Dán vào cuộc trò chuyện mới / Dán vào cuộc trò chuyện gần đây](https://raw.githubusercontent.com/laraveladmin-cn/dsh-files-workbench/main/docs/images/preview-selection.en.jpg) |
+
+| ④ Trích dẫn đi vào ô nhập trò chuyện | ⑤ Xem trước theo phân đoạn cho tệp vượt hạn mức |
+| --- | --- |
+| ![Ảnh chụp màn hình: trích dẫn mã hiện dưới dạng viên nang trong ô nhập trò chuyện — chỉ là bản nháp, không bao giờ tự động gửi](https://raw.githubusercontent.com/laraveladmin-cn/dsh-files-workbench/main/docs/images/preview-chat.en.jpg) | ![Ảnh chụp màn hình: xem trước theo phân đoạn của tệp vượt hạn mức, mỗi phân đoạn chỉ đọc 256 KiB, với phân đoạn trước / tiếp theo / chuyển đến byte / sao chép phân đoạn này](https://raw.githubusercontent.com/laraveladmin-cn/dsh-files-workbench/main/docs/images/preview-segmented.en.jpg) |
 
 **Bàn làm việc tệp của không gian làm việc** không phải một trình duyệt tệp khác: nó tăng cường chính trang “Tệp” của DeepSeek Harness. Nó chỉ thêm một **biểu tượng “cây không gian làm việc”** vào thanh tiêu đề của trang đó, với menu gồm năm mục: ghim, tab mới cho mỗi tệp, xem trước tại chỗ, hiển thị tệp và thư mục ẩn và giới thiệu & ủng hộ (hai hàng xem trước chỉ xuất hiện khi cây đã được ghim). Mở cây sẽ làm ghim sáng lên và chia thanh bên phải thành hai khung; nhấp một tệp sẽ giao nó cho bản xem trước gốc của DSH. Mặc định mỗi tệp mở trong một tab xem trước mới như trong trình soạn thảo; một cú nhấp đưa về một tab duy nhất với thay thế tại chỗ. Đường dẫn, làm mới, tìm kiếm và menu VS Code vẫn không bị đụng tới.
 
@@ -53,6 +61,16 @@
 
 Nhóm QQ: **391528810** — quét mã để tham gia.
 
+Phiên bản 0.15.2 · [GitHub](https://github.com/laraveladmin-cn/dsh-files-workbench) · [Gitee](https://gitee.com/zsping1989/dsh-files-workbench). Mục “Ủng hộ dự án” trong README có mã quyên góp của tác giả; **Giới thiệu & ủng hộ** trong menu của biểu tượng trên thanh tiêu đề trang Tệp mở cùng hộp thoại đó ngay trong DSH, nơi mã QR có thể được phóng to tại chỗ; **Chi tiết plugin ›** trong hộp thoại mở trang của plugin này trong mục **Plugins** của DSH, sẵn sàng để bật, tắt hoặc cấu hình.
+
+## Hỗ trợ
+
+| Giới thiệu & ủng hộ | Mã QR phóng to trong ứng dụng |
+| --- | --- |
+| ![Hộp thoại Giới thiệu & ủng hộ](https://raw.githubusercontent.com/laraveladmin-cn/dsh-files-workbench/main/docs/images/support.en.png) | ![Mã QR đã phóng to](https://raw.githubusercontent.com/laraveladmin-cn/dsh-files-workbench/main/docs/images/zoom.en.png) |
+
 [![Mã QR nhóm QQ LaravelAdmin](https://cdn.jsdelivr.net/gh/laraveladmin-cn/dsh-stay-awake@main/docs/images/qq-group.png)](https://cdn.jsdelivr.net/gh/laraveladmin-cn/dsh-stay-awake@main/docs/images/qq-group.png)
 
-Phiên bản 0.15.1 · [GitHub](https://github.com/laraveladmin-cn/dsh-files-workbench) · [Gitee](https://gitee.com/zsping1989/dsh-files-workbench). Mục “Ủng hộ dự án” trong README có mã quyên góp của tác giả; **Giới thiệu & ủng hộ** trong menu của biểu tượng trên thanh tiêu đề trang Tệp mở cùng hộp thoại đó ngay trong DSH, nơi mã QR có thể được phóng to tại chỗ; **Chi tiết plugin ›** trong hộp thoại mở trang của plugin này trong mục **Plugins** của DSH, sẵn sàng để bật, tắt hoặc cấu hình.
+| Alipay | WeChat Pay |
+| --- | --- |
+| [![Mã QR Alipay](https://www.laraveladmin.cn/dist/img/alipay.jpg)](https://www.laraveladmin.cn/dist/img/alipay.jpg) | [![Mã QR WeChat Pay](https://www.laraveladmin.cn/dist/img/wxpay-2026.jpg)](https://www.laraveladmin.cn/dist/img/wxpay-2026.jpg) |

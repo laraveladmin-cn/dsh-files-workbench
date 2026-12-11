@@ -5,7 +5,7 @@
 <!--LANG_SWITCH-->
 [简体中文](../../README.md) · [繁體中文](zh-Hant.md) · [English](en.md) · [العربية](ar.md) · [Deutsch](de.md) · [Español](es.md) · [Français](fr.md) · [हिन्दी](hi.md) · [Bahasa Indonesia](id.md) · [Italiano](it.md) · [日本語](ja.md) · **한국어** · [Nederlands](nl.md) · [Polski](pl.md) · [Português](pt.md) · [Русский](ru.md) · [ไทย](th.md) · [Türkçe](tr.md) · [Tiếng Việt](vi.md)
 
-`dsh-files-workbench` · v0.15.1 · macOS / Windows / Linux · DSH `>= 0.2.2-rc.5` · MIT
+`dsh-files-workbench` · v0.15.2 · macOS / Windows / Linux · DSH `>= 0.2.2-rc.5` · MIT
 
 ## 해결하는 문제
 
@@ -28,13 +28,15 @@ DSH 기본 '파일' 페이지에서는 파일을 열면 트리가 미리보기 �
 
 ## 스크린샷
 
-![빨간 박스: 기본 '파일' 페이지 헤더에 추가된 워크스페이스 트리 아이콘 하나와 고정·미리보기 방식·숨김 파일 표시 등 옵션이 담긴 그 메뉴, 오른쪽 칸은 DSH 기본 미리보기](../images/window.en.png)
+![스크린샷: 왼쪽에 고정된 디렉터리 트리, 오른쪽에 DSH 기본 코드 미리보기, 기본적으로 파일마다 탭 하나](../images/preview-pinned.en.jpg)
 
-> 범례: ① 기본 페이지 헤더에 추가된 워크스페이스 트리 아이콘 하나와 그 메뉴(고정 · 고정됨 / 파일마다 새 탭 / 제자리 미리보기 / 숨김 파일 표시 / …). ② 기본 '파일' 페이지 — 열면 고정됩니다. ③ DeepSeek Harness 기본 미리보기 — 기본적으로 파일마다 탭 하나이며 제자리 교체로 전환할 수 있습니다.
-
-| 소개 및 지원 | 앱 안에서 확대한 QR 코드 |
+| ② 워크스페이스 트리 메뉴 | ③ 선택 후 마우스 오른쪽 버튼 |
 | --- | --- |
-| ![소개 및 지원 대화상자](../images/support.en.png) | ![확대한 QR 코드](../images/zoom.en.png) |
+| ![스크린샷: 워크스페이스 트리 메뉴에 고정, 새 탭/제자리 미리보기, 숨김 파일 표시, 일곱 가지 기능 스위치, 소개 및 지원](../images/preview-menu.en.jpg) | ![스크린샷: 코드를 선택한 뒤 마우스 오른쪽 버튼 메뉴에 세 항목 — 선택 항목 복사 / 새 대화에 붙여넣기 / 최근 대화에 붙여넣기](../images/preview-selection.en.jpg) |
+
+| ④ 인용이 대화 입력창으로 | ⑤ 용량 초과 파일 분할 미리보기 |
+| --- | --- |
+| ![스크린샷: 코드 인용이 대화 입력창에 캡슐로 표시되며 초안으로만 남고 자동 전송되지 않음](../images/preview-chat.en.jpg) | ![스크린샷: 용량 초과 파일 분할 미리보기, 세그먼트마다 256 KiB만 읽고 이전/다음 세그먼트, 바이트로 이동, 이 세그먼트 복사](../images/preview-segmented.en.jpg) |
 
 **여는 방법**
 
@@ -97,6 +99,10 @@ QQ 그룹: **391528810** — 스캔해서 참여하세요. 질문, 제안, DSH �
 | Alipay | WeChat Pay |
 | --- | --- |
 | [![Alipay QR 코드](https://www.laraveladmin.cn/dist/img/alipay.jpg)](https://www.laraveladmin.cn/dist/img/alipay.jpg) | [![WeChat Pay QR 코드](https://www.laraveladmin.cn/dist/img/wxpay-2026.jpg)](https://www.laraveladmin.cn/dist/img/wxpay-2026.jpg) |
+
+| 소개 및 지원 | 앱 안에서 확대한 QR 코드 |
+| --- | --- |
+| ![소개 및 지원 대화상자](../images/support.en.png) | ![확대한 QR 코드](../images/zoom.en.png) |
 
 같은 진입점이 플러그인 안에도 있습니다: 파일 페이지 헤더의 아이콘 → 메뉴의 마지막 항목 '소개 및 지원'. 버전, QQ 그룹 QR 코드, 후원 QR 코드가 모두 그 안에 있으며, QR 코드를 클릭하면 브라우저를 열지 않고 DSH 안에서 확대됩니다.
 

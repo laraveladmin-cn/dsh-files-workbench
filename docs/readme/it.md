@@ -5,7 +5,7 @@
 <!--LANG_SWITCH-->
 [简体中文](../../README.md) · [繁體中文](zh-Hant.md) · [English](en.md) · [العربية](ar.md) · [Deutsch](de.md) · [Español](es.md) · [Français](fr.md) · [हिन्दी](hi.md) · [Bahasa Indonesia](id.md) · **Italiano** · [日本語](ja.md) · [한국어](ko.md) · [Nederlands](nl.md) · [Polski](pl.md) · [Português](pt.md) · [Русский](ru.md) · [ไทย](th.md) · [Türkçe](tr.md) · [Tiếng Việt](vi.md)
 
-`dsh-files-workbench` · v0.15.1 · macOS / Windows / Linux · DSH `>= 0.2.2-rc.5` · MIT
+`dsh-files-workbench` · v0.15.2 · macOS / Windows / Linux · DSH `>= 0.2.2-rc.5` · MIT
 
 ## Quale problema risolve
 
@@ -28,13 +28,15 @@ Questo plugin colma questa lacuna senza sostituire nulla:
 
 ## Screenshot
 
-![Riquadri rossi: la barra del titolo della pagina «File» nativa guadagna una sola icona dell'albero dell'area di lavoro, il cui menu contiene Fissa, le modalità di anteprima, mostra file nascosti e altre opzioni; il riquadro destro è l'anteprima nativa di DSH](../images/window.en.png)
+![Screenshot: albero delle cartelle fissato a sinistra, anteprima codice nativa di DSH a destra, una scheda per file per impostazione predefinita](../images/preview-pinned.en.jpg)
 
-> Legenda: ① l'unica icona dell'albero dell'area di lavoro aggiunta alla barra del titolo della pagina nativa e il relativo menu (Fissa · Fissato / Nuova scheda per file / Anteprima in sede / Mostra file nascosti / …); ② la pagina nativa «File», fissata all'apertura; ③ l'anteprima nativa di DeepSeek Harness — per impostazione predefinita una scheda per file, commutabile in sostituzione in sede.
-
-| Informazioni e supporto | Codice QR ingrandito nell'app |
+| ② Menu dell'albero | ③ Clic destro dopo la selezione |
 | --- | --- |
-| ![Finestra Informazioni e supporto](../images/support.en.png) | ![Codice QR ingrandito](../images/zoom.en.png) |
+| ![Screenshot: il menu dell'albero con Fissa, anteprima in nuova scheda/in sede, mostra file nascosti, sette interruttori delle funzioni e Informazioni e supporto](../images/preview-menu.en.jpg) | ![Screenshot: dopo aver selezionato il codice, il menu contestuale con tre voci — Copia selezione / Incolla in una nuova conversazione / Incolla nella conversazione recente](../images/preview-selection.en.jpg) |
+
+| ④ Il riferimento arriva nel campo della conversazione | ⑤ Anteprima a segmenti per file sovradimensionati |
+| --- | --- |
+| ![Screenshot: il riferimento al codice appare come una pillola nel campo della conversazione — solo bozza, mai inviata automaticamente](../images/preview-chat.en.jpg) | ![Screenshot: anteprima a segmenti di un file sovradimensionato, solo 256 KiB per segmento, con segmento precedente / successivo / vai al byte / copia questo segmento](../images/preview-segmented.en.jpg) |
 
 **Come aprirlo**
 
@@ -97,6 +99,10 @@ Se il Banco di lavoro per i file dell'area di lavoro ti è utile, puoi offrire u
 | Alipay | WeChat Pay |
 | --- | --- |
 | [![Codice QR Alipay](https://www.laraveladmin.cn/dist/img/alipay.jpg)](https://www.laraveladmin.cn/dist/img/alipay.jpg) | [![Codice QR WeChat Pay](https://www.laraveladmin.cn/dist/img/wxpay-2026.jpg)](https://www.laraveladmin.cn/dist/img/wxpay-2026.jpg) |
+
+| Informazioni e supporto | Codice QR ingrandito nell'app |
+| --- | --- |
+| ![Finestra Informazioni e supporto](../images/support.en.png) | ![Codice QR ingrandito](../images/zoom.en.png) |
 
 Lo stesso ingresso esiste anche dentro il plugin: l'icona nella barra del titolo dei file → **Informazioni e supporto** nel suo menu, con versione, codice QR del gruppo QQ e codici per le donazioni; un codice QR si ingrandisce dentro DSH invece di aprire il browser.
 

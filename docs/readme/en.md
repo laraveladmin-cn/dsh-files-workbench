@@ -5,7 +5,7 @@
 <!--LANG_SWITCH-->
 [简体中文](../../README.md) · [繁體中文](zh-Hant.md) · **English** · [العربية](ar.md) · [Deutsch](de.md) · [Español](es.md) · [Français](fr.md) · [हिन्दी](hi.md) · [Bahasa Indonesia](id.md) · [Italiano](it.md) · [日本語](ja.md) · [한국어](ko.md) · [Nederlands](nl.md) · [Polski](pl.md) · [Português](pt.md) · [Русский](ru.md) · [ไทย](th.md) · [Türkçe](tr.md) · [Tiếng Việt](vi.md)
 
-`dsh-files-workbench` · v0.15.1 · macOS / Windows / Linux · DSH `>= 0.2.2-rc.5` · MIT
+`dsh-files-workbench` · v0.15.2 · macOS / Windows / Linux · DSH `>= 0.2.2-rc.5` · MIT
 
 ## What it solves
 
@@ -28,13 +28,15 @@ This plugin fills that gap without replacing anything:
 
 ## Screenshots
 
-![Red boxes: the native Files page header gains one workspace-tree icon whose menu holds pin, the preview modes, show hidden files and other options; the right pane is DSH's native preview](../images/window.en.png)
+![Screenshot: pinned directory tree on the left, DSH's native code preview on the right, one tab per file by default](../images/preview-pinned.en.jpg)
 
-> Legend: ① the single workspace-tree icon added to the native page header and its options menu (Pin · Pinned / New tab per file / In-place preview / Show hidden files / …); ② the native “Files” page, pinned on open; ③ DeepSeek Harness’s native preview — one tab per file by default, switchable to in-place replacement.
-
-| About & support | QR code enlarged in-app |
+| ② Tree menu | ③ Right-click on a selection |
 | --- | --- |
-| ![About & support dialog](../images/support.en.png) | ![Enlarged QR code](../images/zoom.en.png) |
+| ![Screenshot: the tree menu with pin, new-tab / in-place preview, show hidden files, seven feature switches and About & support](../images/preview-menu.en.jpg) | ![Screenshot: after selecting code, the right-click menu with three items: Copy selection / Paste into new conversation / Paste into recent conversation](../images/preview-selection.en.jpg) |
+
+| ④ Reference lands in the composer | ⑤ Segmented preview for oversized files |
+| --- | --- |
+| ![Screenshot: the code reference appears as a pill in the conversation composer — draft only, never sent automatically](../images/preview-chat.en.jpg) | ![Screenshot: segmented preview of an oversized file, only 256 KiB per segment, with previous / next / jump to byte / copy this segment](../images/preview-segmented.en.jpg) |
 
 **How to open it**
 
@@ -97,6 +99,10 @@ If Workspace Files Workbench helps you, you can buy the author a coffee. Donatio
 | Alipay | WeChat Pay |
 | --- | --- |
 | [![Alipay QR code](https://www.laraveladmin.cn/dist/img/alipay.jpg)](https://www.laraveladmin.cn/dist/img/alipay.jpg) | [![WeChat Pay QR code](https://www.laraveladmin.cn/dist/img/wxpay-2026.jpg)](https://www.laraveladmin.cn/dist/img/wxpay-2026.jpg) |
+
+| About & support | QR code enlarged in-app |
+| --- | --- |
+| ![About & support dialog](../images/support.en.png) | ![Enlarged QR code](../images/zoom.en.png) |
 
 The same entry lives inside the plugin: the files-header icon → “About & support” in its menu, with the version, the QQ group QR code and the donation codes; a QR code is enlarged inside DSH rather than opening a browser.
 

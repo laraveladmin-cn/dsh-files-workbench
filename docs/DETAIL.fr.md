@@ -1,7 +1,15 @@
 <!--LANG_SWITCH-->
 [简体中文](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.zh.md) · [繁體中文](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.zh-Hant.md) · [English](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.en.md) · [العربية](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.ar.md) · [Deutsch](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.de.md) · [Español](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.es.md) · **Français** · [हिन्दी](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.hi.md) · [Bahasa Indonesia](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.id.md) · [Italiano](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.it.md) · [日本語](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.ja.md) · [한국어](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.ko.md) · [Nederlands](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.nl.md) · [Polski](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.pl.md) · [Português](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.pt.md) · [Русский](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.ru.md) · [ไทย](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.th.md) · [Türkçe](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.tr.md) · [Tiếng Việt](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.vi.md)
 
-![L’en-tête de la page Fichiers native reçoit une seule icône d’arborescence de l’espace de travail, dont le menu contient Épingler, les modes d’aperçu, l’affichage des fichiers cachés et d’autres options ; le volet droit affiche deux onglets d’aperçu natif de DSH](images/window.en.png)
+![Capture : arborescence de répertoires épinglée à gauche, aperçu de code natif de DSH à droite, un onglet par fichier par défaut](https://raw.githubusercontent.com/laraveladmin-cn/dsh-files-workbench/main/docs/images/preview-pinned.en.jpg)
+
+| ② Menu de l’arborescence | ③ Clic droit sur une sélection |
+| --- | --- |
+| ![Capture : le menu de l’arborescence avec Épingler, aperçu en nouvel onglet/sur place, affichage des fichiers cachés, sept commutateurs de fonctions et À propos & soutien](https://raw.githubusercontent.com/laraveladmin-cn/dsh-files-workbench/main/docs/images/preview-menu.en.jpg) | ![Capture : après sélection de code, le menu contextuel à trois entrées — Copier la sélection / Coller dans une nouvelle conversation / Coller dans la conversation récente](https://raw.githubusercontent.com/laraveladmin-cn/dsh-files-workbench/main/docs/images/preview-selection.en.jpg) |
+
+| ④ La référence arrive dans la zone de saisie | ⑤ Aperçu par segments des fichiers surdimensionnés |
+| --- | --- |
+| ![Capture : la référence au code apparaît sous forme de pastille dans la zone de saisie — brouillon seulement, jamais envoyée automatiquement](https://raw.githubusercontent.com/laraveladmin-cn/dsh-files-workbench/main/docs/images/preview-chat.en.jpg) | ![Capture : aperçu par segments d’un fichier surdimensionné, seulement 256 Kio par segment, avec segment précédent / suivant / aller à l’octet / copier ce segment](https://raw.githubusercontent.com/laraveladmin-cn/dsh-files-workbench/main/docs/images/preview-segmented.en.jpg) |
 
 **Atelier de fichiers de l’espace de travail** n’est pas un navigateur de fichiers de plus : il enrichit la page « Fichiers » de DeepSeek Harness elle-même. Il ajoute une seule **icône d’arborescence de l’espace de travail** dans son en-tête, dont le menu contient cinq entrées : Épingler, Nouvel onglet par fichier, Aperçu sur place, Afficher les fichiers et dossiers cachés et À propos & soutien (les deux entrées d’aperçu n’apparaissent que lorsque l’arborescence est épinglée). Ouvrir l’arborescence allume l’épingle et divise la barre latérale droite en deux volets ; un clic sur un fichier le confie à l’aperçu natif de DSH. Par défaut, chaque fichier s’ouvre dans un nouvel onglet d’aperçu, comme dans un éditeur ; un clic permet de revenir à un seul onglet avec remplacement sur place. Chemin, actualiser, recherche et menu VS Code restent intacts.
 
@@ -53,6 +61,16 @@
 
 Groupe QQ : **391528810** — scannez pour le rejoindre.
 
+Version 0.15.2 · [GitHub](https://github.com/laraveladmin-cn/dsh-files-workbench) · [Gitee](https://gitee.com/zsping1989/dsh-files-workbench). La section « Soutenir le projet » du README contient les codes de don de l’auteur ; **À propos & soutien** dans le menu de l’icône de l’en-tête de la page Fichiers ouvre la même boîte de dialogue dans DSH, où les QR codes peuvent être agrandis sur place. « Détails de l'extension › » en bas de la boîte de dialogue ouvre la page de ce plugin dans la gestion des plugins de DSH, où il peut être activé, désactivé ou configuré.
+
+## Soutien
+
+| À propos & soutien | QR code agrandi dans l’application |
+| --- | --- |
+| ![Boîte de dialogue « À propos & soutien »](https://raw.githubusercontent.com/laraveladmin-cn/dsh-files-workbench/main/docs/images/support.en.png) | ![QR code agrandi](https://raw.githubusercontent.com/laraveladmin-cn/dsh-files-workbench/main/docs/images/zoom.en.png) |
+
 [![QR code du groupe QQ LaravelAdmin](https://cdn.jsdelivr.net/gh/laraveladmin-cn/dsh-stay-awake@main/docs/images/qq-group.png)](https://cdn.jsdelivr.net/gh/laraveladmin-cn/dsh-stay-awake@main/docs/images/qq-group.png)
 
-Version 0.15.1 · [GitHub](https://github.com/laraveladmin-cn/dsh-files-workbench) · [Gitee](https://gitee.com/zsping1989/dsh-files-workbench). La section « Soutenir le projet » du README contient les codes de don de l’auteur ; **À propos & soutien** dans le menu de l’icône de l’en-tête de la page Fichiers ouvre la même boîte de dialogue dans DSH, où les QR codes peuvent être agrandis sur place. « Détails de l'extension › » en bas de la boîte de dialogue ouvre la page de ce plugin dans la gestion des plugins de DSH, où il peut être activé, désactivé ou configuré.
+| Alipay | WeChat Pay |
+| --- | --- |
+| [![QR code Alipay](https://www.laraveladmin.cn/dist/img/alipay.jpg)](https://www.laraveladmin.cn/dist/img/alipay.jpg) | [![QR code WeChat Pay](https://www.laraveladmin.cn/dist/img/wxpay-2026.jpg)](https://www.laraveladmin.cn/dist/img/wxpay-2026.jpg) |
