@@ -60,6 +60,7 @@ export const ORDER = [
   '75-search-dom.js',
   '75-search-highlight.js',
   '75-search-ui.js',
+  '75-search-bar.js',
   '75-search-entry.js',
   '75-large-preview.js',
   '75-search-scan.js',

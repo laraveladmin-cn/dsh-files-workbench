@@ -8050,20 +8050,46 @@ window.__ModuleLoader__.load({
           return searchQueries.get(tabId)
         }
 
-        /** Drop closed tabs and in-place file swaps (FR-22, AC-104 ①). */
+        /** The open-tab entry behind one preview tab, if it still exists. */
+        function searchTabEntryOf(tabId) {
+          try {
+            if (typeof tabId !== 'string' || tabId === '') return undefined
+            return ctx.sidebarRight.openTabs.getSnapshot().find(item => item.tabId === tabId)
+          } catch (_error) {
+            return undefined
+          }
+        }
+
+        /* Tabs that own an open search, captured when the bar opens — not when
+         * a query is first typed. Closing such a tab (or replacing its file in
+         * place) closes the bar even when the query is still empty. */
+        const searchTabs = new Map()
+
+        /**
+         * Drop closed tabs and in-place file swaps (FR-22, AC-104 ①). Runs on
+         * every openTabs change, and the overlay polls it as well.
+         * @returns true when the active search was closed.
+         */
         function searchSyncSessions() {
+          let closed = false
           try {
             const tabs = ctx.sidebarRight.openTabs.getSnapshot()
-            for (const [tabId, entry] of [...searchQueries]) {
+            for (const [tabId, entry] of [...searchTabs]) {
               const tab = tabs.find(item => item.tabId === tabId)
-              if (tab === undefined || tab.contentId !== entry.contentId) {
-                searchQueries.delete(tabId)
-                if (searchContext !== undefined && searchContext.tabId === tabId) searchClose()
+              const sameFile = tab !== undefined
+                && (entry.contentId === undefined || tab.contentId === entry.contentId)
+              if (sameFile) continue
+              searchTabs.delete(tabId)
+              searchQueries.delete(tabId)
+              if (searchContext !== undefined && searchContext.tabId === tabId) {
+                searchClose()
+                closed = true
               }
             }
           } catch (_error) {
             /* The sidebar is not ready; the next tick retries. */
           }
+          return closed
         }
 
         /** Close the bar without returning focus (teardown paths). */
@@ -8095,11 +8121,7 @@ window.__ModuleLoader__.load({
           const context = searchContext
           if (context === undefined) return
           if (context.tabId !== undefined) {
-            searchQueries.set(context.tabId, {
-              query,
-              caseSensitive,
-              contentId: searchQueries.get(context.tabId)?.contentId ?? '',
-            })
+            searchQueries.set(context.tabId, { query, caseSensitive })
           }
           if (query === '') {
             searchHighlightClear()
@@ -8201,6 +8223,10 @@ window.__ModuleLoader__.load({
           }
           if (searchContext !== undefined && searchContext.kind === 'segmented') searchSegmentedStop(searchContext)
           searchInvoker = invoker ?? null
+          if (tabId !== undefined) {
+            const entry = searchTabEntryOf(tabId)
+            searchTabs.set(tabId, { contentId: entry === undefined ? undefined : entry.contentId })
+          }
           const memory = tabId === undefined ? undefined : searchQueries.get(tabId)
           const query = memory?.query ?? ''
           searchContext = {
@@ -8440,12 +8466,49 @@ window.__ModuleLoader__.load({
               watch(searchViewportOf(contentOf()))
               watch(document.documentElement)
             }
+            /* The bar belongs to one preview tab: a closed tab, an in-place
+             * file swap, a tab switch or a host re-render must close it. The
+             * store subscription covers most of that; this poll catches the
+             * rest without relying on host event ordering. */
+            const verify = () => {
+              const context = searchContext
+              if (context === undefined) return
+              if (context.tabId !== undefined) {
+                const tab = searchTabEntryOf(context.tabId)
+                const tracked = searchTabs.get(context.tabId)
+                if (tab === undefined) {
+                  searchClose()
+                  return
+                }
+                if (tracked !== undefined && tracked.contentId !== undefined && tab.contentId !== tracked.contentId) {
+                  searchClose()
+                  return
+                }
+                const node = context.node
+                const pane = node === undefined || node === null || typeof node.closest !== 'function'
+                  ? null
+                  : node.closest(NAV_PANE)
+                if (pane !== null && pane !== undefined) {
+                  const activeId = navActiveTabId(pane)
+                  if (activeId !== undefined && activeId !== context.tabId) {
+                    searchClose()
+                    return
+                  }
+                }
+              }
+              if (context.kind !== 'segmented' && context.body !== undefined && context.body.isConnected !== true) {
+                searchClose()
+              }
+            }
+            const verifyTimer = setInterval(verify, 600)
+            verify()
             layout()
             window.addEventListener('scroll', layout, true)
             window.addEventListener('resize', layout)
             return () => {
               window.removeEventListener('scroll', layout, true)
               window.removeEventListener('resize', layout)
+              clearInterval(verifyTimer)
               if (resizeObserver !== null) resizeObserver.disconnect()
             }
           }, [view.open, view.tabId])

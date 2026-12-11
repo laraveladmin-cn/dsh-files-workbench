@@ -543,3 +543,16 @@ test('preview search resolves the tab BODY and keeps the Esc layer honest', () =
   // Empty results clear both highlight paths instead of registering an empty set.
   assert.match(client, /if \(searchHlRanges\.length === 0 && searchHlCurrent === null\) \{\n\s+searchHighlightClear\(\)/)
 })
+
+test('the search bar is bound to its preview tab lifecycle', () => {
+  // Audit regression (user report): closing the preview tab, or replacing the
+  // file in place, must close the bar even when no query was typed yet.
+  // Sessions are captured when the bar OPENS, not on the first keystroke.
+  assert.ok(client.includes('const searchTabs = new Map()'), 'tab session map is missing')
+  assert.ok(client.includes('function searchTabEntryOf('), 'tab lookup is missing')
+  assert.match(client, /searchTabs\.set\(tabId, \{ contentId:/)
+  assert.match(client, /const verifyTimer = setInterval\(verify, 600\)/)
+  assert.match(client, /activeId !== undefined && activeId !== context\.tabId/)
+  // Query memory no longer stores a bogus empty contentId.
+  assert.ok(!client.includes("contentId: searchQueries.get(context.tabId)?.contentId ?? ''"))
+})
