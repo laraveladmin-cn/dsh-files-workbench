@@ -2087,13 +2087,367 @@ window.__ModuleLoader__.load({
       },
     }
 
+    /* ---------------------------------------------- preview search strings */
+
+    /* The preview-search bar has its own namespace and table instead of growing
+     * 10-i18n.js or 12-nav-strings.js over their line budget (same shape as the
+     * segmented preview's 13-large-strings.js). Every shipped locale carries the
+     * same keys; a missing key falls back to English through the table lookup,
+     * and test/search-strings.test.mjs keeps the tables complete. */
+    const SEARCH_NS = 'filesWorkbenchSearch'
+
+    const SEARCH_STRINGS = {
+      zh: {
+        menuToggle: '预览搜索',
+        search: '搜索',
+        icon: '搜索预览内容',
+        placeholder: '搜索…',
+        label: '在预览中搜索',
+        prev: '上一个',
+        next: '下一个',
+        caseSensitive: '区分大小写',
+        close: '关闭搜索',
+        capped: '匹配过多，仅保留前 {max} 个结果',
+        unsupported: '当前预览不支持搜索',
+        unsupportedTextual: '当前预览不支持搜索；可切「打开方式 › 代码/纯文本」后搜索',
+        scanning: '已扫描 {percent}% · 已找到 {count} 处',
+        scanCancel: '取消',
+        scanCancelled: '已停止扫描',
+        changed: '文件已在磁盘上更改，搜索已重置',
+      },
+      'zh-Hant': {
+        menuToggle: '預覽搜尋',
+        search: '搜尋',
+        icon: '搜尋預覽內容',
+        placeholder: '搜尋…',
+        label: '在預覽中搜尋',
+        prev: '上一個',
+        next: '下一個',
+        caseSensitive: '區分大小寫',
+        close: '關閉搜尋',
+        capped: '符合過多，僅保留前 {max} 個結果',
+        unsupported: '目前預覽不支援搜尋',
+        unsupportedTextual: '目前預覽不支援搜尋；可切「開啟方式 › 程式碼/純文字」後搜尋',
+        scanning: '已掃描 {percent}% · 已找到 {count} 處',
+        scanCancel: '取消',
+        scanCancelled: '已停止掃描',
+        changed: '檔案已在磁碟上變更，搜尋已重設',
+      },
+      en: {
+        menuToggle: 'Preview search',
+        search: 'Search',
+        icon: 'Search preview content',
+        placeholder: 'Search…',
+        label: 'Search in preview',
+        prev: 'Previous',
+        next: 'Next',
+        caseSensitive: 'Match case',
+        close: 'Close search',
+        capped: 'Too many matches; only the first {max} are kept',
+        unsupported: 'This preview does not support search',
+        unsupportedTextual: 'This preview does not support search; switch to Code/Plain text under Open with to search',
+        scanning: 'Scanned {percent}% · {count} matches found',
+        scanCancel: 'Cancel',
+        scanCancelled: 'Scan stopped',
+        changed: 'The file changed on disk; the search was reset',
+      },
+      ar: {
+        menuToggle: 'بحث المعاينة',
+        search: 'بحث',
+        icon: 'البحث في محتوى المعاينة',
+        placeholder: 'بحث…',
+        label: 'البحث في المعاينة',
+        prev: 'السابق',
+        next: 'التالي',
+        caseSensitive: 'مطابقة حالة الأحرف',
+        close: 'إغلاق البحث',
+        capped: 'تطابقات كثيرة جدًا؛ تم الاحتفاظ بأول {max} فقط',
+        unsupported: 'هذه المعاينة لا تدعم البحث',
+        unsupportedTextual: 'هذه المعاينة لا تدعم البحث؛ بدّل إلى «الكود/النص العادي» عبر «فتح بواسطة» للبحث',
+        scanning: 'تم فحص {percent}% · تم العثور على {count} مطابقة',
+        scanCancel: 'إلغاء',
+        scanCancelled: 'تم إيقاف الفحص',
+        changed: 'تغيّر الملف على القرص؛ أُعيد ضبط البحث',
+      },
+      de: {
+        menuToggle: 'Vorschau-Suche',
+        search: 'Suchen',
+        icon: 'Vorschauinhalt durchsuchen',
+        placeholder: 'Suchen…',
+        label: 'In der Vorschau suchen',
+        prev: 'Vorheriges',
+        next: 'Nächstes',
+        caseSensitive: 'Groß-/Kleinschreibung beachten',
+        close: 'Suche schließen',
+        capped: 'Zu viele Treffer; nur die ersten {max} werden behalten',
+        unsupported: 'Diese Vorschau unterstützt keine Suche',
+        unsupportedTextual: 'Diese Vorschau unterstützt keine Suche; wechseln Sie unter „Öffnen mit“ zu Code/Klartext, um zu suchen',
+        scanning: '{percent}% durchsucht · {count} Treffer gefunden',
+        scanCancel: 'Abbrechen',
+        scanCancelled: 'Suche gestoppt',
+        changed: 'Die Datei wurde auf der Festplatte geändert; die Suche wurde zurückgesetzt',
+      },
+      es: {
+        menuToggle: 'Buscar en la vista previa',
+        search: 'Buscar',
+        icon: 'Buscar en el contenido de la vista previa',
+        placeholder: 'Buscar…',
+        label: 'Buscar en la vista previa',
+        prev: 'Anterior',
+        next: 'Siguiente',
+        caseSensitive: 'Distinguir mayúsculas y minúsculas',
+        close: 'Cerrar búsqueda',
+        capped: 'Demasiadas coincidencias; solo se conservan las primeras {max}',
+        unsupported: 'Esta vista previa no admite búsqueda',
+        unsupportedTextual: 'Esta vista previa no admite búsqueda; cambie a Código/Texto sin formato en «Abrir con» para buscar',
+        scanning: 'Escaneado {percent}% · {count} coincidencias encontradas',
+        scanCancel: 'Cancelar',
+        scanCancelled: 'Escaneo detenido',
+        changed: 'El archivo cambió en el disco; la búsqueda se restableció',
+      },
+      fr: {
+        menuToggle: 'Recherche dans l’aperçu',
+        search: 'Rechercher',
+        icon: 'Rechercher dans le contenu de l’aperçu',
+        placeholder: 'Rechercher…',
+        label: 'Rechercher dans l’aperçu',
+        prev: 'Précédent',
+        next: 'Suivant',
+        caseSensitive: 'Respecter la casse',
+        close: 'Fermer la recherche',
+        capped: 'Trop de correspondances ; seules les {max} premières sont conservées',
+        unsupported: 'Cet aperçu ne prend pas en charge la recherche',
+        unsupportedTextual: 'Cet aperçu ne prend pas en charge la recherche ; passez en Code/Texte brut via « Ouvrir avec » pour rechercher',
+        scanning: '{percent}% analysé · {count} correspondances trouvées',
+        scanCancel: 'Annuler',
+        scanCancelled: 'Analyse arrêtée',
+        changed: 'Le fichier a changé sur le disque ; la recherche a été réinitialisée',
+      },
+      hi: {
+        menuToggle: 'पूर्वावलोकन खोज',
+        search: 'खोजें',
+        icon: 'पूर्वावलोकन सामग्री में खोजें',
+        placeholder: 'खोजें…',
+        label: 'पूर्वावलोकन में खोजें',
+        prev: 'पिछला',
+        next: 'अगला',
+        caseSensitive: 'अक्षर के आकार का मिलान करें',
+        close: 'खोज बंद करें',
+        capped: 'बहुत अधिक मिलान; केवल पहले {max} रखे गए हैं',
+        unsupported: 'यह पूर्वावलोकन खोज का समर्थन नहीं करता',
+        unsupportedTextual: 'यह पूर्वावलोकन खोज का समर्थन नहीं करता; खोजने के लिए «के साथ खोलें» में कोड/सादा पाठ चुनें',
+        scanning: '{percent}% स्कैन हुआ · {count} मिलान मिले',
+        scanCancel: 'रद्द करें',
+        scanCancelled: 'स्कैन रोका गया',
+        changed: 'फ़ाइल डिस्क पर बदल गई; खोज रीसेट हो गई',
+      },
+      id: {
+        menuToggle: 'Pencarian pratinjau',
+        search: 'Cari',
+        icon: 'Cari isi pratinjau',
+        placeholder: 'Cari…',
+        label: 'Cari di pratinjau',
+        prev: 'Sebelumnya',
+        next: 'Berikutnya',
+        caseSensitive: 'Cocokkan huruf besar/kecil',
+        close: 'Tutup pencarian',
+        capped: 'Terlalu banyak kecocokan; hanya {max} pertama yang disimpan',
+        unsupported: 'Pratinjau ini tidak mendukung pencarian',
+        unsupportedTextual: 'Pratinjau ini tidak mendukung pencarian; beralih ke Kode/Teks polos di «Buka dengan» untuk mencari',
+        scanning: 'Dipindai {percent}% · {count} kecocokan ditemukan',
+        scanCancel: 'Batal',
+        scanCancelled: 'Pemindaian dihentikan',
+        changed: 'Berkas berubah di disk; pencarian diatur ulang',
+      },
+      it: {
+        menuToggle: 'Ricerca nell’anteprima',
+        search: 'Cerca',
+        icon: 'Cerca nel contenuto dell’anteprima',
+        placeholder: 'Cerca…',
+        label: 'Cerca nell’anteprima',
+        prev: 'Precedente',
+        next: 'Successivo',
+        caseSensitive: 'Maiuscole/minuscole',
+        close: 'Chiudi ricerca',
+        capped: 'Troppe corrispondenze; solo le prime {max} sono mantenute',
+        unsupported: 'Questa anteprima non supporta la ricerca',
+        unsupportedTextual: 'Questa anteprima non supporta la ricerca; passa a Codice/Testo semplice in «Apri con» per cercare',
+        scanning: 'Scansionato {percent}% · {count} corrispondenze trovate',
+        scanCancel: 'Annulla',
+        scanCancelled: 'Scansione interrotta',
+        changed: 'Il file è cambiato su disco; la ricerca è stata reimpostata',
+      },
+      ja: {
+        menuToggle: 'プレビュー検索',
+        search: '検索',
+        icon: 'プレビュー内容を検索',
+        placeholder: '検索…',
+        label: 'プレビュー内を検索',
+        prev: '前へ',
+        next: '次へ',
+        caseSensitive: '大文字と小文字を区別',
+        close: '検索を閉じる',
+        capped: '一致が多すぎます。先頭 {max} 件のみ保持します',
+        unsupported: 'このプレビューは検索に対応していません',
+        unsupportedTextual: 'このプレビューは検索に対応していません。「開く方法」でコード/プレーンテキストに切り替えて検索してください',
+        scanning: '{percent}% スキャン済み · {count} 件一致',
+        scanCancel: 'キャンセル',
+        scanCancelled: 'スキャンを停止しました',
+        changed: 'ファイルが変更されました。検索をリセットしました',
+      },
+      ko: {
+        menuToggle: '미리 보기 검색',
+        search: '검색',
+        icon: '미리 보기 내용 검색',
+        placeholder: '검색…',
+        label: '미리 보기에서 검색',
+        prev: '이전',
+        next: '다음',
+        caseSensitive: '대소문자 구분',
+        close: '검색 닫기',
+        capped: '일치 항목이 너무 많습니다. 처음 {max}개만 유지됩니다',
+        unsupported: '이 미리 보기는 검색을 지원하지 않습니다',
+        unsupportedTextual: '이 미리 보기는 검색을 지원하지 않습니다. «열기 방식»에서 코드/일반 텍스트로 전환한 후 검색하세요',
+        scanning: '{percent}% 검색 완료 · {count}개 일치',
+        scanCancel: '취소',
+        scanCancelled: '검색이 중지되었습니다',
+        changed: '파일이 변경되어 검색이 초기화되었습니다',
+      },
+      nl: {
+        menuToggle: 'Zoeken in voorbeeld',
+        search: 'Zoeken',
+        icon: 'In voorbeeld zoeken',
+        placeholder: 'Zoeken…',
+        label: 'Zoeken in voorbeeld',
+        prev: 'Vorige',
+        next: 'Volgende',
+        caseSensitive: 'Hoofdlettergevoelig',
+        close: 'Zoekopdracht sluiten',
+        capped: 'Te veel resultaten; alleen de eerste {max} worden bewaard',
+        unsupported: 'Dit voorbeeld ondersteunt geen zoekopdrachten',
+        unsupportedTextual: 'Dit voorbeeld ondersteunt geen zoekopdrachten; schakel via «Openen met» over naar Code/Platte tekst om te zoeken',
+        scanning: '{percent}% gescand · {count} resultaten gevonden',
+        scanCancel: 'Annuleren',
+        scanCancelled: 'Scan gestopt',
+        changed: 'Het bestand is gewijzigd; de zoekopdracht is gereset',
+      },
+      pl: {
+        menuToggle: 'Wyszukiwanie w podglądzie',
+        search: 'Szukaj',
+        icon: 'Szukaj w treści podglądu',
+        placeholder: 'Szukaj…',
+        label: 'Szukaj w podglądzie',
+        prev: 'Poprzedni',
+        next: 'Następny',
+        caseSensitive: 'Rozróżniaj wielkość liter',
+        close: 'Zamknij wyszukiwanie',
+        capped: 'Za dużo dopasowań; zachowano tylko pierwsze {max}',
+        unsupported: 'Ten podgląd nie obsługuje wyszukiwania',
+        unsupportedTextual: 'Ten podgląd nie obsługuje wyszukiwania; przełącz na Kod/Zwykły tekst w «Otwórz za pomocą», aby wyszukać',
+        scanning: 'Przeskanowano {percent}% · znaleziono {count} dopasowań',
+        scanCancel: 'Anuluj',
+        scanCancelled: 'Skanowanie zatrzymane',
+        changed: 'Plik zmienił się na dysku; wyszukiwanie zostało zresetowane',
+      },
+      pt: {
+        menuToggle: 'Pesquisa na pré-visualização',
+        search: 'Pesquisar',
+        icon: 'Pesquisar no conteúdo da pré-visualização',
+        placeholder: 'Pesquisar…',
+        label: 'Pesquisar na pré-visualização',
+        prev: 'Anterior',
+        next: 'Próximo',
+        caseSensitive: 'Diferenciar maiúsculas/minúsculas',
+        close: 'Fechar pesquisa',
+        capped: 'Muitas correspondências; apenas as primeiras {max} são mantidas',
+        unsupported: 'Esta pré-visualização não suporta pesquisa',
+        unsupportedTextual: 'Esta pré-visualização não suporta pesquisa; mude para Código/Texto simples em «Abrir com» para pesquisar',
+        scanning: '{percent}% verificado · {count} correspondências encontradas',
+        scanCancel: 'Cancelar',
+        scanCancelled: 'Verificação interrompida',
+        changed: 'O ficheiro foi alterado no disco; a pesquisa foi reposta',
+      },
+      ru: {
+        menuToggle: 'Поиск в предпросмотре',
+        search: 'Поиск',
+        icon: 'Искать в содержимом предпросмотра',
+        placeholder: 'Поиск…',
+        label: 'Поиск в предпросмотре',
+        prev: 'Предыдущее',
+        next: 'Следующее',
+        caseSensitive: 'Учитывать регистр',
+        close: 'Закрыть поиск',
+        capped: 'Слишком много совпадений; сохранены только первые {max}',
+        unsupported: 'Этот предпросмотр не поддерживает поиск',
+        unsupportedTextual: 'Этот предпросмотр не поддерживает поиск; переключитесь на «Код/Обычный текст» в «Открыть с помощью», чтобы искать',
+        scanning: 'Просканировано {percent}% · найдено совпадений: {count}',
+        scanCancel: 'Отмена',
+        scanCancelled: 'Сканирование остановлено',
+        changed: 'Файл изменился на диске; поиск сброшен',
+      },
+      th: {
+        menuToggle: 'ค้นหาในตัวอย่าง',
+        search: 'ค้นหา',
+        icon: 'ค้นหาเนื้อหาในตัวอย่าง',
+        placeholder: 'ค้น…',
+        label: 'ค้นหาในตัวอย่าง',
+        prev: 'ก่อนหน้า',
+        next: 'ถัดไป',
+        caseSensitive: 'ตรงตัวพิมพ์ใหญ่-เล็ก',
+        close: 'ปิดการค้นหา',
+        capped: 'รายการที่ตรงกันมากเกินไป เก็บเฉพาะ {max} รายการแรก',
+        unsupported: 'ตัวอย่างนี้ไม่รองรับการค้นหา',
+        unsupportedTextual: 'ตัวอย่างนี้ไม่รองรับการค้นหา ให้สลับไปที่ «เปิดด้วย › โค้ด/ข้อความล้วน» เพื่อค้นหา',
+        scanning: 'สแกนแล้ว {percent}% · พบ {count} รายการ',
+        scanCancel: 'ยกเลิก',
+        scanCancelled: 'หยุดการสแกนแล้ว',
+        changed: 'ไฟล์เปลี่ยนแปลงบนดิสก์ ระบบได้รีเซ็ตการค้นหาแล้ว',
+      },
+      tr: {
+        menuToggle: 'Önizleme araması',
+        search: 'Ara',
+        icon: 'Önizleme içeriğinde ara',
+        placeholder: 'Ara…',
+        label: 'Önizlemede ara',
+        prev: 'Önceki',
+        next: 'Sonraki',
+        caseSensitive: 'Büyük/küçük harfe duyarlı',
+        close: 'Aramayı kapat',
+        capped: 'Çok fazla eşleşme var; yalnızca ilk {max} tanesi saklandı',
+        unsupported: 'Bu önizleme aramayı desteklemiyor',
+        unsupportedTextual: 'Bu önizleme aramayı desteklemiyor; aramak için «Birlikte Aç» ile Kod/Düz metin görünümüne geçin',
+        scanning: '{percent}% tarandı · {count} eşleşme bulundu',
+        scanCancel: 'İptal',
+        scanCancelled: 'Tarama durduruldu',
+        changed: 'Dosya diskte değişti; arama sıfırlandı',
+      },
+      vi: {
+        menuToggle: 'Tìm kiếm trong bản xem trước',
+        search: 'Tìm kiếm',
+        icon: 'Tìm trong nội dung bản xem trước',
+        placeholder: 'Tìm…',
+        label: 'Tìm trong bản xem trước',
+        prev: 'Trước',
+        next: 'Sau',
+        caseSensitive: 'Phân biệt chữ hoa/thường',
+        close: 'Đóng tìm kiếm',
+        capped: 'Quá nhiều kết quả khớp; chỉ giữ {max} kết quả đầu',
+        unsupported: 'Bản xem trước này không hỗ trợ tìm kiếm',
+        unsupportedTextual: 'Bản xem trước này không hỗ trợ tìm kiếm; hãy chuyển sang Mã/Chữ thuần trong «Mở bằng» để tìm',
+        scanning: 'Đã quét {percent}% · tìm thấy {count} kết quả',
+        scanCancel: 'Hủy',
+        scanCancelled: 'Đã dừng quét',
+        changed: 'Tệp đã thay đổi trên đĩa; tìm kiếm đã được đặt lại',
+      },
+    }
+
     const NS = 'filesWorkbench'
     /** The plugin's own page tab kind up to 0.4.x, retired in 0.5.0. */
     const TREE_KIND = 'files-workbench'
     /** The plugin's own preview tab type up to 0.3.x, retired in 0.4.0. */
     const LEGACY_PREVIEW_KIND = 'files-workbench-preview'
     const STORAGE_KEY = 'dsh-files-workbench.state.v1'
-    const PLUGIN_VERSION = '0.15.2'
+    const PLUGIN_VERSION = '0.17.0'
     /** The npm package name, also the id the Plugins panel knows the bundle by. */
     const PACKAGE_NAME = 'dsh-files-workbench'
     const CURRENT_KEY = 'current'
@@ -2127,8 +2481,8 @@ window.__ModuleLoader__.load({
 
     /* Feature switches live above the per-session state: disabling one here is
      * how a reader avoids a clash with a host-native or third-party feature. */
-    const FEATURE_NAMES = ['copyPath', 'locate', 'navigation', 'selectionMenu', 'addToChat', 'symlinks', 'segmentedPreview']
-    const DEFAULT_FEATURES = { copyPath: true, locate: true, navigation: true, selectionMenu: true, addToChat: true, symlinks: true, segmentedPreview: true }
+    const FEATURE_NAMES = ['copyPath', 'locate', 'navigation', 'selectionMenu', 'addToChat', 'symlinks', 'segmentedPreview', 'previewSearch']
+    const DEFAULT_FEATURES = { copyPath: true, locate: true, navigation: true, selectionMenu: true, addToChat: true, symlinks: true, segmentedPreview: true, previewSearch: true }
 
     function loadState() {
       const empty = { pins: {}, previews: {}, modes: {}, ratios: {}, features: { ...DEFAULT_FEATURES } }
@@ -2386,6 +2740,15 @@ window.__ModuleLoader__.load({
         strokeWidth: 1.4, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': 'true',
       }, h('rect', { x: 2.4, y: 2, width: 11.2, height: 12, rx: 1.6 }),
       h('path', { d: 'M5 5.2h6M5 8h4.2M5 10.8h6' }))
+    }
+
+    /* A magnifier for the preview-search entry and its menu switch. */
+    function IconSearch({ size = 16 }) {
+      return h('svg', {
+        width: size, height: size, viewBox: '0 0 16 16', fill: 'none', stroke: 'currentColor',
+        strokeWidth: 1.5, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': 'true',
+      }, h('circle', { cx: 7, cy: 7, r: 4.2 }),
+      h('path', { d: 'm10.1 10.1 3.3 3.3' }))
     }
 
     /* A code glyph for the menu's click-to-jump toggle: angle brackets. */
@@ -5402,6 +5765,13 @@ window.__ModuleLoader__.load({
               probe: 'data-files-workbench-toggle-segmented',
               onClick: () => choose(() => setFeature('segmentedPreview', state.features.segmentedPreview === false)),
             }),
+            h(MenuItem, {
+              label: searchText('menuToggle'),
+              icon: h(IconSearch),
+              checked: state.features.previewSearch !== false,
+              probe: 'data-files-workbench-toggle-preview-search',
+              onClick: () => choose(() => setFeature('previewSearch', state.features.previewSearch === false)),
+            }),
             h('div', { style: style.menuDivider, role: 'separator' }),
             h(MenuItem, {
               label: translate('support.open'),
@@ -5730,13 +6100,14 @@ window.__ModuleLoader__.load({
 
         /* -------------------------------------------------- selection actions */
 
-        /* The preview's right-click menu and the grouped header control. Both
-         * read the reader's text selection from the host's preview DOM and hand
-         * a formatted code quote to a conversation composer through the host's
-         * public services (`ctx.contextMenus`, `ctx.sessions`,
-         * `ctx.uiWorkspace`, `ctx.conversation`). Nothing here writes a host
-         * node: the menu, the icons and the floating surfaces are the host's
-         * own slots, and the only DOM work is reading selection geometry. */
+        /* The preview's right-click menu, the grouped header control and the
+         * workspace-files file/directory menus. They read the reader's text
+         * selection from the host's preview DOM or a chosen path, and hand a
+         * formatted quote to a conversation composer through the host's public
+         * services (`ctx.contextMenus`, `ctx.sessions`, `ctx.uiWorkspace`).
+         * Nothing here writes a host node: the menu, the icons and the floating
+         * surfaces are the host's own slots, and the only DOM work is reading
+         * selection geometry. */
 
         /** How long "add to conversation" waits for a composer to mount. */
         const NAV_CHAT_WAIT_MS = 4000
@@ -6288,6 +6659,43 @@ window.__ModuleLoader__.load({
           ]
         }
 
+        /** An absolute target path; a workspace-relative one joins the session cwd. */
+        function navMenuPath(session, path) {
+          const value = typeof path === 'string' ? path : ''
+          if (value === '' || value.startsWith('/') || /^[A-Za-z]:[/\\]/.test(value) || value.startsWith('\\\\')) return value
+          const cwd = session.cwd
+          if (typeof cwd !== 'string' || cwd === '') return value
+          const separator = /^[A-Za-z]:[/\\]/.test(cwd) && cwd.includes('\\') ? '\\' : '/'
+          return cwd.replace(/[/\\]+$/, '') + separator + value.replace(/^(?:\.?[/\\])+/, '')
+        }
+
+        /** A file or directory quote for the workspace-files menu rows. */
+        function navEntryQuote(path, directory) {
+          const name = path.slice(Math.max(path.lastIndexOf('/'), path.lastIndexOf('\\')) + 1) || path
+          return {
+            text: (directory ? 'Directory: ' : 'File: ') + path,
+            summary: { label: directory ? name + '/' : name, title: path, body: '' },
+          }
+        }
+
+        /** The conversation rows for one workspace file or directory menu. */
+        function navEntryChatActions(value, directory) {
+          if (getSnapshot().features?.addToChat === false) return []
+          const session = ctx.sessions.list.getSnapshot().byId[value.sessionId]
+          if (session === undefined || session === null) return []
+          const path = navMenuPath(session, value.path)
+          if (path === '') return []
+          return navChatActions({ sessionId: value.sessionId, path }, navEntryQuote(path, directory))
+        }
+
+        /** Register the two conversation rows on the host's file and directory menus. */
+        function navRegisterEntryMenus() {
+          return [['file', false], ['directory', true]].map(([kind, directory]) => ctx.contextMenus.register({
+            id: 'dsh-files-workbench/' + kind + '-conversation', target: kind, order: 300,
+            resolve: value => navEntryChatActions(value, directory),
+          }))
+        }
+
         /** Actions for a right-click inside a preview text selection. */
         function navSelectionMenuActions(value) {
           if (value === null || value === undefined || typeof value.text !== 'string' || value.text.trim() === '') return []
@@ -6393,6 +6801,11 @@ window.__ModuleLoader__.load({
             disposers.push(navRegisterContextMenu('dsh-files-workbench/preview-file', 'previewFile', navPreviewFileActions))
           } catch (_error) {
             /* The menu service is optional; the header group still works. */
+          }
+          try {
+            disposers.push(...navRegisterEntryMenus())
+          } catch (_error) {
+            /* The file and directory menus are optional; the preview menus still work. */
           }
           try {
             disposers.push(ctx.slots.inject('contextMenu.icon', () => [
@@ -6505,6 +6918,9 @@ window.__ModuleLoader__.load({
             if (!open) return undefined
             const onKeyDown = event => {
               if (event.key !== 'Escape') return
+              /* The preview-search bar sits before this dialog in the Esc
+               * layer (FR-21): while it is open, Escape is not ours. */
+              if (searchBarIsOpen() === true) return
               event.stopPropagation()
               // Escape closes the enlarged preview first, the dialog second.
               if (zoom !== null) setZoom(null)
@@ -6912,6 +7328,1399 @@ window.__ModuleLoader__.load({
       return Math.max(0, Math.min(100, Math.round((end / total) * 100)))
     }
 
+    /* ----------------------------------------------------- preview search model */
+
+    /* Pure rules for preview search: matching, wrap-around navigation, bounded
+     * results, cross-window splicing for the segmented scan, and the row
+     * mapping the hard-wrapped segmented display needs. No DOM, no React, no
+     * host calls — unit-tested in test/search-model.test.mjs. */
+
+    /** Largest number of matches one search keeps (FR-22 "5,000 +"). */
+    const SEARCH_MAX_MATCHES = 5000
+    /** Context snippet length stored with a segmented-scan hit (FR-25). */
+    const SEARCH_CONTEXT_CHARS = 160
+    /** Input debounce before a search runs (FR-22). */
+    const SEARCH_DEBOUNCE_MS = 200
+
+    /** Escape a literal so it can sit inside a RegExp. */
+    function searchEscapeRegExp(text) {
+      return String(text).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+    }
+
+    /**
+     * Every match of `needle` in `text`, bounded by `limit`.
+     * Matching runs through a RegExp on the original string so case folding
+     * cannot shift offsets (toLowerCase may change length for some letters).
+     * @returns matches as half-open [start, end) offsets, in order.
+     */
+    function searchFindMatches(text, needle, caseSensitive, limit) {
+      const matches = []
+      if (typeof text !== 'string' || typeof needle !== 'string' || needle === '') return matches
+      const max = typeof limit === 'number' && Number.isFinite(limit) && limit > 0 ? limit : SEARCH_MAX_MATCHES
+      const pattern = new RegExp(searchEscapeRegExp(needle), caseSensitive === true ? 'g' : 'gi')
+      let match
+      while (matches.length < max && (match = pattern.exec(text)) !== null) {
+        matches.push({ start: match.index, end: match.index + match[0].length })
+        if (match[0].length === 0) pattern.lastIndex += 1
+      }
+      return matches
+    }
+
+    /**
+     * The next match index with wrap-around (FR-21 navigation).
+     * @param total - number of matches; @param current - current index or -1
+     * when none is selected yet; @param direction - 1 (next) or -1 (previous).
+     * @returns the wrapped index, or -1 when there is no match at all.
+     */
+    function searchNextIndex(total, current, direction) {
+      if (!Number.isFinite(total) || total <= 0) return -1
+      const step = direction < 0 ? -1 : 1
+      const from = Number.isInteger(current) && current >= 0 && current < total ? current : -1
+      if (from < 0) return step > 0 ? 0 : total - 1
+      return (from + step + total) % total
+    }
+
+    /**
+     * The context snippet stored with a segmented-scan hit (FR-25): a bounded
+     * window around the match start, never the whole line or window.
+     * @returns at most `maxChars` characters of `text` around [start, end).
+     */
+    function searchContextAround(text, start, end, maxChars) {
+      if (typeof text !== 'string' || text === '') return ''
+      const max = typeof maxChars === 'number' && maxChars > 0 ? maxChars : SEARCH_CONTEXT_CHARS
+      const lead = Math.min(Math.floor(max / 3), Math.max(0, start))
+      const from = Math.max(0, start - lead)
+      return text.slice(from, Math.min(text.length, from + max))
+    }
+
+    /* ------------------------------------------------- segmented scan state */
+
+    /**
+     * The scan state. Everything is plain data so the window loop can be fed
+     * one decoded chunk at a time without holding any window text:
+     * - `carry`    the tail of already-consumed text a match may still span;
+     * - `carryBase` absolute char offset where `carry` starts;
+     * - `consumed` absolute char length consumed so far;
+     * - `matches`  absolute [start, end) char offsets, metadata added later;
+     * - `capped`   the match limit was reached (scan stops).
+     */
+    function searchScanInitial() {
+      return { carry: '', carryBase: 0, consumed: 0, scannedBytes: 0, matches: [], capped: false }
+    }
+
+    /**
+     * Feed one decoded chunk into the scan. Pure: the input state is not
+     * modified. A match that spans the seam is found exactly once because the
+     * carried tail covers every start a future match could still need
+     * (needle length − 1 characters).
+     * @param state - previous state from searchScanInitial / this function.
+     * @param text - decoded chunk text (window text is not retained).
+     * @param byteLength - how many bytes the chunk consumed (progress only).
+     * @returns the next state.
+     */
+    function searchScanFeed(state, text, byteLength, needle, caseSensitive, limit) {
+      const chunk = typeof text === 'string' ? text : ''
+      const bytes = Number.isFinite(byteLength) && byteLength > 0 ? byteLength : 0
+      const max = typeof limit === 'number' && Number.isFinite(limit) && limit > 0 ? limit : SEARCH_MAX_MATCHES
+      const carried = state.carry
+      const joined = carried + chunk
+      const matches = state.matches.slice()
+      let capped = state.capped
+      if (capped || typeof needle !== 'string' || needle === '') {
+        return {
+          carry: '',
+          carryBase: state.consumed + chunk.length,
+          consumed: state.consumed + chunk.length,
+          scannedBytes: state.scannedBytes + bytes,
+          matches,
+          capped,
+        }
+      }
+      const found = searchFindMatches(joined, needle, caseSensitive, max - matches.length + 1)
+      for (const hit of found) {
+        if (matches.length >= max) {
+          capped = true
+          break
+        }
+        matches.push({
+          start: state.carryBase + hit.start,
+          end: state.carryBase + hit.end,
+          context: searchContextAround(joined, hit.start, hit.end, SEARCH_CONTEXT_CHARS),
+        })
+      }
+      /* Keep only the tail later matches can still span; window text is
+       * dropped here (FR-25 "窗口文本用完即弃"). */
+      const overlap = Math.max(0, needle.length - 1)
+      const consumed = state.consumed + chunk.length
+      return {
+        carry: joined.slice(Math.max(0, joined.length - overlap)),
+        carryBase: Math.max(state.carryBase, consumed - overlap),
+        consumed,
+        scannedBytes: state.scannedBytes + bytes,
+        matches,
+        capped,
+      }
+    }
+
+    /* --------------------------------------------- segmented display rows */
+
+    /**
+     * The searchable text of the segmented viewer's display rows. A row ends
+     * its logical line with `\n` unless the next row continues it (a hard-cut
+     * long line has no newline between its display rows).
+     * @returns { text, spans } where spans[i] is the half-open slice of row i
+     * (without the added newline) inside `text`.
+     */
+    function searchRowsText(rows) {
+      let text = ''
+      const spans = []
+      const list = Array.isArray(rows) ? rows : []
+      for (let index = 0; index < list.length; index += 1) {
+        const line = typeof list[index].text === 'string' ? list[index].text : ''
+        const start = text.length
+        text += line
+        spans.push({ start, end: text.length })
+        const next = list[index + 1]
+        if (next !== undefined && next.continuation !== true) text += '\n'
+      }
+      return { text, spans }
+    }
+
+    /**
+     * Map one match onto the display rows it covers (a hard-cut match spans
+     * several rows and each part is highlighted separately).
+     * @param spans - from searchRowsText; @param start/@param end - match slice.
+     * @returns one { row, start, end } per covered row (offsets inside the row).
+     */
+    function searchMapMatchToRows(spans, start, end) {
+      const parts = []
+      const list = Array.isArray(spans) ? spans : []
+      for (let index = 0; index < list.length; index += 1) {
+        const span = list[index]
+        const from = Math.max(start, span.start)
+        const to = Math.min(end, span.end)
+        if (to > from) parts.push({ row: index, start: from - span.start, end: to - span.start })
+      }
+      return parts
+    }
+
+        /* ----------------------------------------------------- preview search DOM */
+
+        /* Read-only access to the preview renderers, on the same DOM contracts
+         * 67-nav-dom.js navigates by (FR-24). Nothing here writes a host node:
+         * the only Range it builds reads text the host already rendered. */
+
+        /** Extensions whose preview is text but renders without searchable text. */
+        const SEARCH_TEXTUAL_HINT_EXTS = ['html', 'htm', 'csv', 'tsv']
+
+        /**
+         * The lowercase extension of a `dsh-resource://` file address.
+         * @returns the extension without the dot, or ''.
+         */
+        function searchExtensionOf(address) {
+          if (typeof address !== 'string' || address === '') return ''
+          try {
+            const clean = decodeURIComponent(address.split('?')[0].split('#')[0])
+            const name = clean.slice(clean.lastIndexOf('/') + 1)
+            const dot = name.lastIndexOf('.')
+            return dot < 0 ? '' : name.slice(dot + 1).toLowerCase()
+          } catch (_error) {
+            return ''
+          }
+        }
+
+        /** The address a tab body node renders (the attribute repeats on title
+         * and body, so callers pass a node inside one of them). */
+        function searchAddressOf(tabNode) {
+          try {
+            const id = tabNode.getAttribute('data-sidebar-right-tab')
+            if (typeof id !== 'string' || id === '') return ''
+            const tab = ctx.sidebarRight.openTabs.getSnapshot().find(entry => entry.tabId === id)
+            return tab !== undefined && typeof tab.contentId === 'string' ? tab.contentId : ''
+          } catch (_error) {
+            return ''
+          }
+        }
+
+        /** The body markers a preview wrapper contains, in classification order. */
+        const SEARCH_BODY_MARKERS = [NAV_CODE_BODY, NAV_PLAIN_BODY, NAV_MARKDOWN_BODY, NAV_PDF_BODY, NAV_SEGMENTED_BODY, NAV_EXCEL_BODY]
+
+        /** Whether one `data-sidebar-right-tab` node wraps a preview body. */
+        function searchIsPreviewBodyNode(node) {
+          try {
+            for (const marker of SEARCH_BODY_MARKERS) {
+              if (node.querySelector(marker) !== null) return true
+            }
+          } catch (_error) {
+            /* A rebuilding wrapper reads as a header. */
+          }
+          return false
+        }
+
+        /**
+         * The body wrapper one tab renders. `data-sidebar-right-tab` repeats on
+         * the tab header and on the body, and the header carries no renderer
+         * marker — resolve by id like navTabBodyOf does.
+         * @returns the body wrapper, or undefined when the tab has no body yet.
+         */
+        function searchBodyNodeOf(tabId) {
+          if (typeof tabId !== 'string' || tabId === '') return undefined
+          let fallback
+          try {
+            for (const node of document.querySelectorAll(NAV_TAB)) {
+              if (node.getAttribute('data-sidebar-right-tab') !== tabId) continue
+              if (searchIsPreviewBodyNode(node) === true) return node
+              fallback = node
+            }
+          } catch (_error) {
+            return undefined
+          }
+          return fallback
+        }
+
+        /**
+         * Classify the preview one tab body renders (FR-24 support table).
+         * Body markers win over extensions: an HTML file opened as code is a
+         * code preview and is fully searchable.
+         * @returns `{ kind, body, hint }` — kind is code/plain/markdown/pdf/
+         * segmented (searchable, body set) or textual/none (not searchable);
+         * hint tells the toast to suggest the code/plain text view.
+         */
+        function searchClassify(tabNode) {
+          if (tabNode === undefined || tabNode === null) return { kind: 'none', hint: false }
+          try {
+            const code = tabNode.querySelector(NAV_CODE_BODY)
+            if (code !== null) return { kind: 'code', body: code, hint: false }
+            const plain = tabNode.querySelector(NAV_PLAIN_BODY)
+            if (plain !== null) return { kind: 'plain', body: plain, hint: false }
+            const markdown = tabNode.querySelector(NAV_MARKDOWN_BODY)
+            if (markdown !== null) return { kind: 'markdown', body: markdown, hint: false }
+            const pdf = tabNode.querySelector(NAV_PDF_BODY)
+            if (pdf !== null) return { kind: 'pdf', body: pdf, hint: false }
+            const segmented = tabNode.querySelector(NAV_SEGMENTED_BODY)
+            if (segmented !== null) return { kind: 'segmented', body: segmented, hint: false }
+            const ext = searchExtensionOf(searchAddressOf(tabNode))
+            if (tabNode.querySelector(NAV_EXCEL_BODY) !== null || SEARCH_TEXTUAL_HINT_EXTS.includes(ext)) {
+              return { kind: 'textual', hint: true }
+            }
+          } catch (_error) {
+            /* A renderer rebuilt under the classifier: nothing is searchable. */
+          }
+          return { kind: 'none', hint: false }
+        }
+
+        /**
+         * Row elements plus their text for the line-anchored bodies.
+         * @param body - the code or plain preview root; @param kind - its kind.
+         * @returns rows `{ el, text, line }` in document order (code rows count
+         * from 1 like navRowAndLine; plain rows carry their own line number).
+         */
+        function searchLineRows(body, kind) {
+          try {
+            const rows = kind === 'code'
+              ? body.querySelectorAll('pre .line')
+              : body.querySelectorAll('[data-textpreview-line]')
+            return Array.from(rows).map((el, index) => ({
+              el,
+              text: el.textContent ?? '',
+              line: kind === 'plain' ? Number(el.getAttribute('data-textpreview-line')) : index + 1,
+            }))
+          } catch (_error) {
+            return []
+          }
+        }
+
+        /**
+         * The concatenated text of a rendered body (Markdown/PDF), with a map
+         * back to the text nodes that carry it. Whitespace is kept verbatim —
+         * the renderers' text is what the reader sees.
+         * @returns `{ text, nodes }` where nodes[i] is `{ node, start, end }`.
+         */
+        function searchTextMap(root) {
+          const nodes = []
+          let text = ''
+          try {
+            const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT)
+            let node = walker.nextNode()
+            while (node !== null) {
+              const data = node.data
+              if (data.length > 0) {
+                nodes.push({ node, start: text.length, end: text.length + data.length })
+                text += data
+              }
+              node = walker.nextNode()
+            }
+          } catch (_error) {
+            /* A renderer rebuilt under the walk: the map stays partial. */
+          }
+          return { text, nodes }
+        }
+
+        /**
+         * A DOM Range covering [start, end) of a text map, spanning the text
+         * nodes the renderer split the phrase across (FR-24 cross-node hits).
+         * @returns the Range, or undefined when the offsets do not resolve.
+         */
+        function searchRangeForMap(map, start, end) {
+          try {
+            const range = document.createRange()
+            let started = false
+            for (const entry of map.nodes) {
+              if (!started && end > entry.start && start < entry.end) {
+                range.setStart(entry.node, Math.max(0, start - entry.start))
+                started = true
+              }
+              if (started && end <= entry.end) {
+                range.setEnd(entry.node, Math.max(0, Math.min(entry.node.data.length, end - entry.start)))
+                return range
+              }
+            }
+            if (started && map.nodes.length > 0) {
+              const last = map.nodes[map.nodes.length - 1]
+              range.setEnd(last.node, last.node.data.length)
+              return range
+            }
+          } catch (_error) {
+            /* A renderer rebuilt between the match and this call. */
+          }
+          return undefined
+        }
+
+        /**
+         * The scroll viewport a preview content root sits in. The find bar
+         * belongs to that box (the code area), not to the tab wrapper that
+         * also holds the breadcrumb row.
+         */
+        function searchViewportOf(element) {
+          try {
+            let node = element
+            while (node !== null && node !== undefined && node !== document.body && node !== document.documentElement) {
+              const computed = window.getComputedStyle(node)
+              const overflowY = computed.overflowY
+              if (overflowY === 'auto' || overflowY === 'scroll' || overflowY === 'overlay') return node
+              node = node.parentElement
+            }
+          } catch (_error) {
+            /* Fall through to the content root. */
+          }
+          return element
+        }
+
+        /** Scroll one element into the readable middle of its scroll area. */
+        function searchScrollIntoView(element) {
+          try {
+            if (element !== undefined && element !== null) element.scrollIntoView({ block: 'center', inline: 'nearest' })
+          } catch (_error) {
+            /* Detached between the jump and the scroll. */
+          }
+        }
+
+        /* ---------------------------------------------- preview search highlight */
+
+        /* Match highlighting without touching a host node (FR-27): the CSS
+         * Custom Highlight API paints ranges with zero DOM changes, and the
+         * fallback draws its own fixed-position rects on `document.body` — the
+         * same shape as the navigation underline. The plugin owns exactly one
+         * <style> and one overlay container, both marked with its attribute. */
+
+        /** Highlight registry names (also the ::highlight() pseudo names). */
+        const SEARCH_HL_ALL = 'dsw-search-matches'
+        const SEARCH_HL_CURRENT = 'dsw-search-current'
+
+        let searchHlStyle = null
+        let searchHlOverlay = null
+        let searchHlRanges = []
+        let searchHlCurrent = null
+        let searchHlListening = false
+
+        /** Whether this browser paints highlights without DOM changes. */
+        function searchHighlightSupported() {
+          try {
+            return typeof CSS !== 'undefined'
+              && CSS.highlights !== undefined
+              && typeof Highlight === 'function'
+          } catch (_error) {
+            return false
+          }
+        }
+
+        /** The plugin-owned <style> carrying the two ::highlight() palettes. */
+        function searchHlStyleNode() {
+          if (searchHlStyle !== null && searchHlStyle.isConnected === true) return searchHlStyle
+          const node = document.createElement('style')
+          node.setAttribute('data-files-workbench-search-style', '')
+          node.textContent = [
+            `::highlight(${SEARCH_HL_ALL}) { background-color: var(--dsw-alias-state-warn-tertiary, rgba(245, 158, 11, 0.30)); }`,
+            `::highlight(${SEARCH_HL_CURRENT}) { background-color: var(--dsw-alias-state-business-primary, #4d6bfe); color: var(--dsw-alias-text-inverse, #fff); }`,
+          ].join('\n')
+          document.head.append(node)
+          searchHlStyle = node
+          return node
+        }
+
+        /** The plugin-owned overlay container the fallback draws rects in. */
+        function searchHlOverlayNode() {
+          if (searchHlOverlay !== null && searchHlOverlay.isConnected === true) return searchHlOverlay
+          const node = document.createElement('div')
+          node.setAttribute('data-files-workbench-search-hl', '')
+          node.setAttribute('aria-hidden', 'true')
+          node.style.position = 'fixed'
+          node.style.left = '0px'
+          node.style.top = '0px'
+          node.style.width = '0px'
+          node.style.height = '0px'
+          node.style.pointerEvents = 'none'
+          node.style.zIndex = '899'
+          document.body.append(node)
+          searchHlOverlay = node
+          return node
+        }
+
+        /** Rebuild the fallback rects from the stored ranges (viewport-fixed). */
+        function searchHlRelayout() {
+          const overlay = searchHlOverlay
+          if (overlay === null || overlay.isConnected !== true) return
+          overlay.textContent = ''
+          const paint = (range, current) => {
+            if (range === undefined || range === null) return
+            let rects
+            try {
+              rects = range.getClientRects()
+            } catch (_error) {
+              return
+            }
+            for (const rect of rects) {
+              if (rect.width <= 0 || rect.height <= 0) continue
+              const box = document.createElement('div')
+              box.style.position = 'fixed'
+              box.style.left = rect.left + 'px'
+              box.style.top = rect.top + 'px'
+              box.style.width = rect.width + 'px'
+              box.style.height = rect.height + 'px'
+              box.style.backgroundColor = current === true
+                ? 'var(--dsw-alias-state-business-primary, #4d6bfe)'
+                : 'var(--dsw-alias-state-warn-tertiary, rgba(245, 158, 11, 0.30))'
+              box.style.opacity = current === true ? '0.35' : '0.6'
+              overlay.append(box)
+            }
+          }
+          for (const range of searchHlRanges) paint(range, false)
+          paint(searchHlCurrent, true)
+        }
+
+        /** Keep the fallback rects glued to their text while anything scrolls. */
+        function searchHlListen() {
+          if (searchHlListening === true) return
+          searchHlListening = true
+          window.addEventListener('scroll', searchHlRelayout, true)
+          window.addEventListener('resize', searchHlRelayout)
+        }
+
+        function searchHlUnlisten() {
+          if (searchHlListening !== true) return
+          searchHlListening = false
+          window.removeEventListener('scroll', searchHlRelayout, true)
+          window.removeEventListener('resize', searchHlRelayout)
+        }
+
+        /**
+         * Paint the matches of one search (FR-22 current-match emphasis).
+         * @param ranges - every match Range; @param current - the active match's
+         * Range (or null). Ranges may be stale — a rebuilt renderer simply
+         * paints nothing there.
+         */
+        function searchHighlightSet(ranges, current) {
+          searchHlRanges = Array.isArray(ranges) ? ranges : []
+          searchHlCurrent = current === undefined || current === null ? null : current
+          if (searchHlRanges.length === 0 && searchHlCurrent === null) {
+            searchHighlightClear()
+            return
+          }
+          if (searchHighlightSupported()) {
+            try {
+              searchHlStyleNode()
+              searchHlUnlisten()
+              if (searchHlOverlay !== null) {
+                searchHlOverlay.textContent = ''
+                if (searchHlOverlay.isConnected === true) searchHlOverlay.remove()
+                searchHlOverlay = null
+              }
+              const all = new Highlight(...searchHlRanges)
+              CSS.highlights.set(SEARCH_HL_ALL, all)
+              if (searchHlCurrent !== null) CSS.highlights.set(SEARCH_HL_CURRENT, new Highlight(searchHlCurrent))
+              else CSS.highlights.delete(SEARCH_HL_CURRENT)
+              return
+            } catch (_error) {
+              /* Fall through to the overlay. */
+            }
+          }
+          if (searchHlRanges.length === 0 && searchHlCurrent === null) {
+            searchHighlightClear()
+            return
+          }
+          searchHlOverlayNode()
+          searchHlRelayout()
+          searchHlListen()
+        }
+
+        /** Remove every highlight, both paths (AC-104 leaves nothing behind). */
+        function searchHighlightClear() {
+          searchHlRanges = []
+          searchHlCurrent = null
+          searchHlUnlisten()
+          try {
+            if (typeof CSS !== 'undefined' && CSS.highlights !== undefined) {
+              CSS.highlights.delete(SEARCH_HL_ALL)
+              CSS.highlights.delete(SEARCH_HL_CURRENT)
+            }
+          } catch (_error) {
+            /* No registry in this browser. */
+          }
+          if (searchHlOverlay !== null) {
+            searchHlOverlay.textContent = ''
+            if (searchHlOverlay.isConnected === true) searchHlOverlay.remove()
+            searchHlOverlay = null
+          }
+        }
+
+        /* ------------------------------------------------------ preview search UI */
+
+        /* The search bar and its wiring (DOC-12 FR-21/FR-22/FR-23): one floating
+         * bar over the active preview body, a per-tab query memory, and the
+         * keyboard entry. The bar is plugin-owned UI rendered in the shell
+         * overlay; it never enters a host node. Segmented previews delegate
+         * their matching to 75-search-scan.js; everything else searches DOM the
+         * host already rendered. */
+
+        /** One string from the preview search's own 19-locale table. */
+        function searchText(key, vars) {
+          const table = SEARCH_STRINGS[navActiveLocale()] ?? SEARCH_STRINGS.en
+          const template = table[key] ?? SEARCH_STRINGS.en[key] ?? key
+          if (vars === undefined || vars === null) return template
+          return template.replace(/\{(\w+)\}/g, (match, name) => {
+            const value = vars[name]
+            return value === undefined || value === null ? match : String(value)
+          })
+        }
+
+        /* The bar's render state: one visible bar, mirroring the open context. */
+        let searchState = {
+          open: false,
+          tabId: undefined,
+          kind: undefined,
+          query: '',
+          caseSensitive: false,
+          count: 0,
+          index: -1,
+          capped: false,
+          scanning: false,
+          scanCount: 0,
+          scanPercent: 0,
+        }
+        const searchListeners = new Set()
+
+        function searchSnapshot() { return searchState }
+
+        function searchSubscribe(listener) {
+          searchListeners.add(listener)
+          return () => { searchListeners.delete(listener) }
+        }
+
+        function searchPublish(next) {
+          searchState = next
+          for (const listener of [...searchListeners]) listener()
+        }
+
+        function useSearchState() {
+          return React.useSyncExternalStore(searchSubscribe, searchSnapshot, searchSnapshot)
+        }
+
+        /* The open search's source of truth: where it reads and what it found. */
+        let searchContext = undefined
+        /* Per-tab query memory (FR-22: tabs are independent, dropped with the tab). */
+        const searchQueries = new Map()
+        /** The control that opened the bar, for the Esc focus return (FR-21). */
+        let searchInvoker = null
+        /** The bar's input node, focused by the keyboard entry. */
+        let searchInputEl = null
+        /** The query whose cap was last announced, so the toast fires once. */
+        let searchCappedAnnounced = ''
+
+        function searchBarIsOpen() {
+          return searchState.open === true
+        }
+
+        /** Whether a key event targets a text-entry control we must not steal. */
+        function searchIsTextTarget(target) {
+          if (!(target instanceof Element)) return false
+          const tag = target.tagName
+          return tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || target.isContentEditable === true
+        }
+
+        /* ------------------------------------------------------------ matching */
+
+        /**
+         * Run one query over a context (FR-22 bounded by SEARCH_MAX_MATCHES).
+         * Line-anchored kinds produce per-row descriptors; rendered kinds walk
+         * their text map once; segmented previews delegate to the scan.
+         * @returns `{ matches, capped }` (segmented returns its partial view).
+         */
+        function searchCompute(context, query, caseSensitive) {
+          if (query === '') return { matches: [], capped: false }
+          if (context.kind === 'segmented') return searchSegmentedCompute(context, query, caseSensitive)
+          const limit = SEARCH_MAX_MATCHES
+          if (context.kind === 'code' || context.kind === 'plain') {
+            const rows = searchLineRows(context.body, context.kind)
+            context.rows = rows
+            const matches = []
+            let capped = false
+            for (let index = 0; index < rows.length && matches.length < limit; index += 1) {
+              const found = searchFindMatches(rows[index].text, query, caseSensitive, limit - matches.length)
+              for (const hit of found) {
+                if (matches.length >= limit) { capped = true; break }
+                matches.push({ row: index, start: hit.start, end: hit.end, line: rows[index].line })
+              }
+            }
+            return { matches, capped }
+          }
+          /* markdown / pdf: one rendered text map (FR-24 cross-node hits). */
+          const map = searchTextMap(context.body)
+          context.map = map
+          const found = searchFindMatches(map.text, query, caseSensitive, limit + 1)
+          const capped = found.length > limit
+          return { matches: capped ? found.slice(0, limit) : found, capped }
+        }
+
+        /** The DOM Range one match covers, or undefined when the DOM moved. */
+        function searchRangeOf(context, match) {
+          try {
+            if (match.row !== undefined && context.rows !== undefined) {
+              const row = context.rows[match.row]
+              return row === undefined ? undefined : navRangeForWord(row.el, match.start, match.end)
+            }
+            if (context.map !== undefined) return searchRangeForMap(context.map, match.start, match.end)
+          } catch (_error) {
+            /* A renderer rebuilt between the match and the paint. */
+          }
+          return undefined
+        }
+
+        /** Paint every match plus the emphasized current one (FR-22). */
+        function searchApplyHighlights(context, index) {
+          if (context === undefined) return
+          if (context.kind === 'segmented') {
+            searchSegmentedApply(context, index)
+            return
+          }
+          const matches = context.matches ?? []
+          const ranges = []
+          for (const match of matches) {
+            const range = searchRangeOf(context, match)
+            if (range !== undefined) ranges.push(range)
+          }
+          const current = index >= 0 && index < matches.length ? searchRangeOf(context, matches[index]) : undefined
+          searchHighlightSet(ranges, current ?? null)
+        }
+
+        /** Scroll to one match and repaint it as current. */
+        function searchJumpTo(context, index) {
+          if (context === undefined || index < 0) return
+          const match = (context.matches ?? [])[index]
+          if (match === undefined) return
+          if (context.kind === 'segmented') {
+            searchSegmentedJump(context, index)
+            return
+          }
+          if (match.row !== undefined && context.rows !== undefined) {
+            const row = context.rows[match.row]
+            if (row !== undefined) searchScrollIntoView(row.el)
+          } else {
+            const range = searchRangeOf(context, match)
+            const node = range === undefined ? undefined : range.startContainer
+            const element = node === undefined ? null : (node.nodeType === 3 ? node.parentElement : node)
+            searchScrollIntoView(element)
+          }
+          searchApplyHighlights(context, index)
+        }
+
+        /* ---------------------------------------------------------- sessions */
+
+        /** The tab's remembered query, if the tab still shows the same file. */
+        function searchQueryOf(tabId) {
+          return searchQueries.get(tabId)
+        }
+
+        /** Drop closed tabs and in-place file swaps (FR-22, AC-104 ①). */
+        function searchSyncSessions() {
+          try {
+            const tabs = ctx.sidebarRight.openTabs.getSnapshot()
+            for (const [tabId, entry] of [...searchQueries]) {
+              const tab = tabs.find(item => item.tabId === tabId)
+              if (tab === undefined || tab.contentId !== entry.contentId) {
+                searchQueries.delete(tabId)
+                if (searchContext !== undefined && searchContext.tabId === tabId) searchClose()
+              }
+            }
+          } catch (_error) {
+            /* The sidebar is not ready; the next tick retries. */
+          }
+        }
+
+        /** Close the bar without returning focus (teardown paths). */
+        function searchCloseQuiet() {
+          if (searchDebounceTimer !== 0) {
+            clearTimeout(searchDebounceTimer)
+            searchDebounceTimer = 0
+          }
+          if (searchContext !== undefined && searchContext.kind === 'segmented') searchSegmentedStop(searchContext)
+          searchContext = undefined
+          searchHighlightClear()
+          searchPublish({ ...searchState, open: false, tabId: undefined, kind: undefined, count: 0, index: -1, capped: false, scanning: false })
+        }
+
+        /** Close the bar, clear everything (FR-22), return focus (FR-21). */
+        function searchClose() {
+          const invoker = searchInvoker
+          searchInvoker = null
+          searchCloseQuiet()
+          try {
+            if (invoker !== null && typeof invoker.focus === 'function') invoker.focus()
+          } catch (_error) {
+            /* The invoker left the DOM with the tab. */
+          }
+        }
+
+        /** Recompute the open search for a fresh query (debounced by the bar). */
+        function searchRefresh(query, caseSensitive) {
+          const context = searchContext
+          if (context === undefined) return
+          if (context.tabId !== undefined) {
+            searchQueries.set(context.tabId, {
+              query,
+              caseSensitive,
+              contentId: searchQueries.get(context.tabId)?.contentId ?? '',
+            })
+          }
+          if (query === '') {
+            searchHighlightClear()
+            searchPublish({ ...searchState, query: '', caseSensitive, count: 0, index: -1, capped: false, scanning: false })
+            return
+          }
+          if (context.kind !== 'segmented') {
+            /* A rebuilt renderer invalidates the search (AC-104 ②). */
+            if (context.body !== undefined && context.body.isConnected !== true) {
+              searchClose()
+              return
+            }
+          }
+          const outcome = searchCompute(context, query, caseSensitive)
+          const matches = outcome.matches
+          context.matches = matches
+          const index = matches.length > 0 ? 0 : -1
+          searchPublish({
+            ...searchState,
+            query,
+            caseSensitive,
+            count: matches.length,
+            index,
+            capped: outcome.capped === true,
+            scanning: context.kind === 'segmented' && outcome.done !== true,
+            scanCount: matches.length,
+            scanPercent: outcome.percent ?? 0,
+          })
+          if (outcome.capped === true && searchCappedAnnounced !== query) {
+            searchCappedAnnounced = query
+            navShowToast(searchText('capped', { max: SEARCH_MAX_MATCHES }))
+          }
+          searchApplyHighlights(context, index)
+          if (index === 0) searchJumpTo(context, 0)
+        }
+
+        /** Move the current match (FR-21 wrap-around). */
+        function searchStep(direction) {
+          const context = searchContext
+          if (context === undefined || searchState.count === 0) return
+          const index = searchNextIndex(searchState.count, searchState.index, direction)
+          if (index < 0) return
+          searchPublish({ ...searchState, index })
+          searchJumpTo(context, index)
+        }
+
+        /* ------------------------------------------------------------- opening */
+
+        /** The visible preview a keyboard open should target (FR-21 scope). */
+        function searchActivePreview() {
+          try {
+            let focused = undefined
+            let searchable = undefined
+            let unsupported = undefined
+            for (const node of document.querySelectorAll(NAV_TAB)) {
+              if (searchIsPreviewBodyNode(node) !== true) continue
+              if (node.getClientRects().length === 0) continue
+              const classified = searchClassify(node)
+              if (classified.kind === 'none') continue
+              const candidate = { node, classified }
+              if (node.contains(document.activeElement)) focused = candidate
+              else if (classified.kind === 'textual') unsupported = candidate
+              else searchable = candidate
+            }
+            return focused ?? searchable ?? unsupported
+          } catch (_error) {
+            return undefined
+          }
+        }
+
+        /**
+         * Open or refresh the bar for one preview (FR-23 entries and FR-21).
+         * @param target - `{ node, classified }` from the caller, or undefined.
+         * @param invoker - the control to return focus to on Esc.
+         */
+        function searchOpen(target, invoker) {
+          if (target === undefined || target === null) return
+          const { node, classified } = target
+          if (classified.kind === 'textual' || classified.kind === 'none') {
+            navShowToast(searchText(classified.hint === true ? 'unsupportedTextual' : 'unsupported'))
+            return
+          }
+          const tabId = node.getAttribute?.('data-sidebar-right-tab') ?? undefined
+          if (searchState.open === true && searchContext !== undefined && searchContext.node === node) {
+            /* Already open on this preview: refocus and select (FR-21). */
+            if (searchInputEl !== null) {
+              try {
+                searchInputEl.focus()
+                searchInputEl.select()
+              } catch (_error) { /* the bar is rebuilding */ }
+            }
+            return
+          }
+          /* A different preview replaces the context: stop the previous scan
+           * and any pending debounced query first (AC-100 / FR-25). */
+          if (searchDebounceTimer !== 0) {
+            clearTimeout(searchDebounceTimer)
+            searchDebounceTimer = 0
+          }
+          if (searchContext !== undefined && searchContext.kind === 'segmented') searchSegmentedStop(searchContext)
+          searchInvoker = invoker ?? null
+          const memory = tabId === undefined ? undefined : searchQueries.get(tabId)
+          const query = memory?.query ?? ''
+          searchContext = {
+            tabId,
+            kind: classified.kind,
+            body: classified.body,
+            node,
+            rows: undefined,
+            map: undefined,
+          }
+          searchCappedAnnounced = ''
+          searchPublish({
+            ...searchState,
+            open: true,
+            tabId,
+            kind: classified.kind,
+            query,
+            caseSensitive: memory?.caseSensitive === true,
+            count: 0,
+            index: -1,
+            capped: false,
+            scanning: false,
+          })
+          if (query !== '') searchRefresh(query, memory?.caseSensitive === true)
+          else if (searchInputEl !== null) {
+            try { searchInputEl.focus() } catch (_error) { /* mount race */ }
+          }
+        }
+
+        /** Toggle the bar for one preview body (header icon / segmented button). */
+        function searchToggle(target, invoker) {
+          if (searchState.open === true && searchContext !== undefined && target !== undefined && searchContext.node === target.node) {
+            searchClose()
+            return
+          }
+          searchOpen(target, invoker)
+        }
+
+        /** Build the open target for a header control inside a tab body. */
+        function searchTargetForNode(node) {
+          if (node === undefined || node === null) return undefined
+          return { node, classified: searchClassify(node) }
+        }
+
+        /* -------------------------------------------------------------- inputs */
+
+        /** Focus and select the bar input (repeated hotkey presses, FR-21). */
+        function searchFocusInput() {
+          if (searchInputEl === null) return
+          try {
+            searchInputEl.focus()
+            searchInputEl.select()
+          } catch (_error) {
+            /* The bar is rebuilding this tick. */
+          }
+        }
+
+        /** The window-level keyboard entry (installed by installSearchFeature). */
+        function searchOnKeyDown(event) {
+          if (event.isComposing === true) return
+          const mod = navIsMac() === true ? event.metaKey === true : event.ctrlKey === true
+          const fallbackMod = event.ctrlKey === true && event.shiftKey === true
+          const key = typeof event.key === 'string' ? event.key : ''
+          if (key.toLowerCase() === 'f' && (mod === true || fallbackMod === true)) {
+            const target = event.target
+            const inBar = target instanceof Element && target.closest('[data-files-workbench-search]') !== null
+            if (inBar !== true && searchIsTextTarget(target)) return
+            event.preventDefault()
+            event.stopPropagation()
+            if (searchState.open === true) {
+              searchFocusInput()
+              return
+            }
+            searchOpen(searchActivePreview(), null)
+            return
+          }
+          if (key === 'F3' && searchState.open === true) {
+            event.preventDefault()
+            searchStep(event.shiftKey === true ? -1 : 1)
+            return
+          }
+          if (key === 'Escape' && searchState.open === true) {
+            /* First in the Esc layer (FR-21): nothing else may close first. The
+             * support dialog listens on this same window node, where
+             * stopPropagation does not help — stop the immediate listeners. */
+            event.preventDefault()
+            event.stopPropagation()
+            event.stopImmediatePropagation()
+            searchClose()
+          }
+        }
+
+        /**
+         * Install the keyboard entry and the session GC behind the
+         * `previewSearch` switch (FR-26: off removes the listener and the bar).
+         * @returns the disposer.
+         */
+        function installSearchFeature() {
+          let cleanup = undefined
+          let active = false
+          const sync = () => {
+            const want = getSnapshot().features?.previewSearch !== false
+            if (want === active) return
+            active = want
+            if (want) {
+              window.addEventListener('keydown', searchOnKeyDown, true)
+              cleanup = () => window.removeEventListener('keydown', searchOnKeyDown, true)
+              return
+            }
+            if (cleanup !== undefined) cleanup()
+            cleanup = undefined
+            searchClose()
+          }
+          const off = subscribe(sync)
+          sync()
+          let offTabs
+          try {
+            offTabs = ctx.sidebarRight.openTabs.subscribe(searchSyncSessions)
+          } catch (_error) {
+            offTabs = () => {}
+          }
+          return () => {
+            off()
+            offTabs()
+            if (cleanup !== undefined) cleanup()
+            searchClose()
+          }
+        }
+
+        /** The debounce timer shared by the bar's input. */
+        let searchDebounceTimer = 0
+
+        /** Run a query after the input settles (FR-22 debounce). */
+        function searchScheduleRefresh(query, caseSensitive) {
+          if (searchDebounceTimer !== 0) clearTimeout(searchDebounceTimer)
+          searchDebounceTimer = setTimeout(() => {
+            searchDebounceTimer = 0
+            searchRefresh(query, caseSensitive)
+          }, SEARCH_DEBOUNCE_MS)
+        }
+
+        /**
+         * The floating search bar (FR-22), modelled on the usual editor find
+         * widget: one compact row anchored to the content viewport's top-right
+         * — input, counter, previous/next, case switch, close.
+         */
+        function SearchOverlay() {
+          const view = useSearchState()
+          const rootRef = React.useRef(null)
+          const inputRef = React.useRef(null)
+          const composingRef = React.useRef(false)
+
+          React.useEffect(() => {
+            searchInputEl = inputRef.current
+            return () => {
+              if (searchInputEl === inputRef.current) searchInputEl = null
+            }
+          })
+
+          React.useEffect(() => {
+            if (view.open !== true) return undefined
+            const focusInput = () => {
+              const input = inputRef.current
+              if (input === null) return
+              try {
+                input.focus()
+                input.select()
+              } catch (_error) {
+                /* A remount in the same tick. */
+              }
+            }
+            focusInput()
+            /* Anchor the bar to the CONTENT, not to the tab wrapper: its top
+             * edge lines up with the content's top edge and its right edge
+             * with the content's right edge. The width follows the pane (the
+             * splitter can be dragged at any time), and the bar stays visible
+             * while the content scrolls. */
+            let resizeObserver = null
+            const contentOf = () => {
+              if (searchContext === undefined) return null
+              return searchContext.kind === 'segmented'
+                ? (searchContext.body?.querySelector('[data-files-workbench-large-scroll]') ?? searchContext.body)
+                : searchContext.body
+            }
+            const layout = () => {
+              const root = rootRef.current
+              const content = contentOf()
+              if (root === null || content === undefined || content === null) return
+              if (content.isConnected !== true) return
+              const contentRect = content.getBoundingClientRect()
+              const viewport = searchViewportOf(content)
+              const viewRect = viewport.getBoundingClientRect()
+              const viewTop = Math.max(viewRect.top, 0)
+              const viewLeft = Math.max(viewRect.left, 0)
+              const viewRight = Math.min(viewRect.right, window.innerWidth || viewRect.right)
+              const contentWidth = Math.min(contentRect.width, viewRight - viewLeft)
+              if (!(contentWidth > 0)) return
+              /* Keep a visible margin from the pane's right edge (scrollbar,
+               * rounded corner): the bar must never sit flush against it. */
+              const EDGE_INSET = 24
+              /* Responsive: the bar never exceeds the content width, and it
+               * keeps a sane minimum on a narrow split. */
+              const width = Math.max(200, Math.min(420, contentWidth - EDGE_INSET - 8))
+              const contentRight = Math.min(contentRect.right, viewRight)
+              /* Never cover the header row that carries the search trigger
+               * icon: the copy/search group sits at the right end of that row,
+               * so the bar starts below it. */
+              const pane = content.closest(NAV_PANE)
+              const headerNode = (pane ?? document).querySelector('[data-files-workbench-search-action]')
+              const headerRect = headerNode === null || headerNode === undefined ? null : headerNode.getBoundingClientRect()
+              const headerBottom = headerRect !== null && headerRect.height > 0 && headerRect.bottom > 0
+                ? headerRect.bottom
+                : 0
+              /* Top: below the header row and level with the content's top
+               * edge while it is visible; once the content scrolls up, stick
+               * to the viewport top so the bar stays reachable. */
+              const topAnchor = Math.max(
+                viewTop + 8,
+                Math.min(contentRect.top, viewRect.bottom - 80) + 8,
+                headerBottom + 8,
+              )
+              root.style.width = width + 'px'
+              root.style.left = Math.max(viewLeft + 8, contentRight - EDGE_INSET - width) + 'px'
+              root.style.top = Math.max(8, topAnchor) + 'px'
+            }
+            const watch = node => {
+              if (resizeObserver === null || node === null || node === undefined) return
+              try {
+                resizeObserver.observe(node)
+              } catch (_error) {
+                /* A detached node stops observing on its own. */
+              }
+            }
+            if (typeof ResizeObserver === 'function') {
+              resizeObserver = new ResizeObserver(() => layout())
+              watch(contentOf())
+              watch(searchViewportOf(contentOf()))
+              watch(document.documentElement)
+            }
+            layout()
+            window.addEventListener('scroll', layout, true)
+            window.addEventListener('resize', layout)
+            return () => {
+              window.removeEventListener('scroll', layout, true)
+              window.removeEventListener('resize', layout)
+              if (resizeObserver !== null) resizeObserver.disconnect()
+            }
+          }, [view.open, view.tabId])
+
+          if (view.open !== true) return null
+          const translate = searchText
+          const counter = view.count === 0
+            ? '0 / 0'
+            : (view.capped === true ? String(SEARCH_MAX_MATCHES) + ' +' : (view.index + 1) + ' / ' + view.count)
+          const commit = (query, caseSensitive) => {
+            if (composingRef.current === true) return
+            searchScheduleRefresh(query, caseSensitive)
+          }
+          const button = (label, onClick, active, content) => h('button', {
+            type: 'button',
+            title: label,
+            'aria-label': label,
+            'aria-pressed': active === true ? 'true' : 'false',
+            style: {
+              ...searchBarStyle.button,
+              ...(active === true ? searchBarStyle.buttonActive : null),
+            },
+            onMouseDown: event => event.preventDefault(),
+            onClick,
+          }, content)
+
+          return h('div', {
+            ref: rootRef,
+            role: 'search',
+            'aria-label': translate('label'),
+            'data-files-workbench-search': '',
+            style: searchBarStyle.root,
+            dir: 'auto',
+          },
+          h('div', { style: searchBarStyle.row },
+            h('input', {
+              ref: inputRef,
+              type: 'text',
+              dir: 'auto',
+              value: view.query,
+              placeholder: translate('placeholder'),
+              'aria-label': translate('label'),
+              style: searchBarStyle.input,
+              'data-files-workbench-search-input': '',
+              onCompositionStart: () => { composingRef.current = true },
+              onCompositionEnd: event => {
+                composingRef.current = false
+                searchRefresh(event.currentTarget.value, view.caseSensitive)
+              },
+              onChange: event => {
+                const value = event.currentTarget.value
+                searchPublish({ ...searchState, query: value })
+                commit(value, view.caseSensitive)
+              },
+              onKeyDown: event => {
+                if (event.key === 'Enter') {
+                  event.preventDefault()
+                  searchStep(event.shiftKey === true ? -1 : 1)
+                  return
+                }
+                /* Belt and braces for the Esc layer: close even if a host
+                 * handler swallowed the window-level event first. */
+                if (event.key === 'Escape') {
+                  event.preventDefault()
+                  event.stopPropagation()
+                  searchClose()
+                }
+              },
+            }),
+            h('span', {
+              style: searchBarStyle.counter,
+              'data-files-workbench-search-count': '',
+            }, counter),
+            button(translate('prev'), () => searchStep(-1), false, '‹'),
+            button(translate('next'), () => searchStep(1), false, '›'),
+            button(translate('caseSensitive'), () => {
+              const next = view.caseSensitive !== true
+              searchPublish({ ...searchState, caseSensitive: next })
+              searchRefresh(view.query, next)
+            }, view.caseSensitive === true, 'Aa'),
+            button(translate('close'), () => searchClose(), false, '×')),
+          view.kind === 'segmented' && view.scanning === true
+            ? h('div', {
+              style: searchBarStyle.progress,
+              'data-files-workbench-search-progress': '',
+            },
+            h('span', null, translate('scanning', { percent: view.scanPercent, count: view.scanCount })),
+            h('button', {
+              type: 'button',
+              style: searchBarStyle.button,
+              onClick: () => { if (searchContext !== undefined) searchSegmentedStop(searchContext) },
+            }, translate('scanCancel')))
+            : null)
+        }
+
+        /* The bar's inline styles; theme tokens with the same fallbacks the
+         * other floating surfaces use, no hard-coded palette beyond fallbacks. */
+        const searchBarStyle = {
+          root: {
+            position: 'fixed',
+            zIndex: 950,
+            display: 'flex',
+            flexDirection: 'column',
+            gap: 4,
+            padding: '5px 6px',
+            borderRadius: 8,
+            border: '1px solid ' + COLORS.border,
+            background: COLORS.elevated,
+            color: COLORS.text,
+            boxShadow: '0 10px 30px rgba(0,0,0,0.18), 0 2px 6px rgba(0,0,0,0.10)',
+            fontSize: 13,
+            /* The shell overlay is pointer-events: none; a floating control
+             * must opt back in or nothing inside it can be clicked. */
+            pointerEvents: 'auto',
+          },
+          row: {
+            display: 'flex',
+            alignItems: 'center',
+            gap: 4,
+            flexWrap: 'nowrap',
+            minWidth: 0,
+          },
+          input: {
+            flex: '1 1 auto',
+            minWidth: 0,
+            height: 26,
+            boxSizing: 'border-box',
+            border: '1px solid ' + COLORS.border,
+            borderRadius: 6,
+            background: 'transparent',
+            color: COLORS.text,
+            padding: '0 6px',
+            font: 'inherit',
+            fontSize: 13,
+            outline: 'none',
+          },
+          counter: {
+            flex: '0 0 auto',
+            minWidth: 40,
+            textAlign: 'right',
+            color: COLORS.muted,
+            whiteSpace: 'nowrap',
+            fontVariantNumeric: 'tabular-nums',
+            fontSize: 12,
+          },
+          button: {
+            flex: '0 0 auto',
+            display: 'inline-flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            width: 24,
+            height: 24,
+            padding: 0,
+            borderRadius: 6,
+            border: '1px solid transparent',
+            background: 'transparent',
+            color: COLORS.muted,
+            cursor: 'pointer',
+            font: 'inherit',
+            fontSize: 13,
+            lineHeight: 1,
+          },
+          buttonActive: {
+            border: '1px solid ' + COLORS.accent,
+            color: COLORS.accent,
+            background: COLORS.active,
+          },
+          progress: {
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            gap: 6,
+            color: COLORS.muted,
+            fontSize: 12,
+          },
+        }
+
+        /* --------------------------------------------------------- the header */
+
+        /**
+         * Resolve the preview body the header control belongs to. The header
+         * mounts before the preview body, so this is called again on a short
+         * retry loop (and at click time) instead of once at mount.
+         */
+        function searchActionResolve(ref) {
+          const header = ref === null || ref === undefined ? null : ref.current.closest(NAV_TAB)
+          const tabId = header === null ? undefined : header.getAttribute('data-sidebar-right-tab')
+          const bodyNode = tabId === null || tabId === undefined ? undefined : searchBodyNodeOf(tabId)
+          const classified = bodyNode === undefined ? { kind: 'none', hint: false } : searchClassify(bodyNode)
+          const searchable = classified.kind !== 'none' && classified.kind !== 'textual'
+          return { bodyNode, classified, searchable }
+        }
+
+        /**
+         * The search entry beside the copy icon in the preview header
+         * (FR-23): shown only for searchable previews, toggling the bar.
+         */
+        function PreviewSearchAction(props) {
+          const state = useWorkbenchState()
+          const ref = React.useRef(null)
+          const [target, setTarget] = React.useState(undefined)
+          React.useEffect(() => {
+            /* The body may appear several commits after this header (or much
+             * later for a large file): retry briefly and watch the pane for
+             * the body landing, instead of latching "unsupported" forever. */
+            let timer = 0
+            let stopped = false
+            let attempts = 0
+            let observer = null
+            const apply = resolved => {
+              const next = resolved.searchable === true
+                ? { node: resolved.bodyNode, classified: resolved.classified }
+                : undefined
+              setTarget(previous => {
+                if (previous === undefined && next === undefined) return undefined
+                if (previous === undefined) return next
+                if (next === undefined) return undefined
+                if (previous.node === next.node && previous.classified.kind === next.classified.kind) return previous
+                return next
+              })
+              return resolved.searchable === true
+            }
+            const probe = () => {
+              if (stopped) return
+              const found = apply(searchActionResolve(ref))
+              if (found === true && observer !== null) {
+                observer.disconnect()
+                observer = null
+              }
+              attempts += 1
+              if (found !== true && attempts < 30) timer = setTimeout(probe, 100)
+            }
+            probe()
+            const host = ref.current === null ? null : ref.current.closest(NAV_PANE)
+            if (host !== null && host !== undefined && typeof MutationObserver === 'function') {
+              let queued = false
+              observer = new MutationObserver(() => {
+                if (queued) return
+                queued = true
+                setTimeout(() => {
+                  queued = false
+                  if (stopped !== true) probe()
+                }, 50)
+              })
+              observer.observe(host, { childList: true, subtree: true })
+            }
+            return () => {
+              stopped = true
+              if (timer !== 0) clearTimeout(timer)
+              if (observer !== null) observer.disconnect()
+            }
+          }, [])
+          if (state.features?.previewSearch === false) return null
+          return h('span', {
+            ref,
+            style: style.actions,
+            'data-files-workbench-search-action': '',
+          }, target === undefined ? null : h(IconAction, {
+            title: searchText('icon'),
+            probe: 'data-files-workbench-search-open',
+            onClick: () => {
+              /* Resolve again at click time: in-place previews swap the file
+               * under a persistent header. */
+              const resolved = searchActionResolve(ref)
+              if (resolved.searchable !== true) {
+                navShowToast(searchText(resolved.classified.hint === true ? 'unsupportedTextual' : 'unsupported'))
+                return
+              }
+              searchToggle({ node: resolved.bodyNode, classified: resolved.classified }, ref.current)
+            },
+          }, h(IconSearch)))
+        }
+
+        /* ------------------------------------------------------------- the bar */
+
     /* ------------------------------------------ segmented preview viewer */
 
     /* The host document preview reads UTF-8 text by lines. A single line above
@@ -7097,6 +8906,7 @@ window.__ModuleLoader__.load({
      */
     function LargePreviewBody(props) {
       const info = props.useTabInfo()
+      const state = useWorkbenchState()
       const tab = info.tab
       const translate = typeof props.t === 'function' ? props.t : (key, vars) => largeText(key, vars)
       const address = typeof tab.contentId === 'string' ? tab.contentId : ''
@@ -7104,6 +8914,8 @@ window.__ModuleLoader__.load({
       const sessionId = navAddressSessionOf(address) ?? ''
       const pageKey = sessionKey(sessionId)
       const scrollRef = React.useRef(null)
+      const rootRef = React.useRef(null)
+      const viewRef = React.useRef(undefined)
       const abortRef = React.useRef(null)
       const cleanupRef = React.useRef(null)
       const requestRef = React.useRef(0)
@@ -7251,6 +9063,30 @@ window.__ModuleLoader__.load({
         })
       }, [path, sessionId])
 
+      viewRef.current = view
+
+      React.useEffect(() => {
+        const tabId = typeof tab.tabId === 'string' ? tab.tabId : ''
+        if (tabId === '') return undefined
+        return searchSegmentedTrack(tabId, {
+          busy: () => viewRef.current !== undefined && viewRef.current.phase === 'loading',
+          jumpToByte: offset => {
+            historyRef.current = []
+            setHistoryDepth(0)
+            load(offset, {
+              lineBase: null,
+              startsMidLine: true,
+              version: nextRef.current.version,
+              total: nextRef.current.total,
+            })
+          },
+          window: () => {
+            const loaded = loadedRef.current
+            return loaded === undefined ? undefined : { byteStart: loaded.plan.offset, rows: loaded.plan.rows }
+          },
+        })
+      }, [tab.tabId, load])
+
       React.useEffect(() => {
         load(0, { lineBase: 1, startsMidLine: false, version: undefined, total: undefined })
         return () => {
@@ -7336,6 +9172,12 @@ window.__ModuleLoader__.load({
         }).catch(() => { navShowToast(translate('copyFailed')) })
       }
 
+      const openSearch = () => {
+        const root = rootRef.current
+        if (root === null) return
+        searchToggle({ node: root, classified: { kind: 'segmented', body: root, hint: false } }, root)
+      }
+
       const copyPath = () => {
         if (path === '') return
         void navWriteClipboard(path).then(copied => {
@@ -7397,8 +9239,10 @@ window.__ModuleLoader__.load({
         : h(React.Fragment, null, errorNote, loadingNote, rows)
 
       return h('div', {
+        ref: rootRef,
         style: style.largeRoot,
         'data-files-workbench-segmented': '',
+        ...(typeof tab.tabId === 'string' && tab.tabId !== '' ? { 'data-sidebar-right-tab': tab.tabId } : {}),
         'aria-label': translate('button'),
         dir: 'auto',
       },
@@ -7450,6 +9294,12 @@ window.__ModuleLoader__.load({
           disabled: canCopy === false,
           onClick: copySegment,
         }, copyState === 'copied' ? translate('copied') : translate('copySegment')),
+        state.features?.previewSearch === false ? null : h('button', {
+          type: 'button',
+          style: style.largeButton,
+          onClick: openSearch,
+          'data-files-workbench-segmented-search': '',
+        }, searchText('search')),
         h('div', { style: style.largeJumpRow },
           h('span', { style: style.largeJumpLabel }, translate('jumpLabel')),
           h('input', {
@@ -7480,12 +9330,331 @@ window.__ModuleLoader__.load({
         style: style.largeScroll,
         tabIndex: 0,
         'aria-busy': busy,
+        'data-files-workbench-large-scroll': '',
       }, bodyRows),
       h('div', { style: style.largeFooter },
         h('span', null, translate('readOnly', { size: largeFormatBytes(LARGE_PREVIEW_MAX_BYTES) })),
         view.partial ? h('span', null, translate('partial')) : null,
         view.eof ? h('span', null, translate('eof')) : null))
     }
+
+        /* --------------------------------------------------- segmented preview scan */
+
+        /* FR-25: a background scan over the segmented reader's file. It walks
+         * the SAME byte windows the viewer itself plans (so a jump lands on a
+         * window whose rows contain the match), one request in flight, no
+         * window text kept after it is fed, hits bounded to
+         * SEARCH_MAX_MATCHES with metadata + context only, and page reads win
+         * the shared pipe (Q-37): the scan waits while the viewer is loading. */
+
+        /** Windows per scan request; matches the viewer's own window. */
+        const SEARCH_SCAN_WINDOW = LARGE_PREVIEW_MAX_BYTES
+        /** The viewer's row caps — the scan cuts windows exactly like the plan. */
+        const SEARCH_SCAN_MAX_ROWS = LARGE_PREVIEW_MAX_ROWS
+        const SEARCH_SCAN_MAX_CHARS = LARGE_PREVIEW_MAX_CHARS
+        /** How long the scan yields while a page read is in flight (Q-37). */
+        const SEARCH_SCAN_YIELD_MS = 120
+
+        /* Per-tab hooks the segmented viewer registers (75-large-preview.js). */
+        const searchSegmentedViews = new Map()
+
+        /**
+         * Register the viewer hooks for one segmented tab.
+         * @param tabId - the tab the hooks belong to.
+         * @param hooks - `{ busy(): boolean, jumpToByte(offset), window(): { byteStart, rows } }`.
+         * @returns the disposer.
+         */
+        function searchSegmentedTrack(tabId, hooks) {
+          if (typeof tabId !== 'string' || tabId === '') return () => {}
+          searchSegmentedViews.set(tabId, hooks)
+          return () => {
+            if (searchSegmentedViews.get(tabId) === hooks) searchSegmentedViews.delete(tabId)
+          }
+        }
+
+        /** Whether the viewer is loading a page right now (Q-37 priority). */
+        function searchSegmentedViewerBusy(tabId) {
+          const hooks = tabId === undefined ? undefined : searchSegmentedViews.get(tabId)
+          try {
+            return hooks !== undefined && typeof hooks.busy === 'function' && hooks.busy() === true
+          } catch (_error) {
+            return false
+          }
+        }
+
+        /** Resolve the file a segmented context reads. */
+        function searchSegmentedSourceOf(context) {
+          try {
+            if (context.source !== undefined) return context.source
+            const tabs = ctx.sidebarRight.openTabs.getSnapshot()
+            const tab = tabs.find(item => item.tabId === context.tabId)
+            if (tab === undefined || typeof tab.contentId !== 'string') return undefined
+            const sessionId = navAddressSessionOf(tab.contentId, FILE_PREFIX) ?? tab.sessionId
+            const path = navAddressPathOf(tab.contentId, FILE_PREFIX)
+            if (typeof sessionId !== 'string' || typeof path !== 'string' || path === '') return undefined
+            return { sessionId, path, address: tab.contentId }
+          } catch (_error) {
+            return undefined
+          }
+        }
+
+        /** Publish the scan's partial view into the bar (FR-25 progress). */
+        function searchSegmentedProgress(scan) {
+          const context = scan.context
+          if (scan.stopped === true || context.scan !== scan) return
+          /* The navigation table carries each hit's window record; the pure
+           * state only counts. */
+          const matches = scan.matches
+          const total = scan.total
+          const percent = typeof total === 'number' && total > 0
+            ? Math.min(100, Math.floor((scan.offset / total) * 100))
+            : 0
+          /* A first batch keeps the bar usable while the scan continues. */
+          searchPublish({
+            ...searchState,
+            count: matches.length,
+            index: searchState.index >= matches.length ? -1 : searchState.index,
+            capped: scan.state.capped === true,
+            scanning: scan.state.capped !== true && scan.done !== true,
+            scanCount: matches.length,
+            scanPercent: percent,
+          })
+          context.matches = matches
+          context.records = scan.records
+          if (scan.state.capped === true && scan.announced !== true) {
+            scan.announced = true
+            navShowToast(searchText('capped', { max: SEARCH_MAX_MATCHES }))
+          }
+          if (scan.done === true) {
+            searchPublish({ ...searchState, scanning: false })
+          }
+        }
+
+        /** Run one scan step: read the next window and feed the pure state. */
+        function searchSegmentedLoop(scan) {
+          const context = scan.context
+          const source = searchSegmentedSourceOf(context)
+          if (source === undefined) {
+            searchSegmentedStop(context)
+            return
+          }
+          const step = () => {
+            if (scan.stopped === true || context.scan !== scan) return
+            if (searchSegmentedViewerBusy(context.tabId) === true) {
+              scan.timer = setTimeout(step, SEARCH_SCAN_YIELD_MS)
+              return
+            }
+            const controller = new AbortController()
+            scan.controller = controller
+            const timer = setTimeout(() => { try { controller.abort() } catch (_error) { /* gone */ } }, LARGE_PREVIEW_TIMEOUT_MS)
+            const attempt = length => largeReadWindow(source.sessionId, source.path, scan.offset, length, controller.signal).catch(error => {
+              if (error !== null && typeof error === 'object'
+                && error.code === 'workspace-file/too-large'
+                && length > LARGE_PREVIEW_MIN_BYTES) {
+                const limit = error.details === undefined ? undefined : Number(error.details.limit)
+                const next = Number.isFinite(limit) && limit > LARGE_PREVIEW_MIN_BYTES
+                  ? Math.min(length, Math.max(LARGE_PREVIEW_MIN_BYTES, Math.floor(limit / 2)))
+                  : Math.max(LARGE_PREVIEW_MIN_BYTES, Math.floor(length / 2))
+                scan.window = next
+                return attempt(next)
+              }
+              throw error
+            })
+            attempt(scan.window).then(result => {
+              clearTimeout(timer)
+              if (scan.stopped === true || context.scan !== scan) return
+              const data = result === undefined || result === null ? undefined : result.data
+              if (!(data instanceof Uint8Array)) {
+                searchSegmentedStop(context)
+                return
+              }
+              if (typeof result.bytes === 'number' && Number.isFinite(result.bytes)) scan.total = result.bytes
+              if (typeof result.version === 'string' && scan.version !== undefined && scan.version !== result.version) {
+                navShowToast(searchText('changed'))
+                searchSegmentedStop(context)
+                return
+              }
+              if (typeof result.version === 'string') scan.version = result.version
+              const plan = largeSegmentPlan({
+                bytes: data,
+                offset: scan.offset,
+                hostEof: result.eof === true,
+                lineBase: null,
+                startsMidLine: true,
+                maxBytes: scan.window,
+                maxRows: SEARCH_SCAN_MAX_ROWS,
+                maxChars: SEARCH_SCAN_MAX_CHARS,
+              })
+              const before = scan.state.matches.length
+              scan.state = searchScanFeed(scan.state, plan.text, plan.take, scan.query, scan.caseSensitive, SEARCH_MAX_MATCHES)
+              /* Attribute each new hit to the window it starts in (byte jump). */
+              const record = {
+                byteStart: plan.offset,
+                byteEnd: plan.endOffset,
+                charStart: scan.charStart,
+                charLength: plan.text.length,
+              }
+              for (let index = before; index < scan.state.matches.length; index += 1) {
+                const hit = scan.state.matches[index]
+                const target = hit.start < scan.charStart + record.charLength
+                  ? record
+                  : scan.records[scan.records.length - 1]
+                scan.matches.push({ ...hit, record: target ?? record })
+              }
+              scan.records.push(record)
+              scan.charStart += plan.text.length
+              scan.offset = plan.endOffset
+              searchSegmentedProgress(scan)
+              if (plan.eof === true || scan.state.capped === true || plan.take === 0) {
+                /* Publish the final count while the scan still reads as live,
+                 * then park it: progress early-returns once stopped. */
+                scan.done = true
+                searchSegmentedProgress(scan)
+                scan.stopped = true
+                return
+              }
+              scan.timer = setTimeout(step, 0)
+            }, () => {
+              clearTimeout(timer)
+              if (scan.stopped === true || context.scan !== scan) return
+              searchSegmentedStop(context)
+            })
+          }
+          step()
+        }
+
+        /**
+         * Start (or restart) the background scan for an open search (FR-25).
+         * @returns the immediate partial view `{ matches, capped, done, percent }`.
+         */
+        function searchSegmentedCompute(context, query, caseSensitive) {
+          searchSegmentedStop(context)
+          const scan = {
+            context,
+            query,
+            caseSensitive,
+            state: searchScanInitial(),
+            offset: 0,
+            charStart: 0,
+            total: undefined,
+            version: undefined,
+            window: SEARCH_SCAN_WINDOW,
+            records: [],
+            matches: [],
+            controller: undefined,
+            timer: 0,
+            stopped: false,
+            done: false,
+            announced: false,
+            contextSafe: context,
+          }
+          context.scan = scan
+          context.matches = []
+          context.records = []
+          searchSegmentedLoop(scan)
+          return { matches: [], capped: false, done: false, percent: 0 }
+        }
+
+        /** Abort the scan and drop its state (cancel/close/switch/go away). */
+        function searchSegmentedStop(context) {
+          const scan = context === undefined ? undefined : context.scan
+          if (scan === undefined) return
+          scan.stopped = true
+          if (scan.timer !== 0) clearTimeout(scan.timer)
+          scan.timer = 0
+          if (scan.controller !== undefined) {
+            try { scan.controller.abort() } catch (_error) { /* already gone */ }
+            scan.controller = undefined
+          }
+          context.scan = undefined
+          if (searchState.scanning === true) {
+            searchPublish({ ...searchState, scanning: false })
+          }
+        }
+
+        /** The DOM rows the viewer currently shows, in display order. */
+        function searchSegmentedRowElements(context) {
+          try {
+            const root = context.body
+            if (root === null || root === undefined) return []
+            return Array.from(root.querySelectorAll(NAV_SEGMENTED_TEXT))
+          } catch (_error) {
+            return []
+          }
+        }
+
+        /** Paint the segmented matches that sit in the windows already loaded. */
+        function searchSegmentedApply(context, index) {
+          const hooks = context.tabId === undefined ? undefined : searchSegmentedViews.get(context.tabId)
+          if (hooks === undefined || typeof hooks.window !== 'function') return
+          let current = null
+          const ranges = []
+          try {
+            const shown = hooks.window()
+            if (shown === null || shown === undefined) return
+            const record = (context.records ?? []).find(entry => entry.byteStart === shown.byteStart)
+            if (record === undefined) return
+            const spans = searchRowsText(shown.rows)
+            const cells = searchSegmentedRowElements(context)
+            const matches = context.matches ?? []
+            for (let position = 0; position < matches.length; position += 1) {
+              const match = matches[position]
+              if (match.start < record.charStart || match.end > record.charStart + record.charLength) continue
+              const from = match.start - record.charStart
+              const parts = searchMapMatchToRows(spans, from, from + (match.end - match.start))
+              for (const part of parts) {
+                const cell = cells[part.row]
+                if (cell === undefined) continue
+                const range = navRangeForWord(cell, part.start, part.end)
+                if (range === undefined) continue
+                if (position === index) current = range
+                else ranges.push(range)
+              }
+            }
+          } catch (_error) {
+            /* The viewer is rebuilding rows. */
+          }
+          searchHighlightSet(ranges, current)
+        }
+
+        /** Jump to a hit's window, then repaint the row it lands on (FR-25). */
+        function searchSegmentedJump(context, index) {
+          const match = (context.matches ?? [])[index]
+          if (match === undefined) return
+          const hooks = context.tabId === undefined ? undefined : searchSegmentedViews.get(context.tabId)
+          if (hooks === undefined || typeof hooks.jumpToByte !== 'function') return
+          try {
+            hooks.jumpToByte(match.record.byteStart)
+          } catch (_error) {
+            return
+          }
+          searchScrollSegmentedLater(context, index, 0)
+        }
+
+        /** Wait for the window to load, then scroll to the row and repaint. */
+        function searchScrollSegmentedLater(context, index, attempt) {
+          const match = (context.matches ?? [])[index]
+          const hooks = context.tabId === undefined ? undefined : searchSegmentedViews.get(context.tabId)
+          if (match === undefined || hooks === undefined || typeof hooks.window !== 'function') return
+          let shown
+          try {
+            shown = hooks.window()
+          } catch (_error) {
+            shown = undefined
+          }
+          if (shown !== undefined && shown !== null && shown.byteStart === match.record.byteStart) {
+            const cells = searchSegmentedRowElements(context)
+            const spans = searchRowsText(shown.rows)
+            const from = match.start - match.record.charStart
+            const parts = searchMapMatchToRows(spans, from, from + (match.end - match.start))
+            const row = parts.length > 0 ? cells[parts[0].row] : undefined
+            searchScrollIntoView(row)
+            searchSegmentedApply(context, index)
+            return
+          }
+          if (attempt > 40) return
+          setTimeout(() => searchScrollSegmentedLater(context, index, attempt + 1), 50)
+        }
 
         /* ------------------------------------------------------------ registration */
 
@@ -7516,6 +9685,11 @@ window.__ModuleLoader__.load({
             disposers.push(ctx.locale.register(LARGE_PREVIEW_NS, LARGE_PREVIEW_STRINGS))
           } catch (_error) {
             // A second plugin instance owns the segmented-view namespace.
+          }
+          try {
+            disposers.push(ctx.locale.register(SEARCH_NS, SEARCH_STRINGS))
+          } catch (_error) {
+            // A second plugin instance owns the search namespace.
           }
           return () => {
             for (const dispose of disposers.reverse()) {
@@ -7858,6 +10032,22 @@ window.__ModuleLoader__.load({
           { name: 'sidebar.right.tab.document.unpreviewable', id: LARGE_PREVIEW_ENTRY_ID, order: 20, locale: LARGE_PREVIEW_NS },
           LargePreviewEntry,
         )), 'files-workbench: segmented preview entry')
+
+        // Preview search (DOC-12): the header entry beside the copy control,
+        // the floating bar it toggles, and the keyboard entry. One feature
+        // behind the `previewSearch` switch; off removes the listener, the
+        // entry and every highlight (FR-26).
+        ctx.effect(() => installSearchFeature(), 'files-workbench: preview search')
+
+        ctx.effect(() => ctx.slots.inject('sidebar.right.tab.document.actions', () => ctx.slots.register(
+          { name: 'sidebar.right.tab.document.actions', id: 'dsh-files-workbench/preview-search', order: -4, locale: NS },
+          PreviewSearchAction,
+        )), 'files-workbench: preview search action')
+
+        ctx.effect(() => ctx.slots.inject('shell.overlay', () => ctx.slots.register(
+          { name: 'shell.overlay', id: 'dsh-files-workbench/search', order: 36, locale: SEARCH_NS },
+          SearchOverlay,
+        )), 'files-workbench: preview search overlay')
 
       },
     }

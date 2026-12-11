@@ -28,6 +28,11 @@
           } catch (_error) {
             // A second plugin instance owns the segmented-view namespace.
           }
+          try {
+            disposers.push(ctx.locale.register(SEARCH_NS, SEARCH_STRINGS))
+          } catch (_error) {
+            // A second plugin instance owns the search namespace.
+          }
           return () => {
             for (const dispose of disposers.reverse()) {
               try { dispose() } catch (_error) { /* already disposed */ }
@@ -369,3 +374,19 @@
           { name: 'sidebar.right.tab.document.unpreviewable', id: LARGE_PREVIEW_ENTRY_ID, order: 20, locale: LARGE_PREVIEW_NS },
           LargePreviewEntry,
         )), 'files-workbench: segmented preview entry')
+
+        // Preview search (DOC-12): the header entry beside the copy control,
+        // the floating bar it toggles, and the keyboard entry. One feature
+        // behind the `previewSearch` switch; off removes the listener, the
+        // entry and every highlight (FR-26).
+        ctx.effect(() => installSearchFeature(), 'files-workbench: preview search')
+
+        ctx.effect(() => ctx.slots.inject('sidebar.right.tab.document.actions', () => ctx.slots.register(
+          { name: 'sidebar.right.tab.document.actions', id: 'dsh-files-workbench/preview-search', order: -4, locale: NS },
+          PreviewSearchAction,
+        )), 'files-workbench: preview search action')
+
+        ctx.effect(() => ctx.slots.inject('shell.overlay', () => ctx.slots.register(
+          { name: 'shell.overlay', id: 'dsh-files-workbench/search', order: 36, locale: SEARCH_NS },
+          SearchOverlay,
+        )), 'files-workbench: preview search overlay')

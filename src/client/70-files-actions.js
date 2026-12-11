@@ -398,6 +398,13 @@
               probe: 'data-files-workbench-toggle-segmented',
               onClick: () => choose(() => setFeature('segmentedPreview', state.features.segmentedPreview === false)),
             }),
+            h(MenuItem, {
+              label: searchText('menuToggle'),
+              icon: h(IconSearch),
+              checked: state.features.previewSearch !== false,
+              probe: 'data-files-workbench-toggle-preview-search',
+              onClick: () => choose(() => setFeature('previewSearch', state.features.previewSearch === false)),
+            }),
             h('div', { style: style.menuDivider, role: 'separator' }),
             h(MenuItem, {
               label: translate('support.open'),

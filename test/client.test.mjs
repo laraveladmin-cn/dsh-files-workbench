@@ -330,8 +330,8 @@ test('code navigation uses the Host bridge and never takes over the preview', ()
   assert.ok(client.includes('data-files-workbench-toggle-copy-path'))
   assert.ok(client.includes('data-files-workbench-toggle-locate'))
   assert.ok(client.includes('data-files-workbench-toggle-navigation'))
-  assert.ok(client.includes("const FEATURE_NAMES = ['copyPath', 'locate', 'navigation', 'selectionMenu', 'addToChat', 'symlinks', 'segmentedPreview']"))
-  assert.match(client, /DEFAULT_FEATURES = \{ copyPath: true, locate: true, navigation: true, selectionMenu: true, addToChat: true, symlinks: true, segmentedPreview: true \}/)
+  assert.ok(client.includes("const FEATURE_NAMES = ['copyPath', 'locate', 'navigation', 'selectionMenu', 'addToChat', 'symlinks', 'segmentedPreview', 'previewSearch']"))
+  assert.match(client, /DEFAULT_FEATURES = \{ copyPath: true, locate: true, navigation: true, selectionMenu: true, addToChat: true, symlinks: true, segmentedPreview: true, previewSearch: true \}/)
   assert.ok(client.includes('data-files-workbench-toggle-segmented'), 'segmented-preview toggle is missing')
   assert.ok(client.includes('function installNavigationFeature()'))
   assert.match(client, /state\.features\.copyPath === false/)
@@ -453,4 +453,93 @@ test('spreadsheet copies and the segmented reader join the selection actions', (
   assert.match(client, /function navFenceFor\(text\)/)
   // An unsent draft session is never the "recent conversation".
   assert.match(client, /row\.blank === true/)
+})
+
+test('workspace files and directories offer the conversation rows', () => {
+  // The host binds its tree rows to the shared `file` / `directory` menu
+  // targets with the entry's absolute path. The plugin contributes the same
+  // two conversation rows the preview menus use, so the existing addToChat
+  // switch and its composer plumbing stay the only source of behavior.
+  assert.match(client, /function navRegisterEntryMenus\(\)/)
+  assert.ok(client.includes("id: 'dsh-files-workbench/' + kind + '-conversation', target: kind, order: 300"))
+  assert.match(client, /function navEntryChatActions\(value, directory\)/)
+  assert.match(client, /getSnapshot\(\)\.features\?\.addToChat === false/)
+  assert.match(client, /function navEntryQuote\(path, directory\)/)
+  assert.ok(client.includes("'Directory: ' : 'File: '"))
+  assert.match(client, /function navMenuPath\(session, path\)/)
+  assert.match(client, /disposers\.push\(\.\.\.navRegisterEntryMenus\(\)\)/)
+  // The rows are the shared new-chat/recent-chat actions, not a second copy.
+  assert.ok(client.includes("id: 'new-chat'"))
+  assert.ok(client.includes("id: 'recent-chat'"))
+  // A directory quote says so instead of passing itself off as a file.
+  assert.ok(client.includes("directory ? name + '/' : name"))
+})
+
+test('preview search keeps the read-only contracts of the other features', () => {
+  // DOC-12 preview search: strings in their own namespace, pure rules in the
+  // model, DOM read through the same markers navigation uses, and highlights
+  // that never write a host node.
+  assert.ok(client.includes("const SEARCH_NS = 'filesWorkbenchSearch'"), 'search namespace is missing')
+  // Pure model (also unit-tested in search-model.test.mjs).
+  assert.ok(client.includes('function searchFindMatches('))
+  assert.ok(client.includes('function searchNextIndex('))
+  assert.ok(client.includes('function searchScanFeed('))
+  assert.ok(client.includes('function searchRowsText('))
+  assert.ok(client.includes('function searchMapMatchToRows('))
+  assert.match(client, /const SEARCH_MAX_MATCHES = 5000/)
+  // DOM layer: classify per FR-24, read text and cross-node ranges.
+  assert.ok(client.includes('function searchClassify('))
+  assert.ok(client.includes('function searchTextMap('))
+  assert.ok(client.includes('function searchRangeForMap('))
+  assert.ok(client.includes('function searchLineRows('))
+  // Highlight layer: CSS Custom Highlight first, body-level overlay fallback.
+  assert.ok(client.includes('function searchHighlightSet('))
+  assert.ok(client.includes('function searchHighlightClear('))
+  assert.ok(client.includes('CSS.highlights.set('))
+  assert.ok(client.includes('data-files-workbench-search-hl'), 'overlay fallback marker is missing')
+  assert.ok(client.includes('data-files-workbench-search-style'), 'highlight style marker is missing')
+})
+
+test('preview search is wired behind its own switch', () => {
+  // DOC-12: the eighth feature switch owns the whole feature — the header
+  // entry, the floating bar, the keyboard entry and the segmented hooks.
+  assert.ok(client.includes('data-files-workbench-toggle-preview-search'), 'preview-search toggle row is missing')
+  assert.ok(client.includes("id: 'dsh-files-workbench/preview-search'"), 'header entry is missing')
+  assert.ok(client.includes("name: 'shell.overlay', id: 'dsh-files-workbench/search'"), 'floating bar slot is missing')
+  assert.ok(client.includes('function searchText('), 'search strings lookup is missing')
+  assert.ok(client.includes('function installSearchFeature('))
+  assert.ok(client.includes('function searchBarIsOpen('))
+  // Off removes the listener, the bar and the highlights (FR-26).
+  assert.match(client, /const want = getSnapshot\(\)\.features\?\.previewSearch !== false/)
+  assert.match(client, /window\.addEventListener\('keydown', searchOnKeyDown, true\)/)
+  // The bar closes first in the Esc layer, before the support dialog (FR-21).
+  assert.match(client, /if \(searchBarIsOpen\(\) === true\) return/)
+  // Segmented scans keep their own bounded window and a single in-flight read.
+  assert.ok(client.includes('function searchSegmentedTrack('))
+  assert.ok(client.includes('function searchSegmentedCompute('))
+  assert.ok(client.includes('function searchSegmentedStop('))
+  assert.ok(client.includes('function searchSegmentedJump('))
+  assert.match(client, /SEARCH_SCAN_WINDOW = LARGE_PREVIEW_MAX_BYTES/)
+})
+
+test('preview search resolves the tab BODY and keeps the Esc layer honest', () => {
+  // Audit regressions (2026-12-11): `data-sidebar-right-tab` repeats on the tab
+  // header, and only the body wrapper carries a renderer marker — the header
+  // entry must resolve the body by tab id or the icon would never appear.
+  assert.ok(client.includes('function searchBodyNodeOf('), 'body resolution by tab id is missing')
+  assert.ok(client.includes('function searchIsPreviewBodyNode('), 'body marker check is missing')
+  assert.match(client, /const bodyNode = tabId === null \|\| tabId === undefined \? undefined : searchBodyNodeOf\(tabId\)/)
+  // The header entry effect keeps its previous state when nothing changed
+  // (a fresh object each render looped forever).
+  assert.match(client, /setTarget\(previous => \{/)
+  // Esc must stop the same-window listeners the support dialog installs.
+  assert.match(client, /event\.stopImmediatePropagation\(\)/)
+  // The scan publishes its final count before it parks (progress early-returns
+  // once stopped, so parking first left the bar spinning forever).
+  assert.match(client, /scan\.done = true\n\s+searchSegmentedProgress\(scan\)\n\s+scan\.stopped = true/)
+  // Opening another preview stops the previous scan and the pending debounce.
+  assert.match(client, /clearTimeout\(searchDebounceTimer\)/)
+  assert.match(client, /if \(searchContext !== undefined && searchContext\.kind === 'segmented'\) searchSegmentedStop\(searchContext\)/)
+  // Empty results clear both highlight paths instead of registering an empty set.
+  assert.match(client, /if \(searchHlRanges\.length === 0 && searchHlCurrent === null\) \{\n\s+searchHighlightClear\(\)/)
 })

@@ -112,6 +112,15 @@
       h('path', { d: 'M5 5.2h6M5 8h4.2M5 10.8h6' }))
     }
 
+    /* A magnifier for the preview-search entry and its menu switch. */
+    function IconSearch({ size = 16 }) {
+      return h('svg', {
+        width: size, height: size, viewBox: '0 0 16 16', fill: 'none', stroke: 'currentColor',
+        strokeWidth: 1.5, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': 'true',
+      }, h('circle', { cx: 7, cy: 7, r: 4.2 }),
+      h('path', { d: 'm10.1 10.1 3.3 3.3' }))
+    }
+
     /* A code glyph for the menu's click-to-jump toggle: angle brackets. */
     function IconCode({ size = 16 }) {
       return h('svg', {

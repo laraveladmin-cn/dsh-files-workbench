@@ -1,12 +1,13 @@
         /* -------------------------------------------------- selection actions */
 
-        /* The preview's right-click menu and the grouped header control. Both
-         * read the reader's text selection from the host's preview DOM and hand
-         * a formatted code quote to a conversation composer through the host's
-         * public services (`ctx.contextMenus`, `ctx.sessions`,
-         * `ctx.uiWorkspace`, `ctx.conversation`). Nothing here writes a host
-         * node: the menu, the icons and the floating surfaces are the host's
-         * own slots, and the only DOM work is reading selection geometry. */
+        /* The preview's right-click menu, the grouped header control and the
+         * workspace-files file/directory menus. They read the reader's text
+         * selection from the host's preview DOM or a chosen path, and hand a
+         * formatted quote to a conversation composer through the host's public
+         * services (`ctx.contextMenus`, `ctx.sessions`, `ctx.uiWorkspace`).
+         * Nothing here writes a host node: the menu, the icons and the floating
+         * surfaces are the host's own slots, and the only DOM work is reading
+         * selection geometry. */
 
         /** How long "add to conversation" waits for a composer to mount. */
         const NAV_CHAT_WAIT_MS = 4000
@@ -558,6 +559,43 @@
           ]
         }
 
+        /** An absolute target path; a workspace-relative one joins the session cwd. */
+        function navMenuPath(session, path) {
+          const value = typeof path === 'string' ? path : ''
+          if (value === '' || value.startsWith('/') || /^[A-Za-z]:[/\\]/.test(value) || value.startsWith('\\\\')) return value
+          const cwd = session.cwd
+          if (typeof cwd !== 'string' || cwd === '') return value
+          const separator = /^[A-Za-z]:[/\\]/.test(cwd) && cwd.includes('\\') ? '\\' : '/'
+          return cwd.replace(/[/\\]+$/, '') + separator + value.replace(/^(?:\.?[/\\])+/, '')
+        }
+
+        /** A file or directory quote for the workspace-files menu rows. */
+        function navEntryQuote(path, directory) {
+          const name = path.slice(Math.max(path.lastIndexOf('/'), path.lastIndexOf('\\')) + 1) || path
+          return {
+            text: (directory ? 'Directory: ' : 'File: ') + path,
+            summary: { label: directory ? name + '/' : name, title: path, body: '' },
+          }
+        }
+
+        /** The conversation rows for one workspace file or directory menu. */
+        function navEntryChatActions(value, directory) {
+          if (getSnapshot().features?.addToChat === false) return []
+          const session = ctx.sessions.list.getSnapshot().byId[value.sessionId]
+          if (session === undefined || session === null) return []
+          const path = navMenuPath(session, value.path)
+          if (path === '') return []
+          return navChatActions({ sessionId: value.sessionId, path }, navEntryQuote(path, directory))
+        }
+
+        /** Register the two conversation rows on the host's file and directory menus. */
+        function navRegisterEntryMenus() {
+          return [['file', false], ['directory', true]].map(([kind, directory]) => ctx.contextMenus.register({
+            id: 'dsh-files-workbench/' + kind + '-conversation', target: kind, order: 300,
+            resolve: value => navEntryChatActions(value, directory),
+          }))
+        }
+
         /** Actions for a right-click inside a preview text selection. */
         function navSelectionMenuActions(value) {
           if (value === null || value === undefined || typeof value.text !== 'string' || value.text.trim() === '') return []
@@ -663,6 +701,11 @@
             disposers.push(navRegisterContextMenu('dsh-files-workbench/preview-file', 'previewFile', navPreviewFileActions))
           } catch (_error) {
             /* The menu service is optional; the header group still works. */
+          }
+          try {
+            disposers.push(...navRegisterEntryMenus())
+          } catch (_error) {
+            /* The file and directory menus are optional; the preview menus still work. */
           }
           try {
             disposers.push(ctx.slots.inject('contextMenu.icon', () => [

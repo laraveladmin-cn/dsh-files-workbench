@@ -1,5 +1,37 @@
 # 变更记录 · Changelog
 
+## 0.17.0 — 2026-12-11
+
+### 新增：预览内容搜索（快捷键 + 头部图标 + 第八个开关）
+
+- **背景**：预览打开代码、纯文本、Markdown、PDF/Office、超限分段文件后只能滚动肉眼查找，没有「查找」能力。
+- **新增**：`75-search-ui.js` 的浮动搜索条（输入框 / 匹配计数 / 上一个 / 下一个 / 大小写开关 / 关闭）覆盖活动预览；`Ctrl+F` / `⌘F` 呼出，`Ctrl+Shift+F` 同时监听兜底（`V-35`：宿主可能消费 `⌘F`），`Enter`/`Shift+Enter`、`F3`/`Shift+F3` 循环翻结果（末尾回绕），`Esc` 关搜索条并把焦点还给呼出入口或预览正文；中文输入法组合输入期间不触发搜索。
+- **入口**：宿主预览头部复制图标旁新增搜索图标（动作槽条目 `dsh-files-workbench/preview-search`，`order: -4`，仅可搜索类型渲染）；分段预览的搜索按钮在自绘控制行「复制本段」旁。图标与快捷键等价，作为快捷键不可用时的兜底。
+- **支持范围（按 DOM 契约分层）**：代码高亮（`pre .line`）、纯文本（`[data-textpreview-line]`）、Markdown 渲染（`[data-document-markdown]`）、分段预览完整支持；PDF/Office 走 pdf.js 文本层尽力搜索（仅已渲染页）；Excel/HTML/图片不支持——快捷键轻提示，CSV/TSV/HTML 附带「切打开方式 › 代码/纯文本」引导；Markdown inline 元素与 pdf.js 逐 span 的**跨文本节点命中**用 Range 跨节点合并定位。
+- **分段预览全文扫描**：复用既有 `readBytes` 字节窗口（与查看器同一套窗口切分，跳转落点可靠），后台顺序扫全文件；搜索条内显示「已扫描 N% · 已找到 M 处」并可取消；扫描与手动翻页共用单在途管道时**翻页优先、扫描退避**（`Q-37`）；**结果有界**——命中上限 5,000、每条只存窗口元数据 + ≤160 字符上下文、窗口文本用完即弃，扫描中手动翻页/跳转不中止扫描，取消/关标签/切文件/关开关/版本变化才中止（`AC-100`）。
+- **高亮**：首选 CSS Custom Highlight API（零 DOM 改动，`::highlight(dsw-search-matches/current)` 双色，当前匹配用主题 token）；不可用时回退 body 级 fixed rect overlay（下划线先例），滚动/resize 重排。
+- **开关**：`features.previewSearch`（「预览搜索」，默认开、全局保存，第八个开关）。关闭后移除快捷键监听、搜索图标与分段控制行按钮一并消失、搜索条与两套高亮全部清理、正在扫描的请求中止（`AC-101`/`AC-104`）。
+- **审计修正（跨模型复审）**：修复 3 个致命问题——① 头部图标用 `closest(NAV_TAB)` 拿到的是标签头（`data-sidebar-right-tab` 在标题与 body 上重复出现），分类恒为 `none` 导致图标永不出现，改为按 tabId 解析带渲染标记的 body；② `PreviewSearchAction` 每次渲染新建 target 对象造成无限重渲染，改为相等时保留原引用；③ `Esc` 只 `stopPropagation()` 挡不住同一 window 节点上的支持对话框监听，改用 `stopImmediatePropagation()` 并保留 `searchBarIsOpen()` 守卫。另修 3 个功能缺陷：分段扫描自然结束后进度条不消失（先 `stopped` 再 progress 导致早退）、切换预览时旧扫描泄漏、防抖定时器跨会话脏读。回归断言已加入 `test/client.test.mjs`。
+- **只读边界**：不写宿主 DOM、不自绘宿主节点（仅自建 body 级浮层与高亮样式/overlay）；不新增 Host 路由；分段扫描只走既有 `readBytes`；无新运行时依赖。
+- **实测反馈修复（CDP 前用户实测发现）**：① 搜索条在 `shell.overlay` 里没有 `pointerEvents: 'auto'`——浮层容器默认 `pointer-events: none`，导致输入框点不进去、×/上一个/下一个/Aa 全部点不动（表现为「不能关闭」），已补上并沿 `NavOverlay` 的既有写法；② 搜索条与高亮配色使用了宿主不存在的 token（`--dsw-alias-bg-elevated` / `--dsw-alias-bg-sunken` / `--dsw-alias-text-inverse`），回退成深色，改为插件已验证的 `COLORS` 体系（`bg-layer-3` / `border-l2` / `label-primary` / `label-secondary` / `state-business-primary`）；③ 预览头部搜索图标依赖「标签头挂载时 body 已存在」，但宿主的 body 往往晚几个 commit 挂载，分类恒为 none 且不再重渲染——改为短暂重试探测（100ms × 30）+ 点击时按当前 tabId 重新解析；④ 输入框内补 Esc 兜底，防止宿主监听先消费按键。
+- **定位规则（内容对齐 + 不遮挡图标栏 + 响应式）**：搜索条顶边 = `max(内容顶边, 图标栏底边) + 8`——与内容区顶边平齐，且永远在搜索触发图标所在行的下方；右边与内容区右边缘对齐并**留出 24px 边距**（不贴边、不压滚动条）；宽度 `min(420, 内容宽 − 32)`，最小 200px。拖拽分栏/窗口缩放用 `ResizeObserver`（内容 + 视口 + 根元素）实时重排，滚动时钳制在视口内。
+- **界面重做（主流单行 find widget）**：搜索条改为**单行**布局——输入框 / 计数 / ‹ › / Aa / × 在同一行，不再换行成两排；锚点从 tab 包装节点改为**内容滚动视口**（代码区），不再盖住路径行与标签栏，宽度按面板宽度自适应（240–420px）；头部图标入口拆到独立分节 `75-search-entry.js`，并加 `MutationObserver` 探测 body 晚挂载（大文件加载慢时图标也能补上）。
+- **验证**：`npm run build`（34 分节组装、语法检查）、`npm test` **175/175**、`npm run check` 全链通过；`test/search-model.test.mjs`（17 例：跨窗缝合、cap、续行映射、回绕）、`test/search-strings.test.mjs`（19 语言 × 16 键）。真实宿主 CDP 实测（M33）**待补**。
+- **文档**：新增 DOC-12（FR-21…FR-27、AC-93…AC-104、V-35…V-39、Q-36…Q-37，两轮需求审计 + 一轮代码审计）、实现记录 §48/M33、AGENTS 规则 12（七→八）、README（zh/en）与 zh/en 详情页；`market/index.json` 已重新生成。
+
+## 0.16.0 — 2026-12-11
+
+### 新增：工作区文件/目录右键「粘贴到新会话 / 粘贴到最近会话」
+
+- **背景**：0.12.0 起，「粘贴到对话」的入口只在预览选区右键菜单和预览头部操作组里；在「工作区文件」树里右键一个文件或目录时，宿主共享菜单只有打开/显示/复制路径/下载等动作，没办法把该路径直接带进对话。
+- **新增**：`src/client/73-selection-actions.js` 向宿主公开的共享菜单 target 注册两条 action——`file`（`dsh-files-workbench/file-conversation`）与 `directory`（`dsh-files-workbench/directory-conversation`），`order: 300`，排在宿主打开/复制/下载动作之后。文件与目录行都出现 **粘贴到新会话 / 粘贴到最近会话** 两行，一级两项、无子菜单；点击后复用 0.12.0 的会话逻辑（新建/复用当前项目空白会话，或取同 cwd 最近的非空白会话），只填草稿、不自动发送。
+- **引用格式**：文件 `File: <绝对路径>`（summary label = 文件名）；目录 `Directory: <绝对路径>`（summary label = 目录名 + `/`，与文件区分）。树里的 target 本身就是绝对路径；其它宿主表面传来的工作区相对路径会按会话 `cwd` 拼接（含 Windows 分隔符）。目标 session 未知时不显示两行。
+- **开关**：沿用既有 `features.addToChat`（「粘贴到对话」，默认开、全局保存），**不新增开关**。「工作区树」菜单仍是七个开关行；关闭后文件/目录右键只剩宿主原有动作，重新打开恢复。
+- **只读边界**：不自绘/不替换宿主菜单，不接管右键事件；只读取 target value 与会话列表，不读文件内容、不写宿主 DOM、不新增 Host 路由与运行时依赖；图标与文案复用 `contextMenu.icon` 的 `dsh-files-workbench/chat`、`NAV_MENU_STRINGS.newChat` / `recentChat`，19 语言无新增键。
+- **验证**：隔离宿主（`DSH_HOME=/tmp/dsh-home-test`，e2e profile，link 安装本仓库）+ headless Chrome CDP：文件右键菜单末尾出现两行、目录右键菜单末尾同样出现；文件「粘贴到最近会话」写入 `File: …/clean_system_logs.sh`，目录写入 `Directory: …/awesome-dsh-plugin`（summary label 带 `/`）；清空空白会话草稿后「粘贴到新会话」插入正常；关闭「粘贴到对话」后两行消失、重开恢复，开关行仍为七个。另用 fake-host 运行时 smoke 覆盖 addToChat 开关、绝对/相对路径与未知会话分支。`npm test` **151/151**、`npm run check` 全链通过。
+- **文档**：新增 DOC-11（FR-16…FR-20、AC-86…AC-92）、主需求 v0.31、DOC-06 v0.4、DOC-08 v0.4、实现记录 v1.49（§47、M32）、AGENTS 规则 12/17、README（zh/en）与 zh/en 详情页、`package.json` 与 `market/index.json` 同步。
+- **已知边界**：目标空白会话若已有保存中的草稿，宿主 `connectWorkspace` 切换后的草稿恢复可能覆盖同一 tick 内插入的引用（DOC-08 的「粘贴到新会话」同路径）；清空草稿后正常，记录为 DOC-11 V-34 / 实现记录 §47.4。
+
 ## 0.15.2 — 2026-12-11
 
 ### 文档与市场截图：功能预览图补齐，支持/捐助图片移到文末

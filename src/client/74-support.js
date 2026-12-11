@@ -19,6 +19,9 @@
             if (!open) return undefined
             const onKeyDown = event => {
               if (event.key !== 'Escape') return
+              /* The preview-search bar sits before this dialog in the Esc
+               * layer (FR-21): while it is open, Escape is not ours. */
+              if (searchBarIsOpen() === true) return
               event.stopPropagation()
               // Escape closes the enlarged preview first, the dialog second.
               if (zoom !== null) setZoom(null)

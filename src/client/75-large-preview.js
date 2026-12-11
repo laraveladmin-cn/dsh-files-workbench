@@ -183,6 +183,7 @@
      */
     function LargePreviewBody(props) {
       const info = props.useTabInfo()
+      const state = useWorkbenchState()
       const tab = info.tab
       const translate = typeof props.t === 'function' ? props.t : (key, vars) => largeText(key, vars)
       const address = typeof tab.contentId === 'string' ? tab.contentId : ''
@@ -190,6 +191,8 @@
       const sessionId = navAddressSessionOf(address) ?? ''
       const pageKey = sessionKey(sessionId)
       const scrollRef = React.useRef(null)
+      const rootRef = React.useRef(null)
+      const viewRef = React.useRef(undefined)
       const abortRef = React.useRef(null)
       const cleanupRef = React.useRef(null)
       const requestRef = React.useRef(0)
@@ -337,6 +340,30 @@
         })
       }, [path, sessionId])
 
+      viewRef.current = view
+
+      React.useEffect(() => {
+        const tabId = typeof tab.tabId === 'string' ? tab.tabId : ''
+        if (tabId === '') return undefined
+        return searchSegmentedTrack(tabId, {
+          busy: () => viewRef.current !== undefined && viewRef.current.phase === 'loading',
+          jumpToByte: offset => {
+            historyRef.current = []
+            setHistoryDepth(0)
+            load(offset, {
+              lineBase: null,
+              startsMidLine: true,
+              version: nextRef.current.version,
+              total: nextRef.current.total,
+            })
+          },
+          window: () => {
+            const loaded = loadedRef.current
+            return loaded === undefined ? undefined : { byteStart: loaded.plan.offset, rows: loaded.plan.rows }
+          },
+        })
+      }, [tab.tabId, load])
+
       React.useEffect(() => {
         load(0, { lineBase: 1, startsMidLine: false, version: undefined, total: undefined })
         return () => {
@@ -422,6 +449,12 @@
         }).catch(() => { navShowToast(translate('copyFailed')) })
       }
 
+      const openSearch = () => {
+        const root = rootRef.current
+        if (root === null) return
+        searchToggle({ node: root, classified: { kind: 'segmented', body: root, hint: false } }, root)
+      }
+
       const copyPath = () => {
         if (path === '') return
         void navWriteClipboard(path).then(copied => {
@@ -483,8 +516,10 @@
         : h(React.Fragment, null, errorNote, loadingNote, rows)
 
       return h('div', {
+        ref: rootRef,
         style: style.largeRoot,
         'data-files-workbench-segmented': '',
+        ...(typeof tab.tabId === 'string' && tab.tabId !== '' ? { 'data-sidebar-right-tab': tab.tabId } : {}),
         'aria-label': translate('button'),
         dir: 'auto',
       },
@@ -536,6 +571,12 @@
           disabled: canCopy === false,
           onClick: copySegment,
         }, copyState === 'copied' ? translate('copied') : translate('copySegment')),
+        state.features?.previewSearch === false ? null : h('button', {
+          type: 'button',
+          style: style.largeButton,
+          onClick: openSearch,
+          'data-files-workbench-segmented-search': '',
+        }, searchText('search')),
         h('div', { style: style.largeJumpRow },
           h('span', { style: style.largeJumpLabel }, translate('jumpLabel')),
           h('input', {
@@ -566,6 +607,7 @@
         style: style.largeScroll,
         tabIndex: 0,
         'aria-busy': busy,
+        'data-files-workbench-large-scroll': '',
       }, bodyRows),
       h('div', { style: style.largeFooter },
         h('span', null, translate('readOnly', { size: largeFormatBytes(LARGE_PREVIEW_MAX_BYTES) })),
