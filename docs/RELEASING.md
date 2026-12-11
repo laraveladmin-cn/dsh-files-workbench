@@ -34,6 +34,14 @@ git push origin main && git push origin v0.8.2
 git push gitee main --tags
 ```
 
+### 全自动发布（推荐，一次性配置）
+
+1. 到 npmjs.com → Access Tokens → **Automation**（或 granular token 勾选 bypass 2FA）生成一个 token；
+2. 把它加为 GitHub 仓库 secret：**Settings → Secrets and variables → Actions → New repository secret**，名称 **`NPM_TOKEN`**；
+3. 以后只要推 `v*` tag，`release.yml` 的 `publish` job 就会自动执行 `npm publish`（无需网页授权、无需 OTP）；没有配置 secret 时该 step 自动跳过。
+
+本地终端也可以做同样的免交互配置（一次性，写 `~/.npmrc`）：`npm config set //registry.npmjs.org/:_authToken "<token>"`，之后 `npm publish` 不再要求 2FA。
+
 ## 2. npm 登录 / 发包
 
 > **2FA 需要 TTY**：不要直接 `npm publish`，用仓库提供的 PTY 脚本，它们会抓取网页授权链接。
