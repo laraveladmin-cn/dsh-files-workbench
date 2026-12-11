@@ -1,5 +1,14 @@
 # 变更记录 · Changelog
 
+## 0.15.1 — 2026-12-11
+
+### 修复：Host 半的 HTTP 路由接入 DSH 连接准入层
+
+- **问题**：社区收录时维护者指出（awesome-dsh-plugin#21872 合并后补充说明，commit a70dd66571）：插件通过 `webServer` 注册的 `/files-workbench/lsp`（status/query/setup）与 `/files-workbench/resolve` 四条路由没有接入 DSH 的连接准入层——在支持的宿主上，浏览器里打开的其它页面可能直接调用这些只读路由。
+- **修复**：`index.js` 给四条路由统一套上 `connection.requestRejection(req)` 准入（Host/Origin 围栏 + 浏览器登录令牌）；被拒绝时原样返回其 401/403 且不进入路由逻辑；fence 抛错按 403 处理；宿主没有 `connection` 服务时**失败关闭**（503），不再暴露路由。无新依赖、无 API 变化。
+- **验证**：隔离宿主（应用运行时 0.2.2-rc.5）实测：无令牌 401；带登录 Cookie 的正常请求 200（status 返回 available/guide/hostRevision，resolve 返回路径）；带登录 Cookie 但伪造 `Origin` 403；伪造 `Host` 403。`npm test` **150/150**（新增 「every host route answers the connection trust fence before its handler」），`npm run check` 全链通过；补实现记录 §45 / M30。
+- **兼容**：`engines.dsh` 保持 `>=0.2.2-rc.5`（该运行时已提供 `connection.requestRejection`；缺少该服务的更老宿主会得到 503 而不是无准入的路由）。
+
 ## 0.15.0 — 2026-12-10
 
 ### 新增：选中内容入对话覆盖分段预览与电子表格；HTML 场景推荐 `dsh-builtin-browser`

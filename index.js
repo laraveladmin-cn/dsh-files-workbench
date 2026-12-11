@@ -8,6 +8,12 @@
  * Web carrier (a CLI run) must still load this plugin cleanly, so `webServer`
  * is injected by the callback instead of being a hard dependency. A profile
  * without `@deepseek-ai/dsh-lsp` simply answers `available: false`.
+ *
+ * Every route sits behind the composition's `connection` service: its
+ * `requestRejection` applies the Host/Origin fence (DNS rebinding) and the
+ * browser authentication cookie before any route logic runs, so a page open in
+ * the same browser cannot drive these routes. When the composition has no
+ * connection service the fence fails closed (503) instead of exposing them.
  */
 import { createLspQueryRoute, createLspStatusRoute, ROUTE_PREFIX, ROUTE_STATUS } from './host/lsp-route.js'
 import { createAutoSetup, ROUTE_SETUP } from './host/auto-setup.js'
@@ -15,6 +21,47 @@ import { createResolveRoute, ROUTE_RESOLVE } from './host/paths.js'
 
 /** The plugin's identity in the Loader inventory. */
 export const name = 'dsh-files-workbench'
+
+/**
+ * The composition's connection service, read dynamically so an older Host
+ * without it still loads this plugin (the routes then fail closed).
+ * @param scoped - the web-carrier injection context.
+ * @returns the connection service, or undefined.
+ */
+function connectionOf(scoped) {
+  try {
+    return typeof scoped.get === 'function' ? scoped.get('connection') : undefined
+  } catch (_error) {
+    return undefined
+  }
+}
+
+/**
+ * Wrap one route handler behind the connection trust fence.
+ * @param scoped - the web-carrier injection context.
+ * @param handler - the route handler.
+ * @returns a handler that answers the rejection before delegating.
+ */
+function fenced(scoped, handler) {
+  return (req, res, ...rest) => {
+    const connection = connectionOf(scoped)
+    let rejection = 503
+    if (connection !== undefined && connection !== null && typeof connection.requestRejection === 'function') {
+      try {
+        rejection = connection.requestRejection(req)
+      } catch (_error) {
+        /* A throwing fence is a rejection, never an open door. */
+        rejection = 403
+      }
+    }
+    if (rejection !== undefined) {
+      res.statusCode = rejection
+      res.end()
+      return undefined
+    }
+    return handler(req, res, ...rest)
+  }
+}
 
 /**
  * Register the navigation routes for the caller's lifetime.
@@ -30,22 +77,22 @@ export function apply(ctx) {
     scoped.effect(() => scoped.webServer.register({
       kind: 'exact',
       path: ROUTE_STATUS,
-      handler: status,
+      handler: fenced(scoped, status),
     }), 'files-workbench: lsp status route')
     scoped.effect(() => scoped.webServer.register({
       kind: 'exact',
       path: ROUTE_PREFIX,
-      handler: query,
+      handler: fenced(scoped, query),
     }), 'files-workbench: lsp query route')
     scoped.effect(() => scoped.webServer.register({
       kind: 'exact',
       path: ROUTE_SETUP,
-      handler: auto.route,
+      handler: fenced(scoped, auto.route),
     }), 'files-workbench: lsp auto-setup route')
     scoped.effect(() => scoped.webServer.register({
       kind: 'exact',
       path: ROUTE_RESOLVE,
-      handler: resolve,
+      handler: fenced(scoped, resolve),
     }), 'files-workbench: path resolve route')
     scoped.effect(() => () => { auto.dispose() }, 'files-workbench: auto lsp providers')
   })

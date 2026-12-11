@@ -55,4 +55,4 @@
 
 [![رمز QR لمجموعة LaravelAdmin على QQ](https://cdn.jsdelivr.net/gh/laraveladmin-cn/dsh-stay-awake@main/docs/images/qq-group.png)](https://cdn.jsdelivr.net/gh/laraveladmin-cn/dsh-stay-awake@main/docs/images/qq-group.png)
 
-الإصدار 0.15.0 · [GitHub](https://github.com/laraveladmin-cn/dsh-files-workbench) · [Gitee](https://gitee.com/zsping1989/dsh-files-workbench). قسم «ادعم المشروع» في README يحمل رموز QR للتبرع الخاصة بالمؤلف؛ و**«حول الإضافة والدعم»** في قائمة أيقونة شريط عنوان صفحة الملفات يفتح الحوار نفسه داخل DSH، حيث يمكن تكبير رموز QR في مكانها؛ و**«تفاصيل الإضافة ›»** في الحوار ينتقل إلى صفحة هذه الإضافة في لوحة **الإضافات** (Plugins) في DSH، جاهزة للتمكين أو التعطيل أو التهيئة.
+الإصدار 0.15.1 · [GitHub](https://github.com/laraveladmin-cn/dsh-files-workbench) · [Gitee](https://gitee.com/zsping1989/dsh-files-workbench). قسم «ادعم المشروع» في README يحمل رموز QR للتبرع الخاصة بالمؤلف؛ و**«حول الإضافة والدعم»** في قائمة أيقونة شريط عنوان صفحة الملفات يفتح الحوار نفسه داخل DSH، حيث يمكن تكبير رموز QR في مكانها؛ و**«تفاصيل الإضافة ›»** في الحوار ينتقل إلى صفحة هذه الإضافة في لوحة **الإضافات** (Plugins) في DSH، جاهزة للتمكين أو التعطيل أو التهيئة.

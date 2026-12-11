@@ -483,3 +483,52 @@ test('the host half waits for the web carrier and registers both routes', async 
   assert.deepEqual(registered.map(route => route.kind), ['exact', 'exact', 'exact', 'exact'])
   assert.equal(consoleErrors.length, 0)
 })
+
+test('every host route answers the connection trust fence before its handler', async () => {
+  const { apply } = await import('../index.js')
+  const routes = []
+  let injected
+  const ctx = {
+    get() { return undefined },
+    inject(_deps, callback) { injected = callback },
+  }
+  apply(ctx)
+  let connection = { requestRejection: () => 403 }
+  injected({
+    webServer: {
+      register(options) {
+        routes.push(options)
+        return () => {}
+      },
+    },
+    effect: callback => {
+      const released = callback()
+      if (typeof released === 'function') released()
+      return () => {}
+    },
+    get(name) { return name === 'connection' ? connection : undefined },
+  })
+  assert.equal(routes.length, 4)
+  for (const route of routes) {
+    let ended = false
+    const res = { statusCode: 0, end() { ended = true } }
+    const returned = route.handler({ method: 'GET', headers: {} }, res)
+    assert.equal(res.statusCode, 403, `${route.path}: rejection status`)
+    assert.equal(ended, true, `${route.path}: rejection body closed`)
+    assert.equal(returned, undefined, `${route.path}: handler not reached`)
+  }
+  // A throwing fence is still a rejection.
+  connection = { requestRejection() { throw new Error('fence failure') } }
+  let throwingEnded = false
+  const throwing = { statusCode: 0, end() { throwingEnded = true } }
+  routes[0].handler({}, throwing)
+  assert.equal(throwing.statusCode, 403)
+  assert.equal(throwingEnded, true)
+  // A composition without the service fails closed instead of exposing the route.
+  connection = undefined
+  let missingEnded = false
+  const missing = { statusCode: 0, end() { missingEnded = true } }
+  routes[0].handler({}, missing)
+  assert.equal(missing.statusCode, 503)
+  assert.equal(missingEnded, true)
+})

@@ -15,6 +15,8 @@
 3. **README/详情页链接自动生成**：新增语言时加 `docs/readme/<locale>.md`、`docs/DETAIL.<locale>.md`、`i18n/<locale>.json`、`locale/<locale>.json`，在 `scripts/build-lang-switch.mjs` 的 `LOCALES` 加一行，再跑 `node scripts/build-lang-switch.mjs`；不要手写语言切换行。`<!--LANG_SWITCH-->` 注释必须独占一行、链接在下一行——Markdown 会把以 `<!--` 开头的行整体当 HTML 块，同一行的链接不会解析。插件详情页（`docs/DETAIL.*.md`）由宿主的 Markdown 渲染器绘制，**会丢弃相对链接**，所以脚本给 DETAIL 生成的是 GitHub 绝对地址；README / `docs/readme/*.md` 才用相对链接，别把两者对调（`test/docs.test.mjs` 会校验）。
 4. **版本按 semver**：修 bug → patch，新功能 → minor，破坏性 → major；同时写 `CHANGELOG.md` 新节并更新 `package.json` version。
 5. **只用宿主公开 API**：右侧栏用 `ctx.sidebarRight` / `ctx.sidebarRightTabs`；预览打开方式默认「每文件新标签」（`ensurePreviewPane` 的首个预览接管宿主默认页，之后一律新标签），标题栏图标菜单里的「新标签预览 / 原位预览」两项可切 `replace` 原位替换（固定后才有意义）；固定行用稳定标签「固定」并在右侧显示当前状态「已固定 / 未固定」，入口图标固定时带小圆点；单入口图标 + 菜单（固定 / 新标签预览 / 原位预览 / 显示隐藏文件/目录 / 分隔线 / 关于与支持）且点选项不自动关闭菜单，是 0.8.2 起、0.9.0 增补「显示隐藏文件/目录」的形态，`replace` 下 ⌘/Ctrl 点击仍强制新标签；重载后宿主会恢复两栏布局而插件内存为空，点击前先用 `adoptPreviewPane` 采用宿主已画出的预览栏（不读写 `dsh.sidebar-right.v1.*`），栏被关闭合并时重新拆栏；用户拖过的分栏宽度按会话记录（`ratios`，clamp 16%–84%），预览栏合并后再次拆栏时自动恢复：`MutationObserver` 在分隔条插入时立即合成拖动（赶在该帧绘制前），最多 2 帧校正、失败静默回退；宿主恢复的旧预览栏 id 必须先经 `rememberedPreviewPane` 校验仍在 DOM（失效则清指针再 adopt/拆栏），启动时 `files-workbench: restored split width` 会在画出树后立即 adopt + 恢复宽度；固定态下宿主入口的纯文件打开（如对话里的文件链接）由 `files-workbench: host file opens` 包装层在宿主落笔前转进预览栏（`plainSidebarOpen` 判定，`params` 透传），不先落树栏；对话里的网页链接（HTTP(S)，宿主以 browser 标签打开）由 `files-workbench: host browser links` 包装层在固定态下改落预览栏（`plainTabOpen` 判定 + `params.url`，复用 `ensurePreviewPane` 的 adopt/重新分栏，其余打开与异常走宿主），不再盖住左侧树；重载后 adopt 宿主已恢复的分栏时也恢复宽度；树用 `renderFactorySlot('sidebar.files.navigator', …)`；**菜单「显示隐藏文件/目录」不复制宿主状态**：宿主树自带隐藏项过滤，开关是宿主搜索栏的眼睛按钮（`[data-files-show-hidden]`，选择存在宿主的 `dsh.sidebar-files.workspace-search.v1`，按工作区），插件行只转发一次点击——bar 收起时先点 `[data-files-search-toggle]` 打开、按下眼睛、同一任务内再收起（不留可见中间态），勾选态优先读眼睛的 `aria-pressed`、眼睛不在 DOM 时读宿主存的工作区偏好；宿主没有该开关时行是 no-op、不报错；**点文件用 `ctx.sidebarRight.openResource` 交给宿主原生预览渲染**（普通预览不由插件读取文件内容、不自绘；唯一例外是规则 18 的 `too-large` 分段兜底：只通过宿主既有 `readBytes` 按 256 KiB 窗口只读，不新增路由、不写文件）。「关于与支持」里的「插件详情」用 `ctx.inject(['pluginNavigation'])` 调插件管理的 `openBundle('dsh-files-workbench')`——服务由 `@deepseek-ai/dsh-client-ui-plugin-manager` 通过 `reflect.provide` 暴露，只能运行时获取，不要直接操作插件管理页 DOM。不替换宿主 UI、不读其它插件 DOM、不碰文件写入权限。
+
+    Host 半的每条 `webServer` 路由必须先过宿主的 `connection.requestRejection(req)`（Host/Origin 围栏 + 浏览器登录令牌）：拒绝时原样返回 401/403 且不进入路由逻辑，fence 抛错按 403，宿主没有 `connection` 服务时 503 失败关闭——**不得注册无准入的 HTTP 路由**。0.15.1 起 `/files-workbench/lsp`（status/query/setup）与 `/files-workbench/resolve` 都套在 `fenced()` 里（`index.js`）；改动路由时必须保留该包装并复测无令牌 401 / 伪造 Host·Origin 403（实现记录 §45 / M30）。
 6. **文档索引同步**：新增/修改需求相关文档后，更新 [`docs/README.md`](docs/README.md) 的表格与状态。
 7. **不要声称官方推荐**：可以写「收录于社区插件目录」，不得写「官方推荐/审核通过」。
 8. **凭据不落仓库**：token、登录态只放 `~/.dsh/` 或环境变量。
@@ -42,7 +44,7 @@
 
 - 静态：`npm run build`；`node --check client.js`；`npm test`；`npm run check`。
 - 端到端：用 dsh CLI 在 `/tmp` 建隔离 profile（`DSH_HOME=/tmp/dsh-home-test`，`dsh --profile testfw --from-default-profile web`），`dsh plugin --profile testfw add <本目录>`，`dsh testfw --port 63888` 起真实宿主；细节见 `docs/实现记录.md` §3.2。
-- 页面实测清单 M1–M29 与需求文档 AC-01…AC-49（增量需求文档另有 AC-51…AC-85）的对照见 `docs/实现记录.md` §4 与 §26；功能开关见 §27；超限分段预览见 §41；聊天网页链接见 §42；渲染型预览选中文本入对话见 §43；分段预览与 Excel/CSV/TSV 选中内容入对话见 §44。
+- 页面实测清单 M1–M30 与需求文档 AC-01…AC-49（增量需求文档另有 AC-51…AC-85）的对照见 `docs/实现记录.md` §4 与 §26；功能开关见 §27；超限分段预览见 §41；聊天网页链接见 §42；渲染型预览选中文本入对话见 §43；分段预览与 Excel/CSV/TSV 选中内容入对话见 §44；Host 路由准入层见 §45。
 - 真实 UI 点击回归：隔离 profile + headless Chrome CDP（§34 方法/结果）；选中代码操作/粘贴到对话的 CDP 验收见实现记录 §40；语言跳转冒烟：`npm run verify:languages`（真实服务器 + 真实 Host 路由，输出 PASS/FAIL 与扩展名探测；当前 Python/TS/JS/React TSX/React JSX/PHP PASS；Go/Rust/C#/Ruby 为系统二进制，会给出可复制命令；Java 走 npm 一键安装，失败回退为可复制命令；Vue 需 `@vue/language-server@1.8.27`。
 
 ## 目录速览
@@ -74,8 +76,8 @@ docs/需求-05-选中代码操作.md        # 0.12.0 增量需求（DOC-08）
 docs/需求-06-超限文件分段预览.md      # 0.13.0 增量需求（DOC-09）
 docs/需求-07-选中内容入对话-支持范围扩展.md  # 0.15.0 增量需求（DOC-10）
 docs/语言服务.md           # 代码跳转前提：lsp-stdio 各语言配置模板与错误码对照
-docs/需求文档.md           # 需求与验收（v0.28，§0 为 0.5.x 行为约定 + 0.6.x/0.7.x/0.8.x/0.8.1–0.8.6/0.9.0/0.13.1/0.14.0/0.15.0 增补）
-docs/实现记录.md           # 实现映射与验证记录（v1.46，§37 一键工具链引导、§38 文档/样式文件跳转、§39 轻提示重开安装对话框、§40 选中代码操作与添加到对话、§41 超限文件分段预览、§42 聊天网页链接落预览栏、§43 渲染型预览选中文本入对话、§44 分段预览与表格选中内容入对话）
+docs/需求文档.md           # 需求与验收（v0.29，§0 为 0.5.x 行为约定 + 0.6.x/0.7.x/0.8.x/0.8.1–0.8.6/0.9.0/0.13.1/0.14.0/0.15.0/0.15.1 增补）
+docs/实现记录.md           # 实现映射与验证记录（v1.47，§37 一键工具链引导、§38 文档/样式文件跳转、§39 轻提示重开安装对话框、§40 选中代码操作与添加到对话、§41 超限文件分段预览、§42 聊天网页链接落预览栏、§43 渲染型预览选中文本入对话、§44 分段预览与表格选中内容入对话、§45 Host 路由接入连接准入层）
 docs/readme/*.md          # 译文 README（18 份）
 docs/DETAIL.*.md          # 插件详情页（19 份）
 docs/images/              # 截图
