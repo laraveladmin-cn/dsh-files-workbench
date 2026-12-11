@@ -68,7 +68,7 @@ One header icon → Pin / New tab per file / In-place preview / About. Tree stay
 
 - awesome-dsh-plugin：**PR #21872 已于 2026-12-10 16:21 UTC 合并**（`data/plugins/laraveladmin-cn__dsh-files-workbench.yml`，category `ui`，已确认文件存在）。
   - 合并后维护者 fkysly 在 `a70dd66571` 给条目补了「HTTP 路由未接入 DSH 权限校验」说明；插件 **0.15.1**（npm latest 已发布）已给四条 `webServer` 路由套上 `connection.requestRejection`（无令牌 401、伪造 Host/Origin 403、缺服务 503）。已在 PR #21872 留评论说明（2026-12-11，comment 7607408377），请求移除该提示。
-  - 后续 PR 受阻：从 fork 基于上游 `main` 建分支时，GitHub 因 PAT 缺 `workflow` scope 拒绝推送（分支包含上游新增的 `.github/workflows/build-site.yml`）；要么给 PAT 补 `workflow` scope 后由脚本提 PR，要么在网页上直接编辑条目把那两句话删掉。
+  - 后续 PR 已提交：https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/22328 （2026-12-11，仅删除条目描述里的两行安全提示；基于上游 `main`，用带 `repo` + `workflow` scope 的 PAT 推送 fork 分支）。等维护者合并后再复查站点索引是否收录。
   - 站点索引 `https://awesome-dsh-plugin.com/index.json`（8052 条）**当前尚未包含本插件**；同批合并的其它新条目也未出现，判断为站点索引/部署未刷新，等下一次构建后再复查。
   - 市场/镜像：dshmarket 读取的索引源见下一条；若市场里搜不到，先确认站点索引已有本插件。
 - dshhub / deepseekharnessplugins 等社区站点：按其 README 的方式自荐（一般读取 awesome 列表或支持提交 URL）。
