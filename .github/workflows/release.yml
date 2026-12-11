@@ -36,14 +36,19 @@ jobs:
       - name: Create GitHub release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "${GITHUB_REF_NAME}" --title "${GITHUB_REF_NAME}" --notes-file RELEASE_NOTES.md --verify-tag
+        run: |
+          if gh release view "${GITHUB_REF_NAME}" >/dev/null 2>&1; then
+            echo "Release ${GITHUB_REF_NAME} already exists; refreshing its notes."
+            gh release edit "${GITHUB_REF_NAME}" --notes-file RELEASE_NOTES.md
+          else
+            gh release create "${GITHUB_REF_NAME}" --title "${GITHUB_REF_NAME}" --notes-file RELEASE_NOTES.md --verify-tag
+          fi
 
   # Fully automatic npm publishing: when the repository secret NPM_TOKEN (an
   # Automation / granular token with 2FA bypass) exists, a tag push publishes
   # the package with no browser approval and no OTP. Without the secret the
   # step is skipped and the release only creates the GitHub release.
   publish:
-    needs: release
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
