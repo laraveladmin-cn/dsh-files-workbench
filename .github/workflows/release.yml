@@ -9,6 +9,7 @@ on:
 
 permissions:
   contents: write
+  id-token: write
 
 jobs:
   release:
@@ -54,18 +55,18 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 24
           registry-url: https://registry.npmjs.org
       - name: Verify package version matches the tag
         run: |
           node -e "const v=require('./package.json').version, t=process.env.GITHUB_REF_NAME.replace(/^v/,''); if(v!==t){console.error('package.json',v,'!= tag',t);process.exit(1)}"
-      - name: Publish to npm
+      - name: Publish to npm (Trusted Publishing / NPM_TOKEN)
         env:
+          # Both paths are supported and mutually exclusive in practice:
+          # - no secret: npm detects GitHub OIDC and uses Trusted Publishing;
+          # - secret present: a bypass-2FA automation token is used instead.
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
           NPM_CONFIG_CACHE: /home/runner/.npm
         run: |
-          if [ -z "$NODE_AUTH_TOKEN" ]; then
-            echo "NPM_TOKEN secret is not configured; skipping npm publish."
-            exit 0
-          fi
+          echo "npm $(npm --version), node $(node --version)"
           npm publish --registry https://registry.npmjs.org --access public

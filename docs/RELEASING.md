@@ -36,9 +36,22 @@ git push gitee main --tags
 
 ### 全自动发布（推荐，一次性配置）
 
+**方式 A：Trusted Publishing（npm 官方推荐，无 token）**
+
+1. npmjs.com → 本包 **Settings → Trusted publishing → Add a publisher → GitHub Actions**：
+   - Organization/user：`laraveladmin-cn`
+   - Repository：`dsh-files-workbench`
+   - Workflow filename：`release.yml`
+   - Environment：留空
+2. 之后推 `v*` tag，`release.yml` 的 `publish` job 会用 GitHub OIDC 临时凭证自动发布（`permissions: id-token: write`，Node 24 自带 npm 11），**不需要 token、不需要 OTP、不需要网页授权**。
+
+**方式 B：Automation token（兜底）**
+
 1. 到 npmjs.com → Access Tokens → **Automation**（或 granular token 勾选 bypass 2FA）生成一个 token；
 2. 把它加为 GitHub 仓库 secret：**Settings → Secrets and variables → Actions → New repository secret**，名称 **`NPM_TOKEN`**；
-3. 以后只要推 `v*` tag，`release.yml` 的 `publish` job 就会自动执行 `npm publish`（无需网页授权、无需 OTP）；没有配置 secret 时该 step 自动跳过。
+3. 推 `v*` tag 时同样的 `publish` job 会优先使用该 token。
+
+两种方式互不影响：没配 token 就走 Trusted Publishing，配了 token 就用 token。
 
 本地终端也可以做同样的免交互配置（一次性，写 `~/.npmrc`）：`npm config set //registry.npmjs.org/:_authToken "<token>"`，之后 `npm publish` 不再要求 2FA。
 
