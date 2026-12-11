@@ -56,7 +56,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-          registry-url: https://registry.npmjs.org
       - name: Verify package version matches the tag
         run: |
           node -e "const v=require('./package.json').version, t=process.env.GITHUB_REF_NAME.replace(/^v/,''); if(v!==t){console.error('package.json',v,'!= tag',t);process.exit(1)}"
@@ -69,4 +68,16 @@ jobs:
           NPM_CONFIG_CACHE: /home/runner/.npm
         run: |
           echo "npm $(npm --version), node $(node --version)"
-          npm publish --registry https://registry.npmjs.org --access public
+          if [ -n "${ACTIONS_ID_TOKEN_REQUEST_URL:-}" ]; then
+            echo "OIDC endpoint: available"
+          else
+            echo "OIDC endpoint: MISSING (id-token permission not granted?)"
+          fi
+          if [ -n "${NODE_AUTH_TOKEN:-}" ]; then
+            echo "Publishing with NPM_TOKEN"
+            printf '//registry.npmjs.org/:_authToken=%s\n' "$NODE_AUTH_TOKEN" > "$RUNNER_TEMP/npmrc"
+            npm publish --userconfig "$RUNNER_TEMP/npmrc" --registry https://registry.npmjs.org --access public --loglevel verbose
+          else
+            echo "Publishing with Trusted Publishing (OIDC)"
+            npm publish --registry https://registry.npmjs.org --access public --loglevel verbose
+          fi
