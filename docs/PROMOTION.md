@@ -66,11 +66,10 @@ One header icon → Pin / New tab per file / In-place preview / About. Tree stay
 
 ## 6. 其它社区目录（按实际情况）
 
-- awesome-dsh-plugin：**PR #21872 已于 2026-12-10 16:21 UTC 合并**（`data/plugins/laraveladmin-cn__dsh-files-workbench.yml`，category `ui`，已确认文件存在）。
-  - 合并后维护者 fkysly 在 `a70dd66571` 给条目补了「HTTP 路由未接入 DSH 权限校验」说明；插件 **0.15.1**（npm latest 已发布）已给四条 `webServer` 路由套上 `connection.requestRejection`（无令牌 401、伪造 Host/Origin 403、缺服务 503）。已在 PR #21872 留评论说明（2026-12-11，comment 7607408377），请求移除该提示。
-  - 后续 PR 已提交：https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/22328 （2026-12-11，仅删除条目描述里的两行安全提示；基于上游 `main`，用带 `repo` + `workflow` scope 的 PAT 推送 fork 分支）。等维护者合并后再复查站点索引是否收录。
-  - 站点索引 `https://awesome-dsh-plugin.com/index.json`（8052 条）**当前尚未包含本插件**；同批合并的其它新条目也未出现，判断为站点索引/部署未刷新，等下一次构建后再复查。
-  - 市场/镜像：dshmarket 读取的索引源见下一条；若市场里搜不到，先确认站点索引已有本插件。
+- awesome-dsh-plugin：**PR #21872 已于 2026-12-10 16:21 UTC 合并**（`data/plugins/laraveladmin-cn__dsh-files-workbench.yml`，category `ui`，文件已确认存在）。
+- 安全提示已移除：维护者最初在 `a70dd66571` 补的「HTTP 路由未接入 DSH 权限校验」说明，经 **PR #22328 于 2026-12-11 16:21 UTC 合并**后删除（条目 sha `a642a25866c5b5ef4dda748ef5660354d5bcaba1`，911 字节；复检无英文/中文提示）。修复本身见 0.15.1 的 `connection.requestRejection` 准入（无令牌 401、伪造 Host/Origin 403、缺服务 503）。
+- **站点索引已收录**：`https://awesome-dsh-plugin.com/index.json` 2026-12-12 复查共 **8117** 条，已包含 `dsh-files-workbench`；dshmarket 默认索引可直接搜到/安装。若客户端仍搜不到，先重开市场让索引刷新。
+- 市场截图：README 已重排为 5 张主功能预览图（固定树+预览、工作区菜单、选中右键、引用入对话、分段预览），支持/捐助图片统一放到文末（0.15.2）；插件管理详情页的 19 份 DETAIL 图片均改为 GitHub raw 绝对 URL。
 - dshhub / deepseekharnessplugins 等社区站点：按其 README 的方式自荐（一般读取 awesome 列表或支持提交 URL）。
 - 插件市场（dshmarket）读取的索引源：`https://awesome-dsh-plugin.com/index.json`、`https://cdn.jsdelivr.net/npm/dsh-plugin-catalog/index.json`；若用户市场里搜不到，可在「插件 → 发现 → 索引源」手动添加后者。
 
