@@ -51,6 +51,9 @@ jobs:
   # step is skipped and the release only creates the GitHub release.
   publish:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      id-token: write
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -67,7 +70,11 @@ jobs:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
           NPM_CONFIG_CACHE: /home/runner/.npm
         run: |
+          set -o pipefail
+          LOG="$RUNNER_TEMP/npm-publish.log"
+          exec > >(tee -a "$LOG") 2>&1
           echo "npm $(npm --version), node $(node --version)"
+          npm config get registry
           if [ -n "${ACTIONS_ID_TOKEN_REQUEST_URL:-}" ]; then
             echo "OIDC endpoint: available"
           else
@@ -81,3 +88,29 @@ jobs:
             echo "Publishing with Trusted Publishing (OIDC)"
             npm publish --registry https://registry.npmjs.org --access public --loglevel verbose
           fi
+      - name: Verify the version is actually on npm
+        env:
+          VERSION: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          ver="${VERSION#v}"
+          for attempt in 1 2 3 4 5 6 7 8; do
+            if npm view "dsh-files-workbench@${ver}" version --registry https://registry.npmjs.org 2>/tmp/npm-view.err; then
+              echo "npm has dsh-files-workbench@${ver}"
+              exit 0
+            fi
+            echo "attempt ${attempt}: not visible yet"
+            sleep 5
+          done
+          echo "npm does not expose dsh-files-workbench@${ver}" >&2
+          cat /tmp/npm-view.err >&2
+          exit 1
+      - name: Publish job diagnostics
+        if: failure()
+        run: |
+          {
+            echo "## npm publish diagnostics"
+            echo '```'
+            cat "$RUNNER_TEMP/npm-publish.log" 2>/dev/null || true
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
