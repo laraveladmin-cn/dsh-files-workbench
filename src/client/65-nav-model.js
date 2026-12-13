@@ -235,6 +235,27 @@
          * @param extension - leading-dot lowercase extension.
          * @returns a package/program name, or an empty string when unknown.
          */
+        /* Image/archive/media/font previews cannot carry source lines. A
+         * binary fallback may still render a plain-text dump; never turn a
+         * click there into a language-service install prompt. */
+        const NAV_BINARY_EXTENSIONS = new Set([
+          '.png', '.jpg', '.jpeg', '.gif', '.webp', '.avif', '.bmp', '.ico', '.icns',
+          '.pdf', '.zip', '.gz', '.tgz', '.bz2', '.xz', '.7z', '.rar', '.tar',
+          '.woff', '.woff2', '.ttf', '.otf', '.eot',
+          '.mp3', '.wav', '.flac', '.aac', '.ogg', '.mp4', '.mov', '.avi', '.mkv', '.webm',
+          '.xls', '.xlsx', '.doc', '.docx', '.ppt', '.pptx',
+        ])
+
+        /**
+         * Whether a preview address names a binary asset that cannot carry
+         * navigable source lines.
+         * @param path - path decoded from a file address.
+         * @returns true for known binary preview extensions.
+         */
+        function navIsBinaryPath(path) {
+          return NAV_BINARY_EXTENSIONS.has(navExtensionOf(path))
+        }
+
         function navServerHintFor(extension) {
           const ext = String(extension === undefined ? '' : extension).toLowerCase()
           if (ext === '.vue') return '@vue/language-server'

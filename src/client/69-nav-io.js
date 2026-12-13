@@ -88,6 +88,9 @@
         function navBeginGeneration() {
           navGeneration += 1
           navClearToast()
+          /* A click belongs to the preview the user is looking at now; a
+           * stale install dialog from another file/session must not cover it. */
+          if (navState.install !== undefined) navPublish({ ...navState, install: undefined })
           const active = navActiveQuery
           if (active !== null && active !== undefined) {
             active.cancelled = true
@@ -229,6 +232,7 @@
                 : 'copy',
               packageName: options.package,
               manualCommand: options.manualCommand,
+              sessionId: options.hit === undefined ? undefined : options.hit.sessionId,
               hit: options.hit,
               jumpOptions: options.options,
               installing: false,
@@ -672,8 +676,19 @@
           /* Attach first: a status probe that fails during boot must not cost
            * this page its navigation for the rest of the session. */
           const detach = navAttach()
+          const offMounted = ctx.sidebarRight.mounted?.subscribe?.(() => {
+            const install = navState.install
+            if (install === undefined) return
+            const installSession = install.sessionId
+            let mounted
+            try { mounted = ctx.sidebarRight.mounted?.getSnapshot?.() } catch (_error) { mounted = undefined }
+            if (typeof installSession === 'string' && typeof mounted === 'string' && installSession !== mounted) {
+              navPublish({ ...navState, install: undefined })
+            }
+          })
           return () => {
             disposed = true
+            if (typeof offMounted === 'function') offMounted()
             document.removeEventListener('visibilitychange', onVisible)
             if (timer !== 0) {
               clearTimeout(timer)

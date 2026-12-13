@@ -249,6 +249,7 @@
           if (tab === undefined || tab === null) return undefined
           const address = tab.contentId
           if (typeof address !== 'string' || !address.startsWith(FILE_PREFIX)) return undefined
+          if (navIsBinaryPath(navAddressPathOf(address, FILE_PREFIX))) return undefined
           const row = navRowAndLine(target)
           if (row === undefined) return undefined
           const lineText = row.row.textContent === null ? '' : row.row.textContent

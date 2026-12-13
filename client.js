@@ -2494,7 +2494,7 @@ window.__ModuleLoader__.load({
     /** The plugin's own preview tab type up to 0.3.x, retired in 0.4.0. */
     const LEGACY_PREVIEW_KIND = 'files-workbench-preview'
     const STORAGE_KEY = 'dsh-files-workbench.state.v1'
-    const PLUGIN_VERSION = '0.18.1'
+    const PLUGIN_VERSION = '0.18.2'
     /** The npm package name, also the id the Plugins panel knows the bundle by. */
     const PACKAGE_NAME = 'dsh-files-workbench'
     const CURRENT_KEY = 'current'
@@ -4103,6 +4103,27 @@ window.__ModuleLoader__.load({
          * @param extension - leading-dot lowercase extension.
          * @returns a package/program name, or an empty string when unknown.
          */
+        /* Image/archive/media/font previews cannot carry source lines. A
+         * binary fallback may still render a plain-text dump; never turn a
+         * click there into a language-service install prompt. */
+        const NAV_BINARY_EXTENSIONS = new Set([
+          '.png', '.jpg', '.jpeg', '.gif', '.webp', '.avif', '.bmp', '.ico', '.icns',
+          '.pdf', '.zip', '.gz', '.tgz', '.bz2', '.xz', '.7z', '.rar', '.tar',
+          '.woff', '.woff2', '.ttf', '.otf', '.eot',
+          '.mp3', '.wav', '.flac', '.aac', '.ogg', '.mp4', '.mov', '.avi', '.mkv', '.webm',
+          '.xls', '.xlsx', '.doc', '.docx', '.ppt', '.pptx',
+        ])
+
+        /**
+         * Whether a preview address names a binary asset that cannot carry
+         * navigable source lines.
+         * @param path - path decoded from a file address.
+         * @returns true for known binary preview extensions.
+         */
+        function navIsBinaryPath(path) {
+          return NAV_BINARY_EXTENSIONS.has(navExtensionOf(path))
+        }
+
         function navServerHintFor(extension) {
           const ext = String(extension === undefined ? '' : extension).toLowerCase()
           if (ext === '.vue') return '@vue/language-server'
@@ -4526,6 +4547,7 @@ window.__ModuleLoader__.load({
           if (tab === undefined || tab === null) return undefined
           const address = tab.contentId
           if (typeof address !== 'string' || !address.startsWith(FILE_PREFIX)) return undefined
+          if (navIsBinaryPath(navAddressPathOf(address, FILE_PREFIX))) return undefined
           const row = navRowAndLine(target)
           if (row === undefined) return undefined
           const lineText = row.row.textContent === null ? '' : row.row.textContent
@@ -4719,6 +4741,7 @@ window.__ModuleLoader__.load({
          * on its own) and shows the same dialog again.
          */
         async function navReopenInstall(extension, hit, options) {
+          if (navServerHintFor(extension) === '') return
           navInstallDismissed.delete(extension)
           const setup = await navRequestSetup(extension, false)
           if (setup.ok === true) {
@@ -4757,6 +4780,7 @@ window.__ModuleLoader__.load({
         /** Whether a failure should open the install dialog instead of a toast. / */
         function navWantsInstallDialog(code, extension) {
           if (extension === '') return false
+          if (navServerHintFor(extension) === '') return false
           if (code !== 'LSP_UNAVAILABLE' && code !== 'lsp-unavailable') return false
           return navInstallDismissed.has(extension) !== true
         }
@@ -4813,7 +4837,8 @@ window.__ModuleLoader__.load({
             return
           }
           const noServer = result.code === 'LSP_UNAVAILABLE' || result.code === 'lsp-unavailable'
-          if (noServer && extension !== '' && autoRetry !== true && navAutoAttempted.has(extension) !== true) {
+          const installable = navServerHintFor(extension) !== ''
+          if (noServer && extension !== '' && installable && autoRetry !== true && navAutoAttempted.has(extension) !== true) {
             navAutoAttempted.add(extension)
             navShowToast(navInstallText('autoSetup', { ext: extension }))
             const setup = await navRequestSetup(extension, false)
@@ -4847,9 +4872,11 @@ window.__ModuleLoader__.load({
               })
               return
             }
-            if (setup.status !== 'unsupported') {
-              navShowToast(navInstallText('autoFailed'))
+            if (setup.status === 'unsupported') {
+              navShowToast(navFailureText(result.code, extension))
+              return
             }
+            navShowToast(navInstallText('autoFailed'))
             navShowInstallDialog(extension, { mode: 'copy', hit, options })
             return
           }
@@ -4857,7 +4884,8 @@ window.__ModuleLoader__.load({
             navShowInstallDialog(extension, { mode: 'copy', hit, options })
             return
           }
-          if (extension !== '' && (result.code === 'LSP_UNAVAILABLE' || result.code === 'lsp-unavailable')) {
+          if (extension !== '' && navServerHintFor(extension) !== ''
+            && (result.code === 'LSP_UNAVAILABLE' || result.code === 'lsp-unavailable')) {
             /* The one-shot automatic attempt is used up or the dialog was
              * dismissed: keep the light toast, but offer a way back into the
              * dialog without reloading the page. */
@@ -4961,6 +4989,9 @@ window.__ModuleLoader__.load({
         function navBeginGeneration() {
           navGeneration += 1
           navClearToast()
+          /* A click belongs to the preview the user is looking at now; a
+           * stale install dialog from another file/session must not cover it. */
+          if (navState.install !== undefined) navPublish({ ...navState, install: undefined })
           const active = navActiveQuery
           if (active !== null && active !== undefined) {
             active.cancelled = true
@@ -5102,6 +5133,7 @@ window.__ModuleLoader__.load({
                 : 'copy',
               packageName: options.package,
               manualCommand: options.manualCommand,
+              sessionId: options.hit === undefined ? undefined : options.hit.sessionId,
               hit: options.hit,
               jumpOptions: options.options,
               installing: false,
@@ -5545,8 +5577,19 @@ window.__ModuleLoader__.load({
           /* Attach first: a status probe that fails during boot must not cost
            * this page its navigation for the rest of the session. */
           const detach = navAttach()
+          const offMounted = ctx.sidebarRight.mounted?.subscribe?.(() => {
+            const install = navState.install
+            if (install === undefined) return
+            const installSession = install.sessionId
+            let mounted
+            try { mounted = ctx.sidebarRight.mounted?.getSnapshot?.() } catch (_error) { mounted = undefined }
+            if (typeof installSession === 'string' && typeof mounted === 'string' && installSession !== mounted) {
+              navPublish({ ...navState, install: undefined })
+            }
+          })
           return () => {
             disposed = true
+            if (typeof offMounted === 'function') offMounted()
             document.removeEventListener('visibilitychange', onVisible)
             if (timer !== 0) {
               clearTimeout(timer)

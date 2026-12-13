@@ -27,6 +27,7 @@ const factory = new Function(`${source}\nreturn {
   navMessageKeyFor,
   navExtensionOf,
   navServerHintFor,
+  navIsBinaryPath,
   navKeyOf,
   createNavCache,
   navBasename,
@@ -163,6 +164,15 @@ test('a file type names the package that usually serves it', () => {
   assert.equal(model.navServerHintFor('.java'), 'dsh-lsp-java')
   assert.equal(model.navServerHintFor('.md'), '')
   assert.equal(model.navServerHintFor(undefined), '')
+})
+
+test('binary previews are not navigable source files', () => {
+  assert.equal(model.navIsBinaryPath('/tmp/screenshot.png'), true)
+  assert.equal(model.navIsBinaryPath('C:\\tmp\\report.pdf'), true)
+  assert.equal(model.navIsBinaryPath('/tmp/archive.tar.gz'), true)
+  assert.equal(model.navIsBinaryPath('/tmp/AdminController.php'), false)
+  assert.equal(model.navIsBinaryPath('/tmp/index.html'), false)
+  assert.equal(model.navIsBinaryPath('/tmp/.gitignore'), false)
 })
 
 test('the picker labels split a path into name and directory', () => {

@@ -416,6 +416,11 @@ test('code navigation uses the Host bridge and never takes over the preview', ()
   assert.ok(client.includes('await navProbeStatus(true)'), 'a false seam must be revalidated before refusing')
   assert.ok(client.includes('navRouteMissingNotified'), 'the missing-Host notice must be one-shot')
   assert.ok(client.includes('function navAbsoluteFilePath'), 'relative preview paths must be made absolute')
+  assert.ok(client.includes('navIsBinaryPath(navAddressPathOf(address, FILE_PREFIX))'), 'binary previews must not enter navigation')
+  assert.ok(client.includes("if (navServerHintFor(extension) === '') return false"), 'unknown extensions must not open the install dialog')
+  assert.ok(client.includes("if (navServerHintFor(extension) === '') return"), 'unknown extensions must not reopen the install dialog')
+  assert.ok(client.includes('sessionId: options.hit === undefined ? undefined : options.hit.sessionId'), 'install dialogs must remember their session')
+
   assert.ok(client.includes('navAbsoluteFilePath(navAddressPathOf(hit.address, FILE_PREFIX)'), 'the query path must use the resolved absolute path')
 
   assert.ok(client.includes('let navGeneration = 0'), 'navigation needs a generation counter')

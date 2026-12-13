@@ -39,6 +39,7 @@
          * on its own) and shows the same dialog again.
          */
         async function navReopenInstall(extension, hit, options) {
+          if (navServerHintFor(extension) === '') return
           navInstallDismissed.delete(extension)
           const setup = await navRequestSetup(extension, false)
           if (setup.ok === true) {
@@ -77,6 +78,7 @@
         /** Whether a failure should open the install dialog instead of a toast. / */
         function navWantsInstallDialog(code, extension) {
           if (extension === '') return false
+          if (navServerHintFor(extension) === '') return false
           if (code !== 'LSP_UNAVAILABLE' && code !== 'lsp-unavailable') return false
           return navInstallDismissed.has(extension) !== true
         }
@@ -133,7 +135,8 @@
             return
           }
           const noServer = result.code === 'LSP_UNAVAILABLE' || result.code === 'lsp-unavailable'
-          if (noServer && extension !== '' && autoRetry !== true && navAutoAttempted.has(extension) !== true) {
+          const installable = navServerHintFor(extension) !== ''
+          if (noServer && extension !== '' && installable && autoRetry !== true && navAutoAttempted.has(extension) !== true) {
             navAutoAttempted.add(extension)
             navShowToast(navInstallText('autoSetup', { ext: extension }))
             const setup = await navRequestSetup(extension, false)
@@ -167,9 +170,11 @@
               })
               return
             }
-            if (setup.status !== 'unsupported') {
-              navShowToast(navInstallText('autoFailed'))
+            if (setup.status === 'unsupported') {
+              navShowToast(navFailureText(result.code, extension))
+              return
             }
+            navShowToast(navInstallText('autoFailed'))
             navShowInstallDialog(extension, { mode: 'copy', hit, options })
             return
           }
@@ -177,7 +182,8 @@
             navShowInstallDialog(extension, { mode: 'copy', hit, options })
             return
           }
-          if (extension !== '' && (result.code === 'LSP_UNAVAILABLE' || result.code === 'lsp-unavailable')) {
+          if (extension !== '' && navServerHintFor(extension) !== ''
+            && (result.code === 'LSP_UNAVAILABLE' || result.code === 'lsp-unavailable')) {
             /* The one-shot automatic attempt is used up or the dialog was
              * dismissed: keep the light toast, but offer a way back into the
              * dialog without reloading the page. */
