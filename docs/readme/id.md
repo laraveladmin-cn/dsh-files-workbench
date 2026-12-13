@@ -28,15 +28,15 @@ Plugin ini mengisi celah itu tanpa menggantikan apa pun:
 
 ## Tangkapan layar
 
-![Tangkapan layar: pohon direktori tersemat di kiri, pratinjau kode asli DSH di kanan, satu tab per file secara default](../images/preview-pinned.en.jpg)
+![Tangkapan layar: pohon direktori tersemat di kiri, pratinjau kode asli DSH di kanan, satu tab per file secara default](../images/preview-pinned.en.webp)
 
 | ② Menu pohon ruang kerja | ③ Klik kanan setelah memilih |
 | --- | --- |
-| ![Tangkapan layar: menu pohon ruang kerja berisi sematan, pratinjau tab baru/di tempat, tampilkan file tersembunyi, tujuh sakelar fitur, dan Tentang & dukungan](../images/preview-menu.en.jpg) | ![Tangkapan layar: setelah memilih kode, menu klik kanan tiga item — Salin pilihan / Tempel ke percakapan baru / Tempel ke percakapan terbaru](../images/preview-selection.en.jpg) |
+| ![Tangkapan layar: menu pohon ruang kerja berisi sematan, pratinjau tab baru/di tempat, tampilkan file tersembunyi, tujuh sakelar fitur, dan Tentang & dukungan](../images/preview-menu.en.webp) | ![Tangkapan layar: setelah memilih kode, menu klik kanan tiga item — Salin pilihan / Tempel ke percakapan baru / Tempel ke percakapan terbaru](../images/preview-selection.en.webp) |
 
 | ④ Referensi masuk ke kotak percakapan | ⑤ Pratinjau segmen untuk file melebihi batas |
 | --- | --- |
-| ![Tangkapan layar: referensi kode muncul sebagai kapsul di kotak percakapan — hanya draf, tidak pernah terkirim otomatis](../images/preview-chat.en.jpg) | ![Tangkapan layar: pratinjau segmen file melebihi batas, hanya 256 KiB per segmen, dengan segmen sebelumnya / berikutnya / lompat ke byte / salin segmen ini](../images/preview-segmented.en.jpg) |
+| ![Tangkapan layar: referensi kode muncul sebagai kapsul di kotak percakapan — hanya draf, tidak pernah terkirim otomatis](../images/preview-chat.en.webp) | ![Tangkapan layar: pratinjau segmen file melebihi batas, hanya 256 KiB per segmen, dengan segmen sebelumnya / berikutnya / lompat ke byte / salin segmen ini](../images/preview-segmented.en.webp) |
 
 **Cara membukanya**
 

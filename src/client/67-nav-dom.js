@@ -209,6 +209,31 @@
         }
 
         /**
+         * The Session a preview tab belongs to.
+         *
+         * The address is the authoritative source: it names the Session that
+         * owns the file, and it survives a restored layout whose inventory
+         * entry lost the field. The inventory entry is the fallback for older
+         * Host shapes, and the mounted seat is the last resort so a click still
+         * reaches the Host route (which can resolve the project root from the
+         * file path alone).
+         * @param address - the tab's `dsh-resource://` content id.
+         * @param tab - the inventory entry, when one was found.
+         * @returns a non-empty Session id, or undefined.
+         */
+        function navSessionOfPreview(address, tab) {
+          const fromAddress = navAddressSessionOf(address, FILE_PREFIX)
+          if (typeof fromAddress === 'string' && fromAddress !== '') return fromAddress
+          if (typeof tab?.sessionId === 'string' && tab.sessionId !== '') return tab.sessionId
+          try {
+            const mounted = ctx.sidebarRight.mounted?.getSnapshot?.()
+            return typeof mounted === 'string' && mounted !== '' ? mounted : undefined
+          } catch (_error) {
+            return undefined
+          }
+        }
+
+        /**
          * Resolve the navigation target under one viewport point.
          * @param event - a click-like `{ target, clientX, clientY }`.
          * @returns the full hit, or undefined outside a preview or on whitespace.
@@ -243,7 +268,7 @@
             ? undefined
             : (paneNode.getAttribute('data-dockkit-pane') ?? paneNode.getAttribute('data-dockkit-float') ?? undefined)
           return {
-            sessionId: tab.sessionId,
+            sessionId: navSessionOfPreview(address, tab),
             address,
             tabId,
             paneId,

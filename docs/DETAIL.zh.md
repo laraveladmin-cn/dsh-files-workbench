@@ -1,17 +1,17 @@
 <!--LANG_SWITCH-->
 **简体中文** · [繁體中文](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.zh-Hant.md) · [English](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.en.md) · [العربية](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.ar.md) · [Deutsch](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.de.md) · [Español](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.es.md) · [Français](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.fr.md) · [हिन्दी](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.hi.md) · [Bahasa Indonesia](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.id.md) · [Italiano](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.it.md) · [日本語](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.ja.md) · [한국어](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.ko.md) · [Nederlands](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.nl.md) · [Polski](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.pl.md) · [Português](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.pt.md) · [Русский](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.ru.md) · [ไทย](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.th.md) · [Türkçe](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.tr.md) · [Tiếng Việt](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.vi.md)
 
-![预览截图：左侧固定目录树，右侧 DSH 原生代码预览，默认每个文件一个标签](https://raw.githubusercontent.com/laraveladmin-cn/dsh-files-workbench/main/docs/images/preview-pinned.zh.jpg)
+![预览截图：左侧固定目录树，右侧 DSH 原生代码预览，默认每个文件一个标签](https://raw.githubusercontent.com/laraveladmin-cn/dsh-files-workbench/main/docs/images/preview-pinned.zh.webp)
 
 | ② 「工作区树」菜单 | ③ 选中内容后右键 |
 | --- | --- |
-| ![预览截图：菜单包含固定、新标签/原位预览、显示隐藏文件、八个功能开关与关于与支持](https://raw.githubusercontent.com/laraveladmin-cn/dsh-files-workbench/main/docs/images/preview-menu.zh.jpg) | ![预览截图：选中代码后右键，菜单三项「复制选中内容 / 粘贴到新会话 / 粘贴到最近会话」](https://raw.githubusercontent.com/laraveladmin-cn/dsh-files-workbench/main/docs/images/preview-selection.zh.jpg) |
+| ![预览截图：菜单包含固定、新标签/原位预览、显示隐藏文件、九个功能开关与关于与支持](https://raw.githubusercontent.com/laraveladmin-cn/dsh-files-workbench/main/docs/images/preview-menu.zh.webp) | ![预览截图：选中代码后右键，菜单三项「复制选中内容 / 粘贴到新会话 / 粘贴到最近会话」](https://raw.githubusercontent.com/laraveladmin-cn/dsh-files-workbench/main/docs/images/preview-selection.zh.webp) |
 
 | ④ 引用进入对话输入框 | ⑤ 超限文件分段预览 |
 | --- | --- |
-| ![预览截图：代码引用以胶囊出现在会话输入框，只填草稿不自动发送](https://raw.githubusercontent.com/laraveladmin-cn/dsh-files-workbench/main/docs/images/preview-chat.zh.jpg) | ![预览截图：分段预览每段只读 256 KiB，可上一段 / 下一段 / 跳转字节 / 复制本段](https://raw.githubusercontent.com/laraveladmin-cn/dsh-files-workbench/main/docs/images/preview-segmented.zh.jpg) |
+| ![预览截图：代码引用以胶囊出现在会话输入框，只填草稿不自动发送](https://raw.githubusercontent.com/laraveladmin-cn/dsh-files-workbench/main/docs/images/preview-chat.zh.webp) | ![预览截图：分段预览每段只读 256 KiB，可上一段 / 下一段 / 跳转字节 / 复制本段](https://raw.githubusercontent.com/laraveladmin-cn/dsh-files-workbench/main/docs/images/preview-segmented.zh.webp) |
 
-**工作区文件工作台**不是一个新的文件浏览器：它增强 DeepSeek Harness 自带的「工作区文件」页。插件只在该页标题栏右侧加**一个**「工作区树」图标——点开是「固定 / 新标签预览 / 原位预览 / 显示隐藏文件 / 八个功能开关 / 关于与支持」菜单（预览方式两项仅在固定后出现）；打开树时图钉自动点亮并把右侧栏分成两栏，点文件交给 DSH 原生预览渲染；默认像编辑器一样每个文件一个新标签，也可以一键切回单标签原位替换。路径、刷新、搜索、VS Code 下拉等原生按钮一个不少。
+**工作区文件工作台**不是一个新的文件浏览器：它增强 DeepSeek Harness 自带的「工作区文件」页。插件只在该页标题栏右侧加**一个**「工作区树」图标——点开是「固定 / 新标签预览 / 原位预览 / 显示隐藏文件 / 九个功能开关 / 关于与支持」菜单（预览方式两项仅在固定后出现）；打开树时图钉自动点亮并把右侧栏分成两栏，点文件交给 DSH 原生预览渲染；默认像编辑器一样每个文件一个新标签，也可以一键切回单标签原位替换。路径、刷新、搜索、VS Code 下拉等原生按钮一个不少。
 
 ## 功能
 
@@ -31,7 +31,7 @@
 - **网页预览建议装 `dsh-builtin-browser`**：HTML 预览由宿主用 sandbox 隔离子 iframe 渲染，插件读不到里面的选区；浏览网页并引用选区，推荐安装社区插件 **`dsh-builtin-browser`**（`dsh plugin --profile desktop add dsh-builtin-browser`，Web profile 把 `desktop` 换成 `web`），它提供侧栏浏览器并支持划选网页内容加入对话。本插件不依赖它；本地 `.html` 文件可切「打开方式 › 代码/纯文本」后用精确行号引用。
 - **代码跳转**：在原生预览里按住 **⌘**（Windows / Linux 用 **Ctrl**）点击函数名、类名或方法名，跳到它的定义——同文件滚动定位，跨文件按当前预览方式打开（**新标签预览**新开标签 / **原位预览**替换当前标签）并定位；**⇧ + 点击**始终另开标签保留当前文件；预览标题栏的 **← / →** 回到跳转前的位置；多个定义会弹出选择列表。插件不内置语言服务器，能否跳转取决于 profile 是否装了对应 LSP。
 - **软链接文件预览**：工作区里指向真实文件的软链接（如 `docker-compose.yml -> .docker/docker-compose-local.yml`、`server/.env -> ../.env`）在打开前自动解析目标路径，交给 DSH 原生预览渲染，不再出现"无法预览"；悬空链接会提示目标不存在。预览标题与复制路径显示目标真实路径。
-- **预览功能开关**：「工作区树」菜单里可分别关闭「复制路径按钮 / 定位图标 / 代码点击跳转 / 选中右键菜单 / 粘贴到对话 / 打开软链接目标 / 分段预览超限文件 / 预览搜索」八个开关（默认全开，全局保存）：关掉「选中右键菜单」后预览里右键恢复宿主默认菜单，关掉「粘贴到对话」后预览右键只剩「复制选中内容」、头部组只剩「复制路径」、文件/目录右键去掉两行粘贴项，关掉「分段预览超限文件」后超限空态不再出现分段按钮、普通打开回到宿主原生预览；关掉「预览搜索」后头部搜索图标与分段控制行按钮一并消失、快捷键失效、搜索条与高亮全部清理。DSH 后续原生提供同类能力、或其它插件已有同名功能时，关掉插件这一份即可避免重复按钮或双重响应。
+- **预览功能开关**：「工作区树」菜单里可分别关闭「复制路径按钮 / 定位图标 / 代码点击跳转 / 选中右键菜单 / 粘贴到对话 / 打开软链接目标 / 分段预览超限文件 / 预览搜索 / 预览自动刷新」九个开关（默认全开，全局保存）：关掉「选中右键菜单」后预览里右键恢复宿主默认菜单，关掉「粘贴到对话」后预览右键只剩「复制选中内容」、头部组只剩「复制路径」、文件/目录右键去掉两行粘贴项，关掉「分段预览超限文件」后超限空态不再出现分段按钮、普通打开回到宿主原生预览；关掉「预览搜索」后头部搜索图标与分段控制行按钮一并消失、快捷键失效、搜索条与高亮全部清理。DSH 后续原生提供同类能力、或其它插件已有同名功能时，关掉插件这一份即可避免重复按钮或双重响应。
 - **关于与支持**：菜单最后一项打开对话框，顶部说明当前插件，含 QQ 群、支付宝 / 微信收款码、插件版本与 GitHub / Gitee 仓库；底部 **插件详情 ›** 直达 DSH 插件管理页，可启用/停用或配置；二维码按原图比例在 DSH 内放大，不跳浏览器。
 - **19 种界面语言**：跟随 DSH 语言切换，含阿拉伯语 RTL；发布物是单个 `client.js`，安装无需构建、无额外运行时依赖。
 

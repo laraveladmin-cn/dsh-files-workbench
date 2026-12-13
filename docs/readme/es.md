@@ -28,15 +28,15 @@ Este plugin cubre ese hueco sin reemplazar nada:
 
 ## Capturas de pantalla
 
-![Captura: árbol de directorios fijado a la izquierda, vista previa de código nativa de DSH a la derecha, una pestaña por archivo de forma predeterminada](../images/preview-pinned.en.jpg)
+![Captura: árbol de directorios fijado a la izquierda, vista previa de código nativa de DSH a la derecha, una pestaña por archivo de forma predeterminada](../images/preview-pinned.en.webp)
 
 | ② Menú del árbol | ③ Clic derecho tras seleccionar |
 | --- | --- |
-| ![Captura: el menú del árbol con Fijar, vista previa en pestaña nueva/en el lugar, mostrar archivos ocultos, siete interruptores de funciones y Acerca de & apoyo](../images/preview-menu.en.jpg) | ![Captura: tras seleccionar código, el menú contextual con tres entradas: Copiar selección / Pegar en una conversación nueva / Pegar en la conversación reciente](../images/preview-selection.en.jpg) |
+| ![Captura: el menú del árbol con Fijar, vista previa en pestaña nueva/en el lugar, mostrar archivos ocultos, siete interruptores de funciones y Acerca de & apoyo](../images/preview-menu.en.webp) | ![Captura: tras seleccionar código, el menú contextual con tres entradas: Copiar selección / Pegar en una conversación nueva / Pegar en la conversación reciente](../images/preview-selection.en.webp) |
 
 | ④ La referencia llega al campo de la conversación | ⑤ Vista por segmentos para archivos sobredimensionados |
 | --- | --- |
-| ![Captura: la referencia al código aparece como una píldora en el campo de la conversación — solo borrador, nunca se envía sola](../images/preview-chat.en.jpg) | ![Captura: vista por segmentos de un archivo sobredimensionado, solo 256 KiB por segmento, con segmento anterior / siguiente / saltar al byte / copiar este segmento](../images/preview-segmented.en.jpg) |
+| ![Captura: la referencia al código aparece como una píldora en el campo de la conversación — solo borrador, nunca se envía sola](../images/preview-chat.en.webp) | ![Captura: vista por segmentos de un archivo sobredimensionado, solo 256 KiB por segmento, con segmento anterior / siguiente / saltar al byte / copiar este segmento](../images/preview-segmented.en.webp) |
 
 **Cómo abrirlo**
 

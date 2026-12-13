@@ -28,15 +28,15 @@
 
 ## 截圖
 
-![預覽截圖：左側固定目錄樹，右側 DSH 原生程式碼預覽，預設每個檔案一個分頁](../images/preview-pinned.en.jpg)
+![預覽截圖：左側固定目錄樹，右側 DSH 原生程式碼預覽，預設每個檔案一個分頁](../images/preview-pinned.en.webp)
 
 | ② 目錄樹選單 | ③ 選取內容後右鍵 |
 | --- | --- |
-| ![預覽截圖：選單包含固定、新分頁/原位預覽、顯示隱藏檔案、七個功能開關與關於與支援](../images/preview-menu.en.jpg) | ![預覽截圖：選取程式碼後右鍵，選單三項「複製選取內容 / 貼到新對話 / 貼到最近對話」](../images/preview-selection.en.jpg) |
+| ![預覽截圖：選單包含固定、新分頁/原位預覽、顯示隱藏檔案、七個功能開關與關於與支援](../images/preview-menu.en.webp) | ![預覽截圖：選取程式碼後右鍵，選單三項「複製選取內容 / 貼到新對話 / 貼到最近對話」](../images/preview-selection.en.webp) |
 
 | ④ 引用進入對話輸入框 | ⑤ 超限檔案分段預覽 |
 | --- | --- |
-| ![預覽截圖：程式碼引用以膠囊出現在對話輸入框，只填草稿不自動送出](../images/preview-chat.en.jpg) | ![預覽截圖：超限檔案分段預覽，每段只讀 256 KiB，可上一段 / 下一段 / 跳到位元組 / 複製本段](../images/preview-segmented.en.jpg) |
+| ![預覽截圖：程式碼引用以膠囊出現在對話輸入框，只填草稿不自動送出](../images/preview-chat.en.webp) | ![預覽截圖：超限檔案分段預覽，每段只讀 256 KiB，可上一段 / 下一段 / 跳到位元組 / 複製本段](../images/preview-segmented.en.webp) |
 
 **開啟方式**
 

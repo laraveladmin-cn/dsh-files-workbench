@@ -292,10 +292,16 @@
         }, 'files-workbench: host browser links')
 
         // Code navigation: the preview stays the host's, but a modifier click
-        // asks the Host half where the symbol under the pointer is defined. The
-        // probe answers false in a profile without the LSP seam, and then this
-        // plugin installs no listener at all.
+        // asks the Host half where the symbol under the pointer is defined.
+        // The listener attaches immediately: the status probe only supplies the
+        // guide path and the Host-revision notice, so a Host that is still
+        // booting (or briefly reconnecting) cannot silently disable clicks.
         ctx.effect(() => installNavigationFeature(), 'files-workbench: code navigation')
+
+        // Preview hot reload: the host already reloads a preview when its file
+        // version changes; this effect keeps the host's hidden auto-refresh
+        // control aligned with the plugin's ninth switch.
+        ctx.effect(() => installHotReloadFeature(), 'files-workbench: preview hot reload')
 
         ctx.effect(() => installActionStyles(), 'files-workbench: header action styles')
 

@@ -28,15 +28,15 @@ Este plugin cobre essa lacuna sem substituir nada:
 
 ## Capturas de tela
 
-![Captura de tela: árvore de diretórios fixada à esquerda, visualização de código nativa do DSH à direita, uma aba por arquivo por padrão](../images/preview-pinned.en.jpg)
+![Captura de tela: árvore de diretórios fixada à esquerda, visualização de código nativa do DSH à direita, uma aba por arquivo por padrão](../images/preview-pinned.en.webp)
 
 | ② Menu da árvore | ③ Clique com o botão direito após selecionar |
 | --- | --- |
-| ![Captura de tela: o menu da árvore com Fixar, prévia em nova aba/no lugar, mostrar arquivos ocultos, sete chaves de recursos e Sobre & apoio](../images/preview-menu.en.jpg) | ![Captura de tela: após selecionar o código, o menu de contexto com três itens — Copiar seleção / Colar em nova conversa / Colar na conversa recente](../images/preview-selection.en.jpg) |
+| ![Captura de tela: o menu da árvore com Fixar, prévia em nova aba/no lugar, mostrar arquivos ocultos, sete chaves de recursos e Sobre & apoio](../images/preview-menu.en.webp) | ![Captura de tela: após selecionar o código, o menu de contexto com três itens — Copiar seleção / Colar em nova conversa / Colar na conversa recente](../images/preview-selection.en.webp) |
 
 | ④ A referência entra no campo da conversa | ⑤ Visualização em segmentos para arquivos acima do limite |
 | --- | --- |
-| ![Captura de tela: a referência ao código aparece como uma cápsula no campo da conversa — apenas rascunho, nunca enviada automaticamente](../images/preview-chat.en.jpg) | ![Captura de tela: visualização em segmentos de um arquivo acima do limite, apenas 256 KiB por segmento, com segmento anterior / próximo / ir para o byte / copiar este segmento](../images/preview-segmented.en.jpg) |
+| ![Captura de tela: a referência ao código aparece como uma cápsula no campo da conversa — apenas rascunho, nunca enviada automaticamente](../images/preview-chat.en.webp) | ![Captura de tela: visualização em segmentos de um arquivo acima do limite, apenas 256 KiB por segmento, com segmento anterior / próximo / ir para o byte / copiar este segmento](../images/preview-segmented.en.webp) |
 
 **Como abrir**
 

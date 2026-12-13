@@ -28,15 +28,15 @@ Deze plug-in vult die leemte zonder iets te vervangen:
 
 ## Schermafbeeldingen
 
-![Schermafbeelding: vastgemaakte mappenboom links, het native codevoorbeeld van DSH rechts, standaard één tabblad per bestand](../images/preview-pinned.en.jpg)
+![Schermafbeelding: vastgemaakte mappenboom links, het native codevoorbeeld van DSH rechts, standaard één tabblad per bestand](../images/preview-pinned.en.webp)
 
 | ② Menu van de werkruimteboom | ③ Rechtsklik na selectie |
 | --- | --- |
-| ![Schermafbeelding: het menu van de werkruimteboom met vastmaken, voorbeeld in nieuw tabblad/inline, verborgen bestanden tonen, zeven functieschakelaars en Over en ondersteuning](../images/preview-menu.en.jpg) | ![Schermafbeelding: na het selecteren van code het rechtsklikmenu met drie regels — Selectie kopiëren / Plakken in nieuw gesprek / Plakken in recent gesprek](../images/preview-selection.en.jpg) |
+| ![Schermafbeelding: het menu van de werkruimteboom met vastmaken, voorbeeld in nieuw tabblad/inline, verborgen bestanden tonen, zeven functieschakelaars en Over en ondersteuning](../images/preview-menu.en.webp) | ![Schermafbeelding: na het selecteren van code het rechtsklikmenu met drie regels — Selectie kopiëren / Plakken in nieuw gesprek / Plakken in recent gesprek](../images/preview-selection.en.webp) |
 
 | ④ Verwijzing in het gespreksveld | ⑤ Gesegmenteerd voorbeeld voor te grote bestanden |
 | --- | --- |
-| ![Schermafbeelding: de codewijzing verschijnt als een pil in het gespreksveld — alleen concept, wordt nooit automatisch verzonden](../images/preview-chat.en.jpg) | ![Schermafbeelding: gesegmenteerd voorbeeld van een te groot bestand, slechts 256 KiB per segment, met vorig/volgend segment, naar byte gaan en dit segment kopiëren](../images/preview-segmented.en.jpg) |
+| ![Schermafbeelding: de codewijzing verschijnt als een pil in het gespreksveld — alleen concept, wordt nooit automatisch verzonden](../images/preview-chat.en.webp) | ![Schermafbeelding: gesegmenteerd voorbeeld van een te groot bestand, slechts 256 KiB per segment, met vorig/volgend segment, naar byte gaan en dit segment kopiëren](../images/preview-segmented.en.webp) |
 
 **Zo open je het**
 

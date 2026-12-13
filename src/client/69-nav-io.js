@@ -62,10 +62,14 @@
 
         let navToastTimer = 0
         let navActiveQuery = null
+        /* Every click owns a generation; an older query may not commit after a
+         * newer click (or a cancel) has started. */
+        let navGeneration = 0
         let navVueChecked = false
         let navStaleHostNotified = false
 
         function navCancelQuery() {
+          navGeneration += 1
           const active = navActiveQuery
           if (active === undefined || active === null) return
           active.cancelled = true
@@ -73,6 +77,24 @@
           try { active.controller.abort() } catch (_error) { /* already aborted */ }
           navClearToast()
           navShowToast(navMenuText('cancelled'))
+        }
+
+        /**
+         * Begin one navigation generation, invalidating and aborting any older
+         * request. The newest click owns the UI; a stale response is dropped by
+         * comparing its captured generation before commit or toast.
+         * @returns the new generation token.
+         */
+        function navBeginGeneration() {
+          navGeneration += 1
+          navClearToast()
+          const active = navActiveQuery
+          if (active !== null && active !== undefined) {
+            active.cancelled = true
+            navActiveQuery = null
+            try { active.controller.abort() } catch (_error) { /* already aborted */ }
+          }
+          return navGeneration
         }
 
         function navShowToast(text, sticky, cancelable, durationMs, closable, action) {
@@ -137,9 +159,10 @@
         async function navResolveFileAddress(address) {
           if (getSnapshot().features?.symlinks === false) return { address }
           if (typeof address !== 'string' || !address.startsWith(FILE_PREFIX + 'session/')) return { address }
-          const path = navAddressPathOf(address, FILE_PREFIX)
+          const rawPath = navAddressPathOf(address, FILE_PREFIX)
           const sessionId = navAddressSessionOf(address, FILE_PREFIX)
-          if (typeof path !== 'string' || path === '' || sessionId === undefined) return { address }
+          if (typeof rawPath !== 'string' || rawPath === '' || sessionId === undefined) return { address }
+          const path = navAbsoluteFilePath(rawPath, sessionId)
           const result = await navRequestResolve(path)
           if (result.ok !== true) {
             return { address, ...(result.code === 'broken-symlink' ? { code: 'broken-symlink', target: result.target } : {}) }
@@ -152,72 +175,6 @@
           const table = NAV_MENU_STRINGS[navActiveLocale()] ?? NAV_MENU_STRINGS.en
           const template = table.brokenSymlink ?? NAV_MENU_STRINGS.en.brokenSymlink ?? ''
           return navFillTemplate(template, { target: String(target === undefined || target === null ? '' : target) })
-        }
-
-        /** Map one failure to the message the user sees, naming the file type when the profile simply has no server for it. / */
-        function navFailureText(code, extension) {
-          const key = navMessageKeyFor(code)
-          if (key === 'nav.noProvider' && extension !== '') return t(key, { ext: extension })
-          return t(key)
-        }
-
-        /** Print one failure for diagnosis; the user never needs it, but the Console row names the exact code and file the Host refused. / */
-        function navDebugFailure(code, filePath) {
-          try {
-            console.debug('files-workbench: navigation failed', { code, filePath })
-          } catch (_error) { /* a closed console is not a failure */ }
-        }
-
-        /**
-         * Reopen the install/configure dialog for one extension on demand.
-         *
-         * The first click per extension does one automatic setup attempt and one
-         * dialog; after dismissal later clicks only show a light toast. That kept
-         * the page from nagging, but left no way back without reloading. The
-         * toast's action button calls this: it retries detection (never installs
-         * on its own) and shows the same dialog again.
-         */
-        async function navReopenInstall(extension, hit, options) {
-          navInstallDismissed.delete(extension)
-          const setup = await navRequestSetup(extension, false)
-          if (setup.ok === true) {
-            navCache.clear()
-            if (hit !== undefined) void navJump(hit, options, true)
-            else navShowToast(navInstallText('autoReady', { ext: extension }))
-            return
-          }
-          if (setup.status === 'needs-install') {
-            if (typeof setup.manualCommand === 'string') {
-              navShowInstallDialog(extension, {
-                mode: 'install',
-                manualCommand: setup.manualCommand,
-                manualRequires: setup.manualRequires,
-                hit,
-                options,
-              })
-              return
-            }
-            navShowInstallDialog(extension, { mode: 'install', package: setup.package, hit, options })
-            return
-          }
-          if (setup.status === 'needs-manual-install') {
-            navShowInstallDialog(extension, {
-              mode: 'install',
-              manualCommand: setup.command,
-              manualRequires: setup.requires,
-              hit,
-              options,
-            })
-            return
-          }
-          navShowInstallDialog(extension, { mode: 'copy', hit, options })
-        }
-
-        /** Whether a failure should open the install dialog instead of a toast. / */
-        function navWantsInstallDialog(code, extension) {
-          if (extension === '') return false
-          if (code !== 'LSP_UNAVAILABLE' && code !== 'lsp-unavailable') return false
-          return navInstallDismissed.has(extension) !== true
         }
 
         /** The page's active locale, falling back to English. / */
@@ -362,39 +319,6 @@
 
         const navCache = createNavCache()
 
-        /** Run one definition query through the Host bridge. / */
-        async function navRequestQuery(sessionId, filePath, position, options) {
-          const external = options === undefined ? undefined : options.signal
-          const timeoutMs = options !== undefined && typeof options.timeoutMs === 'number' ? options.timeoutMs : NAV_QUERY_TIMEOUT
-          const controller = new AbortController()
-          const timer = setTimeout(() => controller.abort(), timeoutMs)
-          const onAbort = () => { try { controller.abort() } catch (_error) { /* already aborted */ } }
-          if (external !== undefined) {
-            if (external.aborted === true) return { ok: false, code: 'cancelled' }
-            external.addEventListener('abort', onAbort, { once: true })
-          }
-          try {
-            const response = await fetch(NAV_ROUTE, {
-              method: 'POST',
-              headers: { 'content-type': 'application/json', accept: 'application/json' },
-              body: JSON.stringify({ sessionId, filePath, position }),
-              signal: controller.signal,
-            })
-            if (response.ok !== true) return { ok: false, code: 'http-' + response.status }
-            const payload = await response.json()
-            if (payload === null || typeof payload !== 'object' || payload.ok !== true) {
-              return { ok: false, code: payload !== null && typeof payload === 'object' && typeof payload.code === 'string' ? payload.code : 'lsp-failed' }
-            }
-            return { ok: true, locations: Array.isArray(payload.locations) ? payload.locations : [] }
-          } catch (error) {
-            if (external !== undefined && external.aborted === true) return { ok: false, code: 'cancelled' }
-            return { ok: false, code: error !== null && error !== undefined && error.name === 'AbortError' ? 'timeout' : 'network' }
-          } finally {
-            clearTimeout(timer)
-            if (external !== undefined) external.removeEventListener('abort', onAbort)
-          }
-        }
-
         /** Ask the Host half to detect, optionally install, register, and persist one extension's language server. / */
         async function navRequestSetup(extension, install, extra) {
           const controller = new AbortController()
@@ -422,12 +346,37 @@
           }
         }
 
+        /**
+         * Make a preview address absolute before it reaches the Host route.
+         * Host file tabs may carry workspace-relative paths (a chat file link,
+         * a restored tab); the LSP route deliberately requires absolute paths.
+         * The Session cwd is the workspace root in DSH, and the Host repeats
+         * the same resolution for older clients.
+         * @param path - path decoded from a file address.
+         * @param sessionId - owning Session id, when the address carries one.
+         * @returns the absolute path when resolvable, the input otherwise.
+         */
+        function navAbsoluteFilePath(path, sessionId) {
+          if (typeof path !== 'string' || path === '') return path
+          if (path.startsWith('/') || /^[A-Za-z]:[\\/]/.test(path) || path.startsWith('\\\\')) return path
+          try {
+            const session = ctx.sessions.list.getSnapshot().byId[sessionId]
+            const cwd = session === undefined || session === null ? undefined : session.cwd
+            if (typeof cwd === 'string' && cwd !== '') {
+              const base = cwd.replace(/[\\/]+$/, '')
+              const relative = path.replace(/^\.?[\\/]/, '')
+              return base + '/' + relative
+            }
+          } catch (_error) { /* a missing Session list is not fatal */ }
+          return path
+        }
+
         /** Resolve a click into definition rows, reusing a recent answer. / */
         async function navLookup(hit, options) {
-          const filePath = navAddressPathOf(hit.address, FILE_PREFIX)
+          const filePath = navAbsoluteFilePath(navAddressPathOf(hit.address, FILE_PREFIX), hit.sessionId)
           if (typeof filePath !== 'string' || filePath === '') return { ok: false, code: 'bad-address' }
           const position = navClampPosition(hit.line - 1, hit.character)
-          const key = filePath + '|' + position.line + '|' + position.character
+          const key = String(hit.sessionId ?? '') + '|' + filePath + '|' + position.line + '|' + position.character
           const cached = navCache.get(key)
           if (cached !== undefined) return cached
           const result = await navRequestQuery(hit.sessionId, filePath, position, options)
@@ -469,14 +418,31 @@
         /** Run one click: no definition, one definition, or a picker. / */
         async function navJump(hit, options, autoRetry) {
           if (navState.picker !== undefined) return
-          const filePath = navAddressPathOf(hit.address, FILE_PREFIX) ?? ''
+          const generation = navBeginGeneration()
+          const filePath = navAbsoluteFilePath(navAddressPathOf(hit.address, FILE_PREFIX) ?? '', hit.sessionId)
           const extension = navExtensionOf(filePath)
+          /* A profile whose Host reports no LSP seam cannot be repaired by the
+           * language-server installer: say so instead of opening a copy dialog
+           * that would not change the outcome. */
+          if (navSeamAvailable === false) {
+            /* The first status answer can arrive before the LSP plugin finishes
+             * activating; a permanent false would block a seam that mounts a
+             * moment later. Revalidate on demand before refusing the click. */
+            await navProbeStatus(true)
+            if (generation !== navGeneration) return
+            if (navSeamAvailable === false) {
+              navDebugFailure('lsp-unavailable', filePath, hit.sessionId)
+              navShowToast(t('nav.unavailable'))
+              return
+            }
+          }
           /* Vue: check the installed flavor first. Volar 3.x cannot answer
            * definitions through the generic channel; the setup route offers the
            * pinned compatible Volar 1.x (in-process TypeScript) instead. */
           if (extension === '.vue' && navVueChecked !== true) {
             navVueChecked = true
             const setup = await navRequestSetup(extension, false)
+            if (generation !== navGeneration) return
             if (setup.status === 'needs-install') {
               navShowInstallDialog(extension, { mode: 'install', package: setup.package, hit, options })
               return
@@ -487,7 +453,7 @@
           }
           const started = Date.now()
           const controller = new AbortController()
-          const active = { controller, cancelled: false, started }
+          const active = { controller, cancelled: false, started, generation }
           navActiveQuery = active
           const waitingText = () => {
             const seconds = Math.max(0, Math.round((Date.now() - started) / 1000))
@@ -506,77 +472,17 @@
           clearTimeout(slowTimer)
           clearInterval(interval)
           if (navActiveQuery === active) navActiveQuery = undefined
+          if (generation !== navGeneration) return
           if (active.cancelled === true || result.code === 'cancelled') return
           if (result.ok !== true) {
-            navClearToast()
-            navDebugFailure(result.code, filePath)
-            if (result.code === 'timeout') {
-              if (extension === '.vue') {
-                navShowToast(navMenuText('vueUnsupported'), false, false, 15000, true)
-                return
-              }
-              const seconds = Math.max(1, Math.round((Date.now() - started) / 1000))
-              navShowToast(navFillTemplate(navMenuText('timeout'), { seconds }), false, false, 8000)
-              return
-            }
-            const noServer = result.code === 'LSP_UNAVAILABLE' || result.code === 'lsp-unavailable'
-            if (noServer && extension !== '' && autoRetry !== true && navAutoAttempted.has(extension) !== true) {
-              navAutoAttempted.add(extension)
-              navShowToast(navInstallText('autoSetup', { ext: extension }))
-              const setup = await navRequestSetup(extension, false)
-              if (setup.ok === true) {
-                navCache.clear()
-                void navJump(hit, options, true)
-                return
-              }
-              if (setup.status === 'needs-install') {
-                if (typeof setup.manualCommand === 'string') {
-                  navShowInstallDialog(extension, {
-                    mode: 'install',
-                    manualCommand: setup.manualCommand,
-                    manualRequires: setup.manualRequires,
-                    hit,
-                    options,
-                  })
-                  return
-                }
-                navShowInstallDialog(extension, { mode: 'install', package: setup.package, hit, options })
-                return
-              }
-              if (setup.status === 'needs-manual-install') {
-                navShowInstallDialog(extension, {
-                  mode: 'install',
-                  manualCommand: setup.command,
-                  manualRequires: setup.requires,
-                  hit,
-                  options,
-                })
-                return
-              }
-              if (setup.status !== 'unsupported') {
-                navShowToast(navInstallText('autoFailed'))
-              }
-              navShowInstallDialog(extension, { mode: 'copy', hit, options })
-              return
-            }
-            if (navWantsInstallDialog(result.code, extension)) {
-              navShowInstallDialog(extension, { mode: 'copy', hit, options })
-              return
-            }
-            if (extension !== '' && (result.code === 'LSP_UNAVAILABLE' || result.code === 'lsp-unavailable')) {
-              /* The one-shot automatic attempt is used up or the dialog was
-               * dismissed: keep the light toast, but offer a way back into the
-               * dialog without reloading the page. */
-              navShowToast(navFailureText(result.code, extension), false, false, NAV_TOAST_MS, true, {
-                label: navInstallText('configure'),
-                onClick: () => { void navReopenInstall(extension, hit, options) },
-              })
-              return
-            }
-            navShowToast(navFailureText(result.code, extension))
+            await navHandleFailure(hit, options, result, extension, started, autoRetry, generation)
             return
           }
+
           navClearToast()
+          /* A working route clears the one-shot diagnosis so a later Host
+           * restart surfaces its own notice again. */
+          navRouteMissingNotified = false
           const locations = navDedupeLocations(result.locations)
           if (locations.length === 0) {
             navShowToast(t('nav.noDefinition'))
@@ -659,6 +565,10 @@
             event.preventDefault()
             event.stopPropagation()
             navHideUnderline()
+            /* A click is the best moment to recover a status probe that failed
+             * during boot: it refreshes the guide path / revision notice and
+             * never blocks the query below. */
+            void navProbeStatus()
             void navJump(hit, { newTab: event.shiftKey === true })
           }
 
@@ -735,35 +645,40 @@
         }
 
         function installNavigation() {
-          let cleanup
           let disposed = false
-          let probe
-          try {
-            probe = fetch(NAV_STATUS_ROUTE, { headers: { accept: 'application/json' } })
-          } catch (error) {
-            probe = Promise.reject(error)
+          let timer = 0
+          let attempt = 0
+          const delays = [1000, 3000, 10000, 30000]
+          const schedule = () => {
+            if (disposed || navStatusKnown) return
+            void navProbeStatus(true).then(ok => {
+              if (disposed || ok === true || navStatusKnown) return
+              /* Four probes cover a normal Host restart; after that a tab
+               * becoming visible or the next click recovers the status instead
+               * of a permanent 30s poll. */
+              if (attempt >= delays.length) return
+              const wait = delays[attempt]
+              attempt += 1
+              timer = setTimeout(schedule, wait)
+            })
           }
-          Promise.resolve(probe)
-            .then(response => (response.ok === true ? response.json() : undefined))
-            .then(payload => {
-              if (payload === null || typeof payload !== 'object') return false
-              if (typeof payload.guide === 'string' && payload.guide !== '') navGuidePath = payload.guide
-              if (payload.hostRevision !== NAV_HOST_REVISION && navStaleHostNotified !== true) {
-                navStaleHostNotified = true
-                navShowToast(navMenuText('hostStale'), false, false, 15000, true)
-              }
-              return payload.available === true
-            })
-            .catch(() => false)
-            .then(available => {
-              if (disposed || available !== true) return
-              cleanup = navAttach()
-            })
+          const onVisible = () => {
+            if (document.visibilityState !== 'visible') return
+            attempt = 0
+            schedule()
+          }
+          document.addEventListener('visibilitychange', onVisible)
+          schedule()
+          /* Attach first: a status probe that fails during boot must not cost
+           * this page its navigation for the rest of the session. */
+          const detach = navAttach()
           return () => {
             disposed = true
-            if (cleanup !== undefined) {
-              cleanup()
-              cleanup = undefined
+            document.removeEventListener('visibilitychange', onVisible)
+            if (timer !== 0) {
+              clearTimeout(timer)
+              timer = 0
             }
+            detach()
           }
         }

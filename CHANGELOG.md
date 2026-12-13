@@ -1,5 +1,36 @@
 # 变更记录 · Changelog
 
+## 0.18.0 — 2026-12-13
+
+### 修复：预览代码点击跳转「没有反应」与 Host 路由 400；新增「预览自动刷新」第九个开关
+
+- **复现的根因（隔离宿主 DSH 0.2.2-rc.5 + CDP）**：
+  1. **状态探测把整个跳转功能门控住了**：`installNavigation()` 只在 `GET /files-workbench/lsp/status` 成功且 `available: true` 后才 `navAttach()`；宿主启动瞬间（用户 Console 里的 `/plugins/events` ERR_FAILED、`connection lost`）探测失败一次，整页就再也不装 ⌘/Ctrl+点击监听，也没有任何提示——用 `Network.setBlockedURLs` 拦掉 status 可稳定复现「点击无请求、无提示」。
+  2. **会话 id 没有兜底**：请求体里的 `sessionId` 只取 `tab.sessionId`；`undefined` 会被 `JSON.stringify` 整个丢掉，Host 因此返回 `400 {"code":"invalid-arguments"}`（已用 curl 复现）。地址本身（`dsh-resource://file/session/<id>/…`）才是权威来源。
+  3. **400 不可诊断**：Host 只回 code 不写日志，`webserver` 还会把未捕获异常统一变成无 body 的裸 400；客户端折叠成 `http-400` + 2.6 秒轻提示，用户看不出原因。
+  4. **瞬时失败不重试**：连接短暂丢失时的一次 `fetch` 失败没有第二次机会，也没有持久的可重试提示。
+- **客户端修复**：`installNavigation()` 先 `navAttach()` 再后台探测（失败按 1s/3s/10s/30s 退避，`visibilitychange` 与点击补探）；新增 `navSessionOfPreview()`（地址 → `tab.sessionId` → `sidebarRight.mounted` 三级兜底），请求体不再携带空 `sessionId`；失败解析 Host 的 `code`/`message`，`network`/`5xx` 自动重试一次，其余服务端失败给可关闭 +「重试」提示；`console.warn('files-workbench: navigation failed', {code, filePath, sessionId})` 便于下次定位；`hostStale` 专门覆盖 Host 半未加载/版本过旧（404/405）。
+- **Host 修复**：`/files-workbench/lsp` 的 `sessionId` 改为可选（只校验绝对路径），缺会话时用文件自身的项目标记根；`invalid-json`/`invalid-arguments`/`body-too-large` 都带 `message` 并写一行 Host 日志；路由外层兜底未捕获异常为 `200 {ok:false,code:'internal'}`，不再产生裸 400；`HOST_NAV_REVISION` 4 → 5（客户端同步，旧 Host 半提示完全重启）。
+- **热更新现状（实测）**：DSH 文本/代码预览本来就在文件版本变化时自动重读（`file` 资源经 `workspaceFiles.changes()` 推送新 version，预览受控于宿主默认开启的自动刷新），此前没有任何用户入口——宿主把 `[data-textpreview-tool="auto-refresh"]` 按钮放在 `<span hidden>` 里。
+- **第九个开关「预览自动刷新」**：`features.hotReload` 默认开，行 `data-files-workbench-toggle-hot-reload`（19 语言 `NAV_MENU_STRINGS.hotReload`）。新分节 `74-hot-reload.js` 只在宿主既有控件上按 `aria-pressed` 双向对齐：开启时把所有预览 tab 的自动刷新点开（宿主重置也补上），关闭时主动点关，改文件后预览保留旧内容并出现宿主「文件已更新，当前显示为旧内容 / 重新载入」；新 tab、宿主重绘、开关切换都会重新对齐（MutationObserver + `openTabs` 订阅，120ms 合并、500ms 点击防回环）。不新增 Host 路由、不读取文件、不写宿主 DOM。
+- **v0.5 相对路径 400 修复**：桌面文件页的 `contentId` 可能是工作区相对路径，客户端原样发查询导致 Host `400 invalid-arguments`、点击无跳转。客户端新增 `navAbsoluteFilePath()`（按 Session `cwd` 补全，覆盖查询与软链解析）；Host 对相对路径按 `sessionWorkspaceRoot` 补全并用 `insideRoot` 拒绝越界，无 cwd 才 400；补 host 单测与客户端契约断言（187/187）。
+- **v0.4 结构规划 Phase 0/1 实施**（DOC-13 §13.10）：① 拆出 `src/client/69-nav-failure.js`（失败呈现/安装恢复/一次性提示），`69-nav-io.js` 795 → 658 行；② 新增 `navGeneration` 单飞 token + `navBeginGeneration()`，旧请求 abort，seam/Vue/查询/失败前比对，杜绝后到响应覆盖；③ `navCache` key 增加 `sessionId`；④ 隔离宿主 CDP 回归点击 200、404 提示仅一次、热更新开/关仍生效；⑤ 39 节组装、185/185 测试与 `npm run check` 全绿。
+- **v0.3 二次审计与代码结构规划**（DOC-13 §12–§13）：① `available:false` 改为点击时 `await navProbeStatus(true)` 强制重探，避免页面早于 LSP 插件激活时永久拦截；② AC 表增加 S/U/I/E 验证等级，明确 AC-119…AC-121 等尚未 CDP；③ 记录 V-49（并发跳转/过期响应）、V-50（导航缓存 key 缺 session）与 `69-nav-io.js` 795/800 行的结构瓶颈，文档新增模块拆分、依赖顺序、状态/生命周期、数据流、测试矩阵与 Phase 0–6 实施门禁，供下一阶段实施参考。
+- **v0.2 需求评审修正**（DOC-13 §11 F-01…F-15）：① 探测成功但 `available:false` 时点击只提示「语言服务不可用」，**不再**进入语言服务器安装流程（装 server 修不了未挂载的 seam）；② 缺 Host 路由（404/405/`method-not-allowed`）提示改为每页面会话一次，成功查询后重置；③ 宿主无自动刷新控件时，在 2.5s 宽限后给一次 `hotReloadUnavailable` 可关闭提示（19 语言）+ console，避免开关「可切但不生效」；④ 文档补全失败码映射、自动/手动重试区别、120ms 合并 + 500ms 防回环的真实时序，新增 AC-119…AC-121、V-45…V-48、Q-49…Q-52；⑤ 明确热更新以宿主工具栏为准（Markdown/PDF/Office 未逐类型实测）、工作区外 watch 边界、AC-116 滚动位置属于宿主行为。
+- **测试**：新增/更新 `test/host-route.test.mjs`（无会话回退、空会话字符串、拒绝原因 + 日志、内部异常兜底、`HOST_NAV_REVISION === 5`）、`test/client.test.mjs`（常驻监听、会话兜底、重试集合、错误提示、`aria-pressed` 双向对齐、九行开关）、`test/nav-strings.test.mjs`（`retry`/`hotReload` 19 语言）；`npm run build` + `npm test` 185/185 + `npm run check` 全链通过。
+- **隔离宿主 CDP 实测**：status 被拦截时点击仍发出 `POST /files-workbench/lsp` 并 200；九行开关默认勾选；自动刷新开 → 改文件 4s 内预览更新；关 → 控件 `aria-pressed=false`、改文件不更新且出现「文件已更新」横幅；再开 → 立即读到最新内容。
+
+## 0.17.1 — 2026-12-13
+
+### 优化：市场预览图改 WebP，单图从「十几秒」压到「约一秒」
+
+- **背景**：插件市场的卡片缩略图与灯箱走 GitHub 托管。国内 `raw.githubusercontent.com` 直连会被重置，市场先把缩略图交给 `images.weserv.nl`（国内同样被重置），失败后回退 `gh-proxy.com` 下载**原图**。实测 768 KB 的 PNG 经代理要 **10–14 秒**（TTFB 2.6–6.0 s），而 9 KB 的图标只要 0.55–0.8 s——瓶颈是字节数，不是代理本身。
+- **改法**：中英各 5 张功能预览图由 1500px JPEG（143–199 KB）改 1500px WebP q78（58–106 KB）；`README.md`、18 份 `docs/readme/*.md`、19 份 `docs/DETAIL.*.md` 的引用同步换成 `.webp`，旧 JPEG 删除。市场仍全部走 GitHub 托管（市场只接受 GitHub 域名），不新增图床。
+- **新增 `screenshots.json`**：精选 6 张（封面为「固定树 + DSH 原生预览」英文版，另含 4 张英文功能图与 1 张中文封面），市场卡片按固定顺序取图，不再依赖 README 抽图；声明集合计 **456 KiB**。
+- **配套**：`test/screenshots.test.mjs` 固化「1–8 张 / 仅 GitHub 域名 / 真实 WebP 魔数 / 合计 ≤640 KiB / 封面与 README 引用一致」，防止以后又把 700 KB 级原图塞回去。
+- **国内取图更快**：市场设置里的「下载区域」选**中国内地**时，原图与缩略图都先走 `gh-proxy.com`（实测可用），配合小体积单图约 1 秒；「全球」区域直连 GitHub，海外用户本来就是同区 CDN。
+- **验证**：`npm test`、`npm run check` 全链通过；`market/index.json` 已重新生成。
+
 ## 0.17.0 — 2026-12-11
 
 ### 新增：预览内容搜索（快捷键 + 头部图标 + 第八个开关）

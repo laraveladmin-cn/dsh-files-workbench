@@ -7,9 +7,11 @@
     const PREVIEW_MODES = ['tabs', 'replace']
 
     /* Feature switches live above the per-session state: disabling one here is
-     * how a reader avoids a clash with a host-native or third-party feature. */
-    const FEATURE_NAMES = ['copyPath', 'locate', 'navigation', 'selectionMenu', 'addToChat', 'symlinks', 'segmentedPreview', 'previewSearch']
-    const DEFAULT_FEATURES = { copyPath: true, locate: true, navigation: true, selectionMenu: true, addToChat: true, symlinks: true, segmentedPreview: true, previewSearch: true }
+     * how a reader avoids a clash with a host-native or third-party feature.
+     * `hotReload` drives the ninth switch: it aligns the host's own hidden
+     * auto-refresh control with the reader's choice in both directions. */
+    const FEATURE_NAMES = ['copyPath', 'locate', 'navigation', 'selectionMenu', 'addToChat', 'symlinks', 'segmentedPreview', 'previewSearch', 'hotReload']
+    const DEFAULT_FEATURES = { copyPath: true, locate: true, navigation: true, selectionMenu: true, addToChat: true, symlinks: true, segmentedPreview: true, previewSearch: true, hotReload: true }
 
     function loadState() {
       const empty = { pins: {}, previews: {}, modes: {}, ratios: {}, features: { ...DEFAULT_FEATURES } }

@@ -26,8 +26,10 @@ export const MAX_LOCATIONS = 10
 export const QUERY_TIMEOUT_MS = 60000
 
 /** Bumped whenever the Host navigation behavior changes; the client warns when
- * a still-running Host half predates it (the plugin only loads at launch). */
-export const HOST_NAV_REVISION = 4
+ * a still-running Host half predates it (the plugin only loads at launch).
+ * 5: a missing `sessionId` is accepted (the file's project root answers), and
+ * every refusal carries a code + message instead of a bare 400. */
+export const HOST_NAV_REVISION = 5
 
 /**
  * TypeScript-family extensions. The profile's stdio provider answers the very
@@ -106,19 +108,19 @@ export function readJsonBody(req, limit = MAX_BODY_BYTES) {
       const buffer = Buffer.isBuffer(chunk) ? chunk : Buffer.from(String(chunk))
       size += buffer.length
       if (size > limit) {
-        settle({ tooLarge: true })
+        settle({ tooLarge: true, size })
         return
       }
       chunks.push(buffer)
     })
     req.on('end', () => {
       try {
-        settle({ value: JSON.parse(Buffer.concat(chunks).toString('utf8')) })
+        settle({ value: JSON.parse(Buffer.concat(chunks).toString('utf8')), size })
       } catch (_error) {
-        settle({ invalid: true })
+        settle({ invalid: true, size })
       }
     })
-    req.on('error', () => settle({ invalid: true }))
+    req.on('error', () => settle({ invalid: true, size }))
   })
 }
 
@@ -338,8 +340,73 @@ function syntheticLocation(targetPath, workspaceRoot) {
 }
 
 /**
+ * Write one refusal to the Host log without ever failing the request because
+ * the logger is missing or throws. Request bodies are never logged.
+ * @param ctx - owning plugin context.
+ * @param code - stable failure code.
+ * @param detail - non-sensitive breadcrumb fields (method, size, one path).
+ * @returns nothing.
+ */
+function logRejection(ctx, code, detail) {
+  try {
+    ctx.logger?.warn?.('[files-workbench] navigation rejected', { code, ...detail })
+  } catch (_error) {
+    /* logging is diagnostic only; the answer still owns the response */
+  }
+}
+
+/**
+ * Answer one refusal with the stable code the browser routes on, and leave a
+ * Host-side breadcrumb naming the reason.
+ * @param ctx - owning plugin context.
+ * @param res - ServerResponse-like target.
+ * @param status - HTTP status.
+ * @param code - stable failure code.
+ * @param message - human-readable one-liner.
+ * @param detail - non-sensitive breadcrumb fields.
+ * @returns nothing; the response is closed.
+ */
+function refuse(ctx, res, status, code, message, detail) {
+  logRejection(ctx, code, detail)
+  reply(res, status, { ok: false, code, message })
+}
+
+/**
+ * Convert an unexpected handler rejection into a readable answer. The Host's
+ * webserver turns any uncaught route rejection into a bare 400, which the
+ * browser cannot diagnose; answering `{ ok:false, code:'internal' }` keeps the
+ * failure inspectable. If the response already started, the socket is closed
+ * instead of writing a second status line.
+ * @param ctx - owning plugin context.
+ * @param res - ServerResponse-like target.
+ * @param error - the rejection.
+ * @returns nothing.
+ */
+function internalFailure(ctx, res, error) {
+  try {
+    ctx.logger?.warn?.('[files-workbench] navigation crashed', error)
+  } catch (_error) {
+    /* logging never masks the answer below */
+  }
+  try {
+    if (res.headersSent !== true) {
+      reply(res, 200, { ok: false, code: 'internal', message: 'navigation failed unexpectedly' })
+      return
+    }
+    if (typeof res.destroy === 'function') res.destroy()
+  } catch (_error) {
+    /* the socket is already gone: nothing left to answer */
+  }
+}
+
+/**
  * Build the query route handler: validate the scope, run one `goToDefinition`,
  * and answer normalized rows.
+ *
+ * `sessionId` is optional on purpose. A preview can outlive its Session (a
+ * restored layout, a floating pane, a Host restart), and the file path alone
+ * is enough to pick a project root; refusing the request would turn a usable
+ * query into the bare 400 the browser cannot explain.
  * @param ctx - owning plugin context.
  * @returns one HTTP handler.
  */
@@ -347,33 +414,48 @@ export function createLspQueryRoute(ctx) {
   /* One warm-up retry per workspace root per Host process. */
   const warmedRoots = new Set()
 
-  return async (req, res) => {
+  const handle = async (req, res) => {
     if (req.method !== 'POST') {
-      reply(res, 405, { ok: false, code: 'method-not-allowed' })
+      refuse(ctx, res, 405, 'method-not-allowed', 'use POST', { method: req.method })
       return
     }
     const body = await readJsonBody(req)
     if (body.tooLarge === true) {
-      reply(res, 413, { ok: false, code: 'body-too-large' })
+      refuse(ctx, res, 413, 'body-too-large', 'request body exceeds the query limit', { bytes: body.size })
       return
     }
     if (body.invalid === true) {
-      reply(res, 400, { ok: false, code: 'invalid-json' })
+      refuse(ctx, res, 400, 'invalid-json', 'request body is not valid JSON', { bytes: body.size })
       return
     }
     const payload = body.value !== null && typeof body.value === 'object' ? body.value : {}
     const sessionId = typeof payload.sessionId === 'string' ? payload.sessionId : ''
-    const filePath = typeof payload.filePath === 'string' ? payload.filePath : ''
-    if (sessionId === '' || filePath === '' || !isAbsolute(filePath)) {
-      reply(res, 400, { ok: false, code: 'invalid-arguments' })
+    const requestedPath = typeof payload.filePath === 'string' ? payload.filePath : ''
+    if (requestedPath === '') {
+      refuse(ctx, res, 400, 'invalid-arguments', 'filePath is required', { bytes: body.size })
       return
     }
-    /* A preview may show a file outside the Session workspace; that is not an
-     * error here. Use the Session root when it contains the file, otherwise the
-     * file's own project root. */
+    /* The host's own file tabs can carry workspace-relative addresses (a chat
+     * file link, a restored tab). Resolve those against the Session workspace
+     * before the absolute-path checks; reject traversal instead of guessing. */
+    let filePath = requestedPath
+    if (!isAbsolute(filePath)) {
+      const sessionRoot = sessionWorkspaceRoot(ctx, sessionId)
+      if (sessionRoot === undefined) {
+        refuse(ctx, res, 400, 'invalid-arguments', 'filePath must be absolute when no session workspace is known', { bytes: body.size })
+        return
+      }
+      filePath = resolve(sessionRoot, requestedPath)
+      if (!insideRoot(sessionRoot, filePath)) {
+        refuse(ctx, res, 400, 'invalid-arguments', 'relative filePath escapes the session workspace', { bytes: body.size })
+        return
+      }
+    }
+    /* A preview may show a file outside the Session workspace, and the Session
+     * itself may be gone: fall back to the file's own project root. */
     const workspaceRoot = resolveWorkspaceRoot(ctx, sessionId, filePath)
     if (workspaceRoot === undefined) {
-      reply(res, 400, { ok: false, code: 'invalid-arguments' })
+      refuse(ctx, res, 400, 'invalid-arguments', 'no workspace root contains the file', { bytes: body.size })
       return
     }
     const position = clampPosition(payload.position)
@@ -500,7 +582,12 @@ export function createLspQueryRoute(ctx) {
       if (warmup) warmedRoots.add(workspaceRoot)
     } catch (error) {
       /* The seam reports stable codes (LSP_UNAVAILABLE, LSP_FILE_OUTSIDE_WORKSPACE,
-       * LSP_SERVER_EXITED…); hand them to the browser verbatim. */
+       * LSP_SERVER_EXITED…); hand them to the browser verbatim, and leave one
+       * Host-side line naming the code that produced the failed jump. */
+      logRejection(ctx, typeof error?.code === 'string' ? error.code : 'lsp-failed', {
+        filePath,
+        hasSession: sessionId !== '',
+      })
       reply(res, 200, {
         ok: false,
         code: typeof error?.code === 'string' ? error.code : 'lsp-failed',
@@ -512,4 +599,6 @@ export function createLspQueryRoute(ctx) {
     }
     reply(res, 200, { ok: true, locations: toLocationRows(result) })
   }
+
+  return (req, res) => handle(req, res).catch(error => internalFailure(ctx, res, error))
 }

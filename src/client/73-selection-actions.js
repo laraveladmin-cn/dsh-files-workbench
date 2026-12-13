@@ -234,7 +234,7 @@
           if (typeof address !== 'string' || !address.startsWith(FILE_PREFIX + 'session/')) return undefined
           const path = navAddressPathOf(address, FILE_PREFIX)
           if (typeof path !== 'string' || path === '') return undefined
-          return { tab, sessionId: tab.sessionId, path }
+          return { tab, sessionId: navSessionOfPreview(address, tab), path }
         }
 
         /** The tab wrapper (title or body) that carries one id and, optionally, a marker. */

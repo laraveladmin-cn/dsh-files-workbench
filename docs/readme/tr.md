@@ -28,15 +28,15 @@ Bu eklenti, hiçbir şeyin yerini almadan bu boşluğu doldurur:
 
 ## Ekran görüntüleri
 
-![Ekran görüntüsü: solda sabitlenmiş dizin ağacı, sağda DSH'nin yerleşik kod önizlemesi, varsayılan olarak dosya başına bir sekme](../images/preview-pinned.en.jpg)
+![Ekran görüntüsü: solda sabitlenmiş dizin ağacı, sağda DSH'nin yerleşik kod önizlemesi, varsayılan olarak dosya başına bir sekme](../images/preview-pinned.en.webp)
 
 | ② Çalışma alanı ağacı menüsü | ③ Seçimden sonra sağ tıklama |
 | --- | --- |
-| ![Ekran görüntüsü: çalışma alanı ağacı menüsünde sabitle, yeni sekmede/yerinde önizleme, gizli dosyaları göster, yedi özellik anahtarı ve Hakkında ve destek](../images/preview-menu.en.jpg) | ![Ekran görüntüsü: kod seçildikten sonra sağ tık menüsünde üç satır — Seçimi kopyala / Yeni konuşmaya yapıştır / Son konuşmaya yapıştır](../images/preview-selection.en.jpg) |
+| ![Ekran görüntüsü: çalışma alanı ağacı menüsünde sabitle, yeni sekmede/yerinde önizleme, gizli dosyaları göster, yedi özellik anahtarı ve Hakkında ve destek](../images/preview-menu.en.webp) | ![Ekran görüntüsü: kod seçildikten sonra sağ tık menüsünde üç satır — Seçimi kopyala / Yeni konuşmaya yapıştır / Son konuşmaya yapıştır](../images/preview-selection.en.webp) |
 
 | ④ Başvuru sohbet giriş alanına ulaşır | ⑤ Sınırı aşan dosyalar için bölümlü önizleme |
 | --- | --- |
-| ![Ekran görüntüsü: kod başvurusu sohbet giriş alanında bir kapsül olarak görünür — yalnızca taslak, otomatik gönderilmez](../images/preview-chat.en.jpg) | ![Ekran görüntüsü: sınırı aşan dosyanın bölümlü önizlemesi, bölüm başına yalnızca 256 KiB, önceki/sonraki bölüm, bayta git ve bu bölümü kopyala](../images/preview-segmented.en.jpg) |
+| ![Ekran görüntüsü: kod başvurusu sohbet giriş alanında bir kapsül olarak görünür — yalnızca taslak, otomatik gönderilmez](../images/preview-chat.en.webp) | ![Ekran görüntüsü: sınırı aşan dosyanın bölümlü önizlemesi, bölüm başına yalnızca 256 KiB, önceki/sonraki bölüm, bayta git ve bu bölümü kopyala](../images/preview-segmented.en.webp) |
 
 **Nasıl açılır**
 

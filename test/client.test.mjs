@@ -330,8 +330,8 @@ test('code navigation uses the Host bridge and never takes over the preview', ()
   assert.ok(client.includes('data-files-workbench-toggle-copy-path'))
   assert.ok(client.includes('data-files-workbench-toggle-locate'))
   assert.ok(client.includes('data-files-workbench-toggle-navigation'))
-  assert.ok(client.includes("const FEATURE_NAMES = ['copyPath', 'locate', 'navigation', 'selectionMenu', 'addToChat', 'symlinks', 'segmentedPreview', 'previewSearch']"))
-  assert.match(client, /DEFAULT_FEATURES = \{ copyPath: true, locate: true, navigation: true, selectionMenu: true, addToChat: true, symlinks: true, segmentedPreview: true, previewSearch: true \}/)
+  assert.ok(client.includes("const FEATURE_NAMES = ['copyPath', 'locate', 'navigation', 'selectionMenu', 'addToChat', 'symlinks', 'segmentedPreview', 'previewSearch', 'hotReload']"))
+  assert.match(client, /DEFAULT_FEATURES = \{ copyPath: true, locate: true, navigation: true, selectionMenu: true, addToChat: true, symlinks: true, segmentedPreview: true, previewSearch: true, hotReload: true \}/)
   assert.ok(client.includes('data-files-workbench-toggle-segmented'), 'segmented-preview toggle is missing')
   assert.ok(client.includes('function installNavigationFeature()'))
   assert.match(client, /state\.features\.copyPath === false/)
@@ -390,6 +390,42 @@ test('code navigation uses the Host bridge and never takes over the preview', ()
   assert.ok(client.includes('runManual'))
   assert.ok(client.includes('NAV_HOST_REVISION'))
   assert.ok(client.includes('hostRevision'))
+  // The Host revision moved with the tolerant query route: the constant must
+  // match `host/lsp-route.js`, and both sides must agree on 5.
+  assert.ok(client.includes('const NAV_HOST_REVISION = 5'), 'client Host revision must match the Host half')
+  // Navigation is not gated on the status probe any more: the listener attaches
+  // first and the probe only supplies the guide path / revision notice.
+  assert.ok(client.includes('const detach = navAttach()'), 'navigation must attach without waiting for the status probe')
+  assert.ok(!client.includes('available !== true) return'), 'the status probe must not gate navigation')
+  assert.ok(client.includes('function navProbeStatus('), 'background status probe is missing')
+  assert.ok(client.includes('const NAV_RETRYABLE_CODES'), 'transient retry set is missing')
+  assert.ok(client.includes('function navRequestQueryOnce('), 'query attempt helper is missing')
+  // The Session falls back from the address to the inventory entry and the
+  // mounted seat, so a restored tab cannot produce a session-less request.
+  assert.ok(client.includes('function navSessionOfPreview('), 'session fallback helper is missing')
+  assert.match(client, /navAddressSessionOf\(address, FILE_PREFIX\)/)
+  assert.ok(client.includes('sessionId: navSessionOfPreview(address, tab)'), 'hit must use the session fallback')
+  assert.ok(client.includes('function navQueryBody('), 'session-less request body helper is missing')
+  assert.match(client, /if \(typeof sessionId === 'string' && sessionId !== ''\) body\.sessionId = sessionId/)
+  // A failed route is explained instead of folded into a disappearing toast.
+  assert.ok(client.includes("navMenuText('hostStale')"), 'missing-Host route must point at a restart')
+  assert.ok(client.includes("navMenuText('retry')"), 'failed navigation must offer a retry action')
+  assert.ok(client.includes("console.warn('files-workbench: navigation failed'"), 'failures must be visible in the Console')
+  assert.ok(client.includes("navShowToast(t('nav.unavailable'))"), 'a missing LSP seam must not open the installer')
+  assert.ok(client.includes('navSeamAvailable === false'), 'the seam verdict must gate the query')
+  assert.ok(client.includes('await navProbeStatus(true)'), 'a false seam must be revalidated before refusing')
+  assert.ok(client.includes('navRouteMissingNotified'), 'the missing-Host notice must be one-shot')
+  assert.ok(client.includes('function navAbsoluteFilePath'), 'relative preview paths must be made absolute')
+  assert.ok(client.includes('navAbsoluteFilePath(navAddressPathOf(hit.address, FILE_PREFIX)'), 'the query path must use the resolved absolute path')
+
+  assert.ok(client.includes('let navGeneration = 0'), 'navigation needs a generation counter')
+  assert.ok(client.includes('function navBeginGeneration()'), 'a new click must start a generation')
+  assert.ok(client.includes('generation !== navGeneration'), 'stale navigation results must be discarded')
+  assert.ok(client.includes('navHandleFailure(hit, options, result, extension, started, autoRetry, generation)'), 'the failure handler must receive the generation')
+  assert.match(client, /String\(hit\.sessionId \?\? ''\) \+ '\\|' \+ filePath/, 'the navigation cache key must include the session')
+  assert.ok(client.includes("label: navMenuText('retry')"), 'the failed navigation must offer a retry')
+
+  assert.match(client, /navRouteMissingNotified = false/, 'a successful route must clear the one-shot notice')
   assert.ok(client.includes('navVueChecked'))
   assert.match(client, /navRequestSetup\(extension, false\)/)
   assert.ok(client.includes("navShowToast(navMenuText('vueUnsupported'), false, false, 15000, true)"))
@@ -473,6 +509,31 @@ test('workspace files and directories offer the conversation rows', () => {
   assert.ok(client.includes("id: 'recent-chat'"))
   // A directory quote says so instead of passing itself off as a file.
   assert.ok(client.includes("directory ? name + '/' : name"))
+})
+
+test('preview hot reload aligns the host control with the ninth switch', () => {
+  // The host's own auto-refresh control is the only lever; the plugin presses it
+  // in both directions and never draws a control of its own.
+  assert.ok(client.includes("const HOT_RELOAD_CONTROL = '[data-textpreview-tool=\"auto-refresh\"]'"), 'host auto-refresh contract is missing')
+  assert.ok(client.includes("probe: 'data-files-workbench-toggle-hot-reload'"), 'hot-reload menu row is missing')
+  assert.ok(client.includes("navMenuText('hotReload')"), 'hot-reload menu label is missing')
+  assert.match(client, /state\.features\.hotReload !== false/)
+  assert.ok(client.includes('function installHotReloadFeature()'), 'hot-reload installer is missing')
+  assert.ok(client.includes('function hotReloadSync()'), 'hot-reload sync is missing')
+  assert.ok(client.includes('function hotReloadAlign('), 'per-control alignment is missing')
+  // Off must mean off: the host's default is on, so the off direction clicks too.
+  assert.ok(client.includes('hotReloadAlign(control, want)'), 'sync must align both directions')
+  assert.ok(client.includes("const value = control.getAttribute('aria-pressed')"), 'control state must be read from the host')
+  assert.ok(client.includes("value !== 'true' && value !== 'false'"), 'an unknown state must not be clicked')
+  assert.ok(client.includes('control.click()'), 'the host control must be pressed, not rewritten')
+  assert.ok(client.includes("attributeFilter: ['aria-pressed']"), 'the observer must follow the host control state')
+  assert.ok(client.includes('ctx.sidebarRight.openTabs.subscribe(hotReloadSchedule)'), 'new preview tabs must re-align')
+  assert.ok(client.includes('hotReloadUnavailableLogged'), 'a changed host contract must be logged once')
+  assert.ok(client.includes("navMenuText('hotReloadUnavailable')"), 'an unsupported switch must say so once')
+  assert.ok(client.includes('hotReloadMissingSince'), 'the unsupported verdict needs a grace period')
+  assert.ok(client.includes('hotReloadUnavailableNotified'), 'the unsupported notice is one-shot')
+  assert.ok(!client.includes('files-workbench/hot-reload'), 'hot reload must not add a Host route')
+  assert.ok(client.includes("ctx.effect(() => installHotReloadFeature()"), 'hot-reload installer is not registered')
 })
 
 test('preview search keeps the read-only contracts of the other features', () => {

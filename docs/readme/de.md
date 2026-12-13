@@ -28,15 +28,15 @@ Dieses Plugin schließt diese Lücke, ohne etwas zu ersetzen:
 
 ## Screenshots
 
-![Screenshot: links der angeheftete Verzeichnisbaum, rechts die native Code-Vorschau von DSH, standardmäßig ein Tab pro Datei](../images/preview-pinned.en.jpg)
+![Screenshot: links der angeheftete Verzeichnisbaum, rechts die native Code-Vorschau von DSH, standardmäßig ein Tab pro Datei](../images/preview-pinned.en.webp)
 
 | ② Menü des Arbeitsbereichsbaums | ③ Rechtsklick auf eine Auswahl |
 | --- | --- |
-| ![Screenshot: das Menü des Arbeitsbereichsbaums mit Anheften, Vorschau im neuen Tab/inline, versteckten Dateien, sieben Funktionsschaltern sowie Info & Unterstützung](../images/preview-menu.en.jpg) | ![Screenshot: nach Auswahl von Code das Rechtsklick-Menü mit drei Einträgen – Auswahl kopieren / In neues Gespräch einfügen / In letztes Gespräch einfügen](../images/preview-selection.en.jpg) |
+| ![Screenshot: das Menü des Arbeitsbereichsbaums mit Anheften, Vorschau im neuen Tab/inline, versteckten Dateien, sieben Funktionsschaltern sowie Info & Unterstützung](../images/preview-menu.en.webp) | ![Screenshot: nach Auswahl von Code das Rechtsklick-Menü mit drei Einträgen – Auswahl kopieren / In neues Gespräch einfügen / In letztes Gespräch einfügen](../images/preview-selection.en.webp) |
 
 | ④ Verweis im Gesprächsfeld | ⑤ Segmentierte Vorschau für Übergrößen |
 | --- | --- |
-| ![Screenshot: der Code-Verweis erscheint als Pille im Gesprächsfeld – nur als Entwurf, wird nie automatisch gesendet](../images/preview-chat.en.jpg) | ![Screenshot: segmentierte Vorschau einer übergroßen Datei – pro Segment nur 256 KiB, mit vorherigem/nächstem Segment, Sprung zum Byte und Segment kopieren](../images/preview-segmented.en.jpg) |
+| ![Screenshot: der Code-Verweis erscheint als Pille im Gesprächsfeld – nur als Entwurf, wird nie automatisch gesendet](../images/preview-chat.en.webp) | ![Screenshot: segmentierte Vorschau einer übergroßen Datei – pro Segment nur 256 KiB, mit vorherigem/nächstem Segment, Sprung zum Byte und Segment kopieren](../images/preview-segmented.en.webp) |
 
 **So öffnest du es**
 

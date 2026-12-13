@@ -28,15 +28,15 @@ Ce plugin comble ce manque sans rien remplacer :
 
 ## Captures d’écran
 
-![Capture : arborescence de répertoires épinglée à gauche, aperçu de code natif de DSH à droite, un onglet par fichier par défaut](../images/preview-pinned.en.jpg)
+![Capture : arborescence de répertoires épinglée à gauche, aperçu de code natif de DSH à droite, un onglet par fichier par défaut](../images/preview-pinned.en.webp)
 
 | ② Menu de l’arborescence | ③ Clic droit sur une sélection |
 | --- | --- |
-| ![Capture : le menu de l’arborescence avec Épingler, aperçu en nouvel onglet/sur place, affichage des fichiers cachés, sept commutateurs de fonctions et À propos & soutien](../images/preview-menu.en.jpg) | ![Capture : après sélection de code, le menu contextuel à trois entrées — Copier la sélection / Coller dans une nouvelle conversation / Coller dans la conversation récente](../images/preview-selection.en.jpg) |
+| ![Capture : le menu de l’arborescence avec Épingler, aperçu en nouvel onglet/sur place, affichage des fichiers cachés, sept commutateurs de fonctions et À propos & soutien](../images/preview-menu.en.webp) | ![Capture : après sélection de code, le menu contextuel à trois entrées — Copier la sélection / Coller dans une nouvelle conversation / Coller dans la conversation récente](../images/preview-selection.en.webp) |
 
 | ④ La référence arrive dans la zone de saisie | ⑤ Aperçu par segments des fichiers surdimensionnés |
 | --- | --- |
-| ![Capture : la référence au code apparaît sous forme de pastille dans la zone de saisie — brouillon seulement, jamais envoyée automatiquement](../images/preview-chat.en.jpg) | ![Capture : aperçu par segments d’un fichier surdimensionné, seulement 256 Kio par segment, avec segment précédent / suivant / aller à l’octet / copier ce segment](../images/preview-segmented.en.jpg) |
+| ![Capture : la référence au code apparaît sous forme de pastille dans la zone de saisie — brouillon seulement, jamais envoyée automatiquement](../images/preview-chat.en.webp) | ![Capture : aperçu par segments d’un fichier surdimensionné, seulement 256 Kio par segment, avec segment précédent / suivant / aller à l’octet / copier ce segment](../images/preview-segmented.en.webp) |
 
 **Comment l’ouvrir**
 

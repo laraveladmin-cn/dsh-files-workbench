@@ -121,6 +121,15 @@
       h('path', { d: 'm10.1 10.1 3.3 3.3' }))
     }
 
+    /* A circular arrow for the preview auto-refresh switch. */
+    function IconRefresh({ size = 16 }) {
+      return h('svg', {
+        width: size, height: size, viewBox: '0 0 16 16', fill: 'none', stroke: 'currentColor',
+        strokeWidth: 1.5, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': 'true',
+      }, h('path', { d: 'M13 8a5 5 0 1 1-1.55-3.6' }),
+      h('path', { d: 'M13.2 2.5v3.3H9.9' }))
+    }
+
     /* A code glyph for the menu's click-to-jump toggle: angle brackets. */
     function IconCode({ size = 16 }) {
       return h('svg', {

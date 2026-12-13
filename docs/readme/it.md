@@ -28,15 +28,15 @@ Questo plugin colma questa lacuna senza sostituire nulla:
 
 ## Screenshot
 
-![Screenshot: albero delle cartelle fissato a sinistra, anteprima codice nativa di DSH a destra, una scheda per file per impostazione predefinita](../images/preview-pinned.en.jpg)
+![Screenshot: albero delle cartelle fissato a sinistra, anteprima codice nativa di DSH a destra, una scheda per file per impostazione predefinita](../images/preview-pinned.en.webp)
 
 | ② Menu dell'albero | ③ Clic destro dopo la selezione |
 | --- | --- |
-| ![Screenshot: il menu dell'albero con Fissa, anteprima in nuova scheda/in sede, mostra file nascosti, sette interruttori delle funzioni e Informazioni e supporto](../images/preview-menu.en.jpg) | ![Screenshot: dopo aver selezionato il codice, il menu contestuale con tre voci — Copia selezione / Incolla in una nuova conversazione / Incolla nella conversazione recente](../images/preview-selection.en.jpg) |
+| ![Screenshot: il menu dell'albero con Fissa, anteprima in nuova scheda/in sede, mostra file nascosti, sette interruttori delle funzioni e Informazioni e supporto](../images/preview-menu.en.webp) | ![Screenshot: dopo aver selezionato il codice, il menu contestuale con tre voci — Copia selezione / Incolla in una nuova conversazione / Incolla nella conversazione recente](../images/preview-selection.en.webp) |
 
 | ④ Il riferimento arriva nel campo della conversazione | ⑤ Anteprima a segmenti per file sovradimensionati |
 | --- | --- |
-| ![Screenshot: il riferimento al codice appare come una pillola nel campo della conversazione — solo bozza, mai inviata automaticamente](../images/preview-chat.en.jpg) | ![Screenshot: anteprima a segmenti di un file sovradimensionato, solo 256 KiB per segmento, con segmento precedente / successivo / vai al byte / copia questo segmento](../images/preview-segmented.en.jpg) |
+| ![Screenshot: il riferimento al codice appare come una pillola nel campo della conversazione — solo bozza, mai inviata automaticamente](../images/preview-chat.en.webp) | ![Screenshot: anteprima a segmenti di un file sovradimensionato, solo 256 KiB per segmento, con segmento precedente / successivo / vai al byte / copia questo segmento](../images/preview-segmented.en.webp) |
 
 **Come aprirlo**
 

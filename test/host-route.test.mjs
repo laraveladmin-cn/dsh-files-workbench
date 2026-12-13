@@ -18,6 +18,7 @@ import {
   createLspQueryRoute,
   createLspStatusRoute,
   detectProjectRoot,
+  HOST_NAV_REVISION,
   insideRoot,
   LANGUAGE_GUIDE,
   MAX_BODY_BYTES,
@@ -89,14 +90,15 @@ async function drive(route, method, payload) {
   return response
 }
 
-/** A context whose `lsp` and `sessions` services are controlled per test. */
-function makeContext({ lsp, sessions } = {}) {
+/** A context whose `lsp`/`sessions` services and logger are controlled per test. */
+function makeContext({ lsp, sessions, logger } = {}) {
   return {
     get(name) {
       if (name === 'lsp') return lsp
       if (name === 'sessions') return sessions
       return undefined
     },
+    ...(logger === undefined ? {} : { logger }),
   }
 }
 
@@ -183,6 +185,44 @@ test('a query answers locations with absolute paths', async () => {
   assert.equal(seen.operation, 'goToDefinition')
   assert.equal(seen.workspaceRoot, '/tmp/ws')
   assert.deepEqual(seen.position, { line: 2, character: 7 })
+})
+
+test('a workspace-relative file path resolves against the session cwd', async () => {
+  let seen
+  const route = createLspQueryRoute(makeContext({
+    sessions: SESSIONS,
+    lsp: {
+      query: async request => {
+        seen = request
+        return { kind: 'locations', locations: [] }
+      },
+    },
+  }))
+  const response = await drive(route, 'POST', JSON.stringify({
+    sessionId: 'session-1',
+    filePath: 'a.php',
+    position: { line: 0, character: 0 },
+  }))
+  assert.equal(response.status, 200)
+  assert.equal(seen.filePath, '/tmp/ws/a.php')
+  assert.equal(seen.workspaceRoot, '/tmp/ws')
+})
+
+test('a workspace-relative file path may not escape the session cwd', async () => {
+  let queried = false
+  const route = createLspQueryRoute(makeContext({
+    sessions: SESSIONS,
+    lsp: { query: async () => { queried = true; return { kind: 'locations', locations: [] } } },
+  }))
+  const response = await drive(route, 'POST', JSON.stringify({
+    sessionId: 'session-1',
+    filePath: '../../outside.php',
+    position: { line: 0, character: 0 },
+  }))
+  assert.equal(response.status, 400)
+  assert.equal(response.json().code, 'invalid-arguments')
+  assert.match(response.json().message, /escapes/i)
+  assert.equal(queried, false)
 })
 
 test('the first TypeScript query in a workspace retries after the server warms up', async () => {
@@ -411,7 +451,7 @@ test('malformed requests are refused before the seam is touched', async () => {
   assert.equal(badJson.json().code, 'invalid-json')
 
   const relative = await drive(route, 'POST', JSON.stringify({
-    sessionId: 'session-1', filePath: 'a.php', position: { line: 0, character: 0 },
+    sessionId: 'session-1', filePath: '../outside.php', position: { line: 0, character: 0 },
   }))
   assert.equal(relative.status, 400)
   assert.equal(relative.json().code, 'invalid-arguments')
@@ -422,16 +462,111 @@ test('malformed requests are refused before the seam is touched', async () => {
   assert.equal(queried, false)
 })
 
-test('the body reader reports both refusal shapes', async () => {
+test('the body reader reports both refusal shapes with their byte size', async () => {
   const ok = new FakeRequest('POST', '{"a":1}')
   const pending = readJsonBody(ok)
   ok.start()
-  assert.deepEqual(await pending, { value: { a: 1 } })
+  assert.deepEqual(await pending, { value: { a: 1 }, size: 7 })
 
   const bad = new FakeRequest('POST', 'nope')
   const badPending = readJsonBody(bad)
   bad.start()
-  assert.deepEqual(await badPending, { invalid: true })
+  assert.deepEqual(await badPending, { invalid: true, size: 4 })
+})
+
+test('a query without a Session falls back to the file project root', async () => {
+  const warnings = []
+  let seen
+  const route = createLspQueryRoute(makeContext({
+    logger: { warn: (...args) => warnings.push(args) },
+    lsp: {
+      query: async request => {
+        seen = request
+        return {
+          kind: 'locations',
+          resolvedWorkspaceUri: pathToFileURL('/tmp/ws').href,
+          locations: [{ uri: pathToFileURL('/tmp/ws/lib/b.php').href, range: { start: { line: 0, character: 0 } } }],
+        }
+      },
+    },
+  }))
+  const response = await drive(route, 'POST', JSON.stringify({
+    filePath: '/tmp/ws/a.php',
+    position: { line: 0, character: 0 },
+  }))
+  assert.equal(response.status, 200)
+  assert.deepEqual(response.json(), {
+    ok: true,
+    locations: [{ path: '/tmp/ws/lib/b.php', line: 1, character: 0 }],
+  })
+  assert.equal(seen.workspaceRoot, '/tmp/ws', 'the file path must select the project root')
+  assert.deepEqual(warnings, [], 'a session-less query is valid, not a rejection')
+})
+
+test('an empty session string is treated as absent', async () => {
+  let seen
+  const route = createLspQueryRoute(makeContext({
+    lsp: {
+      query: async request => {
+        seen = request
+        return { kind: 'locations', locations: [] }
+      },
+    },
+  }))
+  const response = await drive(route, 'POST', JSON.stringify({
+    sessionId: '',
+    filePath: '/tmp/ws/a.php',
+    position: { line: 0, character: 0 },
+  }))
+  assert.equal(response.status, 200)
+  assert.equal(seen.workspaceRoot, '/tmp/ws')
+})
+
+test('refusals name their reason and leave a Host log line', async () => {
+  const warnings = []
+  const route = createLspQueryRoute(makeContext({
+    logger: { warn: (...args) => warnings.push(args) },
+    sessions: SESSIONS,
+    lsp: { query: async () => ({ kind: 'locations', locations: [] }) },
+  }))
+  const badJson = await drive(route, 'POST', '{not json')
+  assert.equal(badJson.status, 400)
+  assert.equal(badJson.json().code, 'invalid-json')
+  assert.equal(typeof badJson.json().message, 'string')
+  const relative = await drive(route, 'POST', JSON.stringify({
+    filePath: 'a.php',
+    position: { line: 0, character: 0 },
+  }))
+  assert.equal(relative.status, 400)
+  assert.equal(relative.json().code, 'invalid-arguments')
+  assert.match(relative.json().message, /absolute/i)
+  const codes = warnings.map(([, detail]) => detail?.code)
+  assert.ok(codes.includes('invalid-json'), 'invalid JSON must be logged')
+  assert.ok(codes.includes('invalid-arguments'), 'invalid arguments must be logged')
+})
+
+test('an unexpected handler rejection becomes a readable answer, not a bare 400', async () => {
+  const warnings = []
+  const route = createLspQueryRoute(makeContext({ logger: { warn: (...args) => warnings.push(args) } }))
+  let status = 0
+  let body = ''
+  const request = {
+    get method() { throw new Error('broken request stand-in') },
+  }
+  const response = {
+    writeHead(nextStatus) { status = nextStatus },
+    end(nextBody) { body = nextBody },
+  }
+  await route(request, response)
+  assert.equal(status, 200)
+  assert.equal(JSON.parse(body).code, 'internal')
+  assert.ok(warnings.length >= 1, 'the crash must be logged')
+})
+
+test('the Host revision moved with the tolerant route', async () => {
+  assert.equal(HOST_NAV_REVISION, 5)
+  const status = await drive(createLspStatusRoute(makeContext({ lsp: { query: async () => ({}) } })), 'GET')
+  assert.equal(status.json().hostRevision, 5)
 })
 
 test('one query returns at most the location cap', async () => {

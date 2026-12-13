@@ -29,15 +29,15 @@ This plugin fills that gap without replacing anything:
 
 ## Screenshots
 
-![Screenshot: pinned directory tree on the left, DSH's native code preview on the right, one tab per file by default](../images/preview-pinned.en.jpg)
+![Screenshot: pinned directory tree on the left, DSH's native code preview on the right, one tab per file by default](../images/preview-pinned.en.webp)
 
 | ② Tree menu | ③ Right-click on a selection |
 | --- | --- |
-| ![Screenshot: the tree menu with pin, new-tab / in-place preview, show hidden files, eight feature switches and About & support](../images/preview-menu.en.jpg) | ![Screenshot: after selecting code, the right-click menu with three items: Copy selection / Paste into new conversation / Paste into recent conversation](../images/preview-selection.en.jpg) |
+| ![Screenshot: the tree menu with pin, new-tab / in-place preview, show hidden files, nine feature switches and About & support](../images/preview-menu.en.webp) | ![Screenshot: after selecting code, the right-click menu with three items: Copy selection / Paste into new conversation / Paste into recent conversation](../images/preview-selection.en.webp) |
 
 | ④ Reference lands in the composer | ⑤ Segmented preview for oversized files |
 | --- | --- |
-| ![Screenshot: the code reference appears as a pill in the conversation composer — draft only, never sent automatically](../images/preview-chat.en.jpg) | ![Screenshot: segmented preview of an oversized file, only 256 KiB per segment, with previous / next / jump to byte / copy this segment](../images/preview-segmented.en.jpg) |
+| ![Screenshot: the code reference appears as a pill in the conversation composer — draft only, never sent automatically](../images/preview-chat.en.webp) | ![Screenshot: segmented preview of an oversized file, only 256 KiB per segment, with previous / next / jump to byte / copy this segment](../images/preview-segmented.en.webp) |
 
 **How to open it**
 

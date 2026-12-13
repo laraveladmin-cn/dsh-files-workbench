@@ -1,15 +1,15 @@
 <!--LANG_SWITCH-->
 [简体中文](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.zh.md) · **繁體中文** · [English](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.en.md) · [العربية](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.ar.md) · [Deutsch](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.de.md) · [Español](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.es.md) · [Français](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.fr.md) · [हिन्दी](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.hi.md) · [Bahasa Indonesia](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.id.md) · [Italiano](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.it.md) · [日本語](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.ja.md) · [한국어](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.ko.md) · [Nederlands](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.nl.md) · [Polski](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.pl.md) · [Português](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.pt.md) · [Русский](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.ru.md) · [ไทย](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.th.md) · [Türkçe](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.tr.md) · [Tiếng Việt](https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/DETAIL.vi.md)
 
-![預覽截圖：左側固定目錄樹，右側 DSH 原生程式碼預覽，預設每個檔案一個分頁](https://raw.githubusercontent.com/laraveladmin-cn/dsh-files-workbench/main/docs/images/preview-pinned.en.jpg)
+![預覽截圖：左側固定目錄樹，右側 DSH 原生程式碼預覽，預設每個檔案一個分頁](https://raw.githubusercontent.com/laraveladmin-cn/dsh-files-workbench/main/docs/images/preview-pinned.en.webp)
 
 | ② 目錄樹選單 | ③ 選取內容後右鍵 |
 | --- | --- |
-| ![預覽截圖：選單包含固定、新分頁/原位預覽、顯示隱藏檔案、七個功能開關與關於與支援](https://raw.githubusercontent.com/laraveladmin-cn/dsh-files-workbench/main/docs/images/preview-menu.en.jpg) | ![預覽截圖：選取程式碼後右鍵，選單三項「複製選取內容 / 貼到新對話 / 貼到最近對話」](https://raw.githubusercontent.com/laraveladmin-cn/dsh-files-workbench/main/docs/images/preview-selection.en.jpg) |
+| ![預覽截圖：選單包含固定、新分頁/原位預覽、顯示隱藏檔案、七個功能開關與關於與支援](https://raw.githubusercontent.com/laraveladmin-cn/dsh-files-workbench/main/docs/images/preview-menu.en.webp) | ![預覽截圖：選取程式碼後右鍵，選單三項「複製選取內容 / 貼到新對話 / 貼到最近對話」](https://raw.githubusercontent.com/laraveladmin-cn/dsh-files-workbench/main/docs/images/preview-selection.en.webp) |
 
 | ④ 引用進入對話輸入框 | ⑤ 超限檔案分段預覽 |
 | --- | --- |
-| ![預覽截圖：程式碼引用以膠囊出現在對話輸入框，只填草稿不自動送出](https://raw.githubusercontent.com/laraveladmin-cn/dsh-files-workbench/main/docs/images/preview-chat.en.jpg) | ![預覽截圖：超限檔案分段預覽，每段只讀 256 KiB，可上一段 / 下一段 / 跳到位元組 / 複製本段](https://raw.githubusercontent.com/laraveladmin-cn/dsh-files-workbench/main/docs/images/preview-segmented.en.jpg) |
+| ![預覽截圖：程式碼引用以膠囊出現在對話輸入框，只填草稿不自動送出](https://raw.githubusercontent.com/laraveladmin-cn/dsh-files-workbench/main/docs/images/preview-chat.en.webp) | ![預覽截圖：超限檔案分段預覽，每段只讀 256 KiB，可上一段 / 下一段 / 跳到位元組 / 複製本段](https://raw.githubusercontent.com/laraveladmin-cn/dsh-files-workbench/main/docs/images/preview-segmented.en.webp) |
 
 **工作區檔案工作台** 不是另一個檔案瀏覽器：它增強 DeepSeek Harness 自帶的「工作區檔案」頁。外掛只在該頁標題列加上**一個**工作區目錄樹圖示，其選單有五項：固定、新分頁預覽、原位預覽、顯示隱藏檔案/資料夾與關於與支援（兩項預覽方式僅在固定後出現）。打開樹時圖釘點亮、右側欄分成兩欄，點擊檔案交給 DSH 原生預覽。預設像編輯器一樣每個檔案開一個新預覽分頁，一鍵即可切回單一分頁原位替換。路徑、重新整理、搜尋與 VS Code 選單全都不動。
 

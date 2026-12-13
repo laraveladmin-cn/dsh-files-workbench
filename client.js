@@ -1092,18 +1092,8 @@ window.__ModuleLoader__.load({
       },
     }
 
-    /* Menu labels for the preview feature switches (kept out of the shared
-     * dictionary so 10-i18n.js stays inside its line budget). */
-    /* Menu labels and notices for the preview feature switches (kept out of
-     * the shared dictionary so 10-i18n.js stays inside its line budget). */
-    /* Menu labels and runtime notices for preview features (kept out of the
-     * shared dictionary so 10-i18n.js stays inside its line budget). */
-    /* Menu labels and runtime notices for preview features (kept out of the
-     * shared dictionary so 10-i18n.js stays inside its line budget). */
-    /* Menu labels and runtime notices for preview features (kept out of the
-     * shared dictionary so 10-i18n.js stays inside its line budget). */
-    /* Menu labels and runtime notices for preview features (kept out of the
-     * shared dictionary so 10-i18n.js stays inside its line budget). */
+    /* Menu labels and runtime notices for the preview feature switches (kept
+     * out of the shared dictionary so 10-i18n.js stays inside its line budget). */
     const NAV_MENU_STRINGS = {
       'zh': {
         copyPath: '复制路径按钮',
@@ -1113,6 +1103,7 @@ window.__ModuleLoader__.load({
         brokenSymlink: '软链接目标不存在：{target}',
         waiting: '正在查询定义…已等待 {seconds}s（语言服务器首次索引可能较慢）',
         cancel: '取消',
+        retry: '重试',
         cancelled: '已取消查询',
         timeout: '查询超时（{seconds}s）：语言服务器未响应',
         vueUnsupported: 'Vue 跳转需要兼容语言服务 @vue/language-server@1.8.27：请在安装对话框一键更新，并完全重启 DSH 后再试（Volar 3.x 无法在 DSH 通用通道中跳转）。',
@@ -1123,6 +1114,8 @@ window.__ModuleLoader__.load({
         newChat: '粘贴到新会话',
         recentChat: '粘贴到最近会话',
         previewActions: '预览操作',
+        hotReload: '预览自动刷新',
+        hotReloadUnavailable: '当前 DSH 版本没有可对齐的自动刷新控件，开关只保存偏好',
         chatFailed: '粘贴到对话失败（输入框忙碌或会话不可用）',
         copyFailed: '复制失败',
         tableFailed: '表格选区未复制：请先选中单元格并按 ⌘/Ctrl+C，再粘贴到对话',
@@ -1136,6 +1129,7 @@ window.__ModuleLoader__.load({
         brokenSymlink: '軟連結目標不存在：{target}',
         waiting: '正在查詢定義…已等待 {seconds}s（語言伺服器首次索引可能較慢）',
         cancel: '取消',
+        retry: '重試',
         cancelled: '已取消查詢',
         timeout: '查詢逾時（{seconds}s）：語言伺服器未回應',
         vueUnsupported: 'Vue 跳轉需要相容語言服務 @vue/language-server@1.8.27：請在安裝對話框一鍵更新，並完全重新啟動 DSH 後再試（Volar 3.x 無法在 DSH 通用通道中跳轉）。',
@@ -1146,6 +1140,8 @@ window.__ModuleLoader__.load({
         newChat: '貼到新對話',
         recentChat: '貼到最近對話',
         previewActions: '預覽操作',
+        hotReload: '預覽自動重新整理',
+        hotReloadUnavailable: '目前 DSH 版本沒有可對齊的自動重新整理控制項，開關只儲存偏好',
         chatFailed: '貼到對話失敗（輸入框忙碌或工作階段不可用）',
         copyFailed: '複製失敗',
         tableFailed: '表格選取範圍未複製：請先選取儲存格並按 ⌘/Ctrl+C，再貼到對話',
@@ -1159,6 +1155,7 @@ window.__ModuleLoader__.load({
         brokenSymlink: 'The symlink target does not exist: {target}',
         waiting: 'Looking up the definition… {seconds}s elapsed (the first index can be slow)',
         cancel: 'Cancel',
+        retry: 'Retry',
         cancelled: 'Query cancelled',
         timeout: 'Query timed out after {seconds}s: the language server did not respond',
         vueUnsupported: 'Vue navigation needs @vue/language-server@1.8.27: use the install dialog to switch, then fully restart DSH and try again (Volar 3.x cannot navigate through DSH’s generic channel).',
@@ -1169,6 +1166,8 @@ window.__ModuleLoader__.load({
         newChat: 'Paste into new conversation',
         recentChat: 'Paste into recent conversation',
         previewActions: 'Preview actions',
+        hotReload: 'Auto-refresh previews',
+        hotReloadUnavailable: 'This DSH version exposes no auto-refresh control; the switch only saves your preference',
         chatFailed: 'Could not paste into the conversation (composer busy or session unavailable)',
         copyFailed: 'Copy failed',
         tableFailed: 'No copied table range: select cells and press ⌘/Ctrl+C first, then paste into the conversation',
@@ -1182,6 +1181,7 @@ window.__ModuleLoader__.load({
         brokenSymlink: 'هدف الرابط الرمزي غير موجود: {target}',
         waiting: 'جارٍ البحث عن التعريف… مضى {seconds} ثانية (قد يكون الفهرس الأول بطيئًا)',
         cancel: 'إلغاء',
+        retry: 'إعادة المحاولة',
         cancelled: 'أُلغي الاستعلام',
         timeout: 'انتهت مهلة الاستعلام بعد {seconds} ثانية: لم يستجب خادم اللغة',
         vueUnsupported: 'يتطلب التنقل في Vue حزمة @vue/language-server@1.8.27: استخدم مربع حوار التثبيت ثم أعد تشغيل DSH بالكامل (Volar 3.x لا يعمل عبر قناة DSH العامة).',
@@ -1192,6 +1192,8 @@ window.__ModuleLoader__.load({
         newChat: 'لصق في محادثة جديدة',
         recentChat: 'لصق في أحدث محادثة',
         previewActions: 'إجراءات المعاينة',
+        hotReload: 'تحديث المعاينات تلقائيًا',
+        hotReloadUnavailable: 'لا يوفّر إصدار DSH هذا عنصر تحكم بالتحديث التلقائي؛ يحفظ المفتاح تفضيلك فقط',
         chatFailed: 'تعذّر اللصق في المحادثة (المحرر مشغول أو الجلسة غير متاحة)',
         copyFailed: 'فشل النسخ',
         tableFailed: 'لم يتم نسخ نطاق الجدول: حدّد الخلايا واضغط ⌘/Ctrl+C أولاً ثم الصق في المحادثة',
@@ -1205,6 +1207,7 @@ window.__ModuleLoader__.load({
         brokenSymlink: 'Das Symlink-Ziel existiert nicht: {target}',
         waiting: 'Definition wird gesucht… {seconds}s vergangen (der erste Index kann langsam sein)',
         cancel: 'Abbrechen',
+        retry: 'Erneut versuchen',
         cancelled: 'Suche abgebrochen',
         timeout: 'Zeitüberschreitung nach {seconds}s: Der Sprachdienst antwortet nicht',
         vueUnsupported: 'Vue-Navigation benötigt @vue/language-server@1.8.27: im Installationsdialog wechseln, DSH vollständig neu starten (Volar 3.x funktioniert im allgemeinen DSH-Kanal nicht).',
@@ -1215,6 +1218,8 @@ window.__ModuleLoader__.load({
         newChat: 'In neues Gespräch einfügen',
         recentChat: 'In letztes Gespräch einfügen',
         previewActions: 'Vorschauaktionen',
+        hotReload: 'Vorschauen automatisch aktualisieren',
+        hotReloadUnavailable: 'Diese DSH-Version bietet keine Automatisch-Aktualisieren-Steuerung; der Schalter speichert nur die Einstellung',
         chatFailed: 'Einfügen in das Gespräch fehlgeschlagen (Eingabe beschäftigt oder Sitzung nicht verfügbar)',
         copyFailed: 'Kopieren fehlgeschlagen',
         tableFailed: 'Kein kopierter Tabellenbereich: Zellen auswählen, ⌘/Strg+C drücken und dann in die Unterhaltung einfügen',
@@ -1228,6 +1233,7 @@ window.__ModuleLoader__.load({
         brokenSymlink: 'El destino del enlace simbólico no existe: {target}',
         waiting: 'Buscando la definición… {seconds}s transcurridos (el primer índice puede tardar)',
         cancel: 'Cancelar',
+        retry: 'Reintentar',
         cancelled: 'Consulta cancelada',
         timeout: 'Tiempo de espera agotado tras {seconds}s: el servicio de lenguaje no responde',
         vueUnsupported: 'La navegación de Vue requiere @vue/language-server@1.8.27: cambia desde el diálogo de instalación y reinicia DSH por completo (Volar 3.x no funciona en el canal genérico de DSH).',
@@ -1238,6 +1244,8 @@ window.__ModuleLoader__.load({
         newChat: 'Pegar en una conversación nueva',
         recentChat: 'Pegar en la conversación reciente',
         previewActions: 'Acciones de vista previa',
+        hotReload: 'Actualizar vistas previas automáticamente',
+        hotReloadUnavailable: 'Esta versión de DSH no expone un control de actualización automática; el interruptor solo guarda la preferencia',
         chatFailed: 'No se pudo pegar en la conversación (entrada ocupada o sesión no disponible)',
         copyFailed: 'Error al copiar',
         tableFailed: 'No hay rango de tabla copiado: selecciona celdas y pulsa ⌘/Ctrl+C antes de pegar en la conversación',
@@ -1251,6 +1259,7 @@ window.__ModuleLoader__.load({
         brokenSymlink: 'La cible du lien symbolique n’existe pas : {target}',
         waiting: 'Recherche de la définition… {seconds}s écoulées (le premier index peut être lent)',
         cancel: 'Annuler',
+        retry: 'Réessayer',
         cancelled: 'Recherche annulée',
         timeout: 'Délai dépassé après {seconds}s : le service de langage ne répond pas',
         vueUnsupported: 'La navigation Vue nécessite @vue/language-server@1.8.27 : utilisez la boîte d’installation puis redémarrez complètement DSH (Volar 3.x ne fonctionne pas via le canal générique de DSH).',
@@ -1261,6 +1270,8 @@ window.__ModuleLoader__.load({
         newChat: 'Coller dans une nouvelle conversation',
         recentChat: 'Coller dans la conversation récente',
         previewActions: 'Actions d’aperçu',
+        hotReload: 'Actualiser les aperçus automatiquement',
+        hotReloadUnavailable: 'Cette version de DSH n\'expose aucun contrôle d\'actualisation automatique ; l\'interrupteur ne fait qu\'enregistrer la préférence',
         chatFailed: 'Impossible de coller dans la conversation (saisie occupée ou session indisponible)',
         copyFailed: 'Échec de la copie',
         tableFailed: 'Aucune plage de tableau copiée : sélectionnez des cellules et appuyez sur ⌘/Ctrl+C avant de coller dans la conversation',
@@ -1274,6 +1285,7 @@ window.__ModuleLoader__.load({
         brokenSymlink: 'सिमलिंक लक्ष्य मौजूद नहीं है: {target}',
         waiting: 'परिभाषा खोजी जा रही है… {seconds} सेकंड बीते (पहला इंडेक्स धीमा हो सकता है)',
         cancel: 'रद्द करें',
+        retry: 'पुनः प्रयास करें',
         cancelled: 'क्वेरी रद्द की गई',
         timeout: '{seconds} सेकंड बाद क्वेरी समय-सीमा समाप्त: भाषा सर्वर ने जवाब नहीं दिया',
         vueUnsupported: 'Vue नेविगेशन के लिए @vue/language-server@1.8.27 चाहिए: इंस्टॉल डायलॉग से बदलें और DSH को पूरी तरह पुनः प्रारंभ करें (Volar 3.x सामान्य DSH चैनल में काम नहीं करता)।',
@@ -1284,6 +1296,8 @@ window.__ModuleLoader__.load({
         newChat: 'नई बातचीत में पेस्ट करें',
         recentChat: 'हाल की बातचीत में पेस्ट करें',
         previewActions: 'पूर्वावलोकन क्रियाएँ',
+        hotReload: 'पूर्वावलोकन स्वतः रीफ़्रेश करें',
+        hotReloadUnavailable: 'DSH का यह संस्करण कोई ऑटो-रीफ़्रेश नियंत्रण नहीं देता; स्विच केवल पसंद सहेजता है',
         chatFailed: 'बातचीत में पेस्ट नहीं हो सका (इनपुट व्यस्त या सत्र उपलब्ध नहीं)',
         copyFailed: 'कॉपी विफल',
         tableFailed: 'तालिका की कोई प्रतिलिपि नहीं: पहले सेल चुनें और ⌘/Ctrl+C दबाएँ, फिर बातचीत में पेस्ट करें',
@@ -1297,6 +1311,7 @@ window.__ModuleLoader__.load({
         brokenSymlink: 'Target symlink tidak ada: {target}',
         waiting: 'Mencari definisi… {seconds} detik berlalu (indeks pertama bisa lambat)',
         cancel: 'Batal',
+        retry: 'Coba lagi',
         cancelled: 'Kueri dibatalkan',
         timeout: 'Kueri melewati batas waktu setelah {seconds} detik: server bahasa tidak merespons',
         vueUnsupported: 'Navigasi Vue memerlukan @vue/language-server@1.8.27: ganti lewat dialog instalasi lalu mulai ulang DSH sepenuhnya (Volar 3.x tidak berfungsi di kanal DSH umum).',
@@ -1307,6 +1322,8 @@ window.__ModuleLoader__.load({
         newChat: 'Tempel ke percakapan baru',
         recentChat: 'Tempel ke percakapan terbaru',
         previewActions: 'Tindakan pratinjau',
+        hotReload: 'Segarkan pratinjau otomatis',
+        hotReloadUnavailable: 'Versi DSH ini tidak menyediakan kontrol segarkan otomatis; sakelar hanya menyimpan preferensi',
         chatFailed: 'Gagal menempel ke percakapan (input sibuk atau sesi tidak tersedia)',
         copyFailed: 'Gagal menyalin',
         tableFailed: 'Belum ada rentang tabel yang disalin: pilih sel lalu tekan ⌘/Ctrl+C, baru tempelkan ke percakapan',
@@ -1320,6 +1337,7 @@ window.__ModuleLoader__.load({
         brokenSymlink: 'La destinazione del symlink non esiste: {target}',
         waiting: 'Ricerca della definizione… {seconds}s trascorsi (il primo indice può essere lento)',
         cancel: 'Annulla',
+        retry: 'Riprova',
         cancelled: 'Ricerca annullata',
         timeout: 'Timeout dopo {seconds}s: il servizio linguistico non risponde',
         vueUnsupported: 'La navigazione Vue richiede @vue/language-server@1.8.27: usa la finestra di installazione e riavvia DSH completamente (Volar 3.x non funziona nel canale generico DSH).',
@@ -1330,6 +1348,8 @@ window.__ModuleLoader__.load({
         newChat: 'Incolla in una nuova conversazione',
         recentChat: 'Incolla nella conversazione recente',
         previewActions: 'Azioni di anteprima',
+        hotReload: 'Aggiorna automaticamente le anteprime',
+        hotReloadUnavailable: 'Questa versione di DSH non espone un controllo di aggiornamento automatico; l’interruttore salva solo la preferenza',
         chatFailed: 'Impossibile incollare nella conversazione (input occupato o sessione non disponibile)',
         copyFailed: 'Copia non riuscita',
         tableFailed: 'Nessun intervallo di tabella copiato: seleziona le celle e premi ⌘/Ctrl+C prima di incollare nella conversazione',
@@ -1343,6 +1363,7 @@ window.__ModuleLoader__.load({
         brokenSymlink: 'シンボリックリンクのリンク先が存在しません: {target}',
         waiting: '定義を検索中… {seconds} 秒経過（初回インデックスは遅い場合があります）',
         cancel: 'キャンセル',
+        retry: '再試行',
         cancelled: '検索をキャンセルしました',
         timeout: '{seconds} 秒でタイムアウト: 言語サーバーが応答しません',
         vueUnsupported: 'Vue の遷移には @vue/language-server@1.8.27 が必要です。インストールダイアログで切り替え、DSH を完全に再起動してください（Volar 3.x は DSH の汎用チャネルでは動作しません）。',
@@ -1353,6 +1374,8 @@ window.__ModuleLoader__.load({
         newChat: '新しい会話に貼り付け',
         recentChat: '最近の会話に貼り付け',
         previewActions: 'プレビュー操作',
+        hotReload: 'プレビューを自動更新',
+        hotReloadUnavailable: 'この DSH バージョンには自動更新コントロールがありません。スイッチは設定を保存するだけです',
         chatFailed: '会話に貼り付けできませんでした（入力欄が使用中かセッションが利用できません）',
         copyFailed: 'コピーに失敗しました',
         tableFailed: '表の範囲がコピーされていません。セルを選択して ⌘/Ctrl+C を押してから会話に貼り付けてください',
@@ -1366,6 +1389,7 @@ window.__ModuleLoader__.load({
         brokenSymlink: '심볼릭 링크 대상이 없습니다: {target}',
         waiting: '정의를 찾는 중… {seconds}초 경과 (첫 인덱싱은 느릴 수 있습니다)',
         cancel: '취소',
+        retry: '다시 시도',
         cancelled: '검색 취소됨',
         timeout: '{seconds}초 후 시간 초과: 언어 서버가 응답하지 않습니다',
         vueUnsupported: 'Vue 탐색에는 @vue/language-server@1.8.27이 필요합니다. 설치 대화상자에서 전환한 뒤 DSH를 완전히 재시작하세요(Volar 3.x는 DSH 일반 채널에서 동작하지 않습니다).',
@@ -1376,6 +1400,8 @@ window.__ModuleLoader__.load({
         newChat: '새 대화에 붙여넣기',
         recentChat: '최근 대화에 붙여넣기',
         previewActions: '미리보기 작업',
+        hotReload: '미리보기 자동 새로고침',
+        hotReloadUnavailable: '이 DSH 버전에는 자동 새로고침 컨트롤이 없습니다. 스위치는 환경설정만 저장합니다',
         chatFailed: '대화에 붙여넣지 못했습니다(입력창이 사용 중이거나 세션을 사용할 수 없음)',
         copyFailed: '복사 실패',
         tableFailed: '복사된 표 범위가 없습니다. 먼저 셀을 선택하고 ⌘/Ctrl+C를 누른 뒤 대화에 붙여넣으세요',
@@ -1389,6 +1415,7 @@ window.__ModuleLoader__.load({
         brokenSymlink: 'Het symlinkdoel bestaat niet: {target}',
         waiting: 'Definitie opzoeken… {seconds}s verstreken (de eerste index kan traag zijn)',
         cancel: 'Annuleren',
+        retry: 'Opnieuw proberen',
         cancelled: 'Zoekopdracht geannuleerd',
         timeout: 'Time-out na {seconds}s: de taaldienst reageert niet',
         vueUnsupported: 'Vue-navigatie vereist @vue/language-server@1.8.27: wissel via het installatiedialoog en herstart DSH volledig (Volar 3.x werkt niet via het algemene DSH-kanaal).',
@@ -1399,6 +1426,8 @@ window.__ModuleLoader__.load({
         newChat: 'Plakken in nieuw gesprek',
         recentChat: 'Plakken in recent gesprek',
         previewActions: 'Voorbeeldacties',
+        hotReload: 'Voorbeelden automatisch vernieuwen',
+        hotReloadUnavailable: 'Deze DSH-versie heeft geen automatische vernieuwingsknop; de schakelaar slaat alleen de voorkeur op',
         chatFailed: 'Kan niet in het gesprek plakken (invoer bezet of sessie niet beschikbaar)',
         copyFailed: 'Kopiëren mislukt',
         tableFailed: 'Geen gekopieerd tabelbereik: selecteer cellen en druk op ⌘/Ctrl+C voordat u in het gesprek plakt',
@@ -1412,6 +1441,7 @@ window.__ModuleLoader__.load({
         brokenSymlink: 'Cel dowiązania nie istnieje: {target}',
         waiting: 'Wyszukiwanie definicji… minęło {seconds}s (pierwszy indeks może być wolny)',
         cancel: 'Anuluj',
+        retry: 'Ponów próbę',
         cancelled: 'Zapytanie anulowane',
         timeout: 'Przekroczono limit {seconds}s: usługa językowa nie odpowiada',
         vueUnsupported: 'Nawigacja Vue wymaga @vue/language-server@1.8.27: przełącz w oknie instalacji i uruchom DSH ponownie (Volar 3.x nie działa w ogólnym kanale DSH).',
@@ -1422,6 +1452,8 @@ window.__ModuleLoader__.load({
         newChat: 'Wklej do nowej rozmowy',
         recentChat: 'Wklej do ostatniej rozmowy',
         previewActions: 'Działania podglądu',
+        hotReload: 'Automatyczne odświeżanie podglądów',
+        hotReloadUnavailable: 'Ta wersja DSH nie udostępnia kontrolki automatycznego odświeżania; przełącznik zapisuje tylko preferencję',
         chatFailed: 'Nie udało się wkleić do rozmowy (pole zajęte lub sesja niedostępna)',
         copyFailed: 'Kopiowanie nie powiodło się',
         tableFailed: 'Brak skopiowanego zakresu tabeli: zaznacz komórki i naciśnij ⌘/Ctrl+C, a następnie wklej do rozmowy',
@@ -1435,6 +1467,7 @@ window.__ModuleLoader__.load({
         brokenSymlink: 'O destino do link simbólico não existe: {target}',
         waiting: 'Procurando a definição… {seconds}s decorridos (o primeiro índice pode ser lento)',
         cancel: 'Cancelar',
+        retry: 'Tentar novamente',
         cancelled: 'Consulta cancelada',
         timeout: 'Tempo esgotado após {seconds}s: o serviço de linguagem não responde',
         vueUnsupported: 'A navegação Vue requer @vue/language-server@1.8.27: troque pela janela de instalação e reinicie o DSH por completo (Volar 3.x não funciona no canal genérico do DSH).',
@@ -1445,6 +1478,8 @@ window.__ModuleLoader__.load({
         newChat: 'Colar em nova conversa',
         recentChat: 'Colar na conversa recente',
         previewActions: 'Ações de pré-visualização',
+        hotReload: 'Atualizar visualizações automaticamente',
+        hotReloadUnavailable: 'Esta versão do DSH não expõe um controle de atualização automática; o interruptor apenas salva a preferência',
         chatFailed: 'Não foi possível colar na conversa (entrada ocupada ou sessão indisponível)',
         copyFailed: 'Falha ao copiar',
         tableFailed: 'Nenhum intervalo de tabela copiado: selecione células e pressione ⌘/Ctrl+C antes de colar na conversa',
@@ -1458,6 +1493,7 @@ window.__ModuleLoader__.load({
         brokenSymlink: 'Цель символической ссылки не существует: {target}',
         waiting: 'Поиск определения… прошло {seconds} с (первая индексация может быть медленной)',
         cancel: 'Отмена',
+        retry: 'Повторить',
         cancelled: 'Запрос отменён',
         timeout: 'Тайм-аут через {seconds} с: языковая служба не отвечает',
         vueUnsupported: 'Для переходов Vue нужен @vue/language-server@1.8.27: переключите в диалоге установки и полностью перезапустите DSH (Volar 3.x не работает в общем канале DSH).',
@@ -1468,6 +1504,8 @@ window.__ModuleLoader__.load({
         newChat: 'Вставить в новый диалог',
         recentChat: 'Вставить в недавний диалог',
         previewActions: 'Действия предпросмотра',
+        hotReload: 'Автообновление предпросмотров',
+        hotReloadUnavailable: 'В этой версии DSH нет элемента управления автообновлением; переключатель только сохраняет настройку',
         chatFailed: 'Не удалось вставить в диалог (ввод занят или сеанс недоступен)',
         copyFailed: 'Не удалось скопировать',
         tableFailed: 'Диапазон таблицы не скопирован: выделите ячейки и нажмите ⌘/Ctrl+C, затем вставьте в диалог',
@@ -1481,6 +1519,7 @@ window.__ModuleLoader__.load({
         brokenSymlink: 'ปลายทางซิมลิงก์ไม่มีอยู่: {target}',
         waiting: 'กำลังค้นหาคำจำกัดความ… ผ่านไป {seconds} วินาที (ดัชนีแรกอาจช้า)',
         cancel: 'ยกเลิก',
+        retry: 'ลองใหม่',
         cancelled: 'ยกเลิกคำขอแล้ว',
         timeout: 'หมดเวลาหลัง {seconds} วินาที: เซิร์ฟเวอร์ภาษาไม่ตอบสนอง',
         vueUnsupported: 'การนำทาง Vue ต้องใช้ @vue/language-server@1.8.27: เปลี่ยนผ่านกล่องติดตั้งแล้วเริ่ม DSH ใหม่ทั้งหมด (Volar 3.x ใช้ช่องทาง DSH ทั่วไปไม่ได้)',
@@ -1491,6 +1530,8 @@ window.__ModuleLoader__.load({
         newChat: 'วางในบทสนทนาใหม่',
         recentChat: 'วางในบทสนทนาล่าสุด',
         previewActions: 'การดำเนินการตัวอย่าง',
+        hotReload: 'รีเฟรชตัวอย่างอัตโนมัติ',
+        hotReloadUnavailable: 'DSH เวอร์ชันนี้ไม่มีตัวควบคุมการรีเฟรชอัตโนมัติ สวิตช์เพียงบันทึกการตั้งค่า',
         chatFailed: 'วางในบทสนทนาไม่สำเร็จ (ช่องป้อนข้อมูลไม่ว่างหรือเซสชันไม่พร้อมใช้)',
         copyFailed: 'คัดลอกไม่สำเร็จ',
         tableFailed: 'ยังไม่ได้คัดลอกช่วงตาราง: เลือกเซลล์แล้วกด ⌘/Ctrl+C ก่อนวางในบทสนทนา',
@@ -1504,6 +1545,7 @@ window.__ModuleLoader__.load({
         brokenSymlink: 'Sembolik bağlantı hedefi yok: {target}',
         waiting: 'Tanım aranıyor… {seconds} sn geçti (ilk dizin yavaş olabilir)',
         cancel: 'İptal',
+        retry: 'Yeniden dene',
         cancelled: 'Sorgu iptal edildi',
         timeout: '{seconds} sn sonra zaman aşımı: dil hizmeti yanıt vermiyor',
         vueUnsupported: 'Vue gezinmesi @vue/language-server@1.8.27 gerektirir: kurulum iletişim kutusundan değiştirin ve DSH’yi tamamen yeniden başlatın (Volar 3.x genel DSH kanalında çalışmaz).',
@@ -1514,6 +1556,8 @@ window.__ModuleLoader__.load({
         newChat: 'Yeni konuşmaya yapıştır',
         recentChat: 'Son konuşmaya yapıştır',
         previewActions: 'Önizleme eylemleri',
+        hotReload: 'Önizlemeleri otomatik yenile',
+        hotReloadUnavailable: 'Bu DSH sürümünde otomatik yenileme denetimi yok; anahtar yalnızca tercihi kaydeder',
         chatFailed: 'Konuşmaya yapıştırılamadı (giriş meşgul veya oturum kullanılamıyor)',
         copyFailed: 'Kopyalama başarısız',
         tableFailed: 'Kopyalanmış tablo aralığı yok: hücreleri seçip ⌘/Ctrl+C\'ye basın, sonra sohbete yapıştırın',
@@ -1527,6 +1571,7 @@ window.__ModuleLoader__.load({
         brokenSymlink: 'Đích liên kết tượng trưng không tồn tại: {target}',
         waiting: 'Đang tìm định nghĩa… đã {seconds}s (lần lập chỉ mục đầu có thể chậm)',
         cancel: 'Hủy',
+        retry: 'Thử lại',
         cancelled: 'Đã hủy truy vấn',
         timeout: 'Hết thời gian sau {seconds}s: dịch vụ ngôn ngữ không phản hồi',
         vueUnsupported: 'Điều hướng Vue cần @vue/language-server@1.8.27: chuyển qua hộp thoại cài đặt rồi khởi động lại DSH hoàn toàn (Volar 3.x không hoạt động qua kênh DSH chung).',
@@ -1537,6 +1582,8 @@ window.__ModuleLoader__.load({
         newChat: 'Dán vào cuộc trò chuyện mới',
         recentChat: 'Dán vào cuộc trò chuyện gần đây',
         previewActions: 'Thao tác xem trước',
+        hotReload: 'Tự động làm mới bản xem trước',
+        hotReloadUnavailable: 'Phiên bản DSH này không có điều khiển tự động làm mới; công tắc chỉ lưu tùy chọn',
         chatFailed: 'Không thể dán vào cuộc trò chuyện (ô nhập đang bận hoặc phiên không khả dụng)',
         copyFailed: 'Sao chép thất bại',
         tableFailed: 'Chưa sao chép vùng bảng: hãy chọn ô và nhấn ⌘/Ctrl+C rồi dán vào cuộc trò chuyện',
@@ -2447,7 +2494,7 @@ window.__ModuleLoader__.load({
     /** The plugin's own preview tab type up to 0.3.x, retired in 0.4.0. */
     const LEGACY_PREVIEW_KIND = 'files-workbench-preview'
     const STORAGE_KEY = 'dsh-files-workbench.state.v1'
-    const PLUGIN_VERSION = '0.17.0'
+    const PLUGIN_VERSION = '0.18.0'
     /** The npm package name, also the id the Plugins panel knows the bundle by. */
     const PACKAGE_NAME = 'dsh-files-workbench'
     const CURRENT_KEY = 'current'
@@ -2480,9 +2527,11 @@ window.__ModuleLoader__.load({
     const PREVIEW_MODES = ['tabs', 'replace']
 
     /* Feature switches live above the per-session state: disabling one here is
-     * how a reader avoids a clash with a host-native or third-party feature. */
-    const FEATURE_NAMES = ['copyPath', 'locate', 'navigation', 'selectionMenu', 'addToChat', 'symlinks', 'segmentedPreview', 'previewSearch']
-    const DEFAULT_FEATURES = { copyPath: true, locate: true, navigation: true, selectionMenu: true, addToChat: true, symlinks: true, segmentedPreview: true, previewSearch: true }
+     * how a reader avoids a clash with a host-native or third-party feature.
+     * `hotReload` drives the ninth switch: it aligns the host's own hidden
+     * auto-refresh control with the reader's choice in both directions. */
+    const FEATURE_NAMES = ['copyPath', 'locate', 'navigation', 'selectionMenu', 'addToChat', 'symlinks', 'segmentedPreview', 'previewSearch', 'hotReload']
+    const DEFAULT_FEATURES = { copyPath: true, locate: true, navigation: true, selectionMenu: true, addToChat: true, symlinks: true, segmentedPreview: true, previewSearch: true, hotReload: true }
 
     function loadState() {
       const empty = { pins: {}, previews: {}, modes: {}, ratios: {}, features: { ...DEFAULT_FEATURES } }
@@ -2749,6 +2798,15 @@ window.__ModuleLoader__.load({
         strokeWidth: 1.5, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': 'true',
       }, h('circle', { cx: 7, cy: 7, r: 4.2 }),
       h('path', { d: 'm10.1 10.1 3.3 3.3' }))
+    }
+
+    /* A circular arrow for the preview auto-refresh switch. */
+    function IconRefresh({ size = 16 }) {
+      return h('svg', {
+        width: size, height: size, viewBox: '0 0 16 16', fill: 'none', stroke: 'currentColor',
+        strokeWidth: 1.5, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': 'true',
+      }, h('path', { d: 'M13 8a5 5 0 1 1-1.55-3.6' }),
+      h('path', { d: 'M13.2 2.5v3.3H9.9' }))
     }
 
     /* A code glyph for the menu's click-to-jump toggle: angle brackets. */
@@ -3821,7 +3879,7 @@ window.__ModuleLoader__.load({
          * never let a Vue click spin for the generic bound. */
         const NAV_VUE_TIMEOUT = 20000
         /** Bumped with the Host half; a running older Host gets a restart hint. */
-        const NAV_HOST_REVISION = 4
+        const NAV_HOST_REVISION = 5
         /** A resolved location stays warm this long; a repeated click is instant. */
         const NAV_CACHE_TTL = 30000
         /** Bounded caches keep a long session from growing without limit. */
@@ -4428,6 +4486,31 @@ window.__ModuleLoader__.load({
         }
 
         /**
+         * The Session a preview tab belongs to.
+         *
+         * The address is the authoritative source: it names the Session that
+         * owns the file, and it survives a restored layout whose inventory
+         * entry lost the field. The inventory entry is the fallback for older
+         * Host shapes, and the mounted seat is the last resort so a click still
+         * reaches the Host route (which can resolve the project root from the
+         * file path alone).
+         * @param address - the tab's `dsh-resource://` content id.
+         * @param tab - the inventory entry, when one was found.
+         * @returns a non-empty Session id, or undefined.
+         */
+        function navSessionOfPreview(address, tab) {
+          const fromAddress = navAddressSessionOf(address, FILE_PREFIX)
+          if (typeof fromAddress === 'string' && fromAddress !== '') return fromAddress
+          if (typeof tab?.sessionId === 'string' && tab.sessionId !== '') return tab.sessionId
+          try {
+            const mounted = ctx.sidebarRight.mounted?.getSnapshot?.()
+            return typeof mounted === 'string' && mounted !== '' ? mounted : undefined
+          } catch (_error) {
+            return undefined
+          }
+        }
+
+        /**
          * Resolve the navigation target under one viewport point.
          * @param event - a click-like `{ target, clientX, clientY }`.
          * @returns the full hit, or undefined outside a preview or on whitespace.
@@ -4462,7 +4545,7 @@ window.__ModuleLoader__.load({
             ? undefined
             : (paneNode.getAttribute('data-dockkit-pane') ?? paneNode.getAttribute('data-dockkit-float') ?? undefined)
           return {
-            sessionId: tab.sessionId,
+            sessionId: navSessionOfPreview(address, tab),
             address,
             tabId,
             paneId,
@@ -4595,6 +4678,199 @@ window.__ModuleLoader__.load({
             : h('span', { style: style.menuState, 'data-files-workbench-menu-state': state }, state))
         }
 
+        /* ------------------------------------------------------ navigation failure */
+
+        /* Failure presentation and the install/reopen recovery paths. This
+         * section owns what the reader sees; 69-nav-io owns when a navigation
+         * runs. Keeping the policy here leaves the orchestration section inside
+         * the 800-line budget. */
+
+        /* The missing-Host-route notice is a page-session diagnosis: one toast
+         * is enough, repeated clicks must not re-nag. */
+        let navRouteMissingNotified = false
+
+        /** Map one failure to the message the user sees, naming the file type when the profile simply has no server for it. / */
+        function navFailureText(code, extension) {
+          const key = navMessageKeyFor(code)
+          if (key === 'nav.noProvider' && extension !== '') return t(key, { ext: extension })
+          return t(key)
+        }
+
+        /** Print one failure for diagnosis; the user never needs it, but a
+         * Console warning names the exact code, file, and whether the request
+         * had to fall back to a file-only query. / */
+        function navDebugFailure(code, filePath, sessionId) {
+          try {
+            console.warn('files-workbench: navigation failed', {
+              code,
+              filePath,
+              sessionId: typeof sessionId === 'string' && sessionId !== '' ? 'present' : 'missing',
+            })
+          } catch (_error) { /* a closed console is not a failure */ }
+        }
+
+        /**
+         * Reopen the install/configure dialog for one extension on demand.
+         *
+         * The first click per extension does one automatic setup attempt and one
+         * dialog; after dismissal later clicks only show a light toast. That kept
+         * the page from nagging, but left no way back without reloading. The
+         * toast's action button calls this: it retries detection (never installs
+         * on its own) and shows the same dialog again.
+         */
+        async function navReopenInstall(extension, hit, options) {
+          navInstallDismissed.delete(extension)
+          const setup = await navRequestSetup(extension, false)
+          if (setup.ok === true) {
+            navCache.clear()
+            if (hit !== undefined) void navJump(hit, options, true)
+            else navShowToast(navInstallText('autoReady', { ext: extension }))
+            return
+          }
+          if (setup.status === 'needs-install') {
+            if (typeof setup.manualCommand === 'string') {
+              navShowInstallDialog(extension, {
+                mode: 'install',
+                manualCommand: setup.manualCommand,
+                manualRequires: setup.manualRequires,
+                hit,
+                options,
+              })
+              return
+            }
+            navShowInstallDialog(extension, { mode: 'install', package: setup.package, hit, options })
+            return
+          }
+          if (setup.status === 'needs-manual-install') {
+            navShowInstallDialog(extension, {
+              mode: 'install',
+              manualCommand: setup.command,
+              manualRequires: setup.requires,
+              hit,
+              options,
+            })
+            return
+          }
+          navShowInstallDialog(extension, { mode: 'copy', hit, options })
+        }
+
+        /** Whether a failure should open the install dialog instead of a toast. / */
+        function navWantsInstallDialog(code, extension) {
+          if (extension === '') return false
+          if (code !== 'LSP_UNAVAILABLE' && code !== 'lsp-unavailable') return false
+          return navInstallDismissed.has(extension) !== true
+        }
+
+
+        /**
+         * Present one failed navigation: timeout, missing route, transport
+         * failure, missing server, or a generic code. The caller has already
+         * checked cancellation and the navigation generation.
+         * @param hit - the click that started the query.
+         * @param options - navigation options.
+         * @param result - `{ ok:false, code, message? }` from the transport.
+         * @param extension - lowercase file extension.
+         * @param started - query start time for elapsed messages.
+         * @param autoRetry - whether the automatic setup retry already ran.
+         * @param generation - navigation generation that requested this failure.
+         * @returns nothing; the failure has been presented.
+         */
+        async function navHandleFailure(hit, options, result, extension, started, autoRetry, generation) {
+          const filePath = navAddressPathOf(hit.address, FILE_PREFIX) ?? ''
+          navClearToast()
+          navDebugFailure(result.code, filePath, hit.sessionId)
+          if (result.code === 'timeout') {
+            if (extension === '.vue') {
+              navShowToast(navMenuText('vueUnsupported'), false, false, 15000, true)
+              return
+            }
+            const seconds = Math.max(1, Math.round((Date.now() - started) / 1000))
+            navShowToast(navFillTemplate(navMenuText('timeout'), { seconds }), false, false, 8000)
+            return
+          }
+          /* The Host half is only mounted at launch: a route that is missing,
+           * rejects POST, or predates this client answers here. Reopening
+           * cannot fix that, restarting DSH can. */
+          if (result.code === 'method-not-allowed' || result.code === 'http-404' || result.code === 'http-405') {
+            if (navRouteMissingNotified !== true) {
+              navRouteMissingNotified = true
+              navShowToast(navMenuText('hostStale'), false, false, 15000, true)
+            }
+            return
+          }
+          /* A transport blip, an internal error, or a request the loaded Host
+           * half could not understand: keep the reason visible and offer a
+           * retry instead of a toast that expires before it is read. */
+          const retryable = result.code === 'network' || result.code === 'internal'
+            || result.code === 'invalid-arguments' || result.code === 'invalid-json'
+            || result.code === 'http-400' || result.code === 'http-500'
+            || result.code === 'http-502' || result.code === 'http-503' || result.code === 'http-504'
+          if (retryable) {
+            navShowToast(navFailureText(result.code, extension), true, false, 0, true, {
+              label: navMenuText('retry'),
+              onClick: () => { void navJump(hit, options) },
+            })
+            return
+          }
+          const noServer = result.code === 'LSP_UNAVAILABLE' || result.code === 'lsp-unavailable'
+          if (noServer && extension !== '' && autoRetry !== true && navAutoAttempted.has(extension) !== true) {
+            navAutoAttempted.add(extension)
+            navShowToast(navInstallText('autoSetup', { ext: extension }))
+            const setup = await navRequestSetup(extension, false)
+            if (generation !== navGeneration) return
+            if (setup.ok === true) {
+              navCache.clear()
+              void navJump(hit, options, true)
+              return
+            }
+            if (setup.status === 'needs-install') {
+              if (typeof setup.manualCommand === 'string') {
+                navShowInstallDialog(extension, {
+                  mode: 'install',
+                  manualCommand: setup.manualCommand,
+                  manualRequires: setup.manualRequires,
+                  hit,
+                  options,
+                })
+                return
+              }
+              navShowInstallDialog(extension, { mode: 'install', package: setup.package, hit, options })
+              return
+            }
+            if (setup.status === 'needs-manual-install') {
+              navShowInstallDialog(extension, {
+                mode: 'install',
+                manualCommand: setup.command,
+                manualRequires: setup.requires,
+                hit,
+                options,
+              })
+              return
+            }
+            if (setup.status !== 'unsupported') {
+              navShowToast(navInstallText('autoFailed'))
+            }
+            navShowInstallDialog(extension, { mode: 'copy', hit, options })
+            return
+          }
+          if (navWantsInstallDialog(result.code, extension)) {
+            navShowInstallDialog(extension, { mode: 'copy', hit, options })
+            return
+          }
+          if (extension !== '' && (result.code === 'LSP_UNAVAILABLE' || result.code === 'lsp-unavailable')) {
+            /* The one-shot automatic attempt is used up or the dialog was
+             * dismissed: keep the light toast, but offer a way back into the
+             * dialog without reloading the page. */
+            navShowToast(navFailureText(result.code, extension), false, false, NAV_TOAST_MS, true, {
+              label: navInstallText('configure'),
+              onClick: () => { void navReopenInstall(extension, hit, options) },
+            })
+            return
+          }
+          navShowToast(navFailureText(result.code, extension))
+          return
+        }
+
         /* --------------------------------------------------------- navigation io */
 
         /* Browser side of code navigation: query route, per-pane history, picker, toast. */
@@ -4659,10 +4935,14 @@ window.__ModuleLoader__.load({
 
         let navToastTimer = 0
         let navActiveQuery = null
+        /* Every click owns a generation; an older query may not commit after a
+         * newer click (or a cancel) has started. */
+        let navGeneration = 0
         let navVueChecked = false
         let navStaleHostNotified = false
 
         function navCancelQuery() {
+          navGeneration += 1
           const active = navActiveQuery
           if (active === undefined || active === null) return
           active.cancelled = true
@@ -4670,6 +4950,24 @@ window.__ModuleLoader__.load({
           try { active.controller.abort() } catch (_error) { /* already aborted */ }
           navClearToast()
           navShowToast(navMenuText('cancelled'))
+        }
+
+        /**
+         * Begin one navigation generation, invalidating and aborting any older
+         * request. The newest click owns the UI; a stale response is dropped by
+         * comparing its captured generation before commit or toast.
+         * @returns the new generation token.
+         */
+        function navBeginGeneration() {
+          navGeneration += 1
+          navClearToast()
+          const active = navActiveQuery
+          if (active !== null && active !== undefined) {
+            active.cancelled = true
+            navActiveQuery = null
+            try { active.controller.abort() } catch (_error) { /* already aborted */ }
+          }
+          return navGeneration
         }
 
         function navShowToast(text, sticky, cancelable, durationMs, closable, action) {
@@ -4734,9 +5032,10 @@ window.__ModuleLoader__.load({
         async function navResolveFileAddress(address) {
           if (getSnapshot().features?.symlinks === false) return { address }
           if (typeof address !== 'string' || !address.startsWith(FILE_PREFIX + 'session/')) return { address }
-          const path = navAddressPathOf(address, FILE_PREFIX)
+          const rawPath = navAddressPathOf(address, FILE_PREFIX)
           const sessionId = navAddressSessionOf(address, FILE_PREFIX)
-          if (typeof path !== 'string' || path === '' || sessionId === undefined) return { address }
+          if (typeof rawPath !== 'string' || rawPath === '' || sessionId === undefined) return { address }
+          const path = navAbsoluteFilePath(rawPath, sessionId)
           const result = await navRequestResolve(path)
           if (result.ok !== true) {
             return { address, ...(result.code === 'broken-symlink' ? { code: 'broken-symlink', target: result.target } : {}) }
@@ -4749,72 +5048,6 @@ window.__ModuleLoader__.load({
           const table = NAV_MENU_STRINGS[navActiveLocale()] ?? NAV_MENU_STRINGS.en
           const template = table.brokenSymlink ?? NAV_MENU_STRINGS.en.brokenSymlink ?? ''
           return navFillTemplate(template, { target: String(target === undefined || target === null ? '' : target) })
-        }
-
-        /** Map one failure to the message the user sees, naming the file type when the profile simply has no server for it. / */
-        function navFailureText(code, extension) {
-          const key = navMessageKeyFor(code)
-          if (key === 'nav.noProvider' && extension !== '') return t(key, { ext: extension })
-          return t(key)
-        }
-
-        /** Print one failure for diagnosis; the user never needs it, but the Console row names the exact code and file the Host refused. / */
-        function navDebugFailure(code, filePath) {
-          try {
-            console.debug('files-workbench: navigation failed', { code, filePath })
-          } catch (_error) { /* a closed console is not a failure */ }
-        }
-
-        /**
-         * Reopen the install/configure dialog for one extension on demand.
-         *
-         * The first click per extension does one automatic setup attempt and one
-         * dialog; after dismissal later clicks only show a light toast. That kept
-         * the page from nagging, but left no way back without reloading. The
-         * toast's action button calls this: it retries detection (never installs
-         * on its own) and shows the same dialog again.
-         */
-        async function navReopenInstall(extension, hit, options) {
-          navInstallDismissed.delete(extension)
-          const setup = await navRequestSetup(extension, false)
-          if (setup.ok === true) {
-            navCache.clear()
-            if (hit !== undefined) void navJump(hit, options, true)
-            else navShowToast(navInstallText('autoReady', { ext: extension }))
-            return
-          }
-          if (setup.status === 'needs-install') {
-            if (typeof setup.manualCommand === 'string') {
-              navShowInstallDialog(extension, {
-                mode: 'install',
-                manualCommand: setup.manualCommand,
-                manualRequires: setup.manualRequires,
-                hit,
-                options,
-              })
-              return
-            }
-            navShowInstallDialog(extension, { mode: 'install', package: setup.package, hit, options })
-            return
-          }
-          if (setup.status === 'needs-manual-install') {
-            navShowInstallDialog(extension, {
-              mode: 'install',
-              manualCommand: setup.command,
-              manualRequires: setup.requires,
-              hit,
-              options,
-            })
-            return
-          }
-          navShowInstallDialog(extension, { mode: 'copy', hit, options })
-        }
-
-        /** Whether a failure should open the install dialog instead of a toast. / */
-        function navWantsInstallDialog(code, extension) {
-          if (extension === '') return false
-          if (code !== 'LSP_UNAVAILABLE' && code !== 'lsp-unavailable') return false
-          return navInstallDismissed.has(extension) !== true
         }
 
         /** The page's active locale, falling back to English. / */
@@ -4959,39 +5192,6 @@ window.__ModuleLoader__.load({
 
         const navCache = createNavCache()
 
-        /** Run one definition query through the Host bridge. / */
-        async function navRequestQuery(sessionId, filePath, position, options) {
-          const external = options === undefined ? undefined : options.signal
-          const timeoutMs = options !== undefined && typeof options.timeoutMs === 'number' ? options.timeoutMs : NAV_QUERY_TIMEOUT
-          const controller = new AbortController()
-          const timer = setTimeout(() => controller.abort(), timeoutMs)
-          const onAbort = () => { try { controller.abort() } catch (_error) { /* already aborted */ } }
-          if (external !== undefined) {
-            if (external.aborted === true) return { ok: false, code: 'cancelled' }
-            external.addEventListener('abort', onAbort, { once: true })
-          }
-          try {
-            const response = await fetch(NAV_ROUTE, {
-              method: 'POST',
-              headers: { 'content-type': 'application/json', accept: 'application/json' },
-              body: JSON.stringify({ sessionId, filePath, position }),
-              signal: controller.signal,
-            })
-            if (response.ok !== true) return { ok: false, code: 'http-' + response.status }
-            const payload = await response.json()
-            if (payload === null || typeof payload !== 'object' || payload.ok !== true) {
-              return { ok: false, code: payload !== null && typeof payload === 'object' && typeof payload.code === 'string' ? payload.code : 'lsp-failed' }
-            }
-            return { ok: true, locations: Array.isArray(payload.locations) ? payload.locations : [] }
-          } catch (error) {
-            if (external !== undefined && external.aborted === true) return { ok: false, code: 'cancelled' }
-            return { ok: false, code: error !== null && error !== undefined && error.name === 'AbortError' ? 'timeout' : 'network' }
-          } finally {
-            clearTimeout(timer)
-            if (external !== undefined) external.removeEventListener('abort', onAbort)
-          }
-        }
-
         /** Ask the Host half to detect, optionally install, register, and persist one extension's language server. / */
         async function navRequestSetup(extension, install, extra) {
           const controller = new AbortController()
@@ -5019,12 +5219,37 @@ window.__ModuleLoader__.load({
           }
         }
 
+        /**
+         * Make a preview address absolute before it reaches the Host route.
+         * Host file tabs may carry workspace-relative paths (a chat file link,
+         * a restored tab); the LSP route deliberately requires absolute paths.
+         * The Session cwd is the workspace root in DSH, and the Host repeats
+         * the same resolution for older clients.
+         * @param path - path decoded from a file address.
+         * @param sessionId - owning Session id, when the address carries one.
+         * @returns the absolute path when resolvable, the input otherwise.
+         */
+        function navAbsoluteFilePath(path, sessionId) {
+          if (typeof path !== 'string' || path === '') return path
+          if (path.startsWith('/') || /^[A-Za-z]:[\\/]/.test(path) || path.startsWith('\\\\')) return path
+          try {
+            const session = ctx.sessions.list.getSnapshot().byId[sessionId]
+            const cwd = session === undefined || session === null ? undefined : session.cwd
+            if (typeof cwd === 'string' && cwd !== '') {
+              const base = cwd.replace(/[\\/]+$/, '')
+              const relative = path.replace(/^\.?[\\/]/, '')
+              return base + '/' + relative
+            }
+          } catch (_error) { /* a missing Session list is not fatal */ }
+          return path
+        }
+
         /** Resolve a click into definition rows, reusing a recent answer. / */
         async function navLookup(hit, options) {
-          const filePath = navAddressPathOf(hit.address, FILE_PREFIX)
+          const filePath = navAbsoluteFilePath(navAddressPathOf(hit.address, FILE_PREFIX), hit.sessionId)
           if (typeof filePath !== 'string' || filePath === '') return { ok: false, code: 'bad-address' }
           const position = navClampPosition(hit.line - 1, hit.character)
-          const key = filePath + '|' + position.line + '|' + position.character
+          const key = String(hit.sessionId ?? '') + '|' + filePath + '|' + position.line + '|' + position.character
           const cached = navCache.get(key)
           if (cached !== undefined) return cached
           const result = await navRequestQuery(hit.sessionId, filePath, position, options)
@@ -5066,14 +5291,31 @@ window.__ModuleLoader__.load({
         /** Run one click: no definition, one definition, or a picker. / */
         async function navJump(hit, options, autoRetry) {
           if (navState.picker !== undefined) return
-          const filePath = navAddressPathOf(hit.address, FILE_PREFIX) ?? ''
+          const generation = navBeginGeneration()
+          const filePath = navAbsoluteFilePath(navAddressPathOf(hit.address, FILE_PREFIX) ?? '', hit.sessionId)
           const extension = navExtensionOf(filePath)
+          /* A profile whose Host reports no LSP seam cannot be repaired by the
+           * language-server installer: say so instead of opening a copy dialog
+           * that would not change the outcome. */
+          if (navSeamAvailable === false) {
+            /* The first status answer can arrive before the LSP plugin finishes
+             * activating; a permanent false would block a seam that mounts a
+             * moment later. Revalidate on demand before refusing the click. */
+            await navProbeStatus(true)
+            if (generation !== navGeneration) return
+            if (navSeamAvailable === false) {
+              navDebugFailure('lsp-unavailable', filePath, hit.sessionId)
+              navShowToast(t('nav.unavailable'))
+              return
+            }
+          }
           /* Vue: check the installed flavor first. Volar 3.x cannot answer
            * definitions through the generic channel; the setup route offers the
            * pinned compatible Volar 1.x (in-process TypeScript) instead. */
           if (extension === '.vue' && navVueChecked !== true) {
             navVueChecked = true
             const setup = await navRequestSetup(extension, false)
+            if (generation !== navGeneration) return
             if (setup.status === 'needs-install') {
               navShowInstallDialog(extension, { mode: 'install', package: setup.package, hit, options })
               return
@@ -5084,7 +5326,7 @@ window.__ModuleLoader__.load({
           }
           const started = Date.now()
           const controller = new AbortController()
-          const active = { controller, cancelled: false, started }
+          const active = { controller, cancelled: false, started, generation }
           navActiveQuery = active
           const waitingText = () => {
             const seconds = Math.max(0, Math.round((Date.now() - started) / 1000))
@@ -5103,77 +5345,17 @@ window.__ModuleLoader__.load({
           clearTimeout(slowTimer)
           clearInterval(interval)
           if (navActiveQuery === active) navActiveQuery = undefined
+          if (generation !== navGeneration) return
           if (active.cancelled === true || result.code === 'cancelled') return
           if (result.ok !== true) {
-            navClearToast()
-            navDebugFailure(result.code, filePath)
-            if (result.code === 'timeout') {
-              if (extension === '.vue') {
-                navShowToast(navMenuText('vueUnsupported'), false, false, 15000, true)
-                return
-              }
-              const seconds = Math.max(1, Math.round((Date.now() - started) / 1000))
-              navShowToast(navFillTemplate(navMenuText('timeout'), { seconds }), false, false, 8000)
-              return
-            }
-            const noServer = result.code === 'LSP_UNAVAILABLE' || result.code === 'lsp-unavailable'
-            if (noServer && extension !== '' && autoRetry !== true && navAutoAttempted.has(extension) !== true) {
-              navAutoAttempted.add(extension)
-              navShowToast(navInstallText('autoSetup', { ext: extension }))
-              const setup = await navRequestSetup(extension, false)
-              if (setup.ok === true) {
-                navCache.clear()
-                void navJump(hit, options, true)
-                return
-              }
-              if (setup.status === 'needs-install') {
-                if (typeof setup.manualCommand === 'string') {
-                  navShowInstallDialog(extension, {
-                    mode: 'install',
-                    manualCommand: setup.manualCommand,
-                    manualRequires: setup.manualRequires,
-                    hit,
-                    options,
-                  })
-                  return
-                }
-                navShowInstallDialog(extension, { mode: 'install', package: setup.package, hit, options })
-                return
-              }
-              if (setup.status === 'needs-manual-install') {
-                navShowInstallDialog(extension, {
-                  mode: 'install',
-                  manualCommand: setup.command,
-                  manualRequires: setup.requires,
-                  hit,
-                  options,
-                })
-                return
-              }
-              if (setup.status !== 'unsupported') {
-                navShowToast(navInstallText('autoFailed'))
-              }
-              navShowInstallDialog(extension, { mode: 'copy', hit, options })
-              return
-            }
-            if (navWantsInstallDialog(result.code, extension)) {
-              navShowInstallDialog(extension, { mode: 'copy', hit, options })
-              return
-            }
-            if (extension !== '' && (result.code === 'LSP_UNAVAILABLE' || result.code === 'lsp-unavailable')) {
-              /* The one-shot automatic attempt is used up or the dialog was
-               * dismissed: keep the light toast, but offer a way back into the
-               * dialog without reloading the page. */
-              navShowToast(navFailureText(result.code, extension), false, false, NAV_TOAST_MS, true, {
-                label: navInstallText('configure'),
-                onClick: () => { void navReopenInstall(extension, hit, options) },
-              })
-              return
-            }
-            navShowToast(navFailureText(result.code, extension))
+            await navHandleFailure(hit, options, result, extension, started, autoRetry, generation)
             return
           }
+
           navClearToast()
+          /* A working route clears the one-shot diagnosis so a later Host
+           * restart surfaces its own notice again. */
+          navRouteMissingNotified = false
           const locations = navDedupeLocations(result.locations)
           if (locations.length === 0) {
             navShowToast(t('nav.noDefinition'))
@@ -5256,6 +5438,10 @@ window.__ModuleLoader__.load({
             event.preventDefault()
             event.stopPropagation()
             navHideUnderline()
+            /* A click is the best moment to recover a status probe that failed
+             * during boot: it refreshes the guide path / revision notice and
+             * never blocks the query below. */
+            void navProbeStatus()
             void navJump(hit, { newTab: event.shiftKey === true })
           }
 
@@ -5332,15 +5518,154 @@ window.__ModuleLoader__.load({
         }
 
         function installNavigation() {
-          let cleanup
           let disposed = false
-          let probe
-          try {
-            probe = fetch(NAV_STATUS_ROUTE, { headers: { accept: 'application/json' } })
-          } catch (error) {
-            probe = Promise.reject(error)
+          let timer = 0
+          let attempt = 0
+          const delays = [1000, 3000, 10000, 30000]
+          const schedule = () => {
+            if (disposed || navStatusKnown) return
+            void navProbeStatus(true).then(ok => {
+              if (disposed || ok === true || navStatusKnown) return
+              /* Four probes cover a normal Host restart; after that a tab
+               * becoming visible or the next click recovers the status instead
+               * of a permanent 30s poll. */
+              if (attempt >= delays.length) return
+              const wait = delays[attempt]
+              attempt += 1
+              timer = setTimeout(schedule, wait)
+            })
           }
-          Promise.resolve(probe)
+          const onVisible = () => {
+            if (document.visibilityState !== 'visible') return
+            attempt = 0
+            schedule()
+          }
+          document.addEventListener('visibilitychange', onVisible)
+          schedule()
+          /* Attach first: a status probe that fails during boot must not cost
+           * this page its navigation for the rest of the session. */
+          const detach = navAttach()
+          return () => {
+            disposed = true
+            document.removeEventListener('visibilitychange', onVisible)
+            if (timer !== 0) {
+              clearTimeout(timer)
+              timer = 0
+            }
+            detach()
+          }
+        }
+
+        /** How long a transient query failure waits before its one retry. */
+        const NAV_RETRY_DELAY_MS = 600
+        /** Statuses worth one automatic retry; parameter mistakes never are. */
+        const NAV_RETRYABLE_CODES = new Set(['network', 'http-502', 'http-503', 'http-504'])
+
+        /** The JSON body of one definition query, omitting an empty session. / */
+        function navQueryBody(sessionId, filePath, position) {
+          const body = { filePath, position }
+          if (typeof sessionId === 'string' && sessionId !== '') body.sessionId = sessionId
+          return body
+        }
+
+        /** Read the Host's structured refusal, or fall back to the HTTP status. / */
+        async function navQueryFailure(response) {
+          let code = 'http-' + response.status
+          let message
+          try {
+            const payload = await response.json()
+            if (payload !== null && typeof payload === 'object') {
+              if (typeof payload.code === 'string' && payload.code !== '') code = payload.code
+              if (typeof payload.message === 'string' && payload.message !== '') message = payload.message
+            }
+          } catch (_error) {
+            /* A non-JSON refusal keeps the status code */
+          }
+          return message === undefined ? { ok: false, code } : { ok: false, code, message }
+        }
+
+        /** Run one attempt of one definition query through the Host bridge. / */
+        async function navRequestQueryOnce(sessionId, filePath, position, options) {
+          const external = options === undefined ? undefined : options.signal
+          const timeoutMs = options !== undefined && typeof options.timeoutMs === 'number' ? options.timeoutMs : NAV_QUERY_TIMEOUT
+          const controller = new AbortController()
+          const timer = setTimeout(() => controller.abort(), timeoutMs)
+          const onAbort = () => { try { controller.abort() } catch (_error) { /* already aborted */ } }
+          if (external !== undefined) {
+            if (external.aborted === true) return { ok: false, code: 'cancelled' }
+            external.addEventListener('abort', onAbort, { once: true })
+          }
+          try {
+            const response = await fetch(NAV_ROUTE, {
+              method: 'POST',
+              headers: { 'content-type': 'application/json', accept: 'application/json' },
+              body: JSON.stringify(navQueryBody(sessionId, filePath, position)),
+              signal: controller.signal,
+            })
+            if (response.ok !== true) return await navQueryFailure(response)
+            const payload = await response.json()
+            if (payload === null || typeof payload !== 'object' || payload.ok !== true) {
+              if (payload !== null && typeof payload === 'object' && typeof payload.code === 'string') {
+                return typeof payload.message === 'string'
+                  ? { ok: false, code: payload.code, message: payload.message }
+                  : { ok: false, code: payload.code }
+              }
+              return { ok: false, code: 'lsp-failed' }
+            }
+            return { ok: true, locations: Array.isArray(payload.locations) ? payload.locations : [] }
+          } catch (error) {
+            if (external !== undefined && external.aborted === true) return { ok: false, code: 'cancelled' }
+            return { ok: false, code: error !== null && error !== undefined && error.name === 'AbortError' ? 'timeout' : 'network' }
+          } finally {
+            clearTimeout(timer)
+            if (external !== undefined) external.removeEventListener('abort', onAbort)
+          }
+        }
+
+        /**
+         * Run one definition query, retrying a transient transport failure once.
+         *
+         * The Host can be mid-reconnect (the page logs a lost connection) or be
+         * restarted by a plugin update; a second attempt a moment later is
+         * usually enough, while an invalid request or a missing route is not
+         * worth repeating.
+         */
+        async function navRequestQuery(sessionId, filePath, position, options) {
+          const first = await navRequestQueryOnce(sessionId, filePath, position, options)
+          if (first.ok === true || !NAV_RETRYABLE_CODES.has(first.code)) return first
+          const signal = options === undefined ? undefined : options.signal
+          if (signal !== undefined && signal.aborted === true) return { ok: false, code: 'cancelled' }
+          await new Promise(resolveWait => setTimeout(resolveWait, NAV_RETRY_DELAY_MS))
+          if (signal !== undefined && signal.aborted === true) return { ok: false, code: 'cancelled' }
+          return navRequestQueryOnce(sessionId, filePath, position, options)
+        }
+
+        /* One status probe at a time. A successful probe is not repeated; a
+         * failed one may be retried after a short cooldown. The probe only
+         * supplies the guide path and the Host revision: navigation itself must
+         * not depend on it, because the Host is often still booting (or briefly
+         * disconnected) when the page's first click arrives. */
+        let navStatusProbe = null
+        let navStatusKnown = false
+        let navStatusCooldownUntil = 0
+        /* `undefined` until the first successful probe: a click before that
+         * still queries the Host so a booting seam can answer. `false` means
+         * the Host reported no LSP seam at all, which the install flow cannot
+         * fix (that needs a DSH restart with the bundle mounted). */
+        let navSeamAvailable
+
+        /** Read the Host half's status without gating the click listener on it. / */
+        function navProbeStatus(force) {
+          if (navStatusKnown && force !== true) return Promise.resolve(true)
+          if (navStatusProbe !== null) return navStatusProbe
+          if (force !== true && Date.now() < navStatusCooldownUntil) return Promise.resolve(false)
+          let request
+          try {
+            request = fetch(NAV_STATUS_ROUTE, { headers: { accept: 'application/json' } })
+          } catch (error) {
+            request = Promise.reject(error)
+          }
+          navStatusProbe = Promise.resolve(request)
             .then(response => (response.ok === true ? response.json() : undefined))
             .then(payload => {
               if (payload === null || typeof payload !== 'object') return false
@@ -5349,20 +5674,16 @@ window.__ModuleLoader__.load({
                 navStaleHostNotified = true
                 navShowToast(navMenuText('hostStale'), false, false, 15000, true)
               }
-              return payload.available === true
+              navSeamAvailable = payload.available === true
+              navStatusKnown = true
+              return true
             })
             .catch(() => false)
-            .then(available => {
-              if (disposed || available !== true) return
-              cleanup = navAttach()
-            })
-          return () => {
-            disposed = true
-            if (cleanup !== undefined) {
-              cleanup()
-              cleanup = undefined
-            }
-          }
+            .finally(() => { navStatusProbe = null })
+          return navStatusProbe.then(ok => {
+            if (ok !== true) navStatusCooldownUntil = Date.now() + 5000
+            return ok
+          })
         }
 
         /**
@@ -5771,6 +6092,13 @@ window.__ModuleLoader__.load({
               checked: state.features.previewSearch !== false,
               probe: 'data-files-workbench-toggle-preview-search',
               onClick: () => choose(() => setFeature('previewSearch', state.features.previewSearch === false)),
+            }),
+            h(MenuItem, {
+              label: navMenuText('hotReload'),
+              icon: h(IconRefresh),
+              checked: state.features.hotReload !== false,
+              probe: 'data-files-workbench-toggle-hot-reload',
+              onClick: () => choose(() => setFeature('hotReload', state.features.hotReload === false)),
             }),
             h('div', { style: style.menuDivider, role: 'separator' }),
             h(MenuItem, {
@@ -6334,7 +6662,7 @@ window.__ModuleLoader__.load({
           if (typeof address !== 'string' || !address.startsWith(FILE_PREFIX + 'session/')) return undefined
           const path = navAddressPathOf(address, FILE_PREFIX)
           if (typeof path !== 'string' || path === '') return undefined
-          return { tab, sessionId: tab.sessionId, path }
+          return { tab, sessionId: navSessionOfPreview(address, tab), path }
         }
 
         /** The tab wrapper (title or body) that carries one id and, optionally, a marker. */
@@ -6895,6 +7223,175 @@ window.__ModuleLoader__.load({
             onPointerDown: event => { event.stopPropagation() },
             onClick: openMenu,
           }, h(IconCopy, { size: 14 }), h(IconChevronDown, { size: 10 })))
+        }
+
+        /* ---------------------------------------------------- preview hot reload */
+
+        /* DSH's own text/code preview already watches the file resource and
+         * reloads on a version change. Its single control is a hidden
+         * `[data-textpreview-tool="auto-refresh"]` button whose `aria-pressed`
+         * mirrors the preview store (default on). This feature does not read a
+         * file and adds no route: it keeps that host control aligned with the
+         * plugin's ninth switch, in both directions, for every preview tab the
+         * host draws. The button stays the host's; the plugin only presses it
+         * the way the file-tree switch presses the host's hidden-files eye. */
+
+        const HOT_RELOAD_CONTROL = '[data-textpreview-tool="auto-refresh"]'
+        /** Coalesce a burst of host mutations into one alignment pass. */
+        const HOT_RELOAD_DEBOUNCE_MS = 120
+        /** Ignore the observer echo of a click this feature itself made. */
+        const HOT_RELOAD_CLICK_GUARD_MS = 500
+
+        let hotReloadTimer = 0
+        let hotReloadUnavailableLogged = false
+        /* A preview body can be committed a frame before its toolbar; wait a
+         * short grace period before declaring the host contract unavailable. */
+        let hotReloadMissingSince = 0
+        let hotReloadUnavailableNotified = false
+        /* A one-shot check after the grace period: no host mutation follows a
+         * stable missing-control state, so without this timer the notice would
+         * never be reached. */
+        let hotReloadGraceTimer = 0
+        /* The last click this feature aimed at one control, so a re-render
+         * between the click and React's state commit never double-toggles. */
+        const hotReloadClickedAt = new WeakMap()
+
+        /**
+         * Align one host control with the switch state.
+         * @param control - the host's auto-refresh button.
+         * @param want - whether auto refresh should be on.
+         * @returns whether this call pressed the control.
+         */
+        function hotReloadAlign(control, want) {
+          /* Only a control that states its state may be pressed: an unknown
+           * attribute could mean a future host shape where a click inverts a
+           * state this feature cannot read. */
+          const value = control.getAttribute('aria-pressed')
+          if (value !== 'true' && value !== 'false') return false
+          const pressed = value === 'true'
+          if (pressed === want) return false
+          const now = Date.now()
+          const last = hotReloadClickedAt.get(control)
+          if (last !== undefined && last.want === want && now - last.at < HOT_RELOAD_CLICK_GUARD_MS) return false
+          hotReloadClickedAt.set(control, { at: now, want })
+          try {
+            control.click()
+            return true
+          } catch (_error) {
+            return false
+          }
+        }
+
+        /**
+         * Align every open preview with `features.hotReload`.
+         *
+         * Runs in both directions: off must actually stop the host's own
+         * default-on reload, otherwise the switch would only change a check
+         * mark. `NAV_TAB` scoping keeps the file tree's separate hidden
+         * `data-files-auto-refresh` control out of this pass.
+         * @returns nothing.
+         */
+        function hotReloadSync() {
+          hotReloadTimer = 0
+          const want = getSnapshot().features?.hotReload !== false
+          let controls = 0
+          for (const control of document.querySelectorAll(HOT_RELOAD_CONTROL)) {
+            if (control.closest(NAV_TAB) === null) continue
+            controls += 1
+            hotReloadAlign(control, want)
+          }
+          const previews = controls === 0
+            ? document.querySelectorAll('[data-textpreview-body], [data-pdf-preview], [data-document-markdown]').length
+            : 0
+          if (want && controls === 0 && previews > 0) {
+            /* Text bodies exist but no control does: the host changed its
+             * toolbar contract. Keep the switch usable, but tell the reader once
+             * that the preference cannot take effect in this DSH version. The
+             * grace period avoids a false alarm between body and toolbar. */
+            if (hotReloadMissingSince === 0) {
+              hotReloadMissingSince = Date.now()
+              if (hotReloadGraceTimer === 0) {
+                hotReloadGraceTimer = setTimeout(() => {
+                  hotReloadGraceTimer = 0
+                  hotReloadSync()
+                }, 2600)
+              }
+            } else if (Date.now() - hotReloadMissingSince > 2500 && hotReloadUnavailableLogged !== true) {
+              hotReloadUnavailableLogged = true
+              try {
+                console.info('files-workbench: auto refresh control unavailable', { previews })
+              } catch (_error) { /* a closed console is not a failure */ }
+              if (hotReloadUnavailableNotified !== true) {
+                hotReloadUnavailableNotified = true
+                navShowToast(navMenuText('hotReloadUnavailable'), false, false, 8000, true)
+              }
+            }
+          } else if (!want || controls > 0 || previews === 0) {
+            hotReloadMissingSince = 0
+            if (hotReloadGraceTimer !== 0) {
+              clearTimeout(hotReloadGraceTimer)
+              hotReloadGraceTimer = 0
+            }
+          }
+        }
+
+        /** Coalesce one alignment pass into the next debounce window. */
+        function hotReloadSchedule() {
+          if (hotReloadTimer !== 0) return
+          hotReloadTimer = setTimeout(hotReloadSync, HOT_RELOAD_DEBOUNCE_MS)
+        }
+
+        /**
+         * Watch preview tabs and their header controls for the plugin's life.
+         *
+         * The observer sees only the host's own DOM: it reads `aria-pressed`
+         * and presses the control, and never inserts, wraps or rewrites a node.
+         * @returns the disposer removing the observer and the subscriptions.
+         */
+        function installHotReloadFeature() {
+          /* The loader runs after the document exists; a defensive no-op keeps
+           * a hypothetical early evaluation from throwing on observe(null). */
+          if (document.body === null) return () => {}
+          const observer = new MutationObserver(mutations => {
+            for (const mutation of mutations) {
+              if (mutation.type === 'attributes') {
+                if (mutation.target instanceof Element && mutation.target.matches(HOT_RELOAD_CONTROL)) {
+                  hotReloadSchedule()
+                  return
+                }
+                continue
+              }
+              for (const node of mutation.addedNodes) {
+                if (!(node instanceof Element)) continue
+                if (node.matches(HOT_RELOAD_CONTROL) || node.querySelector(HOT_RELOAD_CONTROL) !== null) {
+                  hotReloadSchedule()
+                  return
+                }
+              }
+            }
+          })
+          observer.observe(document.body, {
+            subtree: true,
+            childList: true,
+            attributes: true,
+            attributeFilter: ['aria-pressed'],
+          })
+          const offTabs = ctx.sidebarRight.openTabs.subscribe(hotReloadSchedule)
+          const offState = subscribe(hotReloadSchedule)
+          hotReloadSync()
+          return () => {
+            observer.disconnect()
+            offTabs()
+            offState()
+            if (hotReloadTimer !== 0) {
+              clearTimeout(hotReloadTimer)
+              hotReloadTimer = 0
+            }
+            if (hotReloadGraceTimer !== 0) {
+              clearTimeout(hotReloadGraceTimer)
+              hotReloadGraceTimer = 0
+            }
+          }
         }
 
         /* -------------------------------------------------------- support dialog */
@@ -10013,10 +10510,16 @@ window.__ModuleLoader__.load({
         }, 'files-workbench: host browser links')
 
         // Code navigation: the preview stays the host's, but a modifier click
-        // asks the Host half where the symbol under the pointer is defined. The
-        // probe answers false in a profile without the LSP seam, and then this
-        // plugin installs no listener at all.
+        // asks the Host half where the symbol under the pointer is defined.
+        // The listener attaches immediately: the status probe only supplies the
+        // guide path and the Host-revision notice, so a Host that is still
+        // booting (or briefly reconnecting) cannot silently disable clicks.
         ctx.effect(() => installNavigationFeature(), 'files-workbench: code navigation')
+
+        // Preview hot reload: the host already reloads a preview when its file
+        // version changes; this effect keeps the host's hidden auto-refresh
+        // control aligned with the plugin's ninth switch.
+        ctx.effect(() => installHotReloadFeature(), 'files-workbench: preview hot reload')
 
         ctx.effect(() => installActionStyles(), 'files-workbench: header action styles')
 

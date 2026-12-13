@@ -28,15 +28,15 @@ Ta wtyczka wypełnia tę lukę, niczego nie zastępując:
 
 ## Zrzuty ekranu
 
-![Zrzut ekranu: przypięte drzewo katalogów po lewej, natywny podgląd kodu DSH po prawej, domyślnie jedna karta na plik](../images/preview-pinned.en.jpg)
+![Zrzut ekranu: przypięte drzewo katalogów po lewej, natywny podgląd kodu DSH po prawej, domyślnie jedna karta na plik](../images/preview-pinned.en.webp)
 
 | ② Menu drzewa obszaru roboczego | ③ Kliknięcie prawym po zaznaczeniu |
 | --- | --- |
-| ![Zrzut ekranu: menu drzewa obszaru roboczego z przypinaniem, podglądem w nowej karcie/w miejscu, pokazywaniem ukrytych plików, siedmioma przełącznikami funkcji i opcją O wtyczce i wsparcie](../images/preview-menu.en.jpg) | ![Zrzut ekranu: po zaznaczeniu kodu menu podręczne z trzema pozycjami — Kopiuj zaznaczenie / Wklej do nowej rozmowy / Wklej do ostatniej rozmowy](../images/preview-selection.en.jpg) |
+| ![Zrzut ekranu: menu drzewa obszaru roboczego z przypinaniem, podglądem w nowej karcie/w miejscu, pokazywaniem ukrytych plików, siedmioma przełącznikami funkcji i opcją O wtyczce i wsparcie](../images/preview-menu.en.webp) | ![Zrzut ekranu: po zaznaczeniu kodu menu podręczne z trzema pozycjami — Kopiuj zaznaczenie / Wklej do nowej rozmowy / Wklej do ostatniej rozmowy](../images/preview-selection.en.webp) |
 
 | ④ Odwołanie trafia do pola rozmowy | ⑤ Podgląd segmentami zbyt dużych plików |
 | --- | --- |
-| ![Zrzut ekranu: odwołanie do kodu pojawia się jako pigułka w polu rozmowy — tylko szkic, nigdy nie jest wysyłane automatycznie](../images/preview-chat.en.jpg) | ![Zrzut ekranu: podgląd segmentami zbyt dużego pliku, tylko 256 KiB na segment, z poprzednim/następnym segmentem, przejściem do bajtu i kopiowaniem segmentu](../images/preview-segmented.en.jpg) |
+| ![Zrzut ekranu: odwołanie do kodu pojawia się jako pigułka w polu rozmowy — tylko szkic, nigdy nie jest wysyłane automatycznie](../images/preview-chat.en.webp) | ![Zrzut ekranu: podgląd segmentami zbyt dużego pliku, tylko 256 KiB na segment, z poprzednim/następnym segmentem, przejściem do bajtu i kopiowaniem segmentu](../images/preview-segmented.en.webp) |
 
 **Jak to otworzyć**
 

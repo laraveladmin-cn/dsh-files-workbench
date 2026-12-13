@@ -28,15 +28,15 @@ Plugin này lấp khoảng trống đó mà không thay thế bất cứ thứ g
 
 ## Ảnh chụp màn hình
 
-![Ảnh chụp màn hình: cây thư mục được ghim bên trái, bản xem trước mã gốc của DSH bên phải, mặc định một tab cho mỗi tệp](../images/preview-pinned.en.jpg)
+![Ảnh chụp màn hình: cây thư mục được ghim bên trái, bản xem trước mã gốc của DSH bên phải, mặc định một tab cho mỗi tệp](../images/preview-pinned.en.webp)
 
 | ② Menu cây không gian làm việc | ③ Nhấp chuột phải sau khi chọn |
 | --- | --- |
-| ![Ảnh chụp màn hình: menu cây không gian làm việc gồm ghim, xem trước tab mới/tại chỗ, hiển thị tệp ẩn, bảy công tắc tính năng và Giới thiệu & ủng hộ](../images/preview-menu.en.jpg) | ![Ảnh chụp màn hình: sau khi chọn mã, menu chuột phải ba mục — Sao chép phần đã chọn / Dán vào cuộc trò chuyện mới / Dán vào cuộc trò chuyện gần đây](../images/preview-selection.en.jpg) |
+| ![Ảnh chụp màn hình: menu cây không gian làm việc gồm ghim, xem trước tab mới/tại chỗ, hiển thị tệp ẩn, bảy công tắc tính năng và Giới thiệu & ủng hộ](../images/preview-menu.en.webp) | ![Ảnh chụp màn hình: sau khi chọn mã, menu chuột phải ba mục — Sao chép phần đã chọn / Dán vào cuộc trò chuyện mới / Dán vào cuộc trò chuyện gần đây](../images/preview-selection.en.webp) |
 
 | ④ Trích dẫn đi vào ô nhập trò chuyện | ⑤ Xem trước theo phân đoạn cho tệp vượt hạn mức |
 | --- | --- |
-| ![Ảnh chụp màn hình: trích dẫn mã hiện dưới dạng viên nang trong ô nhập trò chuyện — chỉ là bản nháp, không bao giờ tự động gửi](../images/preview-chat.en.jpg) | ![Ảnh chụp màn hình: xem trước theo phân đoạn của tệp vượt hạn mức, mỗi phân đoạn chỉ đọc 256 KiB, với phân đoạn trước / tiếp theo / chuyển đến byte / sao chép phân đoạn này](../images/preview-segmented.en.jpg) |
+| ![Ảnh chụp màn hình: trích dẫn mã hiện dưới dạng viên nang trong ô nhập trò chuyện — chỉ là bản nháp, không bao giờ tự động gửi](../images/preview-chat.en.webp) | ![Ảnh chụp màn hình: xem trước theo phân đoạn của tệp vượt hạn mức, mỗi phân đoạn chỉ đọc 256 KiB, với phân đoạn trước / tiếp theo / chuyển đến byte / sao chép phân đoạn này](../images/preview-segmented.en.webp) |
 
 **Cách mở**
 

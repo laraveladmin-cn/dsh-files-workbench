@@ -11,7 +11,7 @@
          * never let a Vue click spin for the generic bound. */
         const NAV_VUE_TIMEOUT = 20000
         /** Bumped with the Host half; a running older Host gets a restart hint. */
-        const NAV_HOST_REVISION = 4
+        const NAV_HOST_REVISION = 5
         /** A resolved location stays warm this long; a repeated click is instant. */
         const NAV_CACHE_TTL = 30000
         /** Bounded caches keep a long session from growing without limit. */

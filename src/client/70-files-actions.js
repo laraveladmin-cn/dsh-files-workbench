@@ -405,6 +405,13 @@
               probe: 'data-files-workbench-toggle-preview-search',
               onClick: () => choose(() => setFeature('previewSearch', state.features.previewSearch === false)),
             }),
+            h(MenuItem, {
+              label: navMenuText('hotReload'),
+              icon: h(IconRefresh),
+              checked: state.features.hotReload !== false,
+              probe: 'data-files-workbench-toggle-hot-reload',
+              onClick: () => choose(() => setFeature('hotReload', state.features.hotReload === false)),
+            }),
             h('div', { style: style.menuDivider, role: 'separator' }),
             h(MenuItem, {
               label: translate('support.open'),
