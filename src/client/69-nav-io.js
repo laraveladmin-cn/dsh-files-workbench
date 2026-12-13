@@ -676,6 +676,7 @@
           /* Attach first: a status probe that fails during boot must not cost
            * this page its navigation for the rest of the session. */
           const detach = navAttach()
+          try { localStorage.removeItem('dsh-files-workbench.diag.v1') } catch (_error) { /* cleanup only */ }
           const offMounted = ctx.sidebarRight.mounted?.subscribe?.(() => {
             const install = navState.install
             if (install === undefined) return

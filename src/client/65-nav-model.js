@@ -20,6 +20,28 @@
         const NAV_HISTORY_SIZE = 50
 
         /**
+         * Pick the open-tab record for one DOM tab. Tab ids are only unique
+         * inside one Session while `openTabs` is host-wide, so a global
+         * `tabId` search can return another Session's tab (the cause of the
+         * wrong `.png` address). The DOM occurrence id disambiguates.
+         * @param tabs - host open-tab records.
+         * @param tabId - local tab id from the DOM.
+         * @param occurrence - unique host tab instance id from the DOM, when present.
+         * @returns the matching record, or the first local-id match as fallback.
+         */
+        function navPickTabRecord(tabs, tabId, occurrence) {
+          if (!Array.isArray(tabs)) return undefined
+          if (typeof occurrence === 'string' && occurrence !== '') {
+            const unique = tabs.find(entry => entry !== null && entry !== undefined
+              && (entry.occurrence === occurrence
+                || entry.occurrenceId === occurrence
+                || entry.id === occurrence))
+            if (unique !== undefined) return unique
+          }
+          return tabs.find(entry => entry !== null && entry !== undefined && entry.tabId === tabId)
+        }
+
+        /**
          * Whether a platform string names a Mac, where Command is the modifier.
          * @param platform - `navigator.platform`-shaped value.
          * @returns true for macOS and iPad-family strings.

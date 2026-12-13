@@ -2494,7 +2494,7 @@ window.__ModuleLoader__.load({
     /** The plugin's own preview tab type up to 0.3.x, retired in 0.4.0. */
     const LEGACY_PREVIEW_KIND = 'files-workbench-preview'
     const STORAGE_KEY = 'dsh-files-workbench.state.v1'
-    const PLUGIN_VERSION = '0.18.3'
+    const PLUGIN_VERSION = '0.18.4'
     /** The npm package name, also the id the Plugins panel knows the bundle by. */
     const PACKAGE_NAME = 'dsh-files-workbench'
     const CURRENT_KEY = 'current'
@@ -3888,6 +3888,28 @@ window.__ModuleLoader__.load({
         const NAV_HISTORY_SIZE = 50
 
         /**
+         * Pick the open-tab record for one DOM tab. Tab ids are only unique
+         * inside one Session while `openTabs` is host-wide, so a global
+         * `tabId` search can return another Session's tab (the cause of the
+         * wrong `.png` address). The DOM occurrence id disambiguates.
+         * @param tabs - host open-tab records.
+         * @param tabId - local tab id from the DOM.
+         * @param occurrence - unique host tab instance id from the DOM, when present.
+         * @returns the matching record, or the first local-id match as fallback.
+         */
+        function navPickTabRecord(tabs, tabId, occurrence) {
+          if (!Array.isArray(tabs)) return undefined
+          if (typeof occurrence === 'string' && occurrence !== '') {
+            const unique = tabs.find(entry => entry !== null && entry !== undefined
+              && (entry.occurrence === occurrence
+                || entry.occurrenceId === occurrence
+                || entry.id === occurrence))
+            if (unique !== undefined) return unique
+          }
+          return tabs.find(entry => entry !== null && entry !== undefined && entry.tabId === tabId)
+        }
+
+        /**
          * Whether a platform string names a Mac, where Command is the modifier.
          * @param platform - `navigator.platform`-shaped value.
          * @returns true for macOS and iPad-family strings.
@@ -4532,6 +4554,49 @@ window.__ModuleLoader__.load({
         }
 
         /**
+         * Read one preview attribute from the clicked tab, allowing the
+         * attribute to live on the tab body itself (some host builds do).
+         * @param tabNode - the `[data-sidebar-right-tab]` element.
+         * @param attribute - data attribute name.
+         * @returns the first non-empty value, or undefined.
+         */
+        function navPreviewAttribute(tabNode, attribute) {
+          if (tabNode === null || tabNode === undefined) return undefined
+          try {
+            if (typeof tabNode.getAttribute === 'function') {
+              const own = tabNode.getAttribute(attribute)
+              if (typeof own === 'string' && own !== '') return own
+            }
+            if (typeof tabNode.querySelector === 'function') {
+              const node = tabNode.querySelector('[' + attribute + ']')
+              if (node !== null && node !== undefined) {
+                const value = node.getAttribute(attribute)
+                if (typeof value === 'string' && value !== '') return value
+              }
+            }
+          } catch (_error) { /* a detached node is not a hit */ }
+          return undefined
+        }
+
+        /**
+         * Find the open-tab record that belongs to the clicked DOM tab. Tab ids
+         * are only unique inside one session; `openTabs` is host-wide and can
+         * hold hundreds of tabs, so another session's `tab12` must not shadow
+         * this one. The DOM occurrence id is the host's unique tab instance id.
+         * @param tabNode - the `[data-sidebar-right-tab]` element.
+         * @param tabId - its local tab id.
+         * @returns the matching open-tab record, when available.
+         */
+        function navTabRecordOf(tabNode, tabId) {
+          try {
+            const occurrence = tabNode.getAttribute('data-sidebar-right-occurrence')
+            return navPickTabRecord(ctx.sidebarRight.openTabs.getSnapshot(), tabId, occurrence)
+          } catch (_error) {
+            return undefined
+          }
+        }
+
+        /**
          * Resolve the navigation target under one viewport point.
          * @param event - a click-like `{ target, clientX, clientY }`.
          * @returns the full hit, or undefined outside a preview or on whitespace.
@@ -4543,17 +4608,27 @@ window.__ModuleLoader__.load({
           if (tabNode === null || tabNode === undefined) return undefined
           const tabId = tabNode.getAttribute('data-sidebar-right-tab')
           if (typeof tabId !== 'string' || tabId === '') return undefined
-          const tab = ctx.sidebarRight.openTabs.getSnapshot().find(entry => entry.tabId === tabId)
+          const tab = navTabRecordOf(tabNode, tabId)
           /* Restored/host-opened tabs can be painted before `openTabs` lists
            * them (or with a different contentId); the body's own
            * `data-textpreview-url` is the address actually rendered. Prefer it
            * so a host-restored file preview still gets the modifier affordance. */
-          let rendered
-          const carrier = typeof tabNode.querySelector === 'function'
-            ? tabNode.querySelector('[data-textpreview-url]')
-            : null
-          if (carrier !== null && carrier !== undefined) {
-            rendered = carrier.getAttribute('data-textpreview-url')
+          let rendered = navPreviewAttribute(tabNode, 'data-textpreview-url')
+          /* Some host builds paint the preview body without the URL attribute
+           * but keep the absolute path on the header label. Rebuild the file
+           * address from that path before falling back to openTabs. */
+          if (typeof rendered !== 'string' || rendered === '') {
+            const pathNode = typeof tabNode.querySelector === 'function'
+              ? tabNode.querySelector('[data-textpreview-path]')
+              : null
+            const absolute = pathNode === null || pathNode === undefined
+              ? ''
+              : pathNode.getAttribute('title')
+            const sessionId = navSessionOfPreview(undefined, tab)
+            if (typeof absolute === 'string' && absolute !== '' && typeof sessionId === 'string'
+              && (absolute.startsWith('/') || /^[A-Za-z]:[\\/]/.test(absolute))) {
+              rendered = fileAddressOf(sessionId, '', absolute)
+            }
           }
           const address = typeof rendered === 'string' && rendered !== ''
             ? rendered
@@ -5589,6 +5664,7 @@ window.__ModuleLoader__.load({
           /* Attach first: a status probe that fails during boot must not cost
            * this page its navigation for the rest of the session. */
           const detach = navAttach()
+          try { localStorage.removeItem('dsh-files-workbench.diag.v1') } catch (_error) { /* cleanup only */ }
           const offMounted = ctx.sidebarRight.mounted?.subscribe?.(() => {
             const install = navState.install
             if (install === undefined) return

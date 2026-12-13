@@ -1,5 +1,15 @@
 # 变更记录 · Changelog
 
+## 0.18.4 — 2026-12-14
+
+### 修复：跨 Session 的同名 tab 串台，导致恢复预览无下划线/误读 .png
+
+- **已由用户实测**：`session-bf84ba74` 的 `BrokerController.php` 预览修复后可以按住 ⌘ 点击跳转。
+- **根因**：`openTabs` 是宿主全局列表（实测 395 个 tab），`tabId` 只在单个 Session 内唯一。旧 `navHitTest()` 用全局 `find(tabId)`，会命中外层 Session 的另一个 `tab12`（之前正好是 `.png`）；二进制过滤把这个错误地址直接丢弃，于是没有下划线、没有查询、也没有 Console 错误。
+- **修复**：`navHitTest()` 优先读取预览体 `data-textpreview-url`，并用 `data-sidebar-right-occurrence` 唯一实例 id 关联正确的 open-tab；属性挂在 tab 自身或子节点都可读取，缺 URL 时再用 `data-textpreview-path` 的绝对路径兜底。
+- **清理**：移除了本地诊断 beacon（`dsh-files-workbench.diag.v1` 会在启动时删除），发布包不写诊断数据。
+- **测试**：新增 `navPickTabRecord` 纯规则测试，覆盖两个 Session 同为 `tab12`、一个 `.png` 一个 `.php` 的串台场景；`npm test` **189/189**，`npm run check` 全绿。
+
 ## 0.18.3 — 2026-12-14
 
 ### 修复：宿主恢复/默认打开的文件预览没有下划线、无法点击跳转

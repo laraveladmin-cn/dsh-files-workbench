@@ -28,6 +28,7 @@ const factory = new Function(`${source}\nreturn {
   navExtensionOf,
   navServerHintFor,
   navIsBinaryPath,
+  navPickTabRecord,
   navKeyOf,
   createNavCache,
   navBasename,
@@ -164,6 +165,17 @@ test('a file type names the package that usually serves it', () => {
   assert.equal(model.navServerHintFor('.java'), 'dsh-lsp-java')
   assert.equal(model.navServerHintFor('.md'), '')
   assert.equal(model.navServerHintFor(undefined), '')
+})
+
+test('host-wide openTabs are disambiguated by the DOM occurrence id', () => {
+  const png = { tabId: 'tab12', occurrence: 'occ-png', contentId: 'dsh-resource://file/session/a/fw-layout.png' }
+  const php = { tabId: 'tab12', occurrence: 'occ-php', contentId: 'dsh-resource://file/session/b/BrokerController.php' }
+  const tabs = [png, php]
+  assert.equal(model.navPickTabRecord(tabs, 'tab12', 'occ-php').contentId, php.contentId)
+  assert.equal(model.navPickTabRecord(tabs, 'tab12', 'occ-png').contentId, png.contentId)
+  /* The old global tabId search is what returned the wrong PNG tab. */
+  assert.equal(model.navPickTabRecord(tabs, 'tab12', '').contentId, png.contentId)
+  assert.equal(model.navPickTabRecord(undefined, 'tab12', 'occ-php'), undefined)
 })
 
 test('binary previews are not navigable source files', () => {

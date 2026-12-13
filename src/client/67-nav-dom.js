@@ -234,6 +234,49 @@
         }
 
         /**
+         * Read one preview attribute from the clicked tab, allowing the
+         * attribute to live on the tab body itself (some host builds do).
+         * @param tabNode - the `[data-sidebar-right-tab]` element.
+         * @param attribute - data attribute name.
+         * @returns the first non-empty value, or undefined.
+         */
+        function navPreviewAttribute(tabNode, attribute) {
+          if (tabNode === null || tabNode === undefined) return undefined
+          try {
+            if (typeof tabNode.getAttribute === 'function') {
+              const own = tabNode.getAttribute(attribute)
+              if (typeof own === 'string' && own !== '') return own
+            }
+            if (typeof tabNode.querySelector === 'function') {
+              const node = tabNode.querySelector('[' + attribute + ']')
+              if (node !== null && node !== undefined) {
+                const value = node.getAttribute(attribute)
+                if (typeof value === 'string' && value !== '') return value
+              }
+            }
+          } catch (_error) { /* a detached node is not a hit */ }
+          return undefined
+        }
+
+        /**
+         * Find the open-tab record that belongs to the clicked DOM tab. Tab ids
+         * are only unique inside one session; `openTabs` is host-wide and can
+         * hold hundreds of tabs, so another session's `tab12` must not shadow
+         * this one. The DOM occurrence id is the host's unique tab instance id.
+         * @param tabNode - the `[data-sidebar-right-tab]` element.
+         * @param tabId - its local tab id.
+         * @returns the matching open-tab record, when available.
+         */
+        function navTabRecordOf(tabNode, tabId) {
+          try {
+            const occurrence = tabNode.getAttribute('data-sidebar-right-occurrence')
+            return navPickTabRecord(ctx.sidebarRight.openTabs.getSnapshot(), tabId, occurrence)
+          } catch (_error) {
+            return undefined
+          }
+        }
+
+        /**
          * Resolve the navigation target under one viewport point.
          * @param event - a click-like `{ target, clientX, clientY }`.
          * @returns the full hit, or undefined outside a preview or on whitespace.
@@ -245,17 +288,27 @@
           if (tabNode === null || tabNode === undefined) return undefined
           const tabId = tabNode.getAttribute('data-sidebar-right-tab')
           if (typeof tabId !== 'string' || tabId === '') return undefined
-          const tab = ctx.sidebarRight.openTabs.getSnapshot().find(entry => entry.tabId === tabId)
+          const tab = navTabRecordOf(tabNode, tabId)
           /* Restored/host-opened tabs can be painted before `openTabs` lists
            * them (or with a different contentId); the body's own
            * `data-textpreview-url` is the address actually rendered. Prefer it
            * so a host-restored file preview still gets the modifier affordance. */
-          let rendered
-          const carrier = typeof tabNode.querySelector === 'function'
-            ? tabNode.querySelector('[data-textpreview-url]')
-            : null
-          if (carrier !== null && carrier !== undefined) {
-            rendered = carrier.getAttribute('data-textpreview-url')
+          let rendered = navPreviewAttribute(tabNode, 'data-textpreview-url')
+          /* Some host builds paint the preview body without the URL attribute
+           * but keep the absolute path on the header label. Rebuild the file
+           * address from that path before falling back to openTabs. */
+          if (typeof rendered !== 'string' || rendered === '') {
+            const pathNode = typeof tabNode.querySelector === 'function'
+              ? tabNode.querySelector('[data-textpreview-path]')
+              : null
+            const absolute = pathNode === null || pathNode === undefined
+              ? ''
+              : pathNode.getAttribute('title')
+            const sessionId = navSessionOfPreview(undefined, tab)
+            if (typeof absolute === 'string' && absolute !== '' && typeof sessionId === 'string'
+              && (absolute.startsWith('/') || /^[A-Za-z]:[\\/]/.test(absolute))) {
+              rendered = fileAddressOf(sessionId, '', absolute)
+            }
           }
           const address = typeof rendered === 'string' && rendered !== ''
             ? rendered
