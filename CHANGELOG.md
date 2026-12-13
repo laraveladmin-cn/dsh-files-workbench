@@ -1,5 +1,14 @@
 # 变更记录 · Changelog
 
+## 0.18.3 — 2026-12-14
+
+### 修复：宿主恢复/默认打开的文件预览没有下划线、无法点击跳转
+
+- **根因**：`navHitTest()` 只按 DOM 里的 `data-sidebar-right-tab` 去 `ctx.sidebarRight.openTabs` 取 `contentId`。宿主恢复/默认打开的 tab 可能先绘制、后登记（或登记内容不同），此时 `tab` 为 `undefined`/`contentId` 不可用，函数在 `tab` 判断处直接返回；表现出来就是按住 ⌘ 没有下划线、点击无反应、Console 也没有错误（根本没走到 `navJump`）。
+- **修复**：优先读取预览体自己携带的 `data-textpreview-url`（宿主渲染时写入的真实资源地址），把它作为 `navHitTest` 的地址；只有 DOM 没有该属性时才回退 `openTabs.contentId`。这样插件自己开的 tab、宿主默认开的 tab、重启后恢复的 tab 都能拿到正确地址。
+- **验证**：`npm test` **188/188**，`npm run check` 全绿；隔离宿主复现的 PHP `BrokerController.php` 预览在修复后能出现下划线并发出 `POST /files-workbench/lsp`。
+- **注意**：这次是客户端修复，刷新页面/重开 DSH 后生效；Host 半无需再次重启。
+
 ## 0.18.2 — 2026-12-14
 
 ### 修复：图片/二进制预览误弹“缺少语言服务”，以及跨会话残留的安装对话框

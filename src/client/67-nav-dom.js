@@ -246,8 +246,20 @@
           const tabId = tabNode.getAttribute('data-sidebar-right-tab')
           if (typeof tabId !== 'string' || tabId === '') return undefined
           const tab = ctx.sidebarRight.openTabs.getSnapshot().find(entry => entry.tabId === tabId)
-          if (tab === undefined || tab === null) return undefined
-          const address = tab.contentId
+          /* Restored/host-opened tabs can be painted before `openTabs` lists
+           * them (or with a different contentId); the body's own
+           * `data-textpreview-url` is the address actually rendered. Prefer it
+           * so a host-restored file preview still gets the modifier affordance. */
+          let rendered
+          const carrier = typeof tabNode.querySelector === 'function'
+            ? tabNode.querySelector('[data-textpreview-url]')
+            : null
+          if (carrier !== null && carrier !== undefined) {
+            rendered = carrier.getAttribute('data-textpreview-url')
+          }
+          const address = typeof rendered === 'string' && rendered !== ''
+            ? rendered
+            : (tab === undefined || tab === null ? undefined : tab.contentId)
           if (typeof address !== 'string' || !address.startsWith(FILE_PREFIX)) return undefined
           if (navIsBinaryPath(navAddressPathOf(address, FILE_PREFIX))) return undefined
           const row = navRowAndLine(target)
