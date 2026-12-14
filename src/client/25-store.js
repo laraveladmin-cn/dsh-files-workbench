@@ -9,9 +9,11 @@
     /* Feature switches live above the per-session state: disabling one here is
      * how a reader avoids a clash with a host-native or third-party feature.
      * `hotReload` drives the ninth switch: it aligns the host's own hidden
-     * auto-refresh control with the reader's choice in both directions. */
-    const FEATURE_NAMES = ['copyPath', 'locate', 'navigation', 'selectionMenu', 'addToChat', 'symlinks', 'segmentedPreview', 'previewSearch', 'hotReload']
-    const DEFAULT_FEATURES = { copyPath: true, locate: true, navigation: true, selectionMenu: true, addToChat: true, symlinks: true, segmentedPreview: true, previewSearch: true, hotReload: true }
+     * auto-refresh control with the reader's choice in both directions.
+     * `closeAllMenu` drives the tenth switch: it shows or hides the tab
+     * context menu's "close all" contribution (DOC-15). */
+    const FEATURE_NAMES = ['copyPath', 'locate', 'navigation', 'selectionMenu', 'addToChat', 'symlinks', 'segmentedPreview', 'previewSearch', 'hotReload', 'closeAllMenu']
+    const DEFAULT_FEATURES = { copyPath: true, locate: true, navigation: true, selectionMenu: true, addToChat: true, symlinks: true, segmentedPreview: true, previewSearch: true, hotReload: true, closeAllMenu: true }
 
     function loadState() {
       const empty = { pins: {}, previews: {}, modes: {}, ratios: {}, features: { ...DEFAULT_FEATURES } }
@@ -57,7 +59,7 @@
       }
     }
 
-    let snapshot = { ...loadState(), supportOpen: false, pluginNavigation: false }
+    let snapshot = { ...loadState(), supportOpen: false, closeAllOpen: false, closeAllTrigger: null, pluginNavigation: false }
     const listeners = new Set()
     /* Sessions whose tree tab has already turned the pin on by itself: a manual
      * unpin must survive remounting the body. */
@@ -149,8 +151,26 @@
     }
 
     function setSupportOpen(open) {
-      if (snapshot.supportOpen === open) return
-      publish({ ...snapshot, supportOpen: open })
+      if (snapshot.supportOpen === open && (open !== true || snapshot.closeAllOpen === false)) return
+      publish({ ...snapshot, supportOpen: open, closeAllOpen: open ? false : snapshot.closeAllOpen })
+    }
+
+    /* The cross-session cleanup dialog and the support dialog share the shell
+     * overlay, so opening one closes the other. The trigger session is captured
+     * when the menu row is clicked; it decides which tree stays open and which
+     * entry the completion page can restore. */
+    function openCloseAll(triggerSessionId) {
+      publish({
+        ...snapshot,
+        supportOpen: false,
+        closeAllOpen: true,
+        closeAllTrigger: typeof triggerSessionId === 'string' ? triggerSessionId : null,
+      })
+    }
+
+    function setCloseAllOpen(open) {
+      if (snapshot.closeAllOpen === open) return
+      publish({ ...snapshot, closeAllOpen: open })
     }
 
     function useWorkbenchState() {

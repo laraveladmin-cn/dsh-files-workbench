@@ -1116,6 +1116,9 @@ window.__ModuleLoader__.load({
         previewActions: '预览操作',
         hotReload: '预览自动刷新',
         hotReloadUnavailable: '当前 DSH 版本没有可对齐的自动刷新控件，开关只保存偏好',
+        closeAllTabs: '关闭所有',
+        closeAllTabsSwitch: '关闭所有（右键菜单）',
+        closeAllTabsFailed: '部分标签关闭失败',
         chatFailed: '粘贴到对话失败（输入框忙碌或会话不可用）',
         copyFailed: '复制失败',
         tableFailed: '表格选区未复制：请先选中单元格并按 ⌘/Ctrl+C，再粘贴到对话',
@@ -1142,6 +1145,9 @@ window.__ModuleLoader__.load({
         previewActions: '預覽操作',
         hotReload: '預覽自動重新整理',
         hotReloadUnavailable: '目前 DSH 版本沒有可對齊的自動重新整理控制項，開關只儲存偏好',
+        closeAllTabs: '關閉所有',
+        closeAllTabsSwitch: '關閉所有（右鍵選單）',
+        closeAllTabsFailed: '部分標籤關閉失敗',
         chatFailed: '貼到對話失敗（輸入框忙碌或工作階段不可用）',
         copyFailed: '複製失敗',
         tableFailed: '表格選取範圍未複製：請先選取儲存格並按 ⌘/Ctrl+C，再貼到對話',
@@ -1168,6 +1174,9 @@ window.__ModuleLoader__.load({
         previewActions: 'Preview actions',
         hotReload: 'Auto-refresh previews',
         hotReloadUnavailable: 'This DSH version exposes no auto-refresh control; the switch only saves your preference',
+        closeAllTabs: 'Close all',
+        closeAllTabsSwitch: 'Close all (tab menu)',
+        closeAllTabsFailed: 'Some tabs could not be closed',
         chatFailed: 'Could not paste into the conversation (composer busy or session unavailable)',
         copyFailed: 'Copy failed',
         tableFailed: 'No copied table range: select cells and press ⌘/Ctrl+C first, then paste into the conversation',
@@ -1194,6 +1203,9 @@ window.__ModuleLoader__.load({
         previewActions: 'إجراءات المعاينة',
         hotReload: 'تحديث المعاينات تلقائيًا',
         hotReloadUnavailable: 'لا يوفّر إصدار DSH هذا عنصر تحكم بالتحديث التلقائي؛ يحفظ المفتاح تفضيلك فقط',
+        closeAllTabs: 'إغلاق الكل',
+        closeAllTabsSwitch: 'إغلاق الكل (قائمة التبويب)',
+        closeAllTabsFailed: 'تعذر إغلاق بعض علامات التبويب',
         chatFailed: 'تعذّر اللصق في المحادثة (المحرر مشغول أو الجلسة غير متاحة)',
         copyFailed: 'فشل النسخ',
         tableFailed: 'لم يتم نسخ نطاق الجدول: حدّد الخلايا واضغط ⌘/Ctrl+C أولاً ثم الصق في المحادثة',
@@ -1220,6 +1232,9 @@ window.__ModuleLoader__.load({
         previewActions: 'Vorschauaktionen',
         hotReload: 'Vorschauen automatisch aktualisieren',
         hotReloadUnavailable: 'Diese DSH-Version bietet keine Automatisch-Aktualisieren-Steuerung; der Schalter speichert nur die Einstellung',
+        closeAllTabs: 'Alle schließen',
+        closeAllTabsSwitch: 'Alle schließen (Tab-Menü)',
+        closeAllTabsFailed: 'Einige Tabs konnten nicht geschlossen werden',
         chatFailed: 'Einfügen in das Gespräch fehlgeschlagen (Eingabe beschäftigt oder Sitzung nicht verfügbar)',
         copyFailed: 'Kopieren fehlgeschlagen',
         tableFailed: 'Kein kopierter Tabellenbereich: Zellen auswählen, ⌘/Strg+C drücken und dann in die Unterhaltung einfügen',
@@ -1246,6 +1261,9 @@ window.__ModuleLoader__.load({
         previewActions: 'Acciones de vista previa',
         hotReload: 'Actualizar vistas previas automáticamente',
         hotReloadUnavailable: 'Esta versión de DSH no expone un control de actualización automática; el interruptor solo guarda la preferencia',
+        closeAllTabs: 'Cerrar todo',
+        closeAllTabsSwitch: 'Cerrar todo (menú de pestaña)',
+        closeAllTabsFailed: 'No se pudieron cerrar algunas pestañas',
         chatFailed: 'No se pudo pegar en la conversación (entrada ocupada o sesión no disponible)',
         copyFailed: 'Error al copiar',
         tableFailed: 'No hay rango de tabla copiado: selecciona celdas y pulsa ⌘/Ctrl+C antes de pegar en la conversación',
@@ -1272,6 +1290,9 @@ window.__ModuleLoader__.load({
         previewActions: 'Actions d’aperçu',
         hotReload: 'Actualiser les aperçus automatiquement',
         hotReloadUnavailable: 'Cette version de DSH n\'expose aucun contrôle d\'actualisation automatique ; l\'interrupteur ne fait qu\'enregistrer la préférence',
+        closeAllTabs: 'Tout fermer',
+        closeAllTabsSwitch: 'Tout fermer (menu d’onglet)',
+        closeAllTabsFailed: 'Certains onglets n’ont pas pu être fermés',
         chatFailed: 'Impossible de coller dans la conversation (saisie occupée ou session indisponible)',
         copyFailed: 'Échec de la copie',
         tableFailed: 'Aucune plage de tableau copiée : sélectionnez des cellules et appuyez sur ⌘/Ctrl+C avant de coller dans la conversation',
@@ -1298,6 +1319,9 @@ window.__ModuleLoader__.load({
         previewActions: 'पूर्वावलोकन क्रियाएँ',
         hotReload: 'पूर्वावलोकन स्वतः रीफ़्रेश करें',
         hotReloadUnavailable: 'DSH का यह संस्करण कोई ऑटो-रीफ़्रेश नियंत्रण नहीं देता; स्विच केवल पसंद सहेजता है',
+        closeAllTabs: 'सभी बंद करें',
+        closeAllTabsSwitch: 'सभी बंद करें (टैब मेनू)',
+        closeAllTabsFailed: 'कुछ टैब बंद नहीं हो सके',
         chatFailed: 'बातचीत में पेस्ट नहीं हो सका (इनपुट व्यस्त या सत्र उपलब्ध नहीं)',
         copyFailed: 'कॉपी विफल',
         tableFailed: 'तालिका की कोई प्रतिलिपि नहीं: पहले सेल चुनें और ⌘/Ctrl+C दबाएँ, फिर बातचीत में पेस्ट करें',
@@ -1324,6 +1348,9 @@ window.__ModuleLoader__.load({
         previewActions: 'Tindakan pratinjau',
         hotReload: 'Segarkan pratinjau otomatis',
         hotReloadUnavailable: 'Versi DSH ini tidak menyediakan kontrol segarkan otomatis; sakelar hanya menyimpan preferensi',
+        closeAllTabs: 'Tutup semua',
+        closeAllTabsSwitch: 'Tutup semua (menu tab)',
+        closeAllTabsFailed: 'Beberapa tab tidak dapat ditutup',
         chatFailed: 'Gagal menempel ke percakapan (input sibuk atau sesi tidak tersedia)',
         copyFailed: 'Gagal menyalin',
         tableFailed: 'Belum ada rentang tabel yang disalin: pilih sel lalu tekan ⌘/Ctrl+C, baru tempelkan ke percakapan',
@@ -1350,6 +1377,9 @@ window.__ModuleLoader__.load({
         previewActions: 'Azioni di anteprima',
         hotReload: 'Aggiorna automaticamente le anteprime',
         hotReloadUnavailable: 'Questa versione di DSH non espone un controllo di aggiornamento automatico; l’interruttore salva solo la preferenza',
+        closeAllTabs: 'Chiudi tutto',
+        closeAllTabsSwitch: 'Chiudi tutto (menu scheda)',
+        closeAllTabsFailed: 'Impossibile chiudere alcune schede',
         chatFailed: 'Impossibile incollare nella conversazione (input occupato o sessione non disponibile)',
         copyFailed: 'Copia non riuscita',
         tableFailed: 'Nessun intervallo di tabella copiato: seleziona le celle e premi ⌘/Ctrl+C prima di incollare nella conversazione',
@@ -1376,6 +1406,9 @@ window.__ModuleLoader__.load({
         previewActions: 'プレビュー操作',
         hotReload: 'プレビューを自動更新',
         hotReloadUnavailable: 'この DSH バージョンには自動更新コントロールがありません。スイッチは設定を保存するだけです',
+        closeAllTabs: 'すべて閉じる',
+        closeAllTabsSwitch: 'すべて閉じる（タブメニュー）',
+        closeAllTabsFailed: '一部のタブを閉じられませんでした',
         chatFailed: '会話に貼り付けできませんでした（入力欄が使用中かセッションが利用できません）',
         copyFailed: 'コピーに失敗しました',
         tableFailed: '表の範囲がコピーされていません。セルを選択して ⌘/Ctrl+C を押してから会話に貼り付けてください',
@@ -1402,6 +1435,9 @@ window.__ModuleLoader__.load({
         previewActions: '미리보기 작업',
         hotReload: '미리보기 자동 새로고침',
         hotReloadUnavailable: '이 DSH 버전에는 자동 새로고침 컨트롤이 없습니다. 스위치는 환경설정만 저장합니다',
+        closeAllTabs: '모두 닫기',
+        closeAllTabsSwitch: '모두 닫기(탭 메뉴)',
+        closeAllTabsFailed: '일부 탭을 닫지 못했습니다',
         chatFailed: '대화에 붙여넣지 못했습니다(입력창이 사용 중이거나 세션을 사용할 수 없음)',
         copyFailed: '복사 실패',
         tableFailed: '복사된 표 범위가 없습니다. 먼저 셀을 선택하고 ⌘/Ctrl+C를 누른 뒤 대화에 붙여넣으세요',
@@ -1428,6 +1464,9 @@ window.__ModuleLoader__.load({
         previewActions: 'Voorbeeldacties',
         hotReload: 'Voorbeelden automatisch vernieuwen',
         hotReloadUnavailable: 'Deze DSH-versie heeft geen automatische vernieuwingsknop; de schakelaar slaat alleen de voorkeur op',
+        closeAllTabs: 'Alles sluiten',
+        closeAllTabsSwitch: 'Alles sluiten (tabmenu)',
+        closeAllTabsFailed: 'Sommige tabbladen konden niet worden gesloten',
         chatFailed: 'Kan niet in het gesprek plakken (invoer bezet of sessie niet beschikbaar)',
         copyFailed: 'Kopiëren mislukt',
         tableFailed: 'Geen gekopieerd tabelbereik: selecteer cellen en druk op ⌘/Ctrl+C voordat u in het gesprek plakt',
@@ -1454,6 +1493,9 @@ window.__ModuleLoader__.load({
         previewActions: 'Działania podglądu',
         hotReload: 'Automatyczne odświeżanie podglądów',
         hotReloadUnavailable: 'Ta wersja DSH nie udostępnia kontrolki automatycznego odświeżania; przełącznik zapisuje tylko preferencję',
+        closeAllTabs: 'Zamknij wszystko',
+        closeAllTabsSwitch: 'Zamknij wszystko (menu karty)',
+        closeAllTabsFailed: 'Nie udało się zamknąć niektórych kart',
         chatFailed: 'Nie udało się wkleić do rozmowy (pole zajęte lub sesja niedostępna)',
         copyFailed: 'Kopiowanie nie powiodło się',
         tableFailed: 'Brak skopiowanego zakresu tabeli: zaznacz komórki i naciśnij ⌘/Ctrl+C, a następnie wklej do rozmowy',
@@ -1480,6 +1522,9 @@ window.__ModuleLoader__.load({
         previewActions: 'Ações de pré-visualização',
         hotReload: 'Atualizar visualizações automaticamente',
         hotReloadUnavailable: 'Esta versão do DSH não expõe um controle de atualização automática; o interruptor apenas salva a preferência',
+        closeAllTabs: 'Fechar tudo',
+        closeAllTabsSwitch: 'Fechar tudo (menu da aba)',
+        closeAllTabsFailed: 'Não foi possível fechar algumas abas',
         chatFailed: 'Não foi possível colar na conversa (entrada ocupada ou sessão indisponível)',
         copyFailed: 'Falha ao copiar',
         tableFailed: 'Nenhum intervalo de tabela copiado: selecione células e pressione ⌘/Ctrl+C antes de colar na conversa',
@@ -1506,6 +1551,9 @@ window.__ModuleLoader__.load({
         previewActions: 'Действия предпросмотра',
         hotReload: 'Автообновление предпросмотров',
         hotReloadUnavailable: 'В этой версии DSH нет элемента управления автообновлением; переключатель только сохраняет настройку',
+        closeAllTabs: 'Закрыть все',
+        closeAllTabsSwitch: 'Закрыть все (меню вкладки)',
+        closeAllTabsFailed: 'Не удалось закрыть некоторые вкладки',
         chatFailed: 'Не удалось вставить в диалог (ввод занят или сеанс недоступен)',
         copyFailed: 'Не удалось скопировать',
         tableFailed: 'Диапазон таблицы не скопирован: выделите ячейки и нажмите ⌘/Ctrl+C, затем вставьте в диалог',
@@ -1532,6 +1580,9 @@ window.__ModuleLoader__.load({
         previewActions: 'การดำเนินการตัวอย่าง',
         hotReload: 'รีเฟรชตัวอย่างอัตโนมัติ',
         hotReloadUnavailable: 'DSH เวอร์ชันนี้ไม่มีตัวควบคุมการรีเฟรชอัตโนมัติ สวิตช์เพียงบันทึกการตั้งค่า',
+        closeAllTabs: 'ปิดทั้งหมด',
+        closeAllTabsSwitch: 'ปิดทั้งหมด (เมนูแท็บ)',
+        closeAllTabsFailed: 'ไม่สามารถปิดบางแท็บได้',
         chatFailed: 'วางในบทสนทนาไม่สำเร็จ (ช่องป้อนข้อมูลไม่ว่างหรือเซสชันไม่พร้อมใช้)',
         copyFailed: 'คัดลอกไม่สำเร็จ',
         tableFailed: 'ยังไม่ได้คัดลอกช่วงตาราง: เลือกเซลล์แล้วกด ⌘/Ctrl+C ก่อนวางในบทสนทนา',
@@ -1558,6 +1609,9 @@ window.__ModuleLoader__.load({
         previewActions: 'Önizleme eylemleri',
         hotReload: 'Önizlemeleri otomatik yenile',
         hotReloadUnavailable: 'Bu DSH sürümünde otomatik yenileme denetimi yok; anahtar yalnızca tercihi kaydeder',
+        closeAllTabs: 'Tümünü kapat',
+        closeAllTabsSwitch: 'Tümünü kapat (sekme menüsü)',
+        closeAllTabsFailed: 'Bazı sekmeler kapatılamadı',
         chatFailed: 'Konuşmaya yapıştırılamadı (giriş meşgul veya oturum kullanılamıyor)',
         copyFailed: 'Kopyalama başarısız',
         tableFailed: 'Kopyalanmış tablo aralığı yok: hücreleri seçip ⌘/Ctrl+C\'ye basın, sonra sohbete yapıştırın',
@@ -1584,6 +1638,9 @@ window.__ModuleLoader__.load({
         previewActions: 'Thao tác xem trước',
         hotReload: 'Tự động làm mới bản xem trước',
         hotReloadUnavailable: 'Phiên bản DSH này không có điều khiển tự động làm mới; công tắc chỉ lưu tùy chọn',
+        closeAllTabs: 'Đóng tất cả',
+        closeAllTabsSwitch: 'Đóng tất cả (menu tab)',
+        closeAllTabsFailed: 'Không thể đóng một số tab',
         chatFailed: 'Không thể dán vào cuộc trò chuyện (ô nhập đang bận hoặc phiên không khả dụng)',
         copyFailed: 'Sao chép thất bại',
         tableFailed: 'Chưa sao chép vùng bảng: hãy chọn ô và nhấn ⌘/Ctrl+C rồi dán vào cuộc trò chuyện',
@@ -2488,13 +2545,1148 @@ window.__ModuleLoader__.load({
       },
     }
 
+    /* ------------------------------------------------ cross-session close copy */
+
+    /* The cleanup dialog owns a namespace of its own so 10-i18n.js and
+     * 12-nav-strings.js stay inside their line budgets. Every shipped locale
+     * carries the same keys; a missing key falls back to English through the
+     * locale service, and the tests keep the tables complete. */
+    const CLOSE_ALL_NS = 'filesWorkBenchCloseAll'
+
+    const CLOSE_ALL_STRINGS = {
+      'zh': {
+        menu: '关闭所有标签',
+        count: '{sessions} 会话 · {tabs} 标签',
+        none: '无标签',
+        title: '关闭所有标签',
+        summary: '共 {sessions} 会话 · {tabs} 标签，关闭 {planned} 个。',
+        defaultGroup: '默认清理',
+        otherGroup: '其它标签',
+        categoryFiles: '文件预览',
+        categoryWeb: '网页预览',
+        categoryTree: '工作区树',
+        categoryGuide: '引导页',
+        categoryTerminal: '终端',
+        categoryPlan: '计划',
+        categoryDeliverables: '交付物',
+        categorySchedule: '定时任务',
+        categorySubagent: '子代理对话',
+        categoryCompaction: '压缩摘要',
+        categoryOther: '其它',
+        keepTree: '保留当前工作区树',
+        includeSaved: '清理未打开会话',
+        fullClose: '含终端会话：全部关闭',
+        terminalWarning: '关闭终端会结束正在运行的命令。',
+        treeWarning: '关闭树后，本插件入口会消失。',
+        noUndo: '关闭后无法撤销。',
+        listTitle: '会话',
+        liveBadge: '已打开',
+        savedBadge: '已保存',
+        confirm: '关闭 {planned} 个标签',
+        empty: '没有可关闭的标签',
+        noSelection: '未选择任何标签',
+        reset: '恢复默认',
+        selectAll: '全选',
+        clearGroup: '清空',
+        treeKeepHint: '当前会话的树保留；其它会话关闭树后入口消失。',
+      },
+      'zh-Hant': {
+        menu: '關閉右側欄標籤',
+        count: '{sessions} 階段 · {tabs} 標籤',
+        none: '無標籤',
+        title: '關閉右側欄標籤',
+        summary: '共 {sessions} 個工作階段、{tabs} 個標籤；將關閉 {planned} 個。',
+        defaultGroup: '預設清理',
+        otherGroup: '其它標籤',
+        categoryFiles: '檔案預覽',
+        categoryWeb: '網頁預覽',
+        categoryTree: '工作區樹',
+        categoryGuide: '引導頁',
+        categoryTerminal: '終端機',
+        categoryPlan: '計畫',
+        categoryDeliverables: '交付物',
+        categorySchedule: '排程工作',
+        categorySubagent: '子代理對話',
+        categoryCompaction: '壓縮摘要',
+        categoryOther: '其它',
+        keepTree: '保留目前工作階段的工作區樹',
+        includeSaved: '同時清理未開啟的工作階段',
+        fullClose: '含終端機的工作階段：全部關閉（含終端機）',
+        terminalWarning: '關閉終端機會結束正在執行的命令。',
+        treeWarning: '關閉工作區樹後，此外掛入口會消失。',
+        noUndo: '關閉後無法復原。',
+        listTitle: '工作階段',
+        liveBadge: '已開啟',
+        savedBadge: '已儲存',
+        confirm: '關閉 {planned} 個標籤',
+        empty: '沒有可關閉的標籤',
+        noSelection: '未選擇任何標籤',
+        reset: '恢復預設',
+        selectAll: '全選',
+        clearGroup: '清除',
+        treeKeepHint: '目前工作階段的工作區樹會保留；其它工作階段的樹關閉後，其外掛入口會消失。',
+      },
+      'en': {
+        menu: 'Close sidebar tabs',
+        count: '{sessions} sessions · {tabs} tabs',
+        none: 'No tabs',
+        title: 'Close sidebar tabs',
+        summary: '{sessions} sessions, {tabs} tabs; {planned} will close.',
+        defaultGroup: 'Default cleanup',
+        otherGroup: 'Other tabs',
+        categoryFiles: 'File previews',
+        categoryWeb: 'Web previews',
+        categoryTree: 'Workspace tree',
+        categoryGuide: 'Guide',
+        categoryTerminal: 'Terminal',
+        categoryPlan: 'Plan',
+        categoryDeliverables: 'Deliverables',
+        categorySchedule: 'Scheduled tasks',
+        categorySubagent: 'Subagent chat',
+        categoryCompaction: 'Compaction summary',
+        categoryOther: 'Other',
+        keepTree: 'Keep this session’s workspace tree',
+        includeSaved: 'Also clean unopened sessions',
+        fullClose: 'Sessions with terminals: close everything',
+        terminalWarning: 'Closing a terminal ends its running command.',
+        treeWarning: 'Closing the workspace tree removes this plugin’s entry.',
+        noUndo: 'This cannot be undone.',
+        listTitle: 'Sessions',
+        liveBadge: 'Open',
+        savedBadge: 'Saved',
+        confirm: 'Close {planned} tabs',
+        empty: 'No tabs to close',
+        noSelection: 'Nothing selected',
+        reset: 'Reset',
+        selectAll: 'Select all',
+        clearGroup: 'Clear',
+        treeKeepHint: 'This session’s workspace tree stays; other sessions lose their plugin entry when their tree closes.',
+      },
+      'ar': {
+        menu: 'إغلاق علامات تبويب الشريط الجانبي',
+        count: '{sessions} جلسات · {tabs} علامات تبويب',
+        none: 'لا توجد علامات تبويب',
+        title: 'إغلاق علامات تبويب الشريط الجانبي',
+        summary: '{sessions} جلسات و{tabs} علامات تبويب؛ سيُغلق {planned}.',
+        defaultGroup: 'التنظيف الافتراضي',
+        otherGroup: 'علامات تبويب أخرى',
+        categoryFiles: 'معاينات الملفات',
+        categoryWeb: 'معاينات الويب',
+        categoryTree: 'شجرة مساحة العمل',
+        categoryGuide: 'الصفحة الإرشادية',
+        categoryTerminal: 'الطرفية',
+        categoryPlan: 'الخطة',
+        categoryDeliverables: 'المخرجات',
+        categorySchedule: 'المهام المجدولة',
+        categorySubagent: 'محادثة الوكيل الفرعي',
+        categoryCompaction: 'ملخص الضغط',
+        categoryOther: 'أخرى',
+        keepTree: 'الاحتفاظ بشجرة مساحة العمل لهذه الجلسة',
+        includeSaved: 'تنظيف الجلسات غير المفتوحة أيضًا',
+        fullClose: 'الجلسات التي تحتوي طرفيات: إغلاق الكل',
+        terminalWarning: 'إغلاق الطرفية ينهي الأمر الجاري.',
+        treeWarning: 'إغلاق شجرة مساحة العمل يزيل مدخل هذا الملحق.',
+        noUndo: 'لا يمكن التراجع عن هذا.',
+        listTitle: 'الجلسات',
+        liveBadge: 'مفتوحة',
+        savedBadge: 'محفوظة',
+        confirm: 'إغلاق {planned} من علامات التبويب',
+        empty: 'لا توجد علامات تبويب لإغلاقها',
+        noSelection: 'لم يتم تحديد أي شيء',
+        reset: 'إعادة الضبط',
+        selectAll: 'تحديد الكل',
+        clearGroup: 'مسح',
+        treeKeepHint: 'تبقى شجرة مساحة العمل لهذه الجلسة؛ الجلسات الأخرى تفقد مدخل الملحق عند إغلاق شجرتها.',
+      },
+      'de': {
+        menu: 'Sidebar-Tabs schließen',
+        count: '{sessions} Sitzungen · {tabs} Tabs',
+        none: 'Keine Tabs',
+        title: 'Sidebar-Tabs schließen',
+        summary: '{sessions} Sitzungen, {tabs} Tabs; {planned} werden geschlossen.',
+        defaultGroup: 'Standardbereinigung',
+        otherGroup: 'Weitere Tabs',
+        categoryFiles: 'Dateivorschauen',
+        categoryWeb: 'Webvorschauen',
+        categoryTree: 'Arbeitsbereichsbaum',
+        categoryGuide: 'Anleitung',
+        categoryTerminal: 'Terminal',
+        categoryPlan: 'Plan',
+        categoryDeliverables: 'Ergebnisse',
+        categorySchedule: 'Geplante Aufgaben',
+        categorySubagent: 'Subagent-Chat',
+        categoryCompaction: 'Komprimierungszusammenfassung',
+        categoryOther: 'Andere',
+        keepTree: 'Arbeitsbereichsbaum dieser Sitzung behalten',
+        includeSaved: 'Auch nicht geöffnete Sitzungen bereinigen',
+        fullClose: 'Sitzungen mit Terminals: alles schließen',
+        terminalWarning: 'Das Schließen eines Terminals beendet den laufenden Befehl.',
+        treeWarning: 'Das Schließen des Arbeitsbereichsbaums entfernt den Eintrag dieses Plugins.',
+        noUndo: 'Das lässt sich nicht rückgängig machen.',
+        listTitle: 'Sitzungen',
+        liveBadge: 'Offen',
+        savedBadge: 'Gespeichert',
+        confirm: '{planned} Tabs schließen',
+        empty: 'Keine Tabs zum Schließen',
+        noSelection: 'Nichts ausgewählt',
+        reset: 'Zurücksetzen',
+        selectAll: 'Alle',
+        clearGroup: 'Leeren',
+        treeKeepHint: 'Der Baum dieser Sitzung bleibt; andere Sitzungen verlieren ihren Plugin-Eintrag, wenn ihr Baum schließt.',
+      },
+      'es': {
+        menu: 'Cerrar pestañas laterales',
+        count: '{sessions} sesiones · {tabs} pestañas',
+        none: 'Sin pestañas',
+        title: 'Cerrar pestañas laterales',
+        summary: '{sessions} sesiones, {tabs} pestañas; se cerrarán {planned}.',
+        defaultGroup: 'Limpieza predeterminada',
+        otherGroup: 'Otras pestañas',
+        categoryFiles: 'Vistas previas de archivos',
+        categoryWeb: 'Vistas previas web',
+        categoryTree: 'Árbol del espacio de trabajo',
+        categoryGuide: 'Guía',
+        categoryTerminal: 'Terminal',
+        categoryPlan: 'Plan',
+        categoryDeliverables: 'Entregables',
+        categorySchedule: 'Tareas programadas',
+        categorySubagent: 'Chat del subagente',
+        categoryCompaction: 'Resumen de compactación',
+        categoryOther: 'Otras',
+        keepTree: 'Mantener el árbol de esta sesión',
+        includeSaved: 'Limpiar también sesiones sin abrir',
+        fullClose: 'Sesiones con terminales: cerrar todo',
+        terminalWarning: 'Cerrar una terminal finaliza el comando en ejecución.',
+        treeWarning: 'Cerrar el árbol elimina la entrada de este plugin.',
+        noUndo: 'No se puede deshacer.',
+        listTitle: 'Sesiones',
+        liveBadge: 'Abiertas',
+        savedBadge: 'Guardadas',
+        confirm: 'Cerrar {planned} pestañas',
+        empty: 'No hay pestañas que cerrar',
+        noSelection: 'No hay nada seleccionado',
+        reset: 'Restablecer',
+        selectAll: 'Todo',
+        clearGroup: 'Vaciar',
+        treeKeepHint: 'El árbol de esta sesión se conserva; otras sesiones pierden la entrada del plugin al cerrar su árbol.',
+      },
+      'fr': {
+        menu: 'Fermer les onglets latéraux',
+        count: '{sessions} sessions · {tabs} onglets',
+        none: 'Aucun onglet',
+        title: 'Fermer les onglets latéraux',
+        summary: '{sessions} sessions, {tabs} onglets ; {planned} seront fermés.',
+        defaultGroup: 'Nettoyage par défaut',
+        otherGroup: 'Autres onglets',
+        categoryFiles: 'Aperçus de fichiers',
+        categoryWeb: 'Aperçus web',
+        categoryTree: 'Arborescence de l’espace de travail',
+        categoryGuide: 'Guide',
+        categoryTerminal: 'Terminal',
+        categoryPlan: 'Plan',
+        categoryDeliverables: 'Livrables',
+        categorySchedule: 'Tâches planifiées',
+        categorySubagent: 'Conversation du sous-agent',
+        categoryCompaction: 'Résumé de compactage',
+        categoryOther: 'Autres',
+        keepTree: 'Conserver l’arborescence de cette session',
+        includeSaved: 'Nettoyer aussi les sessions non ouvertes',
+        fullClose: 'Sessions avec terminaux : tout fermer',
+        terminalWarning: 'Fermer un terminal arrête la commande en cours.',
+        treeWarning: 'Fermer l’arborescence supprime l’entrée de ce plugin.',
+        noUndo: 'Action irréversible.',
+        listTitle: 'Sessions',
+        liveBadge: 'Ouvertes',
+        savedBadge: 'Enregistrées',
+        confirm: 'Fermer {planned} onglets',
+        empty: 'Aucun onglet à fermer',
+        noSelection: 'Rien n’est sélectionné',
+        reset: 'Réinitialiser',
+        selectAll: 'Tout',
+        clearGroup: 'Vider',
+        treeKeepHint: 'L’arborescence de cette session est conservée ; les autres sessions perdent l’entrée du plugin à la fermeture.',
+      },
+      'hi': {
+        menu: 'साइडबार टैब बंद करें',
+        count: '{sessions} सत्र · {tabs} टैब',
+        none: 'कोई टैब नहीं',
+        title: 'साइडबार टैब बंद करें',
+        summary: '{sessions} सत्र, {tabs} टैब; {planned} बंद होंगे।',
+        defaultGroup: 'डिफ़ॉल्ट सफ़ाई',
+        otherGroup: 'अन्य टैब',
+        categoryFiles: 'फ़ाइल पूर्वावलोकन',
+        categoryWeb: 'वेब पूर्वावलोकन',
+        categoryTree: 'वर्कस्पेस ट्री',
+        categoryGuide: 'गाइड',
+        categoryTerminal: 'टर्मिनल',
+        categoryPlan: 'योजना',
+        categoryDeliverables: 'डिलीवरेबल',
+        categorySchedule: 'निर्धारित कार्य',
+        categorySubagent: 'सबएजेंट चैट',
+        categoryCompaction: 'संपीड़न सारांश',
+        categoryOther: 'अन्य',
+        keepTree: 'इस सत्र का वर्कस्पेस ट्री रखें',
+        includeSaved: 'बिना खोले सत्र भी साफ़ करें',
+        fullClose: 'टर्मिनल वाले सत्र: सब बंद करें',
+        terminalWarning: 'टर्मिनल बंद करने से चल रहा कमांड रुक जाता है।',
+        treeWarning: 'वर्कस्पेस ट्री बंद करने से इस प्लगइन का प्रवेश हट जाता है।',
+        noUndo: 'इसे पूर्ववत नहीं किया जा सकता।',
+        listTitle: 'सत्र',
+        liveBadge: 'खुले',
+        savedBadge: 'सहेजे गए',
+        confirm: '{planned} टैब बंद करें',
+        empty: 'बंद करने के लिए कोई टैब नहीं',
+        noSelection: 'कुछ भी चयनित नहीं',
+        reset: 'रीसेट',
+        selectAll: 'सभी',
+        clearGroup: 'साफ़',
+        treeKeepHint: 'इस सत्र का ट्री रहता है; अन्य सत्रों का ट्री बंद होने पर उनका प्लगइन प्रवेश हट जाता है।',
+      },
+      'id': {
+        menu: 'Tutup tab sidebar',
+        count: '{sessions} sesi · {tabs} tab',
+        none: 'Tidak ada tab',
+        title: 'Tutup tab sidebar',
+        summary: '{sessions} sesi, {tabs} tab; {planned} akan ditutup.',
+        defaultGroup: 'Pembersihan default',
+        otherGroup: 'Tab lain',
+        categoryFiles: 'Pratinjau file',
+        categoryWeb: 'Pratinjau web',
+        categoryTree: 'Pohon ruang kerja',
+        categoryGuide: 'Panduan',
+        categoryTerminal: 'Terminal',
+        categoryPlan: 'Rencana',
+        categoryDeliverables: 'Hasil kerja',
+        categorySchedule: 'Tugas terjadwal',
+        categorySubagent: 'Obrolan subagen',
+        categoryCompaction: 'Ringkasan pemadatan',
+        categoryOther: 'Lainnya',
+        keepTree: 'Pertahankan pohon ruang kerja sesi ini',
+        includeSaved: 'Bersihkan juga sesi yang belum dibuka',
+        fullClose: 'Sesi dengan terminal: tutup semua',
+        terminalWarning: 'Menutup terminal menghentikan perintah yang berjalan.',
+        treeWarning: 'Menutup pohon ruang kerja menghapus entri plugin ini.',
+        noUndo: 'Tidak dapat dibatalkan.',
+        listTitle: 'Sesi',
+        liveBadge: 'Terbuka',
+        savedBadge: 'Tersimpan',
+        confirm: 'Tutup {planned} tab',
+        empty: 'Tidak ada tab untuk ditutup',
+        noSelection: 'Belum ada yang dipilih',
+        reset: 'Atur ulang',
+        selectAll: 'Semua',
+        clearGroup: 'Kosongkan',
+        treeKeepHint: 'Pohon sesi ini dipertahankan; sesi lain kehilangan entri plugin saat pohonnya ditutup.',
+      },
+      'it': {
+        menu: 'Chiudi schede laterali',
+        count: '{sessions} sessioni · {tabs} schede',
+        none: 'Nessuna scheda',
+        title: 'Chiudi schede laterali',
+        summary: '{sessions} sessioni, {tabs} schede; {planned} verranno chiuse.',
+        defaultGroup: 'Pulizia predefinita',
+        otherGroup: 'Altre schede',
+        categoryFiles: 'Anteprime file',
+        categoryWeb: 'Anteprime web',
+        categoryTree: 'Albero dell’area di lavoro',
+        categoryGuide: 'Guida',
+        categoryTerminal: 'Terminale',
+        categoryPlan: 'Piano',
+        categoryDeliverables: 'Risultati',
+        categorySchedule: 'Attività pianificate',
+        categorySubagent: 'Chat del subagente',
+        categoryCompaction: 'Riepilogo compressione',
+        categoryOther: 'Altro',
+        keepTree: 'Mantieni l’albero di questa sessione',
+        includeSaved: 'Pulisci anche le sessioni non aperte',
+        fullClose: 'Sessioni con terminali: chiudi tutto',
+        terminalWarning: 'Chiudere un terminale interrompe il comando in esecuzione.',
+        treeWarning: 'Chiudere l’albero rimuove la voce di questo plugin.',
+        noUndo: 'Non può essere annullato.',
+        listTitle: 'Sessioni',
+        liveBadge: 'Aperte',
+        savedBadge: 'Salvate',
+        confirm: 'Chiudi {planned} schede',
+        empty: 'Nessuna scheda da chiudere',
+        noSelection: 'Nessuna selezione',
+        reset: 'Ripristina',
+        selectAll: 'Tutti',
+        clearGroup: 'Svuota',
+        treeKeepHint: 'L’albero di questa sessione resta; le altre sessioni perdono la voce del plugin alla chiusura.',
+      },
+      'ja': {
+        menu: 'サイドバーのタブを閉じる',
+        count: '{sessions} セッション · {tabs} タブ',
+        none: 'タブなし',
+        title: 'サイドバーのタブを閉じる',
+        summary: '{sessions} セッション、{tabs} タブ。{planned} 個を閉じます。',
+        defaultGroup: '標準の整理',
+        otherGroup: 'その他のタブ',
+        categoryFiles: 'ファイルプレビュー',
+        categoryWeb: 'ウェブプレビュー',
+        categoryTree: 'ワークスペースツリー',
+        categoryGuide: 'ガイド',
+        categoryTerminal: 'ターミナル',
+        categoryPlan: 'プラン',
+        categoryDeliverables: '成果物',
+        categorySchedule: 'スケジュール済みタスク',
+        categorySubagent: 'サブエージェント会話',
+        categoryCompaction: '圧縮の要約',
+        categoryOther: 'その他',
+        keepTree: 'このセッションのワークスペースツリーを残す',
+        includeSaved: '未開封のセッションも整理する',
+        fullClose: 'ターミナルを含むセッション：すべて閉じる',
+        terminalWarning: 'ターミナルを閉じると実行中のコマンドが終了します。',
+        treeWarning: 'ワークスペースツリーを閉じるとこのプラグインの入口が消えます。',
+        noUndo: '元に戻せません。',
+        listTitle: 'セッション',
+        liveBadge: '開いている',
+        savedBadge: '保存済み',
+        confirm: '{planned} 個のタブを閉じる',
+        empty: '閉じるタブがありません',
+        noSelection: '何も選択されていません',
+        reset: '既定に戻す',
+        selectAll: 'すべて',
+        clearGroup: 'クリア',
+        treeKeepHint: 'このセッションのツリーは残ります。他のセッションはツリーを閉じるとプラグイン入口が消えます。',
+      },
+      'ko': {
+        menu: '사이드바 탭 닫기',
+        count: '{sessions}개 세션 · {tabs}개 탭',
+        none: '탭 없음',
+        title: '사이드바 탭 닫기',
+        summary: '{sessions}개 세션, {tabs}개 탭. {planned}개를 닫습니다.',
+        defaultGroup: '기본 정리',
+        otherGroup: '기타 탭',
+        categoryFiles: '파일 미리보기',
+        categoryWeb: '웹 미리보기',
+        categoryTree: '워크스페이스 트리',
+        categoryGuide: '가이드',
+        categoryTerminal: '터미널',
+        categoryPlan: '계획',
+        categoryDeliverables: '산출물',
+        categorySchedule: '예약된 작업',
+        categorySubagent: '하위 에이전트 대화',
+        categoryCompaction: '압축 요약',
+        categoryOther: '기타',
+        keepTree: '이 세션의 워크스페이스 트리 유지',
+        includeSaved: '열지 않은 세션도 정리',
+        fullClose: '터미널이 있는 세션: 모두 닫기',
+        terminalWarning: '터미널을 닫으면 실행 중인 명령이 종료됩니다.',
+        treeWarning: '워크스페이스 트리를 닫으면 이 플러그인 진입점이 사라집니다.',
+        noUndo: '되돌릴 수 없습니다.',
+        listTitle: '세션',
+        liveBadge: '열림',
+        savedBadge: '저장됨',
+        confirm: '{planned}개 탭 닫기',
+        empty: '닫을 탭이 없습니다',
+        noSelection: '선택된 항목이 없습니다',
+        reset: '기본값',
+        selectAll: '전체',
+        clearGroup: '지우기',
+        treeKeepHint: '이 세션의 트리는 유지됩니다. 다른 세션은 트리를 닫으면 플러그인 진입점이 사라집니다.',
+      },
+      'nl': {
+        menu: 'Zijbalktabs sluiten',
+        count: '{sessions} sessies · {tabs} tabs',
+        none: 'Geen tabs',
+        title: 'Zijbalktabs sluiten',
+        summary: '{sessions} sessies, {tabs} tabs; {planned} worden gesloten.',
+        defaultGroup: 'Standaard opschonen',
+        otherGroup: 'Andere tabs',
+        categoryFiles: 'Bestandsvoorbeelden',
+        categoryWeb: 'Webvoorbeelden',
+        categoryTree: 'Werkruimteboom',
+        categoryGuide: 'Gids',
+        categoryTerminal: 'Terminal',
+        categoryPlan: 'Plan',
+        categoryDeliverables: 'Resultaten',
+        categorySchedule: 'Geplande taken',
+        categorySubagent: 'Subagentgesprek',
+        categoryCompaction: 'Compressiesamenvatting',
+        categoryOther: 'Overig',
+        keepTree: 'De werkruimteboom van deze sessie behouden',
+        includeSaved: 'Ook niet-geopende sessies opschonen',
+        fullClose: 'Sessies met terminals: alles sluiten',
+        terminalWarning: 'Een terminal sluiten beëindigt de lopende opdracht.',
+        treeWarning: 'De werkruimteboom sluiten verwijdert de ingang van deze plugin.',
+        noUndo: 'Dit kan niet ongedaan worden gemaakt.',
+        listTitle: 'Sessies',
+        liveBadge: 'Open',
+        savedBadge: 'Opgeslagen',
+        confirm: '{planned} tabs sluiten',
+        empty: 'Geen tabs om te sluiten',
+        noSelection: 'Niets geselecteerd',
+        reset: 'Herstellen',
+        selectAll: 'Alles',
+        clearGroup: 'Wissen',
+        treeKeepHint: 'De boom van deze sessie blijft; andere sessies verliezen de plugin-ingang als hun boom sluit.',
+      },
+      'pl': {
+        menu: 'Zamknij karty paska bocznego',
+        count: '{sessions} sesji · {tabs} kart',
+        none: 'Brak kart',
+        title: 'Zamknij karty paska bocznego',
+        summary: '{sessions} sesji, {tabs} kart; zamknięte zostanie {planned}.',
+        defaultGroup: 'Domyślne czyszczenie',
+        otherGroup: 'Inne karty',
+        categoryFiles: 'Podglądy plików',
+        categoryWeb: 'Podglądy stron',
+        categoryTree: 'Drzewo obszaru roboczego',
+        categoryGuide: 'Przewodnik',
+        categoryTerminal: 'Terminal',
+        categoryPlan: 'Plan',
+        categoryDeliverables: 'Wyniki',
+        categorySchedule: 'Zaplanowane zadania',
+        categorySubagent: 'Czat podagenta',
+        categoryCompaction: 'Podsumowanie kompresji',
+        categoryOther: 'Inne',
+        keepTree: 'Zachowaj drzewo tego obszaru roboczego',
+        includeSaved: 'Wyczyść także nieotwarte sesje',
+        fullClose: 'Sesje z terminalami: zamknij wszystko',
+        terminalWarning: 'Zamknięcie terminala kończy uruchomione polecenie.',
+        treeWarning: 'Zamknięcie drzewa usuwa wejście tej wtyczki.',
+        noUndo: 'Nie można tego cofnąć.',
+        listTitle: 'Sesje',
+        liveBadge: 'Otwarte',
+        savedBadge: 'Zapisane',
+        confirm: 'Zamknij {planned} kart',
+        empty: 'Brak kart do zamknięcia',
+        noSelection: 'Nic nie wybrano',
+        reset: 'Przywróć',
+        selectAll: 'Wszystko',
+        clearGroup: 'Wyczyść',
+        treeKeepHint: 'Drzewo tej sesji zostaje; inne sesje tracą wejście wtyczki po zamknięciu drzewa.',
+      },
+      'pt': {
+        menu: 'Fechar abas laterais',
+        count: '{sessions} sessões · {tabs} abas',
+        none: 'Sem abas',
+        title: 'Fechar abas laterais',
+        summary: '{sessions} sessões, {tabs} abas; {planned} serão fechadas.',
+        defaultGroup: 'Limpeza padrão',
+        otherGroup: 'Outras abas',
+        categoryFiles: 'Pré-visualizações de arquivos',
+        categoryWeb: 'Pré-visualizações web',
+        categoryTree: 'Árvore do espaço de trabalho',
+        categoryGuide: 'Guia',
+        categoryTerminal: 'Terminal',
+        categoryPlan: 'Plano',
+        categoryDeliverables: 'Entregáveis',
+        categorySchedule: 'Tarefas agendadas',
+        categorySubagent: 'Conversa do subagente',
+        categoryCompaction: 'Resumo de compactação',
+        categoryOther: 'Outras',
+        keepTree: 'Manter a árvore desta sessão',
+        includeSaved: 'Limpar também sessões não abertas',
+        fullClose: 'Sessões com terminais: fechar tudo',
+        terminalWarning: 'Fechar um terminal encerra o comando em execução.',
+        treeWarning: 'Fechar a árvore remove a entrada deste plugin.',
+        noUndo: 'Não é possível desfazer.',
+        listTitle: 'Sessões',
+        liveBadge: 'Abertas',
+        savedBadge: 'Salvas',
+        confirm: 'Fechar {planned} abas',
+        empty: 'Nenhuma aba para fechar',
+        noSelection: 'Nada selecionado',
+        reset: 'Redefinir',
+        selectAll: 'Tudo',
+        clearGroup: 'Limpar',
+        treeKeepHint: 'A árvore desta sessão permanece; as outras sessões perdem a entrada do plugin ao fechar a árvore.',
+      },
+      'ru': {
+        menu: 'Закрыть вкладки боковой панели',
+        count: '{sessions} сеансов · {tabs} вкладок',
+        none: 'Нет вкладок',
+        title: 'Закрыть вкладки боковой панели',
+        summary: '{sessions} сеансов, {tabs} вкладок; будет закрыто {planned}.',
+        defaultGroup: 'Обычная очистка',
+        otherGroup: 'Другие вкладки',
+        categoryFiles: 'Предпросмотр файлов',
+        categoryWeb: 'Веб-предпросмотр',
+        categoryTree: 'Дерево рабочей области',
+        categoryGuide: 'Руководство',
+        categoryTerminal: 'Терминал',
+        categoryPlan: 'План',
+        categoryDeliverables: 'Результаты',
+        categorySchedule: 'Запланированные задачи',
+        categorySubagent: 'Чат субагента',
+        categoryCompaction: 'Сводка сжатия',
+        categoryOther: 'Другое',
+        keepTree: 'Сохранить дерево этой сессии',
+        includeSaved: 'Очистить и неоткрытые сессии',
+        fullClose: 'Сессии с терминалами: закрыть всё',
+        terminalWarning: 'Закрытие терминала завершает выполняемую команду.',
+        treeWarning: 'Закрытие дерева убирает вход этого плагина.',
+        noUndo: 'Отменить нельзя.',
+        listTitle: 'Сессии',
+        liveBadge: 'Открыты',
+        savedBadge: 'Сохранены',
+        confirm: 'Закрыть {planned} вкладок',
+        empty: 'Нечего закрывать',
+        noSelection: 'Ничего не выбрано',
+        reset: 'Сбросить',
+        selectAll: 'Все',
+        clearGroup: 'Очистить',
+        treeKeepHint: 'Дерево этой сессии сохраняется; другие сессии теряют вход плагина при закрытии дерева.',
+      },
+      'th': {
+        menu: 'ปิดแท็บแถบด้านข้าง',
+        count: '{sessions} เซสชัน · {tabs} แท็บ',
+        none: 'ไม่มีแท็บ',
+        title: 'ปิดแท็บแถบด้านข้าง',
+        summary: '{sessions} เซสชัน, {tabs} แท็บ; จะปิด {planned}',
+        defaultGroup: 'การล้างค่าเริ่มต้น',
+        otherGroup: 'แท็บอื่น ๆ',
+        categoryFiles: 'ตัวอย่างไฟล์',
+        categoryWeb: 'ตัวอย่างเว็บ',
+        categoryTree: 'ทรีเวิร์กสเปซ',
+        categoryGuide: 'คู่มือ',
+        categoryTerminal: 'เทอร์มินัล',
+        categoryPlan: 'แผน',
+        categoryDeliverables: 'ผลงานส่งมอบ',
+        categorySchedule: 'งานที่ตั้งเวลา',
+        categorySubagent: 'แชตเอเจนต์ย่อย',
+        categoryCompaction: 'สรุปการบีบอัด',
+        categoryOther: 'อื่น ๆ',
+        keepTree: 'เก็บทรีเวิร์กสเปซของเซสชันนี้',
+        includeSaved: 'ล้างเซสชันที่ยังไม่เปิดด้วย',
+        fullClose: 'เซสชันที่มีเทอร์มินัล: ปิดทั้งหมด',
+        terminalWarning: 'การปิดเทอร์มินัลจะยุติคำสั่งที่กำลังทำงาน',
+        treeWarning: 'การปิดทรีจะทำให้ทางเข้าปลั๊กอินนี้หายไป',
+        noUndo: 'ไม่สามารถเลิกทำได้',
+        listTitle: 'เซสชัน',
+        liveBadge: 'เปิดอยู่',
+        savedBadge: 'บันทึกแล้ว',
+        confirm: 'ปิด {planned} แท็บ',
+        empty: 'ไม่มีแท็บให้ปิด',
+        noSelection: 'ยังไม่ได้เลือกอะไร',
+        reset: 'รีเซ็ต',
+        selectAll: 'ทั้งหมด',
+        clearGroup: 'ล้าง',
+        treeKeepHint: 'ทรีของเซสชันนี้ยังอยู่ เซสชันอื่นจะเสียทางเข้าปลั๊กอินเมื่อปิดทรี',
+      },
+      'tr': {
+        menu: 'Kenar çubuğu sekmelerini kapat',
+        count: '{sessions} oturum · {tabs} sekme',
+        none: 'Sekme yok',
+        title: 'Kenar çubuğu sekmelerini kapat',
+        summary: '{sessions} oturum, {tabs} sekme; {planned} kapatılacak.',
+        defaultGroup: 'Varsayılan temizlik',
+        otherGroup: 'Diğer sekmeler',
+        categoryFiles: 'Dosya önizlemeleri',
+        categoryWeb: 'Web önizlemeleri',
+        categoryTree: 'Çalışma alanı ağacı',
+        categoryGuide: 'Kılavuz',
+        categoryTerminal: 'Terminal',
+        categoryPlan: 'Plan',
+        categoryDeliverables: 'Teslimatlar',
+        categorySchedule: 'Zamanlanmış görevler',
+        categorySubagent: 'Alt ajan sohbeti',
+        categoryCompaction: 'Sıkıştırma özeti',
+        categoryOther: 'Diğer',
+        keepTree: 'Bu oturumun çalışma alanı ağacını koru',
+        includeSaved: 'Açılmamış oturumları da temizle',
+        fullClose: 'Terminal içeren oturumlar: hepsini kapat',
+        terminalWarning: 'Terminali kapatmak çalışan komutu sonlandırır.',
+        treeWarning: 'Çalışma alanı ağacını kapatmak bu eklentinin girişini kaldırır.',
+        noUndo: 'Geri alınamaz.',
+        listTitle: 'Oturumlar',
+        liveBadge: 'Açık',
+        savedBadge: 'Kayıtlı',
+        confirm: '{planned} sekmeyi kapat',
+        empty: 'Kapatılacak sekme yok',
+        noSelection: 'Hiçbir şey seçilmedi',
+        reset: 'Sıfırla',
+        selectAll: 'Tümü',
+        clearGroup: 'Temizle',
+        treeKeepHint: 'Bu oturumun ağacı korunur; diğer oturumlar ağaçlarını kapatınca eklenti girişini kaybeder.',
+      },
+      'vi': {
+        menu: 'Đóng tab thanh bên',
+        count: '{sessions} phiên · {tabs} tab',
+        none: 'Không có tab',
+        title: 'Đóng tab thanh bên',
+        summary: '{sessions} phiên, {tabs} tab; sẽ đóng {planned}.',
+        defaultGroup: 'Dọn mặc định',
+        otherGroup: 'Tab khác',
+        categoryFiles: 'Xem trước tệp',
+        categoryWeb: 'Xem trước web',
+        categoryTree: 'Cây không gian làm việc',
+        categoryGuide: 'Hướng dẫn',
+        categoryTerminal: 'Terminal',
+        categoryPlan: 'Kế hoạch',
+        categoryDeliverables: 'Sản phẩm bàn giao',
+        categorySchedule: 'Tác vụ đã lên lịch',
+        categorySubagent: 'Trò chuyện tác nhân con',
+        categoryCompaction: 'Tóm tắt nén',
+        categoryOther: 'Khác',
+        keepTree: 'Giữ cây không gian làm việc của phiên này',
+        includeSaved: 'Dọn cả phiên chưa mở',
+        fullClose: 'Phiên có terminal: đóng tất cả',
+        terminalWarning: 'Đóng terminal sẽ kết thúc lệnh đang chạy.',
+        treeWarning: 'Đóng cây sẽ xóa mục nhập của plugin này.',
+        noUndo: 'Không thể hoàn tác.',
+        listTitle: 'Phiên',
+        liveBadge: 'Đang mở',
+        savedBadge: 'Đã lưu',
+        confirm: 'Đóng {planned} tab',
+        empty: 'Không có tab để đóng',
+        noSelection: 'Chưa chọn gì',
+        reset: 'Đặt lại',
+        selectAll: 'Tất cả',
+        clearGroup: 'Xóa',
+        treeKeepHint: 'Cây của phiên này được giữ; các phiên khác mất mục nhập plugin khi đóng cây.',
+      },
+    }
+
+    /** Secondary dialog copy, kept in its own table so the main 19-language
+     * table stays under the 800-line section budget. Merged into the same
+     * close-all namespace by mergeCloseAllStrings(). */
+    const CLOSE_ALL_HINTS = {
+      'zh': { menuHint: '选择要关闭的标签', selected: '已选 {selected} / {tabs}', onlyKeptTree: '仅剩当前会话的树（已保留），没有其它可关闭标签。', unknownSession: '未知会话 · {id}', savedHint: '将短暂切换 {count} 个已保存会话，完成后回到当前会话。', fullCloseHint: '这些会话的全部标签都会关闭，终端进程会结束。', skipHint: '含终端的已保存会话将跳过，避免重连终端。', terminalHint: '激活这些会话可能重连终端，关闭会结束其进程。', keptTreeNote: '当前会话的树已保留。', moreKinds: '等 {count} 种', forceGuides: '强制关闭唯一引导页', forceGuidesHint: '会先临时打开「工作区文件」标签，再关闭引导页和临时标签；侧栏可能变空。', viewSession: '查看' },
+      'zh-Hant': { menuHint: '檢視並選擇要關閉的標籤（預設檔案、網頁、工作區樹、引導頁）', selected: '已選 {selected} / {tabs}', onlyKeptTree: '僅剩目前工作階段的工作區樹（已保留），沒有其它可關閉標籤。', unknownSession: '未知工作階段 · {id}', savedHint: '將逐一短暫切換 {count} 個已儲存工作階段，結束後切回目前工作階段；可能改變宿主的最近檢視順序或已讀狀態。', fullCloseHint: '這些工作階段的全部右側欄標籤都會關閉（含計畫等未勾選類型）；終端程序會結束。', skipHint: '含終端標籤的已儲存工作階段會跳過，避免重新連線終端。', terminalHint: '啟用這些工作階段可能重新連線終端；隨後關閉會結束其程序。', keptTreeNote: '目前工作階段的工作區樹已保留。', moreKinds: '等 {count} 種', forceGuides: '強制關閉唯一引導頁', forceGuidesHint: '會先臨時開啟「工作區檔案」標籤，再關閉引導頁和臨時標籤；側欄可能變空。', viewSession: '檢視' },
+      'en': { menuHint: 'Review and choose tabs to close (files, web pages, workspace tree and guide by default)', selected: 'Selected {selected} / {tabs}', onlyKeptTree: 'Only this session’s workspace tree remains (kept); there are no other tabs to close.', unknownSession: 'Unknown session · {id}', savedHint: 'Briefly switches through {count} saved sessions, then returns here; the host’s recent/read order may change.', fullCloseHint: 'Every sidebar tab in those sessions closes (including unchecked plans); terminal processes end.', skipHint: 'Saved sessions with terminal tabs are skipped to avoid reconnecting terminals.', terminalHint: 'Activating those sessions may reconnect terminals; closing then ends their processes.', keptTreeNote: 'This session’s workspace tree was kept.', moreKinds: 'and {count} more', forceGuides: 'Force-close sole guide tabs', forceGuidesHint: 'Opens a temporary Files tab first, then closes the guide and that tab; the sidebar may end up empty.', viewSession: 'Open' },
+      'ar': { menuHint: 'راجع واختر علامات التبويب المراد إغلاقها (الملفات وصفحات الويب وشجرة مساحة العمل والدليل افتراضيًا)', selected: 'المحدد {selected} من {tabs} علامة تبويب', onlyKeptTree: 'لم يتبقَّ سوى شجرة مساحة العمل لهذه الجلسة (محفوظة)؛ لا توجد علامات تبويب أخرى للإغلاق.', unknownSession: 'جلسة غير معروفة · {id}', savedHint: 'سيتم التبديل باختصار بين {count} جلسات محفوظة ثم العودة هنا؛ قد يتغير ترتيب العرض/القراءة لدى المضيف.', fullCloseHint: 'تُغلق كل علامات التبويب في تلك الجلسات (بما فيها الخطط غير المحددة)؛ تنتهي عمليات الطرفية.', skipHint: 'تُتخطى الجلسات المحفوظة التي تحتوي على طرفية لتجنب إعادة توصيلها.', terminalHint: 'قد يؤدي تنشيط تلك الجلسات إلى إعادة توصيل الطرفيات؛ ثم يؤدي الإغلاق إلى إنهاء عملياتها.', keptTreeNote: 'تم الاحتفاظ بشجرة مساحة العمل لهذه الجلسة.', moreKinds: 'و{count} أخرى', forceGuides: 'إغلاق علامات الدليل الوحيدة قسريًا', forceGuidesHint: 'Opens a temporary Files tab first, then closes the guide and that tab; the sidebar may end up empty.', viewSession: 'فتح' },
+      'de': { menuHint: 'Tabs zum Schließen prüfen und auswählen (standardmäßig Dateien, Webseiten, Arbeitsbereichsbaum und Anleitung)', selected: '{selected} von {tabs} Tabs ausgewählt', onlyKeptTree: 'Nur der Arbeitsbereichsbaum dieser Sitzung bleibt (behalten); es gibt keine weiteren Tabs zum Schließen.', unknownSession: 'Unbekannte Sitzung · {id}', savedHint: 'Wechselt kurz durch {count} gespeicherte Sitzungen und kehrt hierher zurück; die Zuletzt-/Gelesen-Reihenfolge des Hosts kann sich ändern.', fullCloseHint: 'Alle Seitenleisten-Tabs dieser Sitzungen schließen (auch nicht ausgewählte Pläne); Terminalprozesse enden.', skipHint: 'Gespeicherte Sitzungen mit Terminal-Tabs werden übersprungen, um keine Terminals neu zu verbinden.', terminalHint: 'Das Aktivieren dieser Sitzungen kann Terminals neu verbinden; das Schließen beendet dann ihre Prozesse.', keptTreeNote: 'Der Arbeitsbereichsbaum dieser Sitzung wurde behalten.', moreKinds: 'und {count} weitere', forceGuides: 'Einzige Anleitungs-Tabs erzwingen', forceGuidesHint: 'Opens a temporary Files tab first, then closes the guide and that tab; the sidebar may end up empty.', viewSession: 'Öffnen' },
+      'es': { menuHint: 'Revisa y elige las pestañas que cerrar (archivos, páginas web, árbol del espacio de trabajo y guía por defecto)', selected: '{selected} de {tabs} pestañas seleccionadas', onlyKeptTree: 'Solo queda el árbol de esta sesión (conservado); no hay otras pestañas que cerrar.', unknownSession: 'Sesión desconocida · {id}', savedHint: 'Cambia brevemente por {count} sesiones guardadas y vuelve aquí; el orden de recientes/leídas del host puede cambiar.', fullCloseHint: 'Se cierran todas las pestañas de esas sesiones (incluidos planes no marcados); los procesos de terminal finalizan.', skipHint: 'Las sesiones guardadas con terminales se omiten para evitar reconectarlas.', terminalHint: 'Activar esas sesiones puede reconectar terminales; al cerrarlas se terminan sus procesos.', keptTreeNote: 'Se conservó el árbol de esta sesión.', moreKinds: 'y {count} más', forceGuides: 'Cerrar a la fuerza pestañas de guía únicas', forceGuidesHint: 'Opens a temporary Files tab first, then closes the guide and that tab; the sidebar may end up empty.', viewSession: 'Abrir' },
+      'fr': { menuHint: 'Vérifiez et choisissez les onglets à fermer (fichiers, pages web, arborescence et guide par défaut)', selected: '{selected} sur {tabs} onglets sélectionnés', onlyKeptTree: 'Il ne reste que l’arborescence de cette session (conservée) ; aucun autre onglet à fermer.', unknownSession: 'Session inconnue · {id}', savedHint: 'Parcourt brièvement {count} sessions enregistrées puis revient ici ; l’ordre des sessions récentes/lues de l’hôte peut changer.', fullCloseHint: 'Tous les onglets de ces sessions se ferment (y compris les plans non cochés) ; les terminaux se terminent.', skipHint: 'Les sessions enregistrées avec des terminaux sont ignorées pour éviter de les reconnecter.', terminalHint: 'L’activation de ces sessions peut reconnecter les terminaux ; leur fermeture termine ensuite les processus.', keptTreeNote: 'L’arborescence de cette session a été conservée.', moreKinds: 'et {count} autres', forceGuides: 'Fermer de force les onglets de guide uniques', forceGuidesHint: 'Opens a temporary Files tab first, then closes the guide and that tab; the sidebar may end up empty.', viewSession: 'Ouvrir' },
+      'hi': { menuHint: 'बंद करने के लिए टैब देखें और चुनें (डिफ़ॉल्ट रूप से फ़ाइलें, वेब पेज, वर्कस्पेस ट्री और गाइड)', selected: '{tabs} में से {selected} टैब चुने गए', onlyKeptTree: 'केवल इस सत्र का ट्री (सुरक्षित) बचा है; बंद करने के लिए और टैब नहीं हैं।', unknownSession: 'अज्ञात सत्र · {id}', savedHint: '{count} सहेजे गए सत्रों से संक्षेप में गुजरेगा, फिर यहाँ लौटेगा; होस्ट का हालिया/पढ़ा क्रम बदल सकता है।', fullCloseHint: 'उन सत्रों के सभी साइडबार टैब बंद होंगे (अचयनित योजनाएँ भी); टर्मिनल प्रक्रियाएँ समाप्त होंगी।', skipHint: 'टर्मिनल टैब वाले सहेजे गए सत्र छोड़े जाएंगे ताकि टर्मिनल फिर से कनेक्ट न हों।', terminalHint: 'उन सत्रों को सक्रिय करने पर टर्मिनल फिर से कनेक्ट हो सकते हैं; फिर बंद करने पर उनकी प्रक्रियाएँ समाप्त होंगी।', keptTreeNote: 'इस सत्र का ट्री सुरक्षित रखा गया।', moreKinds: 'और {count} प्रकार', forceGuides: 'एकमात्र गाइड टैब ज़बरदस्ती बंद करें', forceGuidesHint: 'Opens a temporary Files tab first, then closes the guide and that tab; the sidebar may end up empty.', viewSession: 'खोलें' },
+      'id': { menuHint: 'Tinjau dan pilih tab yang akan ditutup (file, halaman web, pohon ruang kerja, dan panduan secara default)', selected: '{selected} dari {tabs} tab dipilih', onlyKeptTree: 'Hanya pohon sesi ini yang tersisa (dipertahankan); tidak ada tab lain untuk ditutup.', unknownSession: 'Sesi tidak dikenal · {id}', savedHint: 'Sebentar berpindah melalui {count} sesi tersimpan lalu kembali ke sini; urutan terbaru/dibaca host dapat berubah.', fullCloseHint: 'Semua tab sidebar di sesi tersebut ditutup (termasuk rencana yang tidak dicentang); proses terminal berakhir.', skipHint: 'Sesi tersimpan dengan tab terminal dilewati agar terminal tidak tersambung ulang.', terminalHint: 'Mengaktifkan sesi tersebut dapat menyambungkan ulang terminal; menutupnya akan mengakhiri prosesnya.', keptTreeNote: 'Pohon sesi ini dipertahankan.', moreKinds: 'dan {count} lainnya', forceGuides: 'Paksa tutup tab panduan tunggal', forceGuidesHint: 'Opens a temporary Files tab first, then closes the guide and that tab; the sidebar may end up empty.', viewSession: 'Buka' },
+      'it': { menuHint: 'Controlla e scegli le schede da chiudere (file, pagine web, albero dell’area di lavoro e guida per impostazione predefinita)', selected: '{selected} di {tabs} schede selezionate', onlyKeptTree: 'Resta solo l’albero di questa sessione (conservato); non ci sono altre schede da chiudere.', unknownSession: 'Sessione sconosciuta · {id}', savedHint: 'Passa brevemente da {count} sessioni salvate e torna qui; l’ordine recenti/lette dell’host può cambiare.', fullCloseHint: 'Tutte le schede di quelle sessioni si chiudono (inclusi i piani non selezionati); i processi del terminale terminano.', skipHint: 'Le sessioni salvate con terminali vengono saltate per evitare di riconnetterli.', terminalHint: 'Attivare quelle sessioni può riconnettere i terminali; chiudendole se ne terminano i processi.', keptTreeNote: 'L’albero di questa sessione è stato conservato.', moreKinds: 'e altri {count}', forceGuides: 'Chiudi forzatamente le schede guida uniche', forceGuidesHint: 'Opens a temporary Files tab first, then closes the guide and that tab; the sidebar may end up empty.', viewSession: 'Apri' },
+      'ja': { menuHint: '閉じるタブを確認して選択（既定ではファイル、ウェブページ、ワークスペースツリー、ガイド）', selected: '{tabs} 個中 {selected} 個を選択', onlyKeptTree: 'このセッションのツリー（保持）だけが残っています。閉じる他のタブはありません。', unknownSession: '不明なセッション · {id}', savedHint: '{count} 個の保存済みセッションを短時間切り替えてからここに戻ります。ホストの最近/既読順が変わる場合があります。', fullCloseHint: 'これらのセッションの右サイドバーのタブはすべて閉じます（未選択のプランを含む）。ターミナルプロセスも終了します。', skipHint: 'ターミナルタブを含む保存済みセッションは、再接続を避けるためスキップされます。', terminalHint: 'これらのセッションを有効にするとターミナルが再接続される場合があります。閉じるとプロセスが終了します。', keptTreeNote: 'このセッションのツリーは保持されました。', moreKinds: '他 {count} 種', forceGuides: '唯一のガイドタブを強制終了', forceGuidesHint: 'Opens a temporary Files tab first, then closes the guide and that tab; the sidebar may end up empty.', viewSession: '開く' },
+      'ko': { menuHint: '닫을 탭을 확인하고 선택하세요(기본: 파일, 웹 페이지, 작업 공간 트리, 안내)', selected: '{tabs}개 중 {selected}개 선택됨', onlyKeptTree: '이 세션의 트리(유지됨)만 남아 있습니다. 닫을 다른 탭이 없습니다.', unknownSession: '알 수 없는 세션 · {id}', savedHint: '저장된 세션 {count}개를 잠시 전환한 뒤 여기로 돌아옵니다. 호스트의 최근/읽음 순서가 바뀔 수 있습니다.', fullCloseHint: '해당 세션의 모든 사이드바 탭이 닫힙니다(선택하지 않은 계획 포함). 터미널 프로세스도 종료됩니다.', skipHint: '터미널 탭이 있는 저장된 세션은 다시 연결하지 않도록 건너뜁니다.', terminalHint: '해당 세션을 활성화하면 터미널이 다시 연결될 수 있으며, 닫으면 프로세스가 종료됩니다.', keptTreeNote: '이 세션의 트리는 유지되었습니다.', moreKinds: '외 {count}종', forceGuides: '유일한 안내 탭 강제 닫기', forceGuidesHint: 'Opens a temporary Files tab first, then closes the guide and that tab; the sidebar may end up empty.', viewSession: '열기' },
+      'nl': { menuHint: 'Bekijk en kies tabs om te sluiten (standaard bestanden, webpagina’s, werkruimteboom en gids)', selected: '{selected} van {tabs} tabs geselecteerd', onlyKeptTree: 'Alleen de boom van deze sessie blijft (behouden); er zijn geen andere tabs om te sluiten.', unknownSession: 'Onbekende sessie · {id}', savedHint: 'Gaat kort langs {count} opgeslagen sessies en keert hier terug; de recent/gelezen-volgorde van de host kan veranderen.', fullCloseHint: 'Alle zijbalktabs van die sessies sluiten (ook niet-aangevinkte plannen); terminalprocessen stoppen.', skipHint: 'Opgeslagen sessies met terminaltabs worden overgeslagen om opnieuw verbinden te voorkomen.', terminalHint: 'Het activeren van die sessies kan terminals opnieuw verbinden; sluiten beëindigt dan de processen.', keptTreeNote: 'De boom van deze sessie is behouden.', moreKinds: 'en {count} meer', forceGuides: 'Enkele gidstab geforceerd sluiten', forceGuidesHint: 'Opens a temporary Files tab first, then closes the guide and that tab; the sidebar may end up empty.', viewSession: 'Openen' },
+      'pl': { menuHint: 'Przejrzyj i wybierz karty do zamknięcia (domyślnie pliki, strony internetowe, drzewo obszaru roboczego i przewodnik)', selected: 'Wybrano {selected} z {tabs} kart', onlyKeptTree: 'Pozostało tylko drzewo tej sesji (zachowane); nie ma innych kart do zamknięcia.', unknownSession: 'Nieznana sesja · {id}', savedHint: 'Krótko przełączy {count} zapisanych sesji i wróci tutaj; kolejność ostatnich/przeczytanych u hosta może się zmienić.', fullCloseHint: 'Wszystkie karty paska bocznego w tych sesjach zostaną zamknięte (także niezaznaczone plany); procesy terminala zakończą się.', skipHint: 'Zapisane sesje z terminalami są pomijane, aby uniknąć ponownego połączenia.', terminalHint: 'Aktywowanie tych sesji może ponownie połączyć terminale; zamknięcie zakończy ich procesy.', keptTreeNote: 'Drzewo tej sesji zostało zachowane.', moreKinds: 'i {count} więcej', forceGuides: 'Wymuś zamknięcie jedynej karty przewodnika', forceGuidesHint: 'Opens a temporary Files tab first, then closes the guide and that tab; the sidebar may end up empty.', viewSession: 'Otwórz' },
+      'pt': { menuHint: 'Revise e escolha as abas a fechar (arquivos, páginas web, árvore do espaço de trabalho e guia por padrão)', selected: '{selected} de {tabs} abas selecionadas', onlyKeptTree: 'Resta apenas a árvore desta sessão (mantida); não há outras abas para fechar.', unknownSession: 'Sessão desconhecida · {id}', savedHint: 'Passa brevemente por {count} sessões salvas e volta aqui; a ordem de recentes/lidas do host pode mudar.', fullCloseHint: 'Todas as abas dessas sessões fecham (incluindo planos não marcados); os processos de terminal terminam.', skipHint: 'Sessões salvas com terminais são ignoradas para evitar reconexão.', terminalHint: 'Ativar essas sessões pode reconectar terminais; fechar encerra os processos.', keptTreeNote: 'A árvore desta sessão foi mantida.', moreKinds: 'e mais {count}', forceGuides: 'Fechar à força abas de guia únicas', forceGuidesHint: 'Opens a temporary Files tab first, then closes the guide and that tab; the sidebar may end up empty.', viewSession: 'Abrir' },
+      'ru': { menuHint: 'Проверьте и выберите вкладки для закрытия (по умолчанию файлы, веб-страницы, дерево рабочей области и руководство)', selected: 'Выбрано {selected} из {tabs} вкладок', onlyKeptTree: 'Остаётся только дерево этой сессии (сохранено); других вкладок для закрытия нет.', unknownSession: 'Неизвестная сессия · {id}', savedHint: 'Кратко переключится через {count} сохранённых сессий и вернётся сюда; порядок недавних/прочитанных у хоста может измениться.', fullCloseHint: 'Все вкладки боковой панели в этих сессиях закроются (включая невыбранные планы); процессы терминала завершатся.', skipHint: 'Сохранённые сессии с терминалами пропускаются, чтобы не переподключать терминалы.', terminalHint: 'Активация этих сессий может переподключить терминалы; закрытие завершит их процессы.', keptTreeNote: 'Дерево этой сессии сохранено.', moreKinds: 'и ещё {count}', forceGuides: 'Принудительно закрыть единственную вкладку руководства', forceGuidesHint: 'Opens a temporary Files tab first, then closes the guide and that tab; the sidebar may end up empty.', viewSession: 'Открыть' },
+      'th': { menuHint: 'ตรวจสอบและเลือกแท็บที่จะปิด (ค่าเริ่มต้น: ไฟล์ หน้าเว็บ ทรีเวิร์กสเปซ และคู่มือ)', selected: 'เลือก {selected} จาก {tabs} แท็บ', onlyKeptTree: 'เหลือเพียงทรีของเซสชันนี้ (เก็บไว้) ไม่มีแท็บอื่นให้ปิด', unknownSession: 'เซสชันที่ไม่รู้จัก · {id}', savedHint: 'จะสลับผ่าน {count} เซสชันที่บันทึกไว้ชั่วคราวแล้วกลับมาที่นี่ ลำดับล่าสุด/อ่านแล้วของโฮสต์อาจเปลี่ยน', fullCloseHint: 'แท็บทั้งหมดในเซสชันเหล่านั้นจะปิด (รวมแผนที่ไม่ได้เลือก) และโปรเซสเทอร์มินัลจะสิ้นสุด', skipHint: 'เซสชันที่บันทึกไว้ซึ่งมีแท็บเทอร์มินัลจะถูกข้ามเพื่อหลีกเลี่ยงการเชื่อมต่อใหม่', terminalHint: 'การเปิดใช้งานเซสชันเหล่านี้อาจเชื่อมต่อเทอร์มินัลใหม่ และการปิดจะสิ้นสุดโปรเซส', keptTreeNote: 'เก็บทรีของเซสชันนี้ไว้แล้ว', moreKinds: 'และอีก {count}', forceGuides: 'บังคับปิดแท็บคู่มือเดียว', forceGuidesHint: 'Opens a temporary Files tab first, then closes the guide and that tab; the sidebar may end up empty.', viewSession: 'เปิด' },
+      'tr': { menuHint: 'Kapatılacak sekmeleri inceleyin ve seçin (varsayılan: dosyalar, web sayfaları, çalışma alanı ağacı ve kılavuz)', selected: '{tabs} sekmeden {selected} tanesi seçili', onlyKeptTree: 'Yalnızca bu oturumun ağacı kaldı (korundu); kapatılacak başka sekme yok.', unknownSession: 'Bilinmeyen oturum · {id}', savedHint: '{count} kayıtlı oturum arasında kısa süre geçip buraya döner; ana bilgisayarın son okunan sırası değişebilir.', fullCloseHint: 'Bu oturumlardaki tüm kenar çubuğu sekmeleri kapanır (seçilmeyen planlar dahil); terminal süreçleri sona erer.', skipHint: 'Terminal sekmeleri olan kayıtlı oturumlar yeniden bağlanmamak için atlanır.', terminalHint: 'Bu oturumları etkinleştirmek terminalleri yeniden bağlayabilir; kapatmak süreçlerini sonlandırır.', keptTreeNote: 'Bu oturumun ağacı korundu.', moreKinds: 've {count} tür daha', forceGuides: 'Tek kılavuz sekmesini zorla kapat', forceGuidesHint: 'Opens a temporary Files tab first, then closes the guide and that tab; the sidebar may end up empty.', viewSession: 'Aç' },
+      'vi': { menuHint: 'Xem và chọn tab cần đóng (mặc định: tệp, trang web, cây không gian làm việc và hướng dẫn)', selected: 'Đã chọn {selected} / {tabs} tab', onlyKeptTree: 'Chỉ còn cây của phiên này (được giữ); không còn tab nào khác để đóng.', unknownSession: 'Phiên không xác định · {id}', savedHint: 'Tạm chuyển qua {count} phiên đã lưu rồi quay lại đây; thứ tự gần đây/đã đọc của máy chủ có thể thay đổi.', fullCloseHint: 'Mọi tab thanh bên trong các phiên đó sẽ đóng (kể cả kế hoạch chưa chọn); tiến trình terminal kết thúc.', skipHint: 'Các phiên đã lưu có tab terminal sẽ bị bỏ qua để tránh kết nối lại.', terminalHint: 'Kích hoạt các phiên đó có thể kết nối lại terminal; đóng sẽ kết thúc tiến trình.', keptTreeNote: 'Cây của phiên này đã được giữ.', moreKinds: 'và {count} loại khác', forceGuides: 'Buộc đóng tab hướng dẫn duy nhất', forceGuidesHint: 'Opens a temporary Files tab first, then closes the guide and that tab; the sidebar may end up empty.', viewSession: 'Mở' },
+    }
+
+    /* ------------------------------ cross-session close progress and result copy */
+
+    /* Progress, completion and skip reasons live in a second table so both
+     * sections stay reviewable; the registration merges them into one namespace. */
+    const CLOSE_ALL_RESULT_STRINGS = {
+      'zh': {
+        running: '正在关闭 {done}/{total} 个标签…',
+        switching: '正在切换到 {title}…',
+        cancelled: '已取消：关闭 {closed} 个标签',
+        done: '已关闭 {closed} 个标签',
+        doneDetail: '涉及 {sessions} 会话；{failed} 失败，{protected} 保留，{skipped} 跳过。',
+        reasonFailed: '关闭失败',
+        reasonProtected: '引导页为唯一标签，已保留',
+        reasonUnlisted: '会话不在列表中',
+        reasonArchived: '会话已归档',
+        reasonTerminal: '含终端，已跳过',
+        reasonTerminalGuide: '仅引导页和终端，已跳过',
+        reasonTimeout: '会话加载超时',
+        reasonSavedSkipped: '未勾选清理未打开会话',
+        again: '再次清理',
+        reopenTree: '重新打开工作区树',
+        guideHint: '作为唯一标签的引导页会被保留。',
+        treeKept: '当前树保留',
+        fullCloseBadge: '全关',
+        reopenFailed: '打开失败，请用 + 或引导页重开',
+      },
+      'zh-Hant': {
+        running: '正在關閉 {done}/{total} 個標籤…',
+        switching: '正在切換到 {title}…',
+        cancelled: '已取消：關閉 {closed} 個標籤',
+        done: '已關閉 {closed} 個標籤',
+        doneDetail: '涉及 {sessions} 個工作階段；{failed} 個失敗，{protected} 個保留，{skipped} 個略過。',
+        reasonFailed: '關閉失敗',
+        reasonProtected: '引導頁作為唯一標籤被保留',
+        reasonUnlisted: '工作階段不在清單中',
+        reasonArchived: '工作階段已封存',
+        reasonTerminal: '含終端機，已選擇略過',
+        reasonTerminalGuide: '只有引導頁和終端機，已略過',
+        reasonTimeout: '工作階段載入逾時',
+        reasonSavedSkipped: '未勾選清理未開啟的工作階段',
+        again: '再次清理',
+        reopenTree: '重新開啟工作區樹',
+        guideHint: '作為唯一標籤的引導頁會被保留。',
+        treeKept: '目前樹保留',
+        fullCloseBadge: '全關',
+        reopenFailed: '重新開啟失敗，請從右側欄 + 或引導頁開啟',
+      },
+      'en': {
+        running: 'Closing {done}/{total} tabs…',
+        switching: 'Switching to {title}…',
+        cancelled: 'Cancelled: closed {closed} tabs',
+        done: 'Closed {closed} tabs',
+        doneDetail: '{sessions} sessions; {failed} failed, {protected} kept, {skipped} skipped.',
+        reasonFailed: 'Close failed',
+        reasonProtected: 'The guide stays as the only tab',
+        reasonUnlisted: 'Session not listed',
+        reasonArchived: 'Session archived',
+        reasonTerminal: 'Terminal present; skipped',
+        reasonTerminalGuide: 'Only a guide and a terminal; skipped',
+        reasonTimeout: 'Session load timed out',
+        reasonSavedSkipped: 'Unopened sessions were not selected',
+        again: 'Run again',
+        reopenTree: 'Reopen workspace tree',
+        guideHint: 'A guide that is the only tab stays.',
+        treeKept: 'Current tree kept',
+        fullCloseBadge: 'All',
+        reopenFailed: 'Could not reopen; use + or the guide',
+      },
+      'ar': {
+        running: 'جارٍ إغلاق {done}/{total} من علامات التبويب…',
+        switching: 'جارٍ التبديل إلى {title}…',
+        cancelled: 'أُلغيت العملية: أُغلقت {closed} من علامات التبويب',
+        done: 'تم إغلاق {closed} من علامات التبويب',
+        doneDetail: '{sessions} جلسات؛ {failed} فشلت، {protected} بقيت، {skipped} تم تخطيها.',
+        reasonFailed: 'فشل الإغلاق',
+        reasonProtected: 'بقيت الصفحة الإرشادية كعلامة التبويب الوحيدة',
+        reasonUnlisted: 'الجلسة غير مدرجة',
+        reasonArchived: 'الجلسة مؤرشفة',
+        reasonTerminal: 'توجد طرفية؛ تم التخطي',
+        reasonTerminalGuide: 'توجد صفحة إرشادية وطرفية فقط؛ تم التخطي',
+        reasonTimeout: 'انتهت مهلة تحميل الجلسة',
+        reasonSavedSkipped: 'لم يتم اختيار تنظيف الجلسات غير المفتوحة',
+        again: 'إعادة المحاولة',
+        reopenTree: 'إعادة فتح شجرة مساحة العمل',
+        guideHint: 'تبقى الصفحة الإرشادية إذا كانت علامة التبويب الوحيدة.',
+        treeKept: 'الاحتفاظ بالشجرة الحالية',
+        fullCloseBadge: 'الكل',
+        reopenFailed: 'تعذر إعادة الفتح؛ استخدم + أو الصفحة الإرشادية',
+      },
+      'de': {
+        running: 'Schließe {done}/{total} Tabs…',
+        switching: 'Wechsle zu {title}…',
+        cancelled: 'Abgebrochen: {closed} Tabs geschlossen',
+        done: '{closed} Tabs geschlossen',
+        doneDetail: '{sessions} Sitzungen; {failed} fehlgeschlagen, {protected} behalten, {skipped} übersprungen.',
+        reasonFailed: 'Schließen fehlgeschlagen',
+        reasonProtected: 'Die Anleitung bleibt als einziger Tab',
+        reasonUnlisted: 'Sitzung nicht gelistet',
+        reasonArchived: 'Sitzung archiviert',
+        reasonTerminal: 'Terminal vorhanden; übersprungen',
+        reasonTerminalGuide: 'Nur Anleitung und Terminal; übersprungen',
+        reasonTimeout: 'Zeitüberschreitung beim Laden der Sitzung',
+        reasonSavedSkipped: 'Nicht geöffnete Sitzungen wurden nicht ausgewählt',
+        again: 'Erneut ausführen',
+        reopenTree: 'Arbeitsbereichsbaum erneut öffnen',
+        guideHint: 'Eine Anleitung, die einziger Tab ist, bleibt.',
+        treeKept: 'Aktueller Baum bleibt',
+        fullCloseBadge: 'Alle',
+        reopenFailed: 'Erneut öffnen fehlgeschlagen; nutze + oder die Anleitung',
+      },
+      'es': {
+        running: 'Cerrando {done}/{total} pestañas…',
+        switching: 'Cambiando a {title}…',
+        cancelled: 'Cancelado: se cerraron {closed} pestañas',
+        done: 'Se cerraron {closed} pestañas',
+        doneDetail: '{sessions} sesiones; {failed} fallaron, {protected} se conservaron, {skipped} se omitieron.',
+        reasonFailed: 'Error al cerrar',
+        reasonProtected: 'La guía se conserva como única pestaña',
+        reasonUnlisted: 'Sesión no listada',
+        reasonArchived: 'Sesión archivada',
+        reasonTerminal: 'Hay una terminal; omitida',
+        reasonTerminalGuide: 'Solo guía y terminal; omitida',
+        reasonTimeout: 'Se agotó el tiempo de carga de la sesión',
+        reasonSavedSkipped: 'No se eligió limpiar sesiones sin abrir',
+        again: 'Ejecutar de nuevo',
+        reopenTree: 'Reabrir árbol del espacio de trabajo',
+        guideHint: 'Una guía que sea la única pestaña se conserva.',
+        treeKept: 'Árbol actual conservado',
+        fullCloseBadge: 'Todo',
+        reopenFailed: 'No se pudo reabrir; usa + o la guía',
+      },
+      'fr': {
+        running: 'Fermeture de {done}/{total} onglets…',
+        switching: 'Passage à {title}…',
+        cancelled: 'Annulé : {closed} onglets fermés',
+        done: '{closed} onglets fermés',
+        doneDetail: '{sessions} sessions ; {failed} échecs, {protected} conservés, {skipped} ignorés.',
+        reasonFailed: 'Échec de la fermeture',
+        reasonProtected: 'Le guide reste comme seul onglet',
+        reasonUnlisted: 'Session non listée',
+        reasonArchived: 'Session archivée',
+        reasonTerminal: 'Terminal présent ; ignoré',
+        reasonTerminalGuide: 'Seulement guide et terminal ; ignoré',
+        reasonTimeout: 'Délai de chargement de la session dépassé',
+        reasonSavedSkipped: 'Les sessions non ouvertes n’ont pas été sélectionnées',
+        again: 'Relancer',
+        reopenTree: 'Rouvrir l’arborescence',
+        guideHint: 'Un guide seul onglet est conservé.',
+        treeKept: 'Arborescence actuelle conservée',
+        fullCloseBadge: 'Tout',
+        reopenFailed: 'Réouverture impossible ; utilisez + ou le guide',
+      },
+      'hi': {
+        running: '{done}/{total} टैब बंद हो रहे हैं…',
+        switching: '{title} पर जा रहे हैं…',
+        cancelled: 'रद्द: {closed} टैब बंद हुए',
+        done: '{closed} टैब बंद हुए',
+        doneDetail: '{sessions} सत्र; {failed} विफल, {protected} सुरक्षित, {skipped} छोड़े गए।',
+        reasonFailed: 'बंद करना विफल',
+        reasonProtected: 'गाइड एकमात्र टैब के रूप में रहता है',
+        reasonUnlisted: 'सत्र सूची में नहीं',
+        reasonArchived: 'सत्र संग्रहीत',
+        reasonTerminal: 'टर्मिनल मौजूद; छोड़ा गया',
+        reasonTerminalGuide: 'केवल गाइड और टर्मिनल; छोड़ा गया',
+        reasonTimeout: 'सत्र लोड करने का समय समाप्त',
+        reasonSavedSkipped: 'बिना खोले सत्र साफ़ करना चयनित नहीं',
+        again: 'फिर से चलाएँ',
+        reopenTree: 'वर्कस्पेस ट्री फिर खोलें',
+        guideHint: 'एकमात्र टैब वाला गाइड बना रहता है।',
+        treeKept: 'मौजूदा ट्री सुरक्षित',
+        fullCloseBadge: 'सब',
+        reopenFailed: 'फिर से खोलना विफल; + या गाइड का उपयोग करें',
+      },
+      'id': {
+        running: 'Menutup {done}/{total} tab…',
+        switching: 'Beralih ke {title}…',
+        cancelled: 'Dibatalkan: {closed} tab ditutup',
+        done: '{closed} tab ditutup',
+        doneDetail: '{sessions} sesi; {failed} gagal, {protected} dipertahankan, {skipped} dilewati.',
+        reasonFailed: 'Gagal menutup',
+        reasonProtected: 'Panduan tetap sebagai satu-satunya tab',
+        reasonUnlisted: 'Sesi tidak terdaftar',
+        reasonArchived: 'Sesi diarsipkan',
+        reasonTerminal: 'Ada terminal; dilewati',
+        reasonTerminalGuide: 'Hanya panduan dan terminal; dilewati',
+        reasonTimeout: 'Waktu muat sesi habis',
+        reasonSavedSkipped: 'Sesi yang belum dibuka tidak dipilih',
+        again: 'Jalankan lagi',
+        reopenTree: 'Buka lagi pohon ruang kerja',
+        guideHint: 'Panduan yang menjadi satu-satunya tab tetap ada.',
+        treeKept: 'Pohon saat ini dipertahankan',
+        fullCloseBadge: 'Semua',
+        reopenFailed: 'Gagal membuka lagi; gunakan + atau panduan',
+      },
+      'it': {
+        running: 'Chiusura di {done}/{total} schede…',
+        switching: 'Passaggio a {title}…',
+        cancelled: 'Annullato: {closed} schede chiuse',
+        done: '{closed} schede chiuse',
+        doneDetail: '{sessions} sessioni; {failed} non riuscite, {protected} mantenute, {skipped} saltate.',
+        reasonFailed: 'Chiusura non riuscita',
+        reasonProtected: 'La guida resta come unica scheda',
+        reasonUnlisted: 'Sessione non elencata',
+        reasonArchived: 'Sessione archiviata',
+        reasonTerminal: 'Terminale presente; saltata',
+        reasonTerminalGuide: 'Solo guida e terminale; saltata',
+        reasonTimeout: 'Timeout di caricamento della sessione',
+        reasonSavedSkipped: 'Le sessioni non aperte non sono state selezionate',
+        again: 'Esegui di nuovo',
+        reopenTree: 'Riapri albero dell’area di lavoro',
+        guideHint: 'Una guida come unica scheda resta.',
+        treeKept: 'Albero attuale mantenuto',
+        fullCloseBadge: 'Tutto',
+        reopenFailed: 'Riapertura non riuscita; usa + o la guida',
+      },
+      'ja': {
+        running: '{done}/{total} 個のタブを閉じています…',
+        switching: '{title} に切り替えています…',
+        cancelled: 'キャンセル：{closed} 個のタブを閉じました',
+        done: '{closed} 個のタブを閉じました',
+        doneDetail: '{sessions} セッション。失敗 {failed}、保持 {protected}、スキップ {skipped}。',
+        reasonFailed: '閉じるのに失敗しました',
+        reasonProtected: 'ガイドが唯一のタブとして残ります',
+        reasonUnlisted: 'セッションが一覧にありません',
+        reasonArchived: 'セッションはアーカイブ済みです',
+        reasonTerminal: 'ターミナルがあるためスキップ',
+        reasonTerminalGuide: 'ガイドとターミナルだけのためスキップ',
+        reasonTimeout: 'セッションの読み込みがタイムアウトしました',
+        reasonSavedSkipped: '未開封のセッション整理が選択されていません',
+        again: 'もう一度実行',
+        reopenTree: 'ワークスペースツリーを開き直す',
+        guideHint: '唯一のタブのガイドは残ります。',
+        treeKept: '現在のツリーを保持',
+        fullCloseBadge: '全閉',
+        reopenFailed: '開き直せませんでした。+ またはガイドから開いてください',
+      },
+      'ko': {
+        running: '{done}/{total}개 탭을 닫는 중…',
+        switching: '{title}(으)로 전환 중…',
+        cancelled: '취소됨: {closed}개 탭을 닫았습니다',
+        done: '{closed}개 탭을 닫았습니다',
+        doneDetail: '{sessions}개 세션. 실패 {failed}, 유지 {protected}, 건너뜀 {skipped}.',
+        reasonFailed: '닫기 실패',
+        reasonProtected: '가이드가 유일한 탭으로 남습니다',
+        reasonUnlisted: '세션이 목록에 없습니다',
+        reasonArchived: '세션이 보관되었습니다',
+        reasonTerminal: '터미널이 있어 건너뜀',
+        reasonTerminalGuide: '가이드와 터미널만 있어 건너뜀',
+        reasonTimeout: '세션 로드 시간 초과',
+        reasonSavedSkipped: '열지 않은 세션 정리가 선택되지 않았습니다',
+        again: '다시 실행',
+        reopenTree: '워크스페이스 트리 다시 열기',
+        guideHint: '유일한 탭인 가이드는 유지됩니다.',
+        treeKept: '현재 트리 유지',
+        fullCloseBadge: '전체',
+        reopenFailed: '다시 열지 못했습니다. + 또는 가이드에서 여세요',
+      },
+      'nl': {
+        running: '{done}/{total} tabs sluiten…',
+        switching: 'Overschakelen naar {title}…',
+        cancelled: 'Geannuleerd: {closed} tabs gesloten',
+        done: '{closed} tabs gesloten',
+        doneDetail: '{sessions} sessies; {failed} mislukt, {protected} behouden, {skipped} overgeslagen.',
+        reasonFailed: 'Sluiten mislukt',
+        reasonProtected: 'De gids blijft als enige tab',
+        reasonUnlisted: 'Sessie niet vermeld',
+        reasonArchived: 'Sessie gearchiveerd',
+        reasonTerminal: 'Terminal aanwezig; overgeslagen',
+        reasonTerminalGuide: 'Alleen gids en terminal; overgeslagen',
+        reasonTimeout: 'Time-out bij laden van sessie',
+        reasonSavedSkipped: 'Niet-geopende sessies zijn niet geselecteerd',
+        again: 'Opnieuw uitvoeren',
+        reopenTree: 'Werkruimteboom opnieuw openen',
+        guideHint: 'Een gids als enige tab blijft.',
+        treeKept: 'Huidige boom behouden',
+        fullCloseBadge: 'Alles',
+        reopenFailed: 'Opnieuw openen mislukt; gebruik + of de gids',
+      },
+      'pl': {
+        running: 'Zamykanie {done}/{total} kart…',
+        switching: 'Przełączanie na {title}…',
+        cancelled: 'Anulowano: zamknięto {closed} kart',
+        done: 'Zamknięto {closed} kart',
+        doneDetail: '{sessions} sesji; {failed} niepowodzeń, {protected} zachowano, {skipped} pominięto.',
+        reasonFailed: 'Zamykanie nie powiodło się',
+        reasonProtected: 'Przewodnik pozostaje jedyną kartą',
+        reasonUnlisted: 'Sesja nie jest wymieniona',
+        reasonArchived: 'Sesja zarchiwizowana',
+        reasonTerminal: 'Terminal obecny; pominięto',
+        reasonTerminalGuide: 'Tylko przewodnik i terminal; pominięto',
+        reasonTimeout: 'Przekroczono czas ładowania sesji',
+        reasonSavedSkipped: 'Nie wybrano czyszczenia nieotwartych sesji',
+        again: 'Uruchom ponownie',
+        reopenTree: 'Otwórz ponownie drzewo obszaru roboczego',
+        guideHint: 'Przewodnik jako jedyna karta pozostaje.',
+        treeKept: 'Bieżące drzewo zachowane',
+        fullCloseBadge: 'Wszystko',
+        reopenFailed: 'Nie udało się otworzyć ponownie; użyj + lub przewodnika',
+      },
+      'pt': {
+        running: 'Fechando {done}/{total} abas…',
+        switching: 'Mudando para {title}…',
+        cancelled: 'Cancelado: {closed} abas fechadas',
+        done: '{closed} abas fechadas',
+        doneDetail: '{sessions} sessões; {failed} falharam, {protected} mantidas, {skipped} ignoradas.',
+        reasonFailed: 'Falha ao fechar',
+        reasonProtected: 'A guia permanece como única aba',
+        reasonUnlisted: 'Sessão não listada',
+        reasonArchived: 'Sessão arquivada',
+        reasonTerminal: 'Terminal presente; ignorada',
+        reasonTerminalGuide: 'Apenas guia e terminal; ignorada',
+        reasonTimeout: 'Tempo de carregamento da sessão esgotado',
+        reasonSavedSkipped: 'Sessões não abertas não foram selecionadas',
+        again: 'Executar novamente',
+        reopenTree: 'Reabrir árvore do espaço de trabalho',
+        guideHint: 'Uma guia como única aba permanece.',
+        treeKept: 'Árvore atual mantida',
+        fullCloseBadge: 'Tudo',
+        reopenFailed: 'Não foi possível reabrir; use + ou o guia',
+      },
+      'ru': {
+        running: 'Закрытие {done}/{total} вкладок…',
+        switching: 'Переключение на {title}…',
+        cancelled: 'Отменено: закрыто {closed} вкладок',
+        done: 'Закрыто {closed} вкладок',
+        doneDetail: '{sessions} сессий; {failed} с ошибкой, {protected} сохранено, {skipped} пропущено.',
+        reasonFailed: 'Не удалось закрыть',
+        reasonProtected: 'Руководство остаётся единственной вкладкой',
+        reasonUnlisted: 'Сессия не в списке',
+        reasonArchived: 'Сессия в архиве',
+        reasonTerminal: 'Есть терминал; пропущено',
+        reasonTerminalGuide: 'Только руководство и терминал; пропущено',
+        reasonTimeout: 'Истекло время загрузки сессии',
+        reasonSavedSkipped: 'Очистка неоткрытых сессий не выбрана',
+        again: 'Запустить снова',
+        reopenTree: 'Открыть дерево снова',
+        guideHint: 'Руководство как единственная вкладка остаётся.',
+        treeKept: 'Текущее дерево сохранено',
+        fullCloseBadge: 'Всё',
+        reopenFailed: 'Не удалось открыть снова; используйте + или руководство',
+      },
+      'th': {
+        running: 'กำลังปิด {done}/{total} แท็บ…',
+        switching: 'กำลังสลับไปที่ {title}…',
+        cancelled: 'ยกเลิกแล้ว: ปิด {closed} แท็บ',
+        done: 'ปิดแล้ว {closed} แท็บ',
+        doneDetail: '{sessions} เซสชัน; ล้มเหลว {failed}, เก็บไว้ {protected}, ข้าม {skipped}',
+        reasonFailed: 'ปิดไม่สำเร็จ',
+        reasonProtected: 'คู่มือยังคงเป็นแท็บเดียว',
+        reasonUnlisted: 'เซสชันไม่อยู่ในรายการ',
+        reasonArchived: 'เซสชันถูกเก็บถาวร',
+        reasonTerminal: 'มีเทอร์มินัล; ข้ามแล้ว',
+        reasonTerminalGuide: 'มีเพียงคู่มือและเทอร์มินัล; ข้ามแล้ว',
+        reasonTimeout: 'โหลดเซสชันหมดเวลา',
+        reasonSavedSkipped: 'ไม่ได้เลือกการล้างเซสชันที่ยังไม่เปิด',
+        again: 'เรียกใช้อีกครั้ง',
+        reopenTree: 'เปิดทรีเวิร์กสเปซอีกครั้ง',
+        guideHint: 'คู่มือที่เป็นแท็บเดียวจะยังคงอยู่',
+        treeKept: 'เก็บทรีปัจจุบันไว้',
+        fullCloseBadge: 'ทั้งหมด',
+        reopenFailed: 'เปิดใหม่ไม่สำเร็จ ใช้ + หรือคู่มือ',
+      },
+      'tr': {
+        running: '{done}/{total} sekme kapatılıyor…',
+        switching: '{title} oturumuna geçiliyor…',
+        cancelled: 'İptal edildi: {closed} sekme kapatıldı',
+        done: '{closed} sekme kapatıldı',
+        doneDetail: '{sessions} oturum; {failed} başarısız, {protected} korundu, {skipped} atlandı.',
+        reasonFailed: 'Kapatma başarısız',
+        reasonProtected: 'Kılavuz tek sekme olarak kalır',
+        reasonUnlisted: 'Oturum listede değil',
+        reasonArchived: 'Oturum arşivlendi',
+        reasonTerminal: 'Terminal var; atlandı',
+        reasonTerminalGuide: 'Yalnızca kılavuz ve terminal; atlandı',
+        reasonTimeout: 'Oturum yükleme zaman aşımına uğradı',
+        reasonSavedSkipped: 'Açılmamış oturumları temizleme seçilmedi',
+        again: 'Yeniden çalıştır',
+        reopenTree: 'Çalışma alanı ağacını yeniden aç',
+        guideHint: 'Tek sekme olan kılavuz kalır.',
+        treeKept: 'Geçerli ağaç korundu',
+        fullCloseBadge: 'Tümü',
+        reopenFailed: 'Yeniden açılamadı; + veya kılavuzu kullanın',
+      },
+      'vi': {
+        running: 'Đang đóng {done}/{total} tab…',
+        switching: 'Đang chuyển sang {title}…',
+        cancelled: 'Đã hủy: đã đóng {closed} tab',
+        done: 'Đã đóng {closed} tab',
+        doneDetail: '{sessions} phiên; {failed} lỗi, {protected} giữ lại, {skipped} bỏ qua.',
+        reasonFailed: 'Đóng thất bại',
+        reasonProtected: 'Hướng dẫn còn lại là tab duy nhất',
+        reasonUnlisted: 'Phiên không có trong danh sách',
+        reasonArchived: 'Phiên đã lưu trữ',
+        reasonTerminal: 'Có terminal; đã bỏ qua',
+        reasonTerminalGuide: 'Chỉ có hướng dẫn và terminal; đã bỏ qua',
+        reasonTimeout: 'Hết thời gian tải phiên',
+        reasonSavedSkipped: 'Chưa chọn dọn phiên chưa mở',
+        again: 'Chạy lại',
+        reopenTree: 'Mở lại cây không gian làm việc',
+        guideHint: 'Hướng dẫn là tab duy nhất sẽ được giữ.',
+        treeKept: 'Giữ cây hiện tại',
+        fullCloseBadge: 'Tất cả',
+        reopenFailed: 'Không mở lại được; dùng + hoặc hướng dẫn',
+      },
+    }
+
+    /** Merge the two close-all tables into the one namespace the dialog binds. */
+    function mergeCloseAllStrings() {
+      const merged = {}
+      for (const locale of Object.keys(CLOSE_ALL_STRINGS)) {
+        merged[locale] = { ...CLOSE_ALL_STRINGS[locale], ...CLOSE_ALL_HINTS[locale], ...CLOSE_ALL_RESULT_STRINGS[locale] }
+      }
+      return merged
+    }
+
     const NS = 'filesWorkbench'
     /** The plugin's own page tab kind up to 0.4.x, retired in 0.5.0. */
     const TREE_KIND = 'files-workbench'
     /** The plugin's own preview tab type up to 0.3.x, retired in 0.4.0. */
     const LEGACY_PREVIEW_KIND = 'files-workbench-preview'
     const STORAGE_KEY = 'dsh-files-workbench.state.v1'
-    const PLUGIN_VERSION = '0.18.4'
+    const PLUGIN_VERSION = '0.19.1'
     /** The npm package name, also the id the Plugins panel knows the bundle by. */
     const PACKAGE_NAME = 'dsh-files-workbench'
     const CURRENT_KEY = 'current'
@@ -2529,9 +3721,11 @@ window.__ModuleLoader__.load({
     /* Feature switches live above the per-session state: disabling one here is
      * how a reader avoids a clash with a host-native or third-party feature.
      * `hotReload` drives the ninth switch: it aligns the host's own hidden
-     * auto-refresh control with the reader's choice in both directions. */
-    const FEATURE_NAMES = ['copyPath', 'locate', 'navigation', 'selectionMenu', 'addToChat', 'symlinks', 'segmentedPreview', 'previewSearch', 'hotReload']
-    const DEFAULT_FEATURES = { copyPath: true, locate: true, navigation: true, selectionMenu: true, addToChat: true, symlinks: true, segmentedPreview: true, previewSearch: true, hotReload: true }
+     * auto-refresh control with the reader's choice in both directions.
+     * `closeAllMenu` drives the tenth switch: it shows or hides the tab
+     * context menu's "close all" contribution (DOC-15). */
+    const FEATURE_NAMES = ['copyPath', 'locate', 'navigation', 'selectionMenu', 'addToChat', 'symlinks', 'segmentedPreview', 'previewSearch', 'hotReload', 'closeAllMenu']
+    const DEFAULT_FEATURES = { copyPath: true, locate: true, navigation: true, selectionMenu: true, addToChat: true, symlinks: true, segmentedPreview: true, previewSearch: true, hotReload: true, closeAllMenu: true }
 
     function loadState() {
       const empty = { pins: {}, previews: {}, modes: {}, ratios: {}, features: { ...DEFAULT_FEATURES } }
@@ -2577,7 +3771,7 @@ window.__ModuleLoader__.load({
       }
     }
 
-    let snapshot = { ...loadState(), supportOpen: false, pluginNavigation: false }
+    let snapshot = { ...loadState(), supportOpen: false, closeAllOpen: false, closeAllTrigger: null, pluginNavigation: false }
     const listeners = new Set()
     /* Sessions whose tree tab has already turned the pin on by itself: a manual
      * unpin must survive remounting the body. */
@@ -2669,8 +3863,26 @@ window.__ModuleLoader__.load({
     }
 
     function setSupportOpen(open) {
-      if (snapshot.supportOpen === open) return
-      publish({ ...snapshot, supportOpen: open })
+      if (snapshot.supportOpen === open && (open !== true || snapshot.closeAllOpen === false)) return
+      publish({ ...snapshot, supportOpen: open, closeAllOpen: open ? false : snapshot.closeAllOpen })
+    }
+
+    /* The cross-session cleanup dialog and the support dialog share the shell
+     * overlay, so opening one closes the other. The trigger session is captured
+     * when the menu row is clicked; it decides which tree stays open and which
+     * entry the completion page can restore. */
+    function openCloseAll(triggerSessionId) {
+      publish({
+        ...snapshot,
+        supportOpen: false,
+        closeAllOpen: true,
+        closeAllTrigger: typeof triggerSessionId === 'string' ? triggerSessionId : null,
+      })
+    }
+
+    function setCloseAllOpen(open) {
+      if (snapshot.closeAllOpen === open) return
+      publish({ ...snapshot, closeAllOpen: open })
     }
 
     function useWorkbenchState() {
@@ -2732,6 +3944,18 @@ window.__ModuleLoader__.load({
       },
       h('rect', { x: 2.2, y: 2.2, width: 7.6, height: 7.6, rx: 1.5 }),
       h('rect', { x: 6.2, y: 6.2, width: 7.6, height: 7.6, rx: 1.5, fill: 'var(--dsw-alias-bg-layer-1, #fff)' }))
+    }
+
+    /* Two stacked tabs with a small cross: the tab-menu "close all" action and
+     * its feature switch. Drawn in the same 16px currentColor stroke box. */
+    function IconCloseAll({ size = 16 }) {
+      return h('svg', {
+        width: size, height: size, viewBox: '0 0 16 16', fill: 'none', stroke: 'currentColor',
+        strokeWidth: 1.4, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': 'true',
+      },
+      h('rect', { x: 2, y: 2, width: 8, height: 8, rx: 1.4 }),
+      h('path', { d: 'M6 6h6.2a1.4 1.4 0 0 1 1.4 1.4v4.2a1.4 1.4 0 0 1-1.4 1.4H8a1.4 1.4 0 0 1-1.4-1.4' }),
+      h('path', { d: 'm9.3 8.7 2.4 2.4m0-2.4-2.4 2.4' }))
     }
 
     function IconInPlace({ size = 16 }) {
@@ -3182,6 +4406,66 @@ window.__ModuleLoader__.load({
         padding: '6px 12px', borderTop: '1px solid ' + COLORS.border,
         color: COLORS.faint, fontSize: 11, lineHeight: '15px', flex: '0 0 auto',
       },
+      /* Cross-session cleanup dialog (DOC-14). It shares the support dialog's
+       * panel language and only adds the checkbox list, session rows and bar. */
+      closeAllDialog: {
+        display: 'flex', flexDirection: 'column', gap: 12,
+        width: 'min(600px, calc(100vw - 48px))', maxHeight: 'calc(100vh - 96px)',
+        overflow: 'auto', padding: '16px 20px 18px', borderRadius: 12,
+        background: COLORS.surface, border: '1px solid ' + COLORS.border,
+        boxShadow: '0 18px 50px rgba(0,0,0,0.28)', color: COLORS.text,
+        fontSize: 13, lineHeight: 1.5,
+      },
+      closeAllStats: { display: 'flex', flexDirection: 'column', gap: 2 },
+      closeAllSummary: { margin: 0, color: COLORS.text, fontSize: 13 },
+      closeAllSelected: { margin: 0, color: COLORS.muted, fontSize: 12 },
+      closeAllGroup: {
+        display: 'flex', flexDirection: 'column', gap: 4,
+        paddingTop: 8, borderTop: '1px solid ' + COLORS.border,
+      },
+      closeAllGroupHead: { display: 'flex', alignItems: 'center', gap: 8 },
+      closeAllGroupTitle: { flex: '1 1 auto', fontSize: 12, fontWeight: 600, color: COLORS.muted },
+      closeAllGroupAction: {
+        padding: 0, border: 'none', background: 'transparent', color: COLORS.accent,
+        font: 'inherit', fontSize: 11.5, cursor: 'pointer',
+      },
+      closeAllOption: {
+        display: 'flex', alignItems: 'center', gap: 8, minHeight: 24,
+        fontSize: 12.5, cursor: 'pointer',
+      },
+      closeAllOptions: { display: 'flex', flexDirection: 'column', gap: 6 },
+      closeAllCheckbox: { width: 14, height: 14, margin: 0, accentColor: COLORS.accent, flex: '0 0 auto' },
+      closeAllLabel: { flex: '1 1 auto', minWidth: 0 },
+      closeAllCount: { flex: '0 0 auto', color: COLORS.faint, fontSize: 11.5 },
+      closeAllHint: {
+        margin: '-2px 0 0 22px', color: COLORS.faint, fontSize: 11, lineHeight: '15px',
+        overflowWrap: 'anywhere',
+      },
+      closeAllWarn: { margin: 0, color: 'var(--dsw-alias-state-warn-label, #b45309)', fontSize: 11.5, lineHeight: '16px' },
+      closeAllList: {
+        display: 'flex', flexDirection: 'column', gap: 6,
+        maxHeight: 220, overflow: 'auto', padding: '2px 0',
+      },
+      closeAllRow: {
+        display: 'flex', alignItems: 'center', gap: 8, padding: '6px 8px',
+        border: '1px solid ' + COLORS.border, borderRadius: 8, fontSize: 12,
+      },
+      closeAllRowMain: { flex: '1 1 auto', minWidth: 0, display: 'flex', flexDirection: 'column', gap: 2 },
+      closeAllRowTitle: { overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' },
+      closeAllRowMeta: { display: 'flex', alignItems: 'center', gap: 6, color: COLORS.faint, fontSize: 11 },
+      closeAllBadge: {
+        padding: '0 6px', borderRadius: 999, border: '1px solid ' + COLORS.border,
+        color: COLORS.muted, fontSize: 10, lineHeight: '16px', whiteSpace: 'nowrap',
+      },
+      closeAllBadgeLive: { color: COLORS.accent, borderColor: COLORS.accent, background: COLORS.active },
+      closeAllRowCount: { flex: '0 0 auto', color: COLORS.muted, fontSize: 11.5 },
+      closeAllRowOpen: {
+        flex: '0 0 auto', padding: '2px 6px', border: '1px solid ' + COLORS.border, borderRadius: 6,
+        background: 'transparent', color: COLORS.accent, font: 'inherit', fontSize: 11.5, cursor: 'pointer',
+      },
+      closeAllProgress: { height: 4, borderRadius: 999, background: COLORS.border, overflow: 'hidden' },
+      closeAllProgressBar: { height: '100%', background: COLORS.accent, borderRadius: 999, transition: 'width 120ms linear' },
+      closeAllActions: { display: 'flex', justifyContent: 'flex-end', gap: 8, flexWrap: 'wrap' },
     }
 
     /* The host draws its own controls from module CSS we cannot import, so the
@@ -3203,6 +4487,9 @@ window.__ModuleLoader__.load({
             '[data-files-workbench-segmented] input:focus-visible { outline: 2px solid var(--dsw-alias-state-business-primary, #4d6bfe); outline-offset: -2px; }',
             '[data-files-workbench-segmented-open]:hover { background: var(--dsw-alias-interactive-bg-hover, rgba(127,127,127,0.12)); }',
             '[data-files-workbench-segmented-open]:focus-visible { outline: 2px solid var(--dsw-alias-state-business-primary, #4d6bfe); outline-offset: -2px; }',
+            '[data-files-workbench-close-all-dialog] button:not(:disabled):hover { background: var(--dsw-alias-interactive-bg-hover, rgba(127,127,127,0.12)); }',
+            '[data-files-workbench-close-all-dialog] button:focus-visible { outline: 2px solid var(--dsw-alias-state-business-primary, #4d6bfe); outline-offset: -2px; }',
+            '[data-files-workbench-close-all-dialog] input:focus-visible { outline: 2px solid var(--dsw-alias-state-business-primary, #4d6bfe); outline-offset: 2px; }',
             /* The host's unpreviewable slot wrapper is inline `display: contents`,
              * so its contributions stack in the empty state's column. When our
              * entry is present, turn the wrapper into a centered action row so
@@ -3348,6 +4635,7 @@ window.__ModuleLoader__.load({
           let attempt = 0
           const step = () => {
             previewRetries.delete(key)
+            if (closeAllActive) return
             if (getSnapshot().pins[key] !== true) return
             if (rememberedPreviewPane(key) !== undefined) return
             if (ensurePreviewPane(key) !== undefined) return
@@ -3363,6 +4651,12 @@ window.__ModuleLoader__.load({
           if (timer === undefined) return
           clearTimeout(timer)
           previewRetries.delete(key)
+        }
+
+        /** Drop every pending split retry before a bulk close starts. */
+        function cancelAllPreviewPaneRetries() {
+          for (const timer of previewRetries.values()) clearTimeout(timer)
+          previewRetries.clear()
         }
 
         /**
@@ -4769,22 +6063,31 @@ window.__ModuleLoader__.load({
          * One row of the workbench menu: a choice rather than a command, so it
          * is a menuitemcheckbox and the active one carries the check.
          */
-        function MenuItem({ label, icon, checked, state, onClick, probe }) {
+        function MenuItem({ label, icon, checked, state, onClick, probe, command, disabled, title, stateProbe }) {
+          const inactive = disabled === true
           return h('button', {
             type: 'button',
-            role: 'menuitemcheckbox',
-            'aria-checked': checked === true,
-            title: label,
-            style: style.menuItem,
+            role: command === true ? 'menuitem' : 'menuitemcheckbox',
+            'aria-checked': command === true ? undefined : checked === true,
+            'aria-disabled': inactive ? 'true' : undefined,
+            disabled: inactive,
+            title: title === undefined ? label : title,
+            style: inactive
+              ? { ...style.menuItem, opacity: 0.45, cursor: 'default' }
+              : style.menuItem,
             onPointerDown: event => { event.stopPropagation() },
-            onClick: event => { event.stopPropagation(); event.preventDefault(); onClick() },
+            onClick: event => {
+              event.stopPropagation()
+              event.preventDefault()
+              if (!inactive) onClick()
+            },
             ...probeAttrs(probe),
           },
           h('span', { style: style.menuIcon }, icon),
           h('span', { style: style.menuLabel }, label),
           state === undefined
             ? (checked === true ? h('span', { style: style.menuCheck }, h(IconCheck, {})) : null)
-            : h('span', { style: style.menuState, 'data-files-workbench-menu-state': state }, state))
+            : h('span', { style: style.menuState, 'data-files-workbench-menu-state': state, ...probeAttrs(stateProbe) }, state))
         }
 
         /* ------------------------------------------------------ navigation failure */
@@ -5903,6 +7206,27 @@ window.__ModuleLoader__.load({
           const buttonRef = React.useRef(null)
           const menuRef = React.useRef(null)
           const [menu, setMenu] = React.useState(null)
+          /* The cross-session cleanup row shows all open right-sidebar tabs;
+           * it is computed when the menu opens so the header does not subscribe
+           * to every tab change. */
+          const [closeAllStats, setCloseAllStats] = React.useState({ sessions: 0, tabs: 0 })
+          /* The command row's state text stays live while the menu is open:
+           * tabs can be closed in a split pane without reopening the menu. */
+          React.useEffect(() => {
+            if (menu === null) return undefined
+            const read = () => {
+              try {
+                const stats = closeAllInventoryStats(ctx.sidebarRight.openTabs.getSnapshot())
+                setCloseAllStats({ sessions: stats.sessions, tabs: stats.tabs })
+              } catch (_error) {
+                setCloseAllStats({ sessions: 0, tabs: 0 })
+              }
+            }
+            read()
+            let off
+            try { off = ctx.sidebarRight.openTabs.subscribe(read) } catch (_error) { off = undefined }
+            return () => { if (typeof off === 'function') off() }
+          }, [menu])
           /* Whether the host tree currently draws hidden entries; only read
            * while the menu is open, and always from the host's own switch. */
           const [showHidden, setShowHidden] = React.useState(false)
@@ -5912,6 +7236,7 @@ window.__ModuleLoader__.load({
            * session reopened later gets its preview pane back. A manual unpin
            * survives until the page is opened in a fresh session. */
           React.useEffect(() => {
+            if (closeAllActive) return
             if (autoPinned.has(key)) return
             autoPinned.add(key)
             if (getSnapshot().pins[key] !== true) setPinned(key, true)
@@ -6027,7 +7352,7 @@ window.__ModuleLoader__.load({
             }
           }, [menu])
 
-          const MENU_WIDTH = 224
+          const MENU_WIDTH = 280
           const toggleMenu = () => {
             if (menu !== null) {
               setMenu(null)
@@ -6036,10 +7361,10 @@ window.__ModuleLoader__.load({
             const rect = buttonRef.current?.getBoundingClientRect?.()
             if (rect === undefined || rect === null) return
             /* One row per entry, a hairline per divider, and the panel padding:
-             * pinned 12 rows (pin, two modes, hidden entries, seven switches,
-             * support) or unpinned 10 (no mode rows). The estimate only shifts
-             * the menu up when it would otherwise leave the window. */
-            const estimated = pinned ? 12 * 30 + 2 * 9 + 12 : 10 * 30 + 2 * 9 + 12
+             * pinned 16 rows (pin, two modes, hidden entries, ten switches, the
+             * cleanup command, support) or unpinned 14 (no mode rows). The
+             * estimate only shifts the menu up when it would leave the window. */
+            const estimated = pinned ? 16 * 30 + 2 * 9 + 12 : 14 * 30 + 2 * 9 + 12
             const left = Math.max(8, Math.min(rect.right - MENU_WIDTH, window.innerWidth - MENU_WIDTH - 8))
             const below = rect.bottom + 6
             const top = below + estimated > window.innerHeight - 8
@@ -6051,6 +7376,12 @@ window.__ModuleLoader__.load({
             const page = hostFilesPageOf(pageRef.current)
             const live = hostShowHidden(page)
             setShowHidden(live === undefined ? storedShowHidden(absolutePath) : live)
+            try {
+              const stats = closeAllInventoryStats(ctx.sidebarRight.openTabs.getSnapshot())
+              setCloseAllStats({ sessions: stats.sessions, tabs: stats.tabs })
+            } catch (_error) {
+              setCloseAllStats({ sessions: 0, tabs: 0 })
+            }
             setMenu({ left, top })
           }
 
@@ -6231,7 +7562,34 @@ window.__ModuleLoader__.load({
               probe: 'data-files-workbench-toggle-hot-reload',
               onClick: () => choose(() => setFeature('hotReload', state.features.hotReload === false)),
             }),
+            h(MenuItem, {
+              label: navMenuText('closeAllTabsSwitch'),
+              icon: h(IconCloseAll),
+              checked: state.features.closeAllMenu !== false,
+              probe: 'data-files-workbench-toggle-close-all-menu',
+              onClick: () => choose(() => setFeature('closeAllMenu', state.features.closeAllMenu === false)),
+            }),
             h('div', { style: style.menuDivider, role: 'separator' }),
+            h(MenuItem, {
+              command: true,
+              label: closeAllText('menu'),
+              title: closeAllText('menuHint'),
+              icon: h(IconCloseAll),
+              state: closeAllStats.tabs === 0
+                ? closeAllText('none')
+                : h('span', {
+                  style: { display: 'inline-flex', alignItems: 'center', gap: 4 },
+                  role: 'img',
+                  'aria-label': closeAllText('count', { sessions: closeAllStats.sessions, tabs: closeAllStats.tabs }),
+                  title: closeAllText('count', { sessions: closeAllStats.sessions, tabs: closeAllStats.tabs }),
+                },
+                h(IconTabs, { size: 12 }),
+                h('span', null, String(closeAllStats.tabs))),
+              disabled: closeAllStats.tabs === 0,
+              probe: 'data-files-workbench-close-all',
+              stateProbe: 'data-files-workbench-close-all-count',
+              onClick: () => { setMenu(null); openCloseAll(sessionId) },
+            }),
             h(MenuItem, {
               label: translate('support.open'),
               icon: h(IconHeart),
@@ -6559,17 +7917,14 @@ window.__ModuleLoader__.load({
 
         /* -------------------------------------------------- selection actions */
 
-        /* The preview's right-click menu, the grouped header control and the
-         * workspace-files file/directory menus. They read the reader's text
-         * selection from the host's preview DOM or a chosen path, and hand a
+        /* The preview's right-click menu and grouped header control. They read
+         * the reader's text selection from the host's preview DOM and hand a
          * formatted quote to a conversation composer through the host's public
          * services (`ctx.contextMenus`, `ctx.sessions`, `ctx.uiWorkspace`).
          * Nothing here writes a host node: the menu, the icons and the floating
          * surfaces are the host's own slots, and the only DOM work is reading
-         * selection geometry. */
-
-        /** How long "add to conversation" waits for a composer to mount. */
-        const NAV_CHAT_WAIT_MS = 4000
+         * selection geometry. The workspace-files file/directory menu rows and
+         * the composer/session helpers live in `73-chat-actions.js`. */
         /** How long a copied spreadsheet range stays usable for a quote. */
         const NAV_TABLE_CAPTURE_MS = 60000
         /** The largest spreadsheet (TSV) quote the plugin accepts. */
@@ -6984,177 +8339,6 @@ window.__ModuleLoader__.load({
           return undefined
         }
 
-        /** The composer facade of one session, once the host materialized it. */
-        function navComposerFor(sessionId) {
-          const scope = ctx.sessions.scope(sessionId)
-          if (scope === undefined || scope === null) return undefined
-          try {
-            const conversation = scope.get('conversation')
-            if (conversation === undefined || conversation === null) return undefined
-            if (conversation.input === undefined || typeof conversation.input.for !== 'function') return undefined
-            return conversation.input.for(scope)
-          } catch (_error) {
-            return undefined
-          }
-        }
-
-        /** Switch the UI to one session and append a quote to its composer. */
-        async function navAddQuoteToSession(sessionId, quote) {
-          try {
-            ctx.uiWorkspace.openSession(sessionId)
-          } catch (_error) {
-            /* Navigation is best effort; the composer wait decides the outcome. */
-          }
-          const started = Date.now()
-          for (;;) {
-            const input = navComposerFor(sessionId)
-            if (input !== undefined) {
-              try {
-                if (input.insertQuote(quote.text, quote.summary) === true) {
-                  try { input.focus() } catch (_focusError) { /* focus is optional */ }
-                  return true
-                }
-              } catch (_error) {
-                /* A disposing composer is retried until the bound expires. */
-              }
-            }
-            if (Date.now() - started > NAV_CHAT_WAIT_MS) return false
-            await new Promise(resolve => setTimeout(resolve, 50))
-          }
-        }
-
-        /** The most recent conversation of the same project as one session. */
-        function navRecentSessionOf(sessionId) {
-          let list
-          try {
-            list = ctx.sessions.list.getSnapshot()
-          } catch (_error) {
-            return undefined
-          }
-          if (list === null || list === undefined || !Array.isArray(list.ids)) return undefined
-          const current = list.byId[sessionId]
-          const cwd = current !== null && current !== undefined ? current.cwd : undefined
-          for (const id of list.ids) {
-            const row = list.byId[id]
-            if (row === null || row === undefined) continue
-            if (row.origin === 'subagent' || row.parentId !== undefined) continue
-            if (cwd !== undefined && row.cwd !== undefined && row.cwd !== cwd) continue
-            /* A blank session is an unsent draft (the host creates one while
-             * the reader sits on the new-session page); quoting into it would
-             * hijack the draft instead of the last real conversation. */
-            if (row.blank === true) continue
-            return { id, title: row.displayTitle }
-          }
-          if (current !== undefined) return { id: sessionId, title: current.displayTitle }
-          return undefined
-        }
-
-        /** The Workspace that owns one project directory, if it is listed. */
-        function navWorkspaceOf(cwd, filePath) {
-          try {
-            const items = ctx.workspaces.list.getSnapshot().items
-            if (!Array.isArray(items)) return undefined
-            for (const item of items) {
-              if (item.path === cwd) return item
-            }
-            const inside = items
-              .filter(item => typeof item.path === 'string' && typeof filePath === 'string'
-                && (filePath === item.path || filePath.startsWith(item.path + '/')))
-              .sort((left, right) => right.path.length - left.path.length)
-            return inside[0]
-          } catch (_error) {
-            return undefined
-          }
-        }
-
-        /** Create or reuse a blank conversation in the project and fill it. */
-        async function navAddToNewChat(value, quote) {
-          let sessionId
-          try {
-            let current
-            try {
-              current = ctx.sessions.list.getSnapshot().byId[value.sessionId]
-            } catch (_error) {
-              current = undefined
-            }
-            const cwd = current !== null && current !== undefined ? current.cwd : undefined
-            const workspace = navWorkspaceOf(cwd, value.path)
-            if (workspace !== undefined) sessionId = await ctx.uiWorkspace.connectWorkspace(workspace.workspaceId)
-            else sessionId = await ctx.sessions.create(cwd === undefined ? {} : { cwd })
-          } catch (_error) {
-            navChatFailure()
-            return
-          }
-          if (await navAddQuoteToSession(sessionId, quote) !== true) navChatFailure()
-        }
-
-        /** Append the quote to the project's most recent conversation. */
-        async function navAddToRecentChat(value, quote) {
-          const recent = navRecentSessionOf(value.sessionId)
-          const sessionId = recent === undefined ? value.sessionId : recent.id
-          if (await navAddQuoteToSession(sessionId, quote) !== true) navChatFailure()
-        }
-
-        /* The two conversation entries are FLAT menu rows shared by both
-         * menus: a submenu would make the reader go two levels deep for a
-         * three-item list (copy / new conversation / recent conversation). */
-        function navChatActions(value, quote) {
-          /* A lazy quote lets a spreadsheet action read the captured range at
-           * click time, before anything awaits or switches the session. */
-          const quoteOf = typeof quote === 'function' ? quote : () => quote
-          return [
-            {
-              id: 'new-chat',
-              label: navMenuText('newChat'),
-              icon: { key: NAV_ICON_CHAT },
-              run: () => { void navAddToNewChat(value, quoteOf()) },
-            },
-            {
-              id: 'recent-chat',
-              label: navMenuText('recentChat'),
-              icon: { key: NAV_ICON_CHAT },
-              run: () => { void navAddToRecentChat(value, quoteOf()) },
-            },
-          ]
-        }
-
-        /** An absolute target path; a workspace-relative one joins the session cwd. */
-        function navMenuPath(session, path) {
-          const value = typeof path === 'string' ? path : ''
-          if (value === '' || value.startsWith('/') || /^[A-Za-z]:[/\\]/.test(value) || value.startsWith('\\\\')) return value
-          const cwd = session.cwd
-          if (typeof cwd !== 'string' || cwd === '') return value
-          const separator = /^[A-Za-z]:[/\\]/.test(cwd) && cwd.includes('\\') ? '\\' : '/'
-          return cwd.replace(/[/\\]+$/, '') + separator + value.replace(/^(?:\.?[/\\])+/, '')
-        }
-
-        /** A file or directory quote for the workspace-files menu rows. */
-        function navEntryQuote(path, directory) {
-          const name = path.slice(Math.max(path.lastIndexOf('/'), path.lastIndexOf('\\')) + 1) || path
-          return {
-            text: (directory ? 'Directory: ' : 'File: ') + path,
-            summary: { label: directory ? name + '/' : name, title: path, body: '' },
-          }
-        }
-
-        /** The conversation rows for one workspace file or directory menu. */
-        function navEntryChatActions(value, directory) {
-          if (getSnapshot().features?.addToChat === false) return []
-          const session = ctx.sessions.list.getSnapshot().byId[value.sessionId]
-          if (session === undefined || session === null) return []
-          const path = navMenuPath(session, value.path)
-          if (path === '') return []
-          return navChatActions({ sessionId: value.sessionId, path }, navEntryQuote(path, directory))
-        }
-
-        /** Register the two conversation rows on the host's file and directory menus. */
-        function navRegisterEntryMenus() {
-          return [['file', false], ['directory', true]].map(([kind, directory]) => ctx.contextMenus.register({
-            id: 'dsh-files-workbench/' + kind + '-conversation', target: kind, order: 300,
-            resolve: value => navEntryChatActions(value, directory),
-          }))
-        }
-
         /** Actions for a right-click inside a preview text selection. */
         function navSelectionMenuActions(value) {
           if (value === null || value === undefined || typeof value.text !== 'string' || value.text.trim() === '') return []
@@ -7354,6 +8538,188 @@ window.__ModuleLoader__.load({
             onPointerDown: event => { event.stopPropagation() },
             onClick: openMenu,
           }, h(IconCopy, { size: 14 }), h(IconChevronDown, { size: 10 })))
+        }
+
+        /* ------------------------------------------- conversation insertion */
+
+        /* Composer / conversation / workspace lookup and the workspace-files
+         * file/directory menu rows, shared with the preview menus. These helpers
+         * only use public host services (`ctx.sessions`, `ctx.workspaces`,
+         * `ctx.uiWorkspace`, `ctx.contextMenus`); the preview selection quotes
+         * stay in `73-selection-actions.js` next to the DOM readers. */
+
+        /** How long "add to conversation" waits for a composer to mount. */
+        const NAV_CHAT_WAIT_MS = 4000
+
+        /** The composer facade of one session, once the host materialized it. */
+        function navComposerFor(sessionId) {
+          const scope = ctx.sessions.scope(sessionId)
+          if (scope === undefined || scope === null) return undefined
+          try {
+            const conversation = scope.get('conversation')
+            if (conversation === undefined || conversation === null) return undefined
+            if (conversation.input === undefined || typeof conversation.input.for !== 'function') return undefined
+            return conversation.input.for(scope)
+          } catch (_error) {
+            return undefined
+          }
+        }
+
+        /** Switch the UI to one session and append a quote to its composer. */
+        async function navAddQuoteToSession(sessionId, quote) {
+          try {
+            ctx.uiWorkspace.openSession(sessionId)
+          } catch (_error) {
+            /* Navigation is best effort; the composer wait decides the outcome. */
+          }
+          const started = Date.now()
+          for (;;) {
+            const input = navComposerFor(sessionId)
+            if (input !== undefined) {
+              try {
+                if (input.insertQuote(quote.text, quote.summary) === true) {
+                  try { input.focus() } catch (_focusError) { /* focus is optional */ }
+                  return true
+                }
+              } catch (_error) {
+                /* A disposing composer is retried until the bound expires. */
+              }
+            }
+            if (Date.now() - started > NAV_CHAT_WAIT_MS) return false
+            await new Promise(resolve => setTimeout(resolve, 50))
+          }
+        }
+
+        /** The most recent conversation of the same project as one session. */
+        function navRecentSessionOf(sessionId) {
+          let list
+          try {
+            list = ctx.sessions.list.getSnapshot()
+          } catch (_error) {
+            return undefined
+          }
+          if (list === null || list === undefined || !Array.isArray(list.ids)) return undefined
+          const current = list.byId[sessionId]
+          const cwd = current !== null && current !== undefined ? current.cwd : undefined
+          for (const id of list.ids) {
+            const row = list.byId[id]
+            if (row === null || row === undefined) continue
+            if (row.origin === 'subagent' || row.parentId !== undefined) continue
+            if (cwd !== undefined && row.cwd !== undefined && row.cwd !== cwd) continue
+            /* A blank session is an unsent draft (the host creates one while
+             * the reader sits on the new-session page); quoting into it would
+             * hijack the draft instead of the last real conversation. */
+            if (row.blank === true) continue
+            return { id, title: row.displayTitle }
+          }
+          if (current !== undefined) return { id: sessionId, title: current.displayTitle }
+          return undefined
+        }
+
+        /** The Workspace that owns one project directory, if it is listed. */
+        function navWorkspaceOf(cwd, filePath) {
+          try {
+            const items = ctx.workspaces.list.getSnapshot().items
+            if (!Array.isArray(items)) return undefined
+            for (const item of items) {
+              if (item.path === cwd) return item
+            }
+            const inside = items
+              .filter(item => typeof item.path === 'string' && typeof filePath === 'string'
+                && (filePath === item.path || filePath.startsWith(item.path + '/')))
+              .sort((left, right) => right.path.length - left.path.length)
+            return inside[0]
+          } catch (_error) {
+            return undefined
+          }
+        }
+
+        /** Create or reuse a blank conversation in the project and fill it. */
+        async function navAddToNewChat(value, quote) {
+          let sessionId
+          try {
+            let current
+            try {
+              current = ctx.sessions.list.getSnapshot().byId[value.sessionId]
+            } catch (_error) {
+              current = undefined
+            }
+            const cwd = current !== null && current !== undefined ? current.cwd : undefined
+            const workspace = navWorkspaceOf(cwd, value.path)
+            if (workspace !== undefined) sessionId = await ctx.uiWorkspace.connectWorkspace(workspace.workspaceId)
+            else sessionId = await ctx.sessions.create(cwd === undefined ? {} : { cwd })
+          } catch (_error) {
+            navChatFailure()
+            return
+          }
+          if (await navAddQuoteToSession(sessionId, quote) !== true) navChatFailure()
+        }
+
+        /** Append the quote to the project's most recent conversation. */
+        async function navAddToRecentChat(value, quote) {
+          const recent = navRecentSessionOf(value.sessionId)
+          const sessionId = recent === undefined ? value.sessionId : recent.id
+          if (await navAddQuoteToSession(sessionId, quote) !== true) navChatFailure()
+        }
+
+        /* The two conversation entries are FLAT menu rows shared by both
+         * menus: a submenu would make the reader go two levels deep for a
+         * three-item list (copy / new conversation / recent conversation). */
+        function navChatActions(value, quote) {
+          /* A lazy quote lets a spreadsheet action read the captured range at
+           * click time, before anything awaits or switches the session. */
+          const quoteOf = typeof quote === 'function' ? quote : () => quote
+          return [
+            {
+              id: 'new-chat',
+              label: navMenuText('newChat'),
+              icon: { key: NAV_ICON_CHAT },
+              run: () => { void navAddToNewChat(value, quoteOf()) },
+            },
+            {
+              id: 'recent-chat',
+              label: navMenuText('recentChat'),
+              icon: { key: NAV_ICON_CHAT },
+              run: () => { void navAddToRecentChat(value, quoteOf()) },
+            },
+          ]
+        }
+
+        /** An absolute target path; a workspace-relative one joins the session cwd. */
+        function navMenuPath(session, path) {
+          const value = typeof path === 'string' ? path : ''
+          if (value === '' || value.startsWith('/') || /^[A-Za-z]:[/\\]/.test(value) || value.startsWith('\\\\')) return value
+          const cwd = session.cwd
+          if (typeof cwd !== 'string' || cwd === '') return value
+          const separator = /^[A-Za-z]:[/\\]/.test(cwd) && cwd.includes('\\') ? '\\' : '/'
+          return cwd.replace(/[/\\]+$/, '') + separator + value.replace(/^(?:\.?[/\\])+/, '')
+        }
+
+        /** A file or directory quote for the workspace-files menu rows. */
+        function navEntryQuote(path, directory) {
+          const name = path.slice(Math.max(path.lastIndexOf('/'), path.lastIndexOf('\\')) + 1) || path
+          return {
+            text: (directory ? 'Directory: ' : 'File: ') + path,
+            summary: { label: directory ? name + '/' : name, title: path, body: '' },
+          }
+        }
+
+        /** The conversation rows for one workspace file or directory menu. */
+        function navEntryChatActions(value, directory) {
+          if (getSnapshot().features?.addToChat === false) return []
+          const session = ctx.sessions.list.getSnapshot().byId[value.sessionId]
+          if (session === undefined || session === null) return []
+          const path = navMenuPath(session, value.path)
+          if (path === '') return []
+          return navChatActions({ sessionId: value.sessionId, path }, navEntryQuote(path, directory))
+        }
+
+        /** Register the two conversation rows on the host's file and directory menus. */
+        function navRegisterEntryMenus() {
+          return [['file', false], ['directory', true]].map(([kind, directory]) => ctx.contextMenus.register({
+            id: 'dsh-files-workbench/' + kind + '-conversation', target: kind, order: 300,
+            resolve: value => navEntryChatActions(value, directory),
+          }))
         }
 
         /* ---------------------------------------------------- preview hot reload */
@@ -10347,6 +11713,1222 @@ window.__ModuleLoader__.load({
           setTimeout(() => searchScrollSegmentedLater(context, index, attempt + 1), 50)
         }
 
+    /* ------------------------------------------------ cross-session close model */
+
+    /* Pure rules behind the right-sidebar tab cleanup. The client half is one
+     * assembled file, so this section stays free of React, the host and the DOM:
+     * tests load it alone and pin the category table, grouping by
+     * (sessionId, tabId), live/saved planning, the guidance-first close order
+     * and the "close all" tab-menu eligibility. */
+    const CLOSE_ALL_LARGE_KIND = 'files-workbench-large-preview'
+
+    /** Every tab family the dialog can close. Unknown kinds fall into `other`. */
+    const CLOSE_ALL_CATEGORIES = [
+      { key: 'files', labelKey: 'categoryFiles', kinds: ['text', CLOSE_ALL_LARGE_KIND], defaultOn: true },
+      { key: 'web', labelKey: 'categoryWeb', kinds: ['browser'], defaultOn: true },
+      { key: 'tree', labelKey: 'categoryTree', kinds: ['files'], defaultOn: true },
+      { key: 'guide', labelKey: 'categoryGuide', kinds: ['guide'], defaultOn: true },
+      { key: 'terminal', labelKey: 'categoryTerminal', kinds: ['terminal'], defaultOn: false },
+      { key: 'plan', labelKey: 'categoryPlan', kinds: ['plan'], defaultOn: false },
+      { key: 'deliverables', labelKey: 'categoryDeliverables', kinds: ['changes-review'], defaultOn: true },
+      { key: 'schedule', labelKey: 'categorySchedule', kinds: ['scheduleTask'], defaultOn: false },
+      { key: 'subagent', labelKey: 'categorySubagent', kinds: ['subagentchat'], defaultOn: false },
+      { key: 'compaction', labelKey: 'categoryCompaction', kinds: ['compaction-summary'], defaultOn: false },
+      { key: 'other', labelKey: 'categoryOther', kinds: [], defaultOn: false },
+    ]
+
+    const CLOSE_ALL_CATEGORY_KEYS = CLOSE_ALL_CATEGORIES.map(category => category.key)
+    const CLOSE_ALL_DEFAULT_KEYS = CLOSE_ALL_CATEGORIES.filter(category => category.defaultOn).map(category => category.key)
+    const CLOSE_ALL_KIND_CATEGORY = new Map()
+    for (const category of CLOSE_ALL_CATEGORIES) {
+      for (const kind of category.kinds) CLOSE_ALL_KIND_CATEGORY.set(kind, category.key)
+    }
+
+    /** The category one tab kind belongs to; unknown kinds are `other`. */
+    function closeAllCategoryOfKind(kind) {
+      return CLOSE_ALL_KIND_CATEGORY.get(kind) ?? 'other'
+    }
+
+    /** The category keys selected on first open. */
+    function closeAllDefaultCategories() {
+      return new Set(CLOSE_ALL_DEFAULT_KEYS)
+    }
+
+    /** Accept an iterable selection and keep only known category keys. */
+    function closeAllSelectedSet(selected) {
+      const set = selected instanceof Set ? selected : new Set(Array.isArray(selected) ? selected : [])
+      return new Set([...set].filter(key => CLOSE_ALL_CATEGORY_KEYS.includes(key)))
+    }
+
+    /**
+     * Normalize one inventory snapshot once: drop malformed rows and duplicate
+     * (sessionId, tabId) pairs, then attach the category.
+     * @param tabs - `sidebarRight.openTabs` snapshot.
+     * @returns one record per open tab.
+     */
+    function closeAllNormalizeTabs(tabs) {
+      const seen = new Set()
+      const records = []
+      for (const tab of Array.isArray(tabs) ? tabs : []) {
+        if (tab === null || typeof tab !== 'object') continue
+        const sessionId = typeof tab.sessionId === 'string' ? tab.sessionId : undefined
+        const tabId = typeof tab.tabId === 'string' ? tab.tabId : undefined
+        const kind = typeof tab.kind === 'string' ? tab.kind : undefined
+        if (sessionId === undefined || tabId === undefined || kind === undefined) continue
+        const key = sessionId + '\u0000' + tabId
+        if (seen.has(key)) continue
+        seen.add(key)
+        records.push({ sessionId, tabId, kind, category: closeAllCategoryOfKind(kind) })
+      }
+      return records
+    }
+
+    /** Menu-row totals: every right-sidebar tab, grouped by category. */
+    function closeAllInventoryStats(tabs) {
+      const records = closeAllNormalizeTabs(tabs)
+      const sessions = new Set()
+      const categories = {}
+      for (const category of CLOSE_ALL_CATEGORIES) categories[category.key] = 0
+      for (const tab of records) {
+        sessions.add(tab.sessionId)
+        categories[tab.category] += 1
+      }
+      return { records, sessions: sessions.size, tabs: records.length, categories }
+    }
+
+    /**
+     * Build the dialog's plan in one pass. Pure: the caller passes the live set,
+     * listed/archived sets and titles; the function only decides what each
+     * session would close.
+     *
+     * @param input - inventory, selection, options and session facts.
+     * @returns per-session rows, category counts and planned totals.
+     */
+    function closeAllPlan(input) {
+      const source = input === null || typeof input !== 'object' ? {} : input
+      const records = closeAllNormalizeTabs(source.tabs)
+      const selected = closeAllSelectedSet(source.selected)
+      const liveSessions = source.liveSessions instanceof Set ? source.liveSessions : new Set(Array.isArray(source.liveSessions) ? source.liveSessions : [])
+      const listedSessions = source.listedSessions instanceof Set ? source.listedSessions : (Array.isArray(source.listedSessions) ? new Set(source.listedSessions) : undefined)
+      const archivedSessions = source.archivedSessions instanceof Set ? source.archivedSessions : new Set(Array.isArray(source.archivedSessions) ? source.archivedSessions : [])
+      const titles = source.titles !== null && typeof source.titles === 'object' ? source.titles : {}
+      const triggerSessionId = typeof source.triggerSessionId === 'string' ? source.triggerSessionId : undefined
+      const keepTriggerTree = source.keepTriggerTree !== false
+      const includeSaved = source.includeSaved !== false
+      const terminalChecked = selected.has('terminal')
+      const terminalFullClose = source.terminalFullClose !== false
+      const forceGuides = source.forceGuides === true
+
+      const categories = {}
+      for (const category of CLOSE_ALL_CATEGORIES) categories[category.key] = 0
+      const grouped = new Map()
+      for (const tab of records) {
+        categories[tab.category] += 1
+        let group = grouped.get(tab.sessionId)
+        if (group === undefined) {
+          group = []
+          grouped.set(tab.sessionId, group)
+        }
+        group.push(tab)
+      }
+
+      const sessions = []
+      let selectedTabs = 0
+      let plannedTabs = 0
+      let skippedTabs = 0
+      let keptTreeTabs = 0
+      let plannedSessions = 0
+
+      for (const [sessionId, all] of grouped) {
+        const selectedAll = all.filter(tab => selected.has(tab.category))
+        const keptTree = keepTriggerTree && sessionId === triggerSessionId
+          ? selectedAll.filter(tab => tab.category === 'tree')
+          : []
+        keptTreeTabs += keptTree.length
+        const keptKeys = new Set(keptTree.map(tab => tab.tabId))
+        const selectedActive = selectedAll.filter(tab => !keptKeys.has(tab.tabId))
+        if (selectedActive.length === 0) continue
+
+        const live = liveSessions.has(sessionId)
+        const listed = listedSessions === undefined || listedSessions.has(sessionId)
+        const archived = archivedSessions.has(sessionId)
+        const soleGuide = all.length === 1 && all[0].category === 'guide'
+        const hasTerminal = all.some(tab => tab.category === 'terminal')
+        const hasNonGuideSelected = selectedActive.some(tab => tab.category !== 'guide')
+        const fullClose = !live && includeSaved && hasTerminal && !terminalChecked && terminalFullClose
+          && hasNonGuideSelected && listed && !archived
+
+        let planned = []
+        let skipReason
+        /* A lone guide in the only docked pane cannot be closed by the host;
+         * planning it would show "close N" and then close nothing. Report the
+         * protection before the run instead. */
+        if (soleGuide && !forceGuides) {
+          skipReason = 'protected'
+        } else if (live) {
+          planned = selectedActive
+        } else if (!includeSaved) {
+          skipReason = 'savedSkipped'
+        } else if (!listed) {
+          skipReason = 'unlisted'
+        } else if (archived) {
+          skipReason = 'archived'
+        } else if (hasTerminal && !terminalChecked) {
+          if (fullClose) planned = all.slice()
+          else skipReason = hasNonGuideSelected ? 'terminal' : 'terminalGuideOnly'
+        } else {
+          planned = selectedActive
+        }
+
+        const session = {
+          sessionId,
+          title: typeof titles[sessionId] === 'string' ? titles[sessionId] : '',
+          live,
+          listed,
+          archived,
+          hasTerminal,
+          soleGuide,
+          fullClose: fullClose && planned.length > 0,
+          selected: selectedActive,
+          keptTree,
+          all,
+          planned,
+          skipReason,
+          skipTabs: planned.length === 0 ? all.length : 0,
+        }
+        sessions.push(session)
+        selectedTabs += selectedActive.length
+        plannedTabs += planned.length
+        if (planned.length > 0) plannedSessions += 1
+        else skippedTabs += session.skipTabs
+      }
+
+      sessions.sort((left, right) => {
+        if (left.live !== right.live) return left.live ? -1 : 1
+        if (right.selected.length !== left.selected.length) return right.selected.length - left.selected.length
+        return left.title.localeCompare(right.title) || left.sessionId.localeCompare(right.sessionId)
+      })
+
+      return {
+        sessions,
+        categories,
+        selected,
+        totals: {
+          allSessions: grouped.size,
+          allTabs: records.length,
+          selectedSessions: sessions.length,
+          selectedTabs,
+          plannedSessions,
+          plannedTabs,
+          skippedTabs,
+          keptTreeTabs,
+        },
+      }
+    }
+
+    /**
+     * Close order inside one session: guides first (a guide left alone becomes
+     * protected), terminals last (their close ends a process), everything else
+     * in between, stable by tab id.
+     */
+    function closeAllCloseOrder(tabs) {
+      const rank = tab => (tab.kind === 'guide' ? 0 : tab.kind === 'terminal' ? 2 : 1)
+      return [...(Array.isArray(tabs) ? tabs : [])].sort((left, right) => {
+        const byRank = rank(left) - rank(right)
+        if (byRank !== 0) return byRank
+        return String(left.tabId).localeCompare(String(right.tabId))
+      })
+    }
+
+
+    /**
+     * Tab ids of one pane from the host's `menuTabs` result. `all` excludes the
+     * anchor and already covers only that pane; the anchor is added when the
+     * host says it is closeable. No Session-wide inventory is consulted here.
+     */
+    function closeAllPaneTabIds(menu, anchorTabId) {
+      const ids = []
+      if (menu !== null && typeof menu === 'object' && menu.close === true
+        && typeof anchorTabId === 'string' && anchorTabId !== '') ids.push(anchorTabId)
+      const all = menu !== null && typeof menu === 'object' && Array.isArray(menu.all) ? menu.all : []
+      for (const id of all) {
+        if (typeof id === 'string' && id !== '' && !ids.includes(id)) ids.push(id)
+      }
+      return ids
+    }
+
+    /** Whether the tab-menu "close all" item has anything it can close. */
+    function closeAllMenuCanClose(tabs, anchorCloseable) {
+      const records = closeAllNormalizeTabs(tabs)
+      if (records.length === 0) return false
+      if (records.length > 1) return true
+      return anchorCloseable !== false
+    }
+
+        /* ------------------------------------------------ cross-session close run */
+
+        /* Suppresses the plugin's own auto-pin and preview-router reactions while
+         * the dialog activates saved sessions; cleared in the run's finally. */
+        let closeAllActive = false
+
+        /** Start the guard: no new preview panes or routed tabs while it runs. */
+        function closeAllGuardStart() {
+          closeAllActive = true
+          cancelAllPreviewPaneRetries()
+        }
+
+        /** Stop the guard. The router already marked the tabs it saw as seen. */
+        function closeAllGuardEnd() {
+          closeAllActive = false
+        }
+
+        /** Wait until the host has minted a session's sidebar store. */
+        async function closeAllWaitForStore(sessionId, signal, timeoutMs = 1500) {
+          const started = Date.now()
+          while (Date.now() - started < timeoutMs) {
+            if (signal !== undefined && signal.aborted) return false
+            let tabs = []
+            try { tabs = ctx.sidebarRight.tabsIn(sessionId) } catch (_error) { tabs = [] }
+            if (tabs.length > 0) return true
+            await new Promise(resolve => setTimeout(resolve, 32))
+          }
+          try { return ctx.sidebarRight.tabsIn(sessionId).length > 0 } catch (_error) { return false }
+        }
+
+        /**
+         * Close one session's planned tabs in guide-first/terminal-last order.
+         * Returns counts for the completion page; never throws for one tab.
+         */
+        async function closeAllSessionTabs(sessionId, planned, signal, progress, forceGuides) {
+          let closed = 0
+          let failed = 0
+          let protectedCount = 0
+          let helperTabId
+          let currentTabs = []
+          try { currentTabs = ctx.sidebarRight.tabsIn(sessionId) } catch (_error) { currentTabs = [] }
+          const soleGuide = currentTabs.length === 1 && currentTabs[0].kind === 'guide'
+          /* DSH protects a guide that is the only tab of the only docked pane.
+           * When the reader explicitly opts in, open a temporary Files page in
+           * the same session first; the guide is then closeable. The helper is
+           * closed after the guide, so the final pane is as empty as requested. */
+          if (forceGuides === true && soleGuide
+            && ctx.sidebarRight.mounted.getSnapshot() === sessionId
+            && typeof ctx.sidebarRight.openTab === 'function') {
+            try { ctx.sidebarRight.openTab('files', { preferNewPane: true }) } catch (_error) { /* counted below */ }
+            const started = Date.now()
+            while (Date.now() - started < 1500) {
+              try { currentTabs = ctx.sidebarRight.tabsIn(sessionId) } catch (_error) { currentTabs = [] }
+              const helper = currentTabs.find(tab => tab.kind !== 'guide')
+              if (helper !== undefined) { helperTabId = helper.id; break }
+              if (currentTabs.length === 1 && currentTabs[0].kind !== 'guide') { helperTabId = currentTabs[0].id; break }
+              await new Promise(resolve => setTimeout(resolve, 32))
+            }
+            if (helperTabId === undefined) {
+              protectedCount += planned.length
+              for (let index = 0; index < planned.length; index += 1) {
+                if (progress !== undefined) progress()
+              }
+              return { closed, failed, protected: protectedCount }
+            }
+          }
+          const ordered = closeAllCloseOrder(planned)
+          for (const record of ordered) {
+            if (signal !== undefined && signal.aborted) break
+            let current = []
+            try { current = ctx.sidebarRight.tabsIn(sessionId) } catch (_error) { current = [] }
+            if (!current.some(tab => tab.id === record.tabId)) {
+              /* Already closed elsewhere: it is no longer occupying anything. */
+              closed += 1
+              if (progress !== undefined) progress()
+              continue
+            }
+            try {
+              if (typeof ctx.sidebarRight.closeIn === 'function') {
+                ctx.sidebarRight.closeIn(sessionId, record.tabId)
+              } else if (ctx.sidebarRight.mounted.getSnapshot() === sessionId && typeof ctx.sidebarRight.close === 'function') {
+                ctx.sidebarRight.close(record.tabId)
+              } else {
+                throw new Error('close-unavailable')
+              }
+            } catch (_error) {
+              /* The host may throw from tab cleanup after removing the tab; the
+               * post-close inventory below decides whether it really survived. */
+            }
+            await Promise.resolve()
+            let after = []
+            try { after = ctx.sidebarRight.tabsIn(sessionId) } catch (_error) { after = [] }
+            if (after.some(tab => tab.id === record.tabId)
+              && ctx.sidebarRight.mounted.getSnapshot() === sessionId
+              && (signal === undefined || !signal.aborted)) {
+              /* A cleanup throw can happen before the removal commits; retry once
+               * while the helper tab is still keeping this guide closeable. */
+              try { ctx.sidebarRight.closeIn(sessionId, record.tabId) } catch (_error) { /* inventory below */ }
+              await Promise.resolve()
+              try { after = ctx.sidebarRight.tabsIn(sessionId) } catch (_error) { after = [] }
+            }
+            if (!after.some(tab => tab.id === record.tabId)) closed += 1
+            else if (record.kind === 'guide') protectedCount += 1
+            else failed += 1
+            if (progress !== undefined) progress()
+          }
+          if (helperTabId !== undefined) {
+            let after = []
+            try { after = ctx.sidebarRight.tabsIn(sessionId) } catch (_error) { after = [] }
+            if (after.some(tab => tab.id === helperTabId)) {
+              try {
+                if (typeof ctx.sidebarRight.closeIn === 'function') ctx.sidebarRight.closeIn(sessionId, helperTabId)
+                else if (typeof ctx.sidebarRight.close === 'function') ctx.sidebarRight.close(helperTabId)
+              } catch (_error) {
+                /* Post-close inventory decides whether the helper survived. */
+              }
+              await Promise.resolve()
+              try { after = ctx.sidebarRight.tabsIn(sessionId) } catch (_error) { after = [] }
+              if (after.some(tab => tab.id === helperTabId)) failed += 1
+            }
+          }
+          return { closed, failed, protected: protectedCount }
+        }
+
+        /**
+         * Run the plan built by closeAllPlan. Live sessions close in the
+         * background; saved sessions are activated one at a time and restored
+         * afterwards. The signal cancels before the next tab/session.
+         */
+        async function closeAllRun(plan, options) {
+          const settings = options !== null && typeof options === 'object' ? options : {}
+          const forceGuides = settings.forceGuides === true
+          const signal = settings.signal
+          const report = typeof settings.onProgress === 'function' ? settings.onProgress : () => {}
+          const sessions = Array.isArray(plan?.sessions) ? plan.sessions : []
+          const total = Math.max(0, plan?.totals?.plannedTabs ?? 0)
+          const original = ctx.sidebarRight.mounted.getSnapshot()
+          let done = 0
+          let closed = 0
+          let failed = 0
+          let protectedCount = 0
+          let skipped = 0
+          let touched = 0
+          let cancelled = false
+          let userSwitched = false
+          let restoreFailed = false
+          let expected = original
+          const reasonCounts = new Map()
+
+          const addReason = (key, count) => {
+            if (typeof key !== 'string' || count <= 0) return
+            reasonCounts.set(key, (reasonCounts.get(key) ?? 0) + count)
+          }
+          const tick = () => {
+            done += 1
+            report({ done, total })
+          }
+          const skipSession = session => {
+            skipped += session.skipTabs ?? session.all.length
+            addReason(session.skipReason, 1)
+            for (let index = 0; index < (session.planned?.length ?? 0); index += 1) tick()
+          }
+
+          closeAllGuardStart()
+          try {
+            /* Live sessions first: they need no navigation and no new mounts. */
+            for (const session of sessions) {
+              if (signal !== undefined && signal.aborted) { cancelled = true; break }
+              if (!session.live) continue
+              if (session.planned.length === 0) { skipSession(session); continue }
+              if (forceGuides && session.soleGuide) {
+                try {
+                  if (ctx.sidebarRight.mounted.getSnapshot() !== session.sessionId) {
+                    ctx.uiWorkspace.openSession(session.sessionId)
+                    expected = session.sessionId
+                  }
+                  const ready = await closeAllWaitForStore(session.sessionId, signal)
+                  if (!ready) {
+                    skipped += session.planned.length
+                    addReason('timeout', 1)
+                    for (let index = 0; index < session.planned.length; index += 1) tick()
+                    continue
+                  }
+                } catch (_error) {
+                  skipped += session.planned.length
+                  addReason('timeout', 1)
+                  for (let index = 0; index < session.planned.length; index += 1) tick()
+                  continue
+                }
+              }
+              report({ done, total })
+              const result = await closeAllSessionTabs(session.sessionId, session.planned, signal, tick, forceGuides)
+              closed += result.closed
+              failed += result.failed
+              protectedCount += result.protected
+              if (result.closed > 0) touched += 1
+              if (result.failed > 0) addReason('failed', result.failed)
+              if (result.protected > 0) addReason('protected', result.protected)
+            }
+
+            /* Saved sessions: activate, close, continue; restore at the end. */
+            for (const session of sessions) {
+              if (signal !== undefined && signal.aborted) { cancelled = true; break }
+              if (session.live) continue
+              if (session.planned.length === 0) { skipSession(session); continue }
+              const mounted = ctx.sidebarRight.mounted.getSnapshot()
+              if (expected !== undefined && mounted !== expected && mounted !== original) {
+                userSwitched = true
+                cancelled = true
+                break
+              }
+              report({ done, total, switching: session.title })
+              let opened = false
+              try {
+                ctx.uiWorkspace.openSession(session.sessionId)
+                expected = session.sessionId
+                opened = await closeAllWaitForStore(session.sessionId, signal)
+              } catch (_error) {
+                opened = false
+              }
+              if (signal !== undefined && signal.aborted) { cancelled = true; break }
+              if (!opened) {
+                const after = ctx.sidebarRight.mounted.getSnapshot()
+                if (after !== session.sessionId && after !== original) {
+                  userSwitched = true
+                  cancelled = true
+                  break
+                }
+                skipped += session.planned.length
+                addReason('timeout', 1)
+                for (let index = 0; index < session.planned.length; index += 1) tick()
+                continue
+              }
+              const result = await closeAllSessionTabs(session.sessionId, session.planned, signal, tick, forceGuides)
+              closed += result.closed
+              failed += result.failed
+              protectedCount += result.protected
+              if (result.closed > 0) touched += 1
+              if (result.failed > 0) addReason('failed', result.failed)
+              if (result.protected > 0) addReason('protected', result.protected)
+            }
+          } finally {
+            if (!userSwitched && original !== undefined) {
+              try {
+                if (ctx.sidebarRight.mounted.getSnapshot() !== original) {
+                  ctx.uiWorkspace.openSession(original)
+                  expected = original
+                }
+              } catch (_error) {
+                restoreFailed = true
+              }
+            }
+            closeAllGuardEnd()
+          }
+
+          const reasons = [...reasonCounts.entries()]
+            .map(([key, count]) => ({ key, count }))
+            .sort((left, right) => left.key.localeCompare(right.key))
+          return {
+            cancelled,
+            userSwitched,
+            closed,
+            failed,
+            protected: protectedCount,
+            skipped,
+            sessions: touched,
+            reasons,
+            restoreFailed,
+            originalSessionId: original,
+          }
+        }
+
+        /** Wait until the host has selected one session on screen. */
+        async function closeAllWaitForMounted(sessionId, signal, timeoutMs = 1500) {
+          const started = Date.now()
+          while (Date.now() - started < timeoutMs) {
+            if (signal !== undefined && signal.aborted) return false
+            if (ctx.sidebarRight.mounted.getSnapshot() === sessionId) return true
+            await new Promise(resolve => setTimeout(resolve, 32))
+          }
+          return ctx.sidebarRight.mounted.getSnapshot() === sessionId
+        }
+
+        /** Switch back to the trigger session if needed, then reopen its tree. */
+        async function closeAllReopenTree(triggerSessionId, signal) {
+          if (typeof triggerSessionId !== 'string') return false
+          if (ctx.sidebarRight.mounted.getSnapshot() !== triggerSessionId) {
+            try { ctx.uiWorkspace.openSession(triggerSessionId) } catch (_error) { return false }
+            /* An emptied session has no tabs to wait for; the selection itself
+             * is enough for openTab to mint the files page again. */
+            const ready = await closeAllWaitForMounted(triggerSessionId, signal)
+            if (!ready) return false
+          }
+          if (typeof ctx.sidebarRight.openTab !== 'function') return false
+          try {
+            ctx.sidebarRight.openTab('files')
+            return true
+          } catch (_error) {
+            return false
+          }
+        }
+
+        /* ------------------------------------------------ cross-session cleanup dialog */
+
+        /** The main dictionary, for the shared close label. */
+        function closeAllMainText(key, vars) {
+          return ctx.locale.bind(NS)(key, vars)
+        }
+
+        /** Subscribe to the host's host-wide tab inventory. */
+        function useCloseAllTabs() {
+          return React.useSyncExternalStore(
+            listener => ctx.sidebarRight.openTabs.subscribe(listener),
+            () => ctx.sidebarRight.openTabs.getSnapshot(),
+            () => ctx.sidebarRight.openTabs.getSnapshot(),
+          )
+        }
+
+        /** Session titles, listed/archived sets and the adopted-store set. */
+        function closeAllSessionFacts(tabs) {
+          let list = {}
+          let workspaces = {}
+          try { list = ctx.sessions.list.getSnapshot() ?? {} } catch (_error) { list = {} }
+          try { workspaces = ctx.workspaces.list.getSnapshot() ?? {} } catch (_error) { workspaces = {} }
+          const ids = Array.isArray(list.ids) ? list.ids : []
+          const byId = list.byId !== null && typeof list.byId === 'object' ? list.byId : {}
+          const titles = {}
+          for (const id of Object.keys(byId)) {
+            const title = byId[id]?.displayTitle
+            if (typeof title === 'string' && title.length > 0) titles[id] = title
+          }
+          for (const id of ids) {
+            const title = byId[id]?.displayTitle
+            if (typeof title === 'string' && title.length > 0) titles[id] = title
+          }
+          const live = new Set()
+          const sessionIds = new Set((Array.isArray(tabs) ? tabs : []).map(tab => tab.sessionId))
+          for (const sessionId of sessionIds) {
+            try {
+              if (ctx.sidebarRight.tabsIn(sessionId).length > 0) live.add(sessionId)
+            } catch (_error) { /* not adopted: treat as saved */ }
+          }
+          let mounted
+          try { mounted = ctx.sidebarRight.mounted.getSnapshot() } catch (_error) { mounted = undefined }
+          if (typeof mounted === 'string') live.add(mounted)
+          const archived = new Set(Array.isArray(workspaces.archivedSessionIds) ? workspaces.archivedSessionIds : [])
+          return {
+            live,
+            listed: ids.length > 0 ? new Set(ids) : undefined,
+            archived,
+            titles,
+            mounted,
+          }
+        }
+
+        /** The settings a fresh dialog starts with. */
+        function closeAllInitialState() {
+          return {
+            selected: closeAllDefaultCategories(),
+            keepTree: true,
+            includeSaved: true,
+            terminalFullClose: true,
+            forceGuides: false,
+          }
+        }
+
+        /** One category checkbox row. */
+        function CloseAllCategoryRow({ definition, checked, count, hint, onToggle, t }) {
+          return h(React.Fragment, null,
+            h('label', {
+              style: style.closeAllOption,
+              'data-files-workbench-close-all-category': definition.key,
+            },
+            h('input', {
+              type: 'checkbox',
+              checked,
+              style: style.closeAllCheckbox,
+              onChange: () => onToggle(definition.key),
+            }),
+            h('span', { style: style.closeAllLabel }, t(definition.labelKey)),
+            h('span', { style: style.closeAllCount }, String(count))),
+            hint === undefined ? null : h('p', {
+              style: style.closeAllHint,
+              'data-files-workbench-close-all-other-kinds': '',
+            }, hint))
+        }
+
+        /** A labeled checkbox with optional hint. */
+        function CloseAllOption({ label, hint, checked, onToggle, probe }) {
+          return h('div', null,
+            h('label', { style: style.closeAllOption },
+              h('input', {
+                type: 'checkbox',
+                checked,
+                style: style.closeAllCheckbox,
+                onChange: () => onToggle(),
+                ...probeAttrs(probe),
+              }),
+              h('span', { style: style.closeAllLabel }, label)),
+            hint === undefined ? null : h('p', { style: style.closeAllHint }, hint))
+        }
+
+        /** The completion/result phase. */
+        function CloseAllResult({ t, result, showReopen, reopenFailed, keptTree, onAgain, onClose, onReopen }) {
+          const reasons = Array.isArray(result?.reasons) ? result.reasons : []
+          return h(React.Fragment, null,
+            h('p', { style: style.closeAllSummary },
+              result?.cancelled
+                ? t('cancelled', { closed: result?.closed ?? 0 })
+                : t('done', { closed: result?.closed ?? 0 })),
+            h('p', { style: style.closeAllSelected },
+              t('doneDetail', {
+                sessions: result?.sessions ?? 0,
+                failed: result?.failed ?? 0,
+                protected: result?.protected ?? 0,
+                skipped: result?.skipped ?? 0,
+              })),
+            keptTree === true
+              ? h('p', { style: style.closeAllSelected }, t('keptTreeNote'))
+              : null,
+            reasons.length === 0 ? null : h('div', { style: style.closeAllList },
+              reasons.map(reason => h('div', { key: reason.key, style: style.closeAllRowMeta },
+                h('span', null, t(closeAllReasonKey(reason.key))),
+                h('span', { style: style.closeAllRowCount }, String(reason.count))))),
+            result?.restoreFailed === true
+              ? h('p', { style: style.closeAllWarn }, t('reasonFailed'))
+              : null,
+            reopenFailed === true
+              ? h('p', { style: style.closeAllWarn }, t('reopenFailed'))
+              : null,
+            h('div', { style: style.closeAllActions },
+              showReopen ? h('button', {
+                type: 'button',
+                style: reopenFailed === true
+                  ? { ...style.navSecondaryButton, opacity: 0.45, cursor: 'default' }
+                  : style.navSecondaryButton,
+                disabled: reopenFailed === true,
+                onClick: onReopen,
+                'data-files-workbench-close-all-reopen': '',
+              }, t('reopenTree')) : null,
+              h('button', {
+                type: 'button', style: style.navSecondaryButton, onClick: onAgain,
+                'data-files-workbench-close-all-again': '',
+              }, t('again')),
+              h('button', {
+                type: 'button', style: style.navPrimaryButton, onClick: onClose,
+                'data-files-workbench-close-all-close': '',
+              }, closeAllMainText('support.close'))))
+        }
+
+        /** Map a model/run reason to its copy key. */
+        function closeAllReasonKey(reason) {
+          switch (reason) {
+            case 'failed': return 'reasonFailed'
+            case 'protected': return 'reasonProtected'
+            case 'unlisted': return 'reasonUnlisted'
+            case 'archived': return 'reasonArchived'
+            case 'terminal': return 'reasonTerminal'
+            case 'terminalGuideOnly': return 'reasonTerminalGuide'
+            case 'timeout': return 'reasonTimeout'
+            case 'savedSkipped': return 'reasonSavedSkipped'
+            default: return 'reasonFailed'
+          }
+        }
+
+        /** The open dialog itself. It unmounts when closed, so every open resets. */
+        function CloseAllDialog(props) {
+          const t = props.t
+          const trigger = typeof props.triggerSessionId === 'string' ? props.triggerSessionId : undefined
+          const tabs = useCloseAllTabs()
+          const facts = closeAllSessionFacts(tabs)
+          const initial = React.useRef(closeAllInitialState())
+          const [selected, setSelected] = React.useState(initial.current.selected)
+          const [keepTree, setKeepTree] = React.useState(initial.current.keepTree)
+          const [includeSaved, setIncludeSaved] = React.useState(initial.current.includeSaved)
+          const [terminalFullClose, setTerminalFullClose] = React.useState(initial.current.terminalFullClose)
+          const [forceGuides, setForceGuides] = React.useState(initial.current.forceGuides)
+          const [phase, setPhase] = React.useState('idle')
+          const [progress, setProgress] = React.useState({ done: 0, total: 0, switching: '' })
+          const [result, setResult] = React.useState(null)
+          const [reopenFailed, setReopenFailed] = React.useState(false)
+          const [frozenPlan, setFrozenPlan] = React.useState(null)
+          const abortRef = React.useRef(null)
+          const confirmRef = React.useRef(null)
+
+          const plan = closeAllPlan({
+            tabs,
+            selected,
+            triggerSessionId: trigger,
+            keepTriggerTree: keepTree,
+            includeSaved,
+            terminalFullClose,
+            forceGuides,
+            liveSessions: facts.live,
+            listedSessions: facts.listed,
+            archivedSessions: facts.archived,
+            titles: facts.titles,
+          })
+
+          const triggerTreeTabs = tabs.filter(tab => tab.sessionId === trigger && tab.kind === 'files')
+          const hadTriggerTree = React.useRef(triggerTreeTabs.length > 0)
+          let triggerHasTree = false
+          if (typeof trigger === 'string') {
+            try { triggerHasTree = ctx.sidebarRight.tabsIn(trigger).some(tab => tab.kind === 'files') } catch (_error) { triggerHasTree = false }
+          }
+          const dormantRows = plan.sessions.filter(session => !session.live)
+          const terminalEligible = plan.sessions.some(session => !session.live && session.hasTerminal
+            && session.selected.some(tab => tab.category !== 'guide'))
+          const terminalChecked = selected.has('terminal')
+          const showFullClose = includeSaved && !terminalChecked && terminalEligible
+          const showKeepTree = selected.has('tree') && triggerTreeTabs.length > 0
+          const showReopen = hadTriggerTree.current && !triggerHasTree
+          const planned = plan.totals.plannedTabs
+          let soleGuideCount = 0
+          if (selected.has('guide')) {
+            const guideGroups = new Map()
+            for (const tab of closeAllNormalizeTabs(tabs)) {
+              const group = guideGroups.get(tab.sessionId) ?? []
+              group.push(tab)
+              guideGroups.set(tab.sessionId, group)
+            }
+            for (const group of guideGroups.values()) {
+              if (group.length === 1 && group[0].category === 'guide') soleGuideCount += 1
+            }
+          }
+          const showForceGuides = soleGuideCount > 0
+          const present = CLOSE_ALL_CATEGORIES.filter(category => plan.categories[category.key] > 0)
+          const defaultRows = present.filter(category => category.defaultOn)
+          const otherRows = present.filter(category => !category.defaultOn)
+          const otherKinds = []
+          const seenKinds = new Set()
+          for (const tab of closeAllNormalizeTabs(tabs)) {
+            if (tab.category !== 'other' || seenKinds.has(tab.kind)) continue
+            seenKinds.add(tab.kind)
+            otherKinds.push(tab.kind)
+          }
+          otherKinds.sort()
+          const otherHint = otherKinds.length === 0
+            ? undefined
+            : otherKinds.slice(0, 3).join(' / ')
+              + (otherKinds.length > 3 ? ' · ' + t('moreKinds', { count: otherKinds.length - 3 }) : '')
+          const onlyKeptTree = planned === 0 && keepTree && selected.has('tree')
+            && triggerTreeTabs.length > 0 && plan.sessions.length === 0
+          const savedToVisit = plan.sessions.filter(session => !session.live && session.planned.length > 0).length
+          const hintLines = []
+          if (includeSaved && savedToVisit > 0) hintLines.push(t('savedHint', { count: savedToVisit }))
+          if (showFullClose && terminalFullClose) hintLines.push(t('fullCloseHint'))
+          if (includeSaved && terminalEligible && !terminalChecked && !terminalFullClose) hintLines.push(t('skipHint'))
+          if (terminalChecked && plan.sessions.some(session => !session.live && session.planned.length > 0 && session.hasTerminal)) hintLines.push(t('terminalHint'))
+
+          const toggleCategory = key => {
+            const next = new Set(selected)
+            if (next.has(key)) next.delete(key)
+            else next.add(key)
+            setSelected(next)
+          }
+          const selectGroup = (groupKey, checked) => {
+            const next = new Set(selected)
+            for (const definition of CLOSE_ALL_CATEGORIES) {
+              if ((groupKey === 'defaultGroup') !== definition.defaultOn) continue
+              if (checked) next.add(definition.key)
+              else next.delete(definition.key)
+            }
+            setSelected(next)
+          }
+          const reset = () => {
+            const next = closeAllInitialState()
+            setSelected(next.selected)
+            setKeepTree(next.keepTree)
+            setIncludeSaved(next.includeSaved)
+            setTerminalFullClose(next.terminalFullClose)
+            setForceGuides(next.forceGuides)
+          }
+          const start = () => {
+            if (phase !== 'idle' || planned === 0) return
+            const controller = new AbortController()
+            abortRef.current = controller
+            setResult(null)
+            setFrozenPlan(plan)
+            setProgress({ done: 0, total: planned, switching: '' })
+            setPhase('running')
+            const runPlan = plan
+            closeAllRun(runPlan, {
+              signal: controller.signal,
+              forceGuides,
+              onProgress: next => setProgress({
+                done: next.done ?? 0,
+                total: next.total ?? planned,
+                switching: typeof next.switching === 'string' ? next.switching : '',
+              }),
+            }).then(outcome => {
+              abortRef.current = null
+              setResult(outcome)
+              setPhase('done')
+            }).catch(() => {
+              abortRef.current = null
+              setResult({
+                cancelled: false, userSwitched: false,
+                closed: 0, failed: runPlan.totals.plannedTabs, protected: 0, skipped: 0,
+                sessions: 0, reasons: [{ key: 'failed', count: runPlan.totals.plannedTabs }],
+                restoreFailed: false, originalSessionId: facts.mounted,
+              })
+              setPhase('done')
+            })
+          }
+          const cancel = () => {
+            if (abortRef.current !== null) abortRef.current.abort()
+          }
+          const close = () => setCloseAllOpen(false)
+          const viewSession = sessionId => {
+            try { ctx.uiWorkspace.openSession(sessionId) } catch (_error) { /* leave the dialog harmless */ }
+            setCloseAllOpen(false)
+          }
+          const again = () => {
+            setResult(null)
+            setReopenFailed(false)
+            setFrozenPlan(null)
+            setProgress({ done: 0, total: 0, switching: '' })
+            setPhase('idle')
+          }
+          const reopen = async () => {
+            setReopenFailed(false)
+            const ok = await closeAllReopenTree(trigger, new AbortController().signal)
+            if (ok) setCloseAllOpen(false)
+            else setReopenFailed(true)
+          }
+
+          React.useEffect(() => {
+            confirmRef.current?.focus?.()
+          }, [])
+
+          React.useEffect(() => {
+            const onKeyDown = event => {
+              if (event.key !== 'Escape') return
+              if (searchBarIsOpen() === true) return
+              event.stopPropagation()
+              event.preventDefault()
+              if (phase === 'running') cancel()
+              else setCloseAllOpen(false)
+            }
+            window.addEventListener('keydown', onKeyDown, true)
+            return () => window.removeEventListener('keydown', onKeyDown, true)
+          }, [phase])
+
+          const categoryRows = (definitions, groupKey) => definitions.length === 0 ? null : h('div', { style: style.closeAllGroup },
+            h('div', { style: style.closeAllGroupHead },
+              h('span', { style: style.closeAllGroupTitle }, t(groupKey)),
+              h('button', {
+                type: 'button', style: style.closeAllGroupAction,
+                'data-files-workbench-close-all-select': groupKey,
+                onClick: () => selectGroup(groupKey, true),
+              }, t('selectAll')),
+              h('button', {
+                type: 'button', style: style.closeAllGroupAction,
+                'data-files-workbench-close-all-clear': groupKey,
+                onClick: () => selectGroup(groupKey, false),
+              }, t('clearGroup'))),
+            definitions.map(definition => h(CloseAllCategoryRow, {
+              key: definition.key,
+              definition,
+              checked: selected.has(definition.key),
+              count: plan.categories[definition.key],
+              hint: definition.key === 'other' ? otherHint : undefined,
+              onToggle: toggleCategory,
+              t,
+            })))
+
+          const warningLines = []
+          if (terminalChecked) warningLines.push(t('terminalWarning'))
+          if (selected.has('tree')) warningLines.push(keepTree ? t('treeKeepHint') : t('treeWarning'))
+          if (selected.has('guide')) warningLines.push(t('guideHint'))
+          warningLines.push(t('noUndo'))
+
+          const isRunning = phase === 'running'
+          const isDone = phase === 'done'
+          const percent = progress.total > 0 ? Math.max(0, Math.min(100, Math.round(progress.done / progress.total * 100))) : 0
+          const progressText = progress.total > 0
+            ? t('running', { done: progress.done, total: progress.total })
+              + (progress.switching === '' ? '' : ' ' + t('switching', { title: progress.switching }))
+            : t('running', { done: 0, total: 0 })
+
+          const statsPlan = phase === 'running' && frozenPlan !== null ? frozenPlan : plan
+          const stats = isDone
+            ? null
+            : h(React.Fragment, null,
+              h('p', { style: style.closeAllSummary },
+                t('summary', {
+                  sessions: statsPlan.totals.allSessions,
+                  tabs: statsPlan.totals.allTabs,
+                  planned,
+                })),
+              h('p', { style: style.closeAllSelected },
+                t('selected', {
+                  selected: statsPlan.totals.selectedTabs,
+                  tabs: statsPlan.totals.allTabs,
+                })))
+
+          const hasSavedOptions = dormantRows.length > 0 || showFullClose || hintLines.length > 0
+          const form = (isDone || isRunning) ? null : h(React.Fragment, null,
+            categoryRows(defaultRows, 'defaultGroup'),
+            (showKeepTree || showForceGuides) ? h('div', { style: style.closeAllOptions },
+              showKeepTree ? h(CloseAllOption, {
+                label: t('keepTree'),
+                checked: keepTree,
+                onToggle: () => setKeepTree(!keepTree),
+                probe: 'data-files-workbench-close-all-keep-tree',
+              }) : null,
+              showForceGuides ? h(CloseAllOption, {
+                label: t('forceGuides'),
+                hint: t('forceGuidesHint'),
+                checked: forceGuides,
+                onToggle: () => setForceGuides(!forceGuides),
+                probe: 'data-files-workbench-close-all-force-guides',
+              }) : null) : null,
+            categoryRows(otherRows, 'otherGroup'),
+            hasSavedOptions ? h('div', { style: style.closeAllOptions },
+              dormantRows.length > 0 ? h(CloseAllOption, {
+                label: t('includeSaved') + ' (' + dormantRows.length + ')',
+                checked: includeSaved,
+                onToggle: () => setIncludeSaved(!includeSaved),
+                probe: 'data-files-workbench-close-all-include-saved',
+              }) : null,
+              showFullClose ? h(CloseAllOption, {
+                label: t('fullClose'),
+                checked: terminalFullClose,
+                onToggle: () => setTerminalFullClose(!terminalFullClose),
+                probe: 'data-files-workbench-close-all-full-close',
+              }) : null,
+              hintLines.map((line, index) => h('p', {
+                key: 'close-all-hint-' + String(index),
+                style: style.closeAllHint,
+              }, line))) : null,
+            h('button', {
+              type: 'button', style: { ...style.closeAllGroupAction, alignSelf: 'flex-start' },
+              onClick: reset, 'data-files-workbench-close-all-reset': '',
+            }, t('reset')),
+            h('div', { style: style.closeAllGroup },
+              h('div', { style: style.closeAllGroupHead },
+                h('span', { style: style.closeAllGroupTitle }, t('listTitle'))),
+              plan.sessions.length === 0
+                ? h('p', { style: style.closeAllHint }, onlyKeptTree ? t('onlyKeptTree') : t('empty'))
+                : h('div', { style: style.closeAllList }, plan.sessions.map(session => {
+                  const title = session.title.length > 0
+                    ? session.title
+                    : t('unknownSession', { id: session.sessionId.slice(-8) })
+                  const reason = session.skipReason
+                  return h('div', { key: session.sessionId, style: style.closeAllRow },
+                    h('div', { style: style.closeAllRowMain },
+                      h('div', { style: style.closeAllRowTitle, title }, title),
+                      h('div', { style: style.closeAllRowMeta },
+                        h('span', { style: { ...style.closeAllBadge, ...(session.live ? style.closeAllBadgeLive : null) } },
+                          session.live ? t('liveBadge') : t('savedBadge')),
+                        session.keptTree.length > 0 ? h('span', { style: style.closeAllBadge }, t('treeKept')) : null,
+                        session.fullClose ? h('span', { style: style.closeAllBadge }, t('fullCloseBadge')) : null,
+                        reason === undefined ? null : h('span', { style: style.closeAllWarn }, t(closeAllReasonKey(reason))))),
+                    h('span', { style: style.closeAllRowCount },
+                      session.fullClose
+                        ? t('fullCloseBadge') + ' ' + session.all.length
+                        : session.selected.length + '/' + session.all.length),
+                    h('button', {
+                      type: 'button',
+                      style: style.closeAllRowOpen,
+                      onClick: () => viewSession(session.sessionId),
+                      'data-files-workbench-close-all-open-session': session.sessionId,
+                    }, t('viewSession')))
+                }))),
+            warningLines.map((line, index) => h('p', { key: index, style: style.closeAllWarn }, line)))
+
+          const running = isRunning ? h(React.Fragment, null,
+            h('p', { style: style.closeAllSummary, 'aria-live': 'polite' }, progressText),
+            h('div', { style: style.closeAllProgress },
+              h('div', {
+                role: 'progressbar',
+                'aria-valuemin': 0,
+                'aria-valuemax': progress.total,
+                'aria-valuenow': progress.done,
+                style: { ...style.closeAllProgressBar, width: percent + '%' },
+              })),
+            h('div', { style: style.closeAllActions },
+              h('button', {
+                type: 'button', style: style.navSecondaryButton, onClick: cancel,
+                'data-files-workbench-close-all-cancel': '',
+              }, navMenuText('cancel')))) : null
+
+          const actions = isDone
+            ? h(CloseAllResult, {
+              t,
+              result,
+              showReopen,
+              reopenFailed,
+              keptTree: keepTree && triggerHasTree && hadTriggerTree.current,
+              onAgain: again,
+              onClose: close,
+              onReopen: reopen,
+            })
+            : isRunning ? running : h('div', { style: style.closeAllActions },
+              h('button', {
+                type: 'button', style: style.navSecondaryButton, onClick: close,
+                'data-files-workbench-close-all-cancel': '',
+              }, navMenuText('cancel')),
+              h('button', {
+                ref: confirmRef,
+                type: 'button',
+                style: { ...style.navPrimaryButton, ...(planned === 0 ? { opacity: 0.45, cursor: 'default' } : null) },
+                disabled: planned === 0,
+                onClick: start,
+                'data-files-workbench-close-all-confirm': '',
+              }, t('confirm', { planned })))
+
+          return h('div', {
+            style: style.modalOverlay,
+            dir: rtlOf() ? 'rtl' : 'ltr',
+            'data-files-workbench-close-all-dialog': '',
+            onClick: event => {
+              if (event.target !== event.currentTarget) return
+              if (phase === 'running') return
+              setCloseAllOpen(false)
+            },
+          }, h('div', {
+            role: 'dialog',
+            'aria-modal': 'true',
+            'aria-label': t('title'),
+            style: style.closeAllDialog,
+            onClick: event => event.stopPropagation(),
+          },
+          h('div', { style: style.dialogHeader },
+            h('h2', { style: style.dialogTitle }, t('title')),
+            h('button', {
+              type: 'button',
+              style: style.closeButton,
+              title: closeAllMainText('support.close'),
+              'aria-label': closeAllMainText('support.close'),
+              onClick: () => { if (phase === 'running') cancel(); else setCloseAllOpen(false) },
+            }, '\u00d7')),
+          stats,
+          form,
+          actions))
+        }
+
+        /** Shell overlay entry; its dialog state resets on every open. */
+        function CloseAllOverlay(props) {
+          const state = useWorkbenchState()
+          if (state.closeAllOpen !== true) return null
+          return h(CloseAllDialog, {
+            t: props.t,
+            triggerSessionId: typeof state.closeAllTrigger === 'string' ? state.closeAllTrigger : undefined,
+          })
+        }
+
+        /* ------------------------------------------- tab menu: close all (DOC-15) */
+
+        /** The store selected copy for this feature's tab-menu labels. */
+        function closeAllText(key, vars) {
+          return ctx.locale.bind(CLOSE_ALL_NS)(key, vars)
+        }
+
+        /**
+         * Close every tab of the pane the reader right-clicked. The host's
+         * `menuTabs` reports `all` as the other closeable tabs in that pane;
+         * the anchor itself is added when it is closeable. Tabs in the other
+         * pane (tree/guide) are deliberately out of scope, and the anchor is
+         * closed last so `menuTabs` stays valid while the others close.
+         */
+        async function closeAllTabsInPane(sessionId, paneId, anchorTabId) {
+          const sidebar = ctx.sidebarRight
+          if (sidebar === undefined || typeof sidebar.menuTabs !== 'function') return
+          const readMenu = () => {
+            try { return sidebar.menuTabs(sessionId, paneId, anchorTabId) }
+            catch (_error) { return { all: [], right: [], close: false } }
+          }
+          const menu = readMenu()
+          if (menu.close !== true) return
+          const ids = closeAllPaneTabIds(menu, anchorTabId)
+          if (ids.length === 0) return
+          const kinds = new Map()
+          try {
+            for (const tab of sidebar.tabsIn(sessionId)) kinds.set(tab.id, tab.kind)
+          } catch (_error) { /* kinds only refine the close order */ }
+          const records = ids.map(id => ({ tabId: id, kind: kinds.get(id) }))
+          const ordered = closeAllCloseOrder(records)
+          /* Keep the anchor until last: once it disappears, menuTabs no longer
+           * validates the pane and the remaining ids would be rejected. */
+          const anchorIndex = ordered.findIndex(record => record.tabId === anchorTabId)
+          if (anchorIndex >= 0) ordered.push(ordered.splice(anchorIndex, 1)[0])
+          let failed = 0
+          for (const record of ordered) {
+            let allowed
+            try {
+              const current = readMenu()
+              allowed = new Set([
+                ...(current.close === true ? [anchorTabId] : []),
+                ...current.all,
+              ])
+            } catch (_error) {
+              allowed = undefined
+            }
+            if (allowed !== undefined && !allowed.has(record.tabId)) continue
+            try {
+              if (typeof sidebar.closeIn === 'function') {
+                sidebar.closeIn(sessionId, record.tabId)
+              } else if (sidebar.mounted.getSnapshot() === sessionId && typeof sidebar.close === 'function') {
+                sidebar.close(record.tabId)
+              } else {
+                failed += 1
+              }
+            } catch (_error) {
+              failed += 1
+            }
+            await Promise.resolve()
+          }
+          if (failed > 0) throw new Error(navMenuText('closeAllTabsFailed'))
+        }
+
+        /**
+         * Register the tab context menu contribution while the feature switch is
+         * on. The host and this plugin both register providers for target `tab`;
+         * the menu registry flattens them in order, so order 110 places this item
+         * after the host's close/close-others/close-right rows.
+         */
+        function installCloseAllMenu() {
+          let dispose
+          const sync = () => {
+            const enabled = getSnapshot().features?.closeAllMenu !== false
+            if (enabled && dispose === undefined) {
+              dispose = ctx.contextMenus.register({
+                id: 'dsh-files-workbench/close-all-tabs',
+                target: 'tab',
+                order: 110,
+                resolve: target => {
+                  if (typeof ctx.sidebarRight.menuTabs !== 'function') return []
+                  let pane
+                  try {
+                    pane = ctx.sidebarRight.menuTabs(target.sessionId, target.paneId, target.tab.id)
+                  } catch (_error) {
+                    pane = { all: [], right: [], close: false }
+                  }
+                  const ids = closeAllPaneTabIds(pane, target.tab.id)
+                  return [{
+                    id: 'close-all',
+                    label: navMenuText('closeAllTabs'),
+                    disabled: pane.close !== true || ids.length === 0,
+                    failureLabel: navMenuText('closeAllTabsFailed'),
+                    run: () => closeAllTabsInPane(target.sessionId, target.paneId, target.tab.id),
+                  }]
+                },
+              })
+            } else if (!enabled && dispose !== undefined) {
+              const off = dispose
+              dispose = undefined
+              off()
+            }
+          }
+          const off = subscribe(sync)
+          sync()
+          return () => {
+            off()
+            if (dispose !== undefined) {
+              const release = dispose
+              dispose = undefined
+              release()
+            }
+          }
+        }
+
         /* ------------------------------------------------------------ registration */
 
         // The DSH locale service owns the active interface language. Locales the
@@ -10382,6 +12964,11 @@ window.__ModuleLoader__.load({
           } catch (_error) {
             // A second plugin instance owns the search namespace.
           }
+          try {
+            disposers.push(ctx.locale.register(CLOSE_ALL_NS, mergeCloseAllStrings()))
+          } catch (_error) {
+            // A second plugin instance owns the close-all namespace.
+          }
           return () => {
             for (const dispose of disposers.reverse()) {
               try { dispose() } catch (_error) { /* already disposed */ }
@@ -10408,6 +12995,9 @@ window.__ModuleLoader__.load({
         ctx.effect(() => {
           const sidebar = ctx.sidebarRight
           const seen = new Set()
+          /* Tab ids are only unique inside one Session; the inventory is
+           * host-wide, so every membership check uses the same composite key. */
+          const tabKey = tab => String(tab.sessionId) + '\u0000' + String(tab.tabId)
           let busy = false
           let dirty = false
 
@@ -10419,15 +13009,24 @@ window.__ModuleLoader__.load({
             busy = true
             try {
               const tabs = sidebar.openTabs.getSnapshot()
-              const fresh = tabs.filter(tab => !seen.has(tab.tabId))
+              /* During the bulk close, mark everything seen without routing or
+               * closing: activating a saved session must not open duplicates. */
+              if (closeAllActive) {
+                for (const tab of tabs) seen.add(tabKey(tab))
+                return
+              }
+              const fresh = tabs.filter(tab => !seen.has(tabKey(tab)))
               for (const tab of fresh) {
                 if (tab.kind !== TREE_KIND && tab.kind !== LEGACY_PREVIEW_KIND) continue
-                seen.add(tab.tabId)
-                safeClose(sidebar, tab.tabId)
+                seen.add(tabKey(tab))
+                try {
+                  if (tab.sessionId === sidebar.mounted.getSnapshot()) safeClose(sidebar, tab.tabId)
+                  else if (typeof sidebar.closeIn === 'function') sidebar.closeIn(tab.sessionId, tab.tabId)
+                } catch (_error) { /* the host already removed it */ }
               }
               for (const tab of fresh) {
-                if (seen.has(tab.tabId)) continue
-                seen.add(tab.tabId)
+                if (seen.has(tabKey(tab))) continue
+                seen.add(tabKey(tab))
                 if (typeof tab.contentId !== 'string' || !tab.contentId.startsWith(FILE_PREFIX)) continue
                 const key = sessionKey(tab.sessionId)
                 if (getSnapshot().pins[key] !== true) continue
@@ -10439,8 +13038,8 @@ window.__ModuleLoader__.load({
                   try { routePreview(key, tab) } catch (_error) { /* leave native placement */ }
                 }, 0)
               }
-              const alive = new Set(tabs.map(tab => tab.tabId))
-              for (const tabId of seen) if (!alive.has(tabId)) seen.delete(tabId)
+              const alive = new Set(tabs.map(tabKey))
+              for (const key of seen) if (!alive.has(key)) seen.delete(key)
             } finally {
               busy = false
               if (dirty) {
@@ -10652,6 +13251,11 @@ window.__ModuleLoader__.load({
         // control aligned with the plugin's ninth switch.
         ctx.effect(() => installHotReloadFeature(), 'files-workbench: preview hot reload')
 
+        // Tab-menu "close all" (DOC-15): one right-click row closes every tab
+        // of the captured session. The tenth switch removes the contribution
+        // immediately without touching the host's own close rows.
+        ctx.effect(() => installCloseAllMenu(), 'files-workbench: close-all tab menu')
+
         ctx.effect(() => installActionStyles(), 'files-workbench: header action styles')
 
         // The plugin adds one entry to the official workspace-files page header;
@@ -10704,6 +13308,14 @@ window.__ModuleLoader__.load({
           { name: 'shell.overlay', id: 'dsh-files-workbench/support', order: 40, locale: NS },
           SupportOverlay,
         )), 'files-workbench: support overlay')
+
+        // The cross-session cleanup dialog lives beside the support dialog. Its
+        // own namespace keeps its copy isolated; the store keeps only one of
+        // the two dialogs open at a time.
+        ctx.effect(() => ctx.slots.inject('shell.overlay', () => ctx.slots.register(
+          { name: 'shell.overlay', id: 'dsh-files-workbench/close-all', order: 41, locale: CLOSE_ALL_NS },
+          CloseAllOverlay,
+        )), 'files-workbench: close-all overlay')
 
         // The segmented fallback for oversized single-line files. The type is
         // registered for file addresses but `canOpen` claims only an address

@@ -327,6 +327,66 @@
         padding: '6px 12px', borderTop: '1px solid ' + COLORS.border,
         color: COLORS.faint, fontSize: 11, lineHeight: '15px', flex: '0 0 auto',
       },
+      /* Cross-session cleanup dialog (DOC-14). It shares the support dialog's
+       * panel language and only adds the checkbox list, session rows and bar. */
+      closeAllDialog: {
+        display: 'flex', flexDirection: 'column', gap: 12,
+        width: 'min(600px, calc(100vw - 48px))', maxHeight: 'calc(100vh - 96px)',
+        overflow: 'auto', padding: '16px 20px 18px', borderRadius: 12,
+        background: COLORS.surface, border: '1px solid ' + COLORS.border,
+        boxShadow: '0 18px 50px rgba(0,0,0,0.28)', color: COLORS.text,
+        fontSize: 13, lineHeight: 1.5,
+      },
+      closeAllStats: { display: 'flex', flexDirection: 'column', gap: 2 },
+      closeAllSummary: { margin: 0, color: COLORS.text, fontSize: 13 },
+      closeAllSelected: { margin: 0, color: COLORS.muted, fontSize: 12 },
+      closeAllGroup: {
+        display: 'flex', flexDirection: 'column', gap: 4,
+        paddingTop: 8, borderTop: '1px solid ' + COLORS.border,
+      },
+      closeAllGroupHead: { display: 'flex', alignItems: 'center', gap: 8 },
+      closeAllGroupTitle: { flex: '1 1 auto', fontSize: 12, fontWeight: 600, color: COLORS.muted },
+      closeAllGroupAction: {
+        padding: 0, border: 'none', background: 'transparent', color: COLORS.accent,
+        font: 'inherit', fontSize: 11.5, cursor: 'pointer',
+      },
+      closeAllOption: {
+        display: 'flex', alignItems: 'center', gap: 8, minHeight: 24,
+        fontSize: 12.5, cursor: 'pointer',
+      },
+      closeAllOptions: { display: 'flex', flexDirection: 'column', gap: 6 },
+      closeAllCheckbox: { width: 14, height: 14, margin: 0, accentColor: COLORS.accent, flex: '0 0 auto' },
+      closeAllLabel: { flex: '1 1 auto', minWidth: 0 },
+      closeAllCount: { flex: '0 0 auto', color: COLORS.faint, fontSize: 11.5 },
+      closeAllHint: {
+        margin: '-2px 0 0 22px', color: COLORS.faint, fontSize: 11, lineHeight: '15px',
+        overflowWrap: 'anywhere',
+      },
+      closeAllWarn: { margin: 0, color: 'var(--dsw-alias-state-warn-label, #b45309)', fontSize: 11.5, lineHeight: '16px' },
+      closeAllList: {
+        display: 'flex', flexDirection: 'column', gap: 6,
+        maxHeight: 220, overflow: 'auto', padding: '2px 0',
+      },
+      closeAllRow: {
+        display: 'flex', alignItems: 'center', gap: 8, padding: '6px 8px',
+        border: '1px solid ' + COLORS.border, borderRadius: 8, fontSize: 12,
+      },
+      closeAllRowMain: { flex: '1 1 auto', minWidth: 0, display: 'flex', flexDirection: 'column', gap: 2 },
+      closeAllRowTitle: { overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' },
+      closeAllRowMeta: { display: 'flex', alignItems: 'center', gap: 6, color: COLORS.faint, fontSize: 11 },
+      closeAllBadge: {
+        padding: '0 6px', borderRadius: 999, border: '1px solid ' + COLORS.border,
+        color: COLORS.muted, fontSize: 10, lineHeight: '16px', whiteSpace: 'nowrap',
+      },
+      closeAllBadgeLive: { color: COLORS.accent, borderColor: COLORS.accent, background: COLORS.active },
+      closeAllRowCount: { flex: '0 0 auto', color: COLORS.muted, fontSize: 11.5 },
+      closeAllRowOpen: {
+        flex: '0 0 auto', padding: '2px 6px', border: '1px solid ' + COLORS.border, borderRadius: 6,
+        background: 'transparent', color: COLORS.accent, font: 'inherit', fontSize: 11.5, cursor: 'pointer',
+      },
+      closeAllProgress: { height: 4, borderRadius: 999, background: COLORS.border, overflow: 'hidden' },
+      closeAllProgressBar: { height: '100%', background: COLORS.accent, borderRadius: 999, transition: 'width 120ms linear' },
+      closeAllActions: { display: 'flex', justifyContent: 'flex-end', gap: 8, flexWrap: 'wrap' },
     }
 
     /* The host draws its own controls from module CSS we cannot import, so the
@@ -348,6 +408,9 @@
             '[data-files-workbench-segmented] input:focus-visible { outline: 2px solid var(--dsw-alias-state-business-primary, #4d6bfe); outline-offset: -2px; }',
             '[data-files-workbench-segmented-open]:hover { background: var(--dsw-alias-interactive-bg-hover, rgba(127,127,127,0.12)); }',
             '[data-files-workbench-segmented-open]:focus-visible { outline: 2px solid var(--dsw-alias-state-business-primary, #4d6bfe); outline-offset: -2px; }',
+            '[data-files-workbench-close-all-dialog] button:not(:disabled):hover { background: var(--dsw-alias-interactive-bg-hover, rgba(127,127,127,0.12)); }',
+            '[data-files-workbench-close-all-dialog] button:focus-visible { outline: 2px solid var(--dsw-alias-state-business-primary, #4d6bfe); outline-offset: -2px; }',
+            '[data-files-workbench-close-all-dialog] input:focus-visible { outline: 2px solid var(--dsw-alias-state-business-primary, #4d6bfe); outline-offset: 2px; }',
             /* The host's unpreviewable slot wrapper is inline `display: contents`,
              * so its contributions stack in the empty state's column. When our
              * entry is present, turn the wrapper into a centered action row so

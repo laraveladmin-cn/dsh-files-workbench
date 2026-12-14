@@ -108,6 +108,7 @@
           let attempt = 0
           const step = () => {
             previewRetries.delete(key)
+            if (closeAllActive) return
             if (getSnapshot().pins[key] !== true) return
             if (rememberedPreviewPane(key) !== undefined) return
             if (ensurePreviewPane(key) !== undefined) return
@@ -123,6 +124,12 @@
           if (timer === undefined) return
           clearTimeout(timer)
           previewRetries.delete(key)
+        }
+
+        /** Drop every pending split retry before a bulk close starts. */
+        function cancelAllPreviewPaneRetries() {
+          for (const timer of previewRetries.values()) clearTimeout(timer)
+          previewRetries.clear()
         }
 
         /**

@@ -33,6 +33,11 @@
           } catch (_error) {
             // A second plugin instance owns the search namespace.
           }
+          try {
+            disposers.push(ctx.locale.register(CLOSE_ALL_NS, mergeCloseAllStrings()))
+          } catch (_error) {
+            // A second plugin instance owns the close-all namespace.
+          }
           return () => {
             for (const dispose of disposers.reverse()) {
               try { dispose() } catch (_error) { /* already disposed */ }
@@ -59,6 +64,9 @@
         ctx.effect(() => {
           const sidebar = ctx.sidebarRight
           const seen = new Set()
+          /* Tab ids are only unique inside one Session; the inventory is
+           * host-wide, so every membership check uses the same composite key. */
+          const tabKey = tab => String(tab.sessionId) + '\u0000' + String(tab.tabId)
           let busy = false
           let dirty = false
 
@@ -70,15 +78,24 @@
             busy = true
             try {
               const tabs = sidebar.openTabs.getSnapshot()
-              const fresh = tabs.filter(tab => !seen.has(tab.tabId))
+              /* During the bulk close, mark everything seen without routing or
+               * closing: activating a saved session must not open duplicates. */
+              if (closeAllActive) {
+                for (const tab of tabs) seen.add(tabKey(tab))
+                return
+              }
+              const fresh = tabs.filter(tab => !seen.has(tabKey(tab)))
               for (const tab of fresh) {
                 if (tab.kind !== TREE_KIND && tab.kind !== LEGACY_PREVIEW_KIND) continue
-                seen.add(tab.tabId)
-                safeClose(sidebar, tab.tabId)
+                seen.add(tabKey(tab))
+                try {
+                  if (tab.sessionId === sidebar.mounted.getSnapshot()) safeClose(sidebar, tab.tabId)
+                  else if (typeof sidebar.closeIn === 'function') sidebar.closeIn(tab.sessionId, tab.tabId)
+                } catch (_error) { /* the host already removed it */ }
               }
               for (const tab of fresh) {
-                if (seen.has(tab.tabId)) continue
-                seen.add(tab.tabId)
+                if (seen.has(tabKey(tab))) continue
+                seen.add(tabKey(tab))
                 if (typeof tab.contentId !== 'string' || !tab.contentId.startsWith(FILE_PREFIX)) continue
                 const key = sessionKey(tab.sessionId)
                 if (getSnapshot().pins[key] !== true) continue
@@ -90,8 +107,8 @@
                   try { routePreview(key, tab) } catch (_error) { /* leave native placement */ }
                 }, 0)
               }
-              const alive = new Set(tabs.map(tab => tab.tabId))
-              for (const tabId of seen) if (!alive.has(tabId)) seen.delete(tabId)
+              const alive = new Set(tabs.map(tabKey))
+              for (const key of seen) if (!alive.has(key)) seen.delete(key)
             } finally {
               busy = false
               if (dirty) {
@@ -303,6 +320,11 @@
         // control aligned with the plugin's ninth switch.
         ctx.effect(() => installHotReloadFeature(), 'files-workbench: preview hot reload')
 
+        // Tab-menu "close all" (DOC-15): one right-click row closes every tab
+        // of the captured session. The tenth switch removes the contribution
+        // immediately without touching the host's own close rows.
+        ctx.effect(() => installCloseAllMenu(), 'files-workbench: close-all tab menu')
+
         ctx.effect(() => installActionStyles(), 'files-workbench: header action styles')
 
         // The plugin adds one entry to the official workspace-files page header;
@@ -355,6 +377,14 @@
           { name: 'shell.overlay', id: 'dsh-files-workbench/support', order: 40, locale: NS },
           SupportOverlay,
         )), 'files-workbench: support overlay')
+
+        // The cross-session cleanup dialog lives beside the support dialog. Its
+        // own namespace keeps its copy isolated; the store keeps only one of
+        // the two dialogs open at a time.
+        ctx.effect(() => ctx.slots.inject('shell.overlay', () => ctx.slots.register(
+          { name: 'shell.overlay', id: 'dsh-files-workbench/close-all', order: 41, locale: CLOSE_ALL_NS },
+          CloseAllOverlay,
+        )), 'files-workbench: close-all overlay')
 
         // The segmented fallback for oversized single-line files. The type is
         // registered for file addresses but `canOpen` claims only an address

@@ -84,6 +84,27 @@
           const buttonRef = React.useRef(null)
           const menuRef = React.useRef(null)
           const [menu, setMenu] = React.useState(null)
+          /* The cross-session cleanup row shows all open right-sidebar tabs;
+           * it is computed when the menu opens so the header does not subscribe
+           * to every tab change. */
+          const [closeAllStats, setCloseAllStats] = React.useState({ sessions: 0, tabs: 0 })
+          /* The command row's state text stays live while the menu is open:
+           * tabs can be closed in a split pane without reopening the menu. */
+          React.useEffect(() => {
+            if (menu === null) return undefined
+            const read = () => {
+              try {
+                const stats = closeAllInventoryStats(ctx.sidebarRight.openTabs.getSnapshot())
+                setCloseAllStats({ sessions: stats.sessions, tabs: stats.tabs })
+              } catch (_error) {
+                setCloseAllStats({ sessions: 0, tabs: 0 })
+              }
+            }
+            read()
+            let off
+            try { off = ctx.sidebarRight.openTabs.subscribe(read) } catch (_error) { off = undefined }
+            return () => { if (typeof off === 'function') off() }
+          }, [menu])
           /* Whether the host tree currently draws hidden entries; only read
            * while the menu is open, and always from the host's own switch. */
           const [showHidden, setShowHidden] = React.useState(false)
@@ -93,6 +114,7 @@
            * session reopened later gets its preview pane back. A manual unpin
            * survives until the page is opened in a fresh session. */
           React.useEffect(() => {
+            if (closeAllActive) return
             if (autoPinned.has(key)) return
             autoPinned.add(key)
             if (getSnapshot().pins[key] !== true) setPinned(key, true)
@@ -208,7 +230,7 @@
             }
           }, [menu])
 
-          const MENU_WIDTH = 224
+          const MENU_WIDTH = 280
           const toggleMenu = () => {
             if (menu !== null) {
               setMenu(null)
@@ -217,10 +239,10 @@
             const rect = buttonRef.current?.getBoundingClientRect?.()
             if (rect === undefined || rect === null) return
             /* One row per entry, a hairline per divider, and the panel padding:
-             * pinned 12 rows (pin, two modes, hidden entries, seven switches,
-             * support) or unpinned 10 (no mode rows). The estimate only shifts
-             * the menu up when it would otherwise leave the window. */
-            const estimated = pinned ? 12 * 30 + 2 * 9 + 12 : 10 * 30 + 2 * 9 + 12
+             * pinned 16 rows (pin, two modes, hidden entries, ten switches, the
+             * cleanup command, support) or unpinned 14 (no mode rows). The
+             * estimate only shifts the menu up when it would leave the window. */
+            const estimated = pinned ? 16 * 30 + 2 * 9 + 12 : 14 * 30 + 2 * 9 + 12
             const left = Math.max(8, Math.min(rect.right - MENU_WIDTH, window.innerWidth - MENU_WIDTH - 8))
             const below = rect.bottom + 6
             const top = below + estimated > window.innerHeight - 8
@@ -232,6 +254,12 @@
             const page = hostFilesPageOf(pageRef.current)
             const live = hostShowHidden(page)
             setShowHidden(live === undefined ? storedShowHidden(absolutePath) : live)
+            try {
+              const stats = closeAllInventoryStats(ctx.sidebarRight.openTabs.getSnapshot())
+              setCloseAllStats({ sessions: stats.sessions, tabs: stats.tabs })
+            } catch (_error) {
+              setCloseAllStats({ sessions: 0, tabs: 0 })
+            }
             setMenu({ left, top })
           }
 
@@ -412,7 +440,34 @@
               probe: 'data-files-workbench-toggle-hot-reload',
               onClick: () => choose(() => setFeature('hotReload', state.features.hotReload === false)),
             }),
+            h(MenuItem, {
+              label: navMenuText('closeAllTabsSwitch'),
+              icon: h(IconCloseAll),
+              checked: state.features.closeAllMenu !== false,
+              probe: 'data-files-workbench-toggle-close-all-menu',
+              onClick: () => choose(() => setFeature('closeAllMenu', state.features.closeAllMenu === false)),
+            }),
             h('div', { style: style.menuDivider, role: 'separator' }),
+            h(MenuItem, {
+              command: true,
+              label: closeAllText('menu'),
+              title: closeAllText('menuHint'),
+              icon: h(IconCloseAll),
+              state: closeAllStats.tabs === 0
+                ? closeAllText('none')
+                : h('span', {
+                  style: { display: 'inline-flex', alignItems: 'center', gap: 4 },
+                  role: 'img',
+                  'aria-label': closeAllText('count', { sessions: closeAllStats.sessions, tabs: closeAllStats.tabs }),
+                  title: closeAllText('count', { sessions: closeAllStats.sessions, tabs: closeAllStats.tabs }),
+                },
+                h(IconTabs, { size: 12 }),
+                h('span', null, String(closeAllStats.tabs))),
+              disabled: closeAllStats.tabs === 0,
+              probe: 'data-files-workbench-close-all',
+              stateProbe: 'data-files-workbench-close-all-count',
+              onClick: () => { setMenu(null); openCloseAll(sessionId) },
+            }),
             h(MenuItem, {
               label: translate('support.open'),
               icon: h(IconHeart),

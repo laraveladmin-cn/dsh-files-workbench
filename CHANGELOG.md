@@ -1,5 +1,44 @@
 # 变更记录 · Changelog
 
+## 0.19.1 — 2026-12-14
+
+### 修复
+
+- 「关闭所有标签」会话列表每行新增「查看」按钮，点击切换到该会话并关闭对话框。
+- 「改动审查」加入默认勾选分类。
+- 唯一引导页在默认模式下先标记为宿主保护，不再出现“预计关闭 N、实际 0 关闭”的误导计数。
+- 新增「强制关闭唯一引导页」勾选：执行时先临时打开工作区文件标签，再关闭 guide 与临时标签；关闭后按实际标签列表统计，清理异常不再一律算失败。
+- 调整对话框选项间距，「保留当前工作区树」紧邻“默认清理”分组，移除空选项容器。
+
+## 0.19.0 — 2026-12-14
+
+### 新增：跨会话关闭右侧栏标签（DOC-14）
+
+- **入口**：「工作区树」标题图标菜单新增「关闭所有标签」，右侧实时显示 `N 个会话 · M 个标签`；无标签时置灰。
+- **范围**：所有右侧栏标签分类可选；默认勾选文件预览、网页预览、工作区树、引导页、改动审查；终端、计划、定时任务、子代理对话、压缩摘要、其它默认不勾选。
+- **默认保留当前会话的工作区树**（可在对话框取消），只关其它会话的树；取消保留并关闭后，完成页提供「重新打开工作区树」。
+- **含终端的已保存会话**默认「全部关闭（含终端）」；只对已有非 guide 已选标签的休眠会话生效，避免为了一个引导页去激活并重连终端。取消该选项则整会话跳过。
+- **关闭顺序**：引导页最先（避免宿主唯一停靠保护）、非终端其次、终端最后；活会话后台直接关闭、不切换界面；休眠会话逐个短暂激活清理后恢复原会话。
+- **安全守卫**：执行期间跳过插件自动固定/分栏/预览路由、取消待执行重试；不读写宿主 `dsh.sidebar-right.v1.*`，不新增 Host 路由，只关闭开始快照内仍存在的标签。
+- **反馈**：对话框显示统计、分类、逐会话列表、警告、进度、取消和完成结果（关闭/失败/宿主保留/跳过/恢复失败）；19 语言、RTL、键盘与 `aria-live`。
+- **未做**：不撤销、不跨另一个 DSH 客户端窗口、不追关快照后新开的标签；终端/全关路径的进程结束只做静态/模型验证，列入 V-66。
+
+### 新增：右键关闭当前会话所有标签（DOC-15）
+
+- 右侧栏 tab 右键菜单在宿主「关闭」「关闭其它标签页」之后新增「**关闭所有**」：只关闭**右键所在分栏**的全部标签（含锚点），不关闭另一分栏、浮窗或其它会话；唯一停靠引导页受宿主保护。
+- 关闭顺序同样是引导页先、终端最后；唯一停靠 guide 受宿主保护；关闭工作区树后插件入口消失，可从右侧栏 `+`/引导页重开。
+- 「工作区树」菜单新增第十个功能开关「**关闭所有（右键菜单）**」，默认开；关闭后右键项立即移除，刷新后保持；只控制右键项，不影响 DOC-14 的跨会话命令。
+- 通过宿主 context menu 的 `tab` target provider（order 110）贡献，不修改宿主菜单/DOM；失败通过宿主菜单的本地化 failureLabel 提示。
+
+### 实现与验证
+
+- 新增 `src/client/15-close-all-strings.js`、`16-close-all-result-strings.js`、`77-close-all-model.js`、`78-close-all.js`、`79-close-all-run.js`、`80-close-session-menu.js`；`client.js` 由 46 个分节组装；为守住 800 行预算，`73-selection-actions.js` 拆为预览选区/表头（625）与 composer/会话/工作区/文件目录菜单（181）。
+- 对照 DOC-14 FR/AC 补齐：菜单打开期间实时统计、`data-files-workbench-close-all-count` 与 `title` 提示、每组覆盖整组的「全选/清空」、顶部「已选/共」、其它类型原文 kind 摘要、仅保留当前树的零目标提示、休眠切换/全关/跳过/终端说明、未知会话短 id、完成页「当前会话的工作区树已保留」、重开失败置灰；这些文案放在紧凑 hint 表，`15-close-all-strings.js` 保持 719 ≤800。
+- 新增 `test/close-all-model.test.mjs`、`test/close-all-strings.test.mjs`；`test/nav-strings.test.mjs` 补 3 个菜单键；`test/client.test.mjs` 补右键项/开关/对话框契约。
+- `npm test` **204/204**、`npm run check` 全绿。
+- 隔离宿主 DSH 0.3.0-rc.1 + headless Chrome CDP 实测：DOC-15 右键「关闭所有」关闭右键所在 pane 的多个标签；开关关闭后右键项消失、刷新后保持、再开恢复；DOC-14 菜单统计、分类默认值、保留当前树、活会话后台关闭、休眠会话激活后恢复原会话、唯一 guide 保护与结果计数均通过；含终端全关选项逻辑由模型测试覆盖，终端进程结束未在 CDP 覆盖（V-66）。
+- 文档：DOC-14 v1.0、DOC-15 v1.0 已确认；主需求 v0.33、实现记录 §51/§52、M35/M36。
+
 ## 0.18.4 — 2026-12-14
 
 ### 修复：跨 Session 的同名 tab 串台，导致恢复预览无下划线/误读 .png
@@ -203,7 +242,6 @@
 - **验证**：`npm test` **74/74**（新增复制路径契约）；`npm run check` 全链通过。隔离宿主（`DSH_HOME=/tmp/dsh-home-test`，profile `testfw`，端口 63888）+ headless Chrome CDP：动作区顺序为「复制路径 → 用 Xcode 打开 → 更多打开方式 → 后退 → 前进 → 在文件树中定位」；点击后剪贴板探针收到 `/Users/zhangshiping/code/test/clean_system_logs.sh`，按钮显示「已复制路径」+ 对勾，1.8 秒后恢复；无插件相关 console error / exception。
 - **文档**：新增 [docs/需求-02-预览路径复制.md](docs/需求-02-预览路径复制.md)（DOC-05）、`docs/实现记录.md` §26 / M25，`docs/README.md`、`AGENTS.md` 同步。
 
-
 ### 新增：菜单里的功能开关（避免与宿主或其它插件冲突）
 
 - **入口**：「工作区树」图标菜单在「显示隐藏文件/目录」与「关于与支持」之间新增一组开关，默认全部开启，勾选即启用：
@@ -215,7 +253,6 @@
 - **实现**：`25-store.js` 增加 `FEATURE_NAMES`/默认值/读取/`featureOf`/`setFeature`；`70-files-actions.js` 菜单新增三行 `menuitemcheckbox`（`data-files-workbench-toggle-*`）并更新菜单高度估算；`72-preview-actions.js` 两个头部动作按开关隐藏；`69-nav-io.js` 新增 `installNavigationFeature()` 订阅开关，关闭时移除监听、下划线、选择器与常驻提示，重新打开时重新探测/挂载；`12-nav-strings.js` 附 19 语言菜单文案（放在通用词典外币，避免 `10-i18n.js` 超出 800 行预算）。
 - **验证**：`npm test` **76/76**、`npm run check` 全链通过；新增开关契约测试（三行探针、默认值、导航开关订阅、两个头部动作的隐藏判断）与 19 语言菜单文案契约。
 
-
 ### 新增：软链接文件跟随目标预览
 
 - **问题**：DSH 原生文件预览的 `file` 资源会拒绝"最终路径是符号链接"的文件，所以工作区里的软链接（例如 `hyperf-admin/docker-compose.yml -> .docker/docker-compose-local.yml`、`server/.env -> ../.env`）点开无法预览。
@@ -225,13 +262,11 @@
 - **取舍**：预览标签标题与「复制路径」会显示/复制解析后的目标路径（真实文件），而不是软链接路径。
 - **验证**：`npm test` **82/82**（新增 `test/paths.test.mjs`：普通文件、有效软链接、悬空链接、非法/不存在路径、路由方法）；`npm run check` 全链通过；对 `hyperf-admin/docker-compose.yml` 实测解析到 `.../.docker/docker-compose-local.yml`。
 
-
 ### 优化：定义跳转遵循预览模式（新标签 / 原位替换）
 
 - **变化**：之前 ⌘/Ctrl+点击跳转**总是原位让位**（跨文件替换当前标签）。现在按菜单里的预览方式决定：**新标签预览**模式下跨文件跳转在预览栏新开一个标签；**原位预览**模式下替换当前标签；`⇧`+点击始终强制新标签；同文件跳转只滚动定位、不换标签。
 - **实现**：`src/client/69-nav-io.js` 的 `navCommit()` 读取 `previewModeOf(sessionKey(...))` 决定 `openResource` 方式（`paneId` 新标签 vs `replaceTab`），开新标签前仍写 `routedAt` 防原生预览路由重复搬运；历史回退/前进维持"替换当前标签"不变。
 - **验证**：`npm test` 增加"跳转遵循预览模式"的契约断言；`npm run check` 全链通过（客户端改动，刷新页面即可生效）。
-
 
 ### 体验：查询等待可取消 + 明确 Vue 限制
 
@@ -269,7 +304,6 @@
 - **实现**：`69-nav-io.js` 增加 `navActiveQuery`/`navCancelQuery`、等待计时器、超时/Vue 分支；`navRequestQuery` 支持外部 `AbortSignal` 与超时；`71-nav-ui.js` 的 Toast 增加取消按钮；`12-nav-strings.js` 增补 `waiting/cancel/cancelled/timeout/vueUnsupported` 19 语言文案；`65-nav-model.js` 新增 `NAV_VUE_TIMEOUT`。
 - **验证**：`npm test` **82/82**、`npm run check` 全链通过；Volar 实测记录见 `docs/实现记录.md` §30（initialize 200–300ms，definition 240s+ 无响应）。
 
-
 ### 验证与修复：主流语言定义跳转实测
 
 - **实测**（真实语言服务器 + 真实 Host 路由，`npm run verify:languages`）：PHP ✅、TypeScript ✅、JavaScript ✅、Python ✅（各自跨文件定义定位正确，冷启动 0.3–0.6s）；Java / Go / Rust / C# / Ruby 本机**缺服务器或工具链**，点击会弹安装引导（后续条目的「一键工具链自动引导」把 Go/Rust/C# 的这步也变成点按钮自动完成，Ruby 仍回退复制命令）；Vue 为协议限制（见上）。
@@ -291,7 +325,6 @@
 - **降级与提示**：没有 Host 路由（旧版本）、没有 `ctx.lsp`、扩展名没有 provider、超时或没有定义，都只是静默或一条提示，不改变页面状态；宿主预览 DOM 契约探测失败时整功能不安装监听。**提示按原因区分**：语言服务未挂载、该文件类型没有配置服务器（提示里带扩展名，如「该文件类型（.vue）没有配置语言服务」）、会话无工作区、服务器启动/查询失败，四种情况文案不同；失败同时向浏览器 Console 打一条 `files-workbench: navigation failed`（含 code 与 filePath）便于排查。各语言 `lsp-stdio` 配置模板与错误码对照见新增的 `docs/语言服务.md`。
 - **验证**：`npm test` **73/73**（`nav-model` 11 项纯规则、`host-route` 11 项契约、`server-catalog` 8 项探测/启动、`auto-setup` 10 项自动配置流程、`nav-strings` 2 项 19 语言文案契约、客户端契约）；`npm run check` 全链通过（构建新鲜度、19 语言键集、语言切换、市场索引）。隔离宿主验证：`POST /files-workbench/lsp/setup {"extension":".py"}` 返回 `ready` 且把配置写入副本 profile（command 为 DSH 自带 node），二次调用幂等返回 `already-served`，`.md` 返回 `unsupported`；插件自带 provider 直接对接 pyright 的 definition 查询返回正确位置。真实宿主冒烟通过：隔离 profile 下 `/files-workbench/lsp/status` 返回 200、错误分支 405/400/200 符合预期；headless Chrome 加载页面无 console 错误且页面内 fetch 可达（Web 形态）。完整 UI 实测（含 PHP / TypeScript / Vue、macOS 与 Windows 修饰键、Desktop 形态）待真机验收。
 - **文档**：新增 `docs/需求-01-预览代码点击跳转.md`（DOC-01），`docs/README.md`、`README.md`、`docs/DETAIL.zh.md` / `DETAIL.en.md`、`AGENTS.md` 同步；`docs/需求文档.md` 不动（增量需求独立成文）。
-
 
 ## 0.9.0 — 2026-12-09
 
@@ -409,7 +442,6 @@
 - **验证**：隔离宿主 + CDP 打开插件管理 → 本插件详情页，切换行 18 个链接全部渲染为 `<a>` 且 `href` 指向 GitHub；点击其中一个能交给宿主的 `openExternalLink`（不改变当前会话）。19 份详情页重新生成，`npm run check` 全绿。
 - 无功能代码变更（`client.js` 仅版本号），无新增文案键。
 
-
 ## 0.6.1 — 2026-12-08
 
 ### 修掉点击文件时文件树闪一下
@@ -442,7 +474,6 @@
 - 无新增文案键（19 语言 × 21 键不变）；README/详情页仅同步版本号；`npm run check` 17 项全绿。
 - 文档：新增「打开流程」两张红框截图 —— `docs/images/open.*`（右侧边栏收起时容器右上角的「打开右侧边栏」图标）与 `guide.*`（侧边栏「开始」页的「工作区文件」卡片），19 语言 README 同步插入「打开流程 / How to open it」表格。
 
-
 ## 0.5.0 — 2026-12-08
 
 ### 原生「工作区文件」页增强：固定图钉 + 关于与支持
@@ -454,7 +485,6 @@
 - **关于与支持**：对话框保留 QQ 群 391528810、支付宝 / 微信收款码与「在应用内放大二维码」（Esc 先关放大层再关对话框），新增插件版本号 `v0.5.0` 与 GitHub / Gitee 仓库链接。
 - **截图与文档**：README（含 19 语言译文）、插件详情页与插件市场描述按 0.5.0 行为重写；主截图改为带红框标注（① 原生页新增图标、② 原生文件页、③ 原生预览），新增 `zoom.*`（应用内放大）截图，移除 `guide.*` / `split.*`。
 - **测试**：`test/client.test.mjs` 改为断言「只注入 actions slot、不注册页面类型与 viewer、`openResource` 走 `replaceTab` + `revealIfOpened:false`、自动固定、版本号、仓库链接与应用内放大」；`test/i18n.test.mjs`（19 语言 × 21 键）与 `test/docs.test.mjs` 同步更新；`npm run check` 16 项全绿。
-
 
 ## 0.4.0 — 2026-12-08
 
@@ -468,7 +498,6 @@
 - 19 种语言文案更新（`i18n/*.json` 共 21 键）：引导卡片改为单张「固定文件树」，新增 `support.project` / `support.version` / `support.openOriginal` 等键。
 - 19 种语言 README 与插件详情页同步重写（原生预览、打开即固定、关于与支持、升级说明）；截图更新为 `window.*` / `guide.*` / `support.*` / `zoom.*`（`split.*` 移除）。
 - 测试更新：`test/client.test.mjs` 断言不再存在自绘预览类型、`openResource(...replaceTab)` 路由、`autoPinned`/`pinSession` 自动固定、版本号与 `package.json` 同步、仓库链接与应用内放大；`test/i18n.test.mjs` 21 键校验；`npm run check` 16 项全绿。
-
 
 ## 0.3.1 — 2026-12-08
 

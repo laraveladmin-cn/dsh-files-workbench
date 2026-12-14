@@ -39,20 +39,29 @@
          * One row of the workbench menu: a choice rather than a command, so it
          * is a menuitemcheckbox and the active one carries the check.
          */
-        function MenuItem({ label, icon, checked, state, onClick, probe }) {
+        function MenuItem({ label, icon, checked, state, onClick, probe, command, disabled, title, stateProbe }) {
+          const inactive = disabled === true
           return h('button', {
             type: 'button',
-            role: 'menuitemcheckbox',
-            'aria-checked': checked === true,
-            title: label,
-            style: style.menuItem,
+            role: command === true ? 'menuitem' : 'menuitemcheckbox',
+            'aria-checked': command === true ? undefined : checked === true,
+            'aria-disabled': inactive ? 'true' : undefined,
+            disabled: inactive,
+            title: title === undefined ? label : title,
+            style: inactive
+              ? { ...style.menuItem, opacity: 0.45, cursor: 'default' }
+              : style.menuItem,
             onPointerDown: event => { event.stopPropagation() },
-            onClick: event => { event.stopPropagation(); event.preventDefault(); onClick() },
+            onClick: event => {
+              event.stopPropagation()
+              event.preventDefault()
+              if (!inactive) onClick()
+            },
             ...probeAttrs(probe),
           },
           h('span', { style: style.menuIcon }, icon),
           h('span', { style: style.menuLabel }, label),
           state === undefined
             ? (checked === true ? h('span', { style: style.menuCheck }, h(IconCheck, {})) : null)
-            : h('span', { style: style.menuState, 'data-files-workbench-menu-state': state }, state))
+            : h('span', { style: style.menuState, 'data-files-workbench-menu-state': state, ...probeAttrs(stateProbe) }, state))
         }

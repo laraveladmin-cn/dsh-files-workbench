@@ -1,0 +1,181 @@
+        /* ------------------------------------------- conversation insertion */
+
+        /* Composer / conversation / workspace lookup and the workspace-files
+         * file/directory menu rows, shared with the preview menus. These helpers
+         * only use public host services (`ctx.sessions`, `ctx.workspaces`,
+         * `ctx.uiWorkspace`, `ctx.contextMenus`); the preview selection quotes
+         * stay in `73-selection-actions.js` next to the DOM readers. */
+
+        /** How long "add to conversation" waits for a composer to mount. */
+        const NAV_CHAT_WAIT_MS = 4000
+
+        /** The composer facade of one session, once the host materialized it. */
+        function navComposerFor(sessionId) {
+          const scope = ctx.sessions.scope(sessionId)
+          if (scope === undefined || scope === null) return undefined
+          try {
+            const conversation = scope.get('conversation')
+            if (conversation === undefined || conversation === null) return undefined
+            if (conversation.input === undefined || typeof conversation.input.for !== 'function') return undefined
+            return conversation.input.for(scope)
+          } catch (_error) {
+            return undefined
+          }
+        }
+
+        /** Switch the UI to one session and append a quote to its composer. */
+        async function navAddQuoteToSession(sessionId, quote) {
+          try {
+            ctx.uiWorkspace.openSession(sessionId)
+          } catch (_error) {
+            /* Navigation is best effort; the composer wait decides the outcome. */
+          }
+          const started = Date.now()
+          for (;;) {
+            const input = navComposerFor(sessionId)
+            if (input !== undefined) {
+              try {
+                if (input.insertQuote(quote.text, quote.summary) === true) {
+                  try { input.focus() } catch (_focusError) { /* focus is optional */ }
+                  return true
+                }
+              } catch (_error) {
+                /* A disposing composer is retried until the bound expires. */
+              }
+            }
+            if (Date.now() - started > NAV_CHAT_WAIT_MS) return false
+            await new Promise(resolve => setTimeout(resolve, 50))
+          }
+        }
+
+        /** The most recent conversation of the same project as one session. */
+        function navRecentSessionOf(sessionId) {
+          let list
+          try {
+            list = ctx.sessions.list.getSnapshot()
+          } catch (_error) {
+            return undefined
+          }
+          if (list === null || list === undefined || !Array.isArray(list.ids)) return undefined
+          const current = list.byId[sessionId]
+          const cwd = current !== null && current !== undefined ? current.cwd : undefined
+          for (const id of list.ids) {
+            const row = list.byId[id]
+            if (row === null || row === undefined) continue
+            if (row.origin === 'subagent' || row.parentId !== undefined) continue
+            if (cwd !== undefined && row.cwd !== undefined && row.cwd !== cwd) continue
+            /* A blank session is an unsent draft (the host creates one while
+             * the reader sits on the new-session page); quoting into it would
+             * hijack the draft instead of the last real conversation. */
+            if (row.blank === true) continue
+            return { id, title: row.displayTitle }
+          }
+          if (current !== undefined) return { id: sessionId, title: current.displayTitle }
+          return undefined
+        }
+
+        /** The Workspace that owns one project directory, if it is listed. */
+        function navWorkspaceOf(cwd, filePath) {
+          try {
+            const items = ctx.workspaces.list.getSnapshot().items
+            if (!Array.isArray(items)) return undefined
+            for (const item of items) {
+              if (item.path === cwd) return item
+            }
+            const inside = items
+              .filter(item => typeof item.path === 'string' && typeof filePath === 'string'
+                && (filePath === item.path || filePath.startsWith(item.path + '/')))
+              .sort((left, right) => right.path.length - left.path.length)
+            return inside[0]
+          } catch (_error) {
+            return undefined
+          }
+        }
+
+        /** Create or reuse a blank conversation in the project and fill it. */
+        async function navAddToNewChat(value, quote) {
+          let sessionId
+          try {
+            let current
+            try {
+              current = ctx.sessions.list.getSnapshot().byId[value.sessionId]
+            } catch (_error) {
+              current = undefined
+            }
+            const cwd = current !== null && current !== undefined ? current.cwd : undefined
+            const workspace = navWorkspaceOf(cwd, value.path)
+            if (workspace !== undefined) sessionId = await ctx.uiWorkspace.connectWorkspace(workspace.workspaceId)
+            else sessionId = await ctx.sessions.create(cwd === undefined ? {} : { cwd })
+          } catch (_error) {
+            navChatFailure()
+            return
+          }
+          if (await navAddQuoteToSession(sessionId, quote) !== true) navChatFailure()
+        }
+
+        /** Append the quote to the project's most recent conversation. */
+        async function navAddToRecentChat(value, quote) {
+          const recent = navRecentSessionOf(value.sessionId)
+          const sessionId = recent === undefined ? value.sessionId : recent.id
+          if (await navAddQuoteToSession(sessionId, quote) !== true) navChatFailure()
+        }
+
+        /* The two conversation entries are FLAT menu rows shared by both
+         * menus: a submenu would make the reader go two levels deep for a
+         * three-item list (copy / new conversation / recent conversation). */
+        function navChatActions(value, quote) {
+          /* A lazy quote lets a spreadsheet action read the captured range at
+           * click time, before anything awaits or switches the session. */
+          const quoteOf = typeof quote === 'function' ? quote : () => quote
+          return [
+            {
+              id: 'new-chat',
+              label: navMenuText('newChat'),
+              icon: { key: NAV_ICON_CHAT },
+              run: () => { void navAddToNewChat(value, quoteOf()) },
+            },
+            {
+              id: 'recent-chat',
+              label: navMenuText('recentChat'),
+              icon: { key: NAV_ICON_CHAT },
+              run: () => { void navAddToRecentChat(value, quoteOf()) },
+            },
+          ]
+        }
+
+        /** An absolute target path; a workspace-relative one joins the session cwd. */
+        function navMenuPath(session, path) {
+          const value = typeof path === 'string' ? path : ''
+          if (value === '' || value.startsWith('/') || /^[A-Za-z]:[/\\]/.test(value) || value.startsWith('\\\\')) return value
+          const cwd = session.cwd
+          if (typeof cwd !== 'string' || cwd === '') return value
+          const separator = /^[A-Za-z]:[/\\]/.test(cwd) && cwd.includes('\\') ? '\\' : '/'
+          return cwd.replace(/[/\\]+$/, '') + separator + value.replace(/^(?:\.?[/\\])+/, '')
+        }
+
+        /** A file or directory quote for the workspace-files menu rows. */
+        function navEntryQuote(path, directory) {
+          const name = path.slice(Math.max(path.lastIndexOf('/'), path.lastIndexOf('\\')) + 1) || path
+          return {
+            text: (directory ? 'Directory: ' : 'File: ') + path,
+            summary: { label: directory ? name + '/' : name, title: path, body: '' },
+          }
+        }
+
+        /** The conversation rows for one workspace file or directory menu. */
+        function navEntryChatActions(value, directory) {
+          if (getSnapshot().features?.addToChat === false) return []
+          const session = ctx.sessions.list.getSnapshot().byId[value.sessionId]
+          if (session === undefined || session === null) return []
+          const path = navMenuPath(session, value.path)
+          if (path === '') return []
+          return navChatActions({ sessionId: value.sessionId, path }, navEntryQuote(path, directory))
+        }
+
+        /** Register the two conversation rows on the host's file and directory menus. */
+        function navRegisterEntryMenus() {
+          return [['file', false], ['directory', true]].map(([kind, directory]) => ctx.contextMenus.register({
+            id: 'dsh-files-workbench/' + kind + '-conversation', target: kind, order: 300,
+            resolve: value => navEntryChatActions(value, directory),
+          }))
+        }

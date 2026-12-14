@@ -35,7 +35,7 @@ test('the plugin decorates the official files page and adds one narrow fallback 
   assert.match(client, /data-files-workbench-entry/)
   assert.match(client, /'aria-haspopup': 'menu'/)
   assert.match(client, /role: 'menu'/)
-  assert.match(client, /'aria-checked': checked === true/)
+  assert.match(client, /'aria-checked': command === true \? undefined : checked === true/)
   assert.match(client, /dsw-icon-workspace-tree-outline-regular/)
   assert.match(client, /function IconCheck/)
   // The menu closes when the page around it is used.
@@ -151,7 +151,7 @@ test('preview mode defaults to tabs, remembers replace per session, and a modifi
   // The menu keeps a single slot in the native header: the pin first, then the
   // two preview-mode rows, a separator, and about & support last. The mode rows
   // only appear while pinned — without a fixed tree they change nothing.
-  assert.match(client, /function MenuItem\(\{ label, icon, checked, state, onClick, probe \}\)/)
+  assert.match(client, /function MenuItem\(\{ label, icon, checked, state, onClick, probe, command, disabled, title, stateProbe \}\)/)
   assert.match(client, /data-files-workbench-mode-tabs/)
   assert.match(client, /data-files-workbench-mode-replace/)
   assert.match(client, /function IconTabs\(/)
@@ -330,8 +330,8 @@ test('code navigation uses the Host bridge and never takes over the preview', ()
   assert.ok(client.includes('data-files-workbench-toggle-copy-path'))
   assert.ok(client.includes('data-files-workbench-toggle-locate'))
   assert.ok(client.includes('data-files-workbench-toggle-navigation'))
-  assert.ok(client.includes("const FEATURE_NAMES = ['copyPath', 'locate', 'navigation', 'selectionMenu', 'addToChat', 'symlinks', 'segmentedPreview', 'previewSearch', 'hotReload']"))
-  assert.match(client, /DEFAULT_FEATURES = \{ copyPath: true, locate: true, navigation: true, selectionMenu: true, addToChat: true, symlinks: true, segmentedPreview: true, previewSearch: true, hotReload: true \}/)
+  assert.ok(client.includes("const FEATURE_NAMES = ['copyPath', 'locate', 'navigation', 'selectionMenu', 'addToChat', 'symlinks', 'segmentedPreview', 'previewSearch', 'hotReload', 'closeAllMenu']"))
+  assert.match(client, /DEFAULT_FEATURES = \{ copyPath: true, locate: true, navigation: true, selectionMenu: true, addToChat: true, symlinks: true, segmentedPreview: true, previewSearch: true, hotReload: true, closeAllMenu: true \}/)
   assert.ok(client.includes('data-files-workbench-toggle-segmented'), 'segmented-preview toggle is missing')
   assert.ok(client.includes('function installNavigationFeature()'))
   assert.match(client, /state\.features\.copyPath === false/)
@@ -627,4 +627,48 @@ test('the search bar is bound to its preview tab lifecycle', () => {
   assert.match(client, /activeId !== undefined && activeId !== context\.tabId/)
   // Query memory no longer stores a bogus empty contentId.
   assert.ok(!client.includes("contentId: searchQueries.get(context.tabId)?.contentId ?? ''"))
+})
+
+
+test('the tab menu and the cross-session cleanup are wired through public faces', () => {
+  // DOC-15: one extra tab-target provider, ordered after the host's close rows.
+  assert.ok(client.includes("id: 'dsh-files-workbench/close-all-tabs'"))
+  assert.ok(client.includes("target: 'tab',"))
+  assert.ok(client.includes('order: 110,'))
+  assert.ok(client.includes("label: navMenuText('closeAllTabs')"))
+  assert.ok(!client.includes("icon: { key: 'sidebar.close' }"))
+  assert.ok(client.includes('function closeAllTabsInPane('))
+  assert.ok(client.includes('menuTabs(target.sessionId, target.paneId, target.tab.id)'))
+  assert.ok(!client.includes('closeAllTabsInSession('))
+  assert.ok(client.includes('function closeAllCloseOrder('))
+  // The feature switch is the tenth switch and gates the provider.
+  assert.ok(client.includes('data-files-workbench-toggle-close-all-menu'))
+  assert.ok(client.includes("setFeature('closeAllMenu'"))
+  assert.ok(client.includes('function installCloseAllMenu()'))
+  // DOC-14: the menu command opens a shell-overlay dialog; both features share
+  // the dialog copy namespace and never touch the host's sidebar storage.
+  assert.ok(client.includes('data-files-workbench-close-all'))
+  assert.ok(client.includes('data-files-workbench-close-all-dialog'))
+  assert.ok(client.includes('data-files-workbench-close-all-select'))
+  assert.ok(client.includes('data-files-workbench-close-all-other-kinds'))
+  assert.ok(client.includes('data-files-workbench-close-all-force-guides'))
+  assert.ok(client.includes('data-files-workbench-close-all-open-session'))
+  assert.ok(client.includes("t('viewSession')"))
+  assert.ok(client.includes("t('forceGuides')"))
+  assert.ok(client.includes('forceGuidesHint'))
+  assert.ok(client.includes('data-files-workbench-close-all-count'))
+  assert.ok(client.includes('h(IconTabs, { size: 12 })'))
+  assert.ok(!client.includes('h(IconChat, { size: 12 })'))
+  assert.ok(client.includes('data-files-workbench-close-all-clear'))
+  assert.ok(client.includes('const selectGroup = (groupKey, checked) =>'))
+  assert.ok(client.includes("title: closeAllText('menuHint')"))
+  assert.ok(client.includes('ctx.sidebarRight.openTabs.subscribe(read)'))
+  assert.ok(client.includes('const CLOSE_ALL_HINTS = {'))
+  assert.ok(client.includes('t(\'onlyKeptTree\')'))
+  assert.ok(client.includes("const CLOSE_ALL_NS = 'filesWorkBenchCloseAll'"))
+  assert.ok(client.includes('function closeAllPlan('))
+  assert.ok(client.includes('function closeAllRun('))
+  assert.ok(client.includes("id: 'dsh-files-workbench/close-all', order: 41"))
+  assert.ok(!client.includes("localStorage.setItem('dsh.sidebar-right.v1"))
+  assert.ok(!client.includes("localStorage.getItem('dsh.sidebar-right.v1"))
 })

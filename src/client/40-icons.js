@@ -55,6 +55,18 @@
       h('rect', { x: 6.2, y: 6.2, width: 7.6, height: 7.6, rx: 1.5, fill: 'var(--dsw-alias-bg-layer-1, #fff)' }))
     }
 
+    /* Two stacked tabs with a small cross: the tab-menu "close all" action and
+     * its feature switch. Drawn in the same 16px currentColor stroke box. */
+    function IconCloseAll({ size = 16 }) {
+      return h('svg', {
+        width: size, height: size, viewBox: '0 0 16 16', fill: 'none', stroke: 'currentColor',
+        strokeWidth: 1.4, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': 'true',
+      },
+      h('rect', { x: 2, y: 2, width: 8, height: 8, rx: 1.4 }),
+      h('path', { d: 'M6 6h6.2a1.4 1.4 0 0 1 1.4 1.4v4.2a1.4 1.4 0 0 1-1.4 1.4H8a1.4 1.4 0 0 1-1.4-1.4' }),
+      h('path', { d: 'm9.3 8.7 2.4 2.4m0-2.4-2.4 2.4' }))
+    }
+
     function IconInPlace({ size = 16 }) {
       return h('svg', {
         width: size, height: size, viewBox: '0 0 16 16', fill: 'none', stroke: 'currentColor',
