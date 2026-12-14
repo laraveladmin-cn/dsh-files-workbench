@@ -64,6 +64,42 @@ function fenced(scoped, handler) {
 }
 
 /**
+ * DSH 0.3.0-rc.1 removed `connection.requestRejection`; WebServer now applies
+ * `auth: 'required'` before invoking the route. Keep the legacy fence for older
+ * Hosts, and declare the modern policy for the current one.
+ * @param scoped - the web-carrier injection context.
+ * @returns 'required' on the modern Host, undefined on the legacy Host.
+ */
+function routeAuth(scoped) {
+  const connection = connectionOf(scoped)
+  if (connection !== undefined && connection !== null
+    && typeof connection.requestRejection === 'function') return undefined
+  return 'required'
+}
+
+/**
+ * Wrap a handler only when the running Host still exposes the legacy fence.
+ * On the modern Host WebServer admission already ran and passes the Peer.
+ * @param scoped - the web-carrier injection context.
+ * @param handler - the route handler.
+ * @returns the route handler to register.
+ */
+function routeHandler(scoped, handler) {
+  const connection = connectionOf(scoped)
+  if (connection !== undefined && connection !== null
+    && typeof connection.requestRejection === 'function') return fenced(scoped, handler)
+  return handler
+}
+
+/** Register one exact route under the correct admission policy for this Host. */
+function registerRoute(scoped, path, handler, label) {
+  const spec = { kind: 'exact', path, handler: routeHandler(scoped, handler) }
+  const auth = routeAuth(scoped)
+  if (auth !== undefined) spec.auth = auth
+  scoped.effect(() => scoped.webServer.register(spec), label)
+}
+
+/**
  * Register the navigation routes for the caller's lifetime.
  * @param ctx - owning plugin context.
  * @returns nothing; both routes are released with the plugin's fiber.
@@ -74,26 +110,10 @@ export function apply(ctx) {
     const query = createLspQueryRoute(ctx)
     const auto = createAutoSetup(ctx)
     const resolve = createResolveRoute()
-    scoped.effect(() => scoped.webServer.register({
-      kind: 'exact',
-      path: ROUTE_STATUS,
-      handler: fenced(scoped, status),
-    }), 'files-workbench: lsp status route')
-    scoped.effect(() => scoped.webServer.register({
-      kind: 'exact',
-      path: ROUTE_PREFIX,
-      handler: fenced(scoped, query),
-    }), 'files-workbench: lsp query route')
-    scoped.effect(() => scoped.webServer.register({
-      kind: 'exact',
-      path: ROUTE_SETUP,
-      handler: fenced(scoped, auto.route),
-    }), 'files-workbench: lsp auto-setup route')
-    scoped.effect(() => scoped.webServer.register({
-      kind: 'exact',
-      path: ROUTE_RESOLVE,
-      handler: fenced(scoped, resolve),
-    }), 'files-workbench: path resolve route')
+    registerRoute(scoped, ROUTE_STATUS, status, 'files-workbench: lsp status route')
+    registerRoute(scoped, ROUTE_PREFIX, query, 'files-workbench: lsp query route')
+    registerRoute(scoped, ROUTE_SETUP, auto.route, 'files-workbench: lsp auto-setup route')
+    registerRoute(scoped, ROUTE_RESOLVE, resolve, 'files-workbench: path resolve route')
     scoped.effect(() => () => { auto.dispose() }, 'files-workbench: auto lsp providers')
   })
 }

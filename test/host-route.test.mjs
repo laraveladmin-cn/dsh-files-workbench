@@ -667,3 +667,15 @@ test('every host route answers the connection trust fence before its handler', a
   assert.equal(missing.statusCode, 503)
   assert.equal(missingEnded, true)
 })
+
+test('the Host registers modern WebServer admission while keeping the legacy fence', async () => {
+  const { readFileSync } = await import('node:fs')
+  const source = readFileSync(new URL('../index.js', import.meta.url), 'utf8')
+  assert.match(source, /function routeAuth\(scoped\)/)
+  assert.match(source, /return 'required'/)
+  assert.match(source, /function registerRoute\(scoped, path, handler, label\)/)
+  assert.match(source, /spec\.auth = auth/)
+  assert.match(source, /requestRejection/)
+  assert.doesNotMatch(source, /auth: 'anonymous'/)
+})
+

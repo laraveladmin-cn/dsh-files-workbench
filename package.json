@@ -1,6 +1,6 @@
 {
   "name": "dsh-files-workbench",
-  "version": "0.19.4",
+  "version": "0.19.5",
   "description": "DSH right-sidebar “Workspace Files” workbench: one header icon opens a menu to pin the tree, switch between new-tab and in-place preview, show hidden files/folders, preview files whose single page exceeds the host’s 2 MB text cap in bounded segments, close right-sidebar tabs across sessions or the current pane (with a per-session View button, force-close for a sole guide, and changes-review selected by default), and open about & support. Opening the tree pins it and splits the sidebar; clicking a file hands it to DSH's native preview, one tab per file by default (clicking an open file only focuses it); ⌘/Ctrl+clicking a symbol jumps to its definition with a readable, retryable failure path; preview search, symlink targets, segmented oversized previews and auto-refresh are included (ten switches, including close-all); right-clicking a file or directory in the tree pastes its path into a new or recent conversation, and selected preview code/text can be pasted into the conversation too. 19 UI languages. QQ group: 391528810.",
   "type": "module",
   "license": "MIT",

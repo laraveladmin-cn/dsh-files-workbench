@@ -1,5 +1,13 @@
 # 变更记录 · Changelog
 
+## 0.19.5 — 2026-12-14
+
+### 修复：DSH 0.3.0-rc.1 下 LSP Host 路由 503
+
+- DSH 0.3.0-rc.1 的 Connection 移除了 `requestRejection`，改为由 WebServer 的 `auth: 'required'` 在路由前准入。插件 Host 半仍调用旧 fence，导致 `/files-workbench/lsp/status` 等路由一律 503，代码跳转完全不可用。
+- 现在按 Host 版本自动选择：旧 Host 保留 `requestRejection` fence；DSH 0.3.0-rc.1+ 注册 `auth: 'required'` 交给 WebServer 准入，不再手写 503。四条 LSP/路径路由均走同一登记入口，未使用 `anonymous`。
+- 隔离 DSH 0.3.0-rc.1 实测：无 Cookie 401，登录 Cookie 后 `/files-workbench/lsp/status` 200；代码跳转恢复。
+
 ## 0.19.4 — 2026-12-14
 
 ### 修复
