@@ -3686,7 +3686,7 @@ window.__ModuleLoader__.load({
     /** The plugin's own preview tab type up to 0.3.x, retired in 0.4.0. */
     const LEGACY_PREVIEW_KIND = 'files-workbench-preview'
     const STORAGE_KEY = 'dsh-files-workbench.state.v1'
-    const PLUGIN_VERSION = '0.19.3'
+    const PLUGIN_VERSION = '0.19.4'
     /** The npm package name, also the id the Plugins panel knows the bundle by. */
     const PACKAGE_NAME = 'dsh-files-workbench'
     const CURRENT_KEY = 'current'
@@ -6213,14 +6213,15 @@ window.__ModuleLoader__.load({
             return
           }
           /* A transport blip, an internal error, or a request the loaded Host
-           * half could not understand: keep the reason visible and offer a
-           * retry instead of a toast that expires before it is read. */
+           * half could not understand: offer a retry, but never leave the toast
+           * on screen forever. A 503 in particular means the Host half is not
+           * ready; the reader needs to be able to dismiss it and restart DSH. */
           const retryable = result.code === 'network' || result.code === 'internal'
             || result.code === 'invalid-arguments' || result.code === 'invalid-json'
             || result.code === 'http-400' || result.code === 'http-500'
             || result.code === 'http-502' || result.code === 'http-503' || result.code === 'http-504'
           if (retryable) {
-            navShowToast(navFailureText(result.code, extension), true, false, 0, true, {
+            navShowToast(navFailureText(result.code, extension), false, false, 15000, true, {
               label: navMenuText('retry'),
               onClick: () => { void navJump(hit, options) },
             })
