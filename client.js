@@ -3690,7 +3690,7 @@ window.__ModuleLoader__.load({
     /** The plugin's own preview tab type up to 0.3.x, retired in 0.4.0. */
     const LEGACY_PREVIEW_KIND = 'files-workbench-preview'
     const STORAGE_KEY = 'dsh-files-workbench.state.v1'
-    const PLUGIN_VERSION = '0.24.0'
+    const PLUGIN_VERSION = '0.25.0'
     /** The npm package name, also the id the Plugins panel knows the bundle by. */
     const PACKAGE_NAME = 'dsh-files-workbench'
     const CURRENT_KEY = 'current'
@@ -4135,6 +4135,27 @@ window.__ModuleLoader__.load({
       h('path', { d: 'M6.2 4.6V3.2h3.6v1.4' }),
       h('path', { d: 'M4.4 4.6 4.9 13h6.2l.5-8.4' }),
       h('path', { d: 'M6.7 7v3.4M9.3 7v3.4' }))
+    }
+
+    /* New file: a page outline with a plus, in the same 16px stroke box. */
+    function IconFilePlus({ size = 16 }) {
+      return h('svg', {
+        width: size, height: size, viewBox: '0 0 16 16', fill: 'none', stroke: 'currentColor',
+        strokeWidth: 1.4, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': 'true',
+      },
+      h('path', { d: 'M4 2.2h5l3 3v8.6H4Z' }),
+      h('path', { d: 'M9 2.2v3h3' }),
+      h('path', { d: 'M8 7.5v4M6 9.5h4' }))
+    }
+
+    /* New folder: a folder outline with a plus. */
+    function IconFolderPlus({ size = 16 }) {
+      return h('svg', {
+        width: size, height: size, viewBox: '0 0 16 16', fill: 'none', stroke: 'currentColor',
+        strokeWidth: 1.4, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': 'true',
+      },
+      h('path', { d: 'M2.2 4.2a1 1 0 0 1 1-1h3l1.4 1.6h5.2a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1H3.2a1 1 0 0 1-1-1Z' }),
+      h('path', { d: 'M8 7.2v3.8M6.1 9.1h3.8' }))
     }
 
     /* --------------------------------------------------------------- styles */
@@ -16130,6 +16151,15 @@ window.__ModuleLoader__.load({
           replaceInFiles: 'Replace in Files…',
           rename: 'Rename…',
           delete: 'Delete…',
+          newFile: 'New File',
+          newFolder: 'New Folder',
+          newFileTitle: 'New File',
+          newFolderTitle: 'New Folder',
+          createConfirm: 'Create',
+          creating: 'Creating…',
+          created: 'Created {name}',
+          fileNamePlaceholder: 'File name',
+          folderNamePlaceholder: 'Folder name',
           findTitle: 'Find in Files',
           replaceTitle: 'Replace in Files',
           scopeLabel: 'Scope: {path}',
@@ -16193,6 +16223,7 @@ window.__ModuleLoader__.load({
           errTooLarge: 'The file is too large',
           errBinary: 'Binary or non-UTF-8 files are not searched or modified',
           errTrash: 'System trash is unavailable',
+          errNotDirectory: 'The parent path is not a folder',
           deleteTitle: 'Delete',
           deleteConfirm: 'This moves the item to the system trash. Continue?',
           deletePath: 'Path: {path}',
@@ -16403,6 +16434,32 @@ window.__ModuleLoader__.load({
           th: { ...FILE_OPS_EN, menuToggle: 'จัดการไฟล์', findInFiles: 'ค้นหาในไฟล์…', replaceInFiles: 'แทนที่ในไฟล์…', rename: 'เปลี่ยนชื่อ…', delete: 'ลบ…', findTitle: 'ค้นหาในไฟล์', replaceTitle: 'แทนที่ในไฟล์', renameTitle: 'เปลี่ยนชื่อ', deleteTitle: 'ลบ', search: 'ค้นหา', cancel: 'ยกเลิก', close: 'ปิด', previewReplace: 'ดูตัวอย่างการแทนที่', moveToTrash: 'ย้ายไปถังขยะ', deletePermanently: 'ลบถาวร', renameConfirm: 'เปลี่ยนชื่อ' },
           tr: { ...FILE_OPS_EN, menuToggle: 'Dosya yönetimi', findInFiles: 'Dosyalarda ara…', replaceInFiles: 'Dosyalarda değiştir…', rename: 'Yeniden adlandır…', delete: 'Sil…', findTitle: 'Dosyalarda ara', replaceTitle: 'Dosyalarda değiştir', renameTitle: 'Yeniden adlandır', deleteTitle: 'Sil', search: 'Ara', cancel: 'İptal', close: 'Kapat', previewReplace: 'Değiştirmeyi önizle', moveToTrash: 'Geri dönüşüm kutusuna taşı', deletePermanently: 'Kalıcı olarak sil', renameConfirm: 'Yeniden adlandır' },
           vi: { ...FILE_OPS_EN, menuToggle: 'Quản lý tệp', findInFiles: 'Tìm trong tệp…', replaceInFiles: 'Thay thế trong tệp…', rename: 'Đổi tên…', delete: 'Xóa…', findTitle: 'Tìm trong tệp', replaceTitle: 'Thay thế trong tệp', renameTitle: 'Đổi tên', deleteTitle: 'Xóa', search: 'Tìm', cancel: 'Hủy', close: 'Đóng', previewReplace: 'Xem trước thay thế', moveToTrash: 'Chuyển vào thùng rác', deletePermanently: 'Xóa vĩnh viễn', renameConfirm: 'Đổi tên' },
+        }
+
+        /* Create file/folder labels, localized in all 19 shipped languages. */
+        const FILE_OPS_CREATE_STRINGS = {
+          zh: { newFile: '新建文件', newFolder: '新建文件夹', newFileTitle: '新建文件', newFolderTitle: '新建文件夹', createConfirm: '创建', creating: '正在创建…', created: '已创建 {name}', fileNamePlaceholder: '文件名', folderNamePlaceholder: '文件夹名', errNotDirectory: '上级路径不是文件夹' },
+          'zh-Hant': { newFile: '新增檔案', newFolder: '新增資料夾', newFileTitle: '新增檔案', newFolderTitle: '新增資料夾', createConfirm: '建立', creating: '正在建立…', created: '已建立 {name}', fileNamePlaceholder: '檔案名稱', folderNamePlaceholder: '資料夾名稱', errNotDirectory: '上層路徑不是資料夾' },
+          en: { newFile: 'New File', newFolder: 'New Folder', newFileTitle: 'New File', newFolderTitle: 'New Folder', createConfirm: 'Create', creating: 'Creating…', created: 'Created {name}', fileNamePlaceholder: 'File name', folderNamePlaceholder: 'Folder name', errNotDirectory: 'The parent path is not a folder' },
+          ar: { newFile: 'ملف جديد', newFolder: 'مجلد جديد', newFileTitle: 'ملف جديد', newFolderTitle: 'مجلد جديد', createConfirm: 'إنشاء', creating: 'جارٍ الإنشاء…', created: 'تم إنشاء {name}', fileNamePlaceholder: 'اسم الملف', folderNamePlaceholder: 'اسم المجلد', errNotDirectory: 'المسار الأب ليس مجلدًا' },
+          de: { newFile: 'Neue Datei', newFolder: 'Neuer Ordner', newFileTitle: 'Neue Datei', newFolderTitle: 'Neuer Ordner', createConfirm: 'Erstellen', creating: 'Wird erstellt…', created: '{name} erstellt', fileNamePlaceholder: 'Dateiname', folderNamePlaceholder: 'Ordnername', errNotDirectory: 'Der übergeordnete Pfad ist kein Ordner' },
+          es: { newFile: 'Nuevo archivo', newFolder: 'Nueva carpeta', newFileTitle: 'Nuevo archivo', newFolderTitle: 'Nueva carpeta', createConfirm: 'Crear', creating: 'Creando…', created: '{name} creado', fileNamePlaceholder: 'Nombre de archivo', folderNamePlaceholder: 'Nombre de carpeta', errNotDirectory: 'La ruta padre no es una carpeta' },
+          fr: { newFile: 'Nouveau fichier', newFolder: 'Nouveau dossier', newFileTitle: 'Nouveau fichier', newFolderTitle: 'Nouveau dossier', createConfirm: 'Créer', creating: 'Création…', created: '{name} créé', fileNamePlaceholder: 'Nom du fichier', folderNamePlaceholder: 'Nom du dossier', errNotDirectory: 'Le chemin parent n’est pas un dossier' },
+          hi: { newFile: 'नई फ़ाइल', newFolder: 'नया फ़ोल्डर', newFileTitle: 'नई फ़ाइल', newFolderTitle: 'नया फ़ोल्डर', createConfirm: 'बनाएँ', creating: 'बनाया जा रहा है…', created: '{name} बनाया गया', fileNamePlaceholder: 'फ़ाइल नाम', folderNamePlaceholder: 'फ़ोल्डर नाम', errNotDirectory: 'मूल पथ फ़ोल्डर नहीं है' },
+          id: { newFile: 'Berkas baru', newFolder: 'Folder baru', newFileTitle: 'Berkas baru', newFolderTitle: 'Folder baru', createConfirm: 'Buat', creating: 'Membuat…', created: '{name} dibuat', fileNamePlaceholder: 'Nama berkas', folderNamePlaceholder: 'Nama folder', errNotDirectory: 'Jalur induk bukan folder' },
+          it: { newFile: 'Nuovo file', newFolder: 'Nuova cartella', newFileTitle: 'Nuovo file', newFolderTitle: 'Nuova cartella', createConfirm: 'Crea', creating: 'Creazione…', created: '{name} creato', fileNamePlaceholder: 'Nome file', folderNamePlaceholder: 'Nome cartella', errNotDirectory: 'Il percorso padre non è una cartella' },
+          ja: { newFile: '新しいファイル', newFolder: '新しいフォルダー', newFileTitle: '新しいファイル', newFolderTitle: '新しいフォルダー', createConfirm: '作成', creating: '作成中…', created: '{name} を作成しました', fileNamePlaceholder: 'ファイル名', folderNamePlaceholder: 'フォルダー名', errNotDirectory: '親パスはフォルダーではありません' },
+          ko: { newFile: '새 파일', newFolder: '새 폴더', newFileTitle: '새 파일', newFolderTitle: '새 폴더', createConfirm: '만들기', creating: '만드는 중…', created: '{name} 생성됨', fileNamePlaceholder: '파일 이름', folderNamePlaceholder: '폴더 이름', errNotDirectory: '상위 경로가 폴더가 아닙니다' },
+          nl: { newFile: 'Nieuw bestand', newFolder: 'Nieuwe map', newFileTitle: 'Nieuw bestand', newFolderTitle: 'Nieuwe map', createConfirm: 'Maken', creating: 'Maken…', created: '{name} gemaakt', fileNamePlaceholder: 'Bestandsnaam', folderNamePlaceholder: 'Mapnaam', errNotDirectory: 'Bovenliggend pad is geen map' },
+          pl: { newFile: 'Nowy plik', newFolder: 'Nowy folder', newFileTitle: 'Nowy plik', newFolderTitle: 'Nowy folder', createConfirm: 'Utwórz', creating: 'Tworzenie…', created: 'Utworzono {name}', fileNamePlaceholder: 'Nazwa pliku', folderNamePlaceholder: 'Nazwa folderu', errNotDirectory: 'Ścieżka nadrzędna nie jest folderem' },
+          pt: { newFile: 'Novo arquivo', newFolder: 'Nova pasta', newFileTitle: 'Novo arquivo', newFolderTitle: 'Nova pasta', createConfirm: 'Criar', creating: 'Criando…', created: '{name} criado', fileNamePlaceholder: 'Nome do arquivo', folderNamePlaceholder: 'Nome da pasta', errNotDirectory: 'O caminho pai não é uma pasta' },
+          ru: { newFile: 'Новый файл', newFolder: 'Новая папка', newFileTitle: 'Новый файл', newFolderTitle: 'Новая папка', createConfirm: 'Создать', creating: 'Создание…', created: 'Создано: {name}', fileNamePlaceholder: 'Имя файла', folderNamePlaceholder: 'Имя папки', errNotDirectory: 'Родительский путь не является папкой' },
+          th: { newFile: 'ไฟล์ใหม่', newFolder: 'โฟลเดอร์ใหม่', newFileTitle: 'ไฟล์ใหม่', newFolderTitle: 'โฟลเดอร์ใหม่', createConfirm: 'สร้าง', creating: 'กำลังสร้าง…', created: 'สร้าง {name} แล้ว', fileNamePlaceholder: 'ชื่อไฟล์', folderNamePlaceholder: 'ชื่อโฟลเดอร์', errNotDirectory: 'พาธหลักไม่ใช่โฟลเดอร์' },
+          tr: { newFile: 'Yeni dosya', newFolder: 'Yeni klasör', newFileTitle: 'Yeni dosya', newFolderTitle: 'Yeni klasör', createConfirm: 'Oluştur', creating: 'Oluşturuluyor…', created: '{name} oluşturuldu', fileNamePlaceholder: 'Dosya adı', folderNamePlaceholder: 'Klasör adı', errNotDirectory: 'Üst yol bir klasör değil' },
+          vi: { newFile: 'Tệp mới', newFolder: 'Thư mục mới', newFileTitle: 'Tệp mới', newFolderTitle: 'Thư mục mới', createConfirm: 'Tạo', creating: 'Đang tạo…', created: 'Đã tạo {name}', fileNamePlaceholder: 'Tên tệp', folderNamePlaceholder: 'Tên thư mục', errNotDirectory: 'Đường dẫn cha không phải thư mục' },
+        }
+        for (const [locale, values] of Object.entries(FILE_OPS_CREATE_STRINGS)) {
+          if (FILE_OPS_STRINGS[locale] !== undefined) Object.assign(FILE_OPS_STRINGS[locale], values)
         }
 
         /* Context-menu labels read as commands, not "opens a dialog" hints:
@@ -16986,6 +17043,7 @@ window.__ModuleLoader__.load({
             case 'exists': return 'errExists'
             case 'root': return 'errRoot'
             case 'outside': return 'errOutside'
+            case 'not-directory': return 'errNotDirectory'
             case 'permission': return 'errPermission'
             case 'read-only': return 'errReadOnly'
             case 'not-found': return 'errNotFound'
@@ -17700,6 +17758,25 @@ window.__ModuleLoader__.load({
           return { ...outcome, closedTabs: tabs.closed, sync: tabs }
         }
 
+        /** Create one new file or folder under a directory; a new file opens in preview. */
+        async function fileOpsCreate(sessionId, parentPath, name, kind) {
+          const outcome = await fileOpsPost('create', {
+            sessionId,
+            path: parentPath,
+            name,
+            kind: kind === 'directory' ? 'directory' : 'file',
+          })
+          if (outcome.ok !== true) return outcome
+          const createdPath = typeof outcome.path === 'string' && outcome.path !== ''
+            ? outcome.path
+            : fileOpsJoinPath(parentPath, name)
+          fileOpsNotify(fileOpsText('created', { name }), true)
+          if (kind !== 'directory') {
+            try { fileOpsJumpToResult(sessionId, createdPath, 1) } catch (_error) { /* tree still refreshes */ }
+          }
+          return { ...outcome, path: createdPath }
+        }
+
         /* ------------------------------------------- file operations menu */
 
         /* DOC-19 shared file/directory menu rows: two host context-menu
@@ -17708,6 +17785,8 @@ window.__ModuleLoader__.load({
         const FILE_OPS_ICON_REPLACE = 'dsh-files-workbench/replace'
         const FILE_OPS_ICON_RENAME = 'dsh-files-workbench/rename'
         const FILE_OPS_ICON_DELETE = 'dsh-files-workbench/delete'
+        const FILE_OPS_ICON_NEW_FILE = 'dsh-files-workbench/new-file'
+        const FILE_OPS_ICON_NEW_FOLDER = 'dsh-files-workbench/new-folder'
 
         /** Register the shared file/directory menu rows behind the fileManagement switch. */
         function installFileOpsMenu() {
@@ -17751,6 +17830,20 @@ window.__ModuleLoader__.load({
             if (typeof value.sessionId !== 'string' || value.sessionId === '') return []
             if (typeof value.path !== 'string' || value.path === '') return []
             return [
+              {
+                id: 'new-file',
+                label: fileOpsText('newFile'),
+                icon: { key: FILE_OPS_ICON_NEW_FILE },
+                failureLabel: fileOpsText('errIo'),
+                run: open('newFile', value, true),
+              },
+              {
+                id: 'new-folder',
+                label: fileOpsText('newFolder'),
+                icon: { key: FILE_OPS_ICON_NEW_FOLDER },
+                failureLabel: fileOpsText('errIo'),
+                run: open('newFolder', value, true),
+              },
               {
                 id: 'find-in-files',
                 label: fileOpsText('findInFiles'),
@@ -17801,6 +17894,8 @@ window.__ModuleLoader__.load({
                 ctx.slots.register({ name: 'contextMenu.icon', key: FILE_OPS_ICON_REPLACE }, () => h(IconReplace, { size: 14 })),
                 ctx.slots.register({ name: 'contextMenu.icon', key: FILE_OPS_ICON_RENAME }, () => h(IconManage, { size: 14 })),
                 ctx.slots.register({ name: 'contextMenu.icon', key: FILE_OPS_ICON_DELETE }, () => h(IconTrash, { size: 14 })),
+                ctx.slots.register({ name: 'contextMenu.icon', key: FILE_OPS_ICON_NEW_FILE }, () => h(IconFilePlus, { size: 14 })),
+                ctx.slots.register({ name: 'contextMenu.icon', key: FILE_OPS_ICON_NEW_FOLDER }, () => h(IconFolderPlus, { size: 14 })),
               ])
               if (typeof iconEffect === 'function') disposers.push(iconEffect)
             } catch (_error) {
@@ -18503,7 +18598,95 @@ window.__ModuleLoader__.load({
           }
           if (target.mode === 'rename') return h(RenameDialog, { key: target.openedAt, target })
           if (target.mode === 'delete') return h(DeleteDialog, { key: target.openedAt, target })
+          if (target.mode === 'newFile') return h(CreateDialog, { key: target.openedAt, target, kind: 'file' })
+          if (target.mode === 'newFolder') return h(CreateDialog, { key: target.openedAt, target, kind: 'directory' })
           return null
+        }
+
+        /* ------------------------------------- file operations create dialog */
+
+        /* New file / new folder dialog (P1 follow-up): same shell, validation
+         * and focus behavior as rename; the host route enforces the workspace
+         * fence, platform name rules, no-overwrite and read-only sessions. */
+        function CreateDialog({ target, kind }) {
+          const isFolder = kind === 'directory'
+          const [name, setName] = React.useState('')
+          const [busy, setBusy] = React.useState(false)
+          const [touched, setTouched] = React.useState(false)
+          const [serverError, setServerError] = React.useState('')
+          const inputRef = React.useRef(null)
+          const validation = fileOpsValidateName(name, { platform: fileOpsPlatform() })
+          React.useEffect(() => { inputRef.current?.focus?.() }, [])
+          const closeDialog = () => {
+            if (busy) return
+            closeFileOps()
+          }
+          React.useEffect(() => {
+            const onKeyDown = event => {
+              if (event.key !== 'Escape') return
+              if (searchBarIsOpen() === true) return
+              event.stopPropagation()
+              closeDialog()
+            }
+            window.addEventListener('keydown', onKeyDown, true)
+            return () => window.removeEventListener('keydown', onKeyDown, true)
+          }, [busy])
+          const submit = async () => {
+            setTouched(true)
+            if (busy || validation.ok !== true) return
+            setBusy(true)
+            setServerError('')
+            const outcome = await fileOpsCreate(target.sessionId, target.path, name, kind)
+            if (outcome.ok === true) {
+              setBusy(false)
+              closeFileOps()
+              return
+            }
+            setBusy(false)
+            setServerError(fileOpsText(fileOpsErrorKey(outcome.code)))
+          }
+          const shownError = serverError !== ''
+            ? serverError
+            : (validation.ok !== true && (touched || name !== '')
+              ? fileOpsText(fileOpsErrorKey(validation.code))
+              : '')
+          const title = isFolder ? fileOpsText('newFolderTitle') : fileOpsText('newFileTitle')
+          const placeholder = isFolder ? fileOpsText('folderNamePlaceholder') : fileOpsText('fileNamePlaceholder')
+          return fileOpsDialogShell(title, closeDialog, fileOpsStyle.smallDialog, [
+            h('p', { key: 'path', style: fileOpsStyle.path, title: target.path }, target.path),
+            h('label', { key: 'field', style: fileOpsStyle.field },
+              h('span', { style: fileOpsStyle.label }, fileOpsText('newNameLabel')),
+              h('input', {
+                ref: inputRef,
+                type: 'text',
+                value: name,
+                placeholder,
+                style: fileOpsStyle.input,
+                'data-files-workbench-create-input': '',
+                onChange: event => { setName(event.target.value); setServerError('') },
+                onKeyDown: event => {
+                  if (event.key === 'Enter') {
+                    event.preventDefault()
+                    void submit()
+                  }
+                },
+              })),
+            shownError === '' ? null : h('p', { key: 'error', style: fileOpsStyle.error, role: 'alert', 'data-files-workbench-create-error': '' }, shownError),
+            h('div', { key: 'actions', style: fileOpsStyle.actions },
+              h('button', {
+                type: 'button',
+                style: fileOpsStyle.secondary,
+                disabled: busy,
+                onClick: closeDialog,
+              }, fileOpsText('cancel')),
+              h('button', {
+                type: 'button',
+                style: fileOpsButton(fileOpsStyle.primary, busy || validation.ok !== true),
+                disabled: busy || validation.ok !== true,
+                'data-files-workbench-create-submit': '',
+                onClick: () => { void submit() },
+              }, busy ? fileOpsText('creating') : fileOpsText('createConfirm'))),
+          ])
         }
 
         /* ------------------------------------------------------------ registration */

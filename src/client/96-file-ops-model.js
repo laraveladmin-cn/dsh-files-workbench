@@ -558,6 +558,7 @@
             case 'exists': return 'errExists'
             case 'root': return 'errRoot'
             case 'outside': return 'errOutside'
+            case 'not-directory': return 'errNotDirectory'
             case 'permission': return 'errPermission'
             case 'read-only': return 'errReadOnly'
             case 'not-found': return 'errNotFound'

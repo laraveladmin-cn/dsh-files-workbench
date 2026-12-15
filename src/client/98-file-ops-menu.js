@@ -6,6 +6,8 @@
         const FILE_OPS_ICON_REPLACE = 'dsh-files-workbench/replace'
         const FILE_OPS_ICON_RENAME = 'dsh-files-workbench/rename'
         const FILE_OPS_ICON_DELETE = 'dsh-files-workbench/delete'
+        const FILE_OPS_ICON_NEW_FILE = 'dsh-files-workbench/new-file'
+        const FILE_OPS_ICON_NEW_FOLDER = 'dsh-files-workbench/new-folder'
 
         /** Register the shared file/directory menu rows behind the fileManagement switch. */
         function installFileOpsMenu() {
@@ -49,6 +51,20 @@
             if (typeof value.sessionId !== 'string' || value.sessionId === '') return []
             if (typeof value.path !== 'string' || value.path === '') return []
             return [
+              {
+                id: 'new-file',
+                label: fileOpsText('newFile'),
+                icon: { key: FILE_OPS_ICON_NEW_FILE },
+                failureLabel: fileOpsText('errIo'),
+                run: open('newFile', value, true),
+              },
+              {
+                id: 'new-folder',
+                label: fileOpsText('newFolder'),
+                icon: { key: FILE_OPS_ICON_NEW_FOLDER },
+                failureLabel: fileOpsText('errIo'),
+                run: open('newFolder', value, true),
+              },
               {
                 id: 'find-in-files',
                 label: fileOpsText('findInFiles'),
@@ -99,6 +115,8 @@
                 ctx.slots.register({ name: 'contextMenu.icon', key: FILE_OPS_ICON_REPLACE }, () => h(IconReplace, { size: 14 })),
                 ctx.slots.register({ name: 'contextMenu.icon', key: FILE_OPS_ICON_RENAME }, () => h(IconManage, { size: 14 })),
                 ctx.slots.register({ name: 'contextMenu.icon', key: FILE_OPS_ICON_DELETE }, () => h(IconTrash, { size: 14 })),
+                ctx.slots.register({ name: 'contextMenu.icon', key: FILE_OPS_ICON_NEW_FILE }, () => h(IconFilePlus, { size: 14 })),
+                ctx.slots.register({ name: 'contextMenu.icon', key: FILE_OPS_ICON_NEW_FOLDER }, () => h(IconFolderPlus, { size: 14 })),
               ])
               if (typeof iconEffect === 'function') disposers.push(iconEffect)
             } catch (_error) {

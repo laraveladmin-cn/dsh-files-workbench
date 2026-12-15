@@ -11,7 +11,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { test } from 'node:test'
 import {
-  createFilesRoute, deleteEntry, renameEntry, resolveEntryTarget, trashEntry, validateEntryName, writeEntry,
+  createEntry, createFilesRoute, deleteEntry, renameEntry, resolveEntryTarget, trashEntry, validateEntryName, writeEntry,
 } from '../host/files.js'
 
 function httpFixture(payload) {
@@ -247,6 +247,50 @@ test('guarded writes use ctx.fs version checks and refuse symlinks/read-only ses
     assert.equal(noFs.code, 'fs-unavailable')
   } finally {
     rmSync(root, { recursive: true, force: true })
+  }
+})
+
+test('create makes files and folders inside the workspace fence without overwriting', async () => {
+  const root = workspace()
+  const outside = workspace()
+  try {
+    mkdirSync(join(root, 'sub'))
+    const writes = []
+    const fs = {
+      async resolve(path) { return { targetKey: path, displayPath: path } },
+      async writeText(target, content, expected) {
+        if (expected?.kind !== 'createIfAbsent') throw Object.assign(new Error('bad intent'), { code: 'FS_IO_ERROR' })
+        writes.push({ path: target.displayPath, content })
+        return { operation: 'create', version: 'v1', before: null, after: content }
+      },
+    }
+    const ctx = { get(name) { return name === 'fs' ? fs : undefined } }
+    const madeFolder = await createEntry(ctx, root, root, 'new-folder', 'directory')
+    assert.equal(madeFolder.ok, true)
+    assert.equal(lstatSync(join(root, 'new-folder')).isDirectory(), true)
+    const madeFile = await createEntry(ctx, root, join(root, 'sub'), 'new.txt', 'file')
+    assert.equal(madeFile.ok, true)
+    assert.equal(madeFile.path, join(root, 'sub', 'new.txt'))
+    assert.equal(writes[0].content, '')
+    writeFileSync(join(root, 'sub', 'taken.txt'), 'taken')
+    const exists = await createEntry(ctx, root, join(root, 'sub'), 'taken.txt', 'file')
+    assert.equal(exists.code, 'exists')
+    assert.equal(readFileSync(join(root, 'sub', 'taken.txt'), 'utf8'), 'taken')
+    assert.equal((await createEntry(ctx, root, root, 'CON.txt', 'file', { platform: 'win32' })).code, 'reserved')
+    assert.equal((await createEntry(ctx, root, root, 'a/b', 'file')).code, 'invalid-name')
+    assert.equal((await createEntry(ctx, root, root, 'x', 'file', { readOnly: true })).code, 'read-only')
+    writeFileSync(join(root, 'sub', 'plain.txt'), 'x')
+    assert.equal((await createEntry(ctx, root, join(root, 'sub', 'plain.txt'), 'x', 'file')).code, 'not-directory')
+    assert.equal((await createEntry(ctx, root, join(root, 'missing'), 'x', 'directory')).code, 'not-found')
+    assert.equal((await createEntry(ctx, root, outside, 'x', 'directory')).code, 'outside')
+    symlinkSync(outside, join(root, 'escape'))
+    assert.equal((await createEntry(ctx, root, join(root, 'escape'), 'x', 'directory')).code, 'outside')
+    assert.equal(existsSync(join(outside, 'x')), false)
+    const noFs = await createEntry({ get() { return undefined } }, root, root, 'y.txt', 'file')
+    assert.equal(noFs.code, 'fs-unavailable')
+  } finally {
+    rmSync(root, { recursive: true, force: true })
+    rmSync(outside, { recursive: true, force: true })
   }
 })
 

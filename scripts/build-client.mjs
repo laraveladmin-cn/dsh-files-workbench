@@ -136,6 +136,7 @@ export const ORDER = [
   '97-file-ops-run.js',
   '98-file-ops-menu.js',
   '98-file-ops-ui.js',
+  '98-file-ops-create.js',
   '76-registration.js',
   '99-close.js',
 ]

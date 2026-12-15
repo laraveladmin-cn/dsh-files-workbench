@@ -674,5 +674,7 @@
           }
           if (target.mode === 'rename') return h(RenameDialog, { key: target.openedAt, target })
           if (target.mode === 'delete') return h(DeleteDialog, { key: target.openedAt, target })
+          if (target.mode === 'newFile') return h(CreateDialog, { key: target.openedAt, target, kind: 'file' })
+          if (target.mode === 'newFolder') return h(CreateDialog, { key: target.openedAt, target, kind: 'directory' })
           return null
         }

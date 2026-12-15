@@ -220,3 +220,24 @@
       h('path', { d: 'M4.4 4.6 4.9 13h6.2l.5-8.4' }),
       h('path', { d: 'M6.7 7v3.4M9.3 7v3.4' }))
     }
+
+    /* New file: a page outline with a plus, in the same 16px stroke box. */
+    function IconFilePlus({ size = 16 }) {
+      return h('svg', {
+        width: size, height: size, viewBox: '0 0 16 16', fill: 'none', stroke: 'currentColor',
+        strokeWidth: 1.4, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': 'true',
+      },
+      h('path', { d: 'M4 2.2h5l3 3v8.6H4Z' }),
+      h('path', { d: 'M9 2.2v3h3' }),
+      h('path', { d: 'M8 7.5v4M6 9.5h4' }))
+    }
+
+    /* New folder: a folder outline with a plus. */
+    function IconFolderPlus({ size = 16 }) {
+      return h('svg', {
+        width: size, height: size, viewBox: '0 0 16 16', fill: 'none', stroke: 'currentColor',
+        strokeWidth: 1.4, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': 'true',
+      },
+      h('path', { d: 'M2.2 4.2a1 1 0 0 1 1-1h3l1.4 1.6h5.2a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1H3.2a1 1 0 0 1-1-1Z' }),
+      h('path', { d: 'M8 7.2v3.8M6.1 9.1h3.8' }))
+    }

@@ -693,3 +693,22 @@
           }
           return { ...outcome, closedTabs: tabs.closed, sync: tabs }
         }
+
+        /** Create one new file or folder under a directory; a new file opens in preview. */
+        async function fileOpsCreate(sessionId, parentPath, name, kind) {
+          const outcome = await fileOpsPost('create', {
+            sessionId,
+            path: parentPath,
+            name,
+            kind: kind === 'directory' ? 'directory' : 'file',
+          })
+          if (outcome.ok !== true) return outcome
+          const createdPath = typeof outcome.path === 'string' && outcome.path !== ''
+            ? outcome.path
+            : fileOpsJoinPath(parentPath, name)
+          fileOpsNotify(fileOpsText('created', { name }), true)
+          if (kind !== 'directory') {
+            try { fileOpsJumpToResult(sessionId, createdPath, 1) } catch (_error) { /* tree still refreshes */ }
+          }
+          return { ...outcome, path: createdPath }
+        }

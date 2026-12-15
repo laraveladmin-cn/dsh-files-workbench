@@ -485,6 +485,92 @@ export async function deleteEntry(root, rawPath, options = {}) {
 }
 
 /**
+ * Create one empty file or one directory inside an existing workspace folder.
+ * The parent directory is canonicalized and required to stay inside the
+ * workspace root; the new name gets the same platform validation as rename and
+ * an existing target is never overwritten. File creation goes through the
+ * public `ctx.fs.writeText(..., { kind: 'createIfAbsent' })` guard so a
+ * concurrently created file reports `exists`; directory creation uses one
+ * `mkdir` under the same fence.
+ * @param ctx - owning plugin context.
+ * @param root - workspace root.
+ * @param rawParentPath - existing parent directory.
+ * @param rawName - new basename.
+ * @param kind - `'file'` or `'directory'`.
+ * @param options - platform/readOnly/policy overrides.
+ * @returns create outcome.
+ */
+export async function createEntry(ctx, root, rawParentPath, rawName, kind, options = {}) {
+  if (options.readOnly === true) return { ok: false, code: 'read-only' }
+  if (kind !== 'file' && kind !== 'directory') return { ok: false, code: 'invalid-arguments' }
+  const platform = options.platform ?? process.platform
+  const checked = validateEntryName(rawName, platform)
+  if (checked.ok !== true) return checked
+  if (typeof rawParentPath !== 'string' || rawParentPath === '' || rawParentPath.length > MAX_PATH_LENGTH
+    || !isAbsolute(rawParentPath) || rawParentPath.includes('\0')) {
+    return { ok: false, code: 'invalid-path' }
+  }
+  const normalizedParent = resolve(rawParentPath)
+  const rootResolved = resolve(root)
+  let rootReal
+  try {
+    rootReal = await realpath(rootResolved)
+  } catch (_error) {
+    rootReal = rootResolved
+  }
+  let parentReal
+  try {
+    parentReal = await realpath(normalizedParent)
+  } catch (error) {
+    return { ok: false, code: errnoCode(error) }
+  }
+  if (!insideRoot(rootReal, parentReal)) return { ok: false, code: 'outside' }
+  let parentInfo
+  try {
+    parentInfo = await lstat(parentReal)
+  } catch (error) {
+    return { ok: false, code: errnoCode(error) }
+  }
+  if (parentInfo.isSymbolicLink() || !parentInfo.isDirectory()) return { ok: false, code: 'not-directory' }
+  const targetPath = join(parentReal, rawName)
+  try {
+    await lstat(targetPath)
+    return { ok: false, code: 'exists' }
+  } catch (error) {
+    if (errnoCode(error) !== 'not-found') return { ok: false, code: errnoCode(error) }
+  }
+  const displayPath = join(normalizedParent, rawName)
+  if (kind === 'directory') {
+    try {
+      await mkdir(targetPath)
+    } catch (error) {
+      return { ok: false, code: errnoCode(error) }
+    }
+    return { ok: true, operation: 'create', kind, path: displayPath, name: rawName }
+  }
+  const fs = serviceOf(ctx, 'fs')
+  if (fs === undefined || fs === null || typeof fs.resolve !== 'function' || typeof fs.writeText !== 'function') {
+    return { ok: false, code: 'fs-unavailable' }
+  }
+  try {
+    const fsTarget = await fs.resolve(targetPath)
+    await fs.writeText(fsTarget, '', { kind: 'createIfAbsent' }, undefined, options.policy)
+    return { ok: true, operation: 'create', kind, path: displayPath, name: rawName }
+  } catch (error) {
+    const code = error !== null && typeof error === 'object' && typeof error.code === 'string' ? error.code : ''
+    const mapped = {
+      FS_NOT_OBSERVED: 'exists',
+      FS_PERMISSION_DENIED: 'permission',
+      FS_SANDBOX_DENIED: 'read-only',
+      FS_NOT_FOUND: 'not-found',
+      FS_TOO_LARGE: 'too-large',
+      FS_ABORTED: 'cancelled',
+    }[code] ?? 'io'
+    return { ok: false, code: mapped }
+  }
+}
+
+/**
  * Guarded full-file write used by replace-in-files.
  * The target must be a regular file inside the workspace (never a symlink);
  * the write goes through the public `ctx.fs.writeText` with a
@@ -599,6 +685,12 @@ export function createFilesRoute(ctx) {
         })
       } else if (action === 'write') {
         outcome = await writeEntry(ctx, scope.root, rawPath, payload.content, payload.expectedVersion, { policy: scope.policy })
+      } else if (action === 'create') {
+        outcome = await createEntry(ctx, scope.root, rawPath, payload.name, payload.kind, {
+          platform: process.platform,
+          readOnly,
+          policy: scope.policy,
+        })
       } else {
         reply(res, 400, { ok: false, code: 'invalid-action' })
         return
