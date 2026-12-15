@@ -41,6 +41,12 @@ test('the plugin decorates the official files page and adds one narrow fallback 
   // The menu closes when the page around it is used.
   assert.match(client, /document\.addEventListener\('pointerdown', onPointerDown, true\)/)
   assert.match(client, /event\.key !== 'Escape'/)
+  // The options popover must escape the files pane's stacking context: a
+  // fixed child would paint below the split divider and sibling preview.
+  assert.ok(client.includes('ReactDOM.createPortal'), 'the options menu must portal to document.body')
+  assert.match(client, /boxSizing: 'border-box'/, 'the menu width cap must include padding and border')
+  assert.ok(client.includes('window.innerWidth - rect.right'), 'the menu should right-align with its trigger')
+  assert.ok(client.includes('setMenu(null); setSupportOpen(true)'), 'the portaled menu must close before the support modal opens')
   // No leftover debug hook may ship.
   assert.ok(!client.includes('window.__fw'), 'the temporary debug hook is still present')
   // The native page keeps its own tree, preview, path, refresh and search.

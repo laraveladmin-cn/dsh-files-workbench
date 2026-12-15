@@ -1,5 +1,14 @@
 # 变更记录 · Changelog
 
+## 0.19.6 — 2026-12-15
+
+### 修复：选项菜单被分栏线切开 + 市场预览图缺少中文版
+
+- 标题栏「工作区树」选项菜单改由 `ReactDOM.createPortal` 渲染到 `document.body`（与宿主菜单同一方式），并补 `boxSizing: border-box`、按触发按钮右对齐。DSH 右侧栏的分栏是独立 stacking context，菜单作为 pane 内的 `position: fixed` 子节点会绘制在分栏线和相邻预览之下；英文长标签把菜单撑到 280px 时，右侧就会被分栏线切开。旧市场图（0.15.2，7 个开关）仍留着这个问题。
+- 重拍中英两套预览图（当前 10 个开关 + 关闭所有标签）；`screenshots.json` 按市场限制调整为「英文 3 张在前（卡片用）+ 中文 3 张在后（详情 6 张内可见）」的成对声明（市场不会按界面语言切换截图：卡片只取前 3 张、详情最多 6 张）。这样卡片保持英文，详情能同时看到中英两套 `preview-pinned / preview-menu / preview-selection`；其余两张功能图仍在 README 与插件详情页。
+- 同步更新包描述：`package.json`、`market/index.json` 与 `market/awesome-dsh-plugin-entry.yml` 补齐十个预览开关、预览搜索/自动刷新、复制路径、预览/文件/目录/表格粘贴与关闭所有等当前能力。
+- 验证：`npm test`、`npm run check` 全绿；隔离宿主 DSH 0.3.0-rc.1 + headless Chrome 实测菜单 `parentElement === BODY`、英文 280px / 中文 224px 都右对齐触发按钮（右边缘 1178.5）且完整落在树栏内，分栏线不再穿过菜单。
+
 ## 0.19.5 — 2026-12-14
 
 ### 修复：DSH 0.3.0-rc.1 下 LSP Host 路由 503

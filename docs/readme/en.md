@@ -33,7 +33,7 @@ This plugin fills that gap without replacing anything:
 
 | ② Tree menu | ③ Right-click on a selection |
 | --- | --- |
-| ![Screenshot: the tree menu with pin, new-tab / in-place preview, show hidden files, nine feature switches and About & support](../images/preview-menu.en.webp) | ![Screenshot: after selecting code, the right-click menu with three items: Copy selection / Paste into new conversation / Paste into recent conversation](../images/preview-selection.en.webp) |
+| ![Screenshot: the tree menu with pin, new-tab / in-place preview, show hidden files, ten feature switches and About & support](../images/preview-menu.en.webp) | ![Screenshot: after selecting code, the right-click menu with three items: Copy selection / Paste into new conversation / Paste into recent conversation](../images/preview-selection.en.webp) |
 
 | ④ Reference lands in the composer | ⑤ Segmented preview for oversized files |
 | --- | --- |

@@ -83,7 +83,16 @@ test('every declared screenshot resolves to a live raster image', () => {
 
 test('the cover is a compressed screenshot and the README shows the same files', () => {
   const list = declared().map(entry => entry.trim())
-  assert.equal(list[0], 'docs/images/preview-pinned.en.webp', 'the cover must stay the pinned-tree screenshot')
+  assert.equal(list[0], 'docs/images/preview-pinned.en.webp', 'the cover must stay the pinned-tree screenshot, English first for the card')
+  // The marketplace does not localize screenshots: the card takes the first
+  // three and the detail strip caps at six. The English trio leads the card;
+  // the Chinese counterparts sit inside the six-shot detail strip.
+  for (const name of ['preview-pinned', 'preview-menu', 'preview-selection']) {
+    for (const lang of ['en', 'zh']) {
+      assert.ok(list.includes(`docs/images/${name}.${lang}.webp`), `the market set must pair ${name}.${lang}.webp`)
+    }
+  }
+  assert.ok(list.findIndex(entry => entry.endsWith('.zh.webp')) >= 3, 'Chinese shots must follow the three English card shots so the detail strip shows them')
   const readme = readFileSync(join(ROOT, 'README.md'), 'utf8')
   for (const name of ['preview-pinned', 'preview-menu', 'preview-selection', 'preview-chat', 'preview-segmented']) {
     assert.ok(readme.includes(`docs/images/${name}.zh.webp`), `README.md must reference the compressed ${name}.zh.webp`)

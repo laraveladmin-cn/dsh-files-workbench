@@ -243,7 +243,15 @@
              * cleanup command, support) or unpinned 14 (no mode rows). The
              * estimate only shifts the menu up when it would leave the window. */
             const estimated = pinned ? 16 * 30 + 2 * 9 + 12 : 14 * 30 + 2 * 9 + 12
-            const left = Math.max(8, Math.min(rect.right - MENU_WIDTH, window.innerWidth - MENU_WIDTH - 8))
+            /* Right-align the popover with its trigger, like the host menus.
+             * Aligning by a fixed left would leave a gap when the Chinese
+             * labels make the panel narrower than its English cap. The menu is
+             * portaled to document.body, so the split pane cannot clip it; the
+             * edge clamp keeps it inside the window when the trigger is at the
+             * far left instead. */
+            const anchored = rect.right - MENU_WIDTH >= 8
+              ? { right: Math.max(8, window.innerWidth - rect.right), left: 'auto' }
+              : { left: 8, right: 'auto' }
             const below = rect.bottom + 6
             const top = below + estimated > window.innerHeight - 8
               ? Math.max(8, rect.top - 6 - estimated)
@@ -260,7 +268,7 @@
             } catch (_error) {
               setCloseAllStats({ sessions: 0, tabs: 0 })
             }
-            setMenu({ left, top })
+            setMenu({ ...anchored, top })
           }
 
           /* Choosing a row performs its action but leaves the menu open: the
@@ -340,7 +348,7 @@
               role: 'menu',
               'aria-label': translate('menu.open'),
               'data-files-workbench-menu': '',
-              style: { ...style.menu, left: menu.left, top: menu.top },
+              style: { ...style.menu, left: menu.left, right: menu.right, top: menu.top },
             },
             h(MenuItem, {
               /* A stable label plus the current status in words: the row used
@@ -473,11 +481,13 @@
               icon: h(IconHeart),
               checked: false,
               probe: 'data-files-workbench-support',
-              onClick: () => choose(() => setSupportOpen(true)),
+              /* The portaled menu paints above shell.overlay; close it before
+               * the support dialog opens or it would float over the modal. */
+              onClick: () => { setMenu(null); setSupportOpen(true) },
             }))
           }
 
           return h(React.Fragment, null,
             h('span', { ref: pageRef, style: style.actions, 'data-files-workbench-actions': '' }, trigger),
-            menuNode)
+            menuNode === null ? null : ReactDOM.createPortal(menuNode, document.body))
         }

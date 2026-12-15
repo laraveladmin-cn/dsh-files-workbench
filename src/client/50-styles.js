@@ -36,6 +36,7 @@
        * coordinates so the header's flex row cannot clip it. */
       menu: {
         position: 'fixed', zIndex: 1200, minWidth: 224, maxWidth: 280,
+        boxSizing: 'border-box',
         maxHeight: 'calc(100vh - 16px)', overflowY: 'auto',
         padding: 4, borderRadius: 10, background: COLORS.elevated,
         border: '1px solid ' + COLORS.border,
