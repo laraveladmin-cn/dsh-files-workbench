@@ -1,0 +1,4 @@
+{"id":1,"event":"page_view","user":"alice","page":"/"}
+{"id":2,"event":"click","user":"bob","meta":{"page":"/pricing","x":0.5,"y":12.75}}
+{"id":3,"event":"signup","user":"carol","plan":"pro"}
+{"id":4,"event":"error","user":"dave","error":{"code":500,"message":"示例错误"}}

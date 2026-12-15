@@ -5,7 +5,7 @@
 <!--LANG_SWITCH-->
 [简体中文](../../README.md) · [繁體中文](zh-Hant.md) · **English** · [العربية](ar.md) · [Deutsch](de.md) · [Español](es.md) · [Français](fr.md) · [हिन्दी](hi.md) · [Bahasa Indonesia](id.md) · [Italiano](it.md) · [日本語](ja.md) · [한국어](ko.md) · [Nederlands](nl.md) · [Polski](pl.md) · [Português](pt.md) · [Русский](ru.md) · [ไทย](th.md) · [Türkçe](tr.md) · [Tiếng Việt](vi.md)
 
-`dsh-files-workbench` · v0.19.5 · macOS / Windows / Linux · DSH `>= 0.2.2-rc.5` · MIT
+`dsh-files-workbench` · v0.21.0 · macOS / Windows / Linux · DSH `>= 0.2.2-rc.5` · MIT
 
 ## What it solves
 
@@ -13,6 +13,8 @@ On DSH's native Files page the tree steps aside for the preview and the next cli
 
 This plugin fills that gap without replacing anything:
 
+- **JSON preview (folding & JSON5, on by default)**: `.json`/`.jsonc`/`.json5` open in a controlled foldable JSON tree (root expanded, nested containers collapsed, expand/collapse all); switch to source for JSON5 syntax highlighting; strict `.json` offers a JSON5 fallback; search, selection-to-chat and auto-refresh are supported; toggle it in the menu.
+- **Foldable code preview (on by default)**: code files such as JS/TS/JSX/TSX, Python, Java, C/C++, Go, Rust, PHP, Blade templates (`.blade.php`/`.blade`), CSS/SCSS/Sass/Less, HTML, YAML, SQL, XML and Vue open directly in the existing preview with folding/expansion; the host's rendered HTML view is still available under Open with; Blade folds block directives such as `@if`, `@foreach` and `@section`. Turn it off with the **Code folding preview** switch in the menu.
 - **Native page, enhanced**: path, refresh, search and the VS Code menu stay exactly where they are; the only addition is a single **workspace-tree icon** at the right of that header. It opens a five-row menu — **Pin** (with a "Pinned / Not pinned" state label on the right), **New tab per file**, **In-place preview** (the two preview rows show a checkmark for the current mode and appear only while pinned), **Show hidden files/folders** (the tree lists hidden entries while it is checked), a divider, and **About & support**. Choosing a row keeps the menu open so you can switch several options in a row.
 - **Pinned on open**: as soon as the tree tab appears the pin lights up and the right sidebar splits into two panes — tree on the left, preview on the right. The pin state is remembered per session, and a manual unpin is not silently re-enabled.
 - **Native preview**: file contents are rendered by DSH's own preview types (Markdown, syntax highlighting, images, PDF, Office…). The plugin never reads a file, converts content or asks for write access.
@@ -25,7 +27,7 @@ This plugin fills that gap without replacing anything:
 - **One-click reveal**: while pinned, the preview header gains a crosshair button. One click expands the pinned tree to that file, scrolls it into view and highlights the whole row. Folded folders open level by level, the highlight follows when you preview another file, and unpinning hides the button.
 - **File/directory right-click into a conversation**: right-clicking a file or directory in the workspace tree adds **Paste into new conversation** and **Paste into recent conversation** at the end of the menu — a file quotes `File: <absolute path>`, a directory quotes `Directory: <absolute path>` (label with a trailing `/`); the quote fills the target composer without sending and switches to that conversation. It shares the **Paste into conversation** switch with the preview entries.
 - **About & support**: the last item in the icon's menu opens a built-in dialog that says which plugin it belongs to, with the QQ group **391528810**, the author's donation QR codes, the plugin version and the GitHub / Gitee repositories; **Plugin details ›** at the bottom opens the bundle's page in DSH's Plugins panel for enabling, disabling or configuring it, and clicking a QR code enlarges it inside DSH instead of opening a browser.
-- **19 UI languages**: wording follows the DSH language live. The published artifact is a single `client.js` — no build step, no extra runtime dependencies, plain JavaScript.
+- **19 UI languages**: wording follows the DSH language live. The published artifacts are `client.js` plus the lazy `client.fold-core.js` and per-language `client.fold-<group>.js` chunks loaded on demand the first time code folding is used — no build step, no extra runtime dependencies, plain JavaScript.
 
 ## Screenshots
 
@@ -33,7 +35,7 @@ This plugin fills that gap without replacing anything:
 
 | ② Tree menu | ③ Right-click on a selection |
 | --- | --- |
-| ![Screenshot: the tree menu with pin, new-tab / in-place preview, show hidden files, ten feature switches and About & support](../images/preview-menu.en.webp) | ![Screenshot: after selecting code, the right-click menu with three items: Copy selection / Paste into new conversation / Paste into recent conversation](../images/preview-selection.en.webp) |
+| ![Screenshot: the tree menu with pin, new-tab / in-place preview, show hidden files, eleven feature switches and About & support](../images/preview-menu.en.webp) | ![Screenshot: after selecting code, the right-click menu with three items: Copy selection / Paste into new conversation / Paste into recent conversation](../images/preview-selection.en.webp) |
 
 | ④ Reference lands in the composer | ⑤ Segmented preview for oversized files |
 | --- | --- |

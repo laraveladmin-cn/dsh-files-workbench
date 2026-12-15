@@ -15,6 +15,8 @@
 
 ## Tính năng
 
+- **Xem trước JSON (gấp và JSON5, bật theo mặc định)**: `.json`/`.jsonc`/`.json5` mở trong cây JSON có thể gấp (gốc mở rộng, vùng chứa lồng nhau thu gọn, mở rộng/thu gọn tất cả); chuyển sang mã nguồn để tô sáng JSON5; JSON nghiêm ngặt có tùy chọn dự phòng JSON5; hỗ trợ tìm kiếm, chọn và tự động làm mới; có thể tắt trong menu.
+- **Xem trước mã có thể gấp (bật theo mặc định)**: các tệp mã như JS/TS/JSX/TSX, Python, Java, C/C++, Go, Rust, PHP, mẫu Blade (`.blade.php`/`.blade`), CSS/SCSS/Sass/Less, HTML, YAML, SQL, XML và Vue mở trực tiếp trong xem trước hiện có với gấp/mở rộng; chế độ xem HTML do máy chủ kết xuất vẫn có trong «Mở bằng»; Blade gấp các chỉ thị khối như `@if`, `@foreach` và `@section`. Có thể tắt bằng công tắc «Xem trước gấp mã» trong menu.
 - **Trang gốc được tăng cường**: trang Tệp không bị thay thế hay vẽ lại — chỉ có một biểu tượng lối vào và menu của nó được tiêm vào; hàng ghim hiển thị “Ghim” kèm nhãn trạng thái “Đã ghim / Chưa ghim” ở bên phải.
 - **Ghim khi mở**: khi tab cây xuất hiện, ghim sáng lên và thanh bên chia đôi (cây bên trái, bản xem trước bên phải); trạng thái ghim được ghi nhớ theo phiên, và thao tác bỏ ghim thủ công không bị tự động bật lại.
 - **Bản xem trước gốc**: hiển thị Markdown, tô sáng cú pháp, hình ảnh / PDF / Office đều dùng các kiểu xem trước của chính host; plugin không bao giờ đọc hay chuyển đổi nội dung tệp.

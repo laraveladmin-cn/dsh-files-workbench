@@ -5,7 +5,7 @@
 <!--LANG_SWITCH-->
 [简体中文](../../README.md) · [繁體中文](zh-Hant.md) · [English](en.md) · [العربية](ar.md) · [Deutsch](de.md) · [Español](es.md) · [Français](fr.md) · [हिन्दी](hi.md) · **Bahasa Indonesia** · [Italiano](it.md) · [日本語](ja.md) · [한국어](ko.md) · [Nederlands](nl.md) · [Polski](pl.md) · [Português](pt.md) · [Русский](ru.md) · [ไทย](th.md) · [Türkçe](tr.md) · [Tiếng Việt](vi.md)
 
-`dsh-files-workbench` · v0.19.5 · macOS / Windows / Linux · DSH `>= 0.2.2-rc.5` · MIT
+`dsh-files-workbench` · v0.21.0 · macOS / Windows / Linux · DSH `>= 0.2.2-rc.5` · MIT
 
 ## Masalah yang dipecahkan
 
@@ -13,6 +13,8 @@ Di halaman “File” asli DSH, pohon minggir untuk pratinjau dan klik berikutny
 
 Plugin ini mengisi celah itu tanpa menggantikan apa pun:
 
+- **Pratinjau JSON (lipat & JSON5, aktif secara default)**: `.json`/`.jsonc`/`.json5` dibuka dalam pohon JSON yang dapat dilipat (root terbuka, kontainer bersarang terlipat, bentangkan/lipat semua); beralih ke sumber untuk sorotan JSON5; JSON ketat menawarkan fallback JSON5; pencarian, seleksi, dan penyegaran otomatis didukung; matikan di menu.
+- **Pratinjau kode lipat (aktif secara default)**: file kode seperti JS/TS/JSX/TSX, Python, Java, C/C++, Go, Rust, PHP, template Blade (`.blade.php`/`.blade`), CSS/SCSS/Sass/Less, HTML, YAML, SQL, XML, dan Vue dibuka langsung di pratinjau yang ada dengan lipat/bentang; tampilan HTML terender host tetap tersedia di «Buka dengan»; Blade melipat direktif blok seperti `@if`, `@foreach`, dan `@section`. Matikan lewat sakelar «Pratinjau lipat kode» di menu.
 - **Halaman asli, ditingkatkan**: jalur, segarkan, pencarian, dan menu VS Code tetap di tempatnya; satu-satunya tambahan adalah **ikon “pohon ruang kerja”** di kanan header tersebut. Ikon ini membuka menu berisi lima item — **Sematkan** (dengan label status “Disematkan / Belum disematkan” di kanan), **Tab baru per file**, **Pratinjau di tempat** (kedua baris pratinjau menampilkan tanda centang untuk mode saat ini dan hanya muncul saat tersemat), **Tampilkan file dan folder tersembunyi** (pohon ikut mencantumkan entri tersembunyi saat dipilih), dan **Tentang & dukungan** — dengan garis pemisah antara “Tampilkan file dan folder tersembunyi” dan “Tentang & dukungan”. Memilih sebuah baris membiarkan menu tetap terbuka sehingga Anda bisa mengganti beberapa opsi berturut-turut.
 - **Tersemat saat dibuka**: begitu tab pohon muncul, sematan menyala dan bilah samping kanan terbagi menjadi dua panel — pohon di kiri, pratinjau di kanan. Status sematan diingat per sesi, dan pelepasan sematan secara manual tidak diaktifkan kembali secara diam-diam.
 - **Pratinjau asli**: isi file dirender oleh tipe pratinjau milik DSH sendiri (Markdown, penyorotan sintaks, gambar, PDF, Office…). Plugin tidak pernah membaca file, mengonversi isi, atau meminta akses tulis.

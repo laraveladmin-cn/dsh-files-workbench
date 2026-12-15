@@ -75,6 +75,8 @@
          * @returns `{ kind, row, line }` for a plain-text or highlighted-code row.
          */
         function navRowAndLine(element) {
+          const fold = typeof codeFoldRowInfo === 'function' ? codeFoldRowInfo(element) : undefined
+          if (fold !== undefined) return fold
           const plain = element.closest('[data-textpreview-line]')
           if (plain !== null && plain !== undefined && plain.closest(NAV_PLAIN_BODY) !== null) {
             const line = Number(plain.getAttribute('data-textpreview-line'))

@@ -5,7 +5,7 @@
 <!--LANG_SWITCH-->
 [简体中文](../../README.md) · [繁體中文](zh-Hant.md) · [English](en.md) · [العربية](ar.md) · [Deutsch](de.md) · [Español](es.md) · [Français](fr.md) · [हिन्दी](hi.md) · [Bahasa Indonesia](id.md) · [Italiano](it.md) · [日本語](ja.md) · [한국어](ko.md) · [Nederlands](nl.md) · **Polski** · [Português](pt.md) · [Русский](ru.md) · [ไทย](th.md) · [Türkçe](tr.md) · [Tiếng Việt](vi.md)
 
-`dsh-files-workbench` · v0.19.5 · macOS / Windows / Linux · DSH `>= 0.2.2-rc.5` · MIT
+`dsh-files-workbench` · v0.21.0 · macOS / Windows / Linux · DSH `>= 0.2.2-rc.5` · MIT
 
 ## Jaki problem rozwiązuje
 
@@ -13,6 +13,8 @@ Na natywnej stronie „Pliki” w DSH drzewo ustępuje miejsca podglądowi, a ko
 
 Ta wtyczka wypełnia tę lukę, niczego nie zastępując:
 
+- **Podgląd JSON (zwijanie i JSON5, domyślnie włączony)**: `.json`/`.jsonc`/`.json5` otwierają się w zwijanym drzewie JSON (korzeń rozwinięty, zagnieżdżone kontenery zwinięte, rozwiń/zwiń wszystko); przełącz na źródło, aby zobaczyć podświetlanie JSON5; ścisły `.json` oferuje fallback JSON5; obsługiwane są wyszukiwanie, zaznaczanie i automatyczne odświeżanie; można wyłączyć w menu.
+- **Podgląd kodu ze zwijaniem (domyślnie włączony)**: pliki kodu, m.in. JS/TS/JSX/TSX, Python, Java, C/C++, Go, Rust, PHP, szablony Blade (`.blade.php`/`.blade`), CSS/SCSS/Sass/Less, HTML, YAML, SQL, XML i Vue, otwierają się bezpośrednio w dotychczasowym podglądzie ze zwijaniem/rozwijaniem; wyrenderowany podgląd HTML hosta pozostaje dostępny w „Otwórz za pomocą”; Blade zwija dyrektywy blokowe, np. `@if`, `@foreach` i `@section`. Można wyłączyć przełącznikiem „Podgląd zwijania kodu” w menu.
 - **Natywna strona, wzbogacona**: ścieżka, odświeżanie, wyszukiwanie i menu VS Code pozostają dokładnie tam, gdzie były; jedynym dodatkiem jest jedna **ikona drzewa obszaru roboczego** po prawej stronie nagłówka. Otwiera ona menu z pięcioma wierszami — **Przypnij** (z etykietą stanu „Przypięte / Nieprzypięte” po prawej), **Nowa karta dla każdego pliku**, **Podgląd w miejscu** (dwa wiersze podglądu pokazują znacznik bieżącego trybu i pojawiają się tylko przy przypiętym drzewie), **Pokaż ukryte pliki i foldery** (drzewo pokazuje wtedy także ukryte pozycje), separator oraz **O wtyczce i wsparcie**. Wybór wiersza nie zamyka menu, więc można przełączyć kilka opcji pod rząd.
 - **Przypięte przy otwarciu**: gdy tylko pojawi się karta drzewa, pinezka zapala się, a prawy pasek boczny dzieli się na dwa panele — drzewo po lewej, podgląd po prawej. Stan pinezki jest zapamiętywany dla sesji, a ręczne odpięcie nie jest po cichu ponownie włączane.
 - **Natywny podgląd**: zawartość plików jest renderowana przez własne typy podglądu DSH (Markdown, kolorowanie składni, obrazy, PDF, Office…). Wtyczka nigdy nie czyta pliku, nie konwertuje treści i nie żąda prawa zapisu.

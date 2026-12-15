@@ -13,7 +13,8 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-import { ORDER, assemble } from '../scripts/build-client.mjs'
+import { ORDER, assemble, assembleFoldChunks, assembleJsonChunk } from '../scripts/build-client.mjs'
+import { gzipSync } from 'node:zlib'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const SRC_DIR = path.join(ROOT, 'src', 'client')
@@ -45,4 +46,36 @@ test('client.js is assembled from the current sections', () => {
     'client.js must carry the assembled banner',
   )
   assert.equal(client, assemble(), 'run `npm run build` — client.js is stale')
+})
+
+test('the lazy Momoa JSON chunk is fresh and self-contained', () => {
+  const chunk = assembleJsonChunk()
+  const text = fs.readFileSync(path.join(ROOT, chunk.name), 'utf8')
+  assert.equal(text, chunk.text, 'run `npm run build` — client.json.js is stale')
+  assert.ok(text.startsWith('/*! dsh-files-workbench — lazy Momoa 3.3.13'), 'JSON chunk banner is missing')
+  assert.ok(text.includes("chunk: 'client.json.js'"), 'JSON chunk registration is missing')
+  assert.ok(!/\beval\s*\(/.test(text), 'JSON chunk must not use eval')
+  assert.ok(fs.existsSync(path.join(ROOT, 'vendor', 'momoa', 'LICENSE')))
+})
+
+test('the lazy CodeMirror chunks are fresh and within the DOC-17 budget', () => {
+  const chunks = assembleFoldChunks()
+  assert.ok(chunks.has('client.fold-core.js'))
+  assert.ok(chunks.size >= 14)
+  let gzipTotal = 0
+  for (const [name, fresh] of chunks) {
+    const chunk = fs.readFileSync(path.join(ROOT, name), 'utf8')
+    assert.equal(chunk, fresh, `run \`npm run build\` — ${name} is stale`)
+    assert.ok(chunk.startsWith('/*! dsh-files-workbench — lazy CodeMirror chunk'), `${name}: banner is missing`)
+    assert.ok(chunk.includes(`chunk: '${name}'`), `${name}: chunk registration is missing`)
+    assert.ok(chunk.includes("id: 'dsh-files-workbench'"), `${name}: chunk owner id is missing`)
+    assert.ok(!/\beval\s*\(/.test(chunk), `${name} must not use eval`)
+    assert.ok(!/new\s+Function\s*\(/.test(chunk), `${name} must not use new Function`)
+    gzipTotal += gzipSync(Buffer.from(chunk)).length
+  }
+  assert.ok(gzipTotal <= 400 * 1024, `fold chunks total ${gzipTotal} bytes gzip exceeds 400 KiB`)
+  const core = fs.readFileSync(path.join(ROOT, 'client.fold-core.js'), 'utf8')
+  assert.ok(core.includes('__dshFilesWorkbenchFoldCore'), 'core chunk must expose the shared namespace table')
+  const blade = fs.readFileSync(path.join(ROOT, 'client.fold-blade.js'), 'utf8')
+  assert.ok(blade.includes('createLanguage'), 'Blade chunk must export its language factory')
 })

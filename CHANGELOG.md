@@ -1,5 +1,33 @@
 # 变更记录 · Changelog
 
+## 0.22.0 — 2026-12-15
+
+### 新增：JSON / JSON5 预览折叠与源码高亮（DOC-16，P0 主体）
+
+- 新增第十二个功能开关「JSON 预览（折叠与 JSON5）」（`features.jsonPreview`，默认开）；通过宿主公开的 `documentPreviews` 扩展点注册 `dsh-files-workbench/json-preview`，接管 `.json`、`.jsonc`、`.json5`，不新建 tab 类型、不改宿主 DOM；开关关闭立即回退宿主「代码/纯文本」候选。
+- 默认受控 JSON 树：根节点展开、顶层子节点可见（嵌套容器默认折叠）；箭头/键名点击、Enter/Space、左右方向键折叠展开；全部展开/全部折叠；树行显示键名、原文值/容器摘要与复制原值按钮；保留重复键、`__proto__` 等键、`9007199254740993` 等大整数原文、注释与单引号 JSON5 语法。
+- JSON5 源码视图：树/源码切换；Momoa 3.3.13 tokens（注释/键/字符串/常量/标点/标识符）映射宿主 `--shiki-token-*`；源码行号在独立 gutter（不进入搜索/选区文本）。`.json` 严格解析失败但 JSON5 可解析时显示错误条 +「按 JSON5 查看」按钮；纯非法内容显示行列错误并回退源码。
+- 兼容：JSON 树搜索（跨折叠分支命中、当前命中自动展开祖先并滚动，行高亮）、源码视图沿用宿主纯文本搜索；树选区以 `textOnly` 进入 DOC-08 选中菜单，源码选区保留精确行列；自动刷新/重载、行定位、`workspace-file/too-large` 分段入口、大文件（>5 MiB 或 >50,000 行）源码降级；超过 5,000 节点/128 深度的树降级源码并提示。
+- 依赖与包体：`@humanwhocodes/momoa@3.3.13`（Apache-2.0）打入惰性 `client.json.js` 分块（约 20 KB gzip；开关关闭/未打开 JSON 文件不加载）；`vendor/momoa/LICENSE`、`NOTICE` 与 `THIRD_PARTY_NOTICES.md` 保留许可。
+- 注释案例：新增 `docs/demo/json5-comments-demo.json5`（API 响应示例，每个字段行右侧都有字段说明注释）；树视图按 Momoa 注释 token 把注释关联到字段并在对应行显示 `// 注释`（根/数组标量项除外），注释可被搜索命中；源码视图显示注释 token。
+- 测试：`test/json-preview.test.mjs` 覆盖 demo 解析（126 节点/36 顶层成员）、注释案例 34 个字段注释、严格 JSON 回退、重复键/大整数/`__proto__`、树展开集合、源码 token 行、复制序列化、19 语言 JSON 文案；`npm test` 共 249 项通过。
+- 已补：行级复制菜单（复制值 / 复制 JSON / 复制格式化 JSON / 复制路径，复制值保持数字原文、字符串解码，容器 2 空格 JSON5；1 MiB 上限）；树搜索文本级 `<mark>` 高亮；19 语言 README/DETAIL 与上游提案材料 [上游提案-02](docs/上游提案-02-DSH原生JSON5高亮.md)。仍待：上游实际提交、源码视图 `params.line`/大文件/CDP too-large 分段入口等逐项复验（见实现记录 §56.3）。
+
+## 0.21.0 — 2026-12-15
+
+### 新增：多语言代码预览折叠（DOC-17）
+
+- 新增第十一个功能开关「代码折叠预览」（`features.codeFolding`，默认开）。开关开启时，支持的代码文件在宿主原有预览标签内直接显示带折叠的只读 CodeMirror 预览，不再需要先选择查看器或打开额外页面。
+- 支持语言：JS/TS/JSX/TSX、Python、Java、C/C++、Go、Rust、PHP、**PHP Blade 模板（`.blade.php`/`.blade`）**、**CSS/SCSS/Sass/Less**、HTML/HTM/XHTML、YAML、SQL、XML、Vue。HTML 的宿主渲染预览仍保留在「打开方式」下拉中，可随时切回；`.blade.php` 用复合后缀优先于 `.php`，普通 `.php` 行为不变。
+- 折叠交互：gutter 折叠标记、折叠/展开当前、全部折叠/全部展开、行号、语法高亮（映射宿主 `--shiki-token-*` 令牌）、自动换行、复制代码、主题/窄栏/19 语言、加载/空/错误/降级态。Blade 额外折叠 `@if/@endif`、`@foreach/@endforeach`、`@forelse/@empty/@endforelse`、`@section/@endsection`、`@push/@endpush`、`@php/@endphp`、`@verbatim/@endverbatim` 等块指令，忽略注释/字符串/`@verbatim` 内的指令。
+- 既有功能适配为 P0：DOC-12 搜索（折叠文本可命中，命中自动展开并高亮）、DOC-08 选中入对话（精确 1-based 行列引用、右键三项）、DOC-01 代码点击跳转、自动刷新/重载、行定位、超限分段入口、大文件 5 MiB/50,000 行降级、复制代码与只读保护。
+- 包体与延迟加载：CodeMirror 6 核心与语言包按语言族打成 `client.fold-core.js` + 14 个 `client.fold-<group>.js` 延迟分块（总计约 391 KB gzip，在 400 KiB 预算内；通过宿主 `require.async` 先载共享核心，再只载当前语言所在分块）；开关关闭时首屏不加载编辑器，按语言分块实际按需加载。`client.js` 仍为单入口，源码新增 `81`–`85` 分节且每节 ≤800 行。
+- 许可：CodeMirror/Lezer 为 MIT，新增 `THIRD_PARTY_NOTICES.md`；`npm test` 校验分块新鲜度、无 `eval`/`new Function`、关键实现与 19 语言文案；`npm run check` 全绿。
+- 全语言自检：按 FR-58 对 20 个语言 id / 32 个浏览器样例逐项验证高亮与折叠；所有样例均产生 token 颜色（每语言 3–6 色），有块结构的样例均存在可见折叠标记并成功折叠；`.blade` 的指令/回显装饰、无标签 PHP plain 模式、全部扩展名变体已覆盖。
+- 修复（用户抽查）：无 `<?php`/`<?=` 起始标签的纯 `.php` 片段此前被 CodeMirror 当 HTML 解析而丢失高亮/折叠；现在检测到无标签 PHP 时使用 `php({ plain: true })`，恢复宿主 Shiki 原有的 PHP 高亮并支持函数/类/数组/控制块折叠；带标签文件仍走正常 PHP+HTML 模式。
+- 实测（隔离宿主 DSH + headless Chrome）：默认打开 JS/HTML/BLADE/CSS/SCSS/Sass/Less 均进入「代码（可折叠）」；Blade `@if` 折叠、HTML 折叠、全部展开、搜索 1/2 命中与自动展开、选中右键三项、代码跳转悬停下划线、HTML 切回渲染预览并切回代码折叠、开关关闭回退宿主预览/再开启恢复、自动刷新、超过 50,000 行降级只读文本、`workspace-file/too-large` 显示分段预览入口；`client.fold-core.js` 与对应语言分块仅在支持文件预览时加载（浏览器实测加载了 core/js/blade/styles/html，未加载 python 等无关分块）。
+- 上游：新增 [docs/上游提案-01-DSH原生代码折叠.md](docs/上游提案-01-DSH原生代码折叠.md)（issue/PR 正文与设计/验证材料；**未实际提交**，当前环境无上游仓库凭据）。
+
 ## 0.19.6 — 2026-12-15
 
 ### 修复：选项菜单被分栏线切开 + 市场预览图缺少中文版

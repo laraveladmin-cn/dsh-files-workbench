@@ -83,6 +83,8 @@
         function searchCompute(context, query, caseSensitive) {
           if (query === '') return { matches: [], capped: false }
           if (context.kind === 'segmented') return searchSegmentedCompute(context, query, caseSensitive)
+          if (context.kind === 'codefold') return codeFoldSearchCompute(context, query, caseSensitive)
+          if (context.kind === 'json') return jsonSearchCompute(context, query, caseSensitive)
           const limit = SEARCH_MAX_MATCHES
           if (context.kind === 'code' || context.kind === 'plain') {
             const rows = searchLineRows(context.body, context.kind)
@@ -127,6 +129,14 @@
             searchSegmentedApply(context, index)
             return
           }
+          if (context.kind === 'codefold') {
+            codeFoldSearchApply(context, index)
+            return
+          }
+          if (context.kind === 'json') {
+            jsonSearchApply(context, index)
+            return
+          }
           const matches = context.matches ?? []
           const ranges = []
           for (const match of matches) {
@@ -144,6 +154,14 @@
           if (match === undefined) return
           if (context.kind === 'segmented') {
             searchSegmentedJump(context, index)
+            return
+          }
+          if (context.kind === 'codefold') {
+            codeFoldSearchJump(context, index)
+            return
+          }
+          if (context.kind === 'json') {
+            jsonSearchJump(context, index)
             return
           }
           if (match.row !== undefined && context.rows !== undefined) {

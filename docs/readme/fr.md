@@ -5,7 +5,7 @@
 <!--LANG_SWITCH-->
 [简体中文](../../README.md) · [繁體中文](zh-Hant.md) · [English](en.md) · [العربية](ar.md) · [Deutsch](de.md) · [Español](es.md) · **Français** · [हिन्दी](hi.md) · [Bahasa Indonesia](id.md) · [Italiano](it.md) · [日本語](ja.md) · [한국어](ko.md) · [Nederlands](nl.md) · [Polski](pl.md) · [Português](pt.md) · [Русский](ru.md) · [ไทย](th.md) · [Türkçe](tr.md) · [Tiếng Việt](vi.md)
 
-`dsh-files-workbench` · v0.19.5 · macOS / Windows / Linux · DSH `>= 0.2.2-rc.5` · MIT
+`dsh-files-workbench` · v0.21.0 · macOS / Windows / Linux · DSH `>= 0.2.2-rc.5` · MIT
 
 ## Ce que cela résout
 
@@ -13,6 +13,8 @@ Sur la page Fichiers native de DSH, l’arborescence laisse sa place à l’aper
 
 Ce plugin comble ce manque sans rien remplacer :
 
+- **Aperçu JSON (repli et JSON5, activé par défaut)** : `.json`/`.jsonc`/`.json5` s’ouvrent dans un arbre JSON pliable (racine déployée, conteneurs imbriqués repliés, tout déplier/replier) ; basculez vers la source pour la coloration JSON5 ; le JSON strict propose un repli JSON5 ; recherche, sélection et actualisation automatique prises en charge ; désactivable dans le menu.
+- **Aperçu du code pliable (activé par défaut)**: les fichiers JS/TS/JSX/TSX, Python, Java, C/C++, Go, Rust, PHP, modèles Blade (`.blade.php`/`.blade`), CSS/SCSS/Sass/Less, HTML, YAML, SQL, XML et Vue s’ouvrent directement dans l’aperçu existant avec repli/dépli ; la vue HTML rendue de l’hôte reste disponible via « Ouvrir avec » ; Blade replie les directives de bloc comme `@if`, `@foreach` et `@section`. Désactivable via l’interrupteur « Pliage du code » du menu.
 - **Page native, enrichie** : chemin, actualiser, recherche et menu VS Code restent exactement à leur place ; la seule addition est une **icône d’arborescence de l’espace de travail** à droite de cet en-tête. Elle ouvre un menu à cinq entrées : **Épingler** (avec l’état « Épinglé / Non épinglé » à droite), **Nouvel onglet par fichier**, **Aperçu sur place** (les deux entrées d’aperçu affichent une coche pour le mode courant et n’apparaissent que lorsque l’arborescence est épinglée), **Afficher les fichiers et dossiers cachés** (l’arborescence affiche alors aussi les entrées cachées), un séparateur, et **À propos & soutien**. Choisir une entrée laisse le menu ouvert, pour enchaîner plusieurs réglages.
 - **Épinglée à l’ouverture** : dès que l’onglet de l’arborescence apparaît, l’épingle s’allume et la barre latérale droite se divise en deux volets — arborescence à gauche, aperçu à droite. L’état de l’épingle est mémorisé par session, et un désépinglage manuel n’est pas réactivé silencieusement.
 - **Aperçu natif** : le contenu des fichiers est rendu par les types d’aperçu de DSH lui-même (Markdown, coloration syntaxique, images, PDF, Office…). Le plugin ne lit jamais un fichier, ne convertit aucun contenu et ne demande aucun droit d’écriture.

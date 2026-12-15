@@ -15,6 +15,8 @@
 
 ## Fitur
 
+- **Pratinjau JSON (lipat & JSON5, aktif secara default)**: `.json`/`.jsonc`/`.json5` dibuka dalam pohon JSON yang dapat dilipat (root terbuka, kontainer bersarang terlipat, bentangkan/lipat semua); beralih ke sumber untuk sorotan JSON5; JSON ketat menawarkan fallback JSON5; pencarian, seleksi, dan penyegaran otomatis didukung; matikan di menu.
+- **Pratinjau kode lipat (aktif secara default)**: file kode seperti JS/TS/JSX/TSX, Python, Java, C/C++, Go, Rust, PHP, template Blade (`.blade.php`/`.blade`), CSS/SCSS/Sass/Less, HTML, YAML, SQL, XML, dan Vue dibuka langsung di pratinjau yang ada dengan lipat/bentang; tampilan HTML terender host tetap tersedia di «Buka dengan»; Blade melipat direktif blok seperti `@if`, `@foreach`, dan `@section`. Matikan lewat sakelar «Pratinjau lipat kode» di menu.
 - **Halaman asli, ditingkatkan**: halaman File tidak diganti atau digambar ulang — hanya satu ikon masuk dan menunya yang disuntikkan; baris sematan bertuliskan **“Sematkan”** dengan status **“Disematkan / Belum disematkan”** di kanan.
 - **Tersemat saat dibuka**: saat tab pohon muncul, sematan menyala dan bilah samping terbagi (pohon di kiri, pratinjau di kanan); status sematan diingat per sesi dan pelepasan sematan manual tidak diaktifkan kembali secara diam-diam.
 - **Pratinjau asli**: render Markdown, penyorotan sintaks, gambar / PDF / Office semuanya memakai tipe pratinjau milik host; plugin tidak pernah membaca atau mengonversi isi file.

@@ -239,10 +239,10 @@
             const rect = buttonRef.current?.getBoundingClientRect?.()
             if (rect === undefined || rect === null) return
             /* One row per entry, a hairline per divider, and the panel padding:
-             * pinned 16 rows (pin, two modes, hidden entries, ten switches, the
-             * cleanup command, support) or unpinned 14 (no mode rows). The
+             * pinned 17 rows (pin, two modes, hidden entries, eleven switches,
+             * the cleanup command, support) or unpinned 15 (no mode rows). The
              * estimate only shifts the menu up when it would leave the window. */
-            const estimated = pinned ? 16 * 30 + 2 * 9 + 12 : 14 * 30 + 2 * 9 + 12
+            const estimated = pinned ? 18 * 30 + 2 * 9 + 12 : 16 * 30 + 2 * 9 + 12
             /* Right-align the popover with its trigger, like the host menus.
              * Aligning by a fixed left would leave a gap when the Chinese
              * labels make the panel narrower than its English cap. The menu is
@@ -454,6 +454,20 @@
               checked: state.features.closeAllMenu !== false,
               probe: 'data-files-workbench-toggle-close-all-menu',
               onClick: () => choose(() => setFeature('closeAllMenu', state.features.closeAllMenu === false)),
+            }),
+            h(MenuItem, {
+              label: codeFoldText('menuToggle'),
+              icon: h(IconCode),
+              checked: state.features.codeFolding !== false,
+              probe: 'data-files-workbench-toggle-code-folding',
+              onClick: () => choose(() => setFeature('codeFolding', state.features.codeFolding === false)),
+            }),
+            h(MenuItem, {
+              label: jsonPreviewText('menuToggle'),
+              icon: h(IconCode),
+              checked: state.features.jsonPreview !== false,
+              probe: 'data-files-workbench-toggle-json-preview',
+              onClick: () => choose(() => setFeature('jsonPreview', state.features.jsonPreview === false)),
             }),
             h('div', { style: style.menuDivider, role: 'separator' }),
             h(MenuItem, {

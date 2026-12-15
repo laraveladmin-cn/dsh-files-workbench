@@ -15,6 +15,8 @@
 
 ## Recursos
 
+- **Visualização JSON (dobrar e JSON5, ativada por padrão)**: `.json`/`.jsonc`/`.json5` abrem em uma árvore JSON dobrável (raiz expandida, contêineres aninhados recolhidos, expandir/recolher tudo); alterne para código-fonte para realce JSON5; JSON estrito oferece fallback JSON5; busca, seleção e atualização automática suportadas; desative no menu.
+- **Visualização de código dobrável (ativada por padrão)**: arquivos de código como JS/TS/JSX/TSX, Python, Java, C/C++, Go, Rust, PHP, templates Blade (`.blade.php`/`.blade`), CSS/SCSS/Sass/Less, HTML, YAML, SQL, XML e Vue abrem diretamente na visualização existente com dobrar/expandir; a visualização HTML renderizada do host continua disponível em “Abrir com”; o Blade dobra diretivas de bloco como `@if`, `@foreach` e `@section`. Pode ser desativado no interruptor “Dobrar código” do menu.
 - **Página nativa, aprimorada**: a página Arquivos não é substituída nem redesenhada — apenas um ícone de entrada e seu menu são injetados; a linha de fixação mostra «Fixar» com o estado «Fixado / Não fixado» à direita.
 - **Fixada ao abrir**: quando a aba da árvore aparece, a fixação acende e a barra lateral se divide (árvore à esquerda, visualização à direita); o estado da fixação é lembrado por sessão, e um desfixar manual não é reativado silenciosamente.
 - **Visualização nativa**: renderização Markdown, realce de sintaxe, imagens / PDF / Office usam os tipos de visualização do próprio host; o plugin nunca lê nem converte o conteúdo dos arquivos.

@@ -164,4 +164,6 @@
             if (searchHlOverlay.isConnected === true) searchHlOverlay.remove()
             searchHlOverlay = null
           }
+          if (typeof codeFoldSearchClearAll === 'function') codeFoldSearchClearAll()
+          if (typeof jsonSearchClearAll === 'function') jsonSearchClearAll()
         }

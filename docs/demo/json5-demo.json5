@@ -1,0 +1,101 @@
+// JSON5 预览验证文件（dsh-files-workbench · DOC-16 草案配套样例）
+// 用法：在 DSH 右侧「工作区文件」树中打开本文件。
+// 期望：默认进入 JSON 树视图；对象/数组节点可折叠展开、全部展开/全部折叠；
+// 切到「源码」时可看到本注释与原始格式，且注释/键/字符串/数字都有 JSON5 语法高亮；
+// 不应出现解析错误。
+{
+  // ── 1. 基础 JSON 兼容写法 ────────────────────────────────────────────────
+  name: 'dsh-files-workbench',
+  description: "JSON5 demo: single quotes, double quotes, comments and trailing commas",
+  version: '0.20.0',
+  enabled: true,
+  deprecated: false,
+  nothing: null,
+
+  // 嵌套结构用于验证折叠/展开：顶层对象默认展开，嵌套对象默认折叠；
+  // 点击箭头或键名可展开，再次点击折叠；折叠行应显示子项数量摘要。
+  nested: {
+    level1: {
+      level2: {
+        level3: ['折叠我', '再展开', '再折叠'],
+        level3Object: { answer: 42, question: 'life, the universe and everything' },
+      },
+    },
+    emptyObject: {},
+    emptyArray: [],
+  },
+
+  // ── 2. 数组与尾逗号（对象和数组都允许单个尾逗号）──────────────────────
+  trailingCommaObject: {
+    first: 1,
+    second: 2,
+  },
+  trailingCommaArray: [1, 2, 3,],
+  matrix: [
+    [1, 2, 3],
+    [4, 5, 6],
+  ],
+
+  // ── 3. 键：无引号标识符；含空格/符号时用单引号或双引号 ─────────────────
+  'quoted-key': 'value',
+  "key with spaces": 'value',
+  $dollar: 'valid identifier',
+  _underscore: 'valid identifier',
+  中文键: '中文无引号键（ECMAScript IdentifierName）',
+
+  // ── 4. 字符串：单引号、转义、跨行（反斜杠续行）────────────────────────
+  singleQuoted: 'I can use "double quotes" here',
+  escaped: 'line1\nline2\ttabbed \u4f60\u597d \'quoted\'',
+  multiline: "Look, Mom! \
+No \\n's!",
+  emoji: '折叠预览 🚀',
+  longString: '这是一段较长的字符串，用来验证长值折叠/换行显示：abcdefghijklmnopqrstuvwxyz-0123456789-ABCDEFGHIJKLMNOPQRSTUVWXYZ-abcdefghijklmnopqrstuvwxyz-0123456789',
+
+  // ── 5. 数字：十六进制、正号、前导/尾随小数点、Infinity、NaN ────────────
+  hexadecimal: 0xdecaf,
+  negativeHex: -0xFF,
+  positiveSign: +1,
+  leadingDecimalPoint: .8675309,
+  trailingDecimalPoint: 8675309.,
+  infinity: Infinity,
+  negativeInfinity: -Infinity,
+  notANumber: NaN,
+
+  // 大整数：解析/显示/复制时应保留原文数字，不应变成 9007199254740992
+  bigInteger: 9007199254740993,
+
+  // ── 6. 注释与尾逗号混合 ────────────────────────────────────────────────
+  users: [
+    // 行注释
+    { id: 1, name: 'Ada', /* 行内块注释 */ role: 'admin', },
+    { id: 2, name: 'Linus', role: 'user' },
+    /* 多行
+       块注释 */
+  ],
+
+  // ── 7. 折叠与搜索压力样例（items 默认折叠）─────────────────────────────
+  items: [
+    { id: 1, label: 'one', tags: ['a', 'b'] },
+    { id: 2, label: 'two', tags: ['c'] },
+    { id: 3, label: 'three', tags: [] },
+    { id: 4, label: 'four', tags: ['d', 'e', 'f'] },
+    { id: 5, label: 'five', tags: ['g'] },
+    { id: 6, label: 'six', tags: ['h', 'i'] },
+    { id: 7, label: 'seven', tags: ['j'] },
+    { id: 8, label: 'eight', tags: ['k', 'l'] },
+    { id: 9, label: 'nine', tags: ['m'] },
+    { id: 10, label: 'ten', tags: ['n', 'o', 'p'] },
+  ],
+
+  // 搜索验证：折叠 items 后按 Ctrl/⌘+F 搜 "seven" 或 "label" 应仍能计数，
+  // 跳到匹配项时自动展开其祖先并滚动到可见位置。
+  searchHint: '折叠后搜索 seven / label 仍应命中',
+
+  // 安全验证：__proto__ 作为普通数据键显示，不污染对象原型。
+  "__proto__": { "polluted": false },
+  constructor: 'also a normal data key',
+
+  // 重复键（可选 P1 警告）：按 JSON5 规范通常以最后一个为准。
+  duplicateKey: 'first',
+  duplicateKey: 'last',
+}

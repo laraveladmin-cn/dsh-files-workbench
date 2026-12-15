@@ -15,6 +15,8 @@
 
 ## Fonctionnalités
 
+- **Aperçu JSON (repli et JSON5, activé par défaut)** : `.json`/`.jsonc`/`.json5` s’ouvrent dans un arbre JSON pliable (racine déployée, conteneurs imbriqués repliés, tout déplier/replier) ; basculez vers la source pour la coloration JSON5 ; le JSON strict propose un repli JSON5 ; recherche, sélection et actualisation automatique prises en charge ; désactivable dans le menu.
+- **Aperçu du code pliable (activé par défaut)**: les fichiers JS/TS/JSX/TSX, Python, Java, C/C++, Go, Rust, PHP, modèles Blade (`.blade.php`/`.blade`), CSS/SCSS/Sass/Less, HTML, YAML, SQL, XML et Vue s’ouvrent directement dans l’aperçu existant avec repli/dépli ; la vue HTML rendue de l’hôte reste disponible via « Ouvrir avec » ; Blade replie les directives de bloc comme `@if`, `@foreach` et `@section`. Désactivable via l’interrupteur « Pliage du code » du menu.
 - **Page native, enrichie** : la page Fichiers n’est ni remplacée ni redessinée — une seule icône d’entrée et son menu sont injectés ; la ligne **Épingler** affiche à droite l’état « Épinglé / Non épinglé ».
 - **Épinglée à l’ouverture** : dès que l’onglet de l’arborescence apparaît, l’épingle s’allume et la barre latérale se divise (arborescence à gauche, aperçu à droite) ; l’état est mémorisé par session et un désépinglage manuel n’est pas réactivé silencieusement.
 - **Aperçu natif** : le rendu Markdown, la coloration syntaxique, les images / PDF / Office utilisent tous les types d’aperçu de l’hôte ; le plugin ne lit ni ne convertit aucun contenu de fichier.

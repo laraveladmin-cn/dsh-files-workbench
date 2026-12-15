@@ -37,7 +37,7 @@
         }
 
         /** The body markers a preview wrapper contains, in classification order. */
-        const SEARCH_BODY_MARKERS = [NAV_CODE_BODY, NAV_PLAIN_BODY, NAV_MARKDOWN_BODY, NAV_PDF_BODY, NAV_SEGMENTED_BODY, NAV_EXCEL_BODY]
+        const SEARCH_BODY_MARKERS = [NAV_CODE_BODY, NAV_PLAIN_BODY, NAV_MARKDOWN_BODY, NAV_PDF_BODY, NAV_SEGMENTED_BODY, NAV_EXCEL_BODY, '[data-files-workbench-code-fold]', '[data-files-workbench-json]']
 
         /** Whether one `data-sidebar-right-tab` node wraps a preview body. */
         function searchIsPreviewBodyNode(node) {
@@ -83,6 +83,10 @@
         function searchClassify(tabNode) {
           if (tabNode === undefined || tabNode === null) return { kind: 'none', hint: false }
           try {
+            const json = tabNode.querySelector('[data-files-workbench-json]')
+            if (json !== null) return { kind: 'json', body: json, hint: false }
+            const fold = tabNode.querySelector('[data-files-workbench-code-fold]')
+            if (fold !== null) return { kind: 'codefold', body: fold, hint: false }
             const code = tabNode.querySelector(NAV_CODE_BODY)
             if (code !== null) return { kind: 'code', body: code, hint: false }
             const plain = tabNode.querySelector(NAV_PLAIN_BODY)

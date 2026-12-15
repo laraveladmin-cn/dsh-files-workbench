@@ -15,6 +15,8 @@
 
 ## Funkcje
 
+- **Podgląd JSON (zwijanie i JSON5, domyślnie włączony)**: `.json`/`.jsonc`/`.json5` otwierają się w zwijanym drzewie JSON (korzeń rozwinięty, zagnieżdżone kontenery zwinięte, rozwiń/zwiń wszystko); przełącz na źródło, aby zobaczyć podświetlanie JSON5; ścisły `.json` oferuje fallback JSON5; obsługiwane są wyszukiwanie, zaznaczanie i automatyczne odświeżanie; można wyłączyć w menu.
+- **Podgląd kodu ze zwijaniem (domyślnie włączony)**: pliki kodu, m.in. JS/TS/JSX/TSX, Python, Java, C/C++, Go, Rust, PHP, szablony Blade (`.blade.php`/`.blade`), CSS/SCSS/Sass/Less, HTML, YAML, SQL, XML i Vue, otwierają się bezpośrednio w dotychczasowym podglądzie ze zwijaniem/rozwijaniem; wyrenderowany podgląd HTML hosta pozostaje dostępny w „Otwórz za pomocą”; Blade zwija dyrektywy blokowe, np. `@if`, `@foreach` i `@section`. Można wyłączyć przełącznikiem „Podgląd zwijania kodu” w menu.
 - **Natywna strona, wzbogacona**: strona „Pliki” nie jest zastępowana ani przerysowywana — wstrzykiwana jest tylko jedna ikona wejścia wraz z jej menu; wiersz przypięcia brzmi „Przypnij” i ma po prawej etykietę stanu „Przypięte / Nieprzypięte”.
 - **Przypięte przy otwarciu**: gdy pojawi się karta drzewa, pinezka zapala się, a pasek boczny dzieli się (drzewo po lewej, podgląd po prawej); stan pinezki jest zapamiętywany dla sesji, a ręczne odpięcie nie jest po cichu ponownie włączane.
 - **Natywny podgląd**: renderowanie Markdown, kolorowanie składni, obrazy / PDF / Office korzystają z własnych typów podglądu hosta; wtyczka nigdy nie czyta ani nie konwertuje zawartości plików.

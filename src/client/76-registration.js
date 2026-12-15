@@ -320,6 +320,12 @@
         // control aligned with the plugin's ninth switch.
         ctx.effect(() => installHotReloadFeature(), 'files-workbench: preview hot reload')
 
+        // Multi-language code folding (DOC-17): the switch is on by default;
+        // only the document-previews metadata is toggled, while the body slot
+        // stays registered. The lazy CodeMirror chunk loads on first use.
+        ctx.effect(() => installCodeFoldFeature(), 'files-workbench: code folding')
+        ctx.effect(() => installJsonPreviewFeature(), 'files-workbench: json preview')
+
         // Tab-menu "close all" (DOC-15): one right-click row closes every tab
         // of the captured session. The tenth switch removes the contribution
         // immediately without touching the host's own close rows.

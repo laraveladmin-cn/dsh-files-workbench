@@ -15,6 +15,8 @@
 
 ## Funzionalità
 
+- **Anteprima JSON (piega e JSON5, attiva per impostazione predefinita)**: `.json`/`.jsonc`/`.json5` si aprono in un albero JSON pieghevole (radice espansa, contenitori annidati compressi, espandi/comprimi tutto); passare al sorgente per l’evidenziazione JSON5; il JSON rigoroso offre il fallback JSON5; ricerca, selezione e aggiornamento automatico supportati; disattivabile dal menu.
+- **Anteprima codice pieghevole (attiva per impostazione predefinita)**: file di codice come JS/TS/JSX/TSX, Python, Java, C/C++, Go, Rust, PHP, template Blade (`.blade.php`/`.blade`), CSS/SCSS/Sass/Less, HTML, YAML, SQL, XML e Vue si aprono direttamente nell’anteprima esistente con comprimi/espandi; la vista HTML renderizzata dell’host resta disponibile in «Apri con»; Blade comprime direttive di blocco come `@if`, `@foreach` e `@section`. Si disattiva dall’interruttore «Piegamento del codice» nel menu.
 - **Pagina nativa, potenziata**: la pagina «File» non viene sostituita né ridisegnata — vengono iniettati solo un'icona di ingresso e il suo menu; la riga **Fissa** mostra a destra lo stato «Fissato / Non fissato».
 - **Fissato all'apertura**: quando compare la scheda dell'albero la puntina si illumina e la barra laterale si divide (albero a sinistra, anteprima a destra); lo stato della puntina viene ricordato per sessione e un fissaggio rimosso manualmente non viene riattivato in silenzio.
 - **Anteprima nativa**: rendering Markdown, evidenziazione della sintassi, immagini / PDF / Office usano tutti i tipi di anteprima dell'host; il plugin non legge né converte mai il contenuto dei file.

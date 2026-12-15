@@ -15,6 +15,8 @@
 
 ## Funciones
 
+- **Vista previa JSON (plegado y JSON5, activada por defecto)**: `.json`/`.jsonc`/`.json5` se abren en un árbol JSON plegable (raíz expandida, contenedores anidados plegados, expandir/plegar todo); cambie a código fuente para resaltado JSON5; JSON estricto ofrece alternativa JSON5; búsqueda, selección y actualización automática incluidas; se desactiva en el menú.
+- **Vista previa de código plegable (activada por defecto)**: archivos de código como JS/TS/JSX/TSX, Python, Java, C/C++, Go, Rust, PHP, plantillas Blade (`.blade.php`/`.blade`), CSS/SCSS/Sass/Less, HTML, YAML, SQL, XML y Vue se abren directamente en la vista previa existente con plegado y expansión; la vista HTML renderizada del host sigue disponible en «Abrir con»; Blade pliega directivas de bloque como `@if`, `@foreach` y `@section`. Se puede desactivar con el interruptor «Plegado de código» del menú.
 - **Página nativa, mejorada**: la página Archivos no se reemplaza ni se redibuja; solo se inyectan un icono de entrada y su menú; la fila **Fijar** muestra a la derecha el estado «Fijado / Sin fijar».
 - **Fijado al abrir**: en cuanto aparece la pestaña del árbol, la fijación se ilumina y la barra lateral se divide (árbol a la izquierda, vista previa a la derecha); el estado de fijación se recuerda por sesión y una desfijación manual no se vuelve a activar en silencio.
 - **Vista previa nativa**: el renderizado Markdown, el resaltado de sintaxis, las imágenes / PDF / Office usan los tipos de vista previa del propio host; el plugin nunca lee ni convierte el contenido de los archivos.

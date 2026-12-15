@@ -5,7 +5,7 @@
 <!--LANG_SWITCH-->
 [简体中文](../../README.md) · [繁體中文](zh-Hant.md) · [English](en.md) · [العربية](ar.md) · [Deutsch](de.md) · [Español](es.md) · [Français](fr.md) · [हिन्दी](hi.md) · [Bahasa Indonesia](id.md) · [Italiano](it.md) · [日本語](ja.md) · [한국어](ko.md) · [Nederlands](nl.md) · [Polski](pl.md) · [Português](pt.md) · [Русский](ru.md) · [ไทย](th.md) · **Türkçe** · [Tiếng Việt](vi.md)
 
-`dsh-files-workbench` · v0.19.5 · macOS / Windows / Linux · DSH `>= 0.2.2-rc.5` · MIT
+`dsh-files-workbench` · v0.21.0 · macOS / Windows / Linux · DSH `>= 0.2.2-rc.5` · MIT
 
 ## Hangi sorunu çözer
 
@@ -13,6 +13,8 @@ DSH'nin yerleşik “Dosyalar” sayfasında ağaç önizlemeye yer açar ve son
 
 Bu eklenti, hiçbir şeyin yerini almadan bu boşluğu doldurur:
 
+- **JSON önizlemesi (katlama ve JSON5, varsayılan açık)**: `.json`/`.jsonc`/`.json5` katlanabilir bir JSON ağacında açılır (kök açık, iç içe kapsayıcılar kapalı, tümünü aç/kapat); JSON5 sözdizimi vurgusu için kaynağa geçin; katı `.json` için JSON5 yedeği sunulur; arama, seçim ve otomatik yenileme desteklenir; menüden kapatılabilir.
+- **Katlanabilir kod önizlemesi (varsayılan olarak açık)**: JS/TS/JSX/TSX, Python, Java, C/C++, Go, Rust, PHP, Blade şablonları (`.blade.php`/`.blade`), CSS/SCSS/Sass/Less, HTML, YAML, SQL, XML ve Vue gibi kod dosyaları mevcut önizlemede doğrudan katlama/açma ile açılır; ana makinenin işlenmiş HTML görünümü «Birlikte aç» altında kullanılabilir kalır; Blade, `@if`, `@foreach` ve `@section` gibi blok yönergelerini katlar. Menüdeki «Kod katlama önizlemesi» anahtarıyla kapatılabilir.
 - **Yerleşik sayfa, iyileştirilmiş**: yol, yenile, arama ve VS Code menüsü tam olarak yerinde kalır; eklenen tek şey o başlık çubuğunun sağındaki **çalışma alanı ağacı simgesidir**. Simge beş satırlık bir menü açar — sağında “Sabitlendi / Sabit değil” durum etiketiyle **Sabitle**, **Dosya başına yeni sekme**, **Yerinde önizleme** (iki önizleme satırı geçerli modu onay işaretiyle gösterir ve yalnızca sabitlendiğinde görünür), **Gizli dosya ve klasörleri göster** (seçildiğinde ağaç gizli öğeleri de listeler), bir ayırıcı ve **Hakkında ve destek**. Bir satırı seçmek menüyü açık tutar; böylece art arda birkaç seçenek değiştirebilirsiniz.
 - **Açılışta sabit**: ağaç sekmesi göründüğü anda sabitleme iğnesi yanar ve sağ kenar çubuğu iki bölmeye ayrılır — solda ağaç, sağda önizleme. Sabitleme durumu oturum başına hatırlanır ve elle kaldırılan sabitleme kendiliğinden yeniden açılmaz.
 - **Yerleşik önizleme**: dosya içeriği DSH'nin kendi önizleme türleriyle oluşturulur (Markdown, söz dizimi vurgulama, görseller, PDF, Office…). Eklenti hiçbir dosyayı okumaz, içeriği dönüştürmez ve yazma izni istemez.

@@ -15,6 +15,8 @@
 
 ## Funktionen
 
+- **JSON-Vorschau (Faltung & JSON5, standardmäßig aktiv)**: `.json`/`.jsonc`/`.json5` öffnen in einem faltbaren JSON-Baum (Wurzel offen, verschachtelte Container gefaltet, alles auf-/zuklappen); Quellansicht mit JSON5-Hervorhebung; strenges `.json` bietet JSON5-Fallback; Suche, Auswahl und automatische Aktualisierung unterstützt; im Menü abschaltbar.
+- **Faltbare Codevorschau (standardmäßig aktiv)**: Code-Dateien wie JS/TS/JSX/TSX, Python, Java, C/C++, Go, Rust, PHP, Blade-Vorlagen (`.blade.php`/`.blade`), CSS/SCSS/Sass/Less, HTML, YAML, SQL, XML und Vue öffnen direkt in der vorhandenen Vorschau mit Ein-/Ausklappen; die gerenderte HTML-Ansicht bleibt unter „Öffnen mit“ verfügbar; Blade klappt Blockanweisungen wie `@if`, `@foreach` und `@section` ein. Über den Schalter „Code-Faltung“ im Menü abschaltbar.
 - **Native Seite, erweitert**: Die Dateien-Seite wird nicht ersetzt oder neu gezeichnet – nur ein Einstiegssymbol und sein Menü werden injiziert; die Zeile **Anheften** zeigt rechts den Zustand „Angeheftet / Nicht angeheftet“.
 - **Beim Öffnen angeheftet**: Sobald der Baum-Tab erscheint, leuchtet die Anheftung auf und die Seitenleiste wird geteilt (Baum links, Vorschau rechts); der Status wird pro Sitzung gemerkt, und ein manuelles Lösen der Anheftung wird nicht stillschweigend wieder aktiviert.
 - **Native Vorschau**: Markdown-Rendering, Syntaxhervorhebung, Bilder / PDF / Office nutzen alle die Vorschautypen des Hosts; das Plugin liest oder konvertiert keine Dateiinhalte.

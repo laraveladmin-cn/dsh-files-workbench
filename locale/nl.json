@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Werkbank voor werkruimtebestanden",
-    "description": "Rechterzijbalk van DSH ‘Werkruimtebestanden’: de titelbalk krijgt één pictogram — via het menu zet je de boom vast of los, open je ‘Doneren en ondersteuning’ en schakel je tussen ‘nieuw tabblad per bestand’ en ‘inline-voorbeeld’. De bestandsboom openen zet hem automatisch vast en splitst de rechterzijbalk in twee kolommen; een klik op een bestand geeft het door aan het native voorbeeld van DSH. Standaard opent elk bestand zijn eigen voorbeeldtabblad, zoals in een editor (een klik op een al geopend bestand focust alleen dat tabblad), en met één klik schakel je terug naar vervangen ter plekke in één tabblad. 19 interfacetalen. QQ-groep: 391528810.",
+    "description": "Rechterzijbalk van DSH ‘Werkruimtebestanden’: de titelbalk krijgt één pictogram — via het menu zet je de boom vast of los, open je ‘Doneren en ondersteuning’ en schakel je tussen ‘nieuw tabblad per bestand’ en ‘inline-voorbeeld’. De bestandsboom openen zet hem automatisch vast en splitst de rechterzijbalk in twee kolommen; een klik op een bestand geeft het door aan het native voorbeeld van DSH. Standaard opent elk bestand zijn eigen voorbeeldtabblad, zoals in een editor (een klik op een al geopend bestand focust alleen dat tabblad), en met één klik schakel je terug naar vervangen ter plekke in één tabblad. 19 interfacetalen. QQ-groep: 391528810. De vouwbare codevoorvertoning staat standaard aan voor JS/TS/Python/Java/C/C++/Go/Rust/PHP/Blade/CSS/SCSS/Sass/Less/HTML/YAML/SQL/XML/Vue-bestanden (de gerenderde HTML-weergave blijft onder 'Openen met'). Nieuwe schakelaar JSON-voorvertoning (vouwen en JSON5): opvouwbare JSON/JSON5/JSONC-boom met JSON5-bronmarkering.",
     "detail": "docs/DETAIL.nl.md"
   }
 }

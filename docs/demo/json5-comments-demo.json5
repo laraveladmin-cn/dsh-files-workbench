@@ -1,0 +1,44 @@
+// API 响应示例：用户详情（JSON5，每个字段行右侧带字段说明）
+{
+  "code": 0,                                  // 业务状态码，0 表示成功
+  "message": "ok",                            // 业务提示信息
+  "data": {                                   // 用户详情数据
+    "id": 10001,                              // 用户 ID
+    "username": "admin",                      // 登录用户名
+    "nickname": "管理员",                        // 显示昵称
+    "email": "admin@example.com",             // 邮箱地址
+    "status": 1,                              // 状态：1 正常，0 禁用
+    "profile": {                              // 个人资料
+      "avatar": "https://example.com/avatar.png",  // 头像地址
+      "bio": "Hello, JSON5!",                 // 个人简介
+      "tags": ["php", "hyperf", "json5"],     // 兴趣标签
+      "preferences": {                        // 偏好设置
+        "theme": "dark",                      // 主题：dark / light
+        "language": "zh-CN",                  // 界面语言
+        "timezone": "Asia/Shanghai",          // 时区
+        "notifications": true                 // 是否开启通知
+      },
+      "roles": [                              // 角色列表
+        {                                     // 角色项
+          "id": 1,                            // 角色 ID
+          "name": "super-admin",              // 角色名称
+          "permissions": ["*"],               // 权限集合
+          "enabled": true                     // 是否启用
+        },
+        {                                     // 角色项
+          "id": 2,                            // 角色 ID
+          "name": "auditor",                  // 角色名称
+          "permissions": ["user.read", "log.read"],  // 权限集合
+          "enabled": false                    // 是否启用
+        }
+      ],
+      "meta": {                               // 扩展信息
+        "createdAt": "2026-12-15T14:00:00+08:00",  // 创建时间
+        "updatedAt": "2026-12-15T14:30:00+08:00",  // 更新时间
+        "loginCount": 42,                     // 登录次数
+        "lastIp": "127.0.0.1",                // 最后登录 IP
+        "extra": null                         // 预留扩展字段
+      }
+    }
+  }
+}

@@ -5,7 +5,7 @@
 <!--LANG_SWITCH-->
 [简体中文](../../README.md) · [繁體中文](zh-Hant.md) · [English](en.md) · [العربية](ar.md) · [Deutsch](de.md) · [Español](es.md) · [Français](fr.md) · [हिन्दी](hi.md) · [Bahasa Indonesia](id.md) · [Italiano](it.md) · [日本語](ja.md) · [한국어](ko.md) · [Nederlands](nl.md) · [Polski](pl.md) · [Português](pt.md) · [Русский](ru.md) · [ไทย](th.md) · [Türkçe](tr.md) · **Tiếng Việt**
 
-`dsh-files-workbench` · v0.19.5 · macOS / Windows / Linux · DSH `>= 0.2.2-rc.5` · MIT
+`dsh-files-workbench` · v0.21.0 · macOS / Windows / Linux · DSH `>= 0.2.2-rc.5` · MIT
 
 ## Vấn đề được giải quyết
 
@@ -13,6 +13,8 @@ Trên trang “Tệp” gốc của DSH, cây nhường chỗ cho bản xem trư
 
 Plugin này lấp khoảng trống đó mà không thay thế bất cứ thứ gì:
 
+- **Xem trước JSON (gấp và JSON5, bật theo mặc định)**: `.json`/`.jsonc`/`.json5` mở trong cây JSON có thể gấp (gốc mở rộng, vùng chứa lồng nhau thu gọn, mở rộng/thu gọn tất cả); chuyển sang mã nguồn để tô sáng JSON5; JSON nghiêm ngặt có tùy chọn dự phòng JSON5; hỗ trợ tìm kiếm, chọn và tự động làm mới; có thể tắt trong menu.
+- **Xem trước mã có thể gấp (bật theo mặc định)**: các tệp mã như JS/TS/JSX/TSX, Python, Java, C/C++, Go, Rust, PHP, mẫu Blade (`.blade.php`/`.blade`), CSS/SCSS/Sass/Less, HTML, YAML, SQL, XML và Vue mở trực tiếp trong xem trước hiện có với gấp/mở rộng; chế độ xem HTML do máy chủ kết xuất vẫn có trong «Mở bằng»; Blade gấp các chỉ thị khối như `@if`, `@foreach` và `@section`. Có thể tắt bằng công tắc «Xem trước gấp mã» trong menu.
 - **Trang gốc được tăng cường**: đường dẫn, làm mới, tìm kiếm và menu VS Code giữ nguyên vị trí; bổ sung duy nhất là **biểu tượng “cây không gian làm việc”** ở bên phải thanh tiêu đề đó. Biểu tượng mở một menu năm hàng — **Ghim** (kèm nhãn trạng thái “Đã ghim / Chưa ghim” ở bên phải), **Tab mới cho mỗi tệp**, **Xem trước tại chỗ** (hai hàng xem trước hiển thị dấu kiểm cho chế độ hiện tại và chỉ xuất hiện khi cây đã được ghim), **Hiển thị tệp và thư mục ẩn** (khi chọn, cây cũng liệt kê các mục ẩn), một dòng phân cách và **Giới thiệu & ủng hộ**. Chọn một hàng sẽ giữ menu mở để có thể chuyển nhiều tùy chọn liên tiếp.
 - **Ghim khi mở**: ngay khi tab cây xuất hiện, ghim sáng lên và thanh bên phải chia thành hai khung — cây bên trái, bản xem trước bên phải. Trạng thái ghim được ghi nhớ theo phiên, và thao tác bỏ ghim thủ công không bị tự động bật lại.
 - **Bản xem trước gốc**: nội dung tệp được hiển thị bởi chính các kiểu xem trước của DSH (Markdown, tô sáng cú pháp, hình ảnh, PDF, Office…). Plugin không đọc tệp, không chuyển đổi nội dung và không xin quyền ghi.

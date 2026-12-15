@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Çalışma Alanı Dosya Tezgahı",
-    "description": "DSH sağ kenar çubuğu “Çalışma alanı dosyaları”: başlık çubuğuna yalnızca tek bir simge eklenir — menüsü ağacı sabitler ya da sabitlemeyi kaldırır, “Bağış ve destek”i açar ve “dosya başına yeni sekme” ile “yerinde önizleme” arasında geçiş yapar. Dosya ağacını açmak onu otomatik olarak sabitler ve sağ kenar çubuğunu iki sütuna böler; bir dosyaya tıklamak dosyayı DSH'nin yerleşik önizlemesine devreder. Varsayılan olarak her dosya, bir düzenleyicideki gibi kendi önizleme sekmesinde açılır (açık bir dosyaya tıklamak yalnızca o sekmeye odaklanır) ve tek tıkla tek sekmeli yerinde değiştirmeye geri dönülebilir. 19 arayüz dili. QQ grubu: 391528810.",
+    "description": "DSH sağ kenar çubuğu “Çalışma alanı dosyaları”: başlık çubuğuna yalnızca tek bir simge eklenir — menüsü ağacı sabitler ya da sabitlemeyi kaldırır, “Bağış ve destek”i açar ve “dosya başına yeni sekme” ile “yerinde önizleme” arasında geçiş yapar. Dosya ağacını açmak onu otomatik olarak sabitler ve sağ kenar çubuğunu iki sütuna böler; bir dosyaya tıklamak dosyayı DSH'nin yerleşik önizlemesine devreder. Varsayılan olarak her dosya, bir düzenleyicideki gibi kendi önizleme sekmesinde açılır (açık bir dosyaya tıklamak yalnızca o sekmeye odaklanır) ve tek tıkla tek sekmeli yerinde değiştirmeye geri dönülebilir. 19 arayüz dili. QQ grubu: 391528810. Katlanabilir kod önizlemesi JS/TS/Python/Java/C/C++/Go/Rust/PHP/Blade/CSS/SCSS/Sass/Less/HTML/YAML/SQL/XML/Vue dosyaları için varsayılan olarak açıktır (işlenmiş HTML görünümü «Birlikte aç» altında kalır). Yeni JSON önizlemesi (katlama ve JSON5) anahtarı: JSON/JSON5/JSONC için katlanabilir ağaç ve JSON5 kaynak vurgulama.",
     "detail": "docs/DETAIL.tr.md"
   }
 }

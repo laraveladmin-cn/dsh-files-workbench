@@ -5,7 +5,7 @@
 <!--LANG_SWITCH-->
 [简体中文](../../README.md) · [繁體中文](zh-Hant.md) · [English](en.md) · [العربية](ar.md) · [Deutsch](de.md) · [Español](es.md) · [Français](fr.md) · [हिन्दी](hi.md) · [Bahasa Indonesia](id.md) · [Italiano](it.md) · [日本語](ja.md) · [한국어](ko.md) · [Nederlands](nl.md) · [Polski](pl.md) · **Português** · [Русский](ru.md) · [ไทย](th.md) · [Türkçe](tr.md) · [Tiếng Việt](vi.md)
 
-`dsh-files-workbench` · v0.19.5 · macOS / Windows / Linux · DSH `>= 0.2.2-rc.5` · MIT
+`dsh-files-workbench` · v0.21.0 · macOS / Windows / Linux · DSH `>= 0.2.2-rc.5` · MIT
 
 ## O que ele resolve
 
@@ -13,6 +13,8 @@ Na página «Arquivos» nativa do DSH, a árvore cede o lugar à visualização 
 
 Este plugin cobre essa lacuna sem substituir nada:
 
+- **Visualização JSON (dobrar e JSON5, ativada por padrão)**: `.json`/`.jsonc`/`.json5` abrem em uma árvore JSON dobrável (raiz expandida, contêineres aninhados recolhidos, expandir/recolher tudo); alterne para código-fonte para realce JSON5; JSON estrito oferece fallback JSON5; busca, seleção e atualização automática suportadas; desative no menu.
+- **Visualização de código dobrável (ativada por padrão)**: arquivos de código como JS/TS/JSX/TSX, Python, Java, C/C++, Go, Rust, PHP, templates Blade (`.blade.php`/`.blade`), CSS/SCSS/Sass/Less, HTML, YAML, SQL, XML e Vue abrem diretamente na visualização existente com dobrar/expandir; a visualização HTML renderizada do host continua disponível em “Abrir com”; o Blade dobra diretivas de bloco como `@if`, `@foreach` e `@section`. Pode ser desativado no interruptor “Dobrar código” do menu.
 - **Página nativa, aprimorada**: caminho, atualizar, pesquisa e menu do VS Code ficam exatamente onde estão; o único acréscimo é um só **ícone de árvore do espaço de trabalho** no lado direito desse cabeçalho. Ele abre um menu de cinco linhas — **Fixar** (com o rótulo de estado «Fixado / Não fixado» à direita), **Nova aba por arquivo**, **Prévia no lugar** (as duas linhas de prévia mostram um visto para o modo atual e só aparecem enquanto a árvore está fixada), **Mostrar arquivos e pastas ocultos** (a árvore lista também os itens ocultos quando marcado), um separador e **Sobre & apoio**. Clicar em uma linha mantém o menu aberto, para trocar várias opções em seguida.
 - **Fixada ao abrir**: assim que a aba da árvore aparece, a fixação acende e a barra lateral direita se divide em dois painéis — árvore à esquerda, visualização à direita. O estado da fixação é lembrado por sessão, e um desfixar manual não é reativado silenciosamente.
 - **Visualização nativa**: o conteúdo dos arquivos é renderizado pelos tipos de visualização nativos do DSH (Markdown, realce de sintaxe, imagens, PDF, Office…). O plugin não lê nenhum arquivo, não converte conteúdo e não pede permissão de escrita.

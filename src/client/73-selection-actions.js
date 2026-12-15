@@ -338,6 +338,30 @@
         function navSelectionTarget(event) {
           const target = event !== undefined && event !== null ? event.target : undefined
           if (!(target instanceof Element)) return undefined
+          const foldRoot = target.closest('[data-files-workbench-code-fold]')
+          if (foldRoot !== null && foldRoot !== undefined) {
+            const foldOwner = navPreviewTabOf(target)
+            if (foldOwner === undefined) return undefined
+            const selected = codeFoldSelectionRange(foldRoot)
+            if (selected === undefined) return undefined
+            return {
+              sessionId: foldOwner.sessionId,
+              path: foldOwner.path,
+              startLine: selected.startLine,
+              startColumn: selected.startColumn,
+              endLine: selected.endLine,
+              endColumn: selected.endColumn,
+              text: selected.text,
+            }
+          }
+          const jsonRoot = target.closest('[data-files-workbench-json]')
+          if (jsonRoot !== null && jsonRoot !== undefined) {
+            const jsonOwner = navPreviewTabOf(target)
+            if (jsonOwner === undefined) return undefined
+            const selected = jsonSelectionRange(jsonRoot)
+            if (selected === undefined) return undefined
+            return { sessionId: jsonOwner.sessionId, path: jsonOwner.path, text: selected.text, textOnly: true }
+          }
           const sourceBody = target.closest(NAV_CODE_BODY) ?? target.closest(NAV_PLAIN_BODY)
           const segmentedBody = sourceBody === null || sourceBody === undefined
             ? target.closest(NAV_SEGMENTED_BODY)

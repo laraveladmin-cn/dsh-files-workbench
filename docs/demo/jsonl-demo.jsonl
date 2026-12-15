@@ -1,0 +1,4 @@
+{"timestamp":"2026-12-15T09:00:00+08:00","level":"info","message":"JSON Lines 样例：每一行都是一条完整的 JSON 值","count":1}
+{"timestamp":"2026-12-15T09:00:01+08:00","level":"warn","message":"行与行之间没有外层数组，也没有逗号分隔","retry":true}
+{"timestamp":"2026-12-15T09:00:02+08:00","level":"error","message":"每行可以有自己的结构和字段","tags":["jsonl","ndjson"],"detail":{"code":500,"hint":"这一行出现了嵌套对象"}}
+{"timestamp":"2026-12-15T09:00:03+08:00","level":"debug","message":"空对象、数组、字符串、数字也都可以作为整行的值","emptyObject":{},"emptyArray":[],"nested":[1,2,3]}

@@ -1,0 +1,22 @@
+/*! dsh-files-workbench — lazy CodeMirror chunk (generated; do not edit).
+ * Bundles CodeMirror 6, Lezer and official language packages (all MIT).
+ * See THIRD_PARTY_NOTICES.md for the bundled dependency notice. */
+window.__ModuleLoader__.load({
+  id: 'dsh-files-workbench',
+  chunk: 'client.fold-blade.js',
+  factory: (hostRequire) => {
+    var module = { exports: {} };
+    var exports = module.exports;
+    const __core = globalThis.__dshFilesWorkbenchFoldCore;
+    const __shared = __core && __core.shared ? __core.shared : {};
+    const require = (spec) => {
+      if (Object.prototype.hasOwnProperty.call(__shared, spec)) return __shared[spec];
+      if (typeof hostRequire === "function") return hostRequire(spec);
+      throw new Error("files-workbench: missing shared CodeMirror module " + spec);
+    };
+var b=Object.defineProperty;var k=Object.getOwnPropertyDescriptor;var P=Object.getOwnPropertyNames;var D=Object.prototype.hasOwnProperty;var F=(e,n)=>{for(var t in n)b(e,t,{get:n[t],enumerable:!0})},z=(e,n,t,s)=>{if(n&&typeof n=="object"||typeof n=="function")for(let o of P(n))!D.call(e,o)&&o!==t&&b(e,o,{get:()=>n[o],enumerable:!(s=k(n,o))||s.enumerable});return e};var B=e=>z(b({},"__esModule",{value:!0}),e);var V={};F(V,{createLanguage:()=>H});module.exports=B(V);var h=require("@codemirror/view"),E=require("@codemirror/language"),_=require("@codemirror/lang-php");var L={if:["endif"],unless:["endunless"],isset:["endisset"],empty:["endempty"],auth:["endauth"],guest:["endguest"],can:["endcan"],cannot:["endcannot"],canany:["endcanany"],error:["enderror"],env:["endenv"],production:["endproduction"],once:["endonce"],for:["endfor"],foreach:["endforeach"],forelse:["endforelse"],while:["endwhile"],switch:["endswitch"],section:["endsection","show","stop"],push:["endpush"],prepend:["endprepend"],slot:["endslot"],component:["endcomponent"],php:["endphp"],verbatim:["endverbatim"]},x=new Map;for(let[e,n]of Object.entries(L))for(let t of n)x.set(t,e);var T=new Set(["else","elseif","case","default","break","continue"]);function Z(e,n){let t=n,s="",o=0;for(;o<e.length;)if(t){let r=e.indexOf("--}}",o);r<0?(s+=" ".repeat(e.length-o),o=e.length):(s+=" ".repeat(r+4-o),o=r+4,t=!1)}else{let r=e.indexOf("{{--",o);r<0?(s+=e.slice(o),o=e.length):(s+=e.slice(o,r),o=r,t=!0)}return{text:s,inComment:t}}function j(e){let n=/^\s*@([A-Za-z_][A-Za-z0-9_]*)(.*)$/.exec(e);if(n!==null)return{name:n[1].toLowerCase(),rest:n[2]}}function v(e){let t=(typeof e=="string"?e:"").split(`
+`),s=[],o=0;for(let i of t)s.push(o),o+=i.length+1;let r=i=>s[i]+t[i].length,c=[],l=[],g=!1,u=!1;for(let i=0;i<t.length;i+=1){let p=Z(t[i],g);g=p.inComment;let w=j(p.text);if(w===void 0)continue;let{name:a,rest:R}=w,y=/^\s*\(/.test(R);if(u){if(a!=="endverbatim")continue;let d=c.pop();if(d!==void 0&&d.name==="verbatim"){let f=r(d.line),m=r(i);m>f&&l.push({from:f,to:m,openLine:d.line+1,closeLine:i+1,name:"verbatim"})}u=!1;continue}if(a==="verbatim"){c.push({name:a,line:i}),u=!0;continue}if(a==="empty"){let d=c[c.length-1];if(d!==void 0&&d.name==="forelse")continue;y&&c.push({name:a,line:i});continue}if(!T.has(a)){if(x.has(a)){let d=x.get(a),f=c[c.length-1];if(f===void 0||f.name!==d)continue;c.pop();let m=r(f.line),A=r(i);A>m&&l.push({from:m,to:A,openLine:f.line+1,closeLine:i+1,name:f.name});continue}Object.prototype.hasOwnProperty.call(L,a)&&c.push({name:a,line:i})}}return l.sort((i,p)=>i.from-p.from||i.to-p.to),l}function O(e,n,t){let s=e.find(o=>o.openLine===n&&o.from>t&&o.to>o.from);return s===void 0?void 0:{from:s.from,to:s.to}}function S(e){let n=[];for(let{from:t,to:s}of e.visibleRanges){let o=e.state.sliceDoc(t,s),r=/\{\{[\s\S]*?\}\}|\{!![\s\S]*?!!\}|@[A-Za-z_][A-Za-z0-9_]*/g,c;for(;(c=r.exec(o))!==null;){if(c[0].length===0)continue;let l=t+c.index,g=l+c[0].length,u=c[0].startsWith("@")?"dsh-fw-blade-directive":"dsh-fw-blade-echo";n.push(h.Decoration.mark({class:u}).range(l,g))}}return n.sort((t,s)=>t.from-s.from||t.to-s.to),h.Decoration.set(n,!0)}var M=h.ViewPlugin.fromClass(class{constructor(e){this.decorations=S(e)}update(e){(e.docChanged||e.viewportChanged)&&(this.decorations=S(e.view))}},{decorations:e=>e.decorations}),C=new WeakMap;function N(e,n,t){let s=C.get(e);return s===void 0&&(s=v(e.doc.toString()),C.set(e,s)),O(s,n,t)}var W=E.foldService.of((e,n)=>{let t=e.doc.lineAt(n);return N(e,t.number,n)??null});function H(e){return e!=="blade"?[]:[(0,_.php)(),W,M]}
+
+    return module.exports;
+  },
+});

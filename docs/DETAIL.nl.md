@@ -15,6 +15,8 @@
 
 ## Functies
 
+- **JSON-voorvertoning (vouwen en JSON5, standaard aan)**: `.json`/`.jsonc`/`.json5` openen in een vouwbare JSON-boom (wortel uitgevouwen, geneste containers ingevouwen, alles uit-/invouwen); schakel over naar bron voor JSON5-markering; strikte `.json` biedt JSON5-terugval; zoeken, selectie en automatisch vernieuwen worden ondersteund; uit te schakelen in het menu.
+- **Vouwbare codevoorvertoning (standaard aan)**: codebestanden zoals JS/TS/JSX/TSX, Python, Java, C/C++, Go, Rust, PHP, Blade-sjablonen (`.blade.php`/`.blade`), CSS/SCSS/Sass/Less, HTML, YAML, SQL, XML en Vue openen direct in de bestaande voorvertoning met in- en uitklappen; de gerenderde HTML-weergave van de host blijft beschikbaar via 'Openen met'; Blade klapt blokrichtlijnen zoals `@if`, `@foreach` en `@section` in. Uitschakelbaar via de schakelaar 'Codevouwing' in het menu.
 - **Native pagina, verbeterd**: de pagina ‘Bestanden’ wordt niet vervangen of opnieuw getekend — er wordt alleen één invoerpictogram met bijbehorend menu geïnjecteerd; de pin-rij leest ‘Vastmaken’ met rechts de status ‘Vastgemaakt / Niet vastgemaakt’.
 - **Vastgezet bij openen**: wanneer het tabblad van de boom verschijnt, licht de pin op en splitst de zijbalk (boom links, voorbeeld rechts); de pin-status wordt per sessie onthouden en een handmatig losmaken wordt niet stilzwijgend weer ingeschakeld.
 - **Native voorbeeld**: Markdown-weergave, syntaxiskleuring, afbeeldingen / pdf / Office gebruiken allemaal de eigen voorbeeldtypen van de host; de plug-in leest of converteert nooit bestandsinhoud.

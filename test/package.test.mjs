@@ -17,6 +17,20 @@ test('the language-service guide is part of the npm package', () => {
   assert.ok(existsSync(join(ROOT, 'docs', '语言服务.md')))
 })
 
+test('the lazy code-folding chunk and its license notice are part of the npm package', () => {
+  assert.ok(Array.isArray(pkg.files) && pkg.files.includes('client.fold*.js'))
+  assert.ok(pkg.files.includes('THIRD_PARTY_NOTICES.md'))
+  assert.ok(pkg.devDependencies?.['@codemirror/state'] !== undefined)
+  assert.ok(pkg.devDependencies?.esbuild !== undefined)
+  assert.ok(existsSync(join(ROOT, 'client.fold-core.js')))
+  assert.ok(existsSync(join(ROOT, 'THIRD_PARTY_NOTICES.md')))
+  assert.ok(Array.isArray(pkg.files) && pkg.files.includes('client.json.js'))
+  assert.ok(pkg.files.includes('vendor/momoa'))
+  assert.ok(pkg.devDependencies?.['@humanwhocodes/momoa'] !== undefined)
+  assert.ok(existsSync(join(ROOT, 'client.json.js')))
+  assert.ok(existsSync(join(ROOT, 'vendor', 'momoa', 'LICENSE')))
+})
+
 test('runtime source never hardcodes a developer home path', () => {
   const files = ['index.js', ...readdirSync(join(ROOT, 'host')).filter(name => name.endsWith('.js')).map(name => 'host/' + name),
     ...readdirSync(join(ROOT, 'src', 'client')).filter(name => name.endsWith('.js')).map(name => 'src/client/' + name)]

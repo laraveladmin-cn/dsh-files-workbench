@@ -5,7 +5,7 @@
 <!--LANG_SWITCH-->
 [简体中文](../../README.md) · **繁體中文** · [English](en.md) · [العربية](ar.md) · [Deutsch](de.md) · [Español](es.md) · [Français](fr.md) · [हिन्दी](hi.md) · [Bahasa Indonesia](id.md) · [Italiano](it.md) · [日本語](ja.md) · [한국어](ko.md) · [Nederlands](nl.md) · [Polski](pl.md) · [Português](pt.md) · [Русский](ru.md) · [ไทย](th.md) · [Türkçe](tr.md) · [Tiếng Việt](vi.md)
 
-`dsh-files-workbench` · v0.19.5 · macOS / Windows / Linux · DSH `>= 0.2.2-rc.5` · MIT
+`dsh-files-workbench` · v0.21.0 · macOS / Windows / Linux · DSH `>= 0.2.2-rc.5` · MIT
 
 ## 它解決什麼
 
@@ -13,6 +13,8 @@
 
 本外掛替原生頁面補上這塊拼圖，什麼都不替換：
 
+- **JSON 預覽（摺疊與 JSON5，預設開啟）**：`.json`/`.jsonc`/`.json5` 預設顯示可摺疊 JSON 樹（根展開、嵌套摺疊、全部展開/摺疊）；可切換原始碼檢視查看 JSON5 語法高亮；嚴格 `.json` 失敗時按 JSON5 重新解析；支援搜尋、選取入對話與自動刷新；選單可回退宿主預覽。
+- **程式碼摺疊預覽（預設開啟）**：JS/TS/JSX/TSX、Python、Java、C/C++、Go、Rust、PHP、Blade 模板（`.blade.php`/`.blade`）、CSS/SCSS/Sass/Less、HTML/HTM/XHTML、YAML、SQL、XML、Vue 等程式碼檔案會在原有預覽標籤直接帶摺疊/展開；HTML 的網頁渲染預覽仍可在「開啟方式」中切回；Blade 支援 `@if`、`@foreach`、`@section` 等區塊指令摺疊。可從選單的「程式碼摺疊預覽」開關關閉。
 - **原生頁增強，不重畫**：路徑、重新整理、搜尋與 VS Code 選單全都在原位；唯一新增的是該標題列右側的**一個工作區目錄樹圖示**。點開是五列選單——**固定**（右側附「已固定 / 未固定」狀態標籤）、**新分頁預覽**、**原位預覽**（兩項預覽方式以勾選表示目前模式，僅在固定時出現）、**顯示隱藏檔案/資料夾**（勾選後檔案樹會列出隱藏項目）、一條分隔線，以及**關於與支援**。點選某一列後選單不會關閉，方便連續切換多個選項。
 - **開啟即固定**：檔案樹分頁一出現就自動點亮圖釘，右側欄拆成兩欄——左邊樹、右邊預覽。圖釘狀態依工作階段記憶，手動取消固定後不會被悄悄重新啟用。
 - **原生預覽**：檔案內容交由 DSH 自己的預覽類型渲染（Markdown、程式碼語法高亮、圖片、PDF、Office……）。外掛從不讀取檔案、不轉換內容，也不要求寫入權限。

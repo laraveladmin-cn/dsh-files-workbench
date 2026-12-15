@@ -5,7 +5,7 @@
 <!--LANG_SWITCH-->
 [简体中文](../../README.md) · [繁體中文](zh-Hant.md) · [English](en.md) · [العربية](ar.md) · [Deutsch](de.md) · **Español** · [Français](fr.md) · [हिन्दी](hi.md) · [Bahasa Indonesia](id.md) · [Italiano](it.md) · [日本語](ja.md) · [한국어](ko.md) · [Nederlands](nl.md) · [Polski](pl.md) · [Português](pt.md) · [Русский](ru.md) · [ไทย](th.md) · [Türkçe](tr.md) · [Tiếng Việt](vi.md)
 
-`dsh-files-workbench` · v0.19.5 · macOS / Windows / Linux · DSH `>= 0.2.2-rc.5` · MIT
+`dsh-files-workbench` · v0.21.0 · macOS / Windows / Linux · DSH `>= 0.2.2-rc.5` · MIT
 
 ## Qué resuelve
 
@@ -13,6 +13,8 @@ En la página Archivos nativa de DSH, el árbol cede su sitio a la vista previa 
 
 Este plugin cubre ese hueco sin reemplazar nada:
 
+- **Vista previa JSON (plegado y JSON5, activada por defecto)**: `.json`/`.jsonc`/`.json5` se abren en un árbol JSON plegable (raíz expandida, contenedores anidados plegados, expandir/plegar todo); cambie a código fuente para resaltado JSON5; JSON estricto ofrece alternativa JSON5; búsqueda, selección y actualización automática incluidas; se desactiva en el menú.
+- **Vista previa de código plegable (activada por defecto)**: archivos de código como JS/TS/JSX/TSX, Python, Java, C/C++, Go, Rust, PHP, plantillas Blade (`.blade.php`/`.blade`), CSS/SCSS/Sass/Less, HTML, YAML, SQL, XML y Vue se abren directamente en la vista previa existente con plegado y expansión; la vista HTML renderizada del host sigue disponible en «Abrir con»; Blade pliega directivas de bloque como `@if`, `@foreach` y `@section`. Se puede desactivar con el interruptor «Plegado de código» del menú.
 - **Página nativa, mejorada**: ruta, actualizar, búsqueda y el menú de VS Code se quedan exactamente donde están; lo único que se añade es un solo **icono de árbol del espacio de trabajo** a la derecha de esa cabecera. Abre un menú de cinco filas: **Fijar** (con la etiqueta de estado «Fijado / Sin fijar» a la derecha), **Nueva pestaña por archivo**, **Vista previa en el lugar** (las dos filas de vista previa muestran con una marca el modo actual y solo aparecen mientras el árbol está fijado), **Mostrar archivos y carpetas ocultos** (al marcarlo, el árbol lista también las entradas ocultas), un separador y **Acerca de & apoyo**. Al elegir una fila el menú permanece abierto, para cambiar varias opciones seguidas.
 - **Fijado al abrir**: en cuanto aparece la pestaña del árbol, la fijación se ilumina y la barra lateral derecha se divide en dos paneles: árbol a la izquierda, vista previa a la derecha. El estado de fijación se recuerda por sesión, y una desfijación manual no se vuelve a activar en silencio.
 - **Vista previa nativa**: el contenido de los archivos lo renderizan los tipos de vista previa propios de DSH (Markdown, resaltado de sintaxis, imágenes, PDF, Office…). El plugin no lee ningún archivo, no convierte contenido ni pide permisos de escritura.

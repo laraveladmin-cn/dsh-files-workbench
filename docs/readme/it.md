@@ -5,7 +5,7 @@
 <!--LANG_SWITCH-->
 [简体中文](../../README.md) · [繁體中文](zh-Hant.md) · [English](en.md) · [العربية](ar.md) · [Deutsch](de.md) · [Español](es.md) · [Français](fr.md) · [हिन्दी](hi.md) · [Bahasa Indonesia](id.md) · **Italiano** · [日本語](ja.md) · [한국어](ko.md) · [Nederlands](nl.md) · [Polski](pl.md) · [Português](pt.md) · [Русский](ru.md) · [ไทย](th.md) · [Türkçe](tr.md) · [Tiếng Việt](vi.md)
 
-`dsh-files-workbench` · v0.19.5 · macOS / Windows / Linux · DSH `>= 0.2.2-rc.5` · MIT
+`dsh-files-workbench` · v0.21.0 · macOS / Windows / Linux · DSH `>= 0.2.2-rc.5` · MIT
 
 ## Quale problema risolve
 
@@ -13,6 +13,8 @@ Nella pagina «File» nativa di DSH l'albero si fa da parte per lasciare spazio 
 
 Questo plugin colma questa lacuna senza sostituire nulla:
 
+- **Anteprima JSON (piega e JSON5, attiva per impostazione predefinita)**: `.json`/`.jsonc`/`.json5` si aprono in un albero JSON pieghevole (radice espansa, contenitori annidati compressi, espandi/comprimi tutto); passare al sorgente per l’evidenziazione JSON5; il JSON rigoroso offre il fallback JSON5; ricerca, selezione e aggiornamento automatico supportati; disattivabile dal menu.
+- **Anteprima codice pieghevole (attiva per impostazione predefinita)**: file di codice come JS/TS/JSX/TSX, Python, Java, C/C++, Go, Rust, PHP, template Blade (`.blade.php`/`.blade`), CSS/SCSS/Sass/Less, HTML, YAML, SQL, XML e Vue si aprono direttamente nell’anteprima esistente con comprimi/espandi; la vista HTML renderizzata dell’host resta disponibile in «Apri con»; Blade comprime direttive di blocco come `@if`, `@foreach` e `@section`. Si disattiva dall’interruttore «Piegamento del codice» nel menu.
 - **Pagina nativa, potenziata**: percorso, aggiornamento, ricerca e menu di VS Code restano esattamente dove sono; l'unica aggiunta è una **icona dell'albero dell'area di lavoro** a destra di quella barra del titolo. Apre un menu a cinque voci: **Fissa** (con l'etichetta di stato «Fissato / Non fissato» a destra), **Nuova scheda per file**, **Anteprima in sede** (le due voci di anteprima mostrano con una spunta la modalità corrente e compaiono solo quando l'albero è fissato), **Mostra file e cartelle nascosti** (l'albero elenca anche le voci nascoste quando è selezionato), un separatore e **Informazioni e supporto**. Scegliendo una voce il menu resta aperto, così si possono cambiare più opzioni di seguito.
 - **Fissato all'apertura**: appena compare la scheda dell'albero la puntina si illumina e la barra laterale destra si divide in due riquadri — l'albero a sinistra, l'anteprima a destra. Lo stato della puntina viene ricordato per sessione e, se il fissaggio viene rimosso manualmente, non viene riattivato in silenzio.
 - **Anteprima nativa**: il contenuto dei file è reso dai tipi di anteprima di DSH stesso (Markdown, evidenziazione della sintassi, immagini, PDF, Office…). Il plugin non legge mai un file, non converte contenuti e non chiede permessi di scrittura.

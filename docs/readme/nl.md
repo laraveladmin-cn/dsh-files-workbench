@@ -5,7 +5,7 @@
 <!--LANG_SWITCH-->
 [简体中文](../../README.md) · [繁體中文](zh-Hant.md) · [English](en.md) · [العربية](ar.md) · [Deutsch](de.md) · [Español](es.md) · [Français](fr.md) · [हिन्दी](hi.md) · [Bahasa Indonesia](id.md) · [Italiano](it.md) · [日本語](ja.md) · [한국어](ko.md) · **Nederlands** · [Polski](pl.md) · [Português](pt.md) · [Русский](ru.md) · [ไทย](th.md) · [Türkçe](tr.md) · [Tiếng Việt](vi.md)
 
-`dsh-files-workbench` · v0.19.5 · macOS / Windows / Linux · DSH `>= 0.2.2-rc.5` · MIT
+`dsh-files-workbench` · v0.21.0 · macOS / Windows / Linux · DSH `>= 0.2.2-rc.5` · MIT
 
 ## Welk probleem het oplost
 
@@ -13,6 +13,8 @@ Op de native pagina ‘Bestanden’ van DSH wijkt de boom voor het voorbeeld en 
 
 Deze plug-in vult die leemte zonder iets te vervangen:
 
+- **JSON-voorvertoning (vouwen en JSON5, standaard aan)**: `.json`/`.jsonc`/`.json5` openen in een vouwbare JSON-boom (wortel uitgevouwen, geneste containers ingevouwen, alles uit-/invouwen); schakel over naar bron voor JSON5-markering; strikte `.json` biedt JSON5-terugval; zoeken, selectie en automatisch vernieuwen worden ondersteund; uit te schakelen in het menu.
+- **Vouwbare codevoorvertoning (standaard aan)**: codebestanden zoals JS/TS/JSX/TSX, Python, Java, C/C++, Go, Rust, PHP, Blade-sjablonen (`.blade.php`/`.blade`), CSS/SCSS/Sass/Less, HTML, YAML, SQL, XML en Vue openen direct in de bestaande voorvertoning met in- en uitklappen; de gerenderde HTML-weergave van de host blijft beschikbaar via 'Openen met'; Blade klapt blokrichtlijnen zoals `@if`, `@foreach` en `@section` in. Uitschakelbaar via de schakelaar 'Codevouwing' in het menu.
 - **Native pagina, verbeterd**: pad, vernieuwen, zoeken en het VS Code-menu blijven precies waar ze zijn; de enige toevoeging is één **pictogram van de werkruimteboom** rechts in die titelbalk. Het opent een menu met vijf rijen — **Vastmaken** (met rechts het statuslabel ‘Vastgemaakt / Niet vastgemaakt’), **Nieuw tabblad per bestand**, **Inline-voorbeeld** (de twee voorbeeldrijen tonen een vinkje voor de huidige modus en verschijnen alleen als de boom is vastgemaakt), **Verborgen bestanden en mappen tonen** (de boom toont dan ook verborgen items), een scheidingslijn en **Over en ondersteuning**. Een rij kiezen houdt het menu open, zodat je meerdere opties achter elkaar kunt wisselen.
 - **Vastgezet bij openen**: zodra het tabblad van de boom verschijnt, licht de pin op en splitst de rechterzijbalk in twee panelen — boom links, voorbeeld rechts. De pin-status wordt per sessie onthouden en een handmatig losmaken wordt niet stilzwijgend weer ingeschakeld.
 - **Native voorbeeld**: de inhoud van bestanden wordt weergegeven door de eigen voorbeeldtypen van DSH (Markdown, syntaxiskleuring, afbeeldingen, pdf, Office …). De plug-in leest nooit een bestand, converteert niets en vraagt geen schrijfrechten.

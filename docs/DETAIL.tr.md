@@ -15,6 +15,8 @@
 
 ## Özellikler
 
+- **JSON önizlemesi (katlama ve JSON5, varsayılan açık)**: `.json`/`.jsonc`/`.json5` katlanabilir bir JSON ağacında açılır (kök açık, iç içe kapsayıcılar kapalı, tümünü aç/kapat); JSON5 sözdizimi vurgusu için kaynağa geçin; katı `.json` için JSON5 yedeği sunulur; arama, seçim ve otomatik yenileme desteklenir; menüden kapatılabilir.
+- **Katlanabilir kod önizlemesi (varsayılan olarak açık)**: JS/TS/JSX/TSX, Python, Java, C/C++, Go, Rust, PHP, Blade şablonları (`.blade.php`/`.blade`), CSS/SCSS/Sass/Less, HTML, YAML, SQL, XML ve Vue gibi kod dosyaları mevcut önizlemede doğrudan katlama/açma ile açılır; ana makinenin işlenmiş HTML görünümü «Birlikte aç» altında kullanılabilir kalır; Blade, `@if`, `@foreach` ve `@section` gibi blok yönergelerini katlar. Menüdeki «Kod katlama önizlemesi» anahtarıyla kapatılabilir.
 - **Yerleşik sayfa, iyileştirilmiş**: “Dosyalar” sayfası değiştirilmez veya yeniden çizilmez — yalnızca tek bir giriş simgesi ve menüsü enjekte edilir; sabitleme satırı “Sabitle” olarak görünür ve sağında “Sabitlendi / Sabit değil” durumu yer alır.
 - **Açılışta sabit**: ağaç sekmesi göründüğünde sabitleme iğnesi yanar ve kenar çubuğu bölünür (solda ağaç, sağda önizleme); sabitleme durumu oturum başına hatırlanır ve elle kaldırılan sabitleme kendiliğinden yeniden açılmaz.
 - **Yerleşik önizleme**: Markdown işleme, söz dizimi vurgulama, görseller / PDF / Office tamamen host'un kendi önizleme türlerini kullanır; eklenti dosya içeriğini hiçbir zaman okumaz veya dönüştürmez.

@@ -5,7 +5,7 @@
 <!--LANG_SWITCH-->
 [简体中文](../../README.md) · [繁體中文](zh-Hant.md) · [English](en.md) · [العربية](ar.md) · **Deutsch** · [Español](es.md) · [Français](fr.md) · [हिन्दी](hi.md) · [Bahasa Indonesia](id.md) · [Italiano](it.md) · [日本語](ja.md) · [한국어](ko.md) · [Nederlands](nl.md) · [Polski](pl.md) · [Português](pt.md) · [Русский](ru.md) · [ไทย](th.md) · [Türkçe](tr.md) · [Tiếng Việt](vi.md)
 
-`dsh-files-workbench` · v0.19.5 · macOS / Windows / Linux · DSH `>= 0.2.2-rc.5` · MIT
+`dsh-files-workbench` · v0.21.0 · macOS / Windows / Linux · DSH `>= 0.2.2-rc.5` · MIT
 
 ## Was es löst
 
@@ -13,6 +13,8 @@ Auf der nativen Dateien-Seite von DSH weicht der Baum der Vorschau, und der näc
 
 Dieses Plugin schließt diese Lücke, ohne etwas zu ersetzen:
 
+- **JSON-Vorschau (Faltung & JSON5, standardmäßig aktiv)**: `.json`/`.jsonc`/`.json5` öffnen in einem faltbaren JSON-Baum (Wurzel offen, verschachtelte Container gefaltet, alles auf-/zuklappen); Quellansicht mit JSON5-Hervorhebung; strenges `.json` bietet JSON5-Fallback; Suche, Auswahl und automatische Aktualisierung unterstützt; im Menü abschaltbar.
+- **Faltbare Codevorschau (standardmäßig aktiv)**: Code-Dateien wie JS/TS/JSX/TSX, Python, Java, C/C++, Go, Rust, PHP, Blade-Vorlagen (`.blade.php`/`.blade`), CSS/SCSS/Sass/Less, HTML, YAML, SQL, XML und Vue öffnen direkt in der vorhandenen Vorschau mit Ein-/Ausklappen; die gerenderte HTML-Ansicht bleibt unter „Öffnen mit“ verfügbar; Blade klappt Blockanweisungen wie `@if`, `@foreach` und `@section` ein. Über den Schalter „Code-Faltung“ im Menü abschaltbar.
 - **Native Seite, erweitert**: Pfad, Aktualisieren, Suche und das VS-Code-Menü bleiben genau, wo sie sind; die einzige Ergänzung ist ein einziges **Arbeitsbereichsbaum-Symbol** rechts in dieser Kopfzeile. Es öffnet ein Menü mit fünf Zeilen: **Anheften** (rechts mit der Zustandsanzeige „Angeheftet / Nicht angeheftet“), **Neuer Tab pro Datei**, **Inline-Vorschau** (die beiden Vorschau-Zeilen zeigen per Häkchen den aktuellen Modus und erscheinen nur im angehefteten Zustand), **Versteckte Dateien/Ordner anzeigen** (die Baumansicht listet dann auch versteckte Einträge), einen Trenner und **Info & Unterstützung**. Nach der Wahl einer Zeile bleibt das Menü offen, sodass sich mehrere Optionen nacheinander umschalten lassen.
 - **Beim Öffnen angeheftet**: Sobald der Baum-Tab erscheint, leuchtet die Anheftung auf und die rechte Seitenleiste teilt sich in zwei Bereiche – Baum links, Vorschau rechts. Der Anheftungsstatus wird pro Sitzung gemerkt, und ein manuelles Lösen der Anheftung wird nicht stillschweigend wieder aktiviert.
 - **Native Vorschau**: Dateiinhalte werden von den Vorschautypen von DSH selbst gerendert (Markdown, Syntaxhervorhebung, Bilder, PDF, Office …). Das Plugin liest keine Datei, konvertiert keine Inhalte und verlangt keine Schreibrechte.

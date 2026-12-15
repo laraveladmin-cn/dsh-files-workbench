@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Meja Kerja File Ruang Kerja",
-    "description": "Bilah samping kanan DSH “File ruang kerja”: header hanya mendapat satu ikon — menunya menyematkan atau melepas sematan pohon, membuka “Donasi & dukungan”, serta beralih antara “tab baru per file” dan “pratinjau di tempat”. Membuka pohon file akan menyematkannya secara otomatis dan membagi bilah samping kanan menjadi dua kolom; mengklik file menyerahkannya ke pratinjau asli DSH. Secara default setiap file membuka tab pratinjaunya sendiri seperti di editor (mengklik file yang sudah terbuka hanya memfokuskan tabnya), dan dengan satu klik dapat kembali ke penggantian di tempat dalam satu tab. 19 bahasa antarmuka. Grup QQ: 391528810.",
+    "description": "Bilah samping kanan DSH “File ruang kerja”: header hanya mendapat satu ikon — menunya menyematkan atau melepas sematan pohon, membuka “Donasi & dukungan”, serta beralih antara “tab baru per file” dan “pratinjau di tempat”. Membuka pohon file akan menyematkannya secara otomatis dan membagi bilah samping kanan menjadi dua kolom; mengklik file menyerahkannya ke pratinjau asli DSH. Secara default setiap file membuka tab pratinjaunya sendiri seperti di editor (mengklik file yang sudah terbuka hanya memfokuskan tabnya), dan dengan satu klik dapat kembali ke penggantian di tempat dalam satu tab. 19 bahasa antarmuka. Grup QQ: 391528810. Pratinjau lipat kode aktif secara default untuk file JS/TS/Python/Java/C/C++/Go/Rust/PHP/Blade/CSS/SCSS/Sass/Less/HTML/YAML/SQL/XML/Vue (tampilan HTML terender tetap ada di «Buka dengan»). Sakelar baru pratinjau JSON (lipat & JSON5): pohon JSON/JSON5/JSONC dapat dilipat dengan sorotan sumber JSON5.",
     "detail": "docs/DETAIL.id.md"
   }
 }

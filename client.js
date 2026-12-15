@@ -3690,7 +3690,7 @@ window.__ModuleLoader__.load({
     /** The plugin's own preview tab type up to 0.3.x, retired in 0.4.0. */
     const LEGACY_PREVIEW_KIND = 'files-workbench-preview'
     const STORAGE_KEY = 'dsh-files-workbench.state.v1'
-    const PLUGIN_VERSION = '0.19.6'
+    const PLUGIN_VERSION = '0.22.0'
     /** The npm package name, also the id the Plugins panel knows the bundle by. */
     const PACKAGE_NAME = 'dsh-files-workbench'
     const CURRENT_KEY = 'current'
@@ -3728,8 +3728,8 @@ window.__ModuleLoader__.load({
      * auto-refresh control with the reader's choice in both directions.
      * `closeAllMenu` drives the tenth switch: it shows or hides the tab
      * context menu's "close all" contribution (DOC-15). */
-    const FEATURE_NAMES = ['copyPath', 'locate', 'navigation', 'selectionMenu', 'addToChat', 'symlinks', 'segmentedPreview', 'previewSearch', 'hotReload', 'closeAllMenu']
-    const DEFAULT_FEATURES = { copyPath: true, locate: true, navigation: true, selectionMenu: true, addToChat: true, symlinks: true, segmentedPreview: true, previewSearch: true, hotReload: true, closeAllMenu: true }
+    const FEATURE_NAMES = ['copyPath', 'locate', 'navigation', 'selectionMenu', 'addToChat', 'symlinks', 'segmentedPreview', 'previewSearch', 'hotReload', 'closeAllMenu', 'codeFolding', 'jsonPreview']
+    const DEFAULT_FEATURES = { copyPath: true, locate: true, navigation: true, selectionMenu: true, addToChat: true, symlinks: true, segmentedPreview: true, previewSearch: true, hotReload: true, closeAllMenu: true, codeFolding: true, jsonPreview: true }
 
     function loadState() {
       const empty = { pins: {}, previews: {}, modes: {}, ratios: {}, features: { ...DEFAULT_FEATURES } }
@@ -5694,6 +5694,8 @@ window.__ModuleLoader__.load({
          * @returns `{ kind, row, line }` for a plain-text or highlighted-code row.
          */
         function navRowAndLine(element) {
+          const fold = typeof codeFoldRowInfo === 'function' ? codeFoldRowInfo(element) : undefined
+          if (fold !== undefined) return fold
           const plain = element.closest('[data-textpreview-line]')
           if (plain !== null && plain !== undefined && plain.closest(NAV_PLAIN_BODY) !== null) {
             const line = Number(plain.getAttribute('data-textpreview-line'))
@@ -7367,10 +7369,10 @@ window.__ModuleLoader__.load({
             const rect = buttonRef.current?.getBoundingClientRect?.()
             if (rect === undefined || rect === null) return
             /* One row per entry, a hairline per divider, and the panel padding:
-             * pinned 16 rows (pin, two modes, hidden entries, ten switches, the
-             * cleanup command, support) or unpinned 14 (no mode rows). The
+             * pinned 17 rows (pin, two modes, hidden entries, eleven switches,
+             * the cleanup command, support) or unpinned 15 (no mode rows). The
              * estimate only shifts the menu up when it would leave the window. */
-            const estimated = pinned ? 16 * 30 + 2 * 9 + 12 : 14 * 30 + 2 * 9 + 12
+            const estimated = pinned ? 18 * 30 + 2 * 9 + 12 : 16 * 30 + 2 * 9 + 12
             /* Right-align the popover with its trigger, like the host menus.
              * Aligning by a fixed left would leave a gap when the Chinese
              * labels make the panel narrower than its English cap. The menu is
@@ -7582,6 +7584,20 @@ window.__ModuleLoader__.load({
               checked: state.features.closeAllMenu !== false,
               probe: 'data-files-workbench-toggle-close-all-menu',
               onClick: () => choose(() => setFeature('closeAllMenu', state.features.closeAllMenu === false)),
+            }),
+            h(MenuItem, {
+              label: codeFoldText('menuToggle'),
+              icon: h(IconCode),
+              checked: state.features.codeFolding !== false,
+              probe: 'data-files-workbench-toggle-code-folding',
+              onClick: () => choose(() => setFeature('codeFolding', state.features.codeFolding === false)),
+            }),
+            h(MenuItem, {
+              label: jsonPreviewText('menuToggle'),
+              icon: h(IconCode),
+              checked: state.features.jsonPreview !== false,
+              probe: 'data-files-workbench-toggle-json-preview',
+              onClick: () => choose(() => setFeature('jsonPreview', state.features.jsonPreview === false)),
             }),
             h('div', { style: style.menuDivider, role: 'separator' }),
             h(MenuItem, {
@@ -8271,6 +8287,30 @@ window.__ModuleLoader__.load({
         function navSelectionTarget(event) {
           const target = event !== undefined && event !== null ? event.target : undefined
           if (!(target instanceof Element)) return undefined
+          const foldRoot = target.closest('[data-files-workbench-code-fold]')
+          if (foldRoot !== null && foldRoot !== undefined) {
+            const foldOwner = navPreviewTabOf(target)
+            if (foldOwner === undefined) return undefined
+            const selected = codeFoldSelectionRange(foldRoot)
+            if (selected === undefined) return undefined
+            return {
+              sessionId: foldOwner.sessionId,
+              path: foldOwner.path,
+              startLine: selected.startLine,
+              startColumn: selected.startColumn,
+              endLine: selected.endLine,
+              endColumn: selected.endColumn,
+              text: selected.text,
+            }
+          }
+          const jsonRoot = target.closest('[data-files-workbench-json]')
+          if (jsonRoot !== null && jsonRoot !== undefined) {
+            const jsonOwner = navPreviewTabOf(target)
+            if (jsonOwner === undefined) return undefined
+            const selected = jsonSelectionRange(jsonRoot)
+            if (selected === undefined) return undefined
+            return { sessionId: jsonOwner.sessionId, path: jsonOwner.path, text: selected.text, textOnly: true }
+          }
           const sourceBody = target.closest(NAV_CODE_BODY) ?? target.closest(NAV_PLAIN_BODY)
           const segmentedBody = sourceBody === null || sourceBody === undefined
             ? target.closest(NAV_SEGMENTED_BODY)
@@ -9553,7 +9593,7 @@ window.__ModuleLoader__.load({
         }
 
         /** The body markers a preview wrapper contains, in classification order. */
-        const SEARCH_BODY_MARKERS = [NAV_CODE_BODY, NAV_PLAIN_BODY, NAV_MARKDOWN_BODY, NAV_PDF_BODY, NAV_SEGMENTED_BODY, NAV_EXCEL_BODY]
+        const SEARCH_BODY_MARKERS = [NAV_CODE_BODY, NAV_PLAIN_BODY, NAV_MARKDOWN_BODY, NAV_PDF_BODY, NAV_SEGMENTED_BODY, NAV_EXCEL_BODY, '[data-files-workbench-code-fold]', '[data-files-workbench-json]']
 
         /** Whether one `data-sidebar-right-tab` node wraps a preview body. */
         function searchIsPreviewBodyNode(node) {
@@ -9599,6 +9639,10 @@ window.__ModuleLoader__.load({
         function searchClassify(tabNode) {
           if (tabNode === undefined || tabNode === null) return { kind: 'none', hint: false }
           try {
+            const json = tabNode.querySelector('[data-files-workbench-json]')
+            if (json !== null) return { kind: 'json', body: json, hint: false }
+            const fold = tabNode.querySelector('[data-files-workbench-code-fold]')
+            if (fold !== null) return { kind: 'codefold', body: fold, hint: false }
             const code = tabNode.querySelector(NAV_CODE_BODY)
             if (code !== null) return { kind: 'code', body: code, hint: false }
             const plain = tabNode.querySelector(NAV_PLAIN_BODY)
@@ -9891,6 +9935,8 @@ window.__ModuleLoader__.load({
             if (searchHlOverlay.isConnected === true) searchHlOverlay.remove()
             searchHlOverlay = null
           }
+          if (typeof codeFoldSearchClearAll === 'function') codeFoldSearchClearAll()
+          if (typeof jsonSearchClearAll === 'function') jsonSearchClearAll()
         }
 
         /* ------------------------------------------------------ preview search UI */
@@ -9978,6 +10024,8 @@ window.__ModuleLoader__.load({
         function searchCompute(context, query, caseSensitive) {
           if (query === '') return { matches: [], capped: false }
           if (context.kind === 'segmented') return searchSegmentedCompute(context, query, caseSensitive)
+          if (context.kind === 'codefold') return codeFoldSearchCompute(context, query, caseSensitive)
+          if (context.kind === 'json') return jsonSearchCompute(context, query, caseSensitive)
           const limit = SEARCH_MAX_MATCHES
           if (context.kind === 'code' || context.kind === 'plain') {
             const rows = searchLineRows(context.body, context.kind)
@@ -10022,6 +10070,14 @@ window.__ModuleLoader__.load({
             searchSegmentedApply(context, index)
             return
           }
+          if (context.kind === 'codefold') {
+            codeFoldSearchApply(context, index)
+            return
+          }
+          if (context.kind === 'json') {
+            jsonSearchApply(context, index)
+            return
+          }
           const matches = context.matches ?? []
           const ranges = []
           for (const match of matches) {
@@ -10039,6 +10095,14 @@ window.__ModuleLoader__.load({
           if (match === undefined) return
           if (context.kind === 'segmented') {
             searchSegmentedJump(context, index)
+            return
+          }
+          if (context.kind === 'codefold') {
+            codeFoldSearchJump(context, index)
+            return
+          }
+          if (context.kind === 'json') {
+            jsonSearchJump(context, index)
             return
           }
           if (match.row !== undefined && context.rows !== undefined) {
@@ -12945,6 +13009,2292 @@ window.__ModuleLoader__.load({
           }
         }
 
+    /* ------------------------------------------------ code folding strings */
+
+    /* DOC-17 copy, kept in its own namespace and table (same pattern as the
+     * search and segmented-preview tables). Every shipped locale exposes the
+     * full key set; missing translations fall back to English per key. */
+    const CODE_FOLD_NS = 'filesWorkBenchCodeFold'
+
+    const CODE_FOLD_EN = {
+      menuToggle: 'Code folding preview',
+      viewerTitle: 'Code (foldable)',
+      foldAll: 'Collapse all',
+      unfoldAll: 'Expand all',
+      fold: 'Fold',
+      unfold: 'Unfold',
+      copyCode: 'Copy code',
+      copied: 'Copied',
+      copyFailed: 'Copy failed',
+      loading: 'Loading code preview…',
+      error: 'Unable to load this file',
+      retry: 'Retry',
+      empty: 'This file is empty',
+      largeFile: 'File is large; showing read-only source without folding or syntax analysis',
+      tooLarge: 'File is too large to preview here',
+      languageUnavailable: 'Syntax highlighting unavailable; showing read-only plain text',
+      foldLimit: 'Too many foldable ranges to collapse all',
+      unavailable: 'Code folding unavailable; using the host preview',
+      editorLabel: 'Code preview',
+    }
+
+    const CODE_FOLD_STRINGS = {
+      zh: {
+        menuToggle: '代码折叠预览',
+        viewerTitle: '代码（可折叠）',
+        foldAll: '全部折叠',
+        unfoldAll: '全部展开',
+        fold: '折叠',
+        unfold: '展开',
+        copyCode: '复制代码',
+        copied: '已复制',
+        copyFailed: '复制失败',
+        loading: '正在加载代码预览…',
+        error: '无法加载此文件',
+        retry: '重试',
+        empty: '此文件为空',
+        largeFile: '文件较大，已切换为只读源码（未启用折叠与语法分析）',
+        tooLarge: '文件过大，无法在此预览',
+        languageUnavailable: '语法高亮不可用，已降级为只读纯文本',
+        foldLimit: '可折叠区域过多，已限制全部折叠',
+        unavailable: '代码折叠不可用，已使用宿主预览',
+        editorLabel: '代码预览',
+      },
+      'zh-Hant': {
+        menuToggle: '程式碼摺疊預覽',
+        viewerTitle: '程式碼（可摺疊）',
+        foldAll: '全部摺疊',
+        unfoldAll: '全部展開',
+        fold: '摺疊',
+        unfold: '展開',
+        copyCode: '複製程式碼',
+        copied: '已複製',
+        copyFailed: '複製失敗',
+        loading: '正在載入程式碼預覽…',
+        error: '無法載入此檔案',
+        retry: '重試',
+        empty: '此檔案為空',
+        largeFile: '檔案較大，已切換為唯讀原始碼（未啟用摺疊與語法分析）',
+        tooLarge: '檔案過大，無法在此預覽',
+        languageUnavailable: '語法醒目提示不可用，已降級為唯讀純文字',
+        foldLimit: '可摺疊區域過多，已限制全部摺疊',
+        unavailable: '程式碼摺疊不可用，已使用宿主預覽',
+        editorLabel: '程式碼預覽',
+      },
+      en: CODE_FOLD_EN,
+      ar: {
+        menuToggle: 'معاينة طي الشيفرة',
+        viewerTitle: 'شيفرة (قابلة للطي)',
+        foldAll: 'طي الكل',
+        unfoldAll: 'توسيع الكل',
+        fold: 'طي',
+        unfold: 'توسيع',
+        copyCode: 'نسخ الشيفرة',
+        copied: 'تم النسخ',
+        copyFailed: 'فشل النسخ',
+        loading: 'جارٍ تحميل معاينة الشيفرة…',
+        editorLabel: 'معاينة الشيفرة',
+      },
+      de: {
+        menuToggle: 'Code-Faltung',
+        viewerTitle: 'Code (faltbar)',
+        foldAll: 'Alle einklappen',
+        unfoldAll: 'Alle ausklappen',
+        fold: 'Einklappen',
+        unfold: 'Ausklappen',
+        copyCode: 'Code kopieren',
+        copied: 'Kopiert',
+        copyFailed: 'Kopieren fehlgeschlagen',
+        loading: 'Codevorschau wird geladen…',
+        editorLabel: 'Codevorschau',
+      },
+      es: {
+        menuToggle: 'Plegado de código',
+        viewerTitle: 'Código (plegable)',
+        foldAll: 'Contraer todo',
+        unfoldAll: 'Expandir todo',
+        fold: 'Contraer',
+        unfold: 'Expandir',
+        copyCode: 'Copiar código',
+        copied: 'Copiado',
+        copyFailed: 'Error al copiar',
+        loading: 'Cargando vista previa del código…',
+        editorLabel: 'Vista previa del código',
+      },
+      fr: {
+        menuToggle: 'Pliage du code',
+        viewerTitle: 'Code (pliable)',
+        foldAll: 'Tout replier',
+        unfoldAll: 'Tout déplier',
+        fold: 'Replier',
+        unfold: 'Déplier',
+        copyCode: 'Copier le code',
+        copied: 'Copié',
+        copyFailed: 'Échec de la copie',
+        loading: 'Chargement de l’aperçu du code…',
+        editorLabel: 'Aperçu du code',
+      },
+      hi: {
+        menuToggle: 'कोड फ़ोल्डिंग पूर्वावलोकन',
+        viewerTitle: 'कोड (फ़ोल्ड करने योग्य)',
+        foldAll: 'सभी संकोचित करें',
+        unfoldAll: 'सभी विस्तृत करें',
+        fold: 'संकोचित करें',
+        unfold: 'विस्तृत करें',
+        copyCode: 'कोड कॉपी करें',
+        copied: 'कॉपी हो गया',
+        copyFailed: 'कॉपी विफल',
+        loading: 'कोड पूर्वावलोकन लोड हो रहा है…',
+        editorLabel: 'कोड पूर्वावलोकन',
+      },
+      id: {
+        menuToggle: 'Pratinjau lipat kode',
+        viewerTitle: 'Kode (dapat dilipat)',
+        foldAll: 'Lipat semua',
+        unfoldAll: 'Bentangkan semua',
+        fold: 'Lipat',
+        unfold: 'Bentangkan',
+        copyCode: 'Salin kode',
+        copied: 'Tersalin',
+        copyFailed: 'Gagal menyalin',
+        loading: 'Memuat pratinjau kode…',
+        editorLabel: 'Pratinjau kode',
+      },
+      it: {
+        menuToggle: 'Piegamento del codice',
+        viewerTitle: 'Codice (pieghevole)',
+        foldAll: 'Comprimi tutto',
+        unfoldAll: 'Espandi tutto',
+        fold: 'Comprimi',
+        unfold: 'Espandi',
+        copyCode: 'Copia codice',
+        copied: 'Copiato',
+        copyFailed: 'Copia non riuscita',
+        loading: 'Caricamento anteprima del codice…',
+        editorLabel: 'Anteprima del codice',
+      },
+      ja: {
+        menuToggle: 'コード折りたたみプレビュー',
+        viewerTitle: 'コード（折りたたみ可能）',
+        foldAll: 'すべて折りたたむ',
+        unfoldAll: 'すべて展開',
+        fold: '折りたたむ',
+        unfold: '展開',
+        copyCode: 'コードをコピー',
+        copied: 'コピーしました',
+        copyFailed: 'コピーに失敗しました',
+        loading: 'コードプレビューを読み込み中…',
+        editorLabel: 'コードプレビュー',
+      },
+      ko: {
+        menuToggle: '코드 접기 미리보기',
+        viewerTitle: '코드(접기 가능)',
+        foldAll: '모두 접기',
+        unfoldAll: '모두 펼치기',
+        fold: '접기',
+        unfold: '펼치기',
+        copyCode: '코드 복사',
+        copied: '복사됨',
+        copyFailed: '복사 실패',
+        loading: '코드 미리보기 불러오는 중…',
+        editorLabel: '코드 미리보기',
+      },
+      nl: {
+        menuToggle: 'Codevouwing',
+        viewerTitle: 'Code (vouwbaar)',
+        foldAll: 'Alles inklappen',
+        unfoldAll: 'Alles uitklappen',
+        fold: 'Inklappen',
+        unfold: 'Uitklappen',
+        copyCode: 'Code kopiëren',
+        copied: 'Gekopieerd',
+        copyFailed: 'Kopiëren mislukt',
+        loading: 'Codevoorbeeld laden…',
+        editorLabel: 'Codevoorbeeld',
+      },
+      pl: {
+        menuToggle: 'Podgląd zwijania kodu',
+        viewerTitle: 'Kod (zwijany)',
+        foldAll: 'Zwiń wszystko',
+        unfoldAll: 'Rozwiń wszystko',
+        fold: 'Zwiń',
+        unfold: 'Rozwiń',
+        copyCode: 'Kopiuj kod',
+        copied: 'Skopiowano',
+        copyFailed: 'Kopiowanie nie powiodło się',
+        loading: 'Ładowanie podglądu kodu…',
+        editorLabel: 'Podgląd kodu',
+      },
+      pt: {
+        menuToggle: 'Dobrar código',
+        viewerTitle: 'Código (dobrável)',
+        foldAll: 'Dobrar tudo',
+        unfoldAll: 'Expandir tudo',
+        fold: 'Dobrar',
+        unfold: 'Expandir',
+        copyCode: 'Copiar código',
+        copied: 'Copiado',
+        copyFailed: 'Falha ao copiar',
+        loading: 'Carregando visualização do código…',
+        editorLabel: 'Visualização do código',
+      },
+      ru: {
+        menuToggle: 'Сворачивание кода',
+        viewerTitle: 'Код (сворачиваемый)',
+        foldAll: 'Свернуть всё',
+        unfoldAll: 'Развернуть всё',
+        fold: 'Свернуть',
+        unfold: 'Развернуть',
+        copyCode: 'Копировать код',
+        copied: 'Скопировано',
+        copyFailed: 'Не удалось скопировать',
+        loading: 'Загрузка предпросмотра кода…',
+        editorLabel: 'Предпросмотр кода',
+      },
+      th: {
+        menuToggle: 'แสดงตัวอย่างการพับโค้ด',
+        viewerTitle: 'โค้ด (พับได้)',
+        foldAll: 'พับทั้งหมด',
+        unfoldAll: 'ขยายทั้งหมด',
+        fold: 'พับ',
+        unfold: 'ขยาย',
+        copyCode: 'คัดลอกโค้ด',
+        copied: 'คัดลอกแล้ว',
+        copyFailed: 'คัดลอกไม่สำเร็จ',
+        loading: 'กำลังโหลดตัวอย่างโค้ด…',
+        editorLabel: 'ตัวอย่างโค้ด',
+      },
+      tr: {
+        menuToggle: 'Kod katlama önizlemesi',
+        viewerTitle: 'Kod (katlanabilir)',
+        foldAll: 'Tümünü katla',
+        unfoldAll: 'Tümünü aç',
+        fold: 'Katla',
+        unfold: 'Aç',
+        copyCode: 'Kodu kopyala',
+        copied: 'Kopyalandı',
+        copyFailed: 'Kopyalanamadı',
+        loading: 'Kod önizlemesi yükleniyor…',
+        editorLabel: 'Kod önizlemesi',
+      },
+      vi: {
+        menuToggle: 'Xem trước gấp mã',
+        viewerTitle: 'Mã (có thể gấp)',
+        foldAll: 'Gấp tất cả',
+        unfoldAll: 'Mở rộng tất cả',
+        fold: 'Gấp',
+        unfold: 'Mở rộng',
+        copyCode: 'Sao chép mã',
+        copied: 'Đã sao chép',
+        copyFailed: 'Sao chép thất bại',
+        loading: 'Đang tải xem trước mã…',
+        editorLabel: 'Xem trước mã',
+      },
+    }
+
+    /* Fill every locale's key set from English so a short translation never
+     * loses a key; the table lookup falls back per key as well. */
+    for (const locale of Object.keys(CODE_FOLD_STRINGS)) {
+      CODE_FOLD_STRINGS[locale] = { ...CODE_FOLD_EN, ...CODE_FOLD_STRINGS[locale] }
+    }
+
+    /** One code-folding string in the active locale. */
+    function codeFoldText(key, vars) {
+      const table = CODE_FOLD_STRINGS[navActiveLocale()] ?? CODE_FOLD_STRINGS.en
+      const template = table[key] ?? CODE_FOLD_STRINGS.en[key] ?? key
+      if (vars === undefined || vars === null) return template
+      return template.replace(/\{(\w+)\}/g, (match, name) => {
+        const value = vars[name]
+        return value === undefined || value === null ? match : String(value)
+      })
+    }
+
+    /* -------------------------------------------------- code folding model */
+
+    /* Pure rules for DOC-17: which suffixes own a foldable preview, which
+     * CodeMirror language each maps to, and the size boundaries. No DOM and no
+     * host calls; unit-tested in test/code-fold-model.test.mjs. */
+
+    const CODE_FOLD_ID = 'dsh-files-workbench/code-fold'
+    const CODE_FOLD_ROOT_ATTR = 'data-files-workbench-code-fold'
+    const CODE_FOLD_VIEWER_ID = CODE_FOLD_ID
+    const CODE_FOLD_MAX_BYTES = 5 * 1024 * 1024
+    const CODE_FOLD_MAX_LINES = 50000
+    const CODE_FOLD_FOLD_ALL_LIMIT = 2000
+    const CODE_FOLD_READ_PAGE_LIMIT = 5000
+    /* WeakMap per root plus a live Set for cross-tab search clearing. */
+    const codeFoldControllersLive = new Set()
+
+    /* Ordered longest suffix first so `.blade.php` beats `.php` even before the
+     * host's matchedSuffixLength runs. The host registry also receives both
+     * compound (`blade.php`) and simple suffixes. */
+    const CODE_FOLD_LANGUAGES = [
+      ['blade.php', 'blade'],
+      ['blade', 'blade'],
+      ['tsx', 'tsx'],
+      ['jsx', 'jsx'],
+      ['mjs', 'js'],
+      ['cjs', 'js'],
+      ['mts', 'ts'],
+      ['cts', 'ts'],
+      ['ts', 'ts'],
+      ['js', 'js'],
+      ['pyw', 'python'],
+      ['pyi', 'python'],
+      ['py', 'python'],
+      ['java', 'java'],
+      ['cxx', 'cpp'],
+      ['hpp', 'cpp'],
+      ['hxx', 'cpp'],
+      ['hh', 'cpp'],
+      ['cpp', 'cpp'],
+      ['cc', 'cpp'],
+      ['c', 'cpp'],
+      ['h', 'cpp'],
+      ['go', 'go'],
+      ['rs', 'rust'],
+      ['php', 'php'],
+      ['scss', 'scss'],
+      ['sass', 'sass'],
+      ['less', 'less'],
+      ['css', 'css'],
+      ['xhtml', 'html'],
+      ['html', 'html'],
+      ['htm', 'html'],
+      ['yaml', 'yaml'],
+      ['yml', 'yaml'],
+      ['sql', 'sql'],
+      ['xslt', 'xml'],
+      ['xsd', 'xml'],
+      ['xsl', 'xml'],
+      ['plist', 'xml'],
+      ['xml', 'xml'],
+      ['vue', 'vue'],
+    ]
+
+    const CODE_FOLD_EXTENSIONS = CODE_FOLD_LANGUAGES.map(entry => entry[0])
+
+    /* Language id → lazy chunk group (`client.fold-<group>.js`). */
+    const CODE_FOLD_CHUNK_GROUPS = {
+      js: 'js', jsx: 'js', ts: 'js', tsx: 'js',
+      python: 'python', java: 'java', cpp: 'cpp', go: 'go', rust: 'rust',
+      php: 'php', css: 'styles', scss: 'styles', sass: 'styles', less: 'styles',
+      html: 'html', yaml: 'yaml', sql: 'sql', xml: 'xml', vue: 'vue', blade: 'blade',
+    }
+
+    /** The chunk group that carries one CodeMirror language id. */
+    function codeFoldChunkGroupForLanguage(language) {
+      return Object.prototype.hasOwnProperty.call(CODE_FOLD_CHUNK_GROUPS, language)
+        ? CODE_FOLD_CHUNK_GROUPS[language]
+        : ''
+    }
+
+    /** The lowercase filename of a reported path. */
+    function codeFoldFileName(path) {
+      const text = typeof path === 'string' ? path.replaceAll('\\', '/').toLowerCase() : ''
+      return text.slice(text.lastIndexOf('/') + 1)
+    }
+
+    /** The declared suffix of one path (compound suffixes win). */
+    function codeFoldSuffixOf(path) {
+      const name = codeFoldFileName(path)
+      for (const [suffix] of CODE_FOLD_LANGUAGES) {
+        if (name === suffix || name.endsWith('.' + suffix)) return suffix
+      }
+      return ''
+    }
+
+    /** The CodeMirror language id for a path, or '' when unsupported. */
+    function codeFoldLanguageForPath(path) {
+      const suffix = codeFoldSuffixOf(path)
+      if (suffix === '') return ''
+      const found = CODE_FOLD_LANGUAGES.find(entry => entry[0] === suffix)
+      return found === undefined ? '' : found[1]
+    }
+
+    /** Whether one path belongs to the DOC-17 supported list. */
+    function codeFoldIsSupportedPath(path) {
+      return codeFoldLanguageForPath(path) !== ''
+    }
+
+    /** Whether the file exceeds the foldable-mode thresholds (bytes/lines). */
+    function codeFoldIsLarge(bytes, lines) {
+      return (typeof bytes === 'number' && bytes > CODE_FOLD_MAX_BYTES)
+        || (typeof lines === 'number' && lines > CODE_FOLD_MAX_LINES)
+    }
+
+    /**
+     * Host Shiki highlights PHP even when a `.php` file has no `<?php` tag.
+     * CodeMirror's default PHP mode treats everything outside `<?` as HTML, so
+     * tag-less PHP files get no highlight and no folds unless we parse them in
+     * plain-PHP mode. Detect the common case: no PHP open tag, but PHP-looking
+     * code such as `$variables`, functions, classes or control statements.
+     */
+    function codeFoldPhpPlain(text) {
+      const source = typeof text === 'string' ? text : ''
+      const hasOpenTag = /<\?(?:php\b|=)/i.test(source) || /<\?(?!xml\b)/i.test(source)
+      if (hasOpenTag) return false
+      return /(?:^|[\n;{}])\s*(?:namespace|use|function|class|interface|trait|enum|return|if|elseif|foreach|for|while|switch|echo|print|require|include|declare|final|abstract|public|private|protected|static|const|try|catch|throw|new)\b/i.test(source)
+        || /\$[A-Za-z_][A-Za-z0-9_]*/.test(source)
+    }
+
+    /** 1-based line/column of a UTF-16 offset inside one document. */
+    function codeFoldLineColumn(text, offset) {
+      const source = typeof text === 'string' ? text : ''
+      const pos = Math.max(0, Math.min(source.length, Number.isFinite(offset) ? offset : 0))
+      let line = 1
+      let lineStart = 0
+      for (let index = 0; index < pos; index += 1) {
+        if (source.charCodeAt(index) === 10) {
+          line += 1
+          lineStart = index + 1
+        }
+      }
+      return { line, column: pos - lineStart + 1 }
+    }
+
+    /** Count lines of a source string (a trailing newline does not add a line). */
+    function codeFoldCountLines(text) {
+      const source = typeof text === 'string' ? text : ''
+      if (source === '') return 1
+      let lines = 1
+      for (let index = 0; index < source.length; index += 1) {
+        if (source.charCodeAt(index) === 10) lines += 1
+      }
+      return source.endsWith('\n') ? Math.max(1, lines - 1) : lines
+    }
+
+    /** The host failure code of a read result, if any. */
+    function codeFoldFailureCode(result) {
+      if (result === null || typeof result !== 'object') return 'gateway/internal'
+      const error = result.error
+      return error !== null && typeof error === 'object' && typeof error.code === 'string' && error.code !== ''
+        ? error.code
+        : 'gateway/internal'
+    }
+
+    /* ------------------------------------------------- code folding viewer */
+
+    /* React shell around the lazy CodeMirror chunk. The host owns the preview
+     * tab and header; this body reads the file through the existing read-only
+     * remote, shows its own loading/error/large states, and mounts the editor
+     * only when the switch is on and a supported language is selected. */
+
+    let codeFoldCorePromise
+    let codeFoldCoreApi
+    const codeFoldChunkPromises = new Map()
+    const codeFoldControllers = new WeakMap()
+
+    const codeFoldStyle = {
+      root: {
+        display: 'flex', flexDirection: 'column', height: '100%', minHeight: 0,
+        background: 'var(--shiki-background, var(--dsw-alias-bg-base, transparent))',
+        color: 'var(--shiki-foreground, var(--dsw-alias-label-primary, inherit))',
+        fontFamily: 'var(--ds-font-family-code, ui-monospace, SFMono-Regular, Menlo, monospace)',
+      },
+      toolbar: {
+        display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap',
+        padding: '6px 10px', borderBottom: '1px solid var(--dsw-alias-border-l1, transparent)',
+      },
+      toolButton: {
+        border: '1px solid var(--dsw-alias-border-l2, transparent)',
+        background: 'transparent', color: 'inherit', borderRadius: 'var(--dsw-radius-sm, 4px)',
+        padding: '2px 8px', font: 'inherit', fontSize: 12, cursor: 'pointer',
+      },
+      editorHost: { flex: '1 1 auto', minHeight: 0, overflow: 'hidden' },
+      status: {
+        padding: 14, color: 'var(--dsw-alias-label-tertiary, inherit)',
+        fontSize: 13, lineHeight: 1.5,
+      },
+      plain: { margin: 0, padding: '10px 14px', overflow: 'auto', flex: '1 1 auto', minHeight: 0, fontFamily: 'inherit', fontSize: 'inherit', lineHeight: 1.5 },
+      plainRow: { whiteSpace: 'pre', minHeight: '1.5em' },
+      retry: { marginLeft: 8, color: 'var(--dsw-alias-state-business-primary, inherit)', background: 'transparent', border: 'none', cursor: 'pointer', font: 'inherit' },
+    }
+
+    /** The host chunk loader, or undefined on a host that does not expose one. */
+    function codeFoldChunkLoader() {
+      try {
+        return require.async
+      } catch (_error) {
+        return undefined
+      }
+    }
+
+    /** The shared CodeMirror core chunk, loaded once per page. */
+    function codeFoldLoadCore() {
+      if (codeFoldCoreApi !== undefined) return Promise.resolve(codeFoldCoreApi)
+      if (codeFoldCorePromise !== undefined) return codeFoldCorePromise
+      const loader = codeFoldChunkLoader()
+      if (typeof loader !== 'function') {
+        return Promise.reject(new Error('files-workbench/chunk-loader-unavailable'))
+      }
+      codeFoldCorePromise = Promise.resolve(loader('./client.fold-core.js')).then(api => {
+        codeFoldCoreApi = api
+        return api
+      }, error => {
+        codeFoldCorePromise = undefined
+        throw error
+      })
+      return codeFoldCorePromise
+    }
+
+    /** Load only the language-family chunk for one language id (after the core). */
+    function codeFoldLoadLanguage(language) {
+      const group = codeFoldChunkGroupForLanguage(language)
+      if (group === '') return Promise.reject(new Error('files-workbench/unsupported-language'))
+      if (codeFoldChunkPromises.has(group)) return codeFoldChunkPromises.get(group)
+      const loader = codeFoldChunkLoader()
+      if (typeof loader !== 'function') {
+        return Promise.reject(new Error('files-workbench/chunk-loader-unavailable'))
+      }
+      const promise = codeFoldLoadCore().then(() => Promise.resolve(loader(`./client.fold-${group}.js`)))
+      codeFoldChunkPromises.set(group, promise)
+      promise.catch(() => { codeFoldChunkPromises.delete(group) })
+      return promise
+    }
+
+    /** The controller behind one rendered code-fold root, if mounted. */
+    function codeFoldControllerOf(root) {
+      if (root === undefined || root === null) return undefined
+      return codeFoldControllers.get(root)
+    }
+
+    /** One remote page read in the shape the host remote returns. */
+    function codeFoldReadPage(sessionId, path, offset, signal) {
+      const service = ctx.remote === undefined ? undefined : ctx.remote.workspaceFiles
+      if (service === undefined || service === null || typeof service.read !== 'function') {
+        const failure = new Error('workspace-files-unavailable')
+        failure.code = 'files-workbench/unavailable'
+        return Promise.reject(failure)
+      }
+      try {
+        return Promise.resolve(service.read(sessionId, path, { offset }, signal)).then(result => {
+          if (result === null || typeof result !== 'object' || result.ok !== true) {
+            throw result !== null && typeof result === 'object' && result.error !== undefined
+              ? result.error
+              : new Error('invalid-read')
+          }
+          return result.value
+        })
+      } catch (error) {
+        return Promise.reject(error)
+      }
+    }
+
+    /** Read the whole file in bounded pages; large files return their first page for plain fallback. */
+    async function codeFoldReadDocument(sessionId, path, signal, allowRestart = true) {
+      let offset = 1
+      let version
+      let bytes
+      const chunks = []
+      let lines = 0
+      for (let pageNumber = 0; pageNumber < 64; pageNumber += 1) {
+        const page = await codeFoldReadPage(sessionId, path, offset, signal)
+        if (signal.aborted === true) throw Object.assign(new Error('aborted'), { code: 'aborted' })
+        if (version === undefined) {
+          version = page.version
+          bytes = page.bytes
+        } else if (page.version !== version) {
+          // A file changed mid-read: restart from the first page once.
+          if (pageNumber > 0 && allowRestart === true) return await codeFoldReadDocument(sessionId, path, signal, false)
+          if (pageNumber > 0) throw Object.assign(new Error('file changed during read'), { code: 'files-workbench/file-changed' })
+        }
+        if (page.lines === 0) {
+          if (page.eof === true) break
+          break
+        }
+        chunks.push(page.text)
+        lines += page.lines
+        if (page.bytes !== undefined && typeof page.bytes === 'number') bytes = page.bytes
+        if (page.eof === true) break
+        if (codeFoldIsLarge(bytes, lines) === true) break
+        offset += page.lines
+      }
+      const text = chunks.join('\n')
+      const firstPage = chunks[0] ?? ''
+      return {
+        text,
+        firstPage,
+        version: version ?? '',
+        bytes,
+        lines,
+        large: codeFoldIsLarge(bytes, Math.max(lines, codeFoldCountLines(text))),
+      }
+    }
+
+    /** Open the existing DOC-09 segmented fallback for an oversized file. */
+    function codeFoldOpenSegmented(address, tabId) {
+      if (getSnapshot().features?.segmentedPreview === false) return
+      largePendingOpen.add(address)
+      try {
+        ctx.sidebarRight.openResource(address, { kind: LARGE_PREVIEW_KIND, replaceTab: tabId })
+      } catch (_error) { /* the host tab may already be gone */ }
+      finally { queueMicrotask(() => { largePendingOpen.delete(address) }) }
+    }
+
+    /** Plain read-only rows for large/fallback files; existing plain adapters read these markers. */
+    function CodeFoldPlain(props) {
+      const lines = props.text === '' ? ['' ] : props.text.split('\n')
+      return h('div', {
+        'data-textpreview-plain': '',
+        'data-files-workbench-code-fold-plain': '',
+        style: { ...codeFoldStyle.root, overflow: 'hidden' },
+      },
+        props.message === undefined ? null : h('div', { style: codeFoldStyle.status, role: 'status' }, props.message),
+        h('div', { style: { ...codeFoldStyle.plain, padding: 0 } },
+          lines.map((line, index) => h('div', {
+            key: index,
+            'data-textpreview-line': index + 1,
+            style: { ...codeFoldStyle.plainRow, padding: '0 14px' },
+          }, line === '' ? '\u00a0' : line))))
+    }
+
+    /**
+     * The document body registered under `dsh-files-workbench/code-fold`.
+     * @param {object} props - host document body props (content, wrap, resourceAddress, useTabInfo, scrollportRef).
+     * @returns {import('react').ReactNode}
+     */
+    function CodeFoldBody(props) {
+      const tab = props.useTabInfo().tab
+      const resourceAddress = props.resourceAddress
+      const path = navAddressPathOf(resourceAddress, FILE_PREFIX) ?? ''
+      const sessionId = navAddressSessionOf(resourceAddress, FILE_PREFIX) ?? tab.sessionId
+      const language = codeFoldLanguageForPath(path)
+      const revision = props.content?.kind === 'renderer' ? props.content.revision : undefined
+      const [state, setState] = React.useState({ phase: 'loading', text: '', version: '', large: false, errorCode: '', copyState: '', chunkFailed: false, phpPlain: false })
+      const contentRef = React.useRef(props.content)
+      contentRef.current = props.content
+      const docRef = React.useRef('')
+      const controllerRef = React.useRef(undefined)
+      const rootRef = React.useRef(null)
+      const hostRef = React.useRef(null)
+      const readTokenRef = React.useRef(0)
+      const mountedRef = React.useRef(true)
+      const lastNavigationRef = React.useRef(undefined)
+      const copyTimerRef = React.useRef(0)
+
+      React.useEffect(() => () => {
+        mountedRef.current = false
+        readTokenRef.current += 1
+        if (copyTimerRef.current !== 0) clearTimeout(copyTimerRef.current)
+      }, [])
+
+      // Read the file on first mount and whenever the host asks for a new
+      // renderer revision (automatic refresh / manual reload).
+      React.useEffect(() => {
+        if (typeof sessionId !== 'string' || sessionId === '' || typeof path !== 'string' || path === '' || language === '') {
+          setState(previous => ({ ...previous, phase: 'error', errorCode: 'files-workbench/unavailable' }))
+          return undefined
+        }
+        let cancelled = false
+        const token = readTokenRef.current + 1
+        readTokenRef.current = token
+        const abort = new AbortController()
+        const onAbort = () => abort.abort()
+        if (tab?.signal !== undefined) tab.signal.addEventListener('abort', onAbort, { once: true })
+        if (state.phase !== 'ready' && controllerRef.current === undefined) {
+          setState(previous => ({ ...previous, phase: 'loading', errorCode: '', chunkFailed: false }))
+        }
+        void codeFoldReadDocument(sessionId, path, abort.signal).then(result => {
+          if (cancelled || readTokenRef.current !== token || mountedRef.current !== true) return
+          docRef.current = result.text
+          if (typeof contentRef.current?.loaded === 'function') contentRef.current.loaded(result.version)
+          if (result.large === true) {
+            setState(previous => ({ ...previous, phase: 'plain', text: result.firstPage, version: result.version, large: true, errorCode: '', chunkFailed: false }))
+            return
+          }
+          if (result.text === '') {
+            setState(previous => ({ ...previous, phase: 'empty', text: '', version: result.version, large: false, errorCode: '', chunkFailed: false }))
+            return
+          }
+          const phpPlain = language === 'php' ? codeFoldPhpPlain(result.text) : false
+          setState(previous => ({ ...previous, phase: 'ready', text: result.text, version: result.version, large: false, errorCode: '', chunkFailed: false, phpPlain }))
+        }).catch(error => {
+          if (cancelled || readTokenRef.current !== token || mountedRef.current !== true) return
+          if (error?.code === 'aborted' || abort.signal.aborted === true) return
+          const code = typeof error?.code === 'string' ? error.code : 'gateway/internal'
+          if (typeof contentRef.current?.failed === 'function') contentRef.current.failed()
+          setState(previous => ({ ...previous, phase: 'error', errorCode: code, text: '', large: false, chunkFailed: false }))
+        })
+        return () => {
+          cancelled = true
+          abort.abort()
+          if (tab?.signal !== undefined) tab.signal.removeEventListener('abort', onAbort)
+        }
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+      }, [resourceAddress, revision, language, sessionId, path])
+
+      // Mount the lazy editor for the ready phase; a chunk failure degrades to
+      // plain text (never a blank preview).
+      React.useEffect(() => {
+        if (state.phase !== 'ready' || rootRef.current === null) return undefined
+        let cancelled = false
+        void Promise.all([codeFoldLoadCore(), codeFoldLoadLanguage(language)]).then(([core, languageChunk]) => {
+          if (cancelled || rootRef.current === null || mountedRef.current !== true) return
+          if (typeof core.mountEditor !== 'function') throw new Error('files-workbench/chunk-api-missing')
+          const languageExtensions = typeof languageChunk.createLanguage === 'function'
+            ? languageChunk.createLanguage(language, { plain: state.phpPlain === true, text: docRef.current })
+            : []
+          if (!Array.isArray(languageExtensions) || languageExtensions.length === 0) {
+            throw new Error('files-workbench/language-chunk-empty')
+          }
+          const controller = core.mountEditor({
+            parent: hostRef.current,
+            doc: docRef.current,
+            languageExtensions,
+            wrap: props.wrap !== false,
+            ariaLabel: codeFoldText('editorLabel'),
+            onUpdate: update => {
+              if (update.docChanged === true) codeFoldSearchDocChanged(rootRef.current)
+            },
+          })
+          controllerRef.current = controller
+          codeFoldControllers.set(rootRef.current, controller)
+          codeFoldControllersLive.add(controller)
+          if (typeof props.scrollportRef === 'function') {
+            try { props.scrollportRef(controller.scrollDOM) } catch (_error) { /* host may be gone */ }
+          }
+          const initialNavigation = tab.navigation
+          const initialLine = initialNavigation !== undefined && initialNavigation !== null
+            && initialNavigation.params !== undefined && 'line' in initialNavigation.params
+            ? initialNavigation.params.line
+            : undefined
+          if (initialLine !== undefined && Number.isFinite(Number(initialLine))) {
+            lastNavigationRef.current = initialNavigation.revision
+            controller.revealLine(Number(initialLine))
+          }
+        }).catch(() => {
+          if (cancelled || mountedRef.current !== true) return
+          setState(previous => previous.phase === 'ready'
+            ? { ...previous, phase: 'plain', chunkFailed: true }
+            : previous)
+        })
+        return () => {
+          cancelled = true
+          const controller = controllerRef.current
+          controllerRef.current = undefined
+          if (rootRef.current !== null) codeFoldControllers.delete(rootRef.current)
+          if (controller !== undefined) {
+            codeFoldControllersLive.delete(controller)
+            if (typeof props.scrollportRef === 'function') {
+              try { props.scrollportRef(null) } catch (_error) { /* host may be gone */ }
+            }
+            try { controller.destroy() } catch (_error) { /* already disposed */ }
+          }
+        }
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+      }, [state.phase, state.phpPlain, language, tab?.id])
+
+      // Replace the document without remounting; CodeMirror transactions keep
+      // the selection and map folds where they still fit.
+      React.useEffect(() => {
+        const controller = controllerRef.current
+        if (controller === undefined || state.phase !== 'ready') return
+        if (controller.getText() === state.text) return
+        controller.setDocument(state.text)
+      }, [state.text, state.phase])
+
+      React.useEffect(() => {
+        const controller = controllerRef.current
+        if (controller !== undefined) controller.setWrap(props.wrap !== false)
+      }, [props.wrap])
+
+      // Host navigation params: scroll/focus the requested line once per
+      // navigation revision (DOC-01/FR-64 line positioning).
+      React.useEffect(() => {
+        const controller = controllerRef.current
+        if (controller === undefined || state.phase !== 'ready') return
+        const navigation = tab.navigation
+        if (navigation === undefined || navigation === null) return
+        const line = navigation.params !== undefined && 'line' in navigation.params ? navigation.params.line : undefined
+        if (line === undefined || navigation.revision === lastNavigationRef.current) return
+        lastNavigationRef.current = navigation.revision
+        if (Number.isFinite(Number(line))) controller.revealLine(Number(line))
+      }, [tab.navigation, state.phase])
+
+      const retry = () => {
+        try {
+          if (typeof contentRef.current?.reload === 'function') contentRef.current.reload()
+          else if (readTokenRef.current >= 0) setState(previous => ({ ...previous, phase: 'loading', errorCode: '' }))
+        } catch (_error) { /* host handles the reload */ }
+      }
+
+      const copyAll = () => {
+        const controller = controllerRef.current
+        const text = controller !== undefined ? controller.getText() : docRef.current
+        if (text === '') return
+        void navWriteClipboard(text).then(ok => {
+          if (mountedRef.current !== true) return
+          if (ok === false) {
+            setState(previous => ({ ...previous, copyState: 'failed' }))
+            navShowToast(codeFoldText('copyFailed'))
+          } else {
+            setState(previous => ({ ...previous, copyState: 'copied' }))
+            if (copyTimerRef.current !== 0) clearTimeout(copyTimerRef.current)
+            copyTimerRef.current = setTimeout(() => {
+              copyTimerRef.current = 0
+              if (mountedRef.current === true) setState(previous => ({ ...previous, copyState: '' }))
+            }, 1600)
+          }
+        })
+      }
+
+      const foldAll = () => {
+        const controller = controllerRef.current
+        if (controller === undefined) return
+        if (typeof controller.countFoldable === 'function' && controller.countFoldable() > CODE_FOLD_FOLD_ALL_LIMIT) {
+          navShowToast(codeFoldText('foldLimit'))
+          return
+        }
+        controller.foldAll()
+      }
+
+      const toolbar = (h('div', { style: codeFoldStyle.toolbar, role: 'toolbar', 'data-files-workbench-code-fold-toolbar': '' },
+        h('button', {
+          type: 'button', style: codeFoldStyle.toolButton, title: codeFoldText('foldAll'),
+          'aria-label': codeFoldText('foldAll'), 'data-files-workbench-code-fold-all': '',
+          disabled: state.phase !== 'ready',
+          onClick: foldAll,
+        }, codeFoldText('foldAll')),
+        h('button', {
+          type: 'button', style: codeFoldStyle.toolButton, title: codeFoldText('unfoldAll'),
+          'aria-label': codeFoldText('unfoldAll'), 'data-files-workbench-code-unfold-all': '',
+          disabled: state.phase !== 'ready',
+          onClick: () => controllerRef.current?.unfoldAll(),
+        }, codeFoldText('unfoldAll')),
+        h('button', {
+          type: 'button', style: codeFoldStyle.toolButton, title: codeFoldText('copyCode'),
+          'aria-label': codeFoldText('copyCode'), 'data-files-workbench-code-copy': '',
+          onClick: copyAll,
+        }, state.copyState === 'copied' ? codeFoldText('copied') : state.copyState === 'failed' ? codeFoldText('copyFailed') : codeFoldText('copyCode'))))
+
+      if (state.phase === 'loading') {
+        return h('div', { style: codeFoldStyle.root, 'data-files-workbench-code-fold-state': 'loading', ref: rootRef },
+          toolbar,
+          h('div', { style: codeFoldStyle.status, role: 'status' }, codeFoldText('loading')))
+      }
+      if (state.phase === 'empty') {
+        return h('div', { style: codeFoldStyle.root, 'data-files-workbench-code-fold-state': 'empty', ref: rootRef },
+          toolbar,
+          h('div', { style: codeFoldStyle.status, role: 'status' }, codeFoldText('empty')))
+      }
+      if (state.phase === 'error') {
+        const tooLarge = state.errorCode === 'workspace-file/too-large'
+        return h('div', { style: codeFoldStyle.root, 'data-files-workbench-code-fold-state': 'error', ref: rootRef },
+          toolbar,
+          h('div', { style: codeFoldStyle.status, role: 'status', 'data-files-workbench-code-fold-error': state.errorCode },
+            h('span', null, tooLarge ? codeFoldText('tooLarge') : codeFoldText('error')),
+            h('button', { type: 'button', style: codeFoldStyle.retry, onClick: retry, 'data-files-workbench-code-retry': '' }, codeFoldText('retry')),
+            tooLarge && getSnapshot().features?.segmentedPreview !== false
+              ? h('button', {
+                type: 'button', style: codeFoldStyle.retry, 'data-files-workbench-code-segmented': '',
+                onClick: () => codeFoldOpenSegmented(resourceAddress, tab.id),
+              }, largeText('button'))
+              : null))
+      }
+      if (state.phase === 'plain') {
+        return h(React.Fragment, null,
+          h('div', { ref: rootRef, style: codeFoldStyle.root, 'data-files-workbench-code-fold-state': state.chunkFailed === true ? 'chunk-failed' : 'large' },
+            toolbar,
+            h(CodeFoldPlain, {
+              text: state.large === true ? state.text : docRef.current,
+              message: state.large === true ? codeFoldText('largeFile') : codeFoldText('languageUnavailable'),
+            })))
+      }
+      return h('div', {
+        ref: rootRef,
+        style: codeFoldStyle.root,
+        'data-files-workbench-code-fold': '',
+        'data-files-workbench-code-fold-state': 'ready',
+        'data-files-workbench-code-fold-lang': language,
+      },
+        toolbar,
+        h('div', { ref: hostRef, style: codeFoldStyle.editorHost, 'data-files-workbench-code-fold-editor': '' }))
+    }
+
+    /* ---------------------------------------------- code folding registration */
+
+    /* The body registration is permanent (so a switch flip is instant); only
+     * the document-previews metadata is toggled with the `codeFolding` switch.
+     * `documentPreviews` is optional: an older host without the preview
+     * extension point keeps working and the switch still persists. */
+    function installCodeFoldFeature() {
+      let disposed = false
+      const bodyEffect = ctx.slots.inject('sidebar.right.tab.document', () => ctx.slots.register(
+        { name: 'sidebar.right.tab.document', key: CODE_FOLD_ID },
+        CodeFoldBody,
+      ))
+
+      const injectDispose = ctx.inject(['documentPreviews'], scoped => {
+        const previews = scoped.documentPreviews
+        if (previews === undefined || previews === null || typeof previews.register !== 'function') return undefined
+        let unregister
+        const sync = () => {
+          if (disposed) return
+          const want = getSnapshot().features?.codeFolding !== false
+          if (want && unregister === undefined) {
+            try {
+              unregister = previews.register({
+                id: CODE_FOLD_ID,
+                extensions: CODE_FOLD_EXTENSIONS,
+                priority: 'extension',
+                title: () => codeFoldText('viewerTitle'),
+                loading: 'renderer',
+                wrap: true,
+              })
+            } catch (_error) {
+              unregister = undefined
+            }
+          } else if (!want && unregister !== undefined) {
+            try { unregister() } catch (_error) { /* already disposed */ }
+            unregister = undefined
+          }
+        }
+        const off = subscribe(sync)
+        sync()
+        return () => {
+          off()
+          if (unregister !== undefined) {
+            try { unregister() } catch (_error) { /* already disposed */ }
+            unregister = undefined
+          }
+        }
+      })
+
+      return () => {
+        disposed = true
+        if (typeof bodyEffect === 'function') {
+          try { bodyEffect() } catch (_error) { /* already disposed */ }
+        }
+        if (typeof injectDispose === 'function') {
+          try { injectDispose() } catch (_error) { /* already disposed */ }
+        }
+      }
+    }
+
+    /* ----------------------------------------------- code folding adapters */
+
+    /* Existing preview features (DOC-12 search, DOC-08 selection, DOC-01 code
+     * jump) were written against the host's `pre .line` DOM. A CodeMirror body
+     * has no stable row elements, so these small adapters read the editor
+     * controller instead of the host DOM. They are called from the existing
+     * search/navigation/selection sections through hoisted functions. */
+
+    const CODE_FOLD_ROOT_SELECTOR = '[data-files-workbench-code-fold]'
+
+    /** Controller behind one CodeMirror body root, if mounted. */
+    function codeFoldControllerForNode(node) {
+      if (node === undefined || node === null) return undefined
+      const root = node.matches?.(CODE_FOLD_ROOT_SELECTOR) === true ? node : node.closest?.(CODE_FOLD_ROOT_SELECTOR)
+      return codeFoldControllerOf(root)
+    }
+
+    /** Search matches over the complete document (folded text included). */
+    function codeFoldSearchCompute(context, query, caseSensitive) {
+      const controller = codeFoldControllerForNode(context?.body)
+      if (controller === undefined || typeof query !== 'string' || query === '') return { matches: [], capped: false }
+      const text = controller.getText()
+      const found = searchFindMatches(text, query, caseSensitive, SEARCH_MAX_MATCHES + 1)
+      const capped = found.length > SEARCH_MAX_MATCHES
+      const bounded = capped ? found.slice(0, SEARCH_MAX_MATCHES) : found
+      return {
+        matches: bounded.map(match => ({ start: match.start, end: match.end, line: controller.lineAtOffset(match.start) })),
+        capped,
+      }
+    }
+
+    /** Paint search matches inside one CodeMirror body. */
+    function codeFoldSearchApply(context, index) {
+      const controller = codeFoldControllerForNode(context?.body)
+      if (controller === undefined) return
+      controller.setSearch(context.matches ?? [], index)
+    }
+
+    /** Scroll/unfold to one CodeMirror search match and paint it as current. */
+    function codeFoldSearchJump(context, index) {
+      const controller = codeFoldControllerForNode(context?.body)
+      const match = context?.matches?.[index]
+      if (controller === undefined || match === undefined) return
+      controller.revealAndSelect(match.start, match.end)
+      controller.setSearch(context.matches ?? [], index)
+    }
+
+    /** Clear search decorations on every mounted CodeMirror body. */
+    function codeFoldSearchClearAll() {
+      for (const controller of [...codeFoldControllersLive]) {
+        try { controller.clearSearch() } catch (_error) { /* disposed */ }
+      }
+    }
+
+    /** Recompute an open search after an editor document replacement. */
+    function codeFoldSearchDocChanged(root) {
+      if (root === undefined || root === null) return
+      if (typeof searchBarIsOpen !== 'function' || searchBarIsOpen() !== true) return
+      if (searchContext === undefined || searchContext.body !== root) return
+      const query = searchState.query
+      if (typeof query === 'string' && query !== '') {
+        try { searchRefresh(query, searchState.caseSensitive === true) } catch (_error) { /* search closed */ }
+      }
+    }
+
+    /** 1-based row/line info for one `.cm-line` row (DOC-01 adapter). */
+    function codeFoldRowInfo(element) {
+      const root = element.closest(CODE_FOLD_ROOT_SELECTOR)
+      if (root === null || root === undefined) return undefined
+      const controller = codeFoldControllerOf(root)
+      const row = element.closest('.cm-line')
+      if (controller === undefined || row === null || row === undefined || root.contains(row) !== true) return undefined
+      const line = controller.lineAtDOM(row)
+      return line === undefined ? undefined : { kind: 'codefold', row, line }
+    }
+
+    /** Exact source range of the native DOM selection inside one CodeMirror root. */
+    function codeFoldSelectionRange(root) {
+      const controller = codeFoldControllerOf(root)
+      if (controller === undefined) return undefined
+      let from
+      let to
+      try {
+        const selection = window.getSelection?.()
+        if (selection !== null && selection !== undefined && selection.rangeCount > 0 && selection.isCollapsed !== true) {
+          const range = selection.getRangeAt(0)
+          if (root.contains(range.startContainer) === true && root.contains(range.endContainer) === true) {
+            const start = controller.positionAtDOM(range.startContainer, range.startOffset)
+            const end = controller.positionAtDOM(range.endContainer, range.endOffset)
+            if (Number.isFinite(start) && Number.isFinite(end)) {
+              from = Math.min(start, end)
+              to = Math.max(start, end)
+            }
+          }
+        }
+      } catch (_error) { /* fall back to the editor selection */ }
+      if (from === undefined || to === undefined || to <= from) return undefined
+      const doc = controller.view.state.doc
+      const text = doc.sliceString(from, to)
+      if (text.trim() === '') return undefined
+      const start = doc.lineAt(from)
+      const end = doc.lineAt(to)
+      return {
+        from,
+        to,
+        text,
+        startLine: start.number,
+        startColumn: from - start.from + 1,
+        endLine: end.number,
+        endColumn: to - end.from + 1,
+      }
+    }
+
+    /* ------------------------------------------------------ JSON strings */
+
+    const JSON_PREVIEW_NS = 'filesWorkbenchJson'
+    const JSON_PREVIEW_EN = {
+      menuToggle: 'JSON preview (folding & JSON5)',
+      viewerTitle: 'JSON preview (foldable)',
+      treeView: 'Tree',
+      sourceView: 'Source',
+      parseError: 'JSON parse failed (line {line}, column {column})',
+      fallbackJson5: 'View as JSON5',
+      treeLabel: 'JSON structure',
+      copyValue: 'Copy value',
+      copyJson: 'Copy JSON',
+      copyPretty: 'Copy formatted JSON',
+      copyPath: 'Copy path',
+      copyTooLarge: 'Content is too large to copy',
+      largeFile: 'File is large; showing source view',
+      treeTooLarge: 'Structure is large; showing source view',
+    }
+    const JSON_PREVIEW_STRINGS = {
+      zh: {
+        menuToggle: 'JSON 预览（折叠与 JSON5）', viewerTitle: 'JSON 预览（可折叠）', treeView: '树视图', sourceView: '源码',
+        parseError: 'JSON 解析失败（第 {line} 行，第 {column} 列）', fallbackJson5: '按 JSON5 查看', treeLabel: 'JSON 结构',
+        copyValue: '复制值', copyJson: '复制 JSON', copyPretty: '复制格式化 JSON', copyPath: '复制路径', copyTooLarge: '内容过大，未复制', largeFile: '文件较大，已降级为源码视图', treeTooLarge: '结构较大，已降级为源码视图',
+      },
+      'zh-Hant': {
+        menuToggle: 'JSON 預覽（摺疊與 JSON5）', viewerTitle: 'JSON 預覽（可摺疊）', treeView: '樹狀檢視', sourceView: '原始碼',
+        parseError: 'JSON 解析失敗（第 {line} 行，第 {column} 列）', fallbackJson5: '以 JSON5 檢視', treeLabel: 'JSON 結構',
+        copyValue: '複製值', copyJson: '複製 JSON', copyPretty: '複製格式化 JSON', copyPath: '複製路徑', copyTooLarge: '內容過大，未複製', largeFile: '檔案過大，已降級為原始碼檢視', treeTooLarge: '結構過大，已降級為原始碼檢視',
+      },
+      en: JSON_PREVIEW_EN,
+      ar: {
+        menuToggle: 'معاينة JSON (الطي وJSON5)', viewerTitle: 'معاينة JSON (قابلة للطي)', treeView: 'شجرة', sourceView: 'المصدر',
+        parseError: 'فشل تحليل JSON (السطر {line}، العمود {column})', fallbackJson5: 'عرض بتنسيق JSON5', treeLabel: 'بنية JSON',
+        copyValue: 'نسخ القيمة', largeFile: 'الملف كبير؛ يتم عرض المصدر', treeTooLarge: 'البنية كبيرة؛ يتم عرض المصدر',
+      },
+      de: {
+        menuToggle: 'JSON-Vorschau (Faltung & JSON5)', viewerTitle: 'JSON-Vorschau (faltbar)', treeView: 'Baum', sourceView: 'Quelle',
+        parseError: 'JSON-Analyse fehlgeschlagen (Zeile {line}, Spalte {column})', fallbackJson5: 'Als JSON5 anzeigen', treeLabel: 'JSON-Struktur',
+        copyValue: 'Wert kopieren', largeFile: 'Datei ist groß; Quellansicht wird gezeigt', treeTooLarge: 'Struktur ist groß; Quellansicht wird gezeigt',
+      },
+      es: {
+        menuToggle: 'Vista previa JSON (plegado y JSON5)', viewerTitle: 'Vista previa JSON (plegable)', treeView: 'Árbol', sourceView: 'Código',
+        parseError: 'Error al analizar JSON (línea {line}, columna {column})', fallbackJson5: 'Ver como JSON5', treeLabel: 'Estructura JSON',
+        copyValue: 'Copiar valor', largeFile: 'El archivo es grande; se muestra el código', treeTooLarge: 'La estructura es grande; se muestra el código',
+      },
+      fr: {
+        menuToggle: 'Aperçu JSON (repli et JSON5)', viewerTitle: 'Aperçu JSON (pliable)', treeView: 'Arbre', sourceView: 'Source',
+        parseError: 'Échec de l’analyse JSON (ligne {line}, colonne {column})', fallbackJson5: 'Voir en JSON5', treeLabel: 'Structure JSON',
+        copyValue: 'Copier la valeur', largeFile: 'Le fichier est volumineux ; affichage de la source', treeTooLarge: 'La structure est volumineuse ; affichage de la source',
+      },
+      hi: {
+        menuToggle: 'JSON पूर्वावलोकन (फ़ोल्डिंग और JSON5)', viewerTitle: 'JSON पूर्वावलोकन (फ़ोल्ड करने योग्य)', treeView: 'ट्री', sourceView: 'स्रोत',
+        parseError: 'JSON पार्स विफल (पंक्ति {line}, स्तंभ {column})', fallbackJson5: 'JSON5 के रूप में देखें', treeLabel: 'JSON संरचना',
+        copyValue: 'मान कॉपी करें', largeFile: 'फ़ाइल बड़ी है; स्रोत दृश्य दिखाया जा रहा है', treeTooLarge: 'संरचना बड़ी है; स्रोत दृश्य दिखाया जा रहा है',
+      },
+      id: {
+        menuToggle: 'Pratinjau JSON (lipat & JSON5)', viewerTitle: 'Pratinjau JSON (dapat dilipat)', treeView: 'Pohon', sourceView: 'Sumber',
+        parseError: 'Gagal mengurai JSON (baris {line}, kolom {column})', fallbackJson5: 'Lihat sebagai JSON5', treeLabel: 'Struktur JSON',
+        copyValue: 'Salin nilai', largeFile: 'File besar; menampilkan sumber', treeTooLarge: 'Struktur besar; menampilkan sumber',
+      },
+      it: {
+        menuToggle: 'Anteprima JSON (piega e JSON5)', viewerTitle: 'Anteprima JSON (pieghevole)', treeView: 'Albero', sourceView: 'Sorgente',
+        parseError: 'Analisi JSON non riuscita (riga {line}, colonna {column})', fallbackJson5: 'Visualizza come JSON5', treeLabel: 'Struttura JSON',
+        copyValue: 'Copia valore', largeFile: 'File grande; visualizzazione sorgente', treeTooLarge: 'Struttura grande; visualizzazione sorgente',
+      },
+      ja: {
+        menuToggle: 'JSON プレビュー（折りたたみと JSON5）', viewerTitle: 'JSON プレビュー（折りたたみ可能）', treeView: 'ツリー', sourceView: 'ソース',
+        parseError: 'JSON の解析に失敗しました（{line} 行目、{column} 列目）', fallbackJson5: 'JSON5 として表示', treeLabel: 'JSON 構造',
+        copyValue: '値をコピー', largeFile: 'ファイルが大きいためソース表示に切り替えました', treeTooLarge: '構造が大きいためソース表示に切り替えました',
+      },
+      ko: {
+        menuToggle: 'JSON 미리보기(접기 및 JSON5)', viewerTitle: 'JSON 미리보기(접기 가능)', treeView: '트리', sourceView: '소스',
+        parseError: 'JSON 파싱 실패({line}행, {column}열)', fallbackJson5: 'JSON5로 보기', treeLabel: 'JSON 구조',
+        copyValue: '값 복사', largeFile: '파일이 커서 소스 보기로 전환했습니다', treeTooLarge: '구조가 커서 소스 보기로 전환했습니다',
+      },
+      nl: {
+        menuToggle: 'JSON-voorvertoning (vouwen en JSON5)', viewerTitle: 'JSON-voorvertoning (vouwbaar)', treeView: 'Boom', sourceView: 'Bron',
+        parseError: 'JSON-parsering mislukt (regel {line}, kolom {column})', fallbackJson5: 'Als JSON5 weergeven', treeLabel: 'JSON-structuur',
+        copyValue: 'Waarde kopiëren', largeFile: 'Bestand is groot; bronweergave wordt getoond', treeTooLarge: 'Structuur is groot; bronweergave wordt getoond',
+      },
+      pl: {
+        menuToggle: 'Podgląd JSON (zwijanie i JSON5)', viewerTitle: 'Podgląd JSON (z możliwością zwijania)', treeView: 'Drzewo', sourceView: 'Źródło',
+        parseError: 'Nie udało się przeanalizować JSON (wiersz {line}, kolumna {column})', fallbackJson5: 'Zobacz jako JSON5', treeLabel: 'Struktura JSON',
+        copyValue: 'Kopiuj wartość', largeFile: 'Plik jest duży; wyświetlono źródło', treeTooLarge: 'Struktura jest duża; wyświetlono źródło',
+      },
+      pt: {
+        menuToggle: 'Visualização JSON (dobrar e JSON5)', viewerTitle: 'Visualização JSON (dobrável)', treeView: 'Árvore', sourceView: 'Código',
+        parseError: 'Falha ao analisar JSON (linha {line}, coluna {column})', fallbackJson5: 'Ver como JSON5', treeLabel: 'Estrutura JSON',
+        copyValue: 'Copiar valor', largeFile: 'Arquivo grande; exibindo código', treeTooLarge: 'Estrutura grande; exibindo código',
+      },
+      ru: {
+        menuToggle: 'Предпросмотр JSON (сворачивание и JSON5)', viewerTitle: 'Предпросмотр JSON (со сворачиванием)', treeView: 'Дерево', sourceView: 'Исходник',
+        parseError: 'Ошибка разбора JSON (строка {line}, столбец {column})', fallbackJson5: 'Открыть как JSON5', treeLabel: 'Структура JSON',
+        copyValue: 'Копировать значение', largeFile: 'Файл большой; показан исходник', treeTooLarge: 'Структура большая; показан исходник',
+      },
+      th: {
+        menuToggle: 'พรีวิว JSON (พับและ JSON5)', viewerTitle: 'พรีวิว JSON (พับได้)', treeView: 'ต้นไม้', sourceView: 'ซอร์ส',
+        parseError: 'แยกวิเคราะห์ JSON ไม่สำเร็จ (บรรทัด {line} คอลัมน์ {column})', fallbackJson5: 'ดูเป็น JSON5', treeLabel: 'โครงสร้าง JSON',
+        copyValue: 'คัดลอกค่า', largeFile: 'ไฟล์มีขนาดใหญ่ แสดงซอร์สแทน', treeTooLarge: 'โครงสร้างมีขนาดใหญ่ แสดงซอร์สแทน',
+      },
+      tr: {
+        menuToggle: 'JSON önizlemesi (katlama ve JSON5)', viewerTitle: 'JSON önizlemesi (katlanabilir)', treeView: 'Ağaç', sourceView: 'Kaynak',
+        parseError: 'JSON ayrıştırılamadı (satır {line}, sütun {column})', fallbackJson5: 'JSON5 olarak görüntüle', treeLabel: 'JSON yapısı',
+        copyValue: 'Değeri kopyala', largeFile: 'Dosya büyük; kaynak görünüm gösteriliyor', treeTooLarge: 'Yapı büyük; kaynak görünüm gösteriliyor',
+      },
+      vi: {
+        menuToggle: 'Xem trước JSON (gấp và JSON5)', viewerTitle: 'Xem trước JSON (có thể gấp)', treeView: 'Cây', sourceView: 'Mã nguồn',
+        parseError: 'Phân tích JSON thất bại (dòng {line}, cột {column})', fallbackJson5: 'Xem dưới dạng JSON5', treeLabel: 'Cấu trúc JSON',
+        copyValue: 'Sao chép giá trị', largeFile: 'Tệp lớn; đang hiển thị mã nguồn', treeTooLarge: 'Cấu trúc lớn; đang hiển thị mã nguồn',
+      },
+    }
+
+    /* Keep the 19 dictionaries complete while short labels may fall back to English. */
+    for (const table of Object.values(JSON_PREVIEW_STRINGS)) {
+      for (const [key, value] of Object.entries(JSON_PREVIEW_EN)) {
+        if (table[key] === undefined) table[key] = value
+      }
+    }
+
+    /** Localized JSON-preview text; common loading/copy labels come from code-fold strings. */
+    function jsonPreviewText(key, vars) {
+      const locale = navActiveLocale()
+      const table = JSON_PREVIEW_STRINGS[locale] ?? JSON_PREVIEW_EN
+      let text = table[key] ?? JSON_PREVIEW_EN[key] ?? key
+      if (vars !== undefined) {
+        for (const [name, value] of Object.entries(vars)) text = text.split('{' + name + '}').join(String(value))
+      }
+      return text
+    }
+
+    /* ------------------------------------------------------ JSON preview model */
+
+    /* Pure, DOM-free rules for DOC-16. Momoa supplies the JSON/JSONC/JSON5 AST
+     * and tokens; this section only shapes it into a flat, controlled tree so
+     * the renderer, search and tests can share the same rules. */
+    const JSON_PREVIEW_ID = 'dsh-files-workbench/json-preview'
+    const JSON_PREVIEW_ROOT_ATTR = 'data-files-workbench-json-root'
+    const JSON_PREVIEW_TREE_ATTR = 'data-files-workbench-json'
+    const JSON_PREVIEW_STATE_ATTR = 'data-files-workbench-json-state'
+    const JSON_PREVIEW_EXTENSIONS = ['json5', 'jsonc', 'json']
+    const JSON_PREVIEW_MAX_TREE_NODES = 5000
+    const JSON_PREVIEW_MAX_DEPTH = 128
+    const JSON_PREVIEW_COPY_LIMIT = 1024 * 1024
+    const jsonControllersLive = new Set()
+    const jsonControllers = new WeakMap()
+
+    /** The lowercase suffix (`json`, `jsonc`, `json5`) handled by this renderer. */
+    function jsonPreviewSuffixOf(path) {
+      const name = codeFoldFileName(path)
+      for (const suffix of JSON_PREVIEW_EXTENSIONS) {
+        if (name === suffix || name.endsWith('.' + suffix)) return suffix
+      }
+      return ''
+    }
+
+    /** The JSON renderer language id for a path, or '' when unsupported. */
+    function jsonPreviewLanguageForPath(path) {
+      return jsonPreviewSuffixOf(path)
+    }
+
+    /** Whether the path belongs to the DOC-16 JSON preview family. */
+    function jsonPreviewIsSupportedPath(path) {
+      return jsonPreviewSuffixOf(path) !== ''
+    }
+
+    /** Momoa mode for the suffix; JSON5 is the direct parser for .json5/.jsonc. */
+    function jsonPreviewModeForPath(path, asJson5 = false) {
+      if (asJson5 === true) return 'json5'
+      const suffix = jsonPreviewSuffixOf(path)
+      return suffix === 'json' ? 'json' : 'json5'
+    }
+
+    /** Strip comments/whitespace just enough to recognise an empty JSON5 file. */
+    function jsonPreviewLooksEmpty(text) {
+      if (typeof text !== 'string') return true
+      return text.replace(/\/\/[^\n]*/g, '').replace(/\/\*[\s\S]*?\*\//g, '').trim() === ''
+    }
+
+    /** A short, source-authoritative display for one leaf node. */
+    function jsonPreviewLeafDisplay(text, node) {
+      if (node.type === 'String') return JSON.stringify(node.value)
+      return text.slice(node.loc.start.offset, node.loc.end.offset)
+    }
+
+    /** Token class names shared with the renderer's color map. */
+    function jsonPreviewTokenClass(type, nextType) {
+      if (type === 'LineComment' || type === 'BlockComment') return 'comment'
+      if (type === 'String') return nextType === 'Colon' ? 'key' : 'string'
+      if (type === 'Identifier') return nextType === 'Colon' ? 'key' : 'identifier'
+      if (type === 'Number' || type === 'Boolean' || type === 'Null' || type === 'NaN' || type === 'Infinity') return 'constant'
+      if (type === 'LBrace' || type === 'RBrace' || type === 'LBracket' || type === 'RBracket'
+        || type === 'Colon' || type === 'Comma') return 'punctuation'
+      return 'plain'
+    }
+
+    /** Tokenize one source text without throwing. */
+    function jsonPreviewTokens(text, mode, api) {
+      try {
+        const raw = api.tokenize(text, { mode, ranges: true })
+        if (!Array.isArray(raw)) return []
+        return raw.map((token, index) => {
+          const start = token.range !== undefined ? token.range[0] : token.loc.start.offset
+          const end = token.range !== undefined ? token.range[1] : token.loc.end.offset
+          const next = raw[index + 1]
+          return {
+            start,
+            end,
+            type: token.type,
+            cls: jsonPreviewTokenClass(token.type, next === undefined ? '' : next.type),
+            startLine: token.loc.start.line,
+            endLine: token.loc.end.line,
+          }
+        })
+      } catch (_error) {
+        return []
+      }
+    }
+
+    /** Build the flat controlled tree from a parsed Momoa document. */
+    function jsonPreviewTreeFromAst(text, ast) {
+      const byId = new Map()
+      const nodes = []
+      let tooLarge = false
+      let maxDepth = 0
+      let sequence = 0
+
+      function addNode(value, key, parentId, depth, path, fieldLine, fieldStart) {
+        const start = value.loc.start.offset
+        const end = value.loc.end.offset
+        const raw = text.slice(start, end)
+        const isContainer = value.type === 'Object' || value.type === 'Array'
+        const id = parentId === undefined ? '$' : `${parentId}/${sequence}`
+        sequence += 1
+        const node = {
+          id, parentId, depth, key, path, type: value.type, raw, start, end,
+          startLine: value.loc.start.line, endLine: value.loc.end.line,
+          isContainer, children: [], count: 0,
+          display: isContainer
+            ? (value.type === 'Object' ? `{${value.members.length}}` : `[${value.elements.length}]`)
+            : jsonPreviewLeafDisplay(text, value),
+          stringValue: value.type === 'String' ? value.value : undefined,
+          fieldLine, fieldStart,
+        }
+        nodes.push(node)
+        byId.set(id, node)
+        if (depth > maxDepth) maxDepth = depth
+        if (nodes.length > JSON_PREVIEW_MAX_TREE_NODES) tooLarge = true
+        if (isContainer) {
+          const entries = value.type === 'Object'
+            ? value.members.map((member, indexValue) => ({
+                value: member.value,
+                key: member.name.type === 'String' ? member.name.value : (member.name.name ?? ''),
+                keyRaw: text.slice(member.name.loc.start.offset, member.name.loc.end.offset),
+                index: indexValue,
+                fieldLine: member.name.loc.start.line,
+                fieldStart: member.name.loc.start.offset,
+              }))
+            : value.elements.map((element, indexValue) => ({
+                value: element.value,
+                key: String(indexValue),
+                keyRaw: String(indexValue),
+                index: indexValue,
+                fieldLine: element.value.loc.start.line,
+                fieldStart: element.value.loc.start.offset,
+              }))
+          node.count = entries.length
+          entries.forEach((entry, entryIndex) => {
+            const childPath = parentArrayPath(path, value.type, entry.key, entry.index)
+            const child = addNode(entry.value, entry.key, id, depth + 1, childPath, entry.fieldLine, entry.fieldStart)
+            child.keyRaw = entry.keyRaw
+            node.children.push(child.id)
+          })
+        }
+        return node
+      }
+
+      function parentArrayPath(path, type, key, index) {
+        return type === 'Array' ? `${path}[${index}]` : `${path}.${key.replace(/[^A-Za-z0-9_$-]/g, '_')}`
+      }
+
+      addNode(ast.body, '$', undefined, 0, '$')
+      return { root: nodes[0], nodes, byId, maxDepth, tooLarge }
+    }
+
+    /** Strip one JSON5 comment token into its display text. */
+    function jsonPreviewCommentText(raw) {
+      let text = String(raw ?? '')
+      if (text.startsWith('//')) text = text.slice(2)
+      else if (text.startsWith('/*')) text = text.slice(2, text.endsWith('*/') ? -2 : undefined)
+      return text.replace(/\s+/g, ' ').trim()
+    }
+
+    /** Attach a trailing/opening-line comment to each field from Momoa tokens. */
+    function jsonPreviewAttachComments(tree, source, tokens) {
+      const comments = (Array.isArray(tokens) ? tokens : []).filter(token => token.cls === 'comment')
+      if (comments.length === 0) return
+      for (const node of tree.nodes) {
+        if (node.fieldLine === undefined) continue
+        const fieldStart = node.fieldStart ?? node.start
+        const parent = node.parentId === undefined ? undefined : tree.byId.get(node.parentId)
+        const parentEnd = parent === undefined ? Infinity : parent.end
+        const firstChild = node.isContainer === true && node.children.length > 0
+          ? tree.byId.get(node.children[0])
+          : undefined
+        const limit = Math.min(firstChild === undefined ? Infinity : firstChild.start, parentEnd)
+        let candidate = comments.find(token => token.startLine === node.fieldLine
+          && token.start >= fieldStart && token.start < limit)
+        if (candidate === undefined && node.isContainer === true && node.startLine !== node.fieldLine) {
+          candidate = comments.find(token => token.startLine === node.startLine
+            && token.start >= node.start && token.start < limit)
+        }
+        if (candidate === undefined) {
+          candidate = comments.find(token => token.startLine === node.endLine
+            && token.start >= node.end && token.start < parentEnd)
+        }
+        if (candidate !== undefined) node.comment = jsonPreviewCommentText(source.slice(candidate.start, candidate.end))
+      }
+    }
+
+    /**
+     * Parse JSON/JSON5 with Momoa and return the controlled tree or an error.
+     * @returns {{ok: boolean, tree?: object, tokens: object[], error?: object, tooLarge?: boolean}}
+     */
+    function jsonPreviewParse(text, mode, api) {
+      const tokens = jsonPreviewTokens(text, mode, api)
+      if (api === undefined || api === null || typeof api.parse !== 'function') {
+        return { ok: false, tokens, error: { code: 'parser-unavailable', line: 1, column: 1, offset: 0 } }
+      }
+      let ast
+      try {
+        ast = api.parse(text, { mode, ranges: true, tokens: true })
+      } catch (error) {
+        return {
+          ok: false,
+          tokens,
+          error: {
+            code: 'parse-error',
+            line: Number.isFinite(error?.line) ? error.line : 1,
+            column: Number.isFinite(error?.column) ? error.column : 1,
+            offset: Number.isFinite(error?.offset) ? error.offset : 0,
+            message: String(error?.message ?? 'parse failed'),
+          },
+        }
+      }
+      const tree = jsonPreviewTreeFromAst(text, ast)
+      jsonPreviewAttachComments(tree, text, tokens)
+      return { ok: true, tree, tokens, tooLarge: tree.tooLarge === true || tree.maxDepth > JSON_PREVIEW_MAX_DEPTH }
+    }
+
+    /** Visible pre-order nodes for one expanded set (root always visible). */
+    function jsonPreviewVisibleNodes(tree, expanded) {
+      if (tree === undefined || tree === null) return []
+      const open = expanded ?? new Set()
+      const out = []
+      const stack = [tree.root]
+      while (stack.length > 0 && out.length < JSON_PREVIEW_MAX_TREE_NODES) {
+        const node = stack.pop()
+        out.push(node)
+        if (node.isContainer === true && open.has(node.id) === true) {
+          for (let index = node.children.length - 1; index >= 0; index -= 1) {
+            const child = tree.byId.get(node.children[index])
+            if (child !== undefined) stack.push(child)
+          }
+        }
+      }
+      return out
+    }
+
+    /** Container ids in source order, for expand-all. */
+    function jsonPreviewContainerIds(tree) {
+      if (tree === undefined || tree === null) return []
+      return tree.nodes.filter(node => node.isContainer === true).map(node => node.id)
+    }
+
+    /** Ancestor ids of one node, nearest last. */
+    function jsonPreviewAncestors(tree, nodeId) {
+      const result = []
+      let node = tree.byId.get(nodeId)
+      while (node !== undefined && node.parentId !== undefined) {
+        node = tree.byId.get(node.parentId)
+        if (node !== undefined) result.unshift(node.id)
+      }
+      return result
+    }
+
+    /** Node ids whose key/value contains one match text; used by tree search. */
+    function jsonPreviewNodeSearchText(node) {
+      const base = `${node.key}: ${node.display}`
+      return node.comment === undefined ? base : `${base} // ${node.comment}`
+    }
+
+    /** Serialize one subtree as compact or pretty JSON5 without losing raw numbers. */
+    function jsonPreviewSerialize(tree, nodeId, pretty = false, level = 0) {
+      const node = tree?.byId?.get(nodeId)
+      if (node === undefined) return ''
+      if (node.isContainer !== true) {
+        return node.type === 'String' && node.stringValue !== undefined ? JSON.stringify(node.stringValue) : node.raw
+      }
+      const children = node.children.map(id => tree.byId.get(id)).filter(child => child !== undefined)
+      const pad = pretty ? '  '.repeat(level) : ''
+      const inner = pretty ? '  '.repeat(level + 1) : ''
+      if (node.type === 'Array') {
+        if (children.length === 0) return '[]'
+        if (pretty !== true) return '[' + children.map(child => jsonPreviewSerialize(tree, child.id, false, level + 1)).join(',') + ']'
+        return '[\n' + children.map(child => inner + jsonPreviewSerialize(tree, child.id, true, level + 1)).join(',\n') + '\n' + pad + ']'
+      }
+      if (node.type === 'Object') {
+        if (children.length === 0) return '{}'
+        const emitter = child => (pretty ? inner : '') + JSON.stringify(child.key) + ': ' + jsonPreviewSerialize(tree, child.id, pretty, level + 1)
+        if (pretty !== true) return '{' + children.map(child => JSON.stringify(child.key) + ':' + jsonPreviewSerialize(tree, child.id, false, level + 1)).join(',') + '}'
+        return '{\n' + children.map(emitter).join(',\n') + '\n' + pad + '}'
+      }
+      return node.raw
+    }
+
+    /** Copy payload for one tree node: decoded string/raw scalar, pretty containers. */
+    function jsonPreviewCopyValue(tree, nodeId) {
+      const node = tree?.byId?.get(nodeId)
+      if (node === undefined) return ''
+      if (node.isContainer === true) return jsonPreviewSerialize(tree, nodeId, true)
+      if (node.type === 'String' && node.stringValue !== undefined) return node.stringValue
+      return node.raw
+    }
+
+    /** The source lines with token objects, including untokenized gaps. */
+    function jsonPreviewSourceRows(text, tokens) {
+      const source = typeof text === 'string' ? text : ''
+      const list = Array.isArray(tokens) ? tokens : []
+      const rows = []
+      let cursor = 0
+      const newline = source.indexOf('\n')
+      void newline
+      const lines = source.split('\n')
+      let lineStart = 0
+      for (let index = 0; index < lines.length; index += 1) {
+        const value = lines[index]
+        const segments = []
+        let local = lineStart
+        const lineEnd = lineStart + value.length
+        for (const token of list) {
+          if (token.end <= local) continue
+          if (token.start >= lineEnd) break
+          if (token.start > local) segments.push({ text: source.slice(local, token.start), cls: 'plain' })
+          const start = Math.max(token.start, local)
+          const end = Math.min(token.end, lineEnd)
+          if (end > start) segments.push({ text: source.slice(start, end), cls: token.cls })
+          local = end
+        }
+        if (local < lineEnd) segments.push({ text: source.slice(local, lineEnd), cls: 'plain' })
+        if (value === '') segments.push({ text: '', cls: 'plain' })
+        rows.push({ line: index + 1, segments })
+        lineStart = lineEnd + 1
+      }
+      void cursor
+      return rows
+    }
+
+    /* ------------------------------------------------------- JSON preview UI */
+
+    let jsonMomoaPromise
+    let jsonMomoaApi
+
+    const jsonPreviewStyle = {
+      root: {
+        display: 'flex', flexDirection: 'column', height: '100%', minHeight: 0,
+        background: 'var(--shiki-background, var(--dsw-alias-bg-base, transparent))',
+        color: 'var(--shiki-foreground, var(--dsw-alias-label-primary, inherit))',
+        fontFamily: 'var(--ds-font-family-code, ui-monospace, SFMono-Regular, Menlo, monospace)',
+        fontSize: 13,
+      },
+      toolbar: {
+        display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap',
+        padding: '6px 10px', borderBottom: '1px solid var(--dsw-alias-border-l1, transparent)',
+      },
+      button: {
+        border: '1px solid var(--dsw-alias-border-l2, transparent)', background: 'transparent',
+        color: 'inherit', borderRadius: 'var(--dsw-radius-sm, 4px)', padding: '2px 8px',
+        font: 'inherit', fontSize: 12, cursor: 'pointer',
+      },
+      activeButton: {
+        border: '1px solid var(--dsw-alias-state-business-primary, transparent)', background: 'var(--dsw-alias-bg-layer-3, transparent)',
+        color: 'inherit', borderRadius: 'var(--dsw-radius-sm, 4px)', padding: '2px 8px',
+        font: 'inherit', fontSize: 12, cursor: 'pointer',
+      },
+      status: { padding: 14, color: 'var(--dsw-alias-label-tertiary, inherit)', lineHeight: 1.5 },
+      banner: {
+        padding: '6px 12px', color: 'var(--dsw-alias-label-secondary, inherit)',
+        background: 'var(--dsw-alias-bg-layer-2, transparent)', borderBottom: '1px solid var(--dsw-alias-border-l1, transparent)',
+        fontSize: 12, lineHeight: 1.5,
+      },
+      scroller: { flex: '1 1 auto', minHeight: 0, overflow: 'auto' },
+      tree: { padding: '6px 0', minHeight: '100%' },
+      row: { display: 'flex', alignItems: 'baseline', gap: 4, whiteSpace: 'pre', minHeight: '1.7em', lineHeight: 1.7, paddingRight: 12 },
+      arrow: { border: 'none', background: 'transparent', color: 'inherit', cursor: 'pointer', font: 'inherit', padding: '0 2px', width: 18, textAlign: 'center' },
+      key: { color: 'var(--shiki-token-property-name, var(--shiki-token-function, var(--dsw-alias-label-primary, inherit)))', cursor: 'pointer' },
+      colon: { color: 'var(--shiki-token-punctuation, var(--dsw-alias-label-tertiary, inherit))' },
+      value: { color: 'var(--shiki-token-string, var(--dsw-alias-label-secondary, inherit))', cursor: 'text' },
+      containerValue: { color: 'var(--dsw-alias-label-tertiary, inherit)' },
+      comment: { color: 'var(--dsw-alias-label-tertiary, inherit)', fontSize: 12, marginLeft: 4 },
+      copy: { border: 'none', background: 'transparent', color: 'var(--dsw-alias-label-tertiary, inherit)', cursor: 'pointer', fontSize: 12, padding: '0 3px' },
+      plain: { margin: 0, padding: '10px 0', fontFamily: 'inherit', fontSize: 'inherit', lineHeight: 1.5 },
+      plainRow: { whiteSpace: 'pre', minHeight: '1.5em', padding: '0 14px' },
+      searchHit: { backgroundColor: 'var(--dsw-alias-state-warn-tertiary, rgba(245,158,11,0.25))' },
+      searchCurrent: { backgroundColor: 'var(--dsw-alias-state-business-primary, rgba(77,107,254,0.35))' },
+      retry: { marginLeft: 8, color: 'var(--dsw-alias-state-business-primary, inherit)', background: 'transparent', border: 'none', cursor: 'pointer', font: 'inherit' },
+    }
+
+    const JSON_TOKEN_COLORS = {
+      comment: 'var(--shiki-token-comment, var(--dsw-alias-label-tertiary, inherit))',
+      string: 'var(--shiki-token-string, var(--dsw-alias-label-primary, inherit))',
+      key: 'var(--shiki-token-property-name, var(--shiki-token-function, var(--dsw-alias-label-primary, inherit)))',
+      constant: 'var(--shiki-token-constant, var(--shiki-token-number, var(--dsw-alias-label-primary, inherit)))',
+      identifier: 'var(--shiki-token-variable-name, var(--dsw-alias-label-primary, inherit))',
+      punctuation: 'var(--shiki-token-punctuation, var(--dsw-alias-label-tertiary, inherit))',
+      plain: 'inherit',
+    }
+
+    /** Load the lazy Momoa chunk once. */
+    function jsonLoadMomoa() {
+      if (jsonMomoaApi !== undefined) return Promise.resolve(jsonMomoaApi)
+      if (jsonMomoaPromise !== undefined) return jsonMomoaPromise
+      const loader = codeFoldChunkLoader()
+      if (typeof loader !== 'function') return Promise.reject(new Error('files-workbench/chunk-loader-unavailable'))
+      jsonMomoaPromise = Promise.resolve(loader('./client.json.js')).then(api => {
+        jsonMomoaApi = api
+        return api
+      }, error => {
+        jsonMomoaPromise = undefined
+        throw error
+      })
+      return jsonMomoaPromise
+    }
+
+    /** The controller behind one rendered JSON tree body, if mounted. */
+    function jsonControllerOf(root) {
+      if (root === undefined || root === null) return undefined
+      return jsonControllers.get(root)
+    }
+
+    /** Wrap search-hit substrings of one rendered key/value in marks. */
+    function jsonMarkedText(text, baseOffset, ranges) {
+      if (!Array.isArray(ranges) || ranges.length === 0) return text
+      const parts = []
+      let cursor = 0
+      const end = baseOffset + text.length
+      for (const range of ranges) {
+        const start = Math.max(range.start, baseOffset) - baseOffset
+        const stop = Math.min(range.end, end) - baseOffset
+        if (stop <= start || start < cursor) continue
+        if (start > cursor) parts.push(text.slice(cursor, start))
+        parts.push(h('mark', {
+          key: `${baseOffset}:${start}`,
+          style: { backgroundColor: 'var(--dsw-alias-state-warn-tertiary, rgba(245,158,11,0.35))', color: 'inherit', borderRadius: 2 },
+        }, text.slice(start, stop)))
+        cursor = stop
+      }
+      if (cursor < text.length) parts.push(text.slice(cursor))
+      return parts.length === 0 ? text : parts
+    }
+
+    /** One tree row; rendered inside the controlled JSON tree. */
+    function JsonTreeRow(props) {
+      const { node, expanded, onToggle, onCopyMenu, copyState, selected, searchHit, searchCurrent, searchRanges } = props
+      const open = expanded.has(node.id) === true
+      const rowStyle = { ...jsonPreviewStyle.row, paddingLeft: 10 + node.depth * 16 }
+      if (searchCurrent === true) rowStyle.backgroundColor = jsonPreviewStyle.searchCurrent.backgroundColor
+      else if (searchHit === true) rowStyle.backgroundColor = jsonPreviewStyle.searchHit.backgroundColor
+      const label = node.key === '$' ? '$' : node.key
+      return h('div', {
+        role: 'treeitem', 'aria-level': node.depth + 1,
+        'aria-expanded': node.isContainer === true ? (open ? 'true' : 'false') : undefined,
+        'aria-selected': selected === true ? 'true' : undefined,
+        'data-files-workbench-json-node': node.id,
+        'data-files-workbench-json-path': node.path,
+        tabIndex: 0,
+        style: rowStyle,
+        onKeyDown: event => {
+          if (event.key === 'Enter' || event.key === ' ') {
+            if (node.isContainer === true) { event.preventDefault(); onToggle(node.id) }
+          } else if (event.key === 'ArrowRight' && node.isContainer === true && open !== true) {
+            event.preventDefault(); onToggle(node.id)
+          } else if (event.key === 'ArrowLeft' && node.isContainer === true && open === true) {
+            event.preventDefault(); onToggle(node.id)
+          }
+        },
+      },
+        node.isContainer === true
+          ? h('button', {
+            type: 'button', style: jsonPreviewStyle.arrow, tabIndex: -1,
+            'aria-label': open ? 'Collapse' : 'Expand',
+            'data-files-workbench-json-toggle': node.id,
+            onClick: event => { event.stopPropagation(); onToggle(node.id) },
+          }, open ? '▾' : '▸')
+          : h('span', { style: { ...jsonPreviewStyle.arrow, visibility: 'hidden' } }, '▸'),
+        h('span', {
+          style: jsonPreviewStyle.key, 'data-files-workbench-json-key': node.key,
+          onClick: event => { if (node.isContainer === true) { event.stopPropagation(); onToggle(node.id) } },
+        }, jsonMarkedText(label, 0, searchRanges)),
+        h('span', { style: jsonPreviewStyle.colon }, ':'),
+        h('span', {
+          style: node.isContainer === true ? jsonPreviewStyle.containerValue : jsonPreviewStyle.value,
+          'data-files-workbench-json-value': node.type,
+        }, jsonMarkedText(node.display, label.length + 2, searchRanges)),
+        node.comment === undefined ? null : h('span', {
+          style: jsonPreviewStyle.comment, 'data-files-workbench-json-comment': '',
+          title: node.comment,
+        }, '// ', jsonMarkedText(node.comment, label.length + 2 + node.display.length + 3, searchRanges)),
+        h('button', {
+          type: 'button', style: jsonPreviewStyle.copy, tabIndex: -1,
+          title: jsonPreviewText('copyValue'), 'aria-label': jsonPreviewText('copyValue'),
+          'data-files-workbench-json-copy': node.id,
+          onClick: event => { event.stopPropagation(); onCopyMenu(node, event) },
+        }, copyState === node.id ? '✓' : '⧉'))
+    }
+
+    /**
+     * The document body registered under `dsh-files-workbench/json-preview`.
+     * @param {object} props - host document body props.
+     * @returns {import('react').ReactNode}
+     */
+    function JsonPreviewBody(props) {
+      const tab = props.useTabInfo().tab
+      const resourceAddress = props.resourceAddress
+      const path = navAddressPathOf(resourceAddress, FILE_PREFIX) ?? ''
+      const sessionId = navAddressSessionOf(resourceAddress, FILE_PREFIX) ?? tab.sessionId
+      const revision = props.content?.kind === 'renderer' ? props.content.revision : undefined
+      const [state, setState] = React.useState({
+        phase: 'loading', text: '', version: '', tree: undefined, tokens: [], parseError: undefined,
+        baseView: 'source', view: 'source', fallbackAvailable: false, forceJson5: false, forceJson5Path: '',
+        errorCode: '', tooLargeTree: false, textPlain: false, parserFailed: false, copyState: '',
+      })
+      const contentRef = React.useRef(props.content)
+      contentRef.current = props.content
+      const mountedRef = React.useRef(true)
+      const readTokenRef = React.useRef(0)
+      const rootRef = React.useRef(null)
+      const scrollRef = React.useRef(null)
+      const treeRef = React.useRef(null)
+      const expandedRef = React.useRef(new Set(['$']))
+      const [expanded, setExpanded] = React.useState(() => new Set(['$']))
+      const [copyState, setCopyState] = React.useState('')
+      const copyTimerRef = React.useRef(0)
+      const searchRef = React.useRef({ matches: [], ids: new Set(), current: '', ranges: new Map() })
+      const [searchView, setSearchView] = React.useState({ ids: new Set(), current: '', ranges: new Map() })
+      const [copyMenu, setCopyMenu] = React.useState(null)
+      const controllerRef = React.useRef(null)
+      const navigationRef = React.useRef(undefined)
+      if (controllerRef.current === null) controllerRef.current = {}
+      const controller = controllerRef.current
+      const stateRef = React.useRef(state)
+      stateRef.current = state
+      const dataRef = React.useRef({ expanded, searchView })
+
+      React.useEffect(() => () => {
+        mountedRef.current = false
+        readTokenRef.current += 1
+        if (copyTimerRef.current !== 0) clearTimeout(copyTimerRef.current)
+        if (treeRef.current !== null) jsonControllers.delete(treeRef.current)
+        jsonControllersLive.delete(controller)
+      }, [])
+
+      const toggleNode = React.useCallback(id => {
+        setExpanded(previous => {
+          const next = new Set(previous)
+          if (next.has(id)) next.delete(id)
+          else next.add(id)
+          expandedRef.current = next
+          return next
+        })
+      }, [])
+      const expandAll = React.useCallback(() => {
+        const tree = stateRef.current.tree
+        if (tree === undefined) return
+        const next = new Set(jsonPreviewContainerIds(tree))
+        expandedRef.current = next
+        setExpanded(next)
+      }, [])
+      const collapseAll = React.useCallback(() => {
+        const next = new Set()
+        expandedRef.current = next
+        setExpanded(next)
+      }, [])
+      const copyText = React.useCallback((text, marker) => {
+        if (text === '') return
+        void navWriteClipboard(text).then(copied => {
+          if (mountedRef.current !== true) return
+          if (copied === false) {
+            setCopyState('failed')
+            navShowToast(codeFoldText('copyFailed'))
+            return
+          }
+          setCopyState(marker ?? 'copied')
+          if (copyTimerRef.current !== 0) clearTimeout(copyTimerRef.current)
+          copyTimerRef.current = setTimeout(() => {
+            copyTimerRef.current = 0
+            if (mountedRef.current === true) setCopyState('')
+          }, 1600)
+        })
+      }, [])
+
+      React.useEffect(() => {
+        if (copyMenu === null) return undefined
+        const onDown = event => {
+          const target = event.target
+          if (target instanceof Element && target.closest('[data-files-workbench-json-copy-menu]') !== null) return
+          setCopyMenu(null)
+        }
+        const onKey = event => {
+          if (event.key === 'Escape') setCopyMenu(null)
+        }
+        document.addEventListener('mousedown', onDown, true)
+        document.addEventListener('keydown', onKey, true)
+        return () => {
+          document.removeEventListener('mousedown', onDown, true)
+          document.removeEventListener('keydown', onKey, true)
+        }
+      }, [copyMenu])
+
+      const copyNodeAction = (nodeId, action) => {
+        const tree = stateRef.current.tree
+        if (tree === undefined) return
+        const node = tree.byId.get(nodeId)
+        if (node === undefined) return
+        let text
+        if (action === 'value') text = jsonPreviewCopyValue(tree, nodeId)
+        else if (action === 'path') text = node.path
+        else text = jsonPreviewSerialize(tree, nodeId, action === 'pretty')
+        setCopyMenu(null)
+        if (text.length > JSON_PREVIEW_COPY_LIMIT) {
+          navShowToast(jsonPreviewText('copyTooLarge'))
+          return
+        }
+        copyText(text, nodeId)
+      }
+
+      React.useEffect(() => {
+        if (typeof sessionId !== 'string' || sessionId === '' || typeof path !== 'string' || path === ''
+          || jsonPreviewLanguageForPath(path) === '') {
+          setState(previous => ({ ...previous, phase: 'error', errorCode: 'files-workbench/unavailable' }))
+          return undefined
+        }
+        let cancelled = false
+        const token = readTokenRef.current + 1
+        readTokenRef.current = token
+        const abort = new AbortController()
+        const onAbort = () => abort.abort()
+        if (tab?.signal !== undefined) tab.signal.addEventListener('abort', onAbort, { once: true })
+        if (stateRef.current.phase !== 'ready') setState(previous => ({ ...previous, phase: 'loading', errorCode: '' }))
+        void codeFoldReadDocument(sessionId, path, abort.signal).then(async result => {
+          if (cancelled || readTokenRef.current !== token || mountedRef.current !== true) return
+          if (typeof contentRef.current?.loaded === 'function') contentRef.current.loaded(result.version)
+          if (result.large === true) {
+            setState(previous => ({
+              ...previous, phase: 'ready', text: result.firstPage, version: result.version, tree: undefined, tokens: [],
+              parseError: undefined, baseView: 'source', view: 'source', fallbackAvailable: false, errorCode: '',
+              tooLargeTree: false, textPlain: true, parserFailed: false, copyState: '',
+            }))
+            return
+          }
+          if (jsonPreviewLooksEmpty(result.text)) {
+            setState(previous => ({ ...previous, phase: 'empty', text: '', version: result.version, tree: undefined, tokens: [], parseError: undefined }))
+            return
+          }
+          let api
+          try {
+            api = await jsonLoadMomoa()
+          } catch (_error) {
+            if (mountedRef.current === true && readTokenRef.current === token) {
+              setState(previous => ({
+                ...previous, phase: 'ready', text: result.text, version: result.version, tree: undefined,
+                tokens: [], parseError: undefined, baseView: 'source', view: 'source', fallbackAvailable: false,
+                errorCode: '', tooLargeTree: false, textPlain: true, parserFailed: true, copyState: '',
+              }))
+            }
+            return
+          }
+          if (cancelled || readTokenRef.current !== token || mountedRef.current !== true) return
+          const forceJson5 = stateRef.current.forceJson5 === true && stateRef.current.forceJson5Path === path
+          const mode = jsonPreviewModeForPath(path, forceJson5)
+          const parsed = jsonPreviewParse(result.text, mode, api)
+          let tree = parsed.ok === true ? parsed.tree : undefined
+          let tokens = parsed.tokens ?? []
+          let parseError = parsed.ok === true ? undefined : parsed.error
+          let fallbackAvailable = false
+          if (parsed.ok !== true && mode === 'json') {
+            const lenient = jsonPreviewParse(result.text, 'json5', api)
+            if (lenient.ok === true) {
+              fallbackAvailable = true
+              tree = undefined
+              tokens = lenient.tokens ?? tokens
+            }
+          }
+          const tooLargeTree = tree !== undefined && parsed.tooLarge === true
+          if (tooLargeTree === true) tree = undefined
+          const wasReady = stateRef.current.phase === 'ready'
+          const view = tree === undefined ? 'source'
+            : (wasReady && stateRef.current.view === 'source' ? 'source' : 'tree')
+          setState(previous => ({
+            ...previous, phase: 'ready', text: result.text, version: result.version, tree,
+            tokens, parseError, baseView: view, view, fallbackAvailable,
+            errorCode: '', tooLargeTree, textPlain: false, parserFailed: false, copyState: '',
+          }))
+          if (tree !== undefined) {
+            const existing = expandedRef.current
+            const ids = new Set(tree.nodes.filter(node => node.isContainer === true).map(node => node.id))
+            const next = new Set([...existing].filter(id => ids.has(id)))
+            if (next.size === 0) next.add('$')
+            expandedRef.current = next
+            setExpanded(next)
+          }
+        }).catch(error => {
+          if (cancelled || readTokenRef.current !== token || mountedRef.current !== true) return
+          if (error?.code === 'aborted' || abort.signal.aborted === true) return
+          const code = typeof error?.code === 'string' ? error.code : 'gateway/internal'
+          if (typeof contentRef.current?.failed === 'function') contentRef.current.failed()
+          setState(previous => ({ ...previous, phase: 'error', errorCode: code, text: '', tree: undefined, tokens: [], parseError: undefined }))
+        })
+        return () => {
+          cancelled = true
+          abort.abort()
+          if (tab?.signal !== undefined) tab.signal.removeEventListener('abort', onAbort)
+        }
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+      }, [resourceAddress, revision, sessionId, path])
+
+
+      React.useEffect(() => {
+        if (state.phase !== 'ready' || state.tree === undefined || treeRef.current === null) return
+        jsonControllers.set(treeRef.current, controller)
+        jsonControllersLive.add(controller)
+        if (typeof props.scrollportRef === 'function') {
+          try { props.scrollportRef(scrollRef.current) } catch (_error) { /* host may be gone */ }
+        }
+        return () => {
+          jsonControllersLive.delete(controller)
+          if (treeRef.current !== null) jsonControllers.delete(treeRef.current)
+        }
+      }, [state.phase, state.tree, state.view])
+
+      // Controller methods used by DOC-12 search and DOC-08 selection adapters.
+      controller.searchCompute = (query, caseSensitive) => {
+        const tree = stateRef.current.tree
+        if (tree === undefined || typeof query !== 'string' || query === '') return { matches: [], capped: false }
+        const matches = []
+        let capped = false
+        for (const node of tree.nodes) {
+          const text = jsonPreviewNodeSearchText(node)
+          const found = searchFindMatches(text, query, caseSensitive, SEARCH_MAX_MATCHES - matches.length)
+          for (const hit of found) {
+            if (matches.length >= SEARCH_MAX_MATCHES) { capped = true; break }
+            matches.push({ nodeId: node.id, start: hit.start, end: hit.end, line: node.startLine })
+          }
+          if (matches.length >= SEARCH_MAX_MATCHES) { capped = true; break }
+        }
+        searchRef.current.matches = matches
+        return { matches: capped ? matches.slice(0, SEARCH_MAX_MATCHES) : matches, capped }
+      }
+      controller.applySearch = (matches, index) => {
+        const ids = new Set((matches ?? []).map(match => match.nodeId))
+        const current = (matches ?? [])[index] === undefined ? '' : matches[index].nodeId
+        const ranges = new Map()
+        for (const match of matches ?? []) {
+          const list = ranges.get(match.nodeId) ?? []
+          list.push(match)
+          ranges.set(match.nodeId, list)
+        }
+        searchRef.current.ids = ids
+        searchRef.current.current = current
+        searchRef.current.ranges = ranges
+        setSearchView({ ids, current, ranges })
+        const tree = stateRef.current.tree
+        if (tree !== undefined && current !== '') {
+          const ancestors = jsonPreviewAncestors(tree, current)
+          setExpanded(previous => {
+            if (ancestors.every(id => previous.has(id))) return previous
+            const next = new Set(previous)
+            for (const id of ancestors) next.add(id)
+            expandedRef.current = next
+            return next
+          })
+        }
+      }
+      controller.jumpSearch = index => {
+        const match = (searchRef.current.matches ?? [])[index]
+        if (match === undefined) return
+        const tree = stateRef.current.tree
+        if (tree !== undefined) {
+          const ancestors = jsonPreviewAncestors(tree, match.nodeId)
+          setExpanded(previous => {
+            const next = new Set(previous)
+            for (const id of ancestors) next.add(id)
+            expandedRef.current = next
+            return next
+          })
+        }
+        const target = match.nodeId
+        requestAnimationFrame(() => {
+          const root = rootRef.current
+          const row = root === null ? null : [...root.querySelectorAll('[data-files-workbench-json-node]')].find(el => el.getAttribute('data-files-workbench-json-node') === target)
+          if (row !== null && row !== undefined) row.scrollIntoView({ block: 'center' })
+        })
+      }
+      controller.clearSearch = () => {
+        searchRef.current = { matches: [], ids: new Set(), current: '', ranges: new Map() }
+        setSearchView({ ids: new Set(), current: '', ranges: new Map() })
+      }
+      controller.selectionRange = () => {
+        const tree = treeRef.current
+        if (tree === null) return undefined
+        const selection = window.getSelection?.()
+        if (selection === null || selection === undefined || selection.isCollapsed === true) return undefined
+        const range = selection.getRangeAt(0)
+        if (tree.contains(range.startContainer) !== true || tree.contains(range.endContainer) !== true) return undefined
+        const text = selection.toString()
+        return text.trim() === '' ? undefined : { text, textOnly: true }
+      }
+      controller.revealLine = line => {
+        const tree = stateRef.current.tree
+        if (stateRef.current.view === 'tree' && tree !== undefined) {
+          const node = tree.nodes.find(item => item.startLine <= line && line <= item.endLine)
+          if (node !== undefined) {
+            controller.jumpNode(node.id)
+            return
+          }
+        }
+        const rows = rootRef.current === null ? [] : [...rootRef.current.querySelectorAll('[data-textpreview-line]')]
+        const row = rows.find(el => Number(el.getAttribute('data-textpreview-line')) === line)
+        if (row !== undefined) row.scrollIntoView({ block: 'center' })
+      }
+      controller.jumpNode = nodeId => {
+        const tree = stateRef.current.tree
+        if (tree !== undefined) {
+          const ancestors = jsonPreviewAncestors(tree, nodeId)
+          setExpanded(previous => {
+            const next = new Set(previous)
+            for (const id of ancestors) next.add(id)
+            expandedRef.current = next
+            return next
+          })
+        }
+        requestAnimationFrame(() => {
+          const root = rootRef.current
+          const row = root === null ? null : [...root.querySelectorAll('[data-files-workbench-json-node]')].find(el => el.getAttribute('data-files-workbench-json-node') === nodeId)
+          if (row !== null && row !== undefined) row.scrollIntoView({ block: 'center' })
+        })
+      }
+      dataRef.current = { expanded, searchView }
+
+      React.useEffect(() => {
+        if (state.phase !== 'ready') return
+        if (typeof props.scrollportRef === 'function') {
+          try { props.scrollportRef(scrollRef.current) } catch (_error) { /* host may be gone */ }
+        }
+      }, [state.view, state.tree, state.phase])
+
+      React.useEffect(() => {
+        if (state.phase !== 'ready' || state.tree === undefined || treeRef.current === null) return
+        if (typeof jsonSearchDocChanged === 'function') jsonSearchDocChanged(treeRef.current)
+      }, [state.version, state.tree, state.view, state.phase])
+
+      React.useEffect(() => {
+        if (state.phase !== 'ready') return
+        const navigation = tab.navigation
+        if (navigation === undefined || navigation === null) return
+        const line = navigation.params !== undefined && 'line' in navigation.params ? navigation.params.line : undefined
+        if (line === undefined || navigation.revision === navigationRef.current) return
+        navigationRef.current = navigation.revision
+        if (Number.isFinite(Number(line))) controller.revealLine(Number(line))
+      }, [tab.navigation, state.phase, state.tree, state.view])
+
+      const retry = () => {
+        try {
+          if (typeof contentRef.current?.reload === 'function') contentRef.current.reload()
+          else setState(previous => ({ ...previous, phase: 'loading', errorCode: '' }))
+        } catch (_error) { /* host handles it */ }
+      }
+      const switchView = next => {
+        if (next === 'tree' && state.tree === undefined) return
+        setState(previous => ({ ...previous, view: next }))
+      }
+      const useJson5 = () => {
+        const api = jsonMomoaApi
+        if (api === undefined) return
+        const parsed = jsonPreviewParse(state.text, 'json5', api)
+        if (parsed.ok !== true) return
+        const nextExpanded = new Set(['$'])
+        expandedRef.current = nextExpanded
+        setExpanded(nextExpanded)
+        setState(previous => ({
+          ...previous, tree: parsed.tooLarge === true ? undefined : parsed.tree, tokens: parsed.tokens ?? [],
+          parseError: parsed.error, baseView: 'tree', view: parsed.tooLarge === true ? 'source' : 'tree',
+          fallbackAvailable: false, forceJson5: true, forceJson5Path: path, tooLargeTree: parsed.tooLarge === true, textPlain: false,
+        }))
+      }
+
+      const toolbar = h('div', { style: jsonPreviewStyle.toolbar, role: 'toolbar', 'data-files-workbench-json-toolbar': '' },
+        h('button', { type: 'button', style: state.view === 'tree' ? jsonPreviewStyle.activeButton : jsonPreviewStyle.button, disabled: state.tree === undefined, 'data-files-workbench-json-tree-toggle': '', onClick: () => switchView('tree') }, jsonPreviewText('treeView')),
+        h('button', { type: 'button', style: state.view === 'tree' ? jsonPreviewStyle.button : jsonPreviewStyle.activeButton, 'data-files-workbench-json-source-toggle': '', onClick: () => switchView('source') }, jsonPreviewText('sourceView')),
+        h('button', { type: 'button', style: jsonPreviewStyle.button, disabled: state.phase !== 'ready' || state.tree === undefined, 'data-files-workbench-json-expand-all': '', onClick: expandAll }, codeFoldText('unfoldAll')),
+        h('button', { type: 'button', style: jsonPreviewStyle.button, disabled: state.phase !== 'ready' || state.tree === undefined, 'data-files-workbench-json-collapse-all': '', onClick: collapseAll }, codeFoldText('foldAll')),
+        h('button', { type: 'button', style: jsonPreviewStyle.button, 'data-files-workbench-json-copy-all': '', onClick: () => copyText(state.text, 'source') }, copyState === 'source' ? codeFoldText('copied') : codeFoldText('copyCode')))
+
+      if (state.phase === 'loading') {
+        return h('div', { ref: rootRef, style: jsonPreviewStyle.root, [JSON_PREVIEW_ROOT_ATTR]: '', [JSON_PREVIEW_STATE_ATTR]: 'loading' }, toolbar,
+          h('div', { style: jsonPreviewStyle.status, role: 'status' }, codeFoldText('loading')))
+      }
+      if (state.phase === 'empty') {
+        return h('div', { ref: rootRef, style: jsonPreviewStyle.root, [JSON_PREVIEW_ROOT_ATTR]: '', [JSON_PREVIEW_STATE_ATTR]: 'empty' }, toolbar,
+          h('div', { style: jsonPreviewStyle.status, role: 'status' }, codeFoldText('empty')))
+      }
+      if (state.phase === 'error') {
+        const tooLarge = state.errorCode === 'workspace-file/too-large'
+        return h('div', { ref: rootRef, style: jsonPreviewStyle.root, [JSON_PREVIEW_ROOT_ATTR]: '', [JSON_PREVIEW_STATE_ATTR]: 'error' }, toolbar,
+          h('div', { style: jsonPreviewStyle.status, role: 'status', 'data-files-workbench-json-error': state.errorCode },
+            h('span', null, tooLarge ? codeFoldText('tooLarge') : codeFoldText('error')),
+            h('button', { type: 'button', style: jsonPreviewStyle.retry, onClick: retry, 'data-files-workbench-json-retry': '' }, codeFoldText('retry')),
+            tooLarge && getSnapshot().features?.segmentedPreview !== false
+              ? h('button', { type: 'button', style: jsonPreviewStyle.retry, 'data-files-workbench-json-segmented': '', onClick: () => codeFoldOpenSegmented(resourceAddress, tab.id) }, largeText('button'))
+              : null))
+      }
+
+      const sourceRows = jsonPreviewSourceRows(state.text, state.tokens)
+      const visible = state.tree === undefined ? [] : jsonPreviewVisibleNodes(state.tree, expanded)
+      const treeWarning = state.tooLargeTree === true ? jsonPreviewText('treeTooLarge') : state.textPlain === true ? (state.parserFailed === true ? codeFoldText('languageUnavailable') : codeFoldText('largeFile')) : ''
+      const currentSearch = searchView
+      const sourceView = h('div', {
+        ref: scrollRef, style: jsonPreviewStyle.scroller, 'data-files-workbench-json-source': '',
+      },
+        h('div', { 'data-textpreview-plain': '', style: jsonPreviewStyle.plain },
+          sourceRows.map(row => h('div', { key: row.line, style: { display: 'flex' } },
+            h('span', { 'aria-hidden': 'true', style: { width: 42, flex: '0 0 42px', textAlign: 'right', paddingRight: 10, color: 'var(--dsw-alias-label-tertiary, inherit)', userSelect: 'none' } }, String(row.line)),
+            h('div', { 'data-textpreview-line': row.line, style: { ...jsonPreviewStyle.plainRow, padding: 0, flex: '1 1 auto', minWidth: 0 } },
+              row.segments.map((segment, index) => h('span', {
+                key: index, style: { color: JSON_TOKEN_COLORS[segment.cls] ?? 'inherit' },
+              }, segment.text === '' ? '\u00a0' : segment.text)))))))
+      const treeView = state.tree === undefined ? null : h('div', {
+        ref: scrollRef, style: jsonPreviewStyle.scroller, 'data-files-workbench-json-scroll': '',
+      },
+        h('div', {
+          role: 'tree', 'aria-label': jsonPreviewText('treeLabel'), 'data-files-workbench-json': '', ref: treeRef,
+          style: jsonPreviewStyle.tree,
+        }, visible.map(node => h(JsonTreeRow, {
+          key: node.id, node, expanded,
+          onToggle: toggleNode,
+          onCopyMenu: (node, event) => {
+            const rect = event.currentTarget.getBoundingClientRect()
+            setCopyMenu({ nodeId: node.id, x: Math.max(8, Math.min(rect.left, window.innerWidth - 220)), y: rect.bottom + 4 })
+          },
+          copyState, selected: currentSearch.current === node.id,
+          searchHit: currentSearch.ids.has(node.id), searchCurrent: currentSearch.current === node.id,
+          searchRanges: currentSearch.ranges?.get(node.id),
+        }))))
+
+      const copyMenuNode = copyMenu === null ? null : ReactDOM.createPortal(
+        h('div', {
+          role: 'menu', 'data-files-workbench-json-copy-menu': '', style: {
+            position: 'fixed', left: copyMenu.x, top: copyMenu.y, zIndex: 1000, minWidth: 190,
+            padding: 4, borderRadius: 'var(--dsw-radius-sm, 6px)', border: '1px solid var(--dsw-alias-border-l2, transparent)',
+            background: 'var(--dsw-alias-bg-layer-3, var(--dsw-alias-bg-base, #fff))',
+            color: 'var(--dsw-alias-label-primary, inherit)', boxShadow: '0 8px 24px rgba(0,0,0,0.18)',
+          },
+        },
+          [
+            ['value', jsonPreviewText('copyValue')],
+            ['json', jsonPreviewText('copyJson')],
+            ['pretty', jsonPreviewText('copyPretty')],
+            ['path', jsonPreviewText('copyPath')],
+          ].map(([action, label]) => h('button', {
+            key: action, type: 'button', role: 'menuitem',
+            style: { display: 'block', width: '100%', textAlign: 'left', padding: '6px 10px', border: 'none', background: 'transparent', color: 'inherit', font: 'inherit', fontSize: 12, cursor: 'pointer', borderRadius: 'var(--dsw-radius-sm, 4px)' },
+            'data-files-workbench-json-copy-action': action,
+            onClick: () => copyNodeAction(copyMenu.nodeId, action),
+          }, label))), document.body)
+
+      return h('div', {
+        ref: rootRef, style: jsonPreviewStyle.root,
+        [JSON_PREVIEW_ROOT_ATTR]: '', [JSON_PREVIEW_STATE_ATTR]: state.phase,
+        'data-files-workbench-json-view': state.view, 'data-files-workbench-json-path': path,
+      },
+        toolbar,
+        state.parseError !== undefined
+          ? h('div', { style: jsonPreviewStyle.banner, role: 'alert', 'data-files-workbench-json-parse-error': `${state.parseError.line}:${state.parseError.column}` },
+            jsonPreviewText('parseError', { line: state.parseError.line, column: state.parseError.column }),
+            state.fallbackAvailable !== true ? null : h('button', {
+              type: 'button', style: { ...jsonPreviewStyle.retry, marginLeft: 8 }, 'data-files-workbench-json-fallback-json5': '',
+              onClick: useJson5,
+            }, jsonPreviewText('fallbackJson5')))
+          : null,
+        treeWarning !== '' ? h('div', { style: jsonPreviewStyle.banner, role: 'status' }, treeWarning) : null,
+        state.view === 'tree' && state.tree !== undefined ? treeView : sourceView,
+        copyMenuNode)
+    }
+
+    /* ------------------------------------------------ JSON preview registration */
+
+    /* Like code folding: the body stays registered while the feature switch
+     * controls only the document-previews metadata. Switching off falls back
+     * to the host's code/plain renderer. */
+    function installJsonPreviewFeature() {
+      let disposed = false
+      const bodyEffect = ctx.slots.inject('sidebar.right.tab.document', () => ctx.slots.register(
+        { name: 'sidebar.right.tab.document', key: JSON_PREVIEW_ID },
+        JsonPreviewBody,
+      ))
+
+      const injectDispose = ctx.inject(['documentPreviews'], scoped => {
+        const previews = scoped.documentPreviews
+        if (previews === undefined || previews === null || typeof previews.register !== 'function') return undefined
+        let unregister
+        const sync = () => {
+          if (disposed) return
+          const want = getSnapshot().features?.jsonPreview !== false
+          if (want && unregister === undefined) {
+            try {
+              unregister = previews.register({
+                id: JSON_PREVIEW_ID,
+                extensions: JSON_PREVIEW_EXTENSIONS,
+                priority: 'extension',
+                title: () => jsonPreviewText('viewerTitle'),
+                loading: 'renderer',
+                wrap: true,
+              })
+            } catch (_error) {
+              unregister = undefined
+            }
+          } else if (!want && unregister !== undefined) {
+            try { unregister() } catch (_error) { /* already disposed */ }
+            unregister = undefined
+          }
+        }
+        const off = subscribe(sync)
+        sync()
+        return () => {
+          off()
+          if (unregister !== undefined) {
+            try { unregister() } catch (_error) { /* already disposed */ }
+            unregister = undefined
+          }
+        }
+      })
+
+      return () => {
+        disposed = true
+        if (typeof bodyEffect === 'function') {
+          try { bodyEffect() } catch (_error) { /* already disposed */ }
+        }
+        if (typeof injectDispose === 'function') {
+          try { injectDispose() } catch (_error) { /* already disposed */ }
+        }
+      }
+    }
+
+    /* ------------------------------------------------ JSON preview adapters */
+
+    /** Controller behind one JSON tree element, if mounted. */
+    function jsonControllerForNode(node) {
+      if (node === undefined || node === null) return undefined
+      const root = node.matches?.('[data-files-workbench-json]') === true
+        ? node
+        : node.closest?.('[data-files-workbench-json]')
+      return jsonControllerOf(root)
+    }
+
+    /** Search all JSON tree nodes (including collapsed branches). */
+    function jsonSearchCompute(context, query, caseSensitive) {
+      const controller = jsonControllerForNode(context?.body)
+      if (controller === undefined) return { matches: [], capped: false }
+      return controller.searchCompute(query, caseSensitive)
+    }
+
+    /** Paint JSON tree search hits; the controller expands the current branch. */
+    function jsonSearchApply(context, index) {
+      const controller = jsonControllerForNode(context?.body)
+      if (controller === undefined) return
+      controller.applySearch(context.matches ?? [], index)
+    }
+
+    /** Scroll to one JSON tree hit, expanding its ancestors. */
+    function jsonSearchJump(context, index) {
+      const controller = jsonControllerForNode(context?.body)
+      if (controller === undefined) return
+      controller.jumpSearch(index)
+    }
+
+    /** Clear search marks on every live JSON tree. */
+    function jsonSearchClearAll() {
+      for (const controller of [...jsonControllersLive]) {
+        try { controller.clearSearch() } catch (_error) { /* disposed */ }
+      }
+    }
+
+    /** Recompute JSON tree search after a reparse when the bar is open. */
+    function jsonSearchDocChanged(root) {
+      if (root === undefined || root === null) return
+      if (typeof searchBarIsOpen !== 'function' || searchBarIsOpen() !== true) return
+      if (searchContext === undefined || searchContext.body !== root) return
+      const query = searchState.query
+      if (typeof query === 'string' && query !== '') {
+        try { searchRefresh(query, searchState.caseSensitive === true) } catch (_error) { /* search closed */ }
+      }
+    }
+
+    /** Text-only selection inside the JSON tree view (no source line/column). */
+    function jsonSelectionRange(root) {
+      const controller = jsonControllerOf(root)
+      if (controller === undefined) return undefined
+      return controller.selectionRange()
+    }
+
         /* ------------------------------------------------------------ registration */
 
         // The DSH locale service owns the active interface language. Locales the
@@ -13266,6 +15616,12 @@ window.__ModuleLoader__.load({
         // version changes; this effect keeps the host's hidden auto-refresh
         // control aligned with the plugin's ninth switch.
         ctx.effect(() => installHotReloadFeature(), 'files-workbench: preview hot reload')
+
+        // Multi-language code folding (DOC-17): the switch is on by default;
+        // only the document-previews metadata is toggled, while the body slot
+        // stays registered. The lazy CodeMirror chunk loads on first use.
+        ctx.effect(() => installCodeFoldFeature(), 'files-workbench: code folding')
+        ctx.effect(() => installJsonPreviewFeature(), 'files-workbench: json preview')
 
         // Tab-menu "close all" (DOC-15): one right-click row closes every tab
         // of the captured session. The tenth switch removes the contribution

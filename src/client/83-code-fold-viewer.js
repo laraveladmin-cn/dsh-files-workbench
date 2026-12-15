@@ -1,0 +1,438 @@
+    /* ------------------------------------------------- code folding viewer */
+
+    /* React shell around the lazy CodeMirror chunk. The host owns the preview
+     * tab and header; this body reads the file through the existing read-only
+     * remote, shows its own loading/error/large states, and mounts the editor
+     * only when the switch is on and a supported language is selected. */
+
+    let codeFoldCorePromise
+    let codeFoldCoreApi
+    const codeFoldChunkPromises = new Map()
+    const codeFoldControllers = new WeakMap()
+
+    const codeFoldStyle = {
+      root: {
+        display: 'flex', flexDirection: 'column', height: '100%', minHeight: 0,
+        background: 'var(--shiki-background, var(--dsw-alias-bg-base, transparent))',
+        color: 'var(--shiki-foreground, var(--dsw-alias-label-primary, inherit))',
+        fontFamily: 'var(--ds-font-family-code, ui-monospace, SFMono-Regular, Menlo, monospace)',
+      },
+      toolbar: {
+        display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap',
+        padding: '6px 10px', borderBottom: '1px solid var(--dsw-alias-border-l1, transparent)',
+      },
+      toolButton: {
+        border: '1px solid var(--dsw-alias-border-l2, transparent)',
+        background: 'transparent', color: 'inherit', borderRadius: 'var(--dsw-radius-sm, 4px)',
+        padding: '2px 8px', font: 'inherit', fontSize: 12, cursor: 'pointer',
+      },
+      editorHost: { flex: '1 1 auto', minHeight: 0, overflow: 'hidden' },
+      status: {
+        padding: 14, color: 'var(--dsw-alias-label-tertiary, inherit)',
+        fontSize: 13, lineHeight: 1.5,
+      },
+      plain: { margin: 0, padding: '10px 14px', overflow: 'auto', flex: '1 1 auto', minHeight: 0, fontFamily: 'inherit', fontSize: 'inherit', lineHeight: 1.5 },
+      plainRow: { whiteSpace: 'pre', minHeight: '1.5em' },
+      retry: { marginLeft: 8, color: 'var(--dsw-alias-state-business-primary, inherit)', background: 'transparent', border: 'none', cursor: 'pointer', font: 'inherit' },
+    }
+
+    /** The host chunk loader, or undefined on a host that does not expose one. */
+    function codeFoldChunkLoader() {
+      try {
+        return require.async
+      } catch (_error) {
+        return undefined
+      }
+    }
+
+    /** The shared CodeMirror core chunk, loaded once per page. */
+    function codeFoldLoadCore() {
+      if (codeFoldCoreApi !== undefined) return Promise.resolve(codeFoldCoreApi)
+      if (codeFoldCorePromise !== undefined) return codeFoldCorePromise
+      const loader = codeFoldChunkLoader()
+      if (typeof loader !== 'function') {
+        return Promise.reject(new Error('files-workbench/chunk-loader-unavailable'))
+      }
+      codeFoldCorePromise = Promise.resolve(loader('./client.fold-core.js')).then(api => {
+        codeFoldCoreApi = api
+        return api
+      }, error => {
+        codeFoldCorePromise = undefined
+        throw error
+      })
+      return codeFoldCorePromise
+    }
+
+    /** Load only the language-family chunk for one language id (after the core). */
+    function codeFoldLoadLanguage(language) {
+      const group = codeFoldChunkGroupForLanguage(language)
+      if (group === '') return Promise.reject(new Error('files-workbench/unsupported-language'))
+      if (codeFoldChunkPromises.has(group)) return codeFoldChunkPromises.get(group)
+      const loader = codeFoldChunkLoader()
+      if (typeof loader !== 'function') {
+        return Promise.reject(new Error('files-workbench/chunk-loader-unavailable'))
+      }
+      const promise = codeFoldLoadCore().then(() => Promise.resolve(loader(`./client.fold-${group}.js`)))
+      codeFoldChunkPromises.set(group, promise)
+      promise.catch(() => { codeFoldChunkPromises.delete(group) })
+      return promise
+    }
+
+    /** The controller behind one rendered code-fold root, if mounted. */
+    function codeFoldControllerOf(root) {
+      if (root === undefined || root === null) return undefined
+      return codeFoldControllers.get(root)
+    }
+
+    /** One remote page read in the shape the host remote returns. */
+    function codeFoldReadPage(sessionId, path, offset, signal) {
+      const service = ctx.remote === undefined ? undefined : ctx.remote.workspaceFiles
+      if (service === undefined || service === null || typeof service.read !== 'function') {
+        const failure = new Error('workspace-files-unavailable')
+        failure.code = 'files-workbench/unavailable'
+        return Promise.reject(failure)
+      }
+      try {
+        return Promise.resolve(service.read(sessionId, path, { offset }, signal)).then(result => {
+          if (result === null || typeof result !== 'object' || result.ok !== true) {
+            throw result !== null && typeof result === 'object' && result.error !== undefined
+              ? result.error
+              : new Error('invalid-read')
+          }
+          return result.value
+        })
+      } catch (error) {
+        return Promise.reject(error)
+      }
+    }
+
+    /** Read the whole file in bounded pages; large files return their first page for plain fallback. */
+    async function codeFoldReadDocument(sessionId, path, signal, allowRestart = true) {
+      let offset = 1
+      let version
+      let bytes
+      const chunks = []
+      let lines = 0
+      for (let pageNumber = 0; pageNumber < 64; pageNumber += 1) {
+        const page = await codeFoldReadPage(sessionId, path, offset, signal)
+        if (signal.aborted === true) throw Object.assign(new Error('aborted'), { code: 'aborted' })
+        if (version === undefined) {
+          version = page.version
+          bytes = page.bytes
+        } else if (page.version !== version) {
+          // A file changed mid-read: restart from the first page once.
+          if (pageNumber > 0 && allowRestart === true) return await codeFoldReadDocument(sessionId, path, signal, false)
+          if (pageNumber > 0) throw Object.assign(new Error('file changed during read'), { code: 'files-workbench/file-changed' })
+        }
+        if (page.lines === 0) {
+          if (page.eof === true) break
+          break
+        }
+        chunks.push(page.text)
+        lines += page.lines
+        if (page.bytes !== undefined && typeof page.bytes === 'number') bytes = page.bytes
+        if (page.eof === true) break
+        if (codeFoldIsLarge(bytes, lines) === true) break
+        offset += page.lines
+      }
+      const text = chunks.join('\n')
+      const firstPage = chunks[0] ?? ''
+      return {
+        text,
+        firstPage,
+        version: version ?? '',
+        bytes,
+        lines,
+        large: codeFoldIsLarge(bytes, Math.max(lines, codeFoldCountLines(text))),
+      }
+    }
+
+    /** Open the existing DOC-09 segmented fallback for an oversized file. */
+    function codeFoldOpenSegmented(address, tabId) {
+      if (getSnapshot().features?.segmentedPreview === false) return
+      largePendingOpen.add(address)
+      try {
+        ctx.sidebarRight.openResource(address, { kind: LARGE_PREVIEW_KIND, replaceTab: tabId })
+      } catch (_error) { /* the host tab may already be gone */ }
+      finally { queueMicrotask(() => { largePendingOpen.delete(address) }) }
+    }
+
+    /** Plain read-only rows for large/fallback files; existing plain adapters read these markers. */
+    function CodeFoldPlain(props) {
+      const lines = props.text === '' ? ['' ] : props.text.split('\n')
+      return h('div', {
+        'data-textpreview-plain': '',
+        'data-files-workbench-code-fold-plain': '',
+        style: { ...codeFoldStyle.root, overflow: 'hidden' },
+      },
+        props.message === undefined ? null : h('div', { style: codeFoldStyle.status, role: 'status' }, props.message),
+        h('div', { style: { ...codeFoldStyle.plain, padding: 0 } },
+          lines.map((line, index) => h('div', {
+            key: index,
+            'data-textpreview-line': index + 1,
+            style: { ...codeFoldStyle.plainRow, padding: '0 14px' },
+          }, line === '' ? '\u00a0' : line))))
+    }
+
+    /**
+     * The document body registered under `dsh-files-workbench/code-fold`.
+     * @param {object} props - host document body props (content, wrap, resourceAddress, useTabInfo, scrollportRef).
+     * @returns {import('react').ReactNode}
+     */
+    function CodeFoldBody(props) {
+      const tab = props.useTabInfo().tab
+      const resourceAddress = props.resourceAddress
+      const path = navAddressPathOf(resourceAddress, FILE_PREFIX) ?? ''
+      const sessionId = navAddressSessionOf(resourceAddress, FILE_PREFIX) ?? tab.sessionId
+      const language = codeFoldLanguageForPath(path)
+      const revision = props.content?.kind === 'renderer' ? props.content.revision : undefined
+      const [state, setState] = React.useState({ phase: 'loading', text: '', version: '', large: false, errorCode: '', copyState: '', chunkFailed: false, phpPlain: false })
+      const contentRef = React.useRef(props.content)
+      contentRef.current = props.content
+      const docRef = React.useRef('')
+      const controllerRef = React.useRef(undefined)
+      const rootRef = React.useRef(null)
+      const hostRef = React.useRef(null)
+      const readTokenRef = React.useRef(0)
+      const mountedRef = React.useRef(true)
+      const lastNavigationRef = React.useRef(undefined)
+      const copyTimerRef = React.useRef(0)
+
+      React.useEffect(() => () => {
+        mountedRef.current = false
+        readTokenRef.current += 1
+        if (copyTimerRef.current !== 0) clearTimeout(copyTimerRef.current)
+      }, [])
+
+      // Read the file on first mount and whenever the host asks for a new
+      // renderer revision (automatic refresh / manual reload).
+      React.useEffect(() => {
+        if (typeof sessionId !== 'string' || sessionId === '' || typeof path !== 'string' || path === '' || language === '') {
+          setState(previous => ({ ...previous, phase: 'error', errorCode: 'files-workbench/unavailable' }))
+          return undefined
+        }
+        let cancelled = false
+        const token = readTokenRef.current + 1
+        readTokenRef.current = token
+        const abort = new AbortController()
+        const onAbort = () => abort.abort()
+        if (tab?.signal !== undefined) tab.signal.addEventListener('abort', onAbort, { once: true })
+        if (state.phase !== 'ready' && controllerRef.current === undefined) {
+          setState(previous => ({ ...previous, phase: 'loading', errorCode: '', chunkFailed: false }))
+        }
+        void codeFoldReadDocument(sessionId, path, abort.signal).then(result => {
+          if (cancelled || readTokenRef.current !== token || mountedRef.current !== true) return
+          docRef.current = result.text
+          if (typeof contentRef.current?.loaded === 'function') contentRef.current.loaded(result.version)
+          if (result.large === true) {
+            setState(previous => ({ ...previous, phase: 'plain', text: result.firstPage, version: result.version, large: true, errorCode: '', chunkFailed: false }))
+            return
+          }
+          if (result.text === '') {
+            setState(previous => ({ ...previous, phase: 'empty', text: '', version: result.version, large: false, errorCode: '', chunkFailed: false }))
+            return
+          }
+          const phpPlain = language === 'php' ? codeFoldPhpPlain(result.text) : false
+          setState(previous => ({ ...previous, phase: 'ready', text: result.text, version: result.version, large: false, errorCode: '', chunkFailed: false, phpPlain }))
+        }).catch(error => {
+          if (cancelled || readTokenRef.current !== token || mountedRef.current !== true) return
+          if (error?.code === 'aborted' || abort.signal.aborted === true) return
+          const code = typeof error?.code === 'string' ? error.code : 'gateway/internal'
+          if (typeof contentRef.current?.failed === 'function') contentRef.current.failed()
+          setState(previous => ({ ...previous, phase: 'error', errorCode: code, text: '', large: false, chunkFailed: false }))
+        })
+        return () => {
+          cancelled = true
+          abort.abort()
+          if (tab?.signal !== undefined) tab.signal.removeEventListener('abort', onAbort)
+        }
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+      }, [resourceAddress, revision, language, sessionId, path])
+
+      // Mount the lazy editor for the ready phase; a chunk failure degrades to
+      // plain text (never a blank preview).
+      React.useEffect(() => {
+        if (state.phase !== 'ready' || rootRef.current === null) return undefined
+        let cancelled = false
+        void Promise.all([codeFoldLoadCore(), codeFoldLoadLanguage(language)]).then(([core, languageChunk]) => {
+          if (cancelled || rootRef.current === null || mountedRef.current !== true) return
+          if (typeof core.mountEditor !== 'function') throw new Error('files-workbench/chunk-api-missing')
+          const languageExtensions = typeof languageChunk.createLanguage === 'function'
+            ? languageChunk.createLanguage(language, { plain: state.phpPlain === true, text: docRef.current })
+            : []
+          if (!Array.isArray(languageExtensions) || languageExtensions.length === 0) {
+            throw new Error('files-workbench/language-chunk-empty')
+          }
+          const controller = core.mountEditor({
+            parent: hostRef.current,
+            doc: docRef.current,
+            languageExtensions,
+            wrap: props.wrap !== false,
+            ariaLabel: codeFoldText('editorLabel'),
+            onUpdate: update => {
+              if (update.docChanged === true) codeFoldSearchDocChanged(rootRef.current)
+            },
+          })
+          controllerRef.current = controller
+          codeFoldControllers.set(rootRef.current, controller)
+          codeFoldControllersLive.add(controller)
+          if (typeof props.scrollportRef === 'function') {
+            try { props.scrollportRef(controller.scrollDOM) } catch (_error) { /* host may be gone */ }
+          }
+          const initialNavigation = tab.navigation
+          const initialLine = initialNavigation !== undefined && initialNavigation !== null
+            && initialNavigation.params !== undefined && 'line' in initialNavigation.params
+            ? initialNavigation.params.line
+            : undefined
+          if (initialLine !== undefined && Number.isFinite(Number(initialLine))) {
+            lastNavigationRef.current = initialNavigation.revision
+            controller.revealLine(Number(initialLine))
+          }
+        }).catch(() => {
+          if (cancelled || mountedRef.current !== true) return
+          setState(previous => previous.phase === 'ready'
+            ? { ...previous, phase: 'plain', chunkFailed: true }
+            : previous)
+        })
+        return () => {
+          cancelled = true
+          const controller = controllerRef.current
+          controllerRef.current = undefined
+          if (rootRef.current !== null) codeFoldControllers.delete(rootRef.current)
+          if (controller !== undefined) {
+            codeFoldControllersLive.delete(controller)
+            if (typeof props.scrollportRef === 'function') {
+              try { props.scrollportRef(null) } catch (_error) { /* host may be gone */ }
+            }
+            try { controller.destroy() } catch (_error) { /* already disposed */ }
+          }
+        }
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+      }, [state.phase, state.phpPlain, language, tab?.id])
+
+      // Replace the document without remounting; CodeMirror transactions keep
+      // the selection and map folds where they still fit.
+      React.useEffect(() => {
+        const controller = controllerRef.current
+        if (controller === undefined || state.phase !== 'ready') return
+        if (controller.getText() === state.text) return
+        controller.setDocument(state.text)
+      }, [state.text, state.phase])
+
+      React.useEffect(() => {
+        const controller = controllerRef.current
+        if (controller !== undefined) controller.setWrap(props.wrap !== false)
+      }, [props.wrap])
+
+      // Host navigation params: scroll/focus the requested line once per
+      // navigation revision (DOC-01/FR-64 line positioning).
+      React.useEffect(() => {
+        const controller = controllerRef.current
+        if (controller === undefined || state.phase !== 'ready') return
+        const navigation = tab.navigation
+        if (navigation === undefined || navigation === null) return
+        const line = navigation.params !== undefined && 'line' in navigation.params ? navigation.params.line : undefined
+        if (line === undefined || navigation.revision === lastNavigationRef.current) return
+        lastNavigationRef.current = navigation.revision
+        if (Number.isFinite(Number(line))) controller.revealLine(Number(line))
+      }, [tab.navigation, state.phase])
+
+      const retry = () => {
+        try {
+          if (typeof contentRef.current?.reload === 'function') contentRef.current.reload()
+          else if (readTokenRef.current >= 0) setState(previous => ({ ...previous, phase: 'loading', errorCode: '' }))
+        } catch (_error) { /* host handles the reload */ }
+      }
+
+      const copyAll = () => {
+        const controller = controllerRef.current
+        const text = controller !== undefined ? controller.getText() : docRef.current
+        if (text === '') return
+        void navWriteClipboard(text).then(ok => {
+          if (mountedRef.current !== true) return
+          if (ok === false) {
+            setState(previous => ({ ...previous, copyState: 'failed' }))
+            navShowToast(codeFoldText('copyFailed'))
+          } else {
+            setState(previous => ({ ...previous, copyState: 'copied' }))
+            if (copyTimerRef.current !== 0) clearTimeout(copyTimerRef.current)
+            copyTimerRef.current = setTimeout(() => {
+              copyTimerRef.current = 0
+              if (mountedRef.current === true) setState(previous => ({ ...previous, copyState: '' }))
+            }, 1600)
+          }
+        })
+      }
+
+      const foldAll = () => {
+        const controller = controllerRef.current
+        if (controller === undefined) return
+        if (typeof controller.countFoldable === 'function' && controller.countFoldable() > CODE_FOLD_FOLD_ALL_LIMIT) {
+          navShowToast(codeFoldText('foldLimit'))
+          return
+        }
+        controller.foldAll()
+      }
+
+      const toolbar = (h('div', { style: codeFoldStyle.toolbar, role: 'toolbar', 'data-files-workbench-code-fold-toolbar': '' },
+        h('button', {
+          type: 'button', style: codeFoldStyle.toolButton, title: codeFoldText('foldAll'),
+          'aria-label': codeFoldText('foldAll'), 'data-files-workbench-code-fold-all': '',
+          disabled: state.phase !== 'ready',
+          onClick: foldAll,
+        }, codeFoldText('foldAll')),
+        h('button', {
+          type: 'button', style: codeFoldStyle.toolButton, title: codeFoldText('unfoldAll'),
+          'aria-label': codeFoldText('unfoldAll'), 'data-files-workbench-code-unfold-all': '',
+          disabled: state.phase !== 'ready',
+          onClick: () => controllerRef.current?.unfoldAll(),
+        }, codeFoldText('unfoldAll')),
+        h('button', {
+          type: 'button', style: codeFoldStyle.toolButton, title: codeFoldText('copyCode'),
+          'aria-label': codeFoldText('copyCode'), 'data-files-workbench-code-copy': '',
+          onClick: copyAll,
+        }, state.copyState === 'copied' ? codeFoldText('copied') : state.copyState === 'failed' ? codeFoldText('copyFailed') : codeFoldText('copyCode'))))
+
+      if (state.phase === 'loading') {
+        return h('div', { style: codeFoldStyle.root, 'data-files-workbench-code-fold-state': 'loading', ref: rootRef },
+          toolbar,
+          h('div', { style: codeFoldStyle.status, role: 'status' }, codeFoldText('loading')))
+      }
+      if (state.phase === 'empty') {
+        return h('div', { style: codeFoldStyle.root, 'data-files-workbench-code-fold-state': 'empty', ref: rootRef },
+          toolbar,
+          h('div', { style: codeFoldStyle.status, role: 'status' }, codeFoldText('empty')))
+      }
+      if (state.phase === 'error') {
+        const tooLarge = state.errorCode === 'workspace-file/too-large'
+        return h('div', { style: codeFoldStyle.root, 'data-files-workbench-code-fold-state': 'error', ref: rootRef },
+          toolbar,
+          h('div', { style: codeFoldStyle.status, role: 'status', 'data-files-workbench-code-fold-error': state.errorCode },
+            h('span', null, tooLarge ? codeFoldText('tooLarge') : codeFoldText('error')),
+            h('button', { type: 'button', style: codeFoldStyle.retry, onClick: retry, 'data-files-workbench-code-retry': '' }, codeFoldText('retry')),
+            tooLarge && getSnapshot().features?.segmentedPreview !== false
+              ? h('button', {
+                type: 'button', style: codeFoldStyle.retry, 'data-files-workbench-code-segmented': '',
+                onClick: () => codeFoldOpenSegmented(resourceAddress, tab.id),
+              }, largeText('button'))
+              : null))
+      }
+      if (state.phase === 'plain') {
+        return h(React.Fragment, null,
+          h('div', { ref: rootRef, style: codeFoldStyle.root, 'data-files-workbench-code-fold-state': state.chunkFailed === true ? 'chunk-failed' : 'large' },
+            toolbar,
+            h(CodeFoldPlain, {
+              text: state.large === true ? state.text : docRef.current,
+              message: state.large === true ? codeFoldText('largeFile') : codeFoldText('languageUnavailable'),
+            })))
+      }
+      return h('div', {
+        ref: rootRef,
+        style: codeFoldStyle.root,
+        'data-files-workbench-code-fold': '',
+        'data-files-workbench-code-fold-state': 'ready',
+        'data-files-workbench-code-fold-lang': language,
+      },
+        toolbar,
+        h('div', { ref: hostRef, style: codeFoldStyle.editorHost, 'data-files-workbench-code-fold-editor': '' }))
+    }
