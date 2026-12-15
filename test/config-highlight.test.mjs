@@ -1,0 +1,267 @@
+/**
+ * DOC-18 config-highlight model tests: filename/template language rules,
+ * the narrow registration suffix list, claim filtering, dotenv/gitignore
+ * tokenization of fixed fixtures, plain fallbacks and 19-language labels.
+ * Browser rendering checks live in the implementation record.
+ */
+import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
+import { dirname, join } from 'node:path'
+import { test } from 'node:test'
+import { fileURLToPath } from 'node:url'
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
+const modelSource = readFileSync(join(ROOT, 'src/client', '82-code-fold-model.js'), 'utf8')
+  + '\n' + readFileSync(join(ROOT, 'src/client', '92-config-model.js'), 'utf8')
+const model = new Function(`${modelSource}\nreturn {
+  CONFIG_PREVIEW_ID, CONFIG_PREVIEW_EXTENSIONS, CONFIG_PREVIEW_ENV_SUFFIXES,
+  configPreviewLanguageForPath, configPreviewClaimableExtensions,
+  configPreviewTokenize, configPreviewNormalizeLines,
+}`)()
+
+const stringsSource = readFileSync(join(ROOT, 'src/client', '91-config-strings.js'), 'utf8')
+const strings = new Function('navActiveLocale', `${stringsSource}\nreturn { CONFIG_PREVIEW_STRINGS, CONFIG_PREVIEW_EN }`)(() => 'zh')
+
+const segmentsText = row => row.segments.map(segment => segment.text).join('')
+const classesOf = row => row.segments.map(segment => segment.cls)
+const rowOf = (rows, prefix) => rows.find(row => row.text.startsWith(prefix))
+
+test('.env and .env.* are dotenv while bare .example is never a language', () => {
+  assert.equal(model.configPreviewLanguageForPath('.env'), 'dotenv')
+  assert.equal(model.configPreviewLanguageForPath('.env.example'), 'dotenv')
+  assert.equal(model.configPreviewLanguageForPath('.env.local'), 'dotenv')
+  assert.equal(model.configPreviewLanguageForPath('.env.development'), 'dotenv')
+  assert.equal(model.configPreviewLanguageForPath('.env.production'), 'dotenv')
+  assert.equal(model.configPreviewLanguageForPath('.env.testing'), 'dotenv')
+  assert.equal(model.configPreviewLanguageForPath('.ENV.EXAMPLE'), 'dotenv')
+  assert.equal(model.configPreviewLanguageForPath('config/.env.production'), 'dotenv')
+  assert.equal(model.configPreviewLanguageForPath('C:\\app\\.env.testing'), 'dotenv')
+  assert.equal(model.configPreviewLanguageForPath('app.env'), 'dotenv')
+  assert.equal(model.configPreviewLanguageForPath('.gitignore'), 'gitignore')
+  assert.equal(model.configPreviewLanguageForPath('config.example'), '')
+  assert.equal(model.configPreviewLanguageForPath('model.example'), '')
+  assert.equal(model.configPreviewLanguageForPath('foo.example'), '')
+  assert.equal(model.configPreviewLanguageForPath('readme.example'), '')
+  assert.equal(model.configPreviewLanguageForPath('.example'), '')
+  assert.equal(model.configPreviewLanguageForPath(''), '')
+})
+
+test('.example is stripped exactly once before re-evaluating the name', () => {
+  assert.equal(model.configPreviewLanguageForPath('.env.example'), 'dotenv')
+  assert.equal(model.configPreviewLanguageForPath('.gitignore.example'), 'gitignore')
+  assert.equal(model.configPreviewLanguageForPath('config.json.example'), 'json')
+  assert.equal(model.configPreviewLanguageForPath('deploy.yml.example'), 'yaml')
+  assert.equal(model.configPreviewLanguageForPath('Makefile.example'), 'make')
+  assert.equal(model.configPreviewLanguageForPath('config.example'), '')
+  assert.equal(model.configPreviewLanguageForPath('config.json.example.example'), '')
+  assert.equal(model.configPreviewLanguageForPath('foo.example.example'), '')
+  assert.equal(model.configPreviewLanguageForPath('.env.example.example'), 'dotenv')
+  // Other ignore-family names stay out of this round (P1).
+  assert.equal(model.configPreviewLanguageForPath('.dockerignore'), '')
+  assert.equal(model.configPreviewLanguageForPath('.npmignore'), '')
+})
+
+test('the fallback claims only dotenv/ignore compound suffixes, never bare example', () => {
+  const extensions = model.CONFIG_PREVIEW_EXTENSIONS
+  for (const required of [
+    'env.example', 'env.sample', 'env.template', 'env.dist',
+    'env.local', 'env.development', 'env.production', 'env.testing',
+    'gitignore', 'gitignore.example',
+  ]) {
+    assert.ok(extensions.includes(required), `missing suffix ${required}`)
+  }
+  assert.equal(extensions.includes('example'), false)
+  assert.equal(extensions.includes('env'), false, '.env stays with the host native preview')
+  for (const forbidden of ['json', 'jsonc', 'json5', 'md', 'mdx', 'png', 'jpg', 'pdf', 'docx', 'xlsx', 'svg']) {
+    assert.equal(extensions.includes(forbidden), false, `must not claim ${forbidden}`)
+  }
+  assert.equal(new Set(extensions).size, extensions.length, 'suffix list must be unique')
+  for (const suffix of extensions) {
+    const language = model.configPreviewLanguageForPath('.' + suffix)
+    assert.ok(language === 'dotenv' || language === 'gitignore', `${suffix} resolved to ${language}`)
+  }
+})
+
+test('suffixes already claimed by the host or another renderer are skipped', () => {
+  const all = model.configPreviewClaimableExtensions([])
+  assert.deepEqual(all, model.CONFIG_PREVIEW_EXTENSIONS)
+  const claimed = model.configPreviewClaimableExtensions([
+    { id: 'host/code', extensions: ['GitIgnore', '.env.local'] },
+    { id: model.CONFIG_PREVIEW_ID, extensions: ['env.example'] },
+    { id: 'host/other', extensions: ['example'] },
+  ])
+  assert.equal(claimed.includes('gitignore'), false)
+  assert.equal(claimed.includes('env.local'), false)
+  assert.equal(claimed.some(extension => extension.endsWith('example')), false)
+  // Our own previous registration never blocks the current one.
+  assert.equal(model.configPreviewClaimableExtensions([{ id: model.CONFIG_PREVIEW_ID, extensions: ['gitignore'] }]).includes('gitignore'), true)
+  assert.equal(model.configPreviewClaimableExtensions([{ id: 'host/code', extensions: ['env.example'] }]).includes('env.example'), false)
+})
+
+test('the dotenv fixture covers comments, keys, =, values, quotes, export, escapes and interpolation', () => {
+  const text = readFileSync(join(ROOT, 'test/fixtures/env/.env.example'), 'utf8')
+  const rows = model.configPreviewTokenize(text, 'dotenv')
+  assert.ok(rows.length >= 20)
+  for (const row of rows) assert.equal(segmentsText(row), row.text, `line ${row.line} must round-trip`)
+
+  const comment = rows.find(row => row.text.startsWith('# Application'))
+  assert.ok(comment !== undefined)
+  assert.deepEqual(classesOf(comment), ['comment'])
+
+  const appName = rowOf(rows, 'APP_NAME=')
+  assert.equal(appName.segments.find(segment => segment.text === 'APP_NAME').cls, 'key')
+  assert.equal(appName.segments.find(segment => segment.text === '=').cls, 'operator')
+  assert.equal(appName.segments.find(segment => segment.text === 'Example Admin').cls, 'string')
+
+  const spaced = rowOf(rows, 'DB_HOST = mysql')
+  assert.equal(spaced.segments.find(segment => segment.text === 'DB_HOST').cls, 'key')
+  assert.ok(spaced.segments.some(segment => segment.cls === 'string' && segment.text === 'mysql'))
+
+  const quoted = rowOf(rows, 'MAIL_FROM=')
+  assert.ok(quoted.segments.some(segment => segment.cls === 'quote' && segment.text === '"'))
+  assert.ok(quoted.segments.some(segment => segment.cls === 'string'))
+  const single = rowOf(rows, "MAIL_DRIVER='log'")
+  assert.ok(single.segments.some(segment => segment.cls === 'quote' && segment.text === "'"))
+  assert.ok(single.segments.some(segment => segment.cls === 'string' && segment.text === 'log'))
+
+  const escapeRow = rowOf(rows, 'WELCOME_MSG=')
+  assert.ok(escapeRow.segments.some(segment => segment.cls === 'escape' && segment.text === '\\"'))
+  assert.ok(escapeRow.segments.some(segment => segment.cls === 'escape' && segment.text === '\\n'))
+  assert.ok(escapeRow.segments.some(segment => segment.cls === 'variable' && segment.text === '${APP_NAME}'))
+
+  const dsn = rowOf(rows, 'DB_DSN=')
+  assert.ok(dsn.segments.some(segment => segment.cls === 'variable' && segment.text === '${DB_USER}'))
+  assert.ok(dsn.segments.some(segment => segment.cls === 'variable' && segment.text === '${DB_DATABASE}'))
+
+  const empty = rowOf(rows, 'REDIS_PASSWORD=')
+  assert.equal(empty.segments[empty.segments.length - 1].cls, 'operator')
+
+  const inline = rowOf(rows, 'CACHE_DRIVER=')
+  assert.equal(inline.segments[inline.segments.length - 1].cls, 'comment')
+  assert.equal(inline.segments[inline.segments.length - 1].text, '# local cache')
+  assert.ok(inline.segments.some(segment => segment.cls === 'string' && segment.text === 'redis'))
+
+  const exported = rowOf(rows, 'export EXPORTED_FLAG=')
+  assert.equal(exported.segments.find(segment => segment.text === 'export').cls, 'keyword')
+  assert.ok(exported.segments.some(segment => segment.cls === 'key' && segment.text === 'EXPORTED_FLAG'))
+
+  const indented = rows.find(row => row.text.trim() === '# indented comment')
+  assert.ok(indented !== undefined)
+  assert.ok(indented.segments.some(segment => segment.cls === 'comment'))
+
+  const literalHash = rowOf(rows, 'INLINE_without_space=')
+  assert.ok(literalHash.segments.some(segment => segment.cls === 'string' && segment.text === 'abc#def'))
+})
+
+test('the gitignore fixture covers comments, negation, slash forms, globs and escapes', () => {
+  const text = readFileSync(join(ROOT, 'test/fixtures/ignore/.gitignore'), 'utf8')
+  const rows = model.configPreviewTokenize(text, 'gitignore')
+  assert.ok(rows.length >= 24)
+  for (const row of rows) assert.equal(segmentsText(row), row.text, `line ${row.line} must round-trip`)
+
+  const comment = rows.find(row => row.text.startsWith('# Dependencies'))
+  assert.deepEqual(classesOf(comment), ['comment'])
+
+  const dir = rowOf(rows, 'node_modules/')
+  assert.deepEqual(classesOf(dir), ['path', 'directory'])
+  assert.equal(dir.segments[0].text, 'node_modules')
+
+  const negated = rowOf(rows, '!.env.example')
+  assert.deepEqual(classesOf(negated), ['negation', 'path'])
+  assert.equal(negated.segments[0].text, '!')
+  assert.equal(negated.segments[1].text, '.env.example')
+
+  const star = rowOf(rows, '*.log')
+  assert.equal(star.segments[0].cls, 'glob')
+  assert.equal(star.segments[0].text, '*')
+  assert.equal(star.segments[1].cls, 'path')
+
+  const doubleStar = rowOf(rows, '**/tmp/')
+  assert.deepEqual(classesOf(doubleStar), ['glob', 'slash', 'path', 'directory'])
+  assert.equal(doubleStar.segments[0].text, '**')
+
+  const logs = rowOf(rows, 'logs/**')
+  assert.ok(logs.segments.some(segment => segment.cls === 'glob' && segment.text === '**'))
+  assert.ok(logs.segments.some(segment => segment.cls === 'slash'))
+
+  const question = rowOf(rows, '.cache?/')
+  assert.ok(question.segments.some(segment => segment.cls === 'glob' && segment.text === '?'))
+  assert.equal(question.segments[question.segments.length - 1].cls, 'directory')
+
+  const characterClass = rowOf(rows, 'coverage/[a-z]*/')
+  assert.ok(characterClass.segments.some(segment => segment.cls === 'charclass' && segment.text === '[a-z]'))
+  assert.equal(characterClass.segments[characterClass.segments.length - 1].cls, 'directory')
+
+  const nested = rowOf(rows, 'docs/review/assets/**/preview-qr.png')
+  assert.ok(nested.segments.some(segment => segment.cls === 'glob' && segment.text === '**'))
+  assert.ok(nested.segments.some(segment => segment.cls === 'path' && segment.text === 'preview-qr.png'))
+
+  const anchored = rowOf(rows, '/root-only.txt')
+  assert.equal(anchored.segments[0].cls, 'anchor')
+  assert.equal(anchored.segments[0].text, '/')
+  assert.equal(anchored.segments[1].cls, 'path')
+
+  const anchoredDir = rowOf(rows, '/var/local/')
+  assert.equal(anchoredDir.segments[0].cls, 'anchor')
+  assert.equal(anchoredDir.segments[anchoredDir.segments.length - 1].cls, 'directory')
+  assert.ok(anchoredDir.segments.some(segment => segment.cls === 'slash'))
+
+  const literalHash = rowOf(rows, '\\#literal-hash')
+  assert.equal(literalHash.segments[0].cls, 'escape')
+  assert.equal(literalHash.segments[0].text, '\\#')
+  assert.equal(literalHash.segments[1].cls, 'path')
+
+  const spaces = rowOf(rows, 'file\\ with\\ spaces.txt')
+  assert.equal(spaces.segments.filter(segment => segment.cls === 'escape').length, 2)
+
+  const middle = rowOf(rows, 'foo/**/bar')
+  assert.deepEqual(classesOf(middle), ['path', 'slash', 'glob', 'slash', 'path'])
+})
+
+test('malformed or unsupported input falls back to plain rows without throwing', () => {
+  assert.deepEqual(model.configPreviewTokenize('', 'dotenv'), [])
+  const crlf = model.configPreviewTokenize('\uFEFFA=1\r\n# c\r\n', 'dotenv')
+  assert.equal(crlf.length, 2)
+  assert.equal(segmentsText(crlf[0]), 'A=1')
+  assert.equal(crlf[1].segments[0].cls, 'comment')
+  const unknown = model.configPreviewTokenize('const a = 1', '')
+  assert.deepEqual(classesOf(unknown[0]), ['plain'])
+  const nullLanguage = model.configPreviewTokenize('A=1', null)
+  assert.deepEqual(classesOf(nullLanguage[0]), ['plain'])
+  const onlyNewline = model.configPreviewTokenize('\n', 'gitignore')
+  assert.equal(onlyNewline.length, 1)
+  assert.equal(onlyNewline[0].text, '')
+  assert.deepEqual(onlyNewline[0].segments, [])
+  assert.deepEqual(model.configPreviewNormalizeLines('  '), ['  '])
+})
+
+test('the fallback registration stays narrow and wires the thirteenth switch', () => {
+  const client = readFileSync(join(ROOT, 'client.js'), 'utf8')
+  assert.ok(client.includes("const CONFIG_PREVIEW_ID = 'dsh-files-workbench/config-highlight'"))
+  assert.ok(client.includes('function installConfigPreviewFeature()'))
+  assert.ok(client.includes("ctx.effect(() => installConfigPreviewFeature(), 'files-workbench: config highlight')"))
+  assert.ok(client.includes("probe: 'data-files-workbench-toggle-config-highlight'"))
+  assert.ok(client.includes("setFeature('configHighlight'"))
+  assert.ok(client.includes("const want = getSnapshot().features?.configHighlight !== false"))
+  assert.ok(client.includes('configPreviewClaimableExtensions(snapshot)'))
+  assert.ok(client.includes("queueMicrotask(sync)"))
+  // The viewer only uses host theme variables (no hardcoded colours).
+  const viewer = readFileSync(join(ROOT, 'src/client', '93-config-viewer.js'), 'utf8')
+  assert.equal(/#[0-9a-fA-F]{3,8}\b/.test(viewer), false, 'viewer must not hardcode colours')
+  assert.ok(viewer.includes('data-textpreview-line'))
+  assert.ok(viewer.includes("var(--shiki-token-comment"))
+})
+
+test('every locale carries the complete config-highlight label set', () => {
+  const locales = ['zh', 'zh-Hant', 'en', 'ar', 'de', 'es', 'fr', 'hi', 'id', 'it', 'ja', 'ko', 'nl', 'pl', 'pt', 'ru', 'th', 'tr', 'vi']
+  const keys = Object.keys(strings.CONFIG_PREVIEW_EN).sort()
+  assert.deepEqual(Object.keys(strings.CONFIG_PREVIEW_STRINGS).sort(), [...locales].sort())
+  assert.equal(strings.CONFIG_PREVIEW_STRINGS.zh.menuToggle, '配置文件高亮')
+  assert.equal(strings.CONFIG_PREVIEW_STRINGS.en.menuToggle, 'Config file highlighting')
+  for (const locale of locales) {
+    assert.deepEqual(Object.keys(strings.CONFIG_PREVIEW_STRINGS[locale]).sort(), keys, `${locale}: key set`)
+    for (const key of keys) {
+      assert.ok(strings.CONFIG_PREVIEW_STRINGS[locale][key].trim().length > 0, `${locale}.${key}`)
+    }
+  }
+})

@@ -1,5 +1,32 @@
 # 变更记录 · Changelog
 
+## 0.24.0 — 2026-12-15
+
+### 新增：文件树右键「在文件中查找 / 替换 / 重命名 / 删除」（DOC-19）
+
+- 新增第十四个功能开关「文件管理」（`features.fileManagement`，默认开，19 语言菜单）。宿主共享文件树右键菜单（`ctx.contextMenus` 的 `file` / `directory` target）新增：目录「在文件中查找…」「在文件中替换…」「重命名…」「删除…」，文件「重命名…」「删除…」；沿用宿主菜单，不自绘菜单、不改宿主文件树 DOM；开关关闭立即移除贡献。
+- **在文件中查找**：通过宿主只读 `workspaceFiles.list` / `readBytes` 递归扫描所选目录，工作区根围栏；默认跳过 `.git`、`node_modules`、`dist`、`build`、`.next`、`vendor` 等常见目录并尊重嵌套 `.gitignore`，可切换「显示被忽略的文件」「包含隐藏文件」；支持大小写、全词、正则、包含/排除 glob；跳过二进制/NUL/非 UTF-8/超限（1 MiB）文件，目录解析路径去重加深度上限防止符号链接循环；结果按文件分组显示行/列与 ≤160 字符片段，命中上限 5,000 并提示截断；显示已扫描文件数/进度、可取消、单飞，错误按文件汇总；点击命中按当前预览模式打开/聚焦已有预览标签并跳到对应行（`params.line`）。
+- **在文件中替换**：与查找相同的范围、选项与忽略规则；先扫描预览影响文件和命中数，再确认批量应用；逐文件重新读取并用预览版本号经 Host `ctx.fs.writeText(..., { kind: 'replaceIfVersion' })` 做版本守卫，预览后被外部修改的文件跳过并列为冲突；保留原换行符（CRLF/LF/CR）与 BOM；不写二进制/符号链接/只读会话/超限文件；正则查找时替换文本按字面量插入（捕获组替换为 P1）；部分失败、冲突、跳过逐项汇总；可取消，已写文件如实列出；无自动撤销（提示使用版本控制）。
+- **重命名**：弹窗默认选中文件名主体（目录全选完整名），提供「全选」按钮；校验空/空白、`.`/`..`、路径分隔符、NUL/控制字符、长度、Windows 非法字符/保留设备名/尾随点空格、同名未改、目标已存在、工作区根、越界；符号链接只改链接本身；仅大小写改名使用同目录临时名并在失败时回滚；同目录原子 `rename` 保留内容/mtime/权限；重命名成功后同步打开中的预览标签（原地替换、保留分栏/浮窗位置）、更新插件标签记忆并按当前模式重新打开，树由宿主目录监视自动刷新。
+- **删除**：确认弹窗显示完整路径与目录子项数/非空提示，默认「移到废纸篓」；macOS 移到 `~/.Trash`，Linux 按 freedesktop 规范写 `$XDG_DATA_HOME/Trash/{files,info}` 与 `.trashinfo`，跨设备/不可用时明确返回 `trash-unavailable` 并需要勾选确认后的「永久删除」（二次确认）；Windows 无纯 Node 回收站接口时走同样的明确永久删除回退；禁止删除工作区根；永久删除递归清理且不跟随符号链接（删链接不删目标），逐项报告部分失败；成功项对应的已打开预览标签关闭并提示。
+- **Host 路由**：新增 `POST /files-workbench/files`（`rename` / `delete` / `write`），与现有 LSP/路径路由共用 `index.js` 的准入包装（旧 Host `connection.requestRejection` 围栏，新 Host `auth: 'required'`）；规范化父目录真实路径做工作区围栏并拒绝根/越界/路径穿越；只读会话由 `ctx.sandboxPolicy` 拒绝；`write` 仅写工作区内普通文件（拒绝最终符号链接），通过 `ctx.fs.writeText` 原子替换与版本守卫；不使用 shell/child_process，不暴露在路由外；失败只记录 action/code，不记录文件内容。
+- **XML 家族预览扩展**：代码折叠/高亮支持更多 XML 变体扩展名：`.iml`、`.ipr`、`.iws`（IntelliJ `.idea/*.iml` 等）、`.pom`、`.csproj`、`.vbproj`、`.fsproj`、`.props`、`.targets`、`.nuspec`、`.resx`、`.xaml`、`.wsdl`、`.rss`、`.atom`、`.xlf`、`.xliff`、`.dtd`、`.xib`、`.storyboard`、`.kml`、`.gpx`、`.rdf`、`.xul`，均复用既有 XML CodeMirror 语言块（`.xml/.xsd/.xsl/.xslt/.plist` 原样支持）；`.svg` 仍交给宿主图片/专用预览，不被折叠预览抢占。
+- 菜单图标与文案：新增四个 `contextMenu.icon` 图标单元格（查找放大镜 / 替换双向箭头 / 重命名铅笔 / 删除垃圾桶，16px currentColor 宿主风格），文件与目录右键行均带图标；菜单标签去掉结尾省略号（与宿主菜单行一致，19 语言统一处理）。文案在独立命名空间 `filesWorkbenchFiles`（`95-file-ops-strings.js`，19 语言，菜单/标题/按钮与短校验文案本地化，较长说明回退英文）；开关行 `data-files-workbench-toggle-file-management`；菜单行/对话框/结果均可通过键盘与 Esc 操作，样式只用宿主主题 token。
+- 测试：`test/file-ops-model.test.mjs`（查询/全词/正则/行列片段/CRLF+BOM/二进制/glob/gitignore/命名校验/路径与地址重写）、`test/file-ops-strings.test.mjs`（19 语言键与占位符）、`test/file-ops-run.test.mjs`（内存 workspaceFiles 远程的递归扫描、忽略、二进制/超限、glob、版本冲突替换、CRLF/BOM）、`test/files-route.test.mjs`（围栏/根/符号链接/大小写/废纸篓布局/权限保护写/路由）；`test/client.test.mjs` 与 `test/host-route.test.mjs` 更新。
+- 文档与边界：需求 DOC-19 升 v0.2 并记录实施结果；实现记录 §58 / M41；AGENTS 规则 26；P1 建议（新建文件/文件夹、复制/移动、多选、路径复制、系统文件管理器/终端入口等）已追加到需求与实现记录，不在本轮扩大实现。已知边界：Windows 系统回收站需宿主原生 API，当前回退为明确永久删除；正则替换捕获组为 P1；保存的外部未打开会话标签无法改写宿主持久化布局（仅同步当前窗口已采用会话的标签）；未做上游 API 提案文件（`ctx.fs.moveFile` 非原子目录/符号链接移动、缺 trash API 已记录在实现记录 §58.4）。
+
+## 0.23.0 — 2026-12-15
+
+### 新增：`.env.*` 模板与 `.gitignore` 预览语法高亮（DOC-18）
+
+- 新增第十三个功能开关「配置文件高亮」（`features.configHighlight`，默认开，19 语言菜单与「打开方式」标题文案）。宿主 DSH 0.3.0-rc.2 的 `dsh-util-code-language` 仍只按最后扩展名判断、Shiki 4.4.3 无 gitignore grammar，因此插件用窄范围 `documentPreviews` 只读渲染器兜底：`dsh-files-workbench/config-highlight`，`priority: 'extension'`、`loading: 'renderer'`、`wrap: true`；开关关闭或宿主/其它插件已认领某后缀时自动注销/让出。
+- `.env.example`、`.env.local`、`.env.production`、`.env.testing` 等 `.env.*` 模板与 `.gitignore` / `.gitignore.example` 显示只读语法高亮：dotenv 覆盖注释、`export`、键、`=`、值、单双引号、转义、`${VAR}` 插值、行尾注释；gitignore 覆盖整行注释、否定 `!`、根锚定 `/`、目录 `/`、`*`/`**`/`?`/`[...]`、转义与普通路径。token 颜色只用宿主 `--shiki-token-*` 变量并带主题回退，无硬编码颜色。
+- 语言判断规则：basename 大小写不敏感，先判文件名（`.env` / `.env.*` → `dotenv`、`.gitignore` → `gitignore`），再只剥最终 `.example` 一次回退判断（`config.json.example` → JSON、`deploy.yml.example` → YAML、`Makefile.example` → Makefile、`.gitignore.example` → gitignore、`config.example` → 纯文本）；**不把裸 `.example` 映射为语言**，不注册 `env`（`.env` 仍走宿主原生预览），不抢 `.md`/JSON/图片/Office/二进制等专用渲染器。
+- 不新增 Host 路由、不改宿主 DOM、不用 `eval`/`new Function`/`innerHTML`、不引入运行时依赖；`documentPreviews` 缺失静默跳过；大文件/未知语言/tokenizer 异常安静回退纯文本；错误态保留重试与 `too-large` 分段入口。
+- 测试：`test/config-highlight.test.mjs`（9 项：文件名/`.example` 单次规则、注册后缀白名单不含 `example`/`env`/JSON 等、宿主已认领过滤、真实 `.env.example` 与 `.gitignore` fixture 的 token 覆盖、异常回退、开关/注册契约、19 语言文案）与固定 fixture `test/fixtures/env/.env.example`、`test/fixtures/ignore/.gitignore`；`test/client.test.mjs` 更新 13 个开关断言。
+- 实测（隔离宿主 DSH 0.3.0-rc.2 + headless Chrome，真实 `/Users/zhangshiping/code/hyperf-admin/.env.example` 与 `.gitignore` 只读）：`.env.example`（352 行、621 span、5 色）与 `.gitignore`（55 行、144 span、4 色）进入 `config-highlight`；`.env.local` dotenv、`.gitignore.example` gitignore；`.env` 仍为宿主 code 预览、`config.example` 仍为宿主纯文本、`config.json`/`README.md` 保持各自渲染器；「打开方式」可在「配置文件（高亮）/ 纯文本」间切换；开关关闭回落纯文本、再开恢复。
+- 文档：需求 DOC-18 升 v0.2 并记录实施结果；新增 [上游提案-03](docs/上游提案-03-DSH原生Env与Ignore高亮.md)（建议宿主补文件名规则、`.example` 单次回退与 gitignore grammar；**当前未实际提交**，无上游写凭据）；同步 19 语言 README/DETAIL、i18n 插件描述、AGENTS 规则 25、`docs/README.md` 与实现记录 §57 / M40。
+
 ## 0.22.0 — 2026-12-15
 
 ### 新增：JSON / JSON5 预览折叠与源码高亮（DOC-16，P0 主体）

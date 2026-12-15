@@ -12,8 +12,8 @@
      * auto-refresh control with the reader's choice in both directions.
      * `closeAllMenu` drives the tenth switch: it shows or hides the tab
      * context menu's "close all" contribution (DOC-15). */
-    const FEATURE_NAMES = ['copyPath', 'locate', 'navigation', 'selectionMenu', 'addToChat', 'symlinks', 'segmentedPreview', 'previewSearch', 'hotReload', 'closeAllMenu', 'codeFolding', 'jsonPreview']
-    const DEFAULT_FEATURES = { copyPath: true, locate: true, navigation: true, selectionMenu: true, addToChat: true, symlinks: true, segmentedPreview: true, previewSearch: true, hotReload: true, closeAllMenu: true, codeFolding: true, jsonPreview: true }
+    const FEATURE_NAMES = ['copyPath', 'locate', 'navigation', 'selectionMenu', 'addToChat', 'symlinks', 'segmentedPreview', 'previewSearch', 'hotReload', 'closeAllMenu', 'codeFolding', 'jsonPreview', 'configHighlight', 'fileManagement']
+    const DEFAULT_FEATURES = { copyPath: true, locate: true, navigation: true, selectionMenu: true, addToChat: true, symlinks: true, segmentedPreview: true, previewSearch: true, hotReload: true, closeAllMenu: true, codeFolding: true, jsonPreview: true, configHighlight: true, fileManagement: true }
 
     function loadState() {
       const empty = { pins: {}, previews: {}, modes: {}, ratios: {}, features: { ...DEFAULT_FEATURES } }
@@ -59,7 +59,7 @@
       }
     }
 
-    let snapshot = { ...loadState(), supportOpen: false, closeAllOpen: false, closeAllTrigger: null, pluginNavigation: false }
+    let snapshot = { ...loadState(), supportOpen: false, closeAllOpen: false, closeAllTrigger: null, pluginNavigation: false, fileOps: null }
     const listeners = new Set()
     /* Sessions whose tree tab has already turned the pin on by itself: a manual
      * unpin must survive remounting the body. */
@@ -152,7 +152,7 @@
 
     function setSupportOpen(open) {
       if (snapshot.supportOpen === open && (open !== true || snapshot.closeAllOpen === false)) return
-      publish({ ...snapshot, supportOpen: open, closeAllOpen: open ? false : snapshot.closeAllOpen })
+      publish({ ...snapshot, supportOpen: open, closeAllOpen: open ? false : snapshot.closeAllOpen, fileOps: open ? null : snapshot.fileOps })
     }
 
     /* The cross-session cleanup dialog and the support dialog share the shell
@@ -165,12 +165,33 @@
         supportOpen: false,
         closeAllOpen: true,
         closeAllTrigger: typeof triggerSessionId === 'string' ? triggerSessionId : null,
+        fileOps: null,
       })
     }
 
     function setCloseAllOpen(open) {
       if (snapshot.closeAllOpen === open) return
       publish({ ...snapshot, closeAllOpen: open })
+    }
+
+    /* DOC-19 file-management dialog (find/replace/rename/delete). The dialog
+     * target is captured when a tree menu row is chosen; the overlay reads it
+     * and closes itself when the work is done or cancelled. It shares the
+     * shell overlay with the support and close-all dialogs, so opening one
+     * closes the others. */
+    function openFileOps(target) {
+      if (target === null || target === undefined || typeof target !== 'object') return
+      publish({
+        ...snapshot,
+        supportOpen: false,
+        closeAllOpen: false,
+        fileOps: { ...target, openedAt: Date.now() },
+      })
+    }
+
+    function closeFileOps() {
+      if (snapshot.fileOps === null) return
+      publish({ ...snapshot, fileOps: null })
     }
 
     function useWorkbenchState() {

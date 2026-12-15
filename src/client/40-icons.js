@@ -185,3 +185,38 @@
         strokeWidth: 1.6, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': 'true',
       }, h('path', { d: 'M3.2 8h9.4M8.8 3.8 13 8l-4.2 4.2' }))
     }
+
+    /* A pencil for the DOC-19 file-management switch: rename/replace actions
+     * are edit operations on the tree, drawn in the same currentColor box. */
+    function IconManage({ size = 16 }) {
+      return h('svg', {
+        width: size, height: size, viewBox: '0 0 16 16', fill: 'none', stroke: 'currentColor',
+        strokeWidth: 1.4, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': 'true',
+      },
+      h('path', { d: 'M2.4 13.6 3 10.8 10.9 2.9a1.4 1.4 0 0 1 2 0l.2.2a1.4 1.4 0 0 1 0 2L5.2 13 2.4 13.6Z' }),
+      h('path', { d: 'm9.6 4.2 2.2 2.2' }))
+    }
+
+    /* Replace-in-files: two opposing arrows, matching the menu's other 16px
+     * currentColor glyphs. */
+    function IconReplace({ size = 16 }) {
+      return h('svg', {
+        width: size, height: size, viewBox: '0 0 16 16', fill: 'none', stroke: 'currentColor',
+        strokeWidth: 1.4, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': 'true',
+      },
+      h('path', { d: 'M2.8 5h8.4m0 0L9 2.8M11.2 5 9 7.2' }),
+      h('path', { d: 'M13.2 11H4.8m0 0L7 8.8M4.8 11 7 13.2' }))
+    }
+
+    /* Delete: a simple trash can in the same stroke box, so the destructive
+     * menu row reads consistently with the host's own row icons. */
+    function IconTrash({ size = 16 }) {
+      return h('svg', {
+        width: size, height: size, viewBox: '0 0 16 16', fill: 'none', stroke: 'currentColor',
+        strokeWidth: 1.4, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': 'true',
+      },
+      h('path', { d: 'M2.8 4.6h10.4' }),
+      h('path', { d: 'M6.2 4.6V3.2h3.6v1.4' }),
+      h('path', { d: 'M4.4 4.6 4.9 13h6.2l.5-8.4' }),
+      h('path', { d: 'M6.7 7v3.4M9.3 7v3.4' }))
+    }

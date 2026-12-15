@@ -47,7 +47,13 @@ test('the supported list maps every documented language and extension', () => {
     'a.css': 'css', 'a.scss': 'scss', 'a.sass': 'sass', 'a.less': 'less',
     'a.html': 'html', 'a.htm': 'html', 'a.xhtml': 'html',
     'a.yaml': 'yaml', 'a.yml': 'yaml', 'a.sql': 'sql',
-    'a.xml': 'xml', 'a.xsd': 'xml', 'a.xsl': 'xml', 'a.xslt': 'xml', 'a.plist': 'xml', 'a.vue': 'vue',
+    'a.xml': 'xml', 'a.xsd': 'xml', 'a.xsl': 'xml', 'a.xslt': 'xml', 'a.plist': 'xml',
+    'a.iml': 'xml', '.idea/test.iml': 'xml', 'a.ipr': 'xml', 'a.iws': 'xml', 'a.pom': 'xml',
+    'a.csproj': 'xml', 'a.vbproj': 'xml', 'a.fsproj': 'xml', 'a.props': 'xml', 'a.targets': 'xml',
+    'a.nuspec': 'xml', 'a.resx': 'xml', 'a.xaml': 'xml', 'a.wsdl': 'xml', 'a.rss': 'xml',
+    'a.atom': 'xml', 'a.xlf': 'xml', 'a.xliff': 'xml', 'a.dtd': 'xml', 'a.xib': 'xml',
+    'a.storyboard': 'xml', 'a.kml': 'xml', 'a.gpx': 'xml', 'a.rdf': 'xml', 'a.xul': 'xml',
+    'a.vue': 'vue',
     'a.blade.php': 'blade', 'a.blade': 'blade',
   }
   for (const [path, language] of Object.entries(cases)) {
@@ -62,6 +68,8 @@ test('the supported list maps every documented language and extension', () => {
   assert.equal(model.codeFoldLanguageForPath('a.rb'), '')
   assert.equal(model.codeFoldLanguageForPath('a.blade.php.txt'), '')
   assert.equal(model.codeFoldLanguageForPath('Makefile'), '')
+  assert.equal(model.codeFoldLanguageForPath('a.svg'), '', 'SVG keeps the host image preview')
+  assert.equal(model.codeFoldLanguageForPath('a.xhtml'), 'html')
   assert.ok(model.CODE_FOLD_EXTENSIONS.includes('blade.php'))
 })
 

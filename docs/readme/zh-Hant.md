@@ -5,7 +5,7 @@
 <!--LANG_SWITCH-->
 [简体中文](../../README.md) · **繁體中文** · [English](en.md) · [العربية](ar.md) · [Deutsch](de.md) · [Español](es.md) · [Français](fr.md) · [हिन्दी](hi.md) · [Bahasa Indonesia](id.md) · [Italiano](it.md) · [日本語](ja.md) · [한국어](ko.md) · [Nederlands](nl.md) · [Polski](pl.md) · [Português](pt.md) · [Русский](ru.md) · [ไทย](th.md) · [Türkçe](tr.md) · [Tiếng Việt](vi.md)
 
-`dsh-files-workbench` · v0.21.0 · macOS / Windows / Linux · DSH `>= 0.2.2-rc.5` · MIT
+`dsh-files-workbench` · v0.24.0 · macOS / Windows / Linux · DSH `>= 0.2.2-rc.5` · MIT
 
 ## 它解決什麼
 
@@ -14,6 +14,8 @@
 本外掛替原生頁面補上這塊拼圖，什麼都不替換：
 
 - **JSON 預覽（摺疊與 JSON5，預設開啟）**：`.json`/`.jsonc`/`.json5` 預設顯示可摺疊 JSON 樹（根展開、嵌套摺疊、全部展開/摺疊）；可切換原始碼檢視查看 JSON5 語法高亮；嚴格 `.json` 失敗時按 JSON5 重新解析；支援搜尋、選取入對話與自動刷新；選單可回退宿主預覽。
+- **設定檔高亮（預設開啟）**：`.env.example`、`.env.local`、`.env.production` 等 `.env.*` 範本與 `.gitignore` / `.gitignore.example` 預設顯示唯讀語法高亮（註解、鍵、`=`、值、引號、`export`；註解、否定 `!`、目錄 `/`、glob、跳脫字元）；`.env` 仍走宿主原生預覽，`config.example` 等未知 `.example` 保持純文字；選單裡的「設定檔高亮」開關可回退純文字。
+- **檔案管理（預設開啟）**：工作區檔案樹的檔案/目錄右鍵選單新增「在檔案中尋找…」「在檔案中取代…」（目錄）與「重新命名…」「刪除…」（檔案/目錄）。尋找會遞迴所選目錄並預設略過常見相依/建置目錄與 `.gitignore`（可切換顯示被忽略與隱藏項目），支援大小寫/全字/正規表示式與包含排除 glob，結果依檔案分組並可點擊跳到預覽行；取代先預覽影響範圍、逐檔案版本守衛並保留換行/BOM；刪除預設移至系統垃圾桶，不可用時才要求勾選確認後永久刪除；重新命名/刪除後同步開啟中的預覽分頁。選單中的「檔案管理」開關可整體關閉。
 - **程式碼摺疊預覽（預設開啟）**：JS/TS/JSX/TSX、Python、Java、C/C++、Go、Rust、PHP、Blade 模板（`.blade.php`/`.blade`）、CSS/SCSS/Sass/Less、HTML/HTM/XHTML、YAML、SQL、XML、Vue 等程式碼檔案會在原有預覽標籤直接帶摺疊/展開；HTML 的網頁渲染預覽仍可在「開啟方式」中切回；Blade 支援 `@if`、`@foreach`、`@section` 等區塊指令摺疊。可從選單的「程式碼摺疊預覽」開關關閉。
 - **原生頁增強，不重畫**：路徑、重新整理、搜尋與 VS Code 選單全都在原位；唯一新增的是該標題列右側的**一個工作區目錄樹圖示**。點開是五列選單——**固定**（右側附「已固定 / 未固定」狀態標籤）、**新分頁預覽**、**原位預覽**（兩項預覽方式以勾選表示目前模式，僅在固定時出現）、**顯示隱藏檔案/資料夾**（勾選後檔案樹會列出隱藏項目）、一條分隔線，以及**關於與支援**。點選某一列後選單不會關閉，方便連續切換多個選項。
 - **開啟即固定**：檔案樹分頁一出現就自動點亮圖釘，右側欄拆成兩欄——左邊樹、右邊預覽。圖釘狀態依工作階段記憶，手動取消固定後不會被悄悄重新啟用。

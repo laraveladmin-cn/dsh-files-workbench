@@ -3690,7 +3690,7 @@ window.__ModuleLoader__.load({
     /** The plugin's own preview tab type up to 0.3.x, retired in 0.4.0. */
     const LEGACY_PREVIEW_KIND = 'files-workbench-preview'
     const STORAGE_KEY = 'dsh-files-workbench.state.v1'
-    const PLUGIN_VERSION = '0.22.0'
+    const PLUGIN_VERSION = '0.24.0'
     /** The npm package name, also the id the Plugins panel knows the bundle by. */
     const PACKAGE_NAME = 'dsh-files-workbench'
     const CURRENT_KEY = 'current'
@@ -3728,8 +3728,8 @@ window.__ModuleLoader__.load({
      * auto-refresh control with the reader's choice in both directions.
      * `closeAllMenu` drives the tenth switch: it shows or hides the tab
      * context menu's "close all" contribution (DOC-15). */
-    const FEATURE_NAMES = ['copyPath', 'locate', 'navigation', 'selectionMenu', 'addToChat', 'symlinks', 'segmentedPreview', 'previewSearch', 'hotReload', 'closeAllMenu', 'codeFolding', 'jsonPreview']
-    const DEFAULT_FEATURES = { copyPath: true, locate: true, navigation: true, selectionMenu: true, addToChat: true, symlinks: true, segmentedPreview: true, previewSearch: true, hotReload: true, closeAllMenu: true, codeFolding: true, jsonPreview: true }
+    const FEATURE_NAMES = ['copyPath', 'locate', 'navigation', 'selectionMenu', 'addToChat', 'symlinks', 'segmentedPreview', 'previewSearch', 'hotReload', 'closeAllMenu', 'codeFolding', 'jsonPreview', 'configHighlight', 'fileManagement']
+    const DEFAULT_FEATURES = { copyPath: true, locate: true, navigation: true, selectionMenu: true, addToChat: true, symlinks: true, segmentedPreview: true, previewSearch: true, hotReload: true, closeAllMenu: true, codeFolding: true, jsonPreview: true, configHighlight: true, fileManagement: true }
 
     function loadState() {
       const empty = { pins: {}, previews: {}, modes: {}, ratios: {}, features: { ...DEFAULT_FEATURES } }
@@ -3775,7 +3775,7 @@ window.__ModuleLoader__.load({
       }
     }
 
-    let snapshot = { ...loadState(), supportOpen: false, closeAllOpen: false, closeAllTrigger: null, pluginNavigation: false }
+    let snapshot = { ...loadState(), supportOpen: false, closeAllOpen: false, closeAllTrigger: null, pluginNavigation: false, fileOps: null }
     const listeners = new Set()
     /* Sessions whose tree tab has already turned the pin on by itself: a manual
      * unpin must survive remounting the body. */
@@ -3868,7 +3868,7 @@ window.__ModuleLoader__.load({
 
     function setSupportOpen(open) {
       if (snapshot.supportOpen === open && (open !== true || snapshot.closeAllOpen === false)) return
-      publish({ ...snapshot, supportOpen: open, closeAllOpen: open ? false : snapshot.closeAllOpen })
+      publish({ ...snapshot, supportOpen: open, closeAllOpen: open ? false : snapshot.closeAllOpen, fileOps: open ? null : snapshot.fileOps })
     }
 
     /* The cross-session cleanup dialog and the support dialog share the shell
@@ -3881,12 +3881,33 @@ window.__ModuleLoader__.load({
         supportOpen: false,
         closeAllOpen: true,
         closeAllTrigger: typeof triggerSessionId === 'string' ? triggerSessionId : null,
+        fileOps: null,
       })
     }
 
     function setCloseAllOpen(open) {
       if (snapshot.closeAllOpen === open) return
       publish({ ...snapshot, closeAllOpen: open })
+    }
+
+    /* DOC-19 file-management dialog (find/replace/rename/delete). The dialog
+     * target is captured when a tree menu row is chosen; the overlay reads it
+     * and closes itself when the work is done or cancelled. It shares the
+     * shell overlay with the support and close-all dialogs, so opening one
+     * closes the others. */
+    function openFileOps(target) {
+      if (target === null || target === undefined || typeof target !== 'object') return
+      publish({
+        ...snapshot,
+        supportOpen: false,
+        closeAllOpen: false,
+        fileOps: { ...target, openedAt: Date.now() },
+      })
+    }
+
+    function closeFileOps() {
+      if (snapshot.fileOps === null) return
+      publish({ ...snapshot, fileOps: null })
     }
 
     function useWorkbenchState() {
@@ -4079,6 +4100,41 @@ window.__ModuleLoader__.load({
         width: size, height: size, viewBox: '0 0 16 16', fill: 'none', stroke: 'currentColor',
         strokeWidth: 1.6, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': 'true',
       }, h('path', { d: 'M3.2 8h9.4M8.8 3.8 13 8l-4.2 4.2' }))
+    }
+
+    /* A pencil for the DOC-19 file-management switch: rename/replace actions
+     * are edit operations on the tree, drawn in the same currentColor box. */
+    function IconManage({ size = 16 }) {
+      return h('svg', {
+        width: size, height: size, viewBox: '0 0 16 16', fill: 'none', stroke: 'currentColor',
+        strokeWidth: 1.4, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': 'true',
+      },
+      h('path', { d: 'M2.4 13.6 3 10.8 10.9 2.9a1.4 1.4 0 0 1 2 0l.2.2a1.4 1.4 0 0 1 0 2L5.2 13 2.4 13.6Z' }),
+      h('path', { d: 'm9.6 4.2 2.2 2.2' }))
+    }
+
+    /* Replace-in-files: two opposing arrows, matching the menu's other 16px
+     * currentColor glyphs. */
+    function IconReplace({ size = 16 }) {
+      return h('svg', {
+        width: size, height: size, viewBox: '0 0 16 16', fill: 'none', stroke: 'currentColor',
+        strokeWidth: 1.4, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': 'true',
+      },
+      h('path', { d: 'M2.8 5h8.4m0 0L9 2.8M11.2 5 9 7.2' }),
+      h('path', { d: 'M13.2 11H4.8m0 0L7 8.8M4.8 11 7 13.2' }))
+    }
+
+    /* Delete: a simple trash can in the same stroke box, so the destructive
+     * menu row reads consistently with the host's own row icons. */
+    function IconTrash({ size = 16 }) {
+      return h('svg', {
+        width: size, height: size, viewBox: '0 0 16 16', fill: 'none', stroke: 'currentColor',
+        strokeWidth: 1.4, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': 'true',
+      },
+      h('path', { d: 'M2.8 4.6h10.4' }),
+      h('path', { d: 'M6.2 4.6V3.2h3.6v1.4' }),
+      h('path', { d: 'M4.4 4.6 4.9 13h6.2l.5-8.4' }),
+      h('path', { d: 'M6.7 7v3.4M9.3 7v3.4' }))
     }
 
     /* --------------------------------------------------------------- styles */
@@ -7369,10 +7425,10 @@ window.__ModuleLoader__.load({
             const rect = buttonRef.current?.getBoundingClientRect?.()
             if (rect === undefined || rect === null) return
             /* One row per entry, a hairline per divider, and the panel padding:
-             * pinned 17 rows (pin, two modes, hidden entries, eleven switches,
-             * the cleanup command, support) or unpinned 15 (no mode rows). The
+             * pinned 19 rows (pin, two modes, hidden entries, thirteen switches,
+             * the cleanup command, support) or unpinned 17 (no mode rows). The
              * estimate only shifts the menu up when it would leave the window. */
-            const estimated = pinned ? 18 * 30 + 2 * 9 + 12 : 16 * 30 + 2 * 9 + 12
+            const estimated = pinned ? 20 * 30 + 2 * 9 + 12 : 18 * 30 + 2 * 9 + 12
             /* Right-align the popover with its trigger, like the host menus.
              * Aligning by a fixed left would leave a gap when the Chinese
              * labels make the panel narrower than its English cap. The menu is
@@ -7598,6 +7654,20 @@ window.__ModuleLoader__.load({
               checked: state.features.jsonPreview !== false,
               probe: 'data-files-workbench-toggle-json-preview',
               onClick: () => choose(() => setFeature('jsonPreview', state.features.jsonPreview === false)),
+            }),
+            h(MenuItem, {
+              label: configPreviewText('menuToggle'),
+              icon: h(IconCode),
+              checked: state.features.configHighlight !== false,
+              probe: 'data-files-workbench-toggle-config-highlight',
+              onClick: () => choose(() => setFeature('configHighlight', state.features.configHighlight === false)),
+            }),
+            h(MenuItem, {
+              label: fileOpsText('menuToggle'),
+              icon: h(IconManage),
+              checked: state.features.fileManagement !== false,
+              probe: 'data-files-workbench-toggle-file-management',
+              onClick: () => choose(() => setFeature('fileManagement', state.features.fileManagement === false)),
             }),
             h('div', { style: style.menuDivider, role: 'separator' }),
             h(MenuItem, {
@@ -13364,6 +13434,30 @@ window.__ModuleLoader__.load({
       ['yaml', 'yaml'],
       ['yml', 'yaml'],
       ['sql', 'sql'],
+      ['iml', 'xml'],
+      ['ipr', 'xml'],
+      ['iws', 'xml'],
+      ['pom', 'xml'],
+      ['csproj', 'xml'],
+      ['vbproj', 'xml'],
+      ['fsproj', 'xml'],
+      ['props', 'xml'],
+      ['targets', 'xml'],
+      ['nuspec', 'xml'],
+      ['resx', 'xml'],
+      ['xaml', 'xml'],
+      ['wsdl', 'xml'],
+      ['rss', 'xml'],
+      ['atom', 'xml'],
+      ['xlf', 'xml'],
+      ['xliff', 'xml'],
+      ['dtd', 'xml'],
+      ['xib', 'xml'],
+      ['storyboard', 'xml'],
+      ['kml', 'xml'],
+      ['gpx', 'xml'],
+      ['rdf', 'xml'],
+      ['xul', 'xml'],
       ['xslt', 'xml'],
       ['xsd', 'xml'],
       ['xsl', 'xml'],
@@ -15295,6 +15389,3123 @@ window.__ModuleLoader__.load({
       return controller.selectionRange()
     }
 
+    /* -------------------------------------------------- config strings */
+
+    /* DOC-18 labels, kept in their own namespace and table (same pattern as
+     * the JSON and segmented-preview tables). Every locale carries both keys;
+     * loading/error/retry copy is reused from the code-fold table. */
+    const CONFIG_PREVIEW_NS = 'filesWorkbenchConfig'
+    const CONFIG_PREVIEW_EN = {
+      menuToggle: 'Config file highlighting',
+      viewerTitle: 'Config file (highlighted)',
+    }
+    const CONFIG_PREVIEW_STRINGS = {
+      zh: { menuToggle: '配置文件高亮', viewerTitle: '配置文件（高亮）' },
+      'zh-Hant': { menuToggle: '設定檔高亮', viewerTitle: '設定檔（高亮）' },
+      en: CONFIG_PREVIEW_EN,
+      ar: { menuToggle: 'تمييز ملفات الإعدادات', viewerTitle: 'ملف إعدادات (مميّز)' },
+      de: { menuToggle: 'Konfigurationsdatei-Hervorhebung', viewerTitle: 'Konfigurationsdatei (hervorgehoben)' },
+      es: { menuToggle: 'Resaltado de archivos de configuración', viewerTitle: 'Archivo de configuración (resaltado)' },
+      fr: { menuToggle: 'Coloration des fichiers de configuration', viewerTitle: 'Fichier de configuration (coloré)' },
+      hi: { menuToggle: 'कॉन्फ़िग फ़ाइल हाइलाइटिंग', viewerTitle: 'कॉन्फ़िग फ़ाइल (हाइलाइट)' },
+      id: { menuToggle: 'Penyorotan berkas konfigurasi', viewerTitle: 'Berkas konfigurasi (disorot)' },
+      it: { menuToggle: 'Evidenziazione file di configurazione', viewerTitle: 'File di configurazione (evidenziato)' },
+      ja: { menuToggle: '設定ファイルのハイライト', viewerTitle: '設定ファイル（ハイライト）' },
+      ko: { menuToggle: '설정 파일 강조 표시', viewerTitle: '설정 파일(강조 표시)' },
+      nl: { menuToggle: 'Configuratiebestand-markering', viewerTitle: 'Configuratiebestand (gemarkeerd)' },
+      pl: { menuToggle: 'Podświetlanie plików konfiguracyjnych', viewerTitle: 'Plik konfiguracyjny (podświetlony)' },
+      pt: { menuToggle: 'Realce de arquivos de configuração', viewerTitle: 'Arquivo de configuração (realçado)' },
+      ru: { menuToggle: 'Подсветка файлов конфигурации', viewerTitle: 'Файл конфигурации (с подсветкой)' },
+      th: { menuToggle: 'ไฮไลต์ไฟล์การกำหนดค่า', viewerTitle: 'ไฟล์การกำหนดค่า (ไฮไลต์)' },
+      tr: { menuToggle: 'Yapılandırma dosyası vurgulama', viewerTitle: 'Yapılandırma dosyası (vurgulanmış)' },
+      vi: { menuToggle: 'Tô sáng tệp cấu hình', viewerTitle: 'Tệp cấu hình (được tô sáng)' },
+    }
+
+    for (const table of Object.values(CONFIG_PREVIEW_STRINGS)) {
+      for (const [key, value] of Object.entries(CONFIG_PREVIEW_EN)) {
+        if (table[key] === undefined) table[key] = value
+      }
+    }
+
+    /** One localized config-highlight label in the active locale. */
+    function configPreviewText(key, vars) {
+      const locale = navActiveLocale()
+      const table = CONFIG_PREVIEW_STRINGS[locale] ?? CONFIG_PREVIEW_EN
+      let text = table[key] ?? CONFIG_PREVIEW_EN[key] ?? key
+      if (vars !== undefined) {
+        for (const [name, value] of Object.entries(vars)) text = text.split('{' + name + '}').join(String(value))
+      }
+      return text
+    }
+
+    /* ---------------------------------------------------- config model */
+
+    /* Pure, DOM-free rules for DOC-18: which filenames are dotenv/ignore
+     * templates, the narrow suffix list the fallback preview may claim, and
+     * thin tokenizers for `.env` templates and `.gitignore`. No host calls;
+     * unit-tested in test/config-highlight.test.mjs. */
+    const CONFIG_PREVIEW_ID = 'dsh-files-workbench/config-highlight'
+    const CONFIG_PREVIEW_ROOT_ATTR = 'data-files-workbench-config'
+    const CONFIG_PREVIEW_STATE_ATTR = 'data-files-workbench-config-state'
+    const CONFIG_PREVIEW_LANG_ATTR = 'data-files-workbench-config-lang'
+
+    /* Compound suffixes the host registry can match without a filename
+     * wildcard. `.env` itself stays with the host's native dotenv preview.
+     * Bare `example` is never listed: `config.example` stays plain text. */
+    const CONFIG_PREVIEW_ENV_SUFFIXES = [
+      'env.example', 'env.sample', 'env.template', 'env.dist',
+      'env.local', 'env.development', 'env.production', 'env.testing',
+      'env.staging', 'env.preview', 'env.prod', 'env.dev', 'env.test',
+      'env.ci', 'env.defaults', 'env.default', 'env.override', 'env.vault',
+      'env.secret', 'env.backup', 'env.bak', 'env.old',
+      'env.development.local', 'env.production.local', 'env.test.local',
+    ]
+    const CONFIG_PREVIEW_EXTENSIONS = [
+      ...CONFIG_PREVIEW_ENV_SUFFIXES,
+      'gitignore',
+      'gitignore.example',
+    ]
+
+    /* The extension table used only for the `.example` re-evaluation pass.
+     * `.example` is deliberately absent. Filename rules (`.env`, `.env.*`,
+     * `.gitignore`, `Makefile`) run before this table. */
+    const CONFIG_PREVIEW_EXTENSION_LANGUAGES = {
+      env: 'dotenv',
+      json: 'json', jsonc: 'jsonc', json5: 'json5',
+      yaml: 'yaml', yml: 'yaml',
+      toml: 'toml', ini: 'ini', conf: 'ini', cfg: 'ini', properties: 'ini',
+      md: 'markdown', markdown: 'markdown',
+      js: 'javascript', mjs: 'javascript', cjs: 'javascript', jsx: 'javascript',
+      ts: 'typescript', tsx: 'typescript', mts: 'typescript', cts: 'typescript',
+      py: 'python', rb: 'ruby', php: 'php', go: 'go', rs: 'rust', java: 'java',
+      c: 'c', h: 'c', cc: 'cpp', cpp: 'cpp', hpp: 'cpp',
+      cs: 'csharp', kt: 'kotlin', swift: 'swift',
+      sh: 'shellscript', bash: 'shellscript', zsh: 'shellscript',
+      html: 'html', htm: 'html', css: 'css', scss: 'scss', less: 'less',
+      sql: 'sql', xml: 'xml', svg: 'xml', vue: 'vue', svelte: 'svelte',
+      lua: 'lua', dart: 'dart', scala: 'scala', r: 'r', jl: 'julia',
+      mk: 'make', cmake: 'cmake', tf: 'hcl', tfvars: 'hcl', hcl: 'hcl',
+      nix: 'nix', proto: 'proto', graphql: 'graphql', gql: 'graphql',
+      tex: 'latex', diff: 'diff', patch: 'diff', log: 'log', csv: 'csv',
+      http: 'http', fish: 'fish', ps1: 'powershell', bat: 'bat', cmd: 'bat',
+    }
+
+    /** Language of one lowercase basename from filename/extension rules. */
+    function configPreviewBaseLanguage(name) {
+      if (name === '.env' || name.startsWith('.env.')) return 'dotenv'
+      if (name === '.gitignore') return 'gitignore'
+      if (name === 'makefile') return 'make'
+      const dot = name.lastIndexOf('.')
+      if (dot < 0) return ''
+      const extension = name.slice(dot + 1)
+      if (extension === '' || extension === 'example') return ''
+      return Object.prototype.hasOwnProperty.call(CONFIG_PREVIEW_EXTENSION_LANGUAGES, extension)
+        ? CONFIG_PREVIEW_EXTENSION_LANGUAGES[extension]
+        : ''
+    }
+
+    /**
+     * Filename rules first (`.env`/`.env.*` → dotenv, `.gitignore` → ignore),
+     * then a single `.example` strip and re-evaluation. `.example` itself is
+     * never a language; `config.example` therefore stays plain text.
+     */
+    function configPreviewLanguageForPath(path) {
+      const name = codeFoldFileName(path)
+      if (name === '') return ''
+      const direct = configPreviewBaseLanguage(name)
+      if (direct !== '') return direct
+      if (name.endsWith('.example') && name.length > '.example'.length) {
+        const stripped = name.slice(0, -'.example'.length)
+        if (stripped !== '' && !stripped.endsWith('.')) return configPreviewBaseLanguage(stripped)
+      }
+      return ''
+    }
+
+    /**
+     * The suffixes this fallback may register without stealing a renderer the
+     * host or another plugin already claims. A definition with a shorter
+     * suffix that also matches our path (for example `example`) wins.
+     */
+    function configPreviewClaimableExtensions(definitions, ownId = CONFIG_PREVIEW_ID) {
+      const claimed = new Set()
+      for (const definition of Array.isArray(definitions) ? definitions : []) {
+        if (definition === null || typeof definition !== 'object') continue
+        if (definition.id === ownId) continue
+        if (!Array.isArray(definition.extensions)) continue
+        for (const extension of definition.extensions) {
+          const normalized = String(extension).toLowerCase().replace(/^\./u, '')
+          if (normalized !== '') claimed.add(normalized)
+        }
+      }
+      const claimedList = [...claimed]
+      return CONFIG_PREVIEW_EXTENSIONS.filter(extension =>
+        !claimedList.some(other => extension === other || extension.endsWith('.' + other)))
+    }
+
+    /** Split text into rows without BOM/CR; a trailing newline adds no row. */
+    function configPreviewNormalizeLines(text) {
+      let source = typeof text === 'string' ? text : ''
+      if (source.charCodeAt(0) === 0xFEFF) source = source.slice(1)
+      if (source === '') return []
+      const lines = source.split('\n').map(line => (line.endsWith('\r') ? line.slice(0, -1) : line))
+      if (lines.length > 1 && lines[lines.length - 1] === '') lines.pop()
+      return lines
+    }
+
+    /** Segment collector that merges adjacent tokens of the same class. */
+    function configPreviewSegments() {
+      const segments = []
+      const push = (text, cls = 'plain') => {
+        if (text === '') return
+        const last = segments[segments.length - 1]
+        if (last !== undefined && last.cls === cls) last.text += text
+        else segments.push({ text, cls })
+      }
+      return { segments, push }
+    }
+
+    /** Tokenize the value part of a dotenv line (quotes handled by caller). */
+    function configPreviewValueSegments(text, mode, push) {
+      let index = 0
+      let buffer = ''
+      const flush = () => {
+        if (buffer !== '') {
+          push(buffer, 'string')
+          buffer = ''
+        }
+      }
+      while (index < text.length) {
+        const ch = text[index]
+        if (mode === 'double' && ch === '\\' && index + 1 < text.length) {
+          flush()
+          let escape = text.slice(index, index + 2)
+          if (text[index + 1] === 'u' && /^[0-9A-Fa-f]{4}$/u.test(text.slice(index + 2, index + 6))) {
+            escape = text.slice(index, index + 6)
+          }
+          push(escape, 'escape')
+          index += escape.length
+          continue
+        }
+        if (ch === '$' && (mode === 'double' || mode === 'bare')) {
+          const rest = text.slice(index)
+          const interpolation = rest.match(/^\$\{[A-Za-z_][A-Za-z0-9_]*\}/u) ?? rest.match(/^\$[A-Za-z_][A-Za-z0-9_]*/u)
+          if (interpolation !== null) {
+            flush()
+            push(interpolation[0], 'variable')
+            index += interpolation[0].length
+            continue
+          }
+        }
+        buffer += ch
+        index += 1
+      }
+      flush()
+    }
+
+    /** One dotenv line: comments, export, key, `=`, value, quotes, escapes. */
+    function configPreviewDotenvLine(line) {
+      const { segments, push } = configPreviewSegments()
+      if (/^\s*#/u.test(line)) {
+        push(line, 'comment')
+        return segments
+      }
+      let rest = line
+      const leading = rest.match(/^\s+/u)
+      if (leading !== null) {
+        push(leading[0], 'plain')
+        rest = rest.slice(leading[0].length)
+      }
+      const exported = rest.match(/^export(?=\s|=)/iu)
+      if (exported !== null) {
+        push(rest.slice(0, 6), 'keyword')
+        rest = rest.slice(6)
+        const gap = rest.match(/^\s+/u)
+        if (gap !== null) {
+          push(gap[0], 'plain')
+          rest = rest.slice(gap[0].length)
+        }
+      }
+      const equals = rest.indexOf('=')
+      if (equals < 0) {
+        push(rest, 'plain')
+        return segments
+      }
+      const keyPart = rest.slice(0, equals)
+      const key = keyPart.replace(/\s+$/u, '')
+      if (key !== '') push(key, 'key')
+      if (keyPart.length > key.length) push(keyPart.slice(key.length), 'plain')
+      push('=', 'operator')
+      let value = rest.slice(equals + 1)
+      const valueGap = value.match(/^\s+/u)
+      if (valueGap !== null) {
+        push(valueGap[0], 'plain')
+        value = value.slice(valueGap[0].length)
+      }
+      if (value === '') return segments
+      if (value[0] === '#') {
+        push(value, 'comment')
+        return segments
+      }
+      if (value[0] === '"' || value[0] === "'") {
+        const quote = value[0]
+        let index = 1
+        let close = -1
+        while (index < value.length) {
+          const ch = value[index]
+          if (quote === '"' && ch === '\\') {
+            index += 2
+            continue
+          }
+          if (ch === quote) {
+            close = index
+            break
+          }
+          index += 1
+        }
+        if (close >= 0) {
+          push(quote, 'quote')
+          configPreviewValueSegments(value.slice(1, close), quote === '"' ? 'double' : 'single', push)
+          push(quote, 'quote')
+          const tail = value.slice(close + 1)
+          if (tail !== '') {
+            const tailGap = tail.match(/^\s+/u)
+            if (tailGap !== null) {
+              push(tailGap[0], 'plain')
+              const tailRest = tail.slice(tailGap[0].length)
+              if (tailRest.startsWith('#')) push(tailRest, 'comment')
+              else if (tailRest !== '') configPreviewValueSegments(tailRest, 'bare', push)
+            } else if (tail.startsWith('#')) {
+              push(tail, 'comment')
+            } else {
+              configPreviewValueSegments(tail, 'bare', push)
+            }
+          }
+          return segments
+        }
+      }
+      let commentAt = -1
+      for (let index = 0; index < value.length; index += 1) {
+        if (value[index] === '#' && (index === 0 || /\s/u.test(value[index - 1]))) {
+          commentAt = index
+          break
+        }
+      }
+      const valueText = commentAt >= 0 ? value.slice(0, commentAt) : value
+      const commentText = commentAt >= 0 ? value.slice(commentAt) : ''
+      const trimmed = valueText.replace(/\s+$/u, '')
+      configPreviewValueSegments(trimmed, 'bare', push)
+      if (trimmed.length < valueText.length) push(valueText.slice(trimmed.length), 'plain')
+      if (commentText !== '') push(commentText, 'comment')
+      return segments
+    }
+
+    /** One gitignore line: comment, negation, anchor, glob, char class, path. */
+    function configPreviewIgnoreLine(line) {
+      const { segments, push } = configPreviewSegments()
+      if (/^\s*#/u.test(line)) {
+        push(line, 'comment')
+        return segments
+      }
+      let rest = line
+      const leading = rest.match(/^\s+/u)
+      if (leading !== null) {
+        push(leading[0], 'plain')
+        rest = rest.slice(leading[0].length)
+      }
+      if (rest === '') return segments
+      if (rest[0] === '!') {
+        push('!', 'negation')
+        rest = rest.slice(1)
+      }
+      let index = 0
+      let buffer = ''
+      const flushPath = () => {
+        if (buffer !== '') {
+          push(buffer, 'path')
+          buffer = ''
+        }
+      }
+      while (index < rest.length) {
+        const ch = rest[index]
+        if (ch === '\\' && index + 1 < rest.length) {
+          flushPath()
+          push(rest.slice(index, index + 2), 'escape')
+          index += 2
+          continue
+        }
+        if (ch === '[') {
+          const close = rest.indexOf(']', index + 1)
+          if (close > index + 1) {
+            flushPath()
+            push(rest.slice(index, close + 1), 'charclass')
+            index = close + 1
+            continue
+          }
+        }
+        if (ch === '*') {
+          flushPath()
+          if (rest[index + 1] === '*') {
+            push('**', 'glob')
+            index += 2
+          } else {
+            push('*', 'glob')
+            index += 1
+          }
+          continue
+        }
+        if (ch === '?') {
+          flushPath()
+          push('?', 'glob')
+          index += 1
+          continue
+        }
+        if (ch === '/') {
+          flushPath()
+          if (index === 0) push('/', 'anchor')
+          else if (index === rest.length - 1) push('/', 'directory')
+          else push('/', 'slash')
+          index += 1
+          continue
+        }
+        buffer += ch
+        index += 1
+      }
+      flushPath()
+      return segments
+    }
+
+    /**
+     * Tokenize a whole document into rows. Any tokenizer failure or a mismatch
+     * falls back to plain segments for that line (silent plain fallback).
+     */
+    function configPreviewTokenize(text, language) {
+      let lines = []
+      try {
+        lines = configPreviewNormalizeLines(text)
+      } catch (_error) {
+        lines = []
+      }
+      const tokenizeLine = language === 'dotenv'
+        ? configPreviewDotenvLine
+        : language === 'gitignore'
+          ? configPreviewIgnoreLine
+          : undefined
+      return lines.map((line, index) => {
+        let segments = []
+        if (tokenizeLine !== undefined) {
+          try {
+            segments = tokenizeLine(line)
+          } catch (_error) {
+            segments = []
+          }
+        }
+        if (segments.map(segment => segment.text).join('') !== line) {
+          segments = line === '' ? [] : [{ text: line, cls: 'plain' }]
+        }
+        if (segments.length === 0 && line !== '') segments = [{ text: line, cls: 'plain' }]
+        return { line: index + 1, text: line, segments }
+      })
+    }
+
+    /* -------------------------------------------------- config viewer */
+
+    /* React body for the DOC-18 fallback. It is a read-only highlighter: no
+     * folding, no toolbar and no new search/selection takeover. Rows use the
+     * host's plain-text markers so the existing generic adapters keep working. */
+    const configPreviewStyle = {
+      root: {
+        display: 'flex', flexDirection: 'column', height: '100%', minHeight: 0,
+        background: 'var(--shiki-background, var(--dsw-alias-bg-base, transparent))',
+        color: 'var(--shiki-foreground, var(--dsw-alias-label-primary, inherit))',
+        fontFamily: 'var(--ds-font-family-code, ui-monospace, SFMono-Regular, Menlo, monospace)',
+        fontSize: 13,
+      },
+      scroller: { flex: '1 1 auto', minHeight: 0, overflow: 'auto', padding: '8px 0' },
+      row: { display: 'flex', alignItems: 'baseline', minHeight: '1.6em', lineHeight: 1.6 },
+      gutter: {
+        width: 44, flex: '0 0 44px', textAlign: 'right', paddingRight: 10,
+        color: 'var(--dsw-alias-label-tertiary, inherit)', userSelect: 'none',
+      },
+      line: { flex: '1 1 auto', minWidth: 0, paddingRight: 12, whiteSpace: 'pre' },
+      wrappedLine: { whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' },
+      status: {
+        padding: 14, color: 'var(--dsw-alias-label-tertiary, inherit)',
+        fontSize: 13, lineHeight: 1.5,
+      },
+      retry: {
+        marginLeft: 8, color: 'var(--dsw-alias-state-business-primary, inherit)',
+        background: 'transparent', border: 'none', cursor: 'pointer', font: 'inherit',
+      },
+      banner: {
+        padding: '6px 12px', color: 'var(--dsw-alias-label-secondary, inherit)',
+        background: 'var(--dsw-alias-bg-layer-2, transparent)',
+        borderBottom: '1px solid var(--dsw-alias-border-l1, transparent)',
+        fontSize: 12, lineHeight: 1.5,
+      },
+    }
+
+    /* Only the host theme's shiki token variables, each with a label fallback. */
+    const CONFIG_PREVIEW_TOKEN_COLORS = {
+      comment: 'var(--shiki-token-comment, var(--dsw-alias-label-tertiary, inherit))',
+      key: 'var(--shiki-token-function, var(--shiki-token-parameter, var(--dsw-alias-label-primary, inherit)))',
+      keyword: 'var(--shiki-token-keyword, var(--dsw-alias-label-primary, inherit))',
+      negation: 'var(--shiki-token-keyword, var(--dsw-alias-label-primary, inherit))',
+      anchor: 'var(--shiki-token-keyword, var(--dsw-alias-label-primary, inherit))',
+      operator: 'var(--shiki-token-punctuation, var(--dsw-alias-label-tertiary, inherit))',
+      punctuation: 'var(--shiki-token-punctuation, var(--dsw-alias-label-tertiary, inherit))',
+      quote: 'var(--shiki-token-punctuation, var(--dsw-alias-label-tertiary, inherit))',
+      slash: 'var(--shiki-token-punctuation, var(--dsw-alias-label-tertiary, inherit))',
+      directory: 'var(--shiki-token-punctuation, var(--dsw-alias-label-tertiary, inherit))',
+      string: 'var(--shiki-token-string, var(--dsw-alias-label-primary, inherit))',
+      value: 'var(--shiki-token-string, var(--dsw-alias-label-primary, inherit))',
+      path: 'var(--shiki-token-string, var(--dsw-alias-label-primary, inherit))',
+      variable: 'var(--shiki-token-constant, var(--dsw-alias-label-primary, inherit))',
+      escape: 'var(--shiki-token-string-expression, var(--dsw-alias-label-primary, inherit))',
+      glob: 'var(--shiki-token-keyword, var(--dsw-alias-label-primary, inherit))',
+      charclass: 'var(--shiki-token-string-expression, var(--dsw-alias-label-primary, inherit))',
+      plain: 'inherit',
+    }
+
+    /**
+     * The document body registered under `dsh-files-workbench/config-highlight`.
+     * @param {object} props - host document body props.
+     * @returns {import('react').ReactNode}
+     */
+    function ConfigPreviewBody(props) {
+      const tab = props.useTabInfo().tab
+      const resourceAddress = props.resourceAddress
+      const path = navAddressPathOf(resourceAddress, FILE_PREFIX) ?? ''
+      const sessionId = navAddressSessionOf(resourceAddress, FILE_PREFIX) ?? tab.sessionId
+      const language = configPreviewLanguageForPath(path)
+      const revision = props.content?.kind === 'renderer' ? props.content.revision : undefined
+      const [state, setState] = React.useState({
+        phase: 'loading', text: '', version: '', errorCode: '', large: false, tokenFailed: false,
+      })
+      const [retryTick, setRetryTick] = React.useState(0)
+      const contentRef = React.useRef(props.content)
+      contentRef.current = props.content
+      const rootRef = React.useRef(null)
+      const scrollRef = React.useRef(null)
+      const readTokenRef = React.useRef(0)
+      const mountedRef = React.useRef(true)
+
+      React.useEffect(() => () => {
+        mountedRef.current = false
+        readTokenRef.current += 1
+      }, [])
+
+      // Read once per mount and whenever the host asks for a new revision.
+      React.useEffect(() => {
+        if (typeof sessionId !== 'string' || sessionId === '' || typeof path !== 'string' || path === '') {
+          setState(previous => ({ ...previous, phase: 'error', errorCode: 'files-workbench/unavailable' }))
+          return undefined
+        }
+        let cancelled = false
+        const token = readTokenRef.current + 1
+        readTokenRef.current = token
+        const abort = new AbortController()
+        const onAbort = () => abort.abort()
+        if (tab?.signal !== undefined) tab.signal.addEventListener('abort', onAbort, { once: true })
+        void codeFoldReadDocument(sessionId, path, abort.signal).then(result => {
+          if (cancelled || readTokenRef.current !== token || mountedRef.current !== true) return
+          if (typeof contentRef.current?.loaded === 'function') contentRef.current.loaded(result.version)
+          if (result.large === true) {
+            setState({
+              phase: 'plain', text: result.firstPage, version: result.version,
+              errorCode: '', large: true, tokenFailed: false,
+            })
+            return
+          }
+          if (result.text === '') {
+            setState({
+              phase: 'empty', text: '', version: result.version,
+              errorCode: '', large: false, tokenFailed: false,
+            })
+            return
+          }
+          let tokenFailed = false
+          try {
+            configPreviewTokenize(result.text, language)
+          } catch (_error) {
+            tokenFailed = true
+          }
+          setState({
+            phase: tokenFailed ? 'plain' : 'ready', text: result.text, version: result.version,
+            errorCode: '', large: false, tokenFailed,
+          })
+        }).catch(error => {
+          if (cancelled || readTokenRef.current !== token || mountedRef.current !== true) return
+          if (error?.code === 'aborted' || abort.signal.aborted === true) return
+          const code = typeof error?.code === 'string' ? error.code : 'gateway/internal'
+          if (typeof contentRef.current?.failed === 'function') contentRef.current.failed()
+          setState({ phase: 'error', text: '', version: '', errorCode: code, large: false, tokenFailed: false })
+        })
+        return () => {
+          cancelled = true
+          abort.abort()
+          if (tab?.signal !== undefined) tab.signal.removeEventListener('abort', onAbort)
+        }
+      }, [resourceAddress, revision, sessionId, path, language, retryTick])
+
+      React.useEffect(() => {
+        if (state.phase !== 'ready' && state.phase !== 'plain') return
+        if (typeof props.scrollportRef === 'function') {
+          try { props.scrollportRef(scrollRef.current) } catch (_error) { /* host may be gone */ }
+        }
+      }, [state.phase, state.version])
+
+      const retry = () => {
+        try {
+          if (typeof contentRef.current?.reload === 'function') {
+            contentRef.current.reload()
+            return
+          }
+        } catch (_error) { /* fall through to a local re-read */ }
+        setState(previous => ({ ...previous, phase: 'loading', errorCode: '' }))
+        setRetryTick(value => value + 1)
+      }
+
+      const displayLanguage = language === 'dotenv' || language === 'gitignore' ? language : 'plain'
+      if (state.phase === 'loading') {
+        return h('div', {
+          ref: rootRef, style: configPreviewStyle.root,
+          [CONFIG_PREVIEW_ROOT_ATTR]: '', [CONFIG_PREVIEW_STATE_ATTR]: 'loading',
+          [CONFIG_PREVIEW_LANG_ATTR]: displayLanguage,
+        }, h('div', { style: configPreviewStyle.status, role: 'status' }, codeFoldText('loading')))
+      }
+      if (state.phase === 'empty') {
+        return h('div', {
+          ref: rootRef, style: configPreviewStyle.root,
+          [CONFIG_PREVIEW_ROOT_ATTR]: '', [CONFIG_PREVIEW_STATE_ATTR]: 'empty',
+          [CONFIG_PREVIEW_LANG_ATTR]: displayLanguage,
+        }, h('div', { style: configPreviewStyle.status, role: 'status' }, codeFoldText('empty')))
+      }
+      if (state.phase === 'error') {
+        const tooLarge = state.errorCode === 'workspace-file/too-large'
+        return h('div', {
+          ref: rootRef, style: configPreviewStyle.root,
+          [CONFIG_PREVIEW_ROOT_ATTR]: '', [CONFIG_PREVIEW_STATE_ATTR]: 'error',
+          [CONFIG_PREVIEW_LANG_ATTR]: displayLanguage, 'data-files-workbench-config-path': path,
+        },
+          h('div', { style: configPreviewStyle.status, role: 'status', 'data-files-workbench-config-error': state.errorCode },
+            h('span', null, tooLarge ? codeFoldText('tooLarge') : codeFoldText('error')),
+            h('button', {
+              type: 'button', style: configPreviewStyle.retry, onClick: retry,
+              'data-files-workbench-config-retry': '',
+            }, codeFoldText('retry')),
+            tooLarge && getSnapshot().features?.segmentedPreview !== false
+              ? h('button', {
+                type: 'button', style: configPreviewStyle.retry, 'data-files-workbench-config-segmented': '',
+                onClick: () => codeFoldOpenSegmented(resourceAddress, tab.id),
+              }, largeText('button'))
+              : null))
+      }
+      const tokenLanguage = state.phase === 'ready' ? language : ''
+      const rows = configPreviewTokenize(state.text, tokenLanguage)
+      const wrap = props.wrap !== false
+      const message = state.large === true
+        ? codeFoldText('largeFile')
+        : state.tokenFailed === true
+          ? codeFoldText('languageUnavailable')
+          : ''
+      return h('div', {
+        ref: rootRef, style: configPreviewStyle.root,
+        [CONFIG_PREVIEW_ROOT_ATTR]: '', [CONFIG_PREVIEW_STATE_ATTR]: state.phase,
+        [CONFIG_PREVIEW_LANG_ATTR]: displayLanguage, 'data-files-workbench-config-path': path,
+      },
+        message === '' ? null : h('div', { style: configPreviewStyle.banner, role: 'status' }, message),
+        h('div', {
+          ref: scrollRef, 'data-textpreview-plain': '', style: configPreviewStyle.scroller,
+        }, rows.map(row => h('div', { key: row.line, style: configPreviewStyle.row },
+          h('span', { 'aria-hidden': 'true', style: configPreviewStyle.gutter }, String(row.line)),
+          h('div', {
+            'data-textpreview-line': row.line,
+            style: wrap ? { ...configPreviewStyle.line, ...configPreviewStyle.wrappedLine } : configPreviewStyle.line,
+          }, row.segments.length === 0
+            ? ''
+            : row.segments.map((segment, index) => h('span', {
+              key: index,
+              style: segment.cls === 'plain'
+                ? undefined
+                : { color: CONFIG_PREVIEW_TOKEN_COLORS[segment.cls] ?? 'inherit' },
+            }, segment.text)))))))
+    }
+
+    /* ------------------------------------------ config preview registration */
+
+    /* DOC-18 fallback: the host language table is extension-only, so `.env.*`
+     * templates and `.gitignore` have no renderer. This adds one narrow
+     * documentPreviews renderer for exactly those suffixes; `.env` itself and
+     * every other `.example` file keep the host preview. A suffix already
+     * claimed by the host or another plugin is not registered twice. */
+    function installConfigPreviewFeature() {
+      let disposed = false
+      const bodyEffect = ctx.slots.inject('sidebar.right.tab.document', () => ctx.slots.register(
+        { name: 'sidebar.right.tab.document', key: CONFIG_PREVIEW_ID },
+        ConfigPreviewBody,
+      ))
+
+      const injectDispose = ctx.inject(['documentPreviews'], scoped => {
+        const previews = scoped.documentPreviews
+        if (previews === undefined || previews === null || typeof previews.register !== 'function') return undefined
+        let unregister
+        let registeredKey = ''
+        let syncing = false
+        const release = () => {
+          if (unregister === undefined) return
+          try { unregister() } catch (_error) { /* already disposed */ }
+          unregister = undefined
+          registeredKey = ''
+        }
+        const sync = () => {
+          if (disposed || syncing) return
+          syncing = true
+          try {
+            const want = getSnapshot().features?.configHighlight !== false
+            if (!want) {
+              release()
+              return
+            }
+            const snapshot = typeof previews.getSnapshot === 'function' ? previews.getSnapshot() : []
+            const extensions = configPreviewClaimableExtensions(snapshot)
+            const key = extensions.join(',')
+            if (key === registeredKey && unregister !== undefined) return
+            if (key === '') {
+              release()
+              return
+            }
+            release()
+            try {
+              unregister = previews.register({
+                id: CONFIG_PREVIEW_ID,
+                extensions,
+                priority: 'extension',
+                title: () => configPreviewText('viewerTitle'),
+                loading: 'renderer',
+                wrap: true,
+              })
+              registeredKey = key
+            } catch (_error) {
+              unregister = undefined
+              registeredKey = ''
+            }
+          } finally {
+            syncing = false
+          }
+        }
+        const offStore = subscribe(sync)
+        const offPreviews = typeof previews.subscribe === 'function'
+          ? previews.subscribe(() => { if (disposed !== true) queueMicrotask(sync) })
+          : undefined
+        sync()
+        return () => {
+          disposed = true
+          offStore()
+          if (typeof offPreviews === 'function') offPreviews()
+          release()
+        }
+      })
+
+      return () => {
+        disposed = true
+        if (typeof bodyEffect === 'function') {
+          try { bodyEffect() } catch (_error) { /* already disposed */ }
+        }
+        if (typeof injectDispose === 'function') {
+          try { injectDispose() } catch (_error) { /* already disposed */ }
+        }
+      }
+    }
+
+        /* ------------------------------------------------- file ops strings */
+
+        /* DOC-19 menu, dialogs, progress, errors and confirmations. The menu,
+         * dialog titles, primary buttons and short validation labels are
+         * localized in all 19 shipped languages; longer explanatory sentences
+         * fall back to the English baseline through the shared key table. */
+        const FILE_OPS_NS = 'filesWorkbenchFiles'
+        const FILE_OPS_EN = {
+          menuToggle: 'File management',
+          findInFiles: 'Find in Files…',
+          replaceInFiles: 'Replace in Files…',
+          rename: 'Rename…',
+          delete: 'Delete…',
+          findTitle: 'Find in Files',
+          replaceTitle: 'Replace in Files',
+          scopeLabel: 'Scope: {path}',
+          findLabel: 'Find',
+          findPlaceholder: 'Search in files…',
+          replaceLabel: 'Replace with',
+          replacePlaceholder: 'Replacement text',
+          optCase: 'Match case',
+          optWord: 'Whole word',
+          optRegex: 'Regular expression',
+          optInclude: 'Include globs',
+          optExclude: 'Exclude globs',
+          optGlobsPlaceholder: 'e.g. src/**/*.ts, *.js',
+          optIgnored: 'Show ignored files',
+          optHidden: 'Include hidden files',
+          search: 'Search',
+          cancel: 'Cancel',
+          close: 'Close',
+          previewReplace: 'Preview replacement',
+          applyCount: 'Apply {count} changes',
+          applying: 'Applying {done}/{total}…',
+          progress: 'Scanned {files} files · {matches} matches',
+          summary: '{files} files · {matches} matches',
+          truncated: 'Match limit reached; results are truncated',
+          skipped: 'Skipped: {ignored} ignored, {binary} binary, {large} oversized, {errors} errors',
+          excludedRoot: 'This folder is excluded by .gitignore or exclusion rules. Enable “Show ignored files” or adjust the patterns.',
+          noResults: 'No matches',
+          emptyQuery: 'Enter a search term',
+          invalidRegex: 'Invalid regular expression: {message}',
+          noUndo: 'Replacements cannot be undone automatically; use version control to review or revert.',
+          regexLiteral: 'Regex search is on; replacement text is inserted literally (no capture groups).',
+          applyDone: 'Changed {changed} files · {matches} matches',
+          conflicts: '{count} files changed since the preview and were skipped',
+          failedCount: '{count} files failed',
+          cancelledAfter: 'Cancelled after {changed} files',
+          conflictTitle: 'Conflicts',
+          failedTitle: 'Failed',
+          skippedTitle: 'Skipped',
+          fileChanged: 'The file changed on disk; skipped',
+          open: 'Open',
+          searchCancelled: 'Search cancelled',
+          renameTitle: 'Rename',
+          newNameLabel: 'New name',
+          renameConfirm: 'Rename',
+          selectAll: 'Select all',
+          renamed: 'Renamed to {name}',
+          errEmpty: 'Name cannot be empty',
+          errInvalid: 'The name contains characters that are not allowed',
+          errReserved: 'This is a reserved device name',
+          errUnchanged: 'The name is unchanged',
+          errExists: 'A file or folder with that name already exists',
+          errRoot: 'The workspace root cannot be renamed or deleted',
+          errOutside: 'The path is outside the workspace',
+          errPermission: 'Permission denied',
+          errReadOnly: 'The filesystem is read-only for this session',
+          errNotFound: 'The file or folder no longer exists',
+          errStale: 'The file changed on disk',
+          errIo: 'The file operation failed',
+          errUnavailable: 'File management is unavailable; restart DSH',
+          errNetwork: 'Could not reach the host',
+          errTooLarge: 'The file is too large',
+          errBinary: 'Binary or non-UTF-8 files are not searched or modified',
+          errTrash: 'System trash is unavailable',
+          deleteTitle: 'Delete',
+          deleteConfirm: 'This moves the item to the system trash. Continue?',
+          deletePath: 'Path: {path}',
+          dirContains: 'This folder contains {count} items.',
+          dirWarning: 'Folders and everything inside them will be deleted.',
+          moveToTrash: 'Move to Trash',
+          deletePermanently: 'Delete permanently',
+          deleteAck: 'I understand this cannot be undone',
+          trashUnavailable: 'System trash is unavailable. You can delete permanently after confirming.',
+          permanentWarning: 'This permanently deletes the item and all of its contents.',
+          deleting: 'Deleting…',
+          trashDone: 'Moved to Trash: {name}',
+          deleteDone: 'Deleted {name}',
+          deletePartial: 'Deleted {removed} items; {failed} failed',
+          failedItems: 'Failed items',
+          tabsClosed: '{count} open previews closed',
+          tabsUpdated: '{count} open previews updated',
+        }
+        const FILE_OPS_STRINGS = {
+          zh: {
+            menuToggle: '文件管理',
+            findInFiles: '在文件中查找…',
+            replaceInFiles: '在文件中替换…',
+            rename: '重命名…',
+            delete: '删除…',
+            findTitle: '在文件中查找',
+            replaceTitle: '在文件中替换',
+            scopeLabel: '范围：{path}',
+            findLabel: '查找',
+            findPlaceholder: '在文件中搜索…',
+            replaceLabel: '替换为',
+            replacePlaceholder: '替换内容',
+            optCase: '区分大小写',
+            optWord: '全词匹配',
+            optRegex: '正则表达式',
+            optInclude: '包含 glob',
+            optExclude: '排除 glob',
+            optGlobsPlaceholder: '例如 src/**/*.ts, *.js',
+            optIgnored: '显示被忽略的文件',
+            optHidden: '包含隐藏文件',
+            search: '查找',
+            cancel: '取消',
+            close: '关闭',
+            previewReplace: '预览替换',
+            applyCount: '应用 {count} 处替换',
+            applying: '正在应用 {done}/{total}…',
+            progress: '已扫描 {files} 个文件 · {matches} 处命中',
+            summary: '{files} 个文件 · {matches} 处命中',
+            truncated: '已达命中上限，结果已截断',
+            skipped: '已跳过：忽略 {ignored}、二进制 {binary}、超限 {large}、错误 {errors}',
+            excludedRoot: '该目录被 .gitignore 或排除规则忽略。请开启「显示被忽略的文件」或调整排除规则。',
+            noResults: '没有匹配',
+            emptyQuery: '请输入查找内容',
+            invalidRegex: '无效的正则表达式：{message}',
+            noUndo: '替换无法自动撤销；请使用版本控制检查或回退。',
+            regexLiteral: '已开启正则查找；替换文本按字面量插入（不支持捕获组）。',
+            applyDone: '已修改 {changed} 个文件 · {matches} 处替换',
+            conflicts: '{count} 个文件在预览后已变化，已跳过',
+            failedCount: '{count} 个文件失败',
+            cancelledAfter: '已取消，修改了 {changed} 个文件',
+            conflictTitle: '冲突',
+            failedTitle: '失败',
+            skippedTitle: '已跳过',
+            fileChanged: '文件已在磁盘上变化，已跳过',
+            open: '打开',
+            searchCancelled: '已取消查找',
+            renameTitle: '重命名',
+            newNameLabel: '新名称',
+            renameConfirm: '重命名',
+            selectAll: '全选',
+            renamed: '已重命名为 {name}',
+            errEmpty: '名称不能为空',
+            errInvalid: '名称包含不允许的字符',
+            errReserved: '这是系统保留设备名',
+            errUnchanged: '名称没有变化',
+            errExists: '同名文件或目录已存在',
+            errRoot: '不能重命名或删除工作区根目录',
+            errOutside: '路径超出工作区范围',
+            errPermission: '权限不足',
+            errReadOnly: '当前会话的文件系统为只读',
+            errNotFound: '文件或目录已不存在',
+            errStale: '文件已在磁盘上变化',
+            errIo: '文件操作失败',
+            errUnavailable: '文件管理服务不可用，请重启 DSH',
+            errNetwork: '无法连接宿主',
+            errTooLarge: '文件过大',
+            errBinary: '二进制或非 UTF-8 文件不会被搜索或修改',
+            errTrash: '系统废纸篓不可用',
+            deleteTitle: '删除',
+            deleteConfirm: '将把该项移到系统废纸篓，继续吗？',
+            deletePath: '路径：{path}',
+            dirContains: '该目录包含 {count} 项。',
+            dirWarning: '目录及其中的所有内容都会被删除。',
+            moveToTrash: '移到废纸篓',
+            deletePermanently: '永久删除',
+            deleteAck: '我了解此操作无法撤销',
+            trashUnavailable: '系统废纸篓不可用。确认后可以选择永久删除。',
+            permanentWarning: '这会永久删除该项及其所有内容。',
+            deleting: '正在删除…',
+            trashDone: '已移到废纸篓：{name}',
+            deleteDone: '已删除 {name}',
+            deletePartial: '已删除 {removed} 项；{failed} 项失败',
+            failedItems: '失败项',
+            tabsClosed: '已关闭 {count} 个打开的预览',
+            tabsUpdated: '已更新 {count} 个打开的预览',
+          },
+          'zh-Hant': {
+            menuToggle: '檔案管理',
+            findInFiles: '在檔案中尋找…',
+            replaceInFiles: '在檔案中取代…',
+            rename: '重新命名…',
+            delete: '刪除…',
+            findTitle: '在檔案中尋找',
+            replaceTitle: '在檔案中取代',
+            scopeLabel: '範圍：{path}',
+            findLabel: '尋找',
+            findPlaceholder: '在檔案中搜尋…',
+            replaceLabel: '取代為',
+            replacePlaceholder: '取代內容',
+            optCase: '區分大小寫',
+            optWord: '全字符合',
+            optRegex: '正規表示式',
+            optInclude: '包含 glob',
+            optExclude: '排除 glob',
+            optGlobsPlaceholder: '例如 src/**/*.ts, *.js',
+            optIgnored: '顯示被忽略的檔案',
+            optHidden: '包含隱藏檔案',
+            search: '尋找',
+            cancel: '取消',
+            close: '關閉',
+            previewReplace: '預覽取代',
+            applyCount: '套用 {count} 處取代',
+            applying: '正在套用 {done}/{total}…',
+            progress: '已掃描 {files} 個檔案 · {matches} 處符合',
+            summary: '{files} 個檔案 · {matches} 處符合',
+            truncated: '已達符合上限，結果已截斷',
+            skipped: '已略過：忽略 {ignored}、二進位 {binary}、超過大小 {large}、錯誤 {errors}',
+            excludedRoot: '此目錄被 .gitignore 或排除規則忽略。請開啟「顯示被忽略的檔案」或調整排除規則。',
+            noResults: '沒有符合',
+            emptyQuery: '請輸入尋找內容',
+            invalidRegex: '無效的正規表示式：{message}',
+            noUndo: '取代無法自動復原；請使用版本控制檢查或還原。',
+            regexLiteral: '已開啟正規表示式尋找；取代文字以字面值插入（不支援捕獲群組）。',
+            applyDone: '已修改 {changed} 個檔案 · {matches} 處取代',
+            conflicts: '{count} 個檔案在預覽後已變更，已略過',
+            failedCount: '{count} 個檔案失敗',
+            cancelledAfter: '已取消，修改了 {changed} 個檔案',
+            conflictTitle: '衝突',
+            failedTitle: '失敗',
+            skippedTitle: '已略過',
+            fileChanged: '檔案已在磁碟上變更，已略過',
+            open: '開啟',
+            searchCancelled: '已取消尋找',
+            renameTitle: '重新命名',
+            newNameLabel: '新名稱',
+            renameConfirm: '重新命名',
+            selectAll: '全選',
+            renamed: '已重新命名為 {name}',
+            errEmpty: '名稱不能為空',
+            errInvalid: '名稱包含不允許的字元',
+            errReserved: '這是系統保留裝置名稱',
+            errUnchanged: '名稱沒有變更',
+            errExists: '同名檔案或目錄已存在',
+            errRoot: '不能重新命名或刪除工作區根目錄',
+            errOutside: '路徑超出工作區範圍',
+            errPermission: '權限不足',
+            errReadOnly: '目前工作階段的檔案系統為唯讀',
+            errNotFound: '檔案或目錄已不存在',
+            errStale: '檔案已在磁碟上變更',
+            errIo: '檔案操作失敗',
+            errUnavailable: '檔案管理服務不可用，請重新啟動 DSH',
+            errNetwork: '無法連線到主機',
+            errTooLarge: '檔案過大',
+            errBinary: '二進位或非 UTF-8 檔案不會被搜尋或修改',
+            errTrash: '系統垃圾桶不可用',
+            deleteTitle: '刪除',
+            deleteConfirm: '將把該項移至系統垃圾桶，繼續嗎？',
+            deletePath: '路徑：{path}',
+            dirContains: '此目錄包含 {count} 項。',
+            dirWarning: '目錄及其中的所有內容都會被刪除。',
+            moveToTrash: '移至垃圾桶',
+            deletePermanently: '永久刪除',
+            deleteAck: '我了解此操作無法復原',
+            trashUnavailable: '系統垃圾桶不可用。確認後可以選擇永久刪除。',
+            permanentWarning: '這會永久刪除該項及其所有內容。',
+            deleting: '正在刪除…',
+            trashDone: '已移至垃圾桶：{name}',
+            deleteDone: '已刪除 {name}',
+            deletePartial: '已刪除 {removed} 項；{failed} 項失敗',
+            failedItems: '失敗項',
+            tabsClosed: '已關閉 {count} 個開啟的預覽',
+            tabsUpdated: '已更新 {count} 個開啟的預覽',
+          },
+          en: FILE_OPS_EN,
+          ar: { ...FILE_OPS_EN, menuToggle: 'إدارة الملفات', findInFiles: 'بحث في الملفات…', replaceInFiles: 'استبدال في الملفات…', rename: 'إعادة التسمية…', delete: 'حذف…', findTitle: 'بحث في الملفات', replaceTitle: 'استبدال في الملفات', renameTitle: 'إعادة التسمية', deleteTitle: 'حذف', search: 'بحث', cancel: 'إلغاء', close: 'إغلاق', previewReplace: 'معاينة الاستبدال', moveToTrash: 'نقل إلى سلة المهملات', deletePermanently: 'حذف نهائي', renameConfirm: 'إعادة التسمية' },
+          de: { ...FILE_OPS_EN, menuToggle: 'Dateiverwaltung', findInFiles: 'In Dateien suchen…', replaceInFiles: 'In Dateien ersetzen…', rename: 'Umbenennen…', delete: 'Löschen…', findTitle: 'In Dateien suchen', replaceTitle: 'In Dateien ersetzen', renameTitle: 'Umbenennen', deleteTitle: 'Löschen', search: 'Suchen', cancel: 'Abbrechen', close: 'Schließen', previewReplace: 'Ersetzen-Vorschau', moveToTrash: 'In den Papierkorb', deletePermanently: 'Endgültig löschen', renameConfirm: 'Umbenennen' },
+          es: { ...FILE_OPS_EN, menuToggle: 'Gestión de archivos', findInFiles: 'Buscar en archivos…', replaceInFiles: 'Reemplazar en archivos…', rename: 'Renombrar…', delete: 'Eliminar…', findTitle: 'Buscar en archivos', replaceTitle: 'Reemplazar en archivos', renameTitle: 'Renombrar', deleteTitle: 'Eliminar', search: 'Buscar', cancel: 'Cancelar', close: 'Cerrar', previewReplace: 'Vista previa del reemplazo', moveToTrash: 'Mover a la papelera', deletePermanently: 'Eliminar permanentemente', renameConfirm: 'Renombrar' },
+          fr: { ...FILE_OPS_EN, menuToggle: 'Gestion des fichiers', findInFiles: 'Rechercher dans les fichiers…', replaceInFiles: 'Remplacer dans les fichiers…', rename: 'Renommer…', delete: 'Supprimer…', findTitle: 'Rechercher dans les fichiers', replaceTitle: 'Remplacer dans les fichiers', renameTitle: 'Renommer', deleteTitle: 'Supprimer', search: 'Rechercher', cancel: 'Annuler', close: 'Fermer', previewReplace: 'Aperçu du remplacement', moveToTrash: 'Mettre à la corbeille', deletePermanently: 'Supprimer définitivement', renameConfirm: 'Renommer' },
+          hi: { ...FILE_OPS_EN, menuToggle: 'फ़ाइल प्रबंधन', findInFiles: 'फ़ाइलों में खोजें…', replaceInFiles: 'फ़ाइलों में बदलें…', rename: 'नाम बदलें…', delete: 'हटाएँ…', findTitle: 'फ़ाइलों में खोजें', replaceTitle: 'फ़ाइलों में बदलें', renameTitle: 'नाम बदलें', deleteTitle: 'हटाएँ', search: 'खोजें', cancel: 'रद्द करें', close: 'बंद करें', previewReplace: 'बदलाव का पूर्वावलोकन', moveToTrash: 'रद्दी में भेजें', deletePermanently: 'स्थायी रूप से हटाएँ', renameConfirm: 'नाम बदलें' },
+          id: { ...FILE_OPS_EN, menuToggle: 'Manajemen berkas', findInFiles: 'Cari di berkas…', replaceInFiles: 'Ganti di berkas…', rename: 'Ganti nama…', delete: 'Hapus…', findTitle: 'Cari di berkas', replaceTitle: 'Ganti di berkas', renameTitle: 'Ganti nama', deleteTitle: 'Hapus', search: 'Cari', cancel: 'Batal', close: 'Tutup', previewReplace: 'Pratinjau penggantian', moveToTrash: 'Pindahkan ke Tempat Sampah', deletePermanently: 'Hapus permanen', renameConfirm: 'Ganti nama' },
+          it: { ...FILE_OPS_EN, menuToggle: 'Gestione file', findInFiles: 'Cerca nei file…', replaceInFiles: 'Sostituisci nei file…', rename: 'Rinomina…', delete: 'Elimina…', findTitle: 'Cerca nei file', replaceTitle: 'Sostituisci nei file', renameTitle: 'Rinomina', deleteTitle: 'Elimina', search: 'Cerca', cancel: 'Annulla', close: 'Chiudi', previewReplace: 'Anteprima sostituzione', moveToTrash: 'Sposta nel cestino', deletePermanently: 'Elimina definitivamente', renameConfirm: 'Rinomina' },
+          ja: { ...FILE_OPS_EN, menuToggle: 'ファイル管理', findInFiles: 'ファイル内を検索…', replaceInFiles: 'ファイル内を置換…', rename: '名前を変更…', delete: '削除…', findTitle: 'ファイル内を検索', replaceTitle: 'ファイル内を置換', renameTitle: '名前を変更', deleteTitle: '削除', search: '検索', cancel: 'キャンセル', close: '閉じる', previewReplace: '置換をプレビュー', moveToTrash: 'ごみ箱に移動', deletePermanently: '完全に削除', renameConfirm: '名前を変更' },
+          ko: { ...FILE_OPS_EN, menuToggle: '파일 관리', findInFiles: '파일에서 찾기…', replaceInFiles: '파일에서 바꾸기…', rename: '이름 바꾸기…', delete: '삭제…', findTitle: '파일에서 찾기', replaceTitle: '파일에서 바꾸기', renameTitle: '이름 바꾸기', deleteTitle: '삭제', search: '찾기', cancel: '취소', close: '닫기', previewReplace: '바꾸기 미리 보기', moveToTrash: '휴지통으로 이동', deletePermanently: '영구 삭제', renameConfirm: '이름 바꾸기' },
+          nl: { ...FILE_OPS_EN, menuToggle: 'Bestandsbeheer', findInFiles: 'Zoeken in bestanden…', replaceInFiles: 'Vervangen in bestanden…', rename: 'Naam wijzigen…', delete: 'Verwijderen…', findTitle: 'Zoeken in bestanden', replaceTitle: 'Vervangen in bestanden', renameTitle: 'Naam wijzigen', deleteTitle: 'Verwijderen', search: 'Zoeken', cancel: 'Annuleren', close: 'Sluiten', previewReplace: 'Vervangen voorbeeld', moveToTrash: 'Naar prullenbak', deletePermanently: 'Permanent verwijderen', renameConfirm: 'Naam wijzigen' },
+          pl: { ...FILE_OPS_EN, menuToggle: 'Zarządzanie plikami', findInFiles: 'Szukaj w plikach…', replaceInFiles: 'Zamień w plikach…', rename: 'Zmień nazwę…', delete: 'Usuń…', findTitle: 'Szukaj w plikach', replaceTitle: 'Zamień w plikach', renameTitle: 'Zmień nazwę', deleteTitle: 'Usuń', search: 'Szukaj', cancel: 'Anuluj', close: 'Zamknij', previewReplace: 'Podgląd zamiany', moveToTrash: 'Przenieś do kosza', deletePermanently: 'Usuń trwale', renameConfirm: 'Zmień nazwę' },
+          pt: { ...FILE_OPS_EN, menuToggle: 'Gerenciamento de arquivos', findInFiles: 'Localizar em arquivos…', replaceInFiles: 'Substituir em arquivos…', rename: 'Renomear…', delete: 'Excluir…', findTitle: 'Localizar em arquivos', replaceTitle: 'Substituir em arquivos', renameTitle: 'Renomear', deleteTitle: 'Excluir', search: 'Localizar', cancel: 'Cancelar', close: 'Fechar', previewReplace: 'Pré-visualizar substituição', moveToTrash: 'Mover para a lixeira', deletePermanently: 'Excluir permanentemente', renameConfirm: 'Renomear' },
+          ru: { ...FILE_OPS_EN, menuToggle: 'Управление файлами', findInFiles: 'Найти в файлах…', replaceInFiles: 'Заменить в файлах…', rename: 'Переименовать…', delete: 'Удалить…', findTitle: 'Найти в файлах', replaceTitle: 'Заменить в файлах', renameTitle: 'Переименовать', deleteTitle: 'Удалить', search: 'Найти', cancel: 'Отмена', close: 'Закрыть', previewReplace: 'Предпросмотр замены', moveToTrash: 'Переместить в корзину', deletePermanently: 'Удалить навсегда', renameConfirm: 'Переименовать' },
+          th: { ...FILE_OPS_EN, menuToggle: 'จัดการไฟล์', findInFiles: 'ค้นหาในไฟล์…', replaceInFiles: 'แทนที่ในไฟล์…', rename: 'เปลี่ยนชื่อ…', delete: 'ลบ…', findTitle: 'ค้นหาในไฟล์', replaceTitle: 'แทนที่ในไฟล์', renameTitle: 'เปลี่ยนชื่อ', deleteTitle: 'ลบ', search: 'ค้นหา', cancel: 'ยกเลิก', close: 'ปิด', previewReplace: 'ดูตัวอย่างการแทนที่', moveToTrash: 'ย้ายไปถังขยะ', deletePermanently: 'ลบถาวร', renameConfirm: 'เปลี่ยนชื่อ' },
+          tr: { ...FILE_OPS_EN, menuToggle: 'Dosya yönetimi', findInFiles: 'Dosyalarda ara…', replaceInFiles: 'Dosyalarda değiştir…', rename: 'Yeniden adlandır…', delete: 'Sil…', findTitle: 'Dosyalarda ara', replaceTitle: 'Dosyalarda değiştir', renameTitle: 'Yeniden adlandır', deleteTitle: 'Sil', search: 'Ara', cancel: 'İptal', close: 'Kapat', previewReplace: 'Değiştirmeyi önizle', moveToTrash: 'Geri dönüşüm kutusuna taşı', deletePermanently: 'Kalıcı olarak sil', renameConfirm: 'Yeniden adlandır' },
+          vi: { ...FILE_OPS_EN, menuToggle: 'Quản lý tệp', findInFiles: 'Tìm trong tệp…', replaceInFiles: 'Thay thế trong tệp…', rename: 'Đổi tên…', delete: 'Xóa…', findTitle: 'Tìm trong tệp', replaceTitle: 'Thay thế trong tệp', renameTitle: 'Đổi tên', deleteTitle: 'Xóa', search: 'Tìm', cancel: 'Hủy', close: 'Đóng', previewReplace: 'Xem trước thay thế', moveToTrash: 'Chuyển vào thùng rác', deletePermanently: 'Xóa vĩnh viễn', renameConfirm: 'Đổi tên' },
+        }
+
+        /* Context-menu labels read as commands, not "opens a dialog" hints:
+         * the host's own menu rows carry no trailing ellipsis, so the four
+         * menu actions drop it in every locale (dialog titles keep theirs). */
+        for (const table of Object.values(FILE_OPS_STRINGS)) {
+          for (const key of ['findInFiles', 'replaceInFiles', 'rename', 'delete']) {
+            if (typeof table[key] === 'string') table[key] = table[key].replace(/\u2026+$/, '')
+          }
+        }
+
+        /** One localized file-management string in the active locale. */
+        function fileOpsText(key, vars) {
+          const locale = navActiveLocale()
+          const table = FILE_OPS_STRINGS[locale] ?? FILE_OPS_EN
+          const template = table[key] ?? FILE_OPS_EN[key] ?? key
+          if (vars === undefined || vars === null) return template
+          return template.replace(/\{(\w+)\}/g, (match, name) => {
+            const value = vars[name]
+            return value === undefined || value === null ? match : String(value)
+          })
+        }
+
+        /* ------------------------------------------- file operations model */
+
+        /* Pure rules for DOC-19's find/replace/rename/delete workbench. No DOM,
+         * no React, no host calls: query matching, snippets, line-ending and
+         * BOM preserving text edits, glob/gitignore matching, rename-name
+         * validation and path/address rewriting. Unit-tested in
+         * test/file-ops-model.test.mjs. */
+
+        /** Largest number of matches one in-files search keeps. */
+        const FILE_OPS_MAX_MATCHES = 5000
+        /** Files larger than this are skipped by find/replace (FR-71). */
+        const FILE_OPS_MAX_FILE_BYTES = 1024 * 1024
+        /** Largest replacement text sent to one guarded write. */
+        const FILE_OPS_MAX_WRITE_BYTES = 4 * 1024 * 1024
+        /** Deepest directory recursion accepted while scanning. */
+        const FILE_OPS_MAX_DEPTH = 24
+        /** Most files one scan examines before stopping. */
+        const FILE_OPS_MAX_FILES = 50000
+        /** Bounded file-read concurrency. */
+        const FILE_OPS_CONCURRENCY = 4
+        /** Displayed context length for one result snippet. */
+        const FILE_OPS_SNIPPET_CHARS = 160
+        /** Directory names skipped by default unless the reader opts in. */
+        const FILE_OPS_DEFAULT_IGNORED_DIRS = [
+          '.git', '.hg', '.svn', 'node_modules', 'dist', 'build', '.next', '.nuxt',
+          'out', 'coverage', 'vendor', '.cache', '.turbo', '.parcel-cache',
+        ]
+
+        function fileOpsEscapeRegExp(text) {
+          return String(text).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+        }
+
+        /** Whether one character counts as a word character for whole-word matching. */
+        function fileOpsIsWordChar(character) {
+          if (typeof character !== 'string' || character === '') return false
+          try {
+            return /[\p{L}\p{N}_]/u.test(character)
+          } catch (_error) {
+            return /[A-Za-z0-9_]/.test(character)
+          }
+        }
+
+        /**
+         * Compile one search query. Literal queries are escaped; a regular
+         * expression that does not compile reports `invalid-regex` instead of
+         * throwing.
+         * @param input - query text.
+         * @param options - `{ caseSensitive, wholeWord, regex }`.
+         * @returns `{ ok: true, regex }` or `{ ok: false, code, message }`.
+         */
+        function fileOpsCompileQuery(input, options) {
+          const source = typeof input === 'string' ? input : ''
+          if (source === '') return { ok: false, code: 'empty-query' }
+          const flags = 'g' + (options !== undefined && options.caseSensitive === true ? '' : 'i')
+          const pattern = options !== undefined && options.regex === true ? source : fileOpsEscapeRegExp(source)
+          try {
+            return { ok: true, regex: new RegExp(pattern, flags) }
+          } catch (error) {
+            return {
+              ok: false,
+              code: 'invalid-regex',
+              message: error instanceof Error ? error.message : String(error),
+            }
+          }
+        }
+
+        /**
+         * All non-empty match ranges of one line. Whole-word matches are
+         * filtered by checking the neighboring characters.
+         * @returns array of `{ start, end }`, half-open UTF-16 offsets.
+         */
+        function fileOpsFindMatchesInLine(line, query, options) {
+          const rows = []
+          if (typeof line !== 'string' || query === undefined || query.ok !== true) return rows
+          const regex = query.regex
+          regex.lastIndex = 0
+          let match
+          let guard = 0
+          while ((match = regex.exec(line)) !== null && guard < 100000) {
+            guard += 1
+            const start = match.index
+            const end = start + match[0].length
+            if (match[0].length === 0) {
+              regex.lastIndex = start + 1
+              continue
+            }
+            if (options !== undefined && options.wholeWord === true) {
+              const before = start > 0 ? line[start - 1] : ''
+              const after = end < line.length ? line[end] : ''
+              if (fileOpsIsWordChar(before) || fileOpsIsWordChar(after)) continue
+            }
+            rows.push({ start, end })
+            if (start === end) regex.lastIndex += 1
+          }
+          return rows
+        }
+
+        /**
+         * Split text into lines while remembering each line's own ending, so a
+         * replaced file keeps CRLF/LF/CR exactly.
+         * @returns array of `{ text, eol }`.
+         */
+        function fileOpsSplitLines(text) {
+          const source = typeof text === 'string' ? text : ''
+          const lines = []
+          let start = 0
+          let index = 0
+          while (index < source.length) {
+            const character = source[index]
+            if (character === '\n' || character === '\r') {
+              let eol = character
+              if (character === '\r' && source[index + 1] === '\n') {
+                eol = '\r\n'
+                index += 1
+              }
+              lines.push({ text: source.slice(start, index - (eol.length === 2 ? 1 : 0)), eol })
+              start = index + 1
+            }
+            index += 1
+          }
+          if (start < source.length || lines.length === 0) lines.push({ text: source.slice(start), eol: '' })
+          return lines
+        }
+
+        /** The bounded context snippet around one match, at most `max` chars. */
+        function fileOpsSnippet(line, start, end, max) {
+          const limit = typeof max === 'number' && max > 0 ? Math.floor(max) : FILE_OPS_SNIPPET_CHARS
+          if (typeof line !== 'string' || line.length <= limit) {
+            const snippetText = typeof line === 'string' ? line : ''
+            return { text: snippetText, matchStart: Math.max(0, start), matchEnd: Math.min(snippetText.length, end) }
+          }
+          const matchLength = Math.max(0, end - start)
+          const budget = Math.max(1, limit - 2)
+          let from
+          if (matchLength >= budget) from = start
+          else from = Math.max(0, start - Math.floor((budget - matchLength) / 3))
+          if (from + budget > line.length) from = Math.max(0, line.length - budget)
+          const to = Math.min(line.length, from + budget)
+          const prefix = from > 0 ? '\u2026' : ''
+          const suffix = to < line.length ? '\u2026' : ''
+          const text = prefix + line.slice(from, to) + suffix
+          const matchStart = prefix.length + Math.max(0, Math.min(to, start) - from)
+          const matchEnd = prefix.length + Math.max(0, Math.min(to, end) - from)
+          return { text, matchStart, matchEnd }
+        }
+
+        /**
+         * Find every match in one file's text with line and column metadata.
+         * @param text - complete file text.
+         * @param query - compiled query.
+         * @param options - match options (wholeWord etc.).
+         * @param remaining - how many more matches the caller may keep.
+         * @returns `{ matches, count, capped }`.
+         */
+        function fileOpsScanText(text, query, options, remaining) {
+          const rows = []
+          const limit = typeof remaining === 'number' && Number.isFinite(remaining) ? Math.max(0, Math.floor(remaining)) : FILE_OPS_MAX_MATCHES
+          let capped = false
+          const lines = fileOpsSplitLines(text)
+          for (let index = 0; index < lines.length; index += 1) {
+            const hits = fileOpsFindMatchesInLine(lines[index].text, query, options)
+            for (const hit of hits) {
+              if (rows.length >= limit) {
+                capped = true
+                break
+              }
+              const snippet = fileOpsSnippet(lines[index].text, hit.start, hit.end, FILE_OPS_SNIPPET_CHARS)
+              rows.push({
+                line: index + 1,
+                column: hit.start + 1,
+                endColumn: hit.end + 1,
+                length: hit.end - hit.start,
+                snippet: snippet.text,
+                snippetStart: snippet.matchStart,
+                snippetEnd: snippet.matchEnd,
+              })
+            }
+            if (capped) break
+          }
+          return { matches: rows, count: rows.length, capped }
+        }
+
+        /**
+         * Replace every match in one file's text, preserving each line's own
+         * ending and the leading BOM (the caller keeps BOM separately).
+         * The replacement string is always inserted literally (no `$1`
+         * expansion; capture-group replacement is P1).
+         * @returns `{ text, count }`.
+         */
+        function fileOpsReplaceText(text, query, replacement, options) {
+          const lines = fileOpsSplitLines(text)
+          const insert = typeof replacement === 'string' ? replacement : ''
+          let count = 0
+          let output = ''
+          for (const line of lines) {
+            const hits = fileOpsFindMatchesInLine(line.text, query, options)
+            if (hits.length === 0) {
+              output += line.text + line.eol
+              continue
+            }
+            let cursor = 0
+            let next = ''
+            for (const hit of hits) {
+              next += line.text.slice(cursor, hit.start) + insert
+              cursor = hit.end
+              count += 1
+            }
+            next += line.text.slice(cursor)
+            output += next + line.eol
+          }
+          return { text: output, count }
+        }
+
+        /**
+         * Decode file bytes as UTF-8 text, preserving a leading BOM flag and
+         * refusing NUL/binary or invalid UTF-8.
+         * @returns `{ ok: true, text, bom }` or `{ ok: false, code: 'binary' }`.
+         */
+        function fileOpsDecodeBytes(bytes) {
+          if (!(bytes instanceof Uint8Array)) return { ok: false, code: 'binary' }
+          const bom = bytes.length >= 3 && bytes[0] === 0xef && bytes[1] === 0xbb && bytes[2] === 0xbf
+          const body = bom ? bytes.subarray(3) : bytes
+          if (body.includes(0)) return { ok: false, code: 'binary' }
+          try {
+            const text = new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(body)
+            return { ok: true, text, bom }
+          } catch (_error) {
+            return { ok: false, code: 'binary' }
+          }
+        }
+
+        /** Prefix a replacement text with a BOM character when the source had one. */
+        function fileOpsWithBom(text, bom) {
+          return (bom === true ? '\ufeff' : '') + (typeof text === 'string' ? text : '')
+        }
+
+        /** The byte length of one UTF-8 string. */
+        function fileOpsUtf8Bytes(text) {
+          try {
+            return new TextEncoder().encode(String(text)).length
+          } catch (_error) {
+            return unescape(encodeURIComponent(String(text))).length
+          }
+        }
+
+        /**
+         * Validate a rename basename for the active platform.
+         * @param name - candidate name.
+         * @param options - `{ platform, currentName }`.
+         * @returns `{ ok: true }` or `{ ok: false, code }`.
+         */
+        function fileOpsValidateName(name, options) {
+          const platform = options !== undefined && typeof options.platform === 'string' ? options.platform : 'linux'
+          const currentName = options !== undefined && typeof options.currentName === 'string' ? options.currentName : undefined
+          if (typeof name !== 'string') return { ok: false, code: 'invalid-name' }
+          if (name.trim() === '') return { ok: false, code: 'empty' }
+          if (name === '.' || name === '..') return { ok: false, code: 'invalid-name' }
+          if (name.includes('/') || name.includes('\\') || name.includes('\0')) return { ok: false, code: 'invalid-name' }
+          if (/[\u0000-\u001f\u007f]/.test(name)) return { ok: false, code: 'invalid-name' }
+          if (fileOpsUtf8Bytes(name) > 255) return { ok: false, code: 'invalid-name' }
+          if (platform === 'win32') {
+            if (/[<>:"|?*]/.test(name)) return { ok: false, code: 'invalid-name' }
+            if (/[ .]$/.test(name)) return { ok: false, code: 'trailing' }
+            const stem = name.split('.')[0].toUpperCase()
+            if (/^(CON|PRN|AUX|NUL|COM[1-9]|LPT[1-9])$/.test(stem)) return { ok: false, code: 'reserved' }
+          }
+          if (currentName !== undefined && name === currentName) return { ok: false, code: 'unchanged' }
+          return { ok: true }
+        }
+
+        /** Best-effort active platform for client-side validation. */
+        function fileOpsPlatform() {
+          try {
+            const raw = (typeof navigator !== 'undefined' && (navigator.userAgentData?.platform || navigator.platform)) || ''
+            if (/win/i.test(raw)) return 'win32'
+            if (/mac|iphone|ipad/i.test(raw)) return 'darwin'
+            return 'linux'
+          } catch (_error) {
+            return 'linux'
+          }
+        }
+
+        /** The basename of a POSIX or Windows path. */
+        function fileOpsBasename(path) {
+          const text = typeof path === 'string' ? path : ''
+          const cut = Math.max(text.lastIndexOf('/'), text.lastIndexOf('\\'))
+          return cut < 0 ? text : text.slice(cut + 1)
+        }
+
+        /** The directory part of a path, without its trailing separator. */
+        function fileOpsDirname(path) {
+          const text = typeof path === 'string' ? path : ''
+          const cut = Math.max(text.lastIndexOf('/'), text.lastIndexOf('\\'))
+          if (cut < 0) return ''
+          if (cut === 0) return text.slice(0, 1)
+          return text.slice(0, cut)
+        }
+
+        /** Join a directory and a basename using the directory's separator style. */
+        function fileOpsJoinPath(directory, name) {
+          if (directory === '') return name
+          const separator = directory.includes('\\') && !directory.includes('/') ? '\\' : '/'
+          return directory.replace(/[/\\]+$/, '') + separator + name
+        }
+
+        /**
+         * Map one path through a rename: the exact source path and every
+         * descendant of a renamed directory follow the new path.
+         * @returns the new path, or undefined when the path is unaffected.
+         */
+        function fileOpsPathUnder(path, oldPath, newPath, isDirectory) {
+          if (typeof path !== 'string' || typeof oldPath !== 'string' || typeof newPath !== 'string') return undefined
+          if (oldPath === '') return undefined
+          if (path === oldPath) return newPath
+          if (isDirectory !== true) return undefined
+          if (path.startsWith(oldPath + '/') || path.startsWith(oldPath + '\\')) {
+            return newPath + path.slice(oldPath.length)
+          }
+          return undefined
+        }
+
+        function fileOpsEncodeAddressSegment(value) {
+          return encodeURIComponent(value).replace(/%3A/gi, ':')
+        }
+
+        function fileOpsEncodeAddressPath(path) {
+          return path.split('/').map(fileOpsEncodeAddressSegment).join('/')
+        }
+
+        /**
+         * Rewrite one `dsh-resource://file/` address when its path is renamed.
+         * Handles both `session/<id>/...` and `absolute/...` spellings.
+         * @returns the new address, or undefined when the address is foreign
+         * or points at an unaffected path.
+         */
+        function fileOpsRewriteAddress(address, oldPath, newPath, isDirectory, prefix) {
+          const head = typeof prefix === 'string' && prefix !== '' ? prefix : FILE_PREFIX
+          if (typeof address !== 'string' || !address.startsWith(head)) return undefined
+          const rest = address.slice(head.length)
+          let mode = ''
+          let sessionId = ''
+          let encoded = ''
+          if (rest.startsWith('session/')) {
+            const tail = rest.slice('session/'.length)
+            const cut = tail.indexOf('/')
+            if (cut <= 0) return undefined
+            mode = 'session'
+            sessionId = tail.slice(0, cut)
+            encoded = tail.slice(cut + 1)
+          } else if (rest.startsWith('absolute/')) {
+            mode = 'absolute'
+            encoded = rest.slice('absolute/'.length)
+          } else {
+            return undefined
+          }
+          if (encoded === '') return undefined
+          const decoded = encoded.split('/').map(segment => {
+            try {
+              return decodeURIComponent(segment)
+            } catch (_error) {
+              return segment
+            }
+          }).join('/')
+          const mapped = fileOpsPathUnder(decoded, oldPath, newPath, isDirectory)
+          if (mapped === undefined) return undefined
+          const nextEncoded = fileOpsEncodeAddressPath(mapped)
+          return head + (mode === 'session' ? 'session/' + sessionId + '/' : 'absolute/') + nextEncoded
+        }
+
+        /** Split include/exclude glob text on commas/newlines. */
+        function fileOpsSplitGlobs(text) {
+          if (typeof text !== 'string') return []
+          const parts = []
+          let current = ''
+          let braces = 0
+          for (const character of text) {
+            if (character === '{') braces += 1
+            if (character === '}' && braces > 0) braces -= 1
+            if ((character === ',' || character === '\n') && braces === 0) {
+              parts.push(current)
+              current = ''
+              continue
+            }
+            current += character
+          }
+          parts.push(current)
+          return parts.map(item => item.trim()).filter(item => item !== '')
+        }
+
+        /** Expand simple `{a,b}` braces once; enough for include/exclude globs. */
+        function fileOpsExpandBraces(pattern) {
+          const open = pattern.indexOf('{')
+          if (open < 0) return [pattern]
+          const close = pattern.indexOf('}', open + 1)
+          if (close < 0) return [pattern]
+          const before = pattern.slice(0, open)
+          const after = pattern.slice(close + 1)
+          const choices = pattern.slice(open + 1, close).split(',')
+          const expanded = []
+          for (const choice of choices) {
+            for (const tail of fileOpsExpandBraces(after)) expanded.push(before + choice + tail)
+          }
+          return expanded
+        }
+
+        function fileOpsGlobBody(pattern) {
+          let output = ''
+          for (let index = 0; index < pattern.length; index += 1) {
+            const character = pattern[index]
+            if (character === '*') {
+              if (pattern[index + 1] === '*') {
+                index += 1
+                if (pattern[index + 1] === '/') {
+                  index += 1
+                  output += '(?:.*/)?'
+                } else {
+                  output += '.*'
+                }
+              } else {
+                output += '[^/]*'
+              }
+            } else if (character === '?') {
+              output += '[^/]'
+            } else if (character === '[') {
+              const close = pattern.indexOf(']', index + 1)
+              if (close < 0) {
+                output += '\\['
+              } else {
+                let body = pattern.slice(index + 1, close)
+                if (body.startsWith('!')) body = '^' + body.slice(1)
+                output += '[' + body.replace(/\\/g, '\\\\') + ']'
+                index = close
+              }
+            } else {
+              output += fileOpsEscapeRegExp(character)
+            }
+          }
+          return output
+        }
+
+        /**
+         * Compile one glob pattern to a matcher. Patterns without `/` match a
+         * basename at any depth; patterns with `/` match the `/`-joined path.
+         * @returns `{ regex, hasSlash, directoryOnly }` or undefined.
+         */
+        function fileOpsCompileGlob(pattern) {
+          let source = String(pattern === undefined || pattern === null ? '' : pattern).trim().replace(/\\/g, '/')
+          if (source === '') return undefined
+          while (source.startsWith('./')) source = source.slice(2)
+          if (source.startsWith('/')) source = source.slice(1)
+          const directoryOnly = source.endsWith('/')
+          if (directoryOnly) source = source.slice(0, -1)
+          if (source === '') return undefined
+          const hasSlash = source.includes('/')
+          const variants = fileOpsExpandBraces(source)
+          const regex = new RegExp('^(?:' + variants.map(fileOpsGlobBody).join('|') + ')$')
+          return { regex, hasSlash, directoryOnly }
+        }
+
+        /** Whether one compiled glob matches a relative path and entry kind. */
+        function fileOpsGlobMatch(compiled, relPath, isDirectory) {
+          if (compiled === undefined) return false
+          if (compiled.directoryOnly && isDirectory !== true) return false
+          const target = compiled.hasSlash ? relPath : fileOpsBasename(relPath)
+          return compiled.regex.test(target)
+        }
+
+        /**
+         * Parse `.gitignore` text into ordered rules.
+         * Supports comments, negation, anchoring, directory-only patterns,
+         * `**`, `*`, `?` and character classes; the last matching rule wins.
+         * @returns rule array.
+         */
+        function fileOpsParseGitignore(text) {
+          const rules = []
+          for (const rawLine of String(text === undefined || text === null ? '' : text).split(/\r?\n/)) {
+            let line = rawLine.replace(/\r$/, '')
+            line = line.replace(/(?<!\\)\s+$/, '')
+            if (line === '' || line.startsWith('#')) continue
+            let negated = false
+            if (line.startsWith('!')) {
+              negated = true
+              line = line.slice(1)
+            } else if (line.startsWith('\\#') || line.startsWith('\\!')) {
+              line = line.slice(1)
+            }
+            if (line === '') continue
+            let directoryOnly = false
+            if (line.endsWith('/') && !line.endsWith('\\/')) {
+              directoryOnly = true
+              line = line.slice(0, -1)
+            }
+            let anchored = false
+            if (line.startsWith('/')) {
+              anchored = true
+              line = line.slice(1)
+            }
+            if (line === '') continue
+            const hasSlash = line.includes('/')
+            const variants = fileOpsExpandBraces(line.replace(/\\/g, '/'))
+            let regex
+            try {
+              regex = new RegExp('^(?:' + variants.map(fileOpsGlobBody).join('|') + ')$')
+            } catch (_error) {
+              continue
+            }
+            rules.push({ negated, directoryOnly, anchored, hasSlash, regex })
+          }
+          return rules
+        }
+
+        /** Whether one `.gitignore` rule matches a path relative to the rule's directory. */
+        function fileOpsGitignoreRuleMatches(rule, subPath, isDirectory) {
+          if (rule.directoryOnly && isDirectory !== true) return false
+          const target = rule.hasSlash || rule.anchored ? subPath : fileOpsBasename(subPath)
+          return rule.regex.test(target)
+        }
+
+        /**
+         * Decide whether a workspace-relative path is ignored.
+         * Rule sets are ordered shallow-to-deep, each `{ base, rules }`; later
+         * matching rules override earlier ones (gitignore precedence).
+         * @returns true when ignored.
+         */
+        function fileOpsGitignoreIgnored(relPath, isDirectory, ruleSets) {
+          let ignored = false
+          if (!Array.isArray(ruleSets)) return false
+          for (const set of ruleSets) {
+            if (set === null || set === undefined || !Array.isArray(set.rules)) continue
+            const base = typeof set.base === 'string' ? set.base : ''
+            if (base !== '' && relPath !== base && !relPath.startsWith(base + '/')) continue
+            const subPath = base === '' ? relPath : relPath.slice(base.length + 1)
+            if (subPath === '') continue
+            for (const rule of set.rules) {
+              if (fileOpsGitignoreRuleMatches(rule, subPath, isDirectory)) ignored = !rule.negated
+            }
+          }
+          return ignored
+        }
+
+        /** Whether a directory name is in the common default skip list. */
+        function fileOpsDefaultIgnoredName(name) {
+          return FILE_OPS_DEFAULT_IGNORED_DIRS.includes(name)
+        }
+
+        /** Map a host/client error code to a localized string key. */
+        function fileOpsErrorKey(code) {
+          switch (code) {
+            case 'empty': return 'errEmpty'
+            case 'invalid-name':
+            case 'invalid-path':
+            case 'invalid-arguments':
+            case 'not-regular-file':
+              return 'errInvalid'
+            case 'reserved': return 'errReserved'
+            case 'trailing': return 'errInvalid'
+            case 'unchanged': return 'errUnchanged'
+            case 'exists': return 'errExists'
+            case 'root': return 'errRoot'
+            case 'outside': return 'errOutside'
+            case 'permission': return 'errPermission'
+            case 'read-only': return 'errReadOnly'
+            case 'not-found': return 'errNotFound'
+            case 'stale': return 'errStale'
+            case 'too-large': return 'errTooLarge'
+            case 'not-text': return 'errBinary'
+            case 'trash-unavailable': return 'errTrash'
+            case 'fs-unavailable':
+            case 'unknown-session':
+            case 'unavailable':
+              return 'errUnavailable'
+            case 'network':
+            case 'timeout':
+              return 'errNetwork'
+            default: return 'errIo'
+          }
+        }
+
+        /* --------------------------------------------- file operations run */
+
+        /* Browser-side orchestration for DOC-19: scanning through the host's
+         * read-only `workspaceFiles` remote, previewing/applying replacements
+         * through the fenced Host route, rename/delete dialogs' host calls,
+         * preview-tab synchronization and the shared file-tree menu rows. */
+        const FILE_OPS_ROUTE = '/files-workbench/files'
+        const FILE_OPS_REQUEST_TIMEOUT_MS = 60000
+        /** One short toast for a file-management outcome. */
+        function fileOpsNotify(text, success = true) {
+          try {
+            ctx.contextMenus.notify(text, success)
+          } catch (_error) {
+            navShowToast(text)
+          }
+        }
+        /** POST one file-management action to the fenced Host route. */
+        async function fileOpsPost(action, payload, options) {
+          const timeoutMs = options !== undefined && typeof options.timeoutMs === 'number'
+            ? options.timeoutMs
+            : FILE_OPS_REQUEST_TIMEOUT_MS
+          const controller = new AbortController()
+          const timer = setTimeout(() => { try { controller.abort() } catch (_error) { /* gone */ } }, timeoutMs)
+          const external = options === undefined ? undefined : options.signal
+          const onAbort = () => { try { controller.abort() } catch (_error) { /* gone */ } }
+          if (external !== undefined) {
+            if (external.aborted === true) {
+              clearTimeout(timer)
+              return { ok: false, code: 'cancelled' }
+            }
+            external.addEventListener('abort', onAbort, { once: true })
+          }
+          try {
+            const response = await fetch(FILE_OPS_ROUTE, {
+              method: 'POST',
+              headers: { 'content-type': 'application/json', accept: 'application/json' },
+              body: JSON.stringify({ action, ...payload }),
+              signal: controller.signal,
+            })
+            let payloadValue
+            try {
+              payloadValue = await response.json()
+            } catch (_error) {
+              payloadValue = undefined
+            }
+            if (response.ok !== true) {
+              if (payloadValue !== null && typeof payloadValue === 'object' && typeof payloadValue.code === 'string') {
+                return { ok: false, code: payloadValue.code }
+              }
+              return { ok: false, code: 'http-' + response.status }
+            }
+            if (payloadValue === null || typeof payloadValue !== 'object') return { ok: false, code: 'invalid-response' }
+            return payloadValue
+          } catch (error) {
+            if (external !== undefined && external.aborted === true) return { ok: false, code: 'cancelled' }
+            return { ok: false, code: error !== null && error !== undefined && error.name === 'AbortError' ? 'timeout' : 'network' }
+          } finally {
+            clearTimeout(timer)
+            if (external !== undefined) external.removeEventListener('abort', onAbort)
+          }
+        }
+        /** The live Session's working directory, used as the workspace root. */
+        function fileOpsSessionCwd(sessionId) {
+          try {
+            const row = ctx.sessions.list.getSnapshot().byId[sessionId]
+            const cwd = row?.cwd
+            return typeof cwd === 'string' && cwd !== '' ? cwd : undefined
+          } catch (_error) {
+            return undefined
+          }
+        }
+        /** Make one tree/menu path absolute against the Session workspace. */
+        function fileOpsAbsolutePath(sessionId, path) {
+          const value = typeof path === 'string' ? path : ''
+          if (value === '' || value.startsWith('/') || /^[A-Za-z]:[/\\]/.test(value) || value.startsWith('\\\\')) return value
+          const cwd = fileOpsSessionCwd(sessionId)
+          if (cwd === undefined) return value
+          const separator = cwd.includes('\\') && !cwd.includes('/') ? '\\' : '/'
+          return fileOpsJoinPath(cwd, value.replace(/^(?:\.?[/\\])+/, ''))
+        }
+
+        /** A workspace-relative `/`-joined path for glob/gitignore checks. */
+        function fileOpsRelativePath(root, absPath) {
+          if (typeof root !== 'string' || typeof absPath !== 'string') return undefined
+          const rootNorm = root.replace(/\\/g, '/').replace(/\/+$/, '')
+          const absNorm = absPath.replace(/\\/g, '/').replace(/\/+$/, '')
+          if (absNorm === rootNorm) return ''
+          if (!absNorm.startsWith(rootNorm + '/')) return undefined
+          return absNorm.slice(rootNorm.length + 1)
+        }
+
+        /** The workspace-files service, or a stable unavailable failure. */
+        function fileOpsRemote() {
+          const service = ctx.remote === undefined ? undefined : ctx.remote.workspaceFiles
+          if (service === undefined || service === null) {
+            const failure = new Error('workspace-files-unavailable')
+            failure.code = 'files-workbench/unavailable'
+            throw failure
+          }
+          return service
+        }
+
+        /** Unwrap one RemoteResult envelope. */
+        function fileOpsRemoteValue(result) {
+          if (result === null || typeof result !== 'object' || result.ok !== true) {
+            throw result !== null && typeof result === 'object' && result.error !== undefined
+              ? result.error
+              : Object.assign(new Error('invalid-remote-result'), { code: 'files-workbench/unavailable' })
+          }
+          return result.value
+        }
+
+        /** List one directory through the host's read-only remote. */
+        async function fileOpsListDir(sessionId, path, signal) {
+          const service = fileOpsRemote()
+          if (typeof service.list !== 'function') {
+            throw Object.assign(new Error('workspace-files-unavailable'), { code: 'files-workbench/unavailable' })
+          }
+          return fileOpsRemoteValue(await service.list(sessionId, path, signal))
+        }
+
+        /**
+         * Read one file's bytes up to the search cap through the host's
+         * read-only `readBytes` window. A larger file reports `truncated`
+         * instead of being loaded whole.
+         */
+        async function fileOpsReadLimited(sessionId, path, signal) {
+          const service = fileOpsRemote()
+          if (typeof service.readBytes !== 'function') {
+            throw Object.assign(new Error('workspace-files-unavailable'), { code: 'files-workbench/unavailable' })
+          }
+          const value = fileOpsRemoteValue(await service.readBytes(
+            sessionId, path, { range: { offset: 0, length: FILE_OPS_MAX_FILE_BYTES + 1 } }, signal,
+          ))
+          const data = value?.data
+          if (!(data instanceof Uint8Array)) {
+            throw Object.assign(new Error('invalid-bytes'), { code: 'files-workbench/unavailable' })
+          }
+          if (value.eof === false || data.length > FILE_OPS_MAX_FILE_BYTES) {
+            return { truncated: true, version: value.version, bytes: value.bytes }
+          }
+          return { truncated: false, data, version: value.version, bytes: value.bytes ?? data.length }
+        }
+
+        /** Read a small text file (`.gitignore`) without failing the scan on error. */
+        async function fileOpsReadSmallText(sessionId, absPath, signal) {
+          try {
+            const service = fileOpsRemote()
+            if (typeof service.readBytes !== 'function') return undefined
+            const result = await service.readBytes(
+              sessionId, absPath, { range: { offset: 0, length: 65536 } }, signal,
+            )
+            if (result === null || typeof result !== 'object' || result.ok !== true) return undefined
+            const data = result.value?.data
+            if (!(data instanceof Uint8Array)) return undefined
+            return new TextDecoder('utf-8', { fatal: false, ignoreBOM: true }).decode(data)
+          } catch (_error) {
+            return undefined
+          }
+        }
+
+        /** Load `.gitignore` rule sets from the workspace root down to a directory's parent. */
+        async function fileOpsAncestorRules(sessionId, root, scopeRel, signal) {
+          const sets = []
+          const prefixes = ['']
+          if (scopeRel !== '') {
+            const parts = scopeRel.split('/')
+            for (let index = 1; index < parts.length; index += 1) {
+              prefixes.push(parts.slice(0, index).join('/'))
+            }
+          }
+          for (const prefix of prefixes) {
+            const directory = prefix === '' ? root : fileOpsJoinPath(root, prefix)
+            const text = await fileOpsReadSmallText(sessionId, fileOpsJoinPath(directory, '.gitignore'), signal)
+            if (text === undefined) continue
+            const rules = fileOpsParseGitignore(text)
+            if (rules.length > 0) sets.push({ base: prefix, rules })
+          }
+          return sets
+        }
+
+        /** One empty scan result with every counter present. */
+        function fileOpsEmptyResult(extra) {
+          return {
+            ok: true,
+            groups: [],
+            matchedFiles: 0,
+            totalMatches: 0,
+            scannedFiles: 0,
+            scannedDirs: 0,
+            ignored: 0,
+            skippedBinary: 0,
+            skippedTooLarge: 0,
+            skippedErrors: 0,
+            errors: [],
+            truncated: false,
+            cancelled: false,
+            excludedRoot: false,
+            ...(extra === undefined ? {} : extra),
+          }
+        }
+
+        /**
+         * Scan one directory recursively through `workspaceFiles.list` and
+         * `workspaceFiles.readBytes`.
+         * @param sessionId - Session owning the workspace.
+         * @param targetPath - directory selected in the tree (absolute or relative).
+         * @param options - query/options/globs/ignore flags and replacement.
+         * @param hooks - `{ signal, onProgress }`.
+         * @returns grouped matches + counters.
+         */
+        async function fileOpsScanDirectory(sessionId, targetPath, options, hooks) {
+          const external = hooks === undefined ? undefined : hooks.signal
+          const cwd = fileOpsSessionCwd(sessionId)
+          if (cwd === undefined) return { ok: false, code: 'unknown-session' }
+          const rootAbs = fileOpsAbsolutePath(sessionId, targetPath)
+          const scopeRel = fileOpsRelativePath(cwd, rootAbs)
+          if (scopeRel === undefined) return { ok: false, code: 'outside' }
+          const query = fileOpsCompileQuery(options.query, options)
+          if (query.ok !== true) return { ok: false, code: query.code, message: query.message }
+          const settings = {
+            caseSensitive: options.caseSensitive === true,
+            wholeWord: options.wholeWord === true,
+            regex: options.regex === true,
+          }
+          const includes = fileOpsSplitGlobs(options.includesText).map(fileOpsCompileGlob).filter(Boolean)
+          const excludes = fileOpsSplitGlobs(options.excludesText).map(fileOpsCompileGlob).filter(Boolean)
+          const showIgnored = options.showIgnored === true
+          const includeHidden = options.includeHidden === true
+          const controller = new AbortController()
+          const onExternalAbort = () => { try { controller.abort() } catch (_error) { /* gone */ } }
+          if (external !== undefined) {
+            if (external.aborted === true) return fileOpsEmptyResult({ cancelled: true })
+            external.addEventListener('abort', onExternalAbort, { once: true })
+          }
+          const signal = controller.signal
+          const progress = data => {
+            try { if (hooks !== undefined && typeof hooks.onProgress === 'function') hooks.onProgress(data) } catch (_error) { /* UI closed */ }
+          }
+          try {
+            const ancestorRules = await fileOpsAncestorRules(sessionId, cwd, scopeRel, signal)
+            if (!showIgnored) {
+              const scopeName = fileOpsBasename(rootAbs)
+              const ignoredDir = scopeRel !== '' && (
+                fileOpsDefaultIgnoredName(scopeName)
+                || fileOpsGitignoreIgnored(scopeRel, true, ancestorRules)
+              )
+              if (ignoredDir) {
+                return fileOpsEmptyResult({
+                  excludedRoot: true,
+                  scannedDirs: 1,
+                })
+              }
+            }
+            /* Directory traversal first: collect candidate file jobs. */
+            const jobs = []
+            const stack = [{ abs: rootAbs, rel: scopeRel, depth: 0, ruleSets: ancestorRules }]
+            const visited = new Set()
+            let ignored = 0
+            let skippedTooLarge = 0
+            let skippedErrors = 0
+            const errors = []
+            let truncated = false
+            let scannedDirs = 0
+            const recordError = (path, code) => {
+              skippedErrors += 1
+              if (errors.length < 50) errors.push({ path, code: code ?? 'io' })
+            }
+            while (stack.length > 0 && !signal.aborted) {
+              const frame = stack.pop()
+              if (frame.depth > FILE_OPS_MAX_DEPTH) {
+                recordError(frame.abs, 'too-deep')
+                continue
+              }
+              let listing
+              try {
+                listing = await fileOpsListDir(sessionId, frame.abs, signal)
+              } catch (error) {
+                if (signal.aborted) break
+                recordError(frame.abs, error?.code)
+                continue
+              }
+              scannedDirs += 1
+              const resolvedKey = typeof listing.path === 'string' ? listing.path : frame.rel
+              if (visited.has(resolvedKey)) continue
+              visited.add(resolvedKey)
+              let childRules = frame.ruleSets
+              const entries = Array.isArray(listing.entries) ? listing.entries : []
+              if (entries.some(entry => entry.name === '.gitignore')) {
+                const ignoreText = await fileOpsReadSmallText(sessionId, fileOpsJoinPath(frame.abs, '.gitignore'), signal)
+                if (ignoreText !== undefined) {
+                  const rules = fileOpsParseGitignore(ignoreText)
+                  if (rules.length > 0) childRules = [...frame.ruleSets, { base: frame.rel, rules }]
+                }
+              }
+              for (const entry of entries) {
+                if (signal.aborted) break
+                const name = typeof entry.name === 'string' ? entry.name : ''
+                if (name === '' || name === '.' || name === '..') continue
+                const rel = frame.rel === '' ? name : frame.rel + '/' + name
+                const abs = fileOpsJoinPath(frame.abs, name)
+                const isDir = entry.type === 'directory'
+                const isFile = entry.type === 'file'
+                if (!isDir && !isFile) { ignored += 1; continue }
+                if (!includeHidden && name.startsWith('.')) { ignored += 1; continue }
+                if (!showIgnored) {
+                  if (fileOpsDefaultIgnoredName(name) || fileOpsGitignoreIgnored(rel, isDir, childRules)) {
+                    ignored += 1
+                    continue
+                  }
+                }
+                if (excludes.some(compiled => fileOpsGlobMatch(compiled, rel, isDir))) {
+                  ignored += 1
+                  continue
+                }
+                if (isDir) {
+                  if (frame.depth + 1 > FILE_OPS_MAX_DEPTH) {
+                    recordError(abs, 'too-deep')
+                    continue
+                  }
+                  stack.push({ abs, rel, depth: frame.depth + 1, ruleSets: childRules })
+                  continue
+                }
+                if (includes.length > 0 && !includes.some(compiled => fileOpsGlobMatch(compiled, rel, false))) {
+                  ignored += 1
+                  continue
+                }
+                if (typeof entry.size === 'number' && entry.size > FILE_OPS_MAX_FILE_BYTES) {
+                  skippedTooLarge += 1
+                  continue
+                }
+                if (jobs.length >= FILE_OPS_MAX_FILES) {
+                  truncated = true
+                  break
+                }
+                jobs.push({ abs, rel })
+              }
+              if (truncated) break
+              progress({ scannedFiles: 0, totalFiles: jobs.length, matches: 0, path: frame.rel })
+            }
+            if (signal.aborted) {
+              return fileOpsEmptyResult({
+                ignored, skippedTooLarge, scannedDirs, skippedErrors, errors, cancelled: true,
+              })
+            }
+            /* Read files with bounded concurrency; stop at the match cap. */
+            const groups = []
+            let totalMatches = 0
+            let skippedBinary = 0
+            let processed = 0
+            let capped = false
+            let nextJob = 0
+            const worker = async () => {
+              for (;;) {
+                if (signal.aborted) return
+                if (totalMatches >= FILE_OPS_MAX_MATCHES) {
+                  capped = true
+                  return
+                }
+                const index = nextJob
+                nextJob += 1
+                if (index >= jobs.length) return
+                const job = jobs[index]
+                let read
+                try {
+                  read = await fileOpsReadLimited(sessionId, job.abs, signal)
+                } catch (error) {
+                  if (signal.aborted) return
+                  const code = error?.code
+                  if (code === 'workspace-file/too-large') { skippedTooLarge += 1; continue }
+                  if (code === 'workspace-file/not-text') { skippedBinary += 1; continue }
+                  recordError(job.abs, code)
+                  continue
+                }
+                if (read.truncated) { skippedTooLarge += 1; continue }
+                const decoded = fileOpsDecodeBytes(read.data)
+                if (decoded.ok !== true) { skippedBinary += 1; continue }
+                const remaining = FILE_OPS_MAX_MATCHES - totalMatches
+                const found = fileOpsScanText(decoded.text, query, settings, remaining)
+                processed += 1
+                if (found.count > 0) {
+                  totalMatches += found.count
+                  groups.push({
+                    path: job.abs,
+                    rel: job.rel,
+                    version: read.version,
+                    bytes: read.bytes,
+                    matches: found.matches,
+                  })
+                }
+                if (found.capped || totalMatches >= FILE_OPS_MAX_MATCHES) capped = true
+                progress({ scannedFiles: processed, totalFiles: jobs.length, matches: totalMatches, path: job.rel })
+              }
+            }
+            const workers = []
+            const workerCount = Math.min(FILE_OPS_CONCURRENCY, Math.max(1, jobs.length))
+            for (let index = 0; index < workerCount; index += 1) workers.push(worker())
+            await Promise.all(workers)
+            groups.sort((left, right) => left.rel.localeCompare(right.rel))
+            return {
+              ok: true,
+              groups,
+              matchedFiles: groups.length,
+              totalMatches,
+              scannedFiles: processed,
+              scannedDirs,
+              ignored,
+              skippedBinary,
+              skippedTooLarge,
+              skippedErrors,
+              errors,
+              truncated: truncated || capped,
+              cancelled: signal.aborted,
+              excludedRoot: false,
+            }
+          } catch (error) {
+            if (signal.aborted) return fileOpsEmptyResult({ cancelled: true })
+            return { ok: false, code: error?.code ?? 'io', message: error?.message }
+          } finally {
+            if (external !== undefined) external.removeEventListener('abort', onExternalAbort)
+          }
+        }
+
+        /**
+         * Apply one previewed replacement batch. Every file is re-read at apply
+         * time and written through the Host route's version guard; a file that
+         * changed since the preview is skipped and reported as a conflict.
+         */
+        async function fileOpsApplyReplace(sessionId, groups, options, hooks) {
+          const external = hooks === undefined ? undefined : hooks.signal
+          const query = fileOpsCompileQuery(options.query, options)
+          if (query.ok !== true) return { ok: false, code: query.code, message: query.message }
+          const settings = {
+            caseSensitive: options.caseSensitive === true,
+            wholeWord: options.wholeWord === true,
+            regex: options.regex === true,
+          }
+          const list = Array.isArray(groups) ? groups : []
+          const changed = []
+          const conflicts = []
+          const failed = []
+          const skipped = []
+          let cancelled = false
+          let matches = 0
+          for (let index = 0; index < list.length; index += 1) {
+            if (external !== undefined && external.aborted === true) {
+              cancelled = true
+              break
+            }
+            const group = list[index]
+            try {
+              if (hooks !== undefined && typeof hooks.onProgress === 'function') {
+                hooks.onProgress({ done: index, total: list.length, path: group.abs ?? group.path })
+              }
+            } catch (_error) { /* UI closed */ }
+            const filePath = group.path
+            let read
+            try {
+              read = await fileOpsReadLimited(sessionId, filePath, external)
+            } catch (error) {
+              if (external !== undefined && external.aborted === true) { cancelled = true; break }
+              const code = error?.code
+              if (code === 'workspace-file/too-large') { failed.push({ path: filePath, code: 'too-large' }); continue }
+              if (code === 'workspace-file/not-text') { failed.push({ path: filePath, code: 'not-text' }); continue }
+              failed.push({ path: filePath, code: code ?? 'io' })
+              continue
+            }
+            if (group.version !== undefined && read.version !== group.version) {
+              conflicts.push({ path: filePath, code: 'stale' })
+              continue
+            }
+            if (read.truncated) { failed.push({ path: filePath, code: 'too-large' }); continue }
+            const decoded = fileOpsDecodeBytes(read.data)
+            if (decoded.ok !== true) { failed.push({ path: filePath, code: 'not-text' }); continue }
+            const replaced = fileOpsReplaceText(decoded.text, query, options.replacement, settings)
+            if (replaced.count === 0) { skipped.push({ path: filePath, code: 'no-match' }); continue }
+            const content = fileOpsWithBom(replaced.text, decoded.bom)
+            if (fileOpsUtf8Bytes(content) > FILE_OPS_MAX_WRITE_BYTES) {
+              failed.push({ path: filePath, code: 'too-large' })
+              continue
+            }
+            const outcome = await fileOpsPost('write', {
+              sessionId,
+              path: filePath,
+              content,
+              expectedVersion: group.version ?? read.version,
+            }, { signal: external })
+            if (outcome.ok === true) {
+              changed.push({ path: filePath, count: replaced.count })
+              matches += replaced.count
+            } else if (outcome.code === 'stale') {
+              conflicts.push({ path: filePath, code: 'stale' })
+            } else if (outcome.code === 'cancelled') {
+              cancelled = true
+              break
+            } else {
+              failed.push({ path: filePath, code: outcome.code ?? 'io' })
+            }
+          }
+          if (external !== undefined && external.aborted === true) cancelled = true
+          try {
+            if (hooks !== undefined && typeof hooks.onProgress === 'function') {
+              hooks.onProgress({ done: list.length, total: list.length, path: '' })
+            }
+          } catch (_error) { /* UI closed */ }
+          return {
+            ok: true,
+            changed,
+            conflicts,
+            failed,
+            skipped,
+            cancelled,
+            matches,
+            files: changed.length,
+            total: list.length,
+          }
+        }
+
+        /** The decoded file path of one sidebar-tab address. */
+        function fileOpsTabPathOf(address) {
+          const sessionPath = navAddressPathOf(address, FILE_PREFIX)
+          if (sessionPath !== undefined) return sessionPath
+          if (typeof address !== 'string' || !address.startsWith(FILE_PREFIX + 'absolute/')) return undefined
+          const encoded = address.slice((FILE_PREFIX + 'absolute/').length)
+          if (encoded === '') return undefined
+          return encoded.split('/').map(segment => {
+            try { return decodeURIComponent(segment) } catch (_error) { return segment }
+          }).join('/')
+        }
+
+        /** The Session tab record for one inventory row, when adopted. */
+        function fileOpsTabAdopted(tab) {
+          try {
+            const rows = ctx.sidebarRight.tabsIn(tab.sessionId)
+            return Array.isArray(rows) && rows.some(row => (row.id ?? row.tabId) === tab.tabId)
+          } catch (_error) {
+            return false
+          }
+        }
+
+        /** Update the remembered preview-tab ids after a tab was replaced. */
+        function fileOpsRememberReplacedTab(sessionId, oldTabId, newTabId) {
+          const key = sessionKey(sessionId)
+          const current = getSnapshot().previews[key]
+          if (current === undefined || newTabId === undefined) return
+          const opened = (Array.isArray(current.opened) ? current.opened : [])
+            .map(id => (id === oldTabId ? newTabId : id))
+            .filter((id, index, array) => array.indexOf(id) === index)
+          const next = { ...current, opened }
+          if (current.tabId === oldTabId) next.tabId = newTabId
+          if (current.seedTabId === oldTabId) next.seedTabId = newTabId
+          rememberPreview(key, next)
+        }
+
+        /** Replace one open file tab with the same content at its renamed address. */
+        function fileOpsReplaceTab(tab, newAddress) {
+          const sidebar = ctx.sidebarRight
+          if (sidebar === undefined || typeof sidebar.openResourceIn !== 'function') return false
+          const before = new Set(sidebar.openTabs.getSnapshot().map(item => item.sessionId + '\u0000' + item.tabId))
+          const options = { replaceTab: tab.tabId, revealIfOpened: false }
+          if (tab.kind === LARGE_PREVIEW_KIND) {
+            largePendingOpen.add(newAddress)
+            options.kind = LARGE_PREVIEW_KIND
+          } else if (tab.kind !== 'text' && typeof tab.kind === 'string' && tab.kind !== '') {
+            options.kind = tab.kind
+          }
+          try {
+            sidebar.openResourceIn(tab.sessionId, newAddress, options)
+          } catch (_error) {
+            return false
+          } finally {
+            if (tab.kind === LARGE_PREVIEW_KIND) queueMicrotask(() => { largePendingOpen.delete(newAddress) })
+          }
+          const created = sidebar.openTabs.getSnapshot().find(item => item.sessionId === tab.sessionId
+            && item.contentId === newAddress
+            && !before.has(item.sessionId + '\u0000' + item.tabId))
+          if (created !== undefined) fileOpsRememberReplacedTab(tab.sessionId, tab.tabId, created.tabId)
+          return true
+        }
+
+        /** Follow a rename in every open preview tab of the current window. */
+        function fileOpsSyncRenameTabs(oldPath, newPath, isDirectory) {
+          let updated = 0
+          let skipped = 0
+          let failed = 0
+          let tabs
+          try {
+            tabs = ctx.sidebarRight.openTabs.getSnapshot().slice()
+          } catch (_error) {
+            return { updated, skipped, failed }
+          }
+          for (const tab of tabs) {
+            const path = fileOpsTabPathOf(tab.contentId)
+            if (path === undefined) continue
+            const mapped = fileOpsPathUnder(path, oldPath, newPath, isDirectory)
+            if (mapped === undefined) continue
+            const newAddress = fileOpsRewriteAddress(tab.contentId, oldPath, newPath, isDirectory, FILE_PREFIX)
+            if (newAddress === undefined) continue
+            if (!fileOpsTabAdopted(tab)) { skipped += 1; continue }
+            if (fileOpsReplaceTab(tab, newAddress)) updated += 1
+            else failed += 1
+          }
+          return { updated, skipped, failed }
+        }
+
+        /** Whether one file path was removed (exact path or below a removed directory). */
+        function fileOpsPathRemoved(path, removedPaths) {
+          if (!Array.isArray(removedPaths)) return true
+          for (const removed of removedPaths) {
+            if (typeof removed !== 'string' || removed === '') continue
+            if (path === removed) return true
+            if (path.startsWith(removed + '/') || path.startsWith(removed + '\\')) return true
+          }
+          return false
+        }
+
+        /** Close open preview tabs whose file was deleted. */
+        function fileOpsSyncDeleteTabs(removedPaths) {
+          let closed = 0
+          let tabs
+          try {
+            tabs = ctx.sidebarRight.openTabs.getSnapshot().slice()
+          } catch (_error) {
+            return { closed, failed: 0, skipped: 0 }
+          }
+          let failed = 0
+          let skipped = 0
+          for (const tab of tabs) {
+            const path = fileOpsTabPathOf(tab.contentId)
+            if (path === undefined || !fileOpsPathRemoved(path, removedPaths)) continue
+            if (!fileOpsTabAdopted(tab)) { skipped += 1; continue }
+            try {
+              if (tab.sessionId === ctx.sidebarRight.mounted.getSnapshot()) ctx.sidebarRight.close(tab.tabId)
+              else ctx.sidebarRight.closeIn(tab.sessionId, tab.tabId)
+              closed += 1
+            } catch (_error) {
+              failed += 1
+            }
+          }
+          return { closed, failed, skipped }
+        }
+
+        /** Open a file result at its line using the plugin's preview placement. */
+        function fileOpsJumpToResult(sessionId, path, line) {
+          const address = fileAddressOf(sessionId, '', path)
+          const key = sessionKey(sessionId)
+          const params = { line: typeof line === 'number' && line > 0 ? Math.floor(line) : 1 }
+          try {
+            if (getSnapshot().pins[key] === true && openInPreviewPane(key, address, { params })) return true
+          } catch (_error) { /* fall through to the host placement */ }
+          try {
+            ctx.sidebarRight.openResource(address, { params })
+            return true
+          } catch (_error) {
+            return false
+          }
+        }
+
+        /** Rename one tree entry and synchronize its open preview tabs. */
+        async function fileOpsRename(sessionId, path, newName, isDirectory) {
+          const outcome = await fileOpsPost('rename', { sessionId, path, name: newName })
+          if (outcome.ok !== true) return outcome
+          const newPath = typeof outcome.path === 'string' && outcome.path !== ''
+            ? outcome.path
+            : fileOpsJoinPath(fileOpsDirname(path), newName)
+          const tabs = fileOpsSyncRenameTabs(path, newPath, isDirectory)
+          let text = fileOpsText('renamed', { name: newName })
+          if (tabs.updated > 0) text += ' · ' + fileOpsText('tabsUpdated', { count: tabs.updated })
+          fileOpsNotify(text, true)
+          return { ...outcome, updatedTabs: tabs.updated, sync: tabs }
+        }
+
+        /** Delete one tree entry (trash by default, or explicit permanent). */
+        async function fileOpsDelete(sessionId, path, permanent, isDirectory) {
+          const outcome = await fileOpsPost('delete', {
+            sessionId,
+            path,
+            permanent: permanent === true,
+          })
+          const removedPaths = Array.isArray(outcome.removedPaths)
+            ? outcome.removedPaths
+            : (outcome.ok === true ? [path] : undefined)
+          const tabs = removedPaths === undefined || removedPaths.length === 0
+            ? { closed: 0, failed: 0, skipped: 0 }
+            : fileOpsSyncDeleteTabs(removedPaths)
+          if (outcome.ok === true) {
+            const name = fileOpsBasename(path)
+            let text = outcome.method === 'trash'
+              ? fileOpsText('trashDone', { name })
+              : fileOpsText('deleteDone', { name })
+            if (tabs.closed > 0) text += ' · ' + fileOpsText('tabsClosed', { count: tabs.closed })
+            fileOpsNotify(text, true)
+          }
+          return { ...outcome, closedTabs: tabs.closed, sync: tabs }
+        }
+
+        /* ------------------------------------------- file operations menu */
+
+        /* DOC-19 shared file/directory menu rows: two host context-menu
+         * providers, their four icon cells and the fileManagement switch gate. */
+        const FILE_OPS_ICON_FIND = 'dsh-files-workbench/find'
+        const FILE_OPS_ICON_REPLACE = 'dsh-files-workbench/replace'
+        const FILE_OPS_ICON_RENAME = 'dsh-files-workbench/rename'
+        const FILE_OPS_ICON_DELETE = 'dsh-files-workbench/delete'
+
+        /** Register the shared file/directory menu rows behind the fileManagement switch. */
+        function installFileOpsMenu() {
+          const disposers = []
+          let active = false
+          const open = (mode, value, isDirectory) => () => {
+            if (getSnapshot().features?.fileManagement === false) return
+            openFileOps({
+              mode,
+              sessionId: value.sessionId,
+              path: value.path,
+              isDirectory: isDirectory === true,
+            })
+          }
+          const resolveFile = value => {
+            if (getSnapshot().features?.fileManagement === false) return []
+            if (value === undefined || value === null) return []
+            if (typeof value.sessionId !== 'string' || value.sessionId === '') return []
+            if (typeof value.path !== 'string' || value.path === '') return []
+            return [
+              {
+                id: 'rename',
+                label: fileOpsText('rename'),
+                icon: { key: FILE_OPS_ICON_RENAME },
+                failureLabel: fileOpsText('errIo'),
+                run: open('rename', value, false),
+              },
+              {
+                id: 'delete',
+                label: fileOpsText('delete'),
+                icon: { key: FILE_OPS_ICON_DELETE },
+                danger: true,
+                failureLabel: fileOpsText('errIo'),
+                run: open('delete', value, false),
+              },
+            ]
+          }
+          const resolveDirectory = value => {
+            if (getSnapshot().features?.fileManagement === false) return []
+            if (value === undefined || value === null) return []
+            if (typeof value.sessionId !== 'string' || value.sessionId === '') return []
+            if (typeof value.path !== 'string' || value.path === '') return []
+            return [
+              {
+                id: 'find-in-files',
+                label: fileOpsText('findInFiles'),
+                icon: { key: FILE_OPS_ICON_FIND },
+                failureLabel: fileOpsText('errIo'),
+                run: open('find', value, true),
+              },
+              {
+                id: 'replace-in-files',
+                label: fileOpsText('replaceInFiles'),
+                icon: { key: FILE_OPS_ICON_REPLACE },
+                failureLabel: fileOpsText('errIo'),
+                run: open('replace', value, true),
+              },
+              {
+                id: 'rename',
+                label: fileOpsText('rename'),
+                icon: { key: FILE_OPS_ICON_RENAME },
+                failureLabel: fileOpsText('errIo'),
+                run: open('rename', value, true),
+              },
+              {
+                id: 'delete',
+                label: fileOpsText('delete'),
+                icon: { key: FILE_OPS_ICON_DELETE },
+                danger: true,
+                failureLabel: fileOpsText('errIo'),
+                run: open('delete', value, true),
+              },
+            ]
+          }
+          const register = () => {
+            try {
+              disposers.push(ctx.contextMenus.register({
+                id: 'dsh-files-workbench/file-manage',
+                target: 'file',
+                order: 250,
+                resolve: resolveFile,
+              }))
+              disposers.push(ctx.contextMenus.register({
+                id: 'dsh-files-workbench/directory-manage',
+                target: 'directory',
+                order: 250,
+                resolve: resolveDirectory,
+              }))
+              const iconEffect = ctx.slots.inject('contextMenu.icon', () => [
+                ctx.slots.register({ name: 'contextMenu.icon', key: FILE_OPS_ICON_FIND }, () => h(IconSearch, { size: 14 })),
+                ctx.slots.register({ name: 'contextMenu.icon', key: FILE_OPS_ICON_REPLACE }, () => h(IconReplace, { size: 14 })),
+                ctx.slots.register({ name: 'contextMenu.icon', key: FILE_OPS_ICON_RENAME }, () => h(IconManage, { size: 14 })),
+                ctx.slots.register({ name: 'contextMenu.icon', key: FILE_OPS_ICON_DELETE }, () => h(IconTrash, { size: 14 })),
+              ])
+              if (typeof iconEffect === 'function') disposers.push(iconEffect)
+            } catch (_error) {
+              /* The menu service is optional; the feature stays callable elsewhere. */
+            }
+          }
+          const dispose = () => {
+            for (const release of disposers.splice(0).reverse()) {
+              try { release() } catch (_error) { /* already disposed */ }
+            }
+          }
+          const sync = () => {
+            const want = getSnapshot().features?.fileManagement !== false
+            if (want === active) return
+            active = want
+            if (want) register()
+            else dispose()
+          }
+          const off = subscribe(sync)
+          sync()
+          return () => {
+            off()
+            dispose()
+          }
+        }
+
+        /* ---------------------------------------------- file operations UI */
+
+        /* DOC-19 overlay: find/replace dialog with preview + apply, rename
+         * dialog and delete dialog (trash first, explicit permanent fallback).
+         * All dialogs share the shell overlay slot and the workbench store. */
+        const fileOpsStyle = {
+          dialog: { ...style.dialog, width: 'min(680px, calc(100vw - 48px))', gap: 12 },
+          smallDialog: { ...style.dialog, width: 'min(480px, calc(100vw - 48px))', gap: 12 },
+          row: { display: 'flex', gap: 8, alignItems: 'flex-end', flexWrap: 'wrap' },
+          field: { display: 'flex', flexDirection: 'column', gap: 4, flex: '1 1 200px', minWidth: 0 },
+          label: { fontSize: 12, color: COLORS.muted },
+          input: {
+            boxSizing: 'border-box', width: '100%', padding: '6px 8px', borderRadius: 6,
+            border: '1px solid ' + COLORS.border,
+            background: 'var(--dsw-alias-bg-layer-1, transparent)', color: COLORS.text,
+            font: 'inherit', fontSize: 12.5, outline: 'none',
+          },
+          checkRow: { display: 'flex', flexWrap: 'wrap', gap: '4px 14px', alignItems: 'center' },
+          check: { display: 'inline-flex', alignItems: 'center', gap: 5, fontSize: 12, color: COLORS.text, cursor: 'pointer' },
+          checkbox: { width: 14, height: 14, margin: 0, accentColor: COLORS.accent, flex: '0 0 auto' },
+          path: { margin: 0, fontSize: 12, color: COLORS.muted, wordBreak: 'break-all' },
+          status: { margin: 0, fontSize: 12, color: COLORS.muted },
+          error: { margin: 0, fontSize: 12, color: 'var(--dsw-alias-state-error-label, var(--dsw-alias-state-warn-label, #b42318))' },
+          warn: { margin: 0, fontSize: 12, color: 'var(--dsw-alias-state-warn-label, var(--dsw-alias-state-error-label, #b45309))' },
+          results: {
+            display: 'flex', flexDirection: 'column', gap: 8,
+            maxHeight: 'min(42vh, 380px)', overflow: 'auto',
+            border: '1px solid ' + COLORS.border, borderRadius: 8, padding: 8,
+          },
+          group: { display: 'flex', flexDirection: 'column', gap: 2 },
+          groupHeader: { display: 'flex', gap: 6, alignItems: 'baseline', fontSize: 12, fontWeight: 600, color: COLORS.text },
+          groupPath: { color: COLORS.muted, fontWeight: 400, fontSize: 11.5, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', flex: '1 1 auto', minWidth: 0 },
+          groupCount: { flex: '0 0 auto', color: COLORS.faint, fontSize: 11 },
+          hit: {
+            display: 'flex', gap: 8, alignItems: 'baseline', width: '100%', textAlign: 'start',
+            border: 'none', borderRadius: 6, background: 'transparent', color: COLORS.text,
+            padding: '3px 6px', font: 'inherit', fontSize: 12, cursor: 'pointer',
+          },
+          hitLoc: { flex: '0 0 auto', color: COLORS.faint, fontSize: 11, fontFamily: 'var(--dsw-alias-font-mono, ui-monospace, monospace)' },
+          hitText: {
+            flex: '1 1 auto', minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'pre',
+            fontFamily: 'var(--dsw-alias-font-mono, ui-monospace, monospace)', fontSize: 11.5,
+          },
+          mark: { background: 'var(--dsw-alias-interactive-bg-active, rgba(77,107,254,0.18))', color: 'inherit', borderRadius: 2 },
+          actions: { display: 'flex', justifyContent: 'flex-end', gap: 8, flexWrap: 'wrap', marginTop: 2 },
+          primary: style.navPrimaryButton,
+          secondary: style.navSecondaryButton,
+          danger: { ...style.navPrimaryButton, background: 'var(--dsw-alias-state-error-primary, var(--dsw-alias-state-warn-label, #d14343))' },
+          progress: { height: 4, borderRadius: 999, background: COLORS.border, overflow: 'hidden' },
+          progressBar: { height: '100%', background: COLORS.accent, borderRadius: 999, transition: 'width 120ms linear' },
+          list: { margin: 0, paddingInlineStart: 18, fontSize: 11.5, color: COLORS.muted, maxHeight: 130, overflow: 'auto' },
+          code: { fontFamily: 'var(--dsw-alias-font-mono, ui-monospace, monospace)', fontSize: 11.5, wordBreak: 'break-all' },
+        }
+
+        function fileOpsButton(base, disabled) {
+          return disabled === true
+            ? { ...base, opacity: 0.45, cursor: 'default' }
+            : base
+        }
+
+        function fileOpsDialogShell(title, onClose, dialogStyle, children) {
+          return h('div', {
+            style: style.modalOverlay,
+            dir: rtlOf() ? 'rtl' : 'ltr',
+            'data-files-workbench-file-ops-dialog': '',
+            onClick: event => {
+              if (event.target !== event.currentTarget) return
+              onClose()
+            },
+          }, h('div', {
+            role: 'dialog',
+            'aria-modal': 'true',
+            'aria-label': title,
+            style: dialogStyle,
+            'data-files-workbench-file-ops-panel': '',
+            onClick: event => event.stopPropagation(),
+          },
+          h('div', { style: style.dialogHeader },
+            h('h2', { style: style.dialogTitle }, title),
+            h('button', {
+              type: 'button',
+              style: style.closeButton,
+              title: fileOpsText('close'),
+              'aria-label': fileOpsText('close'),
+              onClick: onClose,
+            }, '\u00d7')),
+          children))
+        }
+
+        function fileOpsCheckbox(label, checked, onChange, probe) {
+          return h('label', { style: fileOpsStyle.check },
+            h('input', {
+              type: 'checkbox',
+              checked,
+              style: fileOpsStyle.checkbox,
+              onChange: event => onChange(event.target.checked),
+              ...(probe === undefined ? {} : { [probe]: '' }),
+            }),
+            h('span', null, label))
+        }
+
+        /** Snippet with the matched range highlighted. */
+        function fileOpsSnippetNode(hit) {
+          const text = typeof hit.snippet === 'string' ? hit.snippet : ''
+          const start = Math.max(0, Math.min(text.length, hit.snippetStart ?? 0))
+          const end = Math.max(start, Math.min(text.length, hit.snippetEnd ?? start))
+          if (start === end) return h('span', { style: fileOpsStyle.hitText }, text)
+          return h('span', { style: fileOpsStyle.hitText },
+            text.slice(0, start),
+            h('mark', { style: fileOpsStyle.mark }, text.slice(start, end)),
+            text.slice(end))
+        }
+
+        function fileOpsSkippedText(result) {
+          if (result === null || result === undefined) return ''
+          const parts = []
+          parts.push(fileOpsText('skipped', {
+            ignored: result.ignored ?? 0,
+            binary: result.skippedBinary ?? 0,
+            large: result.skippedTooLarge ?? 0,
+            errors: result.skippedErrors ?? 0,
+          }))
+          return parts.join('')
+        }
+
+        function fileOpsResultRows(result) {
+          const groups = Array.isArray(result?.groups) ? result.groups : []
+          return groups.map(group => h('div', { key: group.path, style: fileOpsStyle.group },
+            h('div', { style: fileOpsStyle.groupHeader },
+              h('span', { style: fileOpsStyle.groupPath, title: group.path }, group.rel ?? group.path),
+              h('span', { style: fileOpsStyle.groupCount }, String(group.matches.length))),
+            group.matches.map((hit, index) => h('button', {
+              key: String(hit.line) + ':' + String(hit.column) + ':' + String(index),
+              type: 'button',
+              style: fileOpsStyle.hit,
+              title: fileOpsText('open'),
+              'data-files-workbench-file-ops-hit': '',
+              onClick: () => {
+                const ok = fileOpsJumpToResult(result.sessionId ?? fileOpsCurrentSession(), group.path, hit.line)
+                if (ok && result.closeOnJump === true) closeFileOps()
+              },
+            },
+            h('span', { style: fileOpsStyle.hitLoc }, String(hit.line) + ':' + String(hit.column)),
+            fileOpsSnippetNode(hit)))))
+        }
+
+        /* The dialog snapshot's Session id is stored on the scan result's
+         * caller through this small bridge; result rows use it for jumps. */
+        let fileOpsLastSessionId = ''
+        function fileOpsCurrentSession() {
+          return fileOpsLastSessionId
+        }
+
+        function FindReplaceDialog({ target }) {
+          const isReplace = target.mode === 'replace'
+          const [query, setQuery] = React.useState('')
+          const [replacement, setReplacement] = React.useState('')
+          const [caseSensitive, setCaseSensitive] = React.useState(false)
+          const [wholeWord, setWholeWord] = React.useState(false)
+          const [regex, setRegex] = React.useState(false)
+          const [includesText, setIncludesText] = React.useState('')
+          const [excludesText, setExcludesText] = React.useState('')
+          const [showIgnored, setShowIgnored] = React.useState(false)
+          const [includeHidden, setIncludeHidden] = React.useState(false)
+          const [phase, setPhase] = React.useState('idle')
+          const [progress, setProgress] = React.useState({ scanned: 0, matches: 0, total: 0 })
+          const [result, setResult] = React.useState(null)
+          const [applyResult, setApplyResult] = React.useState(null)
+          const [error, setError] = React.useState('')
+          const abortRef = React.useRef(null)
+          const runRef = React.useRef(0)
+          const inputRef = React.useRef(null)
+          const lastProgressRef = React.useRef(0)
+          fileOpsLastSessionId = target.sessionId
+
+          React.useEffect(() => {
+            inputRef.current?.focus?.()
+            return () => {
+              try { abortRef.current?.abort?.() } catch (_error) { /* gone */ }
+            }
+          }, [])
+
+          const closeDialog = () => {
+            try { abortRef.current?.abort?.() } catch (_error) { /* gone */ }
+            runRef.current += 1
+            closeFileOps()
+          }
+
+          React.useEffect(() => {
+            const onKeyDown = event => {
+              if (event.key !== 'Escape') return
+              if (searchBarIsOpen() === true) return
+              event.stopPropagation()
+              if (phase === 'applying') {
+                try { abortRef.current?.abort?.() } catch (_error) { /* gone */ }
+                return
+              }
+              closeDialog()
+            }
+            window.addEventListener('keydown', onKeyDown, true)
+            return () => window.removeEventListener('keydown', onKeyDown, true)
+          }, [phase])
+
+          const options = () => ({
+            query,
+            replacement,
+            caseSensitive,
+            wholeWord,
+            regex,
+            includesText,
+            excludesText,
+            showIgnored,
+            includeHidden,
+          })
+
+          const startScan = async () => {
+            if (query === '') {
+              setError(fileOpsText('emptyQuery'))
+              return
+            }
+            try { abortRef.current?.abort?.() } catch (_error) { /* gone */ }
+            const controller = new AbortController()
+            abortRef.current = controller
+            const run = ++runRef.current
+            setPhase('scanning')
+            setError('')
+            setResult(null)
+            setApplyResult(null)
+            setProgress({ scanned: 0, matches: 0, total: 0 })
+            lastProgressRef.current = 0
+            const outcome = await fileOpsScanDirectory(target.sessionId, target.path, options(), {
+              signal: controller.signal,
+              onProgress: data => {
+                if (run !== runRef.current) return
+                const now = Date.now()
+                if (now - lastProgressRef.current < 80) return
+                lastProgressRef.current = now
+                setProgress({ scanned: data.scannedFiles ?? 0, matches: data.matches ?? 0, total: data.totalFiles ?? 0 })
+              },
+            })
+            if (run !== runRef.current) return
+            if (outcome.ok !== true) {
+              setPhase('idle')
+              setError(outcome.code === 'invalid-regex'
+                ? fileOpsText('invalidRegex', { message: outcome.message ?? '' })
+                : fileOpsText(fileOpsErrorKey(outcome.code)))
+              return
+            }
+            setResult({ ...outcome, sessionId: target.sessionId, closeOnJump: !isReplace })
+            setPhase('done')
+            setProgress({ scanned: outcome.scannedFiles, matches: outcome.totalMatches, total: outcome.scannedFiles })
+          }
+
+          const startApply = async () => {
+            if (result === null || result.totalMatches === 0) return
+            const controller = new AbortController()
+            abortRef.current = controller
+            const run = ++runRef.current
+            setPhase('applying')
+            setError('')
+            setApplyResult(null)
+            setProgress({ scanned: 0, matches: 0, total: result.matchedFiles })
+            const outcome = await fileOpsApplyReplace(target.sessionId, result.groups, options(), {
+              signal: controller.signal,
+              onProgress: data => {
+                if (run !== runRef.current) return
+                setProgress({ scanned: data.done ?? 0, matches: 0, total: data.total ?? 0 })
+              },
+            })
+            if (run !== runRef.current) return
+            setPhase('done')
+            if (outcome.ok !== true) {
+              setError(outcome.code === 'invalid-regex'
+                ? fileOpsText('invalidRegex', { message: outcome.message ?? '' })
+                : fileOpsText(fileOpsErrorKey(outcome.code)))
+              return
+            }
+            setApplyResult(outcome)
+          }
+
+          const busy = phase === 'scanning' || phase === 'applying'
+          const percent = progress.total > 0
+            ? Math.min(100, Math.floor((progress.scanned / progress.total) * 100))
+            : (phase === 'scanning' ? 0 : 100)
+
+          const title = isReplace ? fileOpsText('replaceTitle') : fileOpsText('findTitle')
+          const scanLabel = isReplace ? fileOpsText('previewReplace') : fileOpsText('search')
+          const child = []
+          child.push(h('div', { key: 'scope', style: fileOpsStyle.path, title: target.path },
+            fileOpsText('scopeLabel', { path: target.path })))
+          child.push(h('div', { key: 'query-row', style: fileOpsStyle.row },
+            h('label', { style: fileOpsStyle.field },
+              h('span', { style: fileOpsStyle.label }, fileOpsText('findLabel')),
+              h('input', {
+                ref: inputRef,
+                type: 'text',
+                value: query,
+                placeholder: fileOpsText('findPlaceholder'),
+                style: fileOpsStyle.input,
+                'data-files-workbench-file-ops-query': '',
+                onChange: event => setQuery(event.target.value),
+                onKeyDown: event => {
+                  if (event.key === 'Enter') {
+                    event.preventDefault()
+                    if (!busy) void startScan()
+                  }
+                },
+              })),
+            isReplace ? h('label', { style: fileOpsStyle.field },
+              h('span', { style: fileOpsStyle.label }, fileOpsText('replaceLabel')),
+              h('input', {
+                type: 'text',
+                value: replacement,
+                placeholder: fileOpsText('replacePlaceholder'),
+                style: fileOpsStyle.input,
+                'data-files-workbench-file-ops-replace': '',
+                onChange: event => setReplacement(event.target.value),
+              })) : null))
+          child.push(h('div', { key: 'checks', style: fileOpsStyle.checkRow },
+            fileOpsCheckbox(fileOpsText('optCase'), caseSensitive, setCaseSensitive),
+            fileOpsCheckbox(fileOpsText('optWord'), wholeWord, setWholeWord),
+            fileOpsCheckbox(fileOpsText('optRegex'), regex, setRegex),
+            fileOpsCheckbox(fileOpsText('optIgnored'), showIgnored, setShowIgnored),
+            fileOpsCheckbox(fileOpsText('optHidden'), includeHidden, setIncludeHidden)))
+          child.push(h('div', { key: 'globs', style: fileOpsStyle.row },
+            h('label', { style: fileOpsStyle.field },
+              h('span', { style: fileOpsStyle.label }, fileOpsText('optInclude')),
+              h('input', {
+                type: 'text',
+                value: includesText,
+                placeholder: fileOpsText('optGlobsPlaceholder'),
+                style: fileOpsStyle.input,
+                onChange: event => setIncludesText(event.target.value),
+              })),
+            h('label', { style: fileOpsStyle.field },
+              h('span', { style: fileOpsStyle.label }, fileOpsText('optExclude')),
+              h('input', {
+                type: 'text',
+                value: excludesText,
+                placeholder: fileOpsText('optGlobsPlaceholder'),
+                style: fileOpsStyle.input,
+                onChange: event => setExcludesText(event.target.value),
+              }))))
+          if (isReplace) {
+            child.push(h('p', { key: 'replace-notes', style: fileOpsStyle.status },
+              regex ? fileOpsText('regexLiteral') + ' ' + fileOpsText('noUndo') : fileOpsText('noUndo')))
+          }
+          if (error !== '') child.push(h('p', { key: 'error', style: fileOpsStyle.error, role: 'alert' }, error))
+          if (busy) {
+            child.push(h('div', { key: 'progress' },
+              h('p', { style: fileOpsStyle.status },
+                phase === 'applying'
+                  ? fileOpsText('applying', { done: progress.scanned, total: progress.total })
+                  : fileOpsText('progress', { files: progress.scanned, matches: progress.matches })),
+              h('div', { style: fileOpsStyle.progress },
+                h('div', { style: { ...fileOpsStyle.progressBar, width: percent + '%' } }))))
+          }
+          if (result !== null) {
+            const summary = []
+            if (result.cancelled === true) summary.push(fileOpsText('searchCancelled'))
+            if (result.excludedRoot === true) {
+              summary.push(fileOpsText('excludedRoot'))
+            } else {
+              summary.push(fileOpsText('summary', {
+                files: result.matchedFiles ?? 0,
+                matches: result.totalMatches ?? 0,
+              }))
+              if (result.truncated === true) summary.push(fileOpsText('truncated'))
+              if ((result.ignored ?? 0) + (result.skippedBinary ?? 0) + (result.skippedTooLarge ?? 0) + (result.skippedErrors ?? 0) > 0) {
+                summary.push(fileOpsSkippedText(result))
+              }
+              if (result.totalMatches === 0 && result.cancelled !== true && result.excludedRoot !== true) {
+                summary.push(fileOpsText('noResults'))
+              }
+            }
+            child.push(h('p', { key: 'summary', style: fileOpsStyle.status, 'data-files-workbench-file-ops-summary': '' }, summary.join(' · ')))
+            if (!result.excludedRoot && (result.groups?.length ?? 0) > 0) {
+              child.push(h('div', { key: 'results', style: fileOpsStyle.results, 'data-files-workbench-file-ops-results': '' },
+                fileOpsResultRows(result)))
+            }
+          }
+          if (applyResult !== null) {
+            const rows = []
+            if (applyResult.cancelled === true) {
+              rows.push(h('p', { key: 'cancelled', style: fileOpsStyle.warn },
+                fileOpsText('cancelledAfter', { changed: applyResult.files ?? 0 })))
+            }
+            rows.push(h('p', { key: 'done', style: fileOpsStyle.status, 'data-files-workbench-file-ops-apply-summary': '' },
+              fileOpsText('applyDone', { changed: applyResult.files ?? 0, matches: applyResult.matches ?? 0 })
+              + ((applyResult.conflicts?.length ?? 0) > 0
+                ? ' · ' + fileOpsText('conflicts', { count: applyResult.conflicts.length })
+                : '')
+              + ((applyResult.failed?.length ?? 0) > 0
+                ? ' · ' + fileOpsText('failedCount', { count: applyResult.failed.length })
+                : '')))
+            const listBlock = (key, titleKey, items, describe) => {
+              if (!Array.isArray(items) || items.length === 0) return null
+              return h('div', { key },
+                h('p', { style: fileOpsStyle.label }, fileOpsText(titleKey)),
+                h('ul', { style: fileOpsStyle.list },
+                  items.slice(0, 50).map(item => h('li', { key: item.path, style: fileOpsStyle.code },
+                    item.path + ' — ' + describe(item)))))
+            }
+            rows.push(listBlock('conflicts', 'conflictTitle', applyResult.conflicts, item =>
+              item.code === 'stale' ? fileOpsText('fileChanged') : fileOpsText(fileOpsErrorKey(item.code))))
+            rows.push(listBlock('failed', 'failedTitle', applyResult.failed, item => fileOpsText(fileOpsErrorKey(item.code))))
+            rows.push(listBlock('skipped', 'skippedTitle', applyResult.skipped, item =>
+              item.code === 'no-match' ? fileOpsText('noResults') : fileOpsText(fileOpsErrorKey(item.code))))
+            child.push(h('div', { key: 'apply-result' }, rows))
+          }
+          const actions = []
+          if (busy) {
+            actions.push(h('button', {
+              key: 'cancel',
+              type: 'button',
+              style: fileOpsStyle.secondary,
+              onClick: () => { try { abortRef.current?.abort?.() } catch (_error) { /* gone */ } },
+            }, fileOpsText('cancel')))
+          } else {
+            actions.push(h('button', {
+              key: 'close',
+              type: 'button',
+              style: fileOpsStyle.secondary,
+              onClick: closeDialog,
+            }, fileOpsText('close')))
+            actions.push(h('button', {
+              key: 'scan',
+              type: 'button',
+              style: fileOpsButton(fileOpsStyle.primary, query === ''),
+              disabled: query === '',
+              'data-files-workbench-file-ops-scan': '',
+              onClick: () => { void startScan() },
+            }, scanLabel))
+            if (isReplace && result !== null && result.totalMatches > 0 && applyResult === null) {
+              actions.push(h('button', {
+                key: 'apply',
+                type: 'button',
+                style: fileOpsStyle.primary,
+                'data-files-workbench-file-ops-apply': '',
+                onClick: () => { void startApply() },
+              }, fileOpsText('applyCount', { count: result.totalMatches })))
+            }
+          }
+          child.push(h('div', { key: 'actions', style: fileOpsStyle.actions }, actions))
+          return fileOpsDialogShell(title, closeDialog, fileOpsStyle.dialog, child)
+        }
+
+        function RenameDialog({ target }) {
+          const currentName = fileOpsBasename(target.path)
+          const [name, setName] = React.useState(currentName)
+          const [busy, setBusy] = React.useState(false)
+          const [serverError, setServerError] = React.useState('')
+          const inputRef = React.useRef(null)
+          const validation = fileOpsValidateName(name, {
+            platform: fileOpsPlatform(),
+            currentName: target.isDirectory ? undefined : currentName,
+          })
+          React.useEffect(() => {
+            const input = inputRef.current
+            if (input === null) return
+            input.focus()
+            const dot = currentName.lastIndexOf('.')
+            const end = target.isDirectory ? currentName.length : (dot > 0 ? dot : currentName.length)
+            try { input.setSelectionRange(0, end) } catch (_error) { /* input not selectable */ }
+          }, [])
+          const closeDialog = () => {
+            if (busy) return
+            closeFileOps()
+          }
+          React.useEffect(() => {
+            const onKeyDown = event => {
+              if (event.key !== 'Escape') return
+              if (searchBarIsOpen() === true) return
+              event.stopPropagation()
+              closeDialog()
+            }
+            window.addEventListener('keydown', onKeyDown, true)
+            return () => window.removeEventListener('keydown', onKeyDown, true)
+          }, [busy])
+          const submit = async () => {
+            if (busy || validation.ok !== true) return
+            setBusy(true)
+            setServerError('')
+            const outcome = await fileOpsRename(target.sessionId, target.path, name, target.isDirectory)
+            if (outcome.ok === true) {
+              setBusy(false)
+              closeFileOps()
+              return
+            }
+            setBusy(false)
+            setServerError(fileOpsText(fileOpsErrorKey(outcome.code)))
+          }
+          const shownError = serverError !== ''
+            ? serverError
+            : (validation.ok === true ? '' : fileOpsText(fileOpsErrorKey(validation.code)))
+          return fileOpsDialogShell(fileOpsText('renameTitle'), closeDialog, fileOpsStyle.smallDialog, [
+            h('p', { key: 'path', style: fileOpsStyle.path, title: target.path }, target.path),
+            h('label', { key: 'field', style: fileOpsStyle.field },
+              h('span', { style: fileOpsStyle.label }, fileOpsText('newNameLabel')),
+              h('input', {
+                ref: inputRef,
+                type: 'text',
+                value: name,
+                style: fileOpsStyle.input,
+                'data-files-workbench-rename-input': '',
+                onChange: event => { setName(event.target.value); setServerError('') },
+                onKeyDown: event => {
+                  if (event.key === 'Enter') {
+                    event.preventDefault()
+                    void submit()
+                  }
+                },
+              })),
+            shownError === '' ? null : h('p', { key: 'error', style: fileOpsStyle.error, role: 'alert', 'data-files-workbench-rename-error': '' }, shownError),
+            h('div', { key: 'actions', style: fileOpsStyle.actions },
+              h('button', {
+                type: 'button',
+                style: fileOpsStyle.secondary,
+                onClick: () => { try { inputRef.current?.select?.() } catch (_error) { /* gone */ } },
+              }, fileOpsText('selectAll')),
+              h('button', {
+                type: 'button',
+                style: fileOpsStyle.secondary,
+                disabled: busy,
+                onClick: closeDialog,
+              }, fileOpsText('cancel')),
+              h('button', {
+                type: 'button',
+                style: fileOpsButton(fileOpsStyle.primary, busy || validation.ok !== true),
+                disabled: busy || validation.ok !== true,
+                'data-files-workbench-rename-submit': '',
+                onClick: () => { void submit() },
+              }, busy ? fileOpsText('renaming') : fileOpsText('renameConfirm'))),
+          ])
+        }
+
+        function DeleteDialog({ target }) {
+          const [phase, setPhase] = React.useState('confirm')
+          const [ack, setAck] = React.useState(false)
+          const [error, setError] = React.useState('')
+          const [partial, setPartial] = React.useState(null)
+          const [childCount, setChildCount] = React.useState(null)
+          const busy = phase === 'busy'
+          React.useEffect(() => {
+            if (target.isDirectory !== true) return undefined
+            const controller = new AbortController()
+            void fileOpsListDir(target.sessionId, target.path, controller.signal).then(listing => {
+              if (controller.signal.aborted) return
+              const count = Array.isArray(listing?.entries) ? listing.entries.length : 0
+              setChildCount({ count, truncated: listing?.truncated === true })
+            }).catch(() => { /* count is optional */ })
+            return () => controller.abort()
+          }, [])
+          const closeDialog = () => {
+            if (busy) return
+            closeFileOps()
+          }
+          React.useEffect(() => {
+            const onKeyDown = event => {
+              if (event.key !== 'Escape') return
+              if (searchBarIsOpen() === true) return
+              event.stopPropagation()
+              closeDialog()
+            }
+            window.addEventListener('keydown', onKeyDown, true)
+            return () => window.removeEventListener('keydown', onKeyDown, true)
+          }, [phase])
+          const runDelete = async permanent => {
+            setPhase('busy')
+            setError('')
+            const outcome = await fileOpsDelete(target.sessionId, target.path, permanent === true, target.isDirectory)
+            if (outcome.ok === true) {
+              closeFileOps()
+              return
+            }
+            if (outcome.code === 'trash-unavailable') {
+              setPhase('permanent')
+              return
+            }
+            if (outcome.code === 'partial-failure') {
+              setPartial(outcome)
+              setPhase('result')
+              return
+            }
+            setError(fileOpsText(fileOpsErrorKey(outcome.code)))
+            setPhase(permanent === true ? 'permanent' : 'confirm')
+          }
+          const child = []
+          child.push(h('p', { key: 'path', style: fileOpsStyle.path, title: target.path },
+            fileOpsText('deletePath', { path: target.path })))
+          if (partial !== null) {
+            child.push(h('p', { key: 'partial', style: fileOpsStyle.warn, 'data-files-workbench-delete-summary': '' },
+              fileOpsText('deletePartial', { removed: partial.removed ?? 0, failed: partial.failedCount ?? 0 })))
+            child.push(h('p', { key: 'failed-title', style: fileOpsStyle.label }, fileOpsText('failedItems')))
+            child.push(h('ul', { key: 'failed', style: fileOpsStyle.list },
+              (partial.failed ?? []).map(row => h('li', { key: row.path, style: fileOpsStyle.code },
+                row.path + ' — ' + fileOpsText(fileOpsErrorKey(row.code))))))
+          } else if (phase === 'permanent') {
+            child.push(h('p', { key: 'unavailable', style: fileOpsStyle.warn, 'data-files-workbench-trash-unavailable': '' },
+              fileOpsText('trashUnavailable')))
+            child.push(h('p', { key: 'warning', style: fileOpsStyle.error }, fileOpsText('permanentWarning')))
+            child.push(h('label', { key: 'ack', style: fileOpsStyle.check },
+              h('input', {
+                type: 'checkbox',
+                checked: ack,
+                style: fileOpsStyle.checkbox,
+                'data-files-workbench-delete-ack': '',
+                onChange: event => setAck(event.target.checked),
+              }),
+              h('span', null, fileOpsText('deleteAck'))))
+          } else if (phase !== 'result') {
+            child.push(h('p', { key: 'confirm', style: fileOpsStyle.status }, fileOpsText('deleteConfirm')))
+            if (target.isDirectory === true) {
+              child.push(h('p', { key: 'dir', style: fileOpsStyle.warn },
+                (childCount === null ? '' : fileOpsText('dirContains', { count: String(childCount.count) + (childCount.truncated ? '+' : '') }) + ' ')
+                + fileOpsText('dirWarning')))
+            }
+          }
+          if (error !== '') {
+            child.push(h('p', { key: 'error', style: fileOpsStyle.error, role: 'alert' }, error))
+          }
+          const actions = []
+          if (phase === 'permanent') {
+            actions.push(h('button', {
+              key: 'cancel',
+              type: 'button',
+              style: fileOpsStyle.secondary,
+              onClick: closeDialog,
+            }, fileOpsText('cancel')))
+            actions.push(h('button', {
+              key: 'permanent',
+              type: 'button',
+              style: fileOpsButton(fileOpsStyle.danger, busy || !ack),
+              disabled: busy || !ack,
+              'data-files-workbench-delete-permanent': '',
+              onClick: () => { void runDelete(true) },
+            }, busy ? fileOpsText('deleting') : fileOpsText('deletePermanently')))
+          } else if (phase === 'result') {
+            actions.push(h('button', {
+              key: 'close',
+              type: 'button',
+              style: fileOpsStyle.primary,
+              onClick: closeDialog,
+            }, fileOpsText('close')))
+          } else {
+            actions.push(h('button', {
+              key: 'cancel',
+              type: 'button',
+              style: fileOpsStyle.secondary,
+              autoFocus: true,
+              disabled: busy,
+              onClick: closeDialog,
+            }, fileOpsText('cancel')))
+            actions.push(h('button', {
+              key: 'trash',
+              type: 'button',
+              style: fileOpsButton(fileOpsStyle.primary, busy),
+              disabled: busy,
+              'data-files-workbench-delete-trash': '',
+              onClick: () => { void runDelete(false) },
+            }, busy ? fileOpsText('deleting') : fileOpsText('moveToTrash')))
+          }
+          child.push(h('div', { key: 'actions', style: fileOpsStyle.actions }, actions))
+          return fileOpsDialogShell(fileOpsText('deleteTitle'), closeDialog, fileOpsStyle.smallDialog, child)
+        }
+
+        /** Shell overlay entry for the file-management dialogs. */
+        function FileOpsOverlay() {
+          const state = useWorkbenchState()
+          const target = state.fileOps
+          if (target === null || target === undefined) return null
+          if (target.mode === 'find' || target.mode === 'replace') {
+            return h(FindReplaceDialog, { key: target.openedAt, target })
+          }
+          if (target.mode === 'rename') return h(RenameDialog, { key: target.openedAt, target })
+          if (target.mode === 'delete') return h(DeleteDialog, { key: target.openedAt, target })
+          return null
+        }
+
         /* ------------------------------------------------------------ registration */
 
         // The DSH locale service owns the active interface language. Locales the
@@ -15334,6 +18545,11 @@ window.__ModuleLoader__.load({
             disposers.push(ctx.locale.register(CLOSE_ALL_NS, mergeCloseAllStrings()))
           } catch (_error) {
             // A second plugin instance owns the close-all namespace.
+          }
+          try {
+            disposers.push(ctx.locale.register(FILE_OPS_NS, FILE_OPS_STRINGS))
+          } catch (_error) {
+            // A second plugin instance owns the file-management namespace.
           }
           return () => {
             for (const dispose of disposers.reverse()) {
@@ -15622,11 +18838,16 @@ window.__ModuleLoader__.load({
         // stays registered. The lazy CodeMirror chunk loads on first use.
         ctx.effect(() => installCodeFoldFeature(), 'files-workbench: code folding')
         ctx.effect(() => installJsonPreviewFeature(), 'files-workbench: json preview')
+        ctx.effect(() => installConfigPreviewFeature(), 'files-workbench: config highlight')
 
         // Tab-menu "close all" (DOC-15): one right-click row closes every tab
         // of the captured session. The tenth switch removes the contribution
         // immediately without touching the host's own close rows.
         ctx.effect(() => installCloseAllMenu(), 'files-workbench: close-all tab menu')
+
+        // File management (DOC-19): the shared file/directory menu rows for
+        // find/replace/rename/delete, gated by the fileManagement switch.
+        ctx.effect(() => installFileOpsMenu(), 'files-workbench: file management menu')
 
         ctx.effect(() => installActionStyles(), 'files-workbench: header action styles')
 
@@ -15729,6 +18950,13 @@ window.__ModuleLoader__.load({
           { name: 'shell.overlay', id: 'dsh-files-workbench/search', order: 36, locale: SEARCH_NS },
           SearchOverlay,
         )), 'files-workbench: preview search overlay')
+
+        // The file-management dialogs (find/replace/rename/delete) share the
+        // shell overlay layer with the other modals.
+        ctx.effect(() => ctx.slots.inject('shell.overlay', () => ctx.slots.register(
+          { name: 'shell.overlay', id: 'dsh-files-workbench/file-ops', order: 37, locale: FILE_OPS_NS },
+          FileOpsOverlay,
+        )), 'files-workbench: file management overlay')
 
       },
     }

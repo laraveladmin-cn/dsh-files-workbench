@@ -610,12 +610,13 @@ test('the host half waits for the web carrier and registers both routes', async 
     },
   })
   assert.deepEqual(registered.map(route => route.path).sort(), [
+    '/files-workbench/files',
     '/files-workbench/lsp',
     '/files-workbench/lsp/setup',
     '/files-workbench/lsp/status',
     '/files-workbench/resolve',
   ])
-  assert.deepEqual(registered.map(route => route.kind), ['exact', 'exact', 'exact', 'exact'])
+  assert.deepEqual(registered.map(route => route.kind), ['exact', 'exact', 'exact', 'exact', 'exact'])
   assert.equal(consoleErrors.length, 0)
 })
 
@@ -643,7 +644,7 @@ test('every host route answers the connection trust fence before its handler', a
     },
     get(name) { return name === 'connection' ? connection : undefined },
   })
-  assert.equal(routes.length, 4)
+  assert.equal(routes.length, 5)
   for (const route of routes) {
     let ended = false
     const res = { statusCode: 0, end() { ended = true } }
@@ -678,4 +679,3 @@ test('the Host registers modern WebServer admission while keeping the legacy fen
   assert.match(source, /requestRejection/)
   assert.doesNotMatch(source, /auth: 'anonymous'/)
 })
-

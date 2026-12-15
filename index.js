@@ -18,6 +18,7 @@
 import { createLspQueryRoute, createLspStatusRoute, ROUTE_PREFIX, ROUTE_STATUS } from './host/lsp-route.js'
 import { createAutoSetup, ROUTE_SETUP } from './host/auto-setup.js'
 import { createResolveRoute, ROUTE_RESOLVE } from './host/paths.js'
+import { createFilesRoute, ROUTE_FILES } from './host/files.js'
 
 /** The plugin's identity in the Loader inventory. */
 export const name = 'dsh-files-workbench'
@@ -110,10 +111,12 @@ export function apply(ctx) {
     const query = createLspQueryRoute(ctx)
     const auto = createAutoSetup(ctx)
     const resolve = createResolveRoute()
+    const files = createFilesRoute(ctx)
     registerRoute(scoped, ROUTE_STATUS, status, 'files-workbench: lsp status route')
     registerRoute(scoped, ROUTE_PREFIX, query, 'files-workbench: lsp query route')
     registerRoute(scoped, ROUTE_SETUP, auto.route, 'files-workbench: lsp auto-setup route')
     registerRoute(scoped, ROUTE_RESOLVE, resolve, 'files-workbench: path resolve route')
+    registerRoute(scoped, ROUTE_FILES, files, 'files-workbench: file management route')
     scoped.effect(() => () => { auto.dispose() }, 'files-workbench: auto lsp providers')
   })
 }

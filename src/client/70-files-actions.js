@@ -239,10 +239,10 @@
             const rect = buttonRef.current?.getBoundingClientRect?.()
             if (rect === undefined || rect === null) return
             /* One row per entry, a hairline per divider, and the panel padding:
-             * pinned 17 rows (pin, two modes, hidden entries, eleven switches,
-             * the cleanup command, support) or unpinned 15 (no mode rows). The
+             * pinned 19 rows (pin, two modes, hidden entries, thirteen switches,
+             * the cleanup command, support) or unpinned 17 (no mode rows). The
              * estimate only shifts the menu up when it would leave the window. */
-            const estimated = pinned ? 18 * 30 + 2 * 9 + 12 : 16 * 30 + 2 * 9 + 12
+            const estimated = pinned ? 20 * 30 + 2 * 9 + 12 : 18 * 30 + 2 * 9 + 12
             /* Right-align the popover with its trigger, like the host menus.
              * Aligning by a fixed left would leave a gap when the Chinese
              * labels make the panel narrower than its English cap. The menu is
@@ -468,6 +468,20 @@
               checked: state.features.jsonPreview !== false,
               probe: 'data-files-workbench-toggle-json-preview',
               onClick: () => choose(() => setFeature('jsonPreview', state.features.jsonPreview === false)),
+            }),
+            h(MenuItem, {
+              label: configPreviewText('menuToggle'),
+              icon: h(IconCode),
+              checked: state.features.configHighlight !== false,
+              probe: 'data-files-workbench-toggle-config-highlight',
+              onClick: () => choose(() => setFeature('configHighlight', state.features.configHighlight === false)),
+            }),
+            h(MenuItem, {
+              label: fileOpsText('menuToggle'),
+              icon: h(IconManage),
+              checked: state.features.fileManagement !== false,
+              probe: 'data-files-workbench-toggle-file-management',
+              onClick: () => choose(() => setFeature('fileManagement', state.features.fileManagement === false)),
             }),
             h('div', { style: style.menuDivider, role: 'separator' }),
             h(MenuItem, {

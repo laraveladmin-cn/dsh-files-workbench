@@ -38,6 +38,11 @@
           } catch (_error) {
             // A second plugin instance owns the close-all namespace.
           }
+          try {
+            disposers.push(ctx.locale.register(FILE_OPS_NS, FILE_OPS_STRINGS))
+          } catch (_error) {
+            // A second plugin instance owns the file-management namespace.
+          }
           return () => {
             for (const dispose of disposers.reverse()) {
               try { dispose() } catch (_error) { /* already disposed */ }
@@ -325,11 +330,16 @@
         // stays registered. The lazy CodeMirror chunk loads on first use.
         ctx.effect(() => installCodeFoldFeature(), 'files-workbench: code folding')
         ctx.effect(() => installJsonPreviewFeature(), 'files-workbench: json preview')
+        ctx.effect(() => installConfigPreviewFeature(), 'files-workbench: config highlight')
 
         // Tab-menu "close all" (DOC-15): one right-click row closes every tab
         // of the captured session. The tenth switch removes the contribution
         // immediately without touching the host's own close rows.
         ctx.effect(() => installCloseAllMenu(), 'files-workbench: close-all tab menu')
+
+        // File management (DOC-19): the shared file/directory menu rows for
+        // find/replace/rename/delete, gated by the fileManagement switch.
+        ctx.effect(() => installFileOpsMenu(), 'files-workbench: file management menu')
 
         ctx.effect(() => installActionStyles(), 'files-workbench: header action styles')
 
@@ -432,3 +442,10 @@
           { name: 'shell.overlay', id: 'dsh-files-workbench/search', order: 36, locale: SEARCH_NS },
           SearchOverlay,
         )), 'files-workbench: preview search overlay')
+
+        // The file-management dialogs (find/replace/rename/delete) share the
+        // shell overlay layer with the other modals.
+        ctx.effect(() => ctx.slots.inject('shell.overlay', () => ctx.slots.register(
+          { name: 'shell.overlay', id: 'dsh-files-workbench/file-ops', order: 37, locale: FILE_OPS_NS },
+          FileOpsOverlay,
+        )), 'files-workbench: file management overlay')

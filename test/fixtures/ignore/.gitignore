@@ -1,0 +1,28 @@
+# Dependencies and build output
+node_modules/
+dist/
+build
+
+# Local environment files (never commit)
+.env
+.env.*
+!.env.example
+
+# Logs and caches anywhere
+*.log
+logs/**
+**/tmp/
+.cache?/
+coverage/[a-z]*/
+docs/review/assets/**/preview-qr.png
+artifacts/*
+!artifacts/README.md
+
+# Anchored root paths and escaped characters
+/root-only.txt
+/var/local/
+!important.txt
+\#literal-hash
+\!literal-bang
+file\ with\ spaces.txt
+foo/**/bar
