@@ -13,6 +13,7 @@ import { computeBladeFoldRanges } from '../src/fold/blade-fold.js'
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 const source = readFileSync(join(ROOT, 'src/client', '82-code-fold-model.js'), 'utf8')
+  + '\n' + readFileSync(join(ROOT, 'src/client', '81-code-fold-nginx-model.js'), 'utf8')
 const model = new Function(`${source}\nreturn {
   CODE_FOLD_LANGUAGES,
   CODE_FOLD_EXTENSIONS,
@@ -30,6 +31,7 @@ const model = new Function(`${source}\nreturn {
   codeFoldCountLines,
   codeFoldFailureCode,
   codeFoldChunkGroupForLanguage,
+  codeFoldLanguageSupportsFolding,
   codeFoldPhpPlain,
 }`)()
 
@@ -55,6 +57,9 @@ test('the supported list maps every documented language and extension', () => {
     'a.storyboard': 'xml', 'a.kml': 'xml', 'a.gpx': 'xml', 'a.rdf': 'xml', 'a.xul': 'xml',
     'a.vue': 'vue',
     'a.blade.php': 'blade', 'a.blade': 'blade',
+    'a.sh': 'shell', 'a.bash': 'shell', 'a.zsh': 'shell',
+    'nginx.conf': 'nginx', '.docker/nginx/vhost_testing/hyperf.laraveladmin.cn.conf': 'nginx', 'app.conf': 'ini', 'foo.conf': 'ini',
+    '.gitmodules': 'gitconfig', '.gitconfig': 'gitconfig', 'x.gitconfig': 'gitconfig',
   }
   for (const [path, language] of Object.entries(cases)) {
     assert.equal(model.codeFoldLanguageForPath(path), language, path)
@@ -67,6 +72,8 @@ test('the supported list maps every documented language and extension', () => {
   assert.equal(model.codeFoldLanguageForPath('a.md'), '')
   assert.equal(model.codeFoldLanguageForPath('a.rb'), '')
   assert.equal(model.codeFoldLanguageForPath('a.blade.php.txt'), '')
+  assert.equal(model.codeFoldLanguageSupportsFolding('ini'), false, 'INI fallback has no plugin fold toolbar')
+  assert.equal(model.codeFoldLanguageSupportsFolding('nginx'), true)
   assert.equal(model.codeFoldLanguageForPath('Makefile'), '')
   assert.equal(model.codeFoldLanguageForPath('a.svg'), '', 'SVG keeps the host image preview')
   assert.equal(model.codeFoldLanguageForPath('a.xhtml'), 'html')
@@ -86,13 +93,14 @@ test('tag-less PHP snippets are detected for plain-PHP highlighting and folding'
 
 test('every supported language maps to its lazy chunk group', () => {
   assert.deepEqual(Object.keys(model.CODE_FOLD_CHUNK_GROUPS).sort(), [
-    'blade', 'cpp', 'css', 'go', 'html', 'java', 'js', 'jsx', 'less', 'php', 'python',
-    'rust', 'sass', 'scss', 'sql', 'ts', 'tsx', 'vue', 'xml', 'yaml',
+    'blade', 'cpp', 'css', 'dockerfile', 'gitconfig', 'go', 'html', 'java', 'js', 'jsx', 'less',
+    'nginx', 'php', 'python', 'rust', 'sass', 'scss', 'shell', 'sql', 'ts', 'tsx', 'vue', 'xml', 'yaml',
   ].sort())
   const expected = {
     js: 'js', jsx: 'js', ts: 'js', tsx: 'js', python: 'python', java: 'java', cpp: 'cpp',
     go: 'go', rust: 'rust', php: 'php', css: 'styles', scss: 'styles', sass: 'styles', less: 'styles',
-    html: 'html', yaml: 'yaml', sql: 'sql', xml: 'xml', vue: 'vue', blade: 'blade',
+    html: 'html', yaml: 'yaml', sql: 'sql', xml: 'xml', vue: 'vue', blade: 'blade', nginx: 'nginx',
+    shell: 'shell', gitconfig: 'gitconfig', dockerfile: 'dockerfile',
   }
   for (const [language, group] of Object.entries(expected)) {
     assert.equal(model.codeFoldChunkGroupForLanguage(language), group, language)

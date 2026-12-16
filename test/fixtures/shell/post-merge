@@ -1,0 +1,22 @@
+#!/bin/sh
+
+set -eu
+
+case "${SKIP_GIT_HOOKS:-}" in
+  ''|0|false|FALSE|no|NO) ;;
+  *)
+    echo "[hook] SKIP_GIT_HOOKS=${SKIP_GIT_HOOKS}，跳过 post-merge 更新"
+    exit 0
+    ;;
+esac
+
+PREV_REF=$(git rev-parse ORIG_HEAD 2>/dev/null || true)
+CURR_REF=$(git rev-parse HEAD)
+
+if [ -z "$PREV_REF" ]; then
+  exit 0
+fi
+
+if [ -f ".githooks/common/update-after-pull.sh" ]; then
+  ./.githooks/common/update-after-pull.sh "$PREV_REF" "$CURR_REF" || true
+fi

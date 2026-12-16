@@ -3,11 +3,13 @@
  *
  * The browser half owns the whole interface; this half owns the one thing the
  * browser cannot do itself: ask the Host's `ctx.lsp` seam where a symbol is
- * defined. It registers two read-only routes under `/files-workbench/lsp`
+ * defined. It registers read-only routes under `/files-workbench/lsp`
  * through the Host's Web carrier, and it does so lazily: a profile without a
  * Web carrier (a CLI run) must still load this plugin cleanly, so `webServer`
- * is injected by the callback instead of being a hard dependency. A profile
- * without `@deepseek-ai/dsh-lsp` simply answers `available: false`.
+ * is injected by the callback instead of being a hard dependency. When the
+ * profile's exact-version `@deepseek-ai/dsh-lsp` packages are unavailable
+ * (for example after a DSH upgrade), catalogued languages fall back to the
+ * plugin's own stdio provider instead of losing navigation entirely.
  *
  * Every route sits behind the composition's `connection` service: its
  * `requestRejection` applies the Host/Origin fence (DNS rebinding) and the
@@ -17,6 +19,7 @@
  */
 import { createLspQueryRoute, createLspStatusRoute, ROUTE_PREFIX, ROUTE_STATUS } from './host/lsp-route.js'
 import { createAutoSetup, ROUTE_SETUP } from './host/auto-setup.js'
+import { createLocalLspFallback } from './host/lsp-fallback.js'
 import { createResolveRoute, ROUTE_RESOLVE } from './host/paths.js'
 import { createFilesRoute, ROUTE_FILES } from './host/files.js'
 
@@ -107,9 +110,15 @@ function registerRoute(scoped, path, handler, label) {
  */
 export function apply(ctx) {
   ctx.inject(['webServer'], scoped => {
-    const status = createLspStatusRoute(ctx)
-    const query = createLspQueryRoute(ctx)
-    const auto = createAutoSetup(ctx)
+    /* A DSH upgrade can temporarily leave the profile's exact-version
+     * `@deepseek-ai/dsh-lsp` packages disabled until they are upgraded too.
+     * The local fallback keeps catalogued languages navigable through the
+     * plugin's own stdio provider; the official seam stays preferred when it
+     * is mounted. */
+    const fallback = createLocalLspFallback()
+    const status = createLspStatusRoute(ctx, { fallback })
+    const query = createLspQueryRoute(ctx, { fallback })
+    const auto = createAutoSetup(ctx, { fallback })
     const resolve = createResolveRoute()
     const files = createFilesRoute(ctx)
     registerRoute(scoped, ROUTE_STATUS, status, 'files-workbench: lsp status route')
@@ -117,6 +126,6 @@ export function apply(ctx) {
     registerRoute(scoped, ROUTE_SETUP, auto.route, 'files-workbench: lsp auto-setup route')
     registerRoute(scoped, ROUTE_RESOLVE, resolve, 'files-workbench: path resolve route')
     registerRoute(scoped, ROUTE_FILES, files, 'files-workbench: file management route')
-    scoped.effect(() => () => { auto.dispose() }, 'files-workbench: auto lsp providers')
+    scoped.effect(() => () => { auto.dispose(); fallback.dispose() }, 'files-workbench: auto lsp providers')
   })
 }

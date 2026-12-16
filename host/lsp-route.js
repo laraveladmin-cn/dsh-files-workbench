@@ -4,11 +4,12 @@
  *
  * The browser cannot reach a Host service (Cordis keeps the two halves apart),
  * so this is the one bridge the preview needs: `/files-workbench/lsp/status`
- * answers whether the seam is mounted, and `/files-workbench/lsp` forwards one
- * `goToDefinition` query after checking that the request names a live Session
- * and a file inside that Session's workspace. Nothing here reads a file, writes
- * anything, or runs a program; a missing `lsp` service is an answer, never an
- * exception, and every expected failure is a stable code the browser can route
+ * answers whether semantic navigation is available, and `/files-workbench/lsp`
+ * forwards one `goToDefinition` query after checking that the request names a
+ * live Session and a file inside that Session's workspace. The normal path uses
+ * the official `ctx.lsp` seam; when a profile upgrade leaves that plugin
+ * unmounted, an optional in-process fallback answers from the plugin's own
+ * stdio provider. Every expected failure is a stable code the browser can route
  * on instead of parsing a message.
  */
 import { fileURLToPath, pathToFileURL } from 'node:url'
@@ -265,18 +266,24 @@ export function toLocationRows(result) {
 /**
  * Build the status route handler: answers whether semantic navigation is
  * possible in this profile without touching the seam or spawning a server.
+ * A local fallback is available when the official seam is absent.
  * @param ctx - owning plugin context.
+ * @param {object} [options] - route collaborators.
+ * @param {object} [options.fallback] - local LSP fallback service.
  * @returns one HTTP handler.
  */
-export function createLspStatusRoute(ctx) {
+export function createLspStatusRoute(ctx, options = {}) {
   return (req, res) => {
     if (req.method !== 'GET' && req.method !== 'HEAD') {
       reply(res, 405, { ok: false, code: 'method-not-allowed' })
       return
     }
+    const seam = service(ctx, 'lsp') !== undefined
+    const fallback = !seam && options.fallback !== undefined && options.fallback !== null
     reply(res, 200, {
       ok: true,
-      available: service(ctx, 'lsp') !== undefined,
+      available: seam || fallback,
+      ...(fallback ? { fallback: true } : {}),
       guide: LANGUAGE_GUIDE,
       hostRevision: HOST_NAV_REVISION,
     })
@@ -408,9 +415,11 @@ function internalFailure(ctx, res, error) {
  * is enough to pick a project root; refusing the request would turn a usable
  * query into the bare 400 the browser cannot explain.
  * @param ctx - owning plugin context.
+ * @param {object} [options] - route collaborators.
+ * @param {object} [options.fallback] - local LSP fallback when `ctx.lsp` is absent.
  * @returns one HTTP handler.
  */
-export function createLspQueryRoute(ctx) {
+export function createLspQueryRoute(ctx, options = {}) {
   /* One warm-up retry per workspace root per Host process. */
   const warmedRoots = new Set()
 
@@ -511,7 +520,7 @@ export function createLspQueryRoute(ctx) {
       reply(res, 200, { ok: true, locations: [] })
       return
     }
-    const lsp = service(ctx, 'lsp')
+    const lsp = service(ctx, 'lsp') ?? options.fallback
     if (lsp === undefined) {
       reply(res, 200, { ok: false, code: 'lsp-unavailable', message: 'the LSP seam is not mounted' })
       return

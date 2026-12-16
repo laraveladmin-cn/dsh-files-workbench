@@ -36,6 +36,52 @@
       retry: { marginLeft: 8, color: 'var(--dsw-alias-state-business-primary, inherit)', background: 'transparent', border: 'none', cursor: 'pointer', font: 'inherit' },
     }
 
+    /* DOC-21: ordinary `.conf` files share the claimed `conf` suffix with
+     * nginx files; their language is the `ini` marker and they render the
+     * host's own CodeBlock (INI Shiki) inside the host TextPreview header, so
+     * generic `.conf` previews stay identical to the host code view. */
+
+    let codeFoldHostPrimitives
+
+    /** The host primitives bundle (`CodeBlock`, `languageForPath`), optional. */
+    function codeFoldHostPrimitivesApi() {
+      if (codeFoldHostPrimitives !== undefined) return codeFoldHostPrimitives
+      let api = null
+      try { api = require('@deepseek-ai/dsh-client-ui-primitives/client') } catch (_error) { api = null }
+      if (api === null || typeof api !== 'object' || typeof api.CodeBlock !== 'function') {
+        try { api = require('@deepseek-ai/dsh-client-ui-primitives') } catch (_error) { api = null }
+      }
+      codeFoldHostPrimitives = api !== null && typeof api === 'object' && typeof api.CodeBlock === 'function'
+        ? api
+        : null
+      return codeFoldHostPrimitives
+    }
+
+    /** Host code body for generic `.conf` (INI) files. */
+    function CodeFoldHostCodeConf(props) {
+      const primitives = props.primitives
+      const wrap = props.wrap === true
+      const lang = typeof primitives.languageForPath === 'function'
+        ? primitives.languageForPath(props.path)
+        : undefined
+      return h('div', {
+        'data-code-preview': true,
+        'data-wrap': wrap,
+        'data-files-workbench-host-code': '',
+        style: { display: 'flex', flexDirection: 'column', flex: '1 1 auto', width: '100%', minWidth: 0, minHeight: 0, height: '100%', overflow: 'hidden' },
+      }, h(primitives.CodeBlock, {
+        className: 'dsh-fw-host-code',
+        contentRef: typeof props.scrollportRef === 'function' ? props.scrollportRef : undefined,
+        code: props.text,
+        lang,
+        streaming: false,
+        wrap,
+        lineNumbers: true,
+        copyLabel: codeFoldText('copyCode'),
+        copiedLabel: codeFoldText('copied'),
+      }))
+    }
+
     /** The host chunk loader, or undefined on a host that does not expose one. */
     function codeFoldChunkLoader() {
       try {
@@ -181,12 +227,20 @@
      */
     function CodeFoldBody(props) {
       const tab = props.useTabInfo().tab
+      const specialPreview = props.specialPreview
       const resourceAddress = props.resourceAddress
-      const path = navAddressPathOf(resourceAddress, FILE_PREFIX) ?? ''
-      const sessionId = navAddressSessionOf(resourceAddress, FILE_PREFIX) ?? tab.sessionId
-      const language = codeFoldLanguageForPath(path)
-      const revision = props.content?.kind === 'renderer' ? props.content.revision : undefined
-      const [state, setState] = React.useState({ phase: 'loading', text: '', version: '', large: false, errorCode: '', copyState: '', chunkFailed: false, phpPlain: false })
+      const path = specialPreview !== undefined
+        ? specialPreview.path
+        : navAddressPathOf(resourceAddress, FILE_PREFIX) ?? ''
+      const sessionId = specialPreview !== undefined
+        ? specialPreview.sessionId
+        : navAddressSessionOf(resourceAddress, FILE_PREFIX) ?? tab.sessionId
+      /* DOC-21/22/23/24: nginx/Dockerfile/Git config/shebang tabs have their
+       * own kind and dedicated chunk; every other path keeps the DOC-17
+       * suffix lookup. */
+      const language = specialPreview !== undefined ? specialPreview.language : codeFoldLanguageForPath(path)
+      const revision = props.content?.kind === 'renderer' ? props.content.revision : props.revision
+      const [state, setState] = React.useState({ phase: 'loading', text: '', version: '', large: false, errorCode: '', copyState: '', chunkFailed: false, phpPlain: false, retryTick: 0 })
       const contentRef = React.useRef(props.content)
       contentRef.current = props.content
       const docRef = React.useRef('')
@@ -247,12 +301,12 @@
           if (tab?.signal !== undefined) tab.signal.removeEventListener('abort', onAbort)
         }
         // eslint-disable-next-line react-hooks/exhaustive-deps
-      }, [resourceAddress, revision, language, sessionId, path])
+      }, [resourceAddress, revision, language, sessionId, path, state.retryTick])
 
       // Mount the lazy editor for the ready phase; a chunk failure degrades to
       // plain text (never a blank preview).
       React.useEffect(() => {
-        if (state.phase !== 'ready' || rootRef.current === null) return undefined
+        if (language === 'ini' || state.phase !== 'ready' || rootRef.current === null) return undefined
         let cancelled = false
         void Promise.all([codeFoldLoadCore(), codeFoldLoadLanguage(language)]).then(([core, languageChunk]) => {
           if (cancelled || rootRef.current === null || mountedRef.current !== true) return
@@ -339,9 +393,14 @@
 
       const retry = () => {
         try {
-          if (typeof contentRef.current?.reload === 'function') contentRef.current.reload()
-          else if (readTokenRef.current >= 0) setState(previous => ({ ...previous, phase: 'loading', errorCode: '' }))
+          if (typeof contentRef.current?.reload === 'function') {
+            contentRef.current.reload()
+            return
+          }
         } catch (_error) { /* host handles the reload */ }
+        // A nginx preview tab has no host `reload()`; bump the retry tick so
+        // the read effect runs again.
+        setState(previous => ({ ...previous, phase: 'loading', errorCode: '', retryTick: (previous.retryTick ?? 0) + 1 }))
       }
 
       const copyAll = () => {
@@ -374,24 +433,27 @@
         controller.foldAll()
       }
 
-      const toolbar = (h('div', { style: codeFoldStyle.toolbar, role: 'toolbar', 'data-files-workbench-code-fold-toolbar': '' },
-        h('button', {
+      const folding = codeFoldLanguageSupportsFolding(language)
+      const hostIni = language === 'ini'
+      const toolbar = hostIni ? null : (h('div', { style: codeFoldStyle.toolbar, role: 'toolbar', 'data-files-workbench-code-fold-toolbar': '' },
+        folding ? h('button', {
           type: 'button', style: codeFoldStyle.toolButton, title: codeFoldText('foldAll'),
           'aria-label': codeFoldText('foldAll'), 'data-files-workbench-code-fold-all': '',
           disabled: state.phase !== 'ready',
           onClick: foldAll,
-        }, codeFoldText('foldAll')),
-        h('button', {
+        }, codeFoldText('foldAll')) : null,
+        folding ? h('button', {
           type: 'button', style: codeFoldStyle.toolButton, title: codeFoldText('unfoldAll'),
           'aria-label': codeFoldText('unfoldAll'), 'data-files-workbench-code-unfold-all': '',
           disabled: state.phase !== 'ready',
           onClick: () => controllerRef.current?.unfoldAll(),
-        }, codeFoldText('unfoldAll')),
+        }, codeFoldText('unfoldAll')) : null,
         h('button', {
           type: 'button', style: codeFoldStyle.toolButton, title: codeFoldText('copyCode'),
           'aria-label': codeFoldText('copyCode'), 'data-files-workbench-code-copy': '',
           onClick: copyAll,
-        }, state.copyState === 'copied' ? codeFoldText('copied') : state.copyState === 'failed' ? codeFoldText('copyFailed') : codeFoldText('copyCode'))))
+        }, state.copyState === 'copied' ? codeFoldText('copied') : state.copyState === 'failed' ? codeFoldText('copyFailed') : codeFoldText('copyCode')),
+        props.toolbarExtra === undefined ? null : props.toolbarExtra))
 
       if (state.phase === 'loading') {
         return h('div', { style: codeFoldStyle.root, 'data-files-workbench-code-fold-state': 'loading', ref: rootRef },
@@ -425,6 +487,27 @@
               text: state.large === true ? state.text : docRef.current,
               message: state.large === true ? codeFoldText('largeFile') : codeFoldText('languageUnavailable'),
             })))
+      }
+      if (language === 'ini') {
+        const primitives = codeFoldHostPrimitivesApi()
+        if (primitives !== null) {
+          return h('div', {
+            ref: rootRef,
+            style: codeFoldStyle.root,
+            'data-files-workbench-code-fold-state': 'host-ini',
+          }, h(CodeFoldHostCodeConf, {
+            text: state.text,
+            path,
+            wrap: props.wrap !== false,
+            scrollportRef: props.scrollportRef,
+            primitives,
+          }))
+        }
+        return h('div', {
+          ref: rootRef,
+          style: codeFoldStyle.root,
+          'data-files-workbench-code-fold-state': 'plain',
+        }, h(CodeFoldPlain, { text: state.text, message: codeFoldText('languageUnavailable') }))
       }
       return h('div', {
         ref: rootRef,

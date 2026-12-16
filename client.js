@@ -3690,7 +3690,7 @@ window.__ModuleLoader__.load({
     /** The plugin's own preview tab type up to 0.3.x, retired in 0.4.0. */
     const LEGACY_PREVIEW_KIND = 'files-workbench-preview'
     const STORAGE_KEY = 'dsh-files-workbench.state.v1'
-    const PLUGIN_VERSION = '0.25.0'
+    const PLUGIN_VERSION = '0.29.1'
     /** The npm package name, also the id the Plugins panel knows the bundle by. */
     const PACKAGE_NAME = 'dsh-files-workbench'
     const CURRENT_KEY = 'current'
@@ -4579,6 +4579,15 @@ window.__ModuleLoader__.load({
              * attribute (feature off, not-text, or a changed host slot) the
              * inline contents layout remains and the host decides. */
             '[data-textpreview-failed="workspace-file/too-large"] > [data-slot="sidebar.right.tab.document.unpreviewable"]:has(> [data-files-workbench-segmented-entry]) { display: flex !important; flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; }',
+            /* Ordinary `.conf` files still go through the host CodeBlock (INI)
+             * inside the DOC-17 code-fold slot; mirror the host code body's
+             * layout rules so the fallback looks identical to the host view. */
+            '[data-files-workbench-host-code] { white-space: normal; flex-direction: column; flex: auto; width: 100%; min-width: 0; height: 100%; min-height: 0; display: flex; overflow: hidden; }',
+            '[data-files-workbench-host-code] .dsh-fw-host-code { --dsl-code-block-border-radius: 0px; --dsl-code-block-line-white-space: pre; --dsl-code-block-background: transparent; flex-direction: column; flex: auto; min-width: 0; height: 100%; min-height: 0; margin: 0; display: flex; position: static; }',
+            '[data-files-workbench-host-code] .dsh-fw-host-code > [data-code-block-content] { flex: auto; min-width: 0; min-height: 0; display: block; position: relative; overflow: auto; }',
+            '[data-files-workbench-host-code] .dsh-fw-host-code > [data-code-block-content] pre { box-sizing: border-box; white-space: pre; word-break: normal; overflow-wrap: normal; min-width: 100%; padding: 16px; overflow: visible; }',
+            '[data-files-workbench-host-code][data-wrap=true] .dsh-fw-host-code { --dsl-code-block-line-white-space: pre-wrap; }',
+            '[data-files-workbench-host-code][data-wrap=true] .dsh-fw-host-code > [data-code-block-content] pre { white-space: pre-wrap; overflow-wrap: anywhere; }',
           ].join('\n')
 
     function installActionStyles() {
@@ -13400,6 +13409,821 @@ window.__ModuleLoader__.load({
       })
     }
 
+    /* ---------------------------------------- special code-fold preview tabs */
+
+    /* DOC-21/22/23/24: nginx, Dockerfile, Git config and shebang-shell files
+     * are recognised by path/content rules the host's document-previews
+     * registry cannot express (it matches only `.ext` suffixes). Each gets a
+     * narrow sidebar tab type whose `canOpen` predicate is that rule, and
+     * reuses the DOC-17 CodeFoldBody with a forced language chunk, the same
+     * file-version refresh and the preview header actions. Generic files
+     * never match `canOpen`, so they keep the host preview. */
+
+    /** Optional host `resources` service (auto refresh of special tabs). */
+    let specialPreviewResources
+
+    /** A file address rebuilt from a path and session when the tab has none. */
+    function specialPreviewAddressOf(sessionId, path) {
+      if (typeof path !== 'string' || path === '') return ''
+      return fileAddressOf(typeof sessionId === 'string' ? sessionId : '', '', path)
+    }
+
+    /** Address/session/path carried into CodeFoldBody for a special tab. */
+    function specialPreviewOf(props) {
+      const info = typeof props.useTabInfo === 'function' ? props.useTabInfo() : undefined
+      const tab = info === undefined ? undefined : info.tab
+      const address = typeof tab?.contentId === 'string' && tab.contentId !== ''
+        ? tab.contentId
+        : typeof props.resourceAddress === 'string' ? props.resourceAddress : ''
+      const sessionId = typeof props.sessionId === 'string' && props.sessionId !== ''
+        ? props.sessionId
+        : navAddressSessionOf(address, FILE_PREFIX) ?? ''
+      return {
+        id: typeof tab?.id === 'string' ? tab.id : address,
+        address,
+        sessionId,
+        path: navAddressPathOf(address, FILE_PREFIX) ?? '',
+      }
+    }
+
+    /** Title chip for a special preview tab: file name + the fold viewer suffix. */
+    function specialPreviewTitle(address) {
+      const name = navBasename(navAddressPathOf(address, FILE_PREFIX)) || 'file'
+      return name + ' · ' + codeFoldText('viewerTitle')
+    }
+
+    /**
+     * Build the body component for one special preview language. It mirrors
+     * NginxFoldBody's former shape: resolve the tab address, re-read on a
+     * newer file resource version (honouring `features.hotReload`), render
+     * the DOC-17 editor and restore the preview header actions in its
+     * toolbar (search icon, locate, copy/paste action group).
+     */
+    function specialFoldBodyFor(language) {
+      return function SpecialFoldBody(props) {
+        const preview = specialPreviewOf(props)
+        const address = preview.address !== ''
+          ? preview.address
+          : typeof props.resourceAddress === 'string' ? props.resourceAddress : specialPreviewAddressOf(preview.sessionId, preview.path)
+        const [revision, setRevision] = React.useState(0)
+        const versionRef = React.useRef(undefined)
+        React.useEffect(() => {
+          versionRef.current = undefined
+          let pending = false
+          let wants = getSnapshot().features?.hotReload !== false
+          const offStore = subscribe(() => {
+            const next = getSnapshot().features?.hotReload !== false
+            if (next === true && wants !== true) {
+              wants = true
+              if (pending === true) {
+                pending = false
+                setRevision(value => value + 1)
+              }
+            } else if (next !== true) {
+              wants = false
+            }
+          })
+          const resources = specialPreviewResources
+          if (resources === undefined || resources === null || typeof resources.source !== 'function') {
+            return () => { try { offStore?.() } catch (_error) { /* already disposed */ } }
+          }
+          let source
+          try { source = resources.source(address) } catch (_error) { source = undefined }
+          if (source === undefined || typeof source.subscribe !== 'function') {
+            return () => { try { offStore?.() } catch (_error) { /* already disposed */ } }
+          }
+          const sync = () => {
+            const snapshot = source.getSnapshot()
+            if (snapshot?.status !== 'live') return
+            const version = snapshot.value?.version
+            if (versionRef.current === undefined) {
+              versionRef.current = version
+              return
+            }
+            if (version === versionRef.current) return
+            versionRef.current = version
+            if (wants === true) setRevision(value => value + 1)
+            else pending = true
+          }
+          const off = source.subscribe(sync)
+          sync()
+          return () => {
+            try { off?.() } catch (_error) { /* already disposed */ }
+            try { offStore?.() } catch (_error) { /* already disposed */ }
+          }
+        }, [address])
+        const toolbarExtra = h(React.Fragment, null,
+          h(PreviewSearchAction, {}),
+          h(PreviewActions, { sessionId: preview.sessionId, absolutePath: preview.path, t }),
+          h(PreviewActionGroup, { sessionId: preview.sessionId, absolutePath: preview.path }))
+        return h(CodeFoldBody, {
+          ...props,
+          revision,
+          specialPreview: { ...preview, language },
+          resourceAddress: address,
+          toolbarExtra,
+        })
+      }
+    }
+
+    /**
+     * Register one special preview tab type + its body. Turning the
+     * code-folding switch off replaces already-open tabs of this kind with
+     * the host's own text preview in place; the type's `canOpen` also turns
+     * false so new opens go back to the host.
+     */
+    function installSpecialFoldPreview({ id, kind, canOpen, title, language }) {
+      let disposed = false
+      const typeEffect = ctx.sidebarRightTabs.register({
+        id,
+        kind,
+        patterns: [FILE_PREFIX + '**'],
+        canOpen,
+        title,
+        priority: 'extension',
+      })
+      const bodyEffect = ctx.slots.inject('sidebar.right.pane.tab', () => ctx.slots.register(
+        { name: 'sidebar.right.pane.tab', key: id, locale: CODE_FOLD_NS },
+        specialFoldBodyFor(language),
+      ))
+      let fallbackQueued = false
+      const offStore = subscribe(() => {
+        if (getSnapshot().features?.codeFolding !== false || fallbackQueued) return
+        fallbackQueued = true
+        queueMicrotask(() => {
+          fallbackQueued = false
+          if (disposed === true || getSnapshot().features?.codeFolding !== false) return
+          const sidebar = ctx.sidebarRight
+          if (sidebar === undefined) return
+          for (const open of sidebar.openTabs?.getSnapshot?.() ?? []) {
+            if (open.kind !== kind) continue
+            try {
+              const options = { kind: 'text', replaceTab: open.tabId }
+              if (typeof sidebar.openResourceIn === 'function') sidebar.openResourceIn(open.sessionId, open.contentId, options)
+              else if (sidebar.mounted?.getSnapshot?.() === open.sessionId) sidebar.openResource(open.contentId, options)
+            } catch (_error) { /* the tab may already be gone */ }
+          }
+        })
+      })
+      return () => {
+        disposed = true
+        try { offStore?.() } catch (_error) { /* already disposed */ }
+        for (const dispose of [typeEffect, bodyEffect]) {
+          try { if (typeof dispose === 'function') dispose() } catch (_error) { /* already disposed */ }
+        }
+      }
+    }
+
+    /* -------------------------------------------------- nginx model */
+
+    /* DOC-21: nginx configuration files get an nginx grammar and `{}` block
+     * folding in the DOC-17 code-fold preview. The host language table maps
+     * every `.conf` to INI and its highlighter has no nginx grammar, so this
+     * plugin recognises nginx by filename and path context and claims exactly
+     * those files through its own preview open path (never `conf` globally).
+     * Pure rules, no DOM/host calls; unit-tested in test/nginx-fold.test.mjs. */
+
+    const NGINX_PREVIEW_ID = 'dsh-files-workbench/nginx-fold'
+    const NGINX_PREVIEW_KIND = 'files-workbench-nginx-preview'
+    const NGINX_FOLD_ID = NGINX_PREVIEW_ID
+
+    /** Path separators normalised to `/`, lowercased, no trailing slash. */
+    function nginxNormalizedPath(path) {
+      return typeof path === 'string' ? path.replaceAll('\\', '/').replace(/\/+$/u, '').toLowerCase() : ''
+    }
+
+    /** The lowercase basename of a path. */
+    function nginxBaseName(path) {
+      const text = nginxNormalizedPath(path)
+      return text.slice(text.lastIndexOf('/') + 1)
+    }
+
+    /**
+     * Whether one path is an nginx configuration file (DOC-21 Q-113):
+     * - basename `nginx.conf` or `*.nginx.conf` (any directory), with one
+     *   `.example` template suffix stripped first (`nginx.conf.example`);
+     * - any `.conf` whose path has an nginx directory segment
+     *   (`.docker/nginx/**`, `conf.d` inside an nginx path, `nginx/*.conf`).
+     * A bare `*.conf` without that context is not nginx (it stays INI).
+     * @param {string} path - file path.
+     * @returns {boolean}
+     */
+    function nginxPreviewIsNginxPath(path) {
+      const name = nginxBaseName(path)
+      if (name === '') return false
+      const stripped = name.endsWith('.example') && name.length > '.example'.length
+        ? name.slice(0, -'.example'.length)
+        : name
+      if (stripped === 'nginx.conf' || stripped.endsWith('.nginx.conf')) return true
+      return stripped.endsWith('.conf') && nginxPathHasDirectoryContext(nginxNormalizedPath(path))
+    }
+
+    /** Whether the directory segments of one path carry an nginx context. */
+    function nginxPathHasDirectoryContext(normalized) {
+      const directory = normalized.slice(0, normalized.lastIndexOf('/'))
+      if (directory === '') return false
+      const segments = directory.split('/').filter(segment => segment !== '' && segment !== '.' && segment !== '..')
+      return segments.includes('nginx')
+    }
+
+    /**
+     * The CodeMirror language id for an nginx path: `nginx` when recognised,
+     * `''` otherwise (generic `.conf` files keep the host INI/plain path).
+     * @param {string} path - file path.
+     * @returns {string}
+     */
+    function nginxFoldLanguageForPath(path) {
+      return nginxPreviewIsNginxPath(path) ? 'nginx' : ''
+    }
+
+    /**
+     * Whether the nginx preview tab type may claim one file address right now.
+     * The sidebar tab registry filters every candidate through this predicate
+     * before ranking, so `openResource`/`openResourceIn` (file tree, chat
+     * links, navigation, replace/分栏/浮窗 opens) route nginx files here by
+     * path alone - no wrapper around host methods and no pending marker. A
+     * non-nginx path or the switch being off never matches, so generic
+     * `.conf` and every other file keep the host's own tab type.
+     * @param {string} address - file address (kept for the tab-type contract).
+     * @param {string} path - decoded file path.
+     * @returns {boolean}
+     */
+    function nginxPreviewCanOpen(address, path) {
+      if (getSnapshot().features?.codeFolding === false) return false
+      return nginxPreviewIsNginxPath(path) === true
+    }
+
+    /* ------------------------------------------------ nginx fold preview */
+
+    /* DOC-21: nginx configuration files get a dedicated code-fold chunk. The
+     * host's `documentPreviews` matches only suffixes (`nginx.conf` has no
+     * unique suffix and registering `conf` would steal every `.conf`), so the
+     * files are claimed by a sidebar tab type whose `canOpen` is the path
+     * predicate `nginxPreviewIsNginxPath`: the host sidebar registry filters
+     * candidates through it, so every open path picks the nginx tab only for
+     * nginx files. Generic `.conf` keeps the host INI preview. The shared
+     * special preview body reuses the DOC-17 CodeMirror controller. */
+
+    /** The decoded file path of one file address, if it is a session file. */
+    function nginxPathOfAddress(address) {
+      if (typeof address !== 'string' || !address.startsWith(FILE_PREFIX)) return ''
+      return navAddressPathOf(address, FILE_PREFIX) ?? ''
+    }
+
+    /** Register the nginx preview tab type (only nginx files may claim it). */
+    function installNginxPreviewFeature() {
+      return installSpecialFoldPreview({
+        id: NGINX_FOLD_ID,
+        kind: NGINX_PREVIEW_KIND,
+        canOpen: address => nginxPreviewCanOpen(address, nginxPathOfAddress(address)),
+        title: specialPreviewTitle,
+        language: 'nginx',
+      })
+    }
+
+    /* ------------------------------------------------ dockerfile model */
+
+    /* DOC-22: Dockerfile/Containerfile/Dockerfile.* have no unique suffix
+     * (`Dockerfile` has none, `Dockerfile.dev` ends in `.dev`), so the host's
+     * suffix-only document previews cannot claim them. The plugin recognises
+     * the filename and claims it through a narrow sidebar tab type. */
+
+    const DOCKERFILE_PREVIEW_ID = 'dsh-files-workbench/dockerfile-fold'
+    const DOCKERFILE_PREVIEW_KIND = 'files-workbench-dockerfile-preview'
+
+    /**
+     * Whether one path is a Docker build file (DOC-22 FR-86):
+     * basename `Dockerfile`/`Containerfile` or `Dockerfile.*`/`Containerfile.*`
+     * (case-insensitive, any directory, including `.docker/**`). Other files
+     * (`docker-compose.yml`, `build.dev`, plain `config`) never match.
+     * @param {string} path - file path.
+     * @returns {boolean}
+     */
+    function dockerfilePreviewIsPath(path) {
+      const name = codeFoldFileName(path)
+      if (name === '') return false
+      if (name === 'dockerfile' || name === 'containerfile') return true
+      return name.startsWith('dockerfile.') || name.startsWith('containerfile.')
+    }
+
+    /** Whether the Dockerfile preview tab type may claim this path now. */
+    function dockerfilePreviewCanOpen(address, path) {
+      if (getSnapshot().features?.codeFolding === false) return false
+      return dockerfilePreviewIsPath(path) === true
+    }
+
+    /* ---------------------------------------------- dockerfile fold preview */
+
+    /* DOC-22: Dockerfile files open in the DOC-17 CodeMirror viewer with the
+     * dedicated dockerfile chunk. Folding is P1 (the legacy Dockerfile mode
+     * has no syntax tree); no inaccurate fold is pretended. */
+
+    /** The decoded file path of one file address, if it is a session file. */
+    function dockerfilePathOfAddress(address) {
+      if (typeof address !== 'string' || !address.startsWith(FILE_PREFIX)) return ''
+      return navAddressPathOf(address, FILE_PREFIX) ?? ''
+    }
+
+    /** Tab title for Dockerfile: file name only (no “foldable” suffix). */
+    function dockerfilePreviewTitle(address) {
+      return navBasename(navAddressPathOf(address, FILE_PREFIX)) || 'file'
+    }
+
+    /** Register the Dockerfile preview tab type. */
+    function installDockerfilePreviewFeature() {
+      return installSpecialFoldPreview({
+        id: DOCKERFILE_PREVIEW_ID,
+        kind: DOCKERFILE_PREVIEW_KIND,
+        canOpen: address => dockerfilePreviewCanOpen(address, dockerfilePathOfAddress(address)),
+        title: dockerfilePreviewTitle,
+        language: 'dockerfile',
+      })
+    }
+
+    /* ------------------------------------------------ git config model */
+
+    /* DOC-24: `.git/config` has no extension, `.gitmodules` uses an unknown
+     * suffix and `~/.gitconfig` is extensionless; the host language table
+     * only knows `.ini/.conf/.cfg/.properties`. Recognition is by path and
+     * filename, never by registering a bare `config` suffix. */
+
+    const GITCONFIG_PREVIEW_ID = 'dsh-files-workbench/gitconfig-fold'
+    const GITCONFIG_PREVIEW_KIND = 'files-workbench-gitconfig-preview'
+
+    /** Lowercased, slash-normalised path without a trailing slash. */
+    function gitconfigNormalizedPath(path) {
+      const text = typeof path === 'string' ? path.replaceAll('\\', '/').replace(/\/+$/u, '') : ''
+      return text.toLowerCase()
+    }
+
+    /**
+     * Whether one path is a Git config file (DOC-24 FR-95):
+     * - `.git/config`, `.git/config.worktree`, `.git/worktrees/<name>/config`
+     *   and other `.git/**` config files;
+     * - any `.gitmodules`;
+     * - basename `.gitconfig` or `gitconfig`;
+     * A bare `config` outside `.git` and generic `.ini`/`.conf` never match.
+     * @param {string} path - file path.
+     * @returns {boolean}
+     */
+    function gitconfigPreviewIsPath(path) {
+      const normalized = gitconfigNormalizedPath(path)
+      if (normalized === '') return false
+      const name = normalized.slice(normalized.lastIndexOf('/') + 1)
+      if (name === '.gitconfig' || name === 'gitconfig' || name === '.gitmodules') return true
+      if (name !== 'config' && name !== 'config.worktree') return false
+      const directory = normalized.slice(0, normalized.lastIndexOf('/'))
+      if (directory === '') return false
+      return directory.split('/').filter(segment => segment !== '' && segment !== '.' && segment !== '..').includes('.git')
+    }
+
+    /** Whether the Git config preview tab type may claim this path now. */
+    function gitconfigPreviewCanOpen(address, path) {
+      if (getSnapshot().features?.codeFolding === false) return false
+      return gitconfigPreviewIsPath(path) === true
+    }
+
+    /* ----------------------------------------------- git config fold preview */
+
+    /* DOC-24: Git config files open in the DOC-17 CodeMirror viewer with the
+     * dedicated gitconfig chunk (thin lexer + `[section]` fold service). */
+
+    /** The decoded file path of one file address, if it is a session file. */
+    function gitconfigPathOfAddress(address) {
+      if (typeof address !== 'string' || !address.startsWith(FILE_PREFIX)) return ''
+      return navAddressPathOf(address, FILE_PREFIX) ?? ''
+    }
+
+    /** Register the Git config preview tab type. */
+    function installGitconfigPreviewFeature() {
+      return installSpecialFoldPreview({
+        id: GITCONFIG_PREVIEW_ID,
+        kind: GITCONFIG_PREVIEW_KIND,
+        canOpen: address => gitconfigPreviewCanOpen(address, gitconfigPathOfAddress(address)),
+        title: specialPreviewTitle,
+        language: 'gitconfig',
+      })
+    }
+
+    /* ------------------------------------- host plain-body syntax highlight */
+
+    /* DOC-22 / DOC-23 / DOC-24: Dockerfile, Git config and shebang-declared
+     * shell scripts (extensionless hooks, `.sample` hooks, `.git/config`,
+     * `gitconfig`, `Dockerfile`) have no safe documentPreviews suffix, so the
+     * host selects its native `text` preview. Highlight inside the host's own
+     * plain body slot instead of registering a custom tab: shading the host
+     * plain body (priority -1) keeps the native toolbar (path, open-with,
+     * wrap, reload, auto refresh and the preview action group) intact. A
+     * keyed slot allows one entry per (key, priority), so Dockerfile, Git
+     * config and shebang shell scripts share this single shadow. Non-matching
+     * plain files keep exactly the host TextBody markup. */
+
+    const PLAIN_BODY_HIGHLIGHT_ID = '@deepseek-ai/dsh-client-ui-sidebar-documentpreview/text'
+    const PLAIN_BODY_HIGHLIGHT_MAX_BYTES = 5 * 1024 * 1024
+    const PLAIN_BODY_HIGHLIGHT_MAX_LINES = 50000
+
+    const PLAIN_BODY_STYLE = {
+      document: { boxSizing: 'border-box', minWidth: '100%', minHeight: '100%', padding: '8px' },
+      page: { margin: 0, font: 'var(--dsw-font-markdown-code-block)', whiteSpace: 'inherit' },
+      line: { padding: '0 10px' },
+    }
+
+    /* Theme tokens only (--shiki-token-*), same palette as the CodeMirror
+     * chunks; no hard-coded colours. */
+    const PLAIN_BODY_DOCKERFILE_STYLE = {
+      keyword: { color: 'var(--shiki-token-keyword)' },
+      comment: { color: 'var(--shiki-token-comment)', fontStyle: 'italic' },
+      string: { color: 'var(--shiki-token-string)' },
+      number: { color: 'var(--shiki-token-constant)' },
+      error: { color: 'var(--dsw-alias-state-warn-primary, var(--shiki-token-keyword))' },
+      variable: { color: 'var(--shiki-token-constant)' },
+      flag: { color: 'var(--shiki-token-keyword)' },
+      heredoc: { color: 'var(--shiki-token-string)' },
+    }
+
+    const PLAIN_BODY_GITCONFIG_STYLE = {
+      comment: { color: 'var(--shiki-token-comment)', fontStyle: 'italic' },
+      section: { color: 'var(--shiki-token-keyword)', fontWeight: 600 },
+      subsection: { color: 'var(--shiki-token-string-expression)' },
+      property: { color: 'var(--shiki-token-function)' },
+      operator: { color: 'var(--shiki-token-keyword)' },
+      string: { color: 'var(--shiki-token-string)' },
+      url: { color: 'var(--shiki-token-string-expression)' },
+      refspec: { color: 'var(--shiki-token-constant)' },
+      path: { color: 'var(--shiki-token-string-expression)' },
+      boolean: { color: 'var(--shiki-token-constant)' },
+      number: { color: 'var(--shiki-token-constant)' },
+      quote: { color: 'var(--shiki-token-string)' },
+      escape: { color: 'var(--shiki-token-constant)' },
+      punctuation: { color: 'var(--shiki-token-punctuation)' },
+    }
+
+    const PLAIN_BODY_TOKEN_STYLES = {
+      dockerfile: PLAIN_BODY_DOCKERFILE_STYLE,
+      gitconfig: PLAIN_BODY_GITCONFIG_STYLE,
+    }
+
+    /**
+     * Which highlight language one host plain-body path uses. The recognition
+     * rules are the narrow path predicates from DOC-22 / DOC-24; a generic
+     * `config`, `.ini` or `.conf` never becomes Git config here.
+     * @param {string} path - decoded file path.
+     * @returns {'dockerfile' | 'gitconfig' | ''}
+     */
+    function plainBodyHighlightLanguage(path) {
+      if (dockerfilePreviewIsPath(path) === true) return 'dockerfile'
+      if (gitconfigPreviewIsPath(path) === true) return 'gitconfig'
+      return ''
+    }
+
+    /**
+     * The highlight language of one host plain-body file. Path-only rules
+     * (Dockerfile / Git config) run first; a shell shebang is read from the
+     * first line of the host-loaded text and only for extensionless or
+     * `.sample` candidates (never a global suffix claim). The shebang check
+     * matches the open-path-free DOC-23 FR-90 parser, so a file without a
+     * shell shebang keeps the host plain text untouched.
+     * @param {string} path - decoded file path.
+     * @param {string} [text] - host-loaded file text (first line is used).
+     * @returns {'dockerfile' | 'gitconfig' | 'shell' | ''}
+     */
+    function plainBodyContentLanguage(path, text) {
+      const byPath = plainBodyHighlightLanguage(path)
+      if (byPath !== '') return byPath
+      if (typeof shellShebangCandidatePath === 'function'
+        && shellShebangCandidatePath(path) === true
+        && typeof shellShebangLanguageFromText === 'function'
+        && shellShebangLanguageFromText(typeof text === 'string' ? text : '') === 'shell') {
+        return 'shell'
+      }
+      return ''
+    }
+
+    /** The per-line tokens one language chunk exports for a whole document. */
+    function plainBodyTokenLines(language, chunk, text) {
+      try {
+        if (language === 'dockerfile' && typeof chunk?.tokenizeDockerfile === 'function') {
+          const parsed = chunk.tokenizeDockerfile(text)
+          return Array.isArray(parsed?.lines) ? parsed.lines : null
+        }
+        if (language === 'gitconfig' && typeof chunk?.tokenizeGitconfig === 'function') {
+          const parsed = chunk.tokenizeGitconfig(text)
+          return Array.isArray(parsed?.lines) ? parsed.lines : null
+        }
+      } catch (_error) {
+        return null
+      }
+      return null
+    }
+
+    /** Plain-body slot replacement: Dockerfile / Git config tokens or the shell viewer. */
+    function PlainBodyHighlight(props) {
+      const content = props.content
+      const tab = props.useTabInfo().tab
+      const address = props.resourceAddress
+      const path = typeof address === 'string' ? navAddressPathOf(address, FILE_PREFIX) ?? '' : ''
+      const text = content?.kind === 'text' ? content.text : ''
+      const language = plainBodyContentLanguage(path, text)
+      const shell = language === 'shell' && getSnapshot().features?.codeFolding !== false
+      const highlight = language !== '' && language !== 'shell' && getSnapshot().features?.codeFolding !== false
+      const [tokenLines, setTokenLines] = React.useState(null)
+      React.useEffect(() => {
+        if (!highlight) {
+          setTokenLines(null)
+          return undefined
+        }
+        if (text.length > PLAIN_BODY_HIGHLIGHT_MAX_BYTES || text.split('\n').length > PLAIN_BODY_HIGHLIGHT_MAX_LINES) {
+          setTokenLines(null)
+          return undefined
+        }
+        let cancelled = false
+        setTokenLines(null)
+        codeFoldLoadLanguage(language).then(chunk => {
+          if (cancelled) return
+          const lines = plainBodyTokenLines(language, chunk, text)
+          if (!cancelled) setTokenLines(Array.isArray(lines) ? lines : null)
+        }, () => {
+          if (!cancelled) setTokenLines(null)
+        })
+        return () => { cancelled = true }
+      }, [highlight, language, text])
+      if (content === undefined || content === null || content.kind !== 'text') return null
+      /* DOC-23: the shell body needs a CodeMirror editor for folding, so hand
+       * the whole host body to the DOC-17 viewer with the shell chunk. It
+       * stays inside the host native text preview and toolbar. */
+      if (shell) return h(ShellPlainBody, props)
+      const params = tab?.navigation?.params
+      const target = params !== undefined && 'line' in params ? params.line : undefined
+      const styleMap = highlight ? PLAIN_BODY_TOKEN_STYLES[language] : undefined
+      const linesOf = page => page.lines === 0 ? [] : page.text.split('\n')
+      const tokensOf = (lineNumber, lineText) => {
+        if (!highlight || !Array.isArray(tokenLines)) return null
+        const entry = lineNumber > 0 ? tokenLines[lineNumber - 1] : undefined
+        if (entry === undefined || entry === null || entry.text !== lineText) return null
+        return Array.isArray(entry.tokens) ? entry.tokens : null
+      }
+      return h('div', { style: PLAIN_BODY_STYLE.document, 'data-textpreview-plain': '' },
+        content.pages.map(page => h('pre', {
+          key: page.offset,
+          style: PLAIN_BODY_STYLE.page,
+          'data-textpreview-page': page.offset,
+        }, linesOf(page).map((line, index) => {
+          const number = page.offset + index
+          const tokens = tokensOf(number, line)
+          const children = tokens === null
+            ? [line, '\n']
+            : [
+                ...tokens.map((segment, segmentIndex) => segment.kind !== null && styleMap !== undefined && styleMap[segment.kind] !== undefined
+                  ? h('span', { key: segmentIndex, style: styleMap[segment.kind] }, segment.text)
+                  : segment.text),
+                '\n',
+              ]
+          return h('div', {
+            key: number,
+            style: PLAIN_BODY_STYLE.line,
+            'data-textpreview-line': number,
+            ...(number === target ? { 'data-textpreview-target': number } : {}),
+          }, ...children)
+        }))))
+    }
+
+    /** Shadow the host's plain-text document body while code folding is on. */
+    function installPlainBodyHighlightFeature() {
+      let disposed = false
+      let bodyEffect
+      const sync = () => {
+        if (disposed) return
+        const want = getSnapshot().features?.codeFolding !== false
+        if (want) {
+          if (bodyEffect === undefined) {
+            try {
+              bodyEffect = ctx.slots.inject('sidebar.right.tab.document', () => ctx.slots.register({
+                name: 'sidebar.right.tab.document',
+                key: PLAIN_BODY_HIGHLIGHT_ID,
+                priority: -1,
+              }, PlainBodyHighlight))
+            } catch (_error) {
+              bodyEffect = undefined
+            }
+          }
+        } else if (bodyEffect !== undefined) {
+          const dispose = bodyEffect
+          bodyEffect = undefined
+          try { if (typeof dispose === 'function') dispose() } catch (_error) { /* already disposed */ }
+        }
+      }
+      const offStore = subscribe(sync)
+      sync()
+      return () => {
+        disposed = true
+        try { offStore?.() } catch (_error) { /* already disposed */ }
+        const dispose = bodyEffect
+        bodyEffect = undefined
+        try { if (typeof dispose === 'function') dispose() } catch (_error) { /* already disposed */ }
+      }
+    }
+
+    /* ------------------------------------------------ shebang shell model */
+
+    /* DOC-22/23: extensionless hook scripts and `.sample` hooks are shell
+     * scripts declared by their first line (`#!/bin/sh` ...). The host only
+     * maps extensions, so the active 0.29.0 path highlights/folds them inside
+     * the host native `text` preview's plain-body slot (`PlainBodyHighlight`
+     * + `ShellPlainBody`), reading the first line from the host-loaded text.
+     * The parked custom-tab/sniff helpers below stay for a future host
+     * filename/shebang predicate; no extensionless/empty suffix is registered
+     * globally and files without a shell shebang keep the host preview. */
+
+    const SHELL_PREVIEW_ID = 'dsh-files-workbench/shell-fold'
+    const SHELL_PREVIEW_KIND = 'files-workbench-shell-preview'
+    const SHELL_SHEBANG_SNIFF_BYTES = 4096
+
+    /** Addresses whose shebang sniff just found a shell script and are being opened. */
+    const shellPendingOpen = new Set()
+
+    /** Whether a path may carry a shebang we should sniff before opening. */
+    function shellShebangCandidatePath(path) {
+      const name = codeFoldFileName(path)
+      if (name === '') return false
+      /* Paths with their own special preview (Dockerfile/Git config) never
+       * need a shebang sniff. */
+      if (dockerfilePreviewIsPath(path) === true || gitconfigPreviewIsPath(path) === true) return false
+      if (name.includes('.') === false) return true
+      return name.endsWith('.sample')
+    }
+
+    /** The basename of an interpreter token, lowercased. */
+    function shellShebangBaseName(token) {
+      const text = String(token)
+      const cut = Math.max(text.lastIndexOf('/'), text.lastIndexOf('\\'))
+      return (cut < 0 ? text : text.slice(cut + 1)).toLowerCase()
+    }
+
+    /**
+     * The language of a shebang-DECLARED script from its first line (DOC-23
+     * FR-90 P0): `#!/bin/sh`, `#!/bin/bash`, `#!/bin/zsh`,
+     * `#!/usr/bin/env bash`, `#!/usr/bin/env -S bash -e` and env options /
+     * assignments before the interpreter are understood. Unknown
+     * interpreters (php/python/node/...) return '' (P1, stays plain host).
+     * @param {string} line - first line (without trailing newline, BOM ok).
+     * @returns {'shell' | ''}
+     */
+    function shellShebangLanguage(line) {
+      let text = typeof line === 'string' ? line : ''
+      if (text.charCodeAt(0) === 0xFEFF) text = text.slice(1)
+      if (text.endsWith('\r')) text = text.slice(0, -1)
+      if (text.startsWith('#!') !== true) return ''
+      const rest = text.slice(2).trim()
+      if (rest === '') return ''
+      const tokens = rest.split(/\s+/)
+      let interpreter = shellShebangBaseName(tokens[0])
+      if (interpreter === 'env') {
+        interpreter = ''
+        let index = 1
+        while (index < tokens.length) {
+          const token = tokens[index]
+          if (token.startsWith('--split-string=')) {
+            const value = token.slice('--split-string='.length).trim().split(/\s+/)[0] ?? ''
+            interpreter = shellShebangBaseName(value)
+            break
+          }
+          if (token.startsWith('-')) {
+            index += 1
+            continue
+          }
+          if (/^[A-Za-z_][A-Za-z0-9_]*=/.test(token)) {
+            index += 1
+            continue
+          }
+          interpreter = shellShebangBaseName(token)
+          break
+        }
+      }
+      return interpreter === 'sh' || interpreter === 'bash' || interpreter === 'zsh' ? 'shell' : ''
+    }
+
+    /**
+     * Language from the first bytes of a file: only the first line is read
+     * (BOM/CRLF safe); a huge first line is still bounded by the sniff
+     * window.
+     * @param {string} text - decoded first bytes.
+     * @returns {'shell' | ''}
+     */
+    function shellShebangLanguageFromText(text) {
+      const source = typeof text === 'string' ? text : ''
+      const newline = source.indexOf('\n')
+      return shellShebangLanguage(newline >= 0 ? source.slice(0, newline) : source)
+    }
+
+    /** Whether the shell preview tab type may claim this address right now. */
+    function shellPreviewCanOpen(address, path) {
+      if (getSnapshot().features?.codeFolding === false) return false
+      if (shellPendingOpen.has(address) !== true) return false
+      return shellShebangCandidatePath(path) === true
+    }
+
+    /* ------------------------------------------------ shebang shell preview */
+
+    /* DOC-23: read the first ≤4 KiB of a candidate hook script through the
+     * host's existing read-only `workspaceFiles.readBytes` remote, then open
+     * the shell preview tab only when the shebang maps to shell. No Host
+     * route, no write, no process spawn; a missing remote or a read
+     * failure simply leaves the host preview. */
+
+    /** The decoded file path of one file address, if it is a session file. */
+    function shellPathOfAddress(address) {
+      if (typeof address !== 'string' || !address.startsWith(FILE_PREFIX)) return ''
+      return navAddressPathOf(address, FILE_PREFIX) ?? ''
+    }
+
+    /** Read the head bytes of one file address and return its language ('' on failure). */
+    function shellSniffKindOfAddress(address, signal) {
+      const sessionId = navAddressSessionOf(address, FILE_PREFIX) ?? ''
+      const path = shellPathOfAddress(address)
+      if (sessionId === '' || path === '') return Promise.resolve('')
+      const service = ctx.remote === undefined ? undefined : ctx.remote.workspaceFiles
+      if (service === undefined || service === null || typeof service.readBytes !== 'function') return Promise.resolve('')
+      let request
+      try {
+        request = service.readBytes(sessionId, path, { range: { offset: 0, length: SHELL_SHEBANG_SNIFF_BYTES } }, signal)
+      } catch (_error) {
+        return Promise.resolve('')
+      }
+      return Promise.resolve(request).then(result => {
+        if (result === null || typeof result !== 'object' || result.ok !== true) return ''
+        const data = result.value === undefined || result.value === null ? undefined : result.value.data
+        if (!(data instanceof Uint8Array)) return ''
+        let text = ''
+        try {
+          text = new TextDecoder('utf-8', { fatal: false }).decode(data)
+        } catch (_error) {
+          return ''
+        }
+        return shellShebangLanguageFromText(text)
+      }).catch(() => '')
+    }
+
+    /**
+     * Open one file address with the shell kind when its shebang says shell.
+     * `open(address, kind)` performs the actual host open; `kind` is '' when
+     * the file is not a shell script. The pending marker lets the tab type's
+     * `canOpen` accept the address during the synchronous claim and is
+     * dropped right after.
+     */
+    function shellOpenBySniff(address, open) {
+      const path = shellPathOfAddress(address)
+      if (path === '' || shellShebangCandidatePath(path) !== true || getSnapshot().features?.codeFolding === false) {
+        open(address, '')
+        return Promise.resolve(false)
+      }
+      return shellSniffKindOfAddress(address).then(kind => {
+        if (kind === 'shell') {
+          shellPendingOpen.add(address)
+          try {
+            open(address, SHELL_PREVIEW_KIND)
+          } finally {
+            queueMicrotask(() => { shellPendingOpen.delete(address) })
+          }
+          return true
+        }
+        open(address, '')
+        return false
+      })
+    }
+
+    /**
+     * DOC-23 active path: the shell body inside the host native `text`
+     * preview. The host plain-body shadow mounts this only after the
+     * first line of a candidate extensionless/`.sample` file declared
+     * sh/bash/zsh. It hands the host tab, content, wrap, scrollport and
+     * address to the DOC-17 viewer with the shell chunk, so highlighting,
+     * folding, fold all/unfold all, line positioning, search/selection/code
+     * jump, auto refresh (a host content change bumps `revision`) and the
+     * 5 MiB/50,000-line fallback reuse the existing chain while the host
+     * toolbar above stays untouched.
+     */
+    function ShellPlainBody(props) {
+      const address = typeof props.resourceAddress === 'string' ? props.resourceAddress : ''
+      const sessionId = address === '' ? '' : navAddressSessionOf(address, FILE_PREFIX) ?? ''
+      const path = address === '' ? '' : navAddressPathOf(address, FILE_PREFIX) ?? ''
+      return h(CodeFoldBody, {
+        ...props,
+        revision: props.content,
+        specialPreview: { id: 'dsh-files-workbench/shell-plain', address, sessionId, path, language: 'shell' },
+      })
+    }
+
+    /** Register the shell preview tab type. */
+    function installShellPreviewFeature() {
+      return installSpecialFoldPreview({
+        id: SHELL_PREVIEW_ID,
+        kind: SHELL_PREVIEW_KIND,
+        canOpen: address => shellPreviewCanOpen(address, shellPathOfAddress(address)),
+        title: specialPreviewTitle,
+        language: 'shell',
+      })
+    }
+
     /* -------------------------------------------------- code folding model */
 
     /* Pure rules for DOC-17: which suffixes own a foldable preview, which
@@ -13484,7 +14308,13 @@ window.__ModuleLoader__.load({
       ['xsl', 'xml'],
       ['plist', 'xml'],
       ['xml', 'xml'],
+      ['conf', 'conf'],
+      ['gitmodules', 'gitconfig'],
+      ['gitconfig', 'gitconfig'],
       ['vue', 'vue'],
+      ['bash', 'shell'],
+      ['zsh', 'shell'],
+      ['sh', 'shell'],
     ]
 
     const CODE_FOLD_EXTENSIONS = CODE_FOLD_LANGUAGES.map(entry => entry[0])
@@ -13495,6 +14325,10 @@ window.__ModuleLoader__.load({
       python: 'python', java: 'java', cpp: 'cpp', go: 'go', rust: 'rust',
       php: 'php', css: 'styles', scss: 'styles', sass: 'styles', less: 'styles',
       html: 'html', yaml: 'yaml', sql: 'sql', xml: 'xml', vue: 'vue', blade: 'blade',
+  nginx: 'nginx',
+  shell: 'shell',
+  gitconfig: 'gitconfig',
+  dockerfile: 'dockerfile',
     }
 
     /** The chunk group that carries one CodeMirror language id. */
@@ -13502,6 +14336,15 @@ window.__ModuleLoader__.load({
       return Object.prototype.hasOwnProperty.call(CODE_FOLD_CHUNK_GROUPS, language)
         ? CODE_FOLD_CHUNK_GROUPS[language]
         : ''
+    }
+
+    /* DOC-22: Dockerfile has no folding (P1); its toolbar must not offer
+     * Fold all / Unfold all as if folding were supported. */
+    const CODE_FOLD_NON_FOLDING_LANGUAGES = ['dockerfile', 'ini']
+
+    /** Whether one CodeMirror language id has folding ranges. */
+    function codeFoldLanguageSupportsFolding(language) {
+      return !CODE_FOLD_NON_FOLDING_LANGUAGES.includes(language)
     }
 
     /** The lowercase filename of a reported path. */
@@ -13523,6 +14366,16 @@ window.__ModuleLoader__.load({
     function codeFoldLanguageForPath(path) {
       const suffix = codeFoldSuffixOf(path)
       if (suffix === '') return ''
+      /* DOC-21: `.conf` stays one host-claimed suffix (documentPreviews has no
+       * path predicate), but the language is path-aware: nginx configurations
+       * (nginx.conf / *.nginx.conf / nginx directory .conf) get the nginx
+       * chunk, every other `.conf` keeps the host INI code body via the `ini`
+       * marker in CodeFoldBody. */
+      if (suffix === 'conf') {
+        return typeof nginxPreviewIsNginxPath === 'function' && nginxPreviewIsNginxPath(path) === true
+          ? 'nginx'
+          : 'ini'
+      }
       const found = CODE_FOLD_LANGUAGES.find(entry => entry[0] === suffix)
       return found === undefined ? '' : found[1]
     }
@@ -13624,6 +14477,52 @@ window.__ModuleLoader__.load({
       plain: { margin: 0, padding: '10px 14px', overflow: 'auto', flex: '1 1 auto', minHeight: 0, fontFamily: 'inherit', fontSize: 'inherit', lineHeight: 1.5 },
       plainRow: { whiteSpace: 'pre', minHeight: '1.5em' },
       retry: { marginLeft: 8, color: 'var(--dsw-alias-state-business-primary, inherit)', background: 'transparent', border: 'none', cursor: 'pointer', font: 'inherit' },
+    }
+
+    /* DOC-21: ordinary `.conf` files share the claimed `conf` suffix with
+     * nginx files; their language is the `ini` marker and they render the
+     * host's own CodeBlock (INI Shiki) inside the host TextPreview header, so
+     * generic `.conf` previews stay identical to the host code view. */
+
+    let codeFoldHostPrimitives
+
+    /** The host primitives bundle (`CodeBlock`, `languageForPath`), optional. */
+    function codeFoldHostPrimitivesApi() {
+      if (codeFoldHostPrimitives !== undefined) return codeFoldHostPrimitives
+      let api = null
+      try { api = require('@deepseek-ai/dsh-client-ui-primitives/client') } catch (_error) { api = null }
+      if (api === null || typeof api !== 'object' || typeof api.CodeBlock !== 'function') {
+        try { api = require('@deepseek-ai/dsh-client-ui-primitives') } catch (_error) { api = null }
+      }
+      codeFoldHostPrimitives = api !== null && typeof api === 'object' && typeof api.CodeBlock === 'function'
+        ? api
+        : null
+      return codeFoldHostPrimitives
+    }
+
+    /** Host code body for generic `.conf` (INI) files. */
+    function CodeFoldHostCodeConf(props) {
+      const primitives = props.primitives
+      const wrap = props.wrap === true
+      const lang = typeof primitives.languageForPath === 'function'
+        ? primitives.languageForPath(props.path)
+        : undefined
+      return h('div', {
+        'data-code-preview': true,
+        'data-wrap': wrap,
+        'data-files-workbench-host-code': '',
+        style: { display: 'flex', flexDirection: 'column', flex: '1 1 auto', width: '100%', minWidth: 0, minHeight: 0, height: '100%', overflow: 'hidden' },
+      }, h(primitives.CodeBlock, {
+        className: 'dsh-fw-host-code',
+        contentRef: typeof props.scrollportRef === 'function' ? props.scrollportRef : undefined,
+        code: props.text,
+        lang,
+        streaming: false,
+        wrap,
+        lineNumbers: true,
+        copyLabel: codeFoldText('copyCode'),
+        copiedLabel: codeFoldText('copied'),
+      }))
     }
 
     /** The host chunk loader, or undefined on a host that does not expose one. */
@@ -13771,12 +14670,20 @@ window.__ModuleLoader__.load({
      */
     function CodeFoldBody(props) {
       const tab = props.useTabInfo().tab
+      const specialPreview = props.specialPreview
       const resourceAddress = props.resourceAddress
-      const path = navAddressPathOf(resourceAddress, FILE_PREFIX) ?? ''
-      const sessionId = navAddressSessionOf(resourceAddress, FILE_PREFIX) ?? tab.sessionId
-      const language = codeFoldLanguageForPath(path)
-      const revision = props.content?.kind === 'renderer' ? props.content.revision : undefined
-      const [state, setState] = React.useState({ phase: 'loading', text: '', version: '', large: false, errorCode: '', copyState: '', chunkFailed: false, phpPlain: false })
+      const path = specialPreview !== undefined
+        ? specialPreview.path
+        : navAddressPathOf(resourceAddress, FILE_PREFIX) ?? ''
+      const sessionId = specialPreview !== undefined
+        ? specialPreview.sessionId
+        : navAddressSessionOf(resourceAddress, FILE_PREFIX) ?? tab.sessionId
+      /* DOC-21/22/23/24: nginx/Dockerfile/Git config/shebang tabs have their
+       * own kind and dedicated chunk; every other path keeps the DOC-17
+       * suffix lookup. */
+      const language = specialPreview !== undefined ? specialPreview.language : codeFoldLanguageForPath(path)
+      const revision = props.content?.kind === 'renderer' ? props.content.revision : props.revision
+      const [state, setState] = React.useState({ phase: 'loading', text: '', version: '', large: false, errorCode: '', copyState: '', chunkFailed: false, phpPlain: false, retryTick: 0 })
       const contentRef = React.useRef(props.content)
       contentRef.current = props.content
       const docRef = React.useRef('')
@@ -13837,12 +14744,12 @@ window.__ModuleLoader__.load({
           if (tab?.signal !== undefined) tab.signal.removeEventListener('abort', onAbort)
         }
         // eslint-disable-next-line react-hooks/exhaustive-deps
-      }, [resourceAddress, revision, language, sessionId, path])
+      }, [resourceAddress, revision, language, sessionId, path, state.retryTick])
 
       // Mount the lazy editor for the ready phase; a chunk failure degrades to
       // plain text (never a blank preview).
       React.useEffect(() => {
-        if (state.phase !== 'ready' || rootRef.current === null) return undefined
+        if (language === 'ini' || state.phase !== 'ready' || rootRef.current === null) return undefined
         let cancelled = false
         void Promise.all([codeFoldLoadCore(), codeFoldLoadLanguage(language)]).then(([core, languageChunk]) => {
           if (cancelled || rootRef.current === null || mountedRef.current !== true) return
@@ -13929,9 +14836,14 @@ window.__ModuleLoader__.load({
 
       const retry = () => {
         try {
-          if (typeof contentRef.current?.reload === 'function') contentRef.current.reload()
-          else if (readTokenRef.current >= 0) setState(previous => ({ ...previous, phase: 'loading', errorCode: '' }))
+          if (typeof contentRef.current?.reload === 'function') {
+            contentRef.current.reload()
+            return
+          }
         } catch (_error) { /* host handles the reload */ }
+        // A nginx preview tab has no host `reload()`; bump the retry tick so
+        // the read effect runs again.
+        setState(previous => ({ ...previous, phase: 'loading', errorCode: '', retryTick: (previous.retryTick ?? 0) + 1 }))
       }
 
       const copyAll = () => {
@@ -13964,24 +14876,27 @@ window.__ModuleLoader__.load({
         controller.foldAll()
       }
 
-      const toolbar = (h('div', { style: codeFoldStyle.toolbar, role: 'toolbar', 'data-files-workbench-code-fold-toolbar': '' },
-        h('button', {
+      const folding = codeFoldLanguageSupportsFolding(language)
+      const hostIni = language === 'ini'
+      const toolbar = hostIni ? null : (h('div', { style: codeFoldStyle.toolbar, role: 'toolbar', 'data-files-workbench-code-fold-toolbar': '' },
+        folding ? h('button', {
           type: 'button', style: codeFoldStyle.toolButton, title: codeFoldText('foldAll'),
           'aria-label': codeFoldText('foldAll'), 'data-files-workbench-code-fold-all': '',
           disabled: state.phase !== 'ready',
           onClick: foldAll,
-        }, codeFoldText('foldAll')),
-        h('button', {
+        }, codeFoldText('foldAll')) : null,
+        folding ? h('button', {
           type: 'button', style: codeFoldStyle.toolButton, title: codeFoldText('unfoldAll'),
           'aria-label': codeFoldText('unfoldAll'), 'data-files-workbench-code-unfold-all': '',
           disabled: state.phase !== 'ready',
           onClick: () => controllerRef.current?.unfoldAll(),
-        }, codeFoldText('unfoldAll')),
+        }, codeFoldText('unfoldAll')) : null,
         h('button', {
           type: 'button', style: codeFoldStyle.toolButton, title: codeFoldText('copyCode'),
           'aria-label': codeFoldText('copyCode'), 'data-files-workbench-code-copy': '',
           onClick: copyAll,
-        }, state.copyState === 'copied' ? codeFoldText('copied') : state.copyState === 'failed' ? codeFoldText('copyFailed') : codeFoldText('copyCode'))))
+        }, state.copyState === 'copied' ? codeFoldText('copied') : state.copyState === 'failed' ? codeFoldText('copyFailed') : codeFoldText('copyCode')),
+        props.toolbarExtra === undefined ? null : props.toolbarExtra))
 
       if (state.phase === 'loading') {
         return h('div', { style: codeFoldStyle.root, 'data-files-workbench-code-fold-state': 'loading', ref: rootRef },
@@ -14015,6 +14930,27 @@ window.__ModuleLoader__.load({
               text: state.large === true ? state.text : docRef.current,
               message: state.large === true ? codeFoldText('largeFile') : codeFoldText('languageUnavailable'),
             })))
+      }
+      if (language === 'ini') {
+        const primitives = codeFoldHostPrimitivesApi()
+        if (primitives !== null) {
+          return h('div', {
+            ref: rootRef,
+            style: codeFoldStyle.root,
+            'data-files-workbench-code-fold-state': 'host-ini',
+          }, h(CodeFoldHostCodeConf, {
+            text: state.text,
+            path,
+            wrap: props.wrap !== false,
+            scrollportRef: props.scrollportRef,
+            primitives,
+          }))
+        }
+        return h('div', {
+          ref: rootRef,
+          style: codeFoldStyle.root,
+          'data-files-workbench-code-fold-state': 'plain',
+        }, h(CodeFoldPlain, { text: state.text, message: codeFoldText('languageUnavailable') }))
       }
       return h('div', {
         ref: rootRef,
@@ -19020,6 +19956,18 @@ window.__ModuleLoader__.load({
         // only the document-previews metadata is toggled, while the body slot
         // stays registered. The lazy CodeMirror chunk loads on first use.
         ctx.effect(() => installCodeFoldFeature(), 'files-workbench: code folding')
+        // Dockerfile and Git config have no safe documentPreviews suffix;
+        // highlight inside the host's native text preview by shading its plain
+        // text body while keeping the native toolbar. Other plain files keep
+        // the same markup, and the switch-off state removes the shadow.
+        ctx.effect(() => installPlainBodyHighlightFeature(), 'files-workbench: plain-body highlight')
+        // DOC-21/22/23/24 special previews wait for the host to support
+        // filename/path predicates in documentPreviews: until then their
+        // suffixless/unsafe-suffix files fall back to the host's native text
+        // preview so the host toolbar (viewer menu, search, reload, copy,
+        // path, auto refresh) is preserved. Safe suffixes (.sh/.bash/.zsh via
+        // the shell chunk, .gitmodules/.gitconfig via the gitconfig chunk) use
+        // the DOC-17 documentPreviews path and get that native toolbar too.
         ctx.effect(() => installJsonPreviewFeature(), 'files-workbench: json preview')
         ctx.effect(() => installConfigPreviewFeature(), 'files-workbench: config highlight')
 

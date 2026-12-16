@@ -1,0 +1,4 @@
+#!/usr/bin/env -S bash -e
+case "$1" in
+  a) echo a ;;
+esac

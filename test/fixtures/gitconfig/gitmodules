@@ -1,0 +1,5 @@
+[submodule "vendor/lib"]
+	path = vendor/lib
+	url = https://example.test/lib.git
+	branch = main
+	update = rebase

@@ -1,0 +1,26 @@
+# A sanitized Git config fixture (DOC-24).
+[core]
+	repositoryformatversion = 0
+	filemode = true
+	bare = false
+	logallrefupdates = true
+[remote "origin"]
+	url = https://example.test/group/project.git
+	fetch = +refs/heads/*:refs/remotes/origin/*
+	pushurl = git@example.test:group/project.git
+[remote "upstream"]
+	url = https://example.test/upstream/project.git
+	fetch = +refs/heads/*:refs/remotes/upstream/*
+[branch "main"]
+	remote = origin
+	merge = refs/heads/main
+	vscode-merge-base = origin/main
+[includeIf "gitdir:~/work/"]
+	path = ~/.gitconfig-work
+[alias]
+	co = checkout
+	lg = log --oneline --graph
+[user]
+	name = Example User
+	email = user@example.test
+	signingkey = ABC

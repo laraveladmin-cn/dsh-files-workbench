@@ -329,6 +329,18 @@
         // only the document-previews metadata is toggled, while the body slot
         // stays registered. The lazy CodeMirror chunk loads on first use.
         ctx.effect(() => installCodeFoldFeature(), 'files-workbench: code folding')
+        // Dockerfile and Git config have no safe documentPreviews suffix;
+        // highlight inside the host's native text preview by shading its plain
+        // text body while keeping the native toolbar. Other plain files keep
+        // the same markup, and the switch-off state removes the shadow.
+        ctx.effect(() => installPlainBodyHighlightFeature(), 'files-workbench: plain-body highlight')
+        // DOC-21/22/23/24 special previews wait for the host to support
+        // filename/path predicates in documentPreviews: until then their
+        // suffixless/unsafe-suffix files fall back to the host's native text
+        // preview so the host toolbar (viewer menu, search, reload, copy,
+        // path, auto refresh) is preserved. Safe suffixes (.sh/.bash/.zsh via
+        // the shell chunk, .gitmodules/.gitconfig via the gitconfig chunk) use
+        // the DOC-17 documentPreviews path and get that native toolbar too.
         ctx.effect(() => installJsonPreviewFeature(), 'files-workbench: json preview')
         ctx.effect(() => installConfigPreviewFeature(), 'files-workbench: config highlight')
 

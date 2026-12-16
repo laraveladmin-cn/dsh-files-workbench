@@ -82,7 +82,13 @@
       ['xsl', 'xml'],
       ['plist', 'xml'],
       ['xml', 'xml'],
+      ['conf', 'conf'],
+      ['gitmodules', 'gitconfig'],
+      ['gitconfig', 'gitconfig'],
       ['vue', 'vue'],
+      ['bash', 'shell'],
+      ['zsh', 'shell'],
+      ['sh', 'shell'],
     ]
 
     const CODE_FOLD_EXTENSIONS = CODE_FOLD_LANGUAGES.map(entry => entry[0])
@@ -93,6 +99,10 @@
       python: 'python', java: 'java', cpp: 'cpp', go: 'go', rust: 'rust',
       php: 'php', css: 'styles', scss: 'styles', sass: 'styles', less: 'styles',
       html: 'html', yaml: 'yaml', sql: 'sql', xml: 'xml', vue: 'vue', blade: 'blade',
+  nginx: 'nginx',
+  shell: 'shell',
+  gitconfig: 'gitconfig',
+  dockerfile: 'dockerfile',
     }
 
     /** The chunk group that carries one CodeMirror language id. */
@@ -100,6 +110,15 @@
       return Object.prototype.hasOwnProperty.call(CODE_FOLD_CHUNK_GROUPS, language)
         ? CODE_FOLD_CHUNK_GROUPS[language]
         : ''
+    }
+
+    /* DOC-22: Dockerfile has no folding (P1); its toolbar must not offer
+     * Fold all / Unfold all as if folding were supported. */
+    const CODE_FOLD_NON_FOLDING_LANGUAGES = ['dockerfile', 'ini']
+
+    /** Whether one CodeMirror language id has folding ranges. */
+    function codeFoldLanguageSupportsFolding(language) {
+      return !CODE_FOLD_NON_FOLDING_LANGUAGES.includes(language)
     }
 
     /** The lowercase filename of a reported path. */
@@ -121,6 +140,16 @@
     function codeFoldLanguageForPath(path) {
       const suffix = codeFoldSuffixOf(path)
       if (suffix === '') return ''
+      /* DOC-21: `.conf` stays one host-claimed suffix (documentPreviews has no
+       * path predicate), but the language is path-aware: nginx configurations
+       * (nginx.conf / *.nginx.conf / nginx directory .conf) get the nginx
+       * chunk, every other `.conf` keeps the host INI code body via the `ini`
+       * marker in CodeFoldBody. */
+      if (suffix === 'conf') {
+        return typeof nginxPreviewIsNginxPath === 'function' && nginxPreviewIsNginxPath(path) === true
+          ? 'nginx'
+          : 'ini'
+      }
       const found = CODE_FOLD_LANGUAGES.find(entry => entry[0] === suffix)
       return found === undefined ? '' : found[1]
     }

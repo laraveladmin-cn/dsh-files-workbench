@@ -336,11 +336,14 @@ export async function provisionExtension(options) {
 /**
  * Default registration against the live `ctx.lsp` seam.
  * @param {object} ctx - owning plugin context.
+ * @param {object} [fallback] - local LSP seam used when `ctx.lsp` is absent.
  * @returns a `(serverId, spec) => { registered, dispose }` function.
  */
-function defaultRegister(ctx) {
+function defaultRegister(ctx, fallback) {
   return (serverId, spec) => {
-    const lsp = typeof ctx.get === 'function' ? ctx.get('lsp') : undefined
+    let lsp
+    try { lsp = typeof ctx.get === 'function' ? ctx.get('lsp') : undefined } catch (_error) { lsp = undefined }
+    if (lsp === undefined) lsp = fallback
     if (lsp === undefined || typeof lsp.registerProvider !== 'function') {
       throw new Error('the LSP seam is not mounted')
     }
@@ -372,7 +375,7 @@ export function createAutoSetup(ctx, deps = {}) {
   const providers = new Map()
   const disposeProviders = []
   const register = deps.register ?? ((serverId, spec) => {
-    const outcome = defaultRegister(ctx)(serverId, spec)
+    const outcome = defaultRegister(ctx, deps.fallback)(serverId, spec)
     if (typeof outcome.dispose === 'function') disposeProviders.push(outcome.dispose)
     providers.set(serverId, outcome)
     return outcome

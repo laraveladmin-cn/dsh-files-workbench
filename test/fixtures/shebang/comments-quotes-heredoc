@@ -1,0 +1,12 @@
+#!/bin/sh
+# if fi { } inside a comment
+echo "if fi { } inside double quotes"
+echo 'for done { } inside single quotes'
+cat <<'EOF'
+if [ "$x" = 1 ]; then
+  echo not a shell block
+fi
+{ }
+EOF
+value="$(if true; then echo x; fi)"
+echo ${HOME:-if}

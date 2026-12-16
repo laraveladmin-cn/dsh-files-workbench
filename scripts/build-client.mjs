@@ -49,6 +49,10 @@ const LANGUAGE_CHUNKS = [
   ['xml', 'xml.js'],
   ['vue', 'vue.js'],
   ['blade', 'blade.js'],
+  ['nginx', 'nginx.js'],
+  ['shell', 'shell.js'],
+  ['gitconfig', 'gitconfig.js'],
+  ['dockerfile', 'dockerfile.js'],
 ]
 
 /* Modules exported by the core chunk and shared by every language chunk. */
@@ -118,6 +122,16 @@ export const ORDER = [
   '78-close-all.js',
   '80-close-session-menu.js',
   '81-code-fold-strings.js',
+  '81-code-fold-special.js',
+  '81-code-fold-nginx-model.js',
+  '81-code-fold-nginx.js',
+  '81-code-fold-dockerfile-model.js',
+  '81-code-fold-dockerfile.js',
+  '81-code-fold-gitconfig-model.js',
+  '81-code-fold-gitconfig.js',
+  '81-code-fold-plain-body.js',
+  '81-code-fold-shell-model.js',
+  '81-code-fold-shell.js',
   '82-code-fold-model.js',
   '83-code-fold-viewer.js',
   '84-code-fold-registration.js',

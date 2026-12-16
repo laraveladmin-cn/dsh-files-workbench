@@ -1,0 +1,16 @@
+[core]
+	repositoryformatversion = 0
+	filemode = true
+	bare = false
+	logallrefupdates = true
+	ignorecase = true
+	precomposeunicode = true
+[remote "origin"]
+	url = https://gitee.com/laravel-admin/dsh-stay-awake.git
+	fetch = +refs/heads/*:refs/remotes/origin/*
+[branch "main"]
+	remote = github
+	merge = refs/heads/main
+[remote "github"]
+	url = git@github.com:laraveladmin-cn/dsh-stay-awake.git
+	fetch = +refs/heads/*:refs/remotes/github/*

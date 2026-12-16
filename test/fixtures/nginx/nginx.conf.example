@@ -1,0 +1,9 @@
+# A template copy of nginx.conf (one `.example` suffix is stripped).
+events {
+    worker_connections 1024;
+}
+http {
+    server {
+        listen 80;
+    }
+}

@@ -1,0 +1,17 @@
+#!/bin/sh
+if [ "$1" = start ]; then
+  for f in a b; do
+    if [ -f "$f" ]; then
+      echo "$f"
+    fi
+  done
+  case "$2" in
+    one) echo 1 ;;
+    *) echo other ;;
+  esac
+fi
+run() {
+  while true; do
+    break
+  done
+}

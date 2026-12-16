@@ -19,13 +19,36 @@ test('the plugin decorates the official files page and adds one narrow fallback 
   // addresses but canOpen claims them only when the entry asked for one (or
   // its tab is already open), so ordinary files stay with the host's preview.
   const registrations = client.match(/sidebarRightTabs\.register\(/g) ?? []
-  assert.equal(registrations.length, 1, 'exactly one fallback tab type')
+  assert.equal(registrations.length, 2, 'two registration call sites: oversized fallback + shared special preview installer')
   assert.ok(client.includes("const LARGE_PREVIEW_KIND = 'files-workbench-large-preview'"), 'fallback kind is missing')
   assert.ok(client.includes('canOpen: largePreviewCanOpen'), 'fallback must gate claims')
   assert.ok(client.includes("name: 'sidebar.right.pane.tab', key: LARGE_PREVIEW_ID"), 'fallback body is missing')
-  assert.ok(!/const TREE_ID\s*=/.test(client), 'the retired tree tab id is still declared')
-  assert.ok(!client.includes('FilesTreeBody'), 'the custom tree page is still present')
-  assert.ok(!client.includes('FilePreviewBody'), 'a custom preview body is still present')
+  // DOC-21/22/23/24 special previews are parked until the host supports
+  // filename/path predicates in documentPreviews: their custom tab types are
+  // not installed, so suffixless/unsafe files keep the host's native text
+  // preview and toolbar. Safe suffixes use the DOC-17 document previews path.
+  assert.ok(!client.includes("'files-workbench: nginx preview'"), 'nginx custom preview must stay unregistered')
+  assert.ok(!client.includes("'files-workbench: dockerfile preview'"), 'dockerfile custom preview must stay unregistered')
+  assert.ok(client.includes("'files-workbench: plain-body highlight'"), 'plain-body highlight hook is missing')
+  assert.ok(client.includes("const PLAIN_BODY_HIGHLIGHT_ID = '@deepseek-ai/dsh-client-ui-sidebar-documentpreview/text'"), 'plain-body highlight must shade the host plain body, not register a custom tab')
+  assert.ok(client.includes('priority: -1'), 'plain-body shadow must rank below the host body')
+  assert.ok(client.includes('function plainBodyHighlightLanguage(path)'), 'plain-body path dispatch is missing')
+  assert.ok(client.includes('function plainBodyContentLanguage(path, text)'), 'plain-body shebang content dispatch is missing')
+  assert.ok(client.includes('function ShellPlainBody(props)'), 'shell plain-body viewer is missing')
+  assert.ok(client.includes("id: 'dsh-files-workbench/shell-plain'"), 'shell plain body must identify itself')
+  assert.ok(client.includes('revision: props.content'), 'shell plain body must refresh when the host reloads the file')
+  assert.ok(client.includes("gitconfig: PLAIN_BODY_GITCONFIG_STYLE"), 'gitconfig tokens must be styled in the host plain body')
+  assert.ok(client.includes("tokenizeGitconfig"), 'gitconfig plain-body tokenizer must be loaded from the gitconfig chunk')
+  assert.ok(!client.includes("'files-workbench: git config preview'"), 'gitconfig custom preview must stay unregistered')
+  assert.ok(!client.includes("'files-workbench: shell preview'"), 'shell custom preview must stay unregistered')
+  assert.ok(!client.includes('openPlain('), 'plain host opens must not sniff shebang anymore')
+  assert.ok(client.includes("['gitmodules', 'gitconfig']"), 'gitmodules must use the gitconfig code-fold language')
+  assert.ok(client.includes("['gitconfig', 'gitconfig']"), '.gitconfig must use the gitconfig code-fold language')
+  assert.ok(client.includes("['bash', 'shell']"), '.bash must use the shell code-fold language')
+  assert.ok(client.includes("['conf', 'conf']"), '.conf must be claimed for path-aware nginx/ini dispatch')
+  assert.ok(client.includes('codeFoldHostPrimitivesApi'), 'generic .conf must fall back to the host CodeBlock')
+  assert.ok(client.includes('data-files-workbench-host-code'), 'host-code fallback marker is missing')
+  assert.ok(client.includes("language === 'ini'"), 'CodeFoldBody must branch to the INI host-code fallback')
   // The two buttons live in the native page header's action slot.
   assert.ok(client.includes("ctx.slots.inject('sidebar.right.tab.files.actions'"), 'files.actions slot is not used')
   assert.ok(client.includes("data-files-workbench-pin"), 'pin button markup is missing')

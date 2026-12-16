@@ -419,6 +419,15 @@
              * attribute (feature off, not-text, or a changed host slot) the
              * inline contents layout remains and the host decides. */
             '[data-textpreview-failed="workspace-file/too-large"] > [data-slot="sidebar.right.tab.document.unpreviewable"]:has(> [data-files-workbench-segmented-entry]) { display: flex !important; flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; }',
+            /* Ordinary `.conf` files still go through the host CodeBlock (INI)
+             * inside the DOC-17 code-fold slot; mirror the host code body's
+             * layout rules so the fallback looks identical to the host view. */
+            '[data-files-workbench-host-code] { white-space: normal; flex-direction: column; flex: auto; width: 100%; min-width: 0; height: 100%; min-height: 0; display: flex; overflow: hidden; }',
+            '[data-files-workbench-host-code] .dsh-fw-host-code { --dsl-code-block-border-radius: 0px; --dsl-code-block-line-white-space: pre; --dsl-code-block-background: transparent; flex-direction: column; flex: auto; min-width: 0; height: 100%; min-height: 0; margin: 0; display: flex; position: static; }',
+            '[data-files-workbench-host-code] .dsh-fw-host-code > [data-code-block-content] { flex: auto; min-width: 0; min-height: 0; display: block; position: relative; overflow: auto; }',
+            '[data-files-workbench-host-code] .dsh-fw-host-code > [data-code-block-content] pre { box-sizing: border-box; white-space: pre; word-break: normal; overflow-wrap: normal; min-width: 100%; padding: 16px; overflow: visible; }',
+            '[data-files-workbench-host-code][data-wrap=true] .dsh-fw-host-code { --dsl-code-block-line-white-space: pre-wrap; }',
+            '[data-files-workbench-host-code][data-wrap=true] .dsh-fw-host-code > [data-code-block-content] pre { white-space: pre-wrap; overflow-wrap: anywhere; }',
           ].join('\n')
 
     function installActionStyles() {

@@ -11,6 +11,7 @@ only for the optional, lazily loaded code-folding preview (DOC-17).
 - `@codemirror/lint` 6.9.8
 - `@lezer/common` 1.5.7
 - `@lezer/lr` 1.4.14
+- `@codemirror/legacy-modes` 6.5.5 (MIT) — shell and Dockerfile stream modes bundled only into the lazy `client.fold-shell.js` and `client.fold-dockerfile.js` chunks (DOC-22/DOC-23)
 
 ## Momoa
 
