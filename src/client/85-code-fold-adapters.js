@@ -94,6 +94,20 @@
           }
         }
       } catch (_error) { /* fall back to the editor selection */ }
+      /* `drawSelection()` may keep the native DOM selection collapsed for some
+       * selection gestures (keyboard, focus changes, selection-layer clicks).
+       * The CodeMirror state is authoritative; use it when no non-empty DOM
+       * range could be mapped, otherwise our previewSelection menu would not
+       * open and the browser's native single-item Copy menu would show. */
+      if (from === undefined || to === undefined || to <= from) {
+        try {
+          const editorRange = typeof controller.selectionRange === 'function' ? controller.selectionRange() : undefined
+          if (editorRange !== undefined && editorRange !== null) {
+            from = editorRange.from
+            to = editorRange.to
+          }
+        } catch (_error) { /* no usable editor selection */ }
+      }
       if (from === undefined || to === undefined || to <= from) return undefined
       const doc = controller.view.state.doc
       const text = doc.sliceString(from, to)

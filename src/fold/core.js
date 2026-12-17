@@ -22,8 +22,7 @@ import * as langHtmlNs from '@codemirror/lang-html'
 import * as langCssNs from '@codemirror/lang-css'
 import * as langPhpNs from '@codemirror/lang-php'
 import {
-  EditorView, Decoration, ViewPlugin, keymap, lineNumbers, drawSelection, highlightActiveLine,
-  highlightActiveLineGutter,
+  EditorView, Decoration, ViewPlugin, keymap, lineNumbers, drawSelection,
 } from '@codemirror/view'
 import {
   codeFolding, foldGutter, foldKeymap, foldService, foldAll, unfoldAll, foldedRanges, unfoldEffect,
@@ -78,10 +77,16 @@ const editorTheme = EditorView.theme({
     borderRadius: 'var(--dsw-radius-sm, 4px)',
     padding: '0 4px',
   },
-  '.cm-activeLine': { backgroundColor: 'var(--dsw-alias-bg-layer-3, transparent)' },
-  '.cm-activeLineGutter': { backgroundColor: 'var(--dsw-alias-bg-layer-3, transparent)' },
-  '.cm-selectionBackground': { backgroundColor: 'var(--dsw-alias-state-business-primary, rgba(77,107,254,0.25))' },
-  '&.cm-focused .cm-selectionBackground': { backgroundColor: 'var(--dsw-alias-state-business-primary, rgba(77,107,254,0.35))' },
+  /* Match DSH's native source preview: only the selected text is tinted, with
+   * its document-selection token; there is no whole-line active-line wash. */
+  '.cm-selectionBackground': { backgroundColor: 'var(--dsw-alias-bg-document-selection, rgba(59,130,246,0.40))' },
+  /* CodeMirror's base theme gives `.cm-focused > .cm-scroller > .cm-selectionLayer
+   * .cm-selectionBackground` a higher-specificity mint colour, so mirror the
+   * host source preview's exact selector to keep the focused selection on the
+   * DSH token as well. */
+  '&.cm-focused > .cm-scroller > .cm-selectionLayer .cm-selectionBackground': { backgroundColor: 'var(--dsw-alias-bg-document-selection, rgba(59,130,246,0.40))' },
+  '.cm-content::selection': { backgroundColor: 'var(--dsw-alias-bg-document-selection, rgba(59,130,246,0.40))' },
+  '.cm-content ::selection': { backgroundColor: 'var(--dsw-alias-bg-document-selection, rgba(59,130,246,0.40))' },
   '.dsh-fw-search-match': { backgroundColor: 'var(--dsw-alias-state-warn-tertiary, rgba(245,158,11,0.30))' },
   '.dsh-fw-search-current': { backgroundColor: 'var(--dsw-alias-state-business-primary, rgba(77,107,254,0.45))', color: 'var(--dsw-alias-text-inverse, #fff)' },
   '.dsh-fw-blade-directive': { color: 'var(--shiki-token-keyword)' },
@@ -224,8 +229,6 @@ export function mountEditor(options) {
     doc,
     extensions: [
       lineNumbers(),
-      highlightActiveLineGutter(),
-      highlightActiveLine(),
       foldGutter({ openText: '⌄', closedText: '⌄' }),
       codeFolding({ placeholderText: '…' }),
       drawSelection(),

@@ -1,5 +1,13 @@
 # 变更记录 · Changelog
 
+## 0.30.2 — 2026-12-17
+
+### 修复：JSON 源码选区样式与右键菜单
+
+- **选区只高亮真正选中的文字**：移除 CodeMirror 的整行 active-line / active-line-gutter 背景；选区改用 DSH 原生源码预览的 `--dsw-alias-bg-document-selection` token（含 CodeMirror 基础主题高优先级的 `.cm-focused > .cm-scroller > .cm-selectionLayer .cm-selectionBackground` 选择器覆盖），拖动选择 `demo` 时只有该词 26.5px 宽的文字区域着色，其他行/整行无底色；与宿主代码源码预览一致。
+- **右键恢复三项菜单**：`codeFoldSelectionRange` 的注释早已写着「fall back to the editor selection」，但实际未实现；当 `drawSelection()` 的原生 DOM Selection 为空/折叠或焦点变化时，`previewSelection` 无法解析选区，因而只弹出浏览器原生的单项 Copy 菜单。现在在 DOM Range 无法映射时回退到 `controller.selectionRange()`，再映射行列；选区由键盘或选区层产生时同样返回「复制选中内容 / 粘贴到新会话 / 粘贴到最近会话」。
+- **验证**：清除浏览器缓存后重新加载隔离宿主：`pretty.json` 源码拖动选中 `demo`，`.cm-selectionBackground` 的矩形与文字 Range 完全一致（26.5px），计算背景色与 `--dsw-alias-bg-document-selection` 解析值一致，且没有 `.cm-activeLine`；右键菜单为三项。随后清空原生 DOM Selection（保留 CodeMirror state selection）并触发 `contextmenu`，`defaultPrevented=true`，菜单仍为三项。`npm run build`、`npm test`（348 项）、`npm run check` 全绿。
+
 ## 0.30.1 — 2026-12-17
 
 ### 修复：JSON 源码工具栏禁用态与源码区宽度

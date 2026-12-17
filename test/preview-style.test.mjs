@@ -40,12 +40,21 @@ test('JSON source uses the shared CodeMirror fold gutter, token decorations and 
   assert.ok(core.includes('sourceFoldExtension(foldRanges)'))
   assert.ok(core.includes('sourceTokenDecorations('))
   assert.ok(core.includes("width: '100%'"), 'CodeMirror root must fill its pane')
+  assert.equal(core.includes('highlightActiveLine'), false, 'there must be no whole-line active-line wash')
+  assert.ok(core.includes('--dsw-alias-bg-document-selection'), 'selection must use the host document-selection token')
   assert.ok(viewer.includes("'data-files-workbench-json-format': ''"))
   assert.ok(viewer.includes('jsonPreviewSourceFoldRanges(state.tree)'))
   assert.ok(viewer.includes('sourceControllerRef.current.revealLine(line)'))
   assert.ok(viewer.includes('formattedNotice'))
   assert.ok(viewer.includes('disabledButton'))
   assert.ok(viewer.includes("cursor: 'not-allowed'"))
+})
+
+test('CodeMirror selection has an editor-state fallback for the preview context menu', () => {
+  const adapters = read('src/client/85-code-fold-adapters.js')
+  assert.ok(adapters.includes('controller.selectionRange()'))
+  assert.ok(adapters.includes('from = editorRange.from'))
+  assert.ok(adapters.includes('to = editorRange.to'))
 })
 
 test('plain-body PHP sniff is wired into the shared CodeMirror path', () => {

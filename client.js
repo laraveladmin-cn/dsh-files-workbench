@@ -3690,7 +3690,7 @@ window.__ModuleLoader__.load({
     /** The plugin's own preview tab type up to 0.3.x, retired in 0.4.0. */
     const LEGACY_PREVIEW_KIND = 'files-workbench-preview'
     const STORAGE_KEY = 'dsh-files-workbench.state.v1'
-    const PLUGIN_VERSION = '0.30.1'
+    const PLUGIN_VERSION = '0.30.2'
     /** The npm package name, also the id the Plugins panel knows the bundle by. */
     const PACKAGE_NAME = 'dsh-files-workbench'
     const CURRENT_KEY = 'current'
@@ -15152,6 +15152,20 @@ window.__ModuleLoader__.load({
           }
         }
       } catch (_error) { /* fall back to the editor selection */ }
+      /* `drawSelection()` may keep the native DOM selection collapsed for some
+       * selection gestures (keyboard, focus changes, selection-layer clicks).
+       * The CodeMirror state is authoritative; use it when no non-empty DOM
+       * range could be mapped, otherwise our previewSelection menu would not
+       * open and the browser's native single-item Copy menu would show. */
+      if (from === undefined || to === undefined || to <= from) {
+        try {
+          const editorRange = typeof controller.selectionRange === 'function' ? controller.selectionRange() : undefined
+          if (editorRange !== undefined && editorRange !== null) {
+            from = editorRange.from
+            to = editorRange.to
+          }
+        } catch (_error) { /* no usable editor selection */ }
+      }
       if (from === undefined || to === undefined || to <= from) return undefined
       const doc = controller.view.state.doc
       const text = doc.sliceString(from, to)
