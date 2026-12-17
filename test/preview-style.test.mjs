@@ -36,12 +36,16 @@ test('JSON source uses the shared CodeMirror fold gutter, token decorations and 
   assert.ok(source.includes("'data-files-workbench-code-fold': ''"))
   assert.ok(source.includes("'data-files-workbench-json-source-editor': ''"))
   assert.ok(source.includes('codeFoldControllers.set(root, controller)'))
+  assert.ok(source.includes("width: '100%'"), 'source editor wrapper must fill the pane width')
   assert.ok(core.includes('sourceFoldExtension(foldRanges)'))
   assert.ok(core.includes('sourceTokenDecorations('))
+  assert.ok(core.includes("width: '100%'"), 'CodeMirror root must fill its pane')
   assert.ok(viewer.includes("'data-files-workbench-json-format': ''"))
   assert.ok(viewer.includes('jsonPreviewSourceFoldRanges(state.tree)'))
   assert.ok(viewer.includes('sourceControllerRef.current.revealLine(line)'))
   assert.ok(viewer.includes('formattedNotice'))
+  assert.ok(viewer.includes('disabledButton'))
+  assert.ok(viewer.includes("cursor: 'not-allowed'"))
 })
 
 test('plain-body PHP sniff is wired into the shared CodeMirror path', () => {

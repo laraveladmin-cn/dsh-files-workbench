@@ -11,6 +11,7 @@
 > **0.29.0 已实现**：DOC-24 Git config 路径识别与高亮（`.gitmodules`/`.gitconfig` 走 DOC-17 含 `[section]` 折叠；`.git/config` 等走共享 plain-body 阴影仅高亮，实现记录 §63 / §67 / M45 / M47）。
 > **0.29.1 已修复**：DSH 升级后点击代码跳转反复失效。根因是 profile 的 `@deepseek-ai/dsh-lsp` / `dsh-lsp-stdio` 锁 exact 版本，运行时升级（rc.2→rc.3）后旧包被预检禁用、`ctx.lsp` 缺席；新增 Host 本地 LSP 兜底（`host/lsp-fallback.js`，status `fallback:true`），官方 seam 缺失时 catalog 内语言仍可跳转，并已同步升级 desktop profile 的 LSP 包。需求 §14 / 实现记录 §69 / M49。
 > **0.30.0 已实现**：源码预览折叠与高亮增强（DOC-25 / 需求-22）——JSON 源码模式复用代码折叠同款 CodeMirror 行号旁折叠图标，新增只读「格式化显示」与当前视图的「全部折叠/全部展开」；`.dockerignore`/`.gitattributes` 与常见 ignore 家族高亮；`.env.example` 等自定义高亮预览统一到 DSH 原生代码字号/行高/主题，并让 dotenv token 配色对齐宿主；`.php_cs` 等含 `<?php` 的非 `.php` 文件在宿主原生预览中恢复 PHP 高亮与折叠（实现记录 §70 / M50）。
+> **0.30.1 修复**：JSON 工具栏不可用按钮增加明确禁用外观（0.42 透明度 + `not-allowed` 光标）；JSON 源码 CodeMirror 容器改为 block/100% 宽并给 `.cm-editor` 加 100% 宽，修复短行/单行 JSON 源码区未占满宽度（§70.4）。
 
 ---
 

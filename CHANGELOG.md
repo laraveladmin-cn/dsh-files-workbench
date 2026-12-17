@@ -1,5 +1,13 @@
 # 变更记录 · Changelog
 
+## 0.30.1 — 2026-12-17
+
+### 修复：JSON 源码工具栏禁用态与源码区宽度
+
+- **禁用按钮可见反馈**：JSON 预览工具栏的「树视图」在无合法树时、「格式化显示」在源码视图无树时、「全部展开 / 全部折叠」在当前视图没有可折叠范围时均为原生 `disabled`，同时改为低透明度（0.42）+ `cursor: not-allowed` 的禁用样式，不再看起来和可点击按钮一样。
+- **源码区占满宽度**：`JsonSourceEditor` 的宿主容器此前是横向 flex，CodeMirror 的 `.cm-editor` 作为 flex 子项会按短内容收缩，导致压缩的单行 JSON 右侧留白；宿主改为 block/100% 宽并给 `.cm-editor` 加 `width: 100%`，行号 gutter、编辑区和滚动视口与预览栏等宽。
+- **验证**：隔离宿主 DSH 0.3.0-rc.3 + headless Chrome CDP 实测：`invalid.json5` 中三个不可用按钮 `disabled=true`、计算 `opacity=0.42`、`cursor=not-allowed`；`minified.json` 源码态与非法态 `.cm-editor` 宽度均等于 360px 的预览栏宽度（无右侧留白）；`npm test` 347 项、`npm run build`、`npm run check` 全绿。
+
 ## 0.30.0 — 2026-12-17
 
 ### 新增/修复：JSON 源码折叠、点文件高亮、预览样式统一与 PHP 内容嗅探（DOC-25）

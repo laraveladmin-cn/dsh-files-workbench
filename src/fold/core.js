@@ -53,6 +53,7 @@ const HOST_HIGHLIGHT = HighlightStyle.define([
 const editorTheme = EditorView.theme({
   '&': {
     height: '100%',
+    width: '100%',
     color: 'var(--shiki-foreground, var(--dsw-alias-label-primary, inherit))',
     backgroundColor: 'transparent',
     /* Same typography as DSH's native code / source preview. The host token

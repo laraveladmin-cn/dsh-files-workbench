@@ -3690,7 +3690,7 @@ window.__ModuleLoader__.load({
     /** The plugin's own preview tab type up to 0.3.x, retired in 0.4.0. */
     const LEGACY_PREVIEW_KIND = 'files-workbench-preview'
     const STORAGE_KEY = 'dsh-files-workbench.state.v1'
-    const PLUGIN_VERSION = '0.30.0'
+    const PLUGIN_VERSION = '0.30.1'
     /** The npm package name, also the id the Plugins panel knows the bundle by. */
     const PACKAGE_NAME = 'dsh-files-workbench'
     const CURRENT_KEY = 'current'
@@ -15674,8 +15674,11 @@ window.__ModuleLoader__.load({
      * decorations/services, so no second JSON grammar is bundled. */
 
     const jsonSourceViewStyle = {
-      root: { display: 'flex', flex: '1 1 auto', minHeight: 0, minWidth: 0, overflow: 'hidden' },
-      host: { display: 'flex', flex: '1 1 auto', minHeight: 0, minWidth: 0, overflow: 'hidden' },
+      root: { display: 'flex', flex: '1 1 auto', width: '100%', minHeight: 0, minWidth: 0, overflow: 'hidden' },
+      /* A block host (not a row flex container) lets CodeMirror's block-level
+       * .cm-editor fill the pane; the earlier row-flex host shrank a short
+       * minified document to its content width. */
+      host: { flex: '1 1 auto', width: '100%', minHeight: 0, minWidth: 0, overflow: 'hidden' },
     }
 
     /**
@@ -15792,6 +15795,11 @@ window.__ModuleLoader__.load({
         border: '1px solid var(--dsw-alias-state-business-primary, transparent)', background: 'var(--dsw-alias-bg-layer-3, transparent)',
         color: 'inherit', borderRadius: 'var(--dsw-radius-sm, 4px)', padding: '2px 8px',
         font: 'inherit', fontSize: 12, cursor: 'pointer',
+      },
+      disabledButton: {
+        border: '1px solid var(--dsw-alias-border-l2, transparent)', background: 'transparent',
+        color: 'inherit', borderRadius: 'var(--dsw-radius-sm, 4px)', padding: '2px 8px',
+        font: 'inherit', fontSize: 12, cursor: 'not-allowed', opacity: 0.42,
       },
       status: { padding: 14, color: 'var(--dsw-alias-label-tertiary, inherit)', lineHeight: 1.5 },
       banner: {
@@ -16361,16 +16369,16 @@ window.__ModuleLoader__.load({
       const foldDisabledTitle = canFoldAll ? '' : jsonPreviewText('noFoldable')
       const formatDisabled = state.view !== 'source' || state.tree === undefined
       const toolbar = h('div', { style: jsonPreviewStyle.toolbar, role: 'toolbar', 'data-files-workbench-json-toolbar': '' },
-        h('button', { type: 'button', style: state.view === 'tree' ? jsonPreviewStyle.activeButton : jsonPreviewStyle.button, disabled: state.tree === undefined, 'data-files-workbench-json-tree-toggle': '', onClick: () => switchView('tree') }, jsonPreviewText('treeView')),
+        h('button', { type: 'button', style: state.tree === undefined ? jsonPreviewStyle.disabledButton : state.view === 'tree' ? jsonPreviewStyle.activeButton : jsonPreviewStyle.button, disabled: state.tree === undefined, 'data-files-workbench-json-tree-toggle': '', onClick: () => switchView('tree') }, jsonPreviewText('treeView')),
         h('button', { type: 'button', style: state.view === 'tree' ? jsonPreviewStyle.button : jsonPreviewStyle.activeButton, 'data-files-workbench-json-source-toggle': '', onClick: () => switchView('source') }, jsonPreviewText('sourceView')),
         h('button', {
-          type: 'button', style: formattedShown ? jsonPreviewStyle.activeButton : jsonPreviewStyle.button,
+          type: 'button', style: formatDisabled ? jsonPreviewStyle.disabledButton : formattedShown ? jsonPreviewStyle.activeButton : jsonPreviewStyle.button,
           disabled: formatDisabled, 'aria-pressed': formattedShown ? 'true' : 'false',
           title: jsonPreviewText('formatHint'), 'data-files-workbench-json-format': '',
           onClick: toggleFormatView,
         }, jsonPreviewText(formattedShown ? 'originalFormat' : 'formatView')),
-        h('button', { type: 'button', style: jsonPreviewStyle.button, disabled: !canFoldAll, title: foldDisabledTitle, 'data-files-workbench-json-expand-all': '', onClick: expandAll }, codeFoldText('unfoldAll')),
-        h('button', { type: 'button', style: jsonPreviewStyle.button, disabled: !canFoldAll, title: foldDisabledTitle, 'data-files-workbench-json-collapse-all': '', onClick: collapseAll }, codeFoldText('foldAll')),
+        h('button', { type: 'button', style: canFoldAll ? jsonPreviewStyle.button : jsonPreviewStyle.disabledButton, disabled: !canFoldAll, title: foldDisabledTitle, 'data-files-workbench-json-expand-all': '', onClick: expandAll }, codeFoldText('unfoldAll')),
+        h('button', { type: 'button', style: canFoldAll ? jsonPreviewStyle.button : jsonPreviewStyle.disabledButton, disabled: !canFoldAll, title: foldDisabledTitle, 'data-files-workbench-json-collapse-all': '', onClick: collapseAll }, codeFoldText('foldAll')),
         h('button', { type: 'button', style: jsonPreviewStyle.button, 'data-files-workbench-json-copy-all': '', onClick: () => copyText(state.view === 'source' ? sourceDisplay.text : state.text, 'source') }, copyState === 'source' ? codeFoldText('copied') : codeFoldText('copyCode')))
 
       if (state.phase === 'loading') {

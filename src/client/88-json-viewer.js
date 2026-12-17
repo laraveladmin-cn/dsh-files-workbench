@@ -24,6 +24,11 @@
         color: 'inherit', borderRadius: 'var(--dsw-radius-sm, 4px)', padding: '2px 8px',
         font: 'inherit', fontSize: 12, cursor: 'pointer',
       },
+      disabledButton: {
+        border: '1px solid var(--dsw-alias-border-l2, transparent)', background: 'transparent',
+        color: 'inherit', borderRadius: 'var(--dsw-radius-sm, 4px)', padding: '2px 8px',
+        font: 'inherit', fontSize: 12, cursor: 'not-allowed', opacity: 0.42,
+      },
       status: { padding: 14, color: 'var(--dsw-alias-label-tertiary, inherit)', lineHeight: 1.5 },
       banner: {
         padding: '6px 12px', color: 'var(--dsw-alias-label-secondary, inherit)',
@@ -592,16 +597,16 @@
       const foldDisabledTitle = canFoldAll ? '' : jsonPreviewText('noFoldable')
       const formatDisabled = state.view !== 'source' || state.tree === undefined
       const toolbar = h('div', { style: jsonPreviewStyle.toolbar, role: 'toolbar', 'data-files-workbench-json-toolbar': '' },
-        h('button', { type: 'button', style: state.view === 'tree' ? jsonPreviewStyle.activeButton : jsonPreviewStyle.button, disabled: state.tree === undefined, 'data-files-workbench-json-tree-toggle': '', onClick: () => switchView('tree') }, jsonPreviewText('treeView')),
+        h('button', { type: 'button', style: state.tree === undefined ? jsonPreviewStyle.disabledButton : state.view === 'tree' ? jsonPreviewStyle.activeButton : jsonPreviewStyle.button, disabled: state.tree === undefined, 'data-files-workbench-json-tree-toggle': '', onClick: () => switchView('tree') }, jsonPreviewText('treeView')),
         h('button', { type: 'button', style: state.view === 'tree' ? jsonPreviewStyle.button : jsonPreviewStyle.activeButton, 'data-files-workbench-json-source-toggle': '', onClick: () => switchView('source') }, jsonPreviewText('sourceView')),
         h('button', {
-          type: 'button', style: formattedShown ? jsonPreviewStyle.activeButton : jsonPreviewStyle.button,
+          type: 'button', style: formatDisabled ? jsonPreviewStyle.disabledButton : formattedShown ? jsonPreviewStyle.activeButton : jsonPreviewStyle.button,
           disabled: formatDisabled, 'aria-pressed': formattedShown ? 'true' : 'false',
           title: jsonPreviewText('formatHint'), 'data-files-workbench-json-format': '',
           onClick: toggleFormatView,
         }, jsonPreviewText(formattedShown ? 'originalFormat' : 'formatView')),
-        h('button', { type: 'button', style: jsonPreviewStyle.button, disabled: !canFoldAll, title: foldDisabledTitle, 'data-files-workbench-json-expand-all': '', onClick: expandAll }, codeFoldText('unfoldAll')),
-        h('button', { type: 'button', style: jsonPreviewStyle.button, disabled: !canFoldAll, title: foldDisabledTitle, 'data-files-workbench-json-collapse-all': '', onClick: collapseAll }, codeFoldText('foldAll')),
+        h('button', { type: 'button', style: canFoldAll ? jsonPreviewStyle.button : jsonPreviewStyle.disabledButton, disabled: !canFoldAll, title: foldDisabledTitle, 'data-files-workbench-json-expand-all': '', onClick: expandAll }, codeFoldText('unfoldAll')),
+        h('button', { type: 'button', style: canFoldAll ? jsonPreviewStyle.button : jsonPreviewStyle.disabledButton, disabled: !canFoldAll, title: foldDisabledTitle, 'data-files-workbench-json-collapse-all': '', onClick: collapseAll }, codeFoldText('foldAll')),
         h('button', { type: 'button', style: jsonPreviewStyle.button, 'data-files-workbench-json-copy-all': '', onClick: () => copyText(state.view === 'source' ? sourceDisplay.text : state.text, 'source') }, copyState === 'source' ? codeFoldText('copied') : codeFoldText('copyCode')))
 
       if (state.phase === 'loading') {

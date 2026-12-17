@@ -7,8 +7,11 @@
      * decorations/services, so no second JSON grammar is bundled. */
 
     const jsonSourceViewStyle = {
-      root: { display: 'flex', flex: '1 1 auto', minHeight: 0, minWidth: 0, overflow: 'hidden' },
-      host: { display: 'flex', flex: '1 1 auto', minHeight: 0, minWidth: 0, overflow: 'hidden' },
+      root: { display: 'flex', flex: '1 1 auto', width: '100%', minHeight: 0, minWidth: 0, overflow: 'hidden' },
+      /* A block host (not a row flex container) lets CodeMirror's block-level
+       * .cm-editor fill the pane; the earlier row-flex host shrank a short
+       * minified document to its content width. */
+      host: { flex: '1 1 auto', width: '100%', minHeight: 0, minWidth: 0, overflow: 'hidden' },
     }
 
     /**
