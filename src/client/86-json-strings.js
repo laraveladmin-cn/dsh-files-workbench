@@ -16,17 +16,25 @@
       copyTooLarge: 'Content is too large to copy',
       largeFile: 'File is large; showing source view',
       treeTooLarge: 'Structure is large; showing source view',
+      formatView: 'Format view',
+      originalFormat: 'Show original',
+      formatHint: 'Formatted display only; does not write the file',
+      formattedNotice: 'Formatted display only; the file is not modified',
+      noFoldable: 'Nothing to fold in this view',
+      editorLabel: 'JSON source',
     }
     const JSON_PREVIEW_STRINGS = {
       zh: {
         menuToggle: 'JSON 预览（折叠与 JSON5）', viewerTitle: 'JSON 预览（可折叠）', treeView: '树视图', sourceView: '源码',
         parseError: 'JSON 解析失败（第 {line} 行，第 {column} 列）', fallbackJson5: '按 JSON5 查看', treeLabel: 'JSON 结构',
         copyValue: '复制值', copyJson: '复制 JSON', copyPretty: '复制格式化 JSON', copyPath: '复制路径', copyTooLarge: '内容过大，未复制', largeFile: '文件较大，已降级为源码视图', treeTooLarge: '结构较大，已降级为源码视图',
+        formatView: '格式化显示', originalFormat: '显示原文', formatHint: '仅格式化显示，不会写回文件', formattedNotice: '仅格式化显示，不会写回文件', noFoldable: '当前视图没有可折叠的内容', editorLabel: 'JSON 源码',
       },
       'zh-Hant': {
         menuToggle: 'JSON 預覽（摺疊與 JSON5）', viewerTitle: 'JSON 預覽（可摺疊）', treeView: '樹狀檢視', sourceView: '原始碼',
         parseError: 'JSON 解析失敗（第 {line} 行，第 {column} 列）', fallbackJson5: '以 JSON5 檢視', treeLabel: 'JSON 結構',
         copyValue: '複製值', copyJson: '複製 JSON', copyPretty: '複製格式化 JSON', copyPath: '複製路徑', copyTooLarge: '內容過大，未複製', largeFile: '檔案過大，已降級為原始碼檢視', treeTooLarge: '結構過大，已降級為原始碼檢視',
+        formatView: '格式化顯示', originalFormat: '顯示原文', formatHint: '僅格式化顯示，不會寫回檔案', formattedNotice: '僅格式化顯示，不會寫回檔案', noFoldable: '目前檢視沒有可摺疊的內容', editorLabel: 'JSON 原始碼',
       },
       en: JSON_PREVIEW_EN,
       ar: {

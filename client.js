@@ -3690,7 +3690,7 @@ window.__ModuleLoader__.load({
     /** The plugin's own preview tab type up to 0.3.x, retired in 0.4.0. */
     const LEGACY_PREVIEW_KIND = 'files-workbench-preview'
     const STORAGE_KEY = 'dsh-files-workbench.state.v1'
-    const PLUGIN_VERSION = '0.29.1'
+    const PLUGIN_VERSION = '0.30.0'
     /** The npm package name, also the id the Plugins panel knows the bundle by. */
     const PACKAGE_NAME = 'dsh-files-workbench'
     const CURRENT_KEY = 'current'
@@ -13877,6 +13877,25 @@ window.__ModuleLoader__.load({
     }
 
     /**
+     * Content sniff for PHP in host plain-body files. A non-`.php` suffix such
+     * as `.php_cs` / `.php_cs.dist`, or an extensionless/unknown file, reaches
+     * the host text renderer. Only an opening `<?php` tag at the start of the
+     * document (after BOM, whitespace, or a leading shebang line) is accepted;
+     * a docs file that merely mentions PHP in the middle stays plain text.
+     * @param {string} text - host-loaded file text.
+     * @returns {'php' | ''}
+     */
+    function phpPlainBodyLanguageFromText(text) {
+      let source = typeof text === 'string' ? text : ''
+      if (source.charCodeAt(0) === 0xFEFF) source = source.slice(1)
+      if (source.startsWith('#!')) {
+        const newline = source.indexOf('\n')
+        source = newline < 0 ? '' : source.slice(newline + 1)
+      }
+      return /^\s*<\?php(?=\s|$)/iu.test(source) ? 'php' : ''
+    }
+
+    /**
      * The highlight language of one host plain-body file. Path-only rules
      * (Dockerfile / Git config) run first; a shell shebang is read from the
      * first line of the host-loaded text and only for extensionless or
@@ -13885,7 +13904,7 @@ window.__ModuleLoader__.load({
      * shell shebang keeps the host plain text untouched.
      * @param {string} path - decoded file path.
      * @param {string} [text] - host-loaded file text (first line is used).
-     * @returns {'dockerfile' | 'gitconfig' | 'shell' | ''}
+     * @returns {'dockerfile' | 'gitconfig' | 'shell' | 'php' | ''}
      */
     function plainBodyContentLanguage(path, text) {
       const byPath = plainBodyHighlightLanguage(path)
@@ -13896,6 +13915,7 @@ window.__ModuleLoader__.load({
         && shellShebangLanguageFromText(typeof text === 'string' ? text : '') === 'shell') {
         return 'shell'
       }
+      if (phpPlainBodyLanguageFromText(text) === 'php') return 'php'
       return ''
     }
 
@@ -13916,7 +13936,19 @@ window.__ModuleLoader__.load({
       return null
     }
 
-    /** Plain-body slot replacement: Dockerfile / Git config tokens or the shell viewer. */
+    /** PHP reaches the plain-body shadow only for unknown/non-PHP suffixes with a real open tag. */
+    function PhpPlainBody(props) {
+      const address = typeof props.resourceAddress === 'string' ? props.resourceAddress : ''
+      const sessionId = address === '' ? '' : navAddressSessionOf(address, FILE_PREFIX) ?? ''
+      const path = address === '' ? '' : navAddressPathOf(address, FILE_PREFIX) ?? ''
+      return h(CodeFoldBody, {
+        ...props,
+        revision: props.content,
+        specialPreview: { id: 'dsh-files-workbench/php-plain', address, sessionId, path, language: 'php' },
+      })
+    }
+
+    /** Plain-body slot replacement: Dockerfile / Git config tokens or a CodeMirror language body. */
     function PlainBodyHighlight(props) {
       const content = props.content
       const tab = props.useTabInfo().tab
@@ -13924,8 +13956,9 @@ window.__ModuleLoader__.load({
       const path = typeof address === 'string' ? navAddressPathOf(address, FILE_PREFIX) ?? '' : ''
       const text = content?.kind === 'text' ? content.text : ''
       const language = plainBodyContentLanguage(path, text)
-      const shell = language === 'shell' && getSnapshot().features?.codeFolding !== false
-      const highlight = language !== '' && language !== 'shell' && getSnapshot().features?.codeFolding !== false
+      const editorLanguage = language === 'shell' || language === 'php'
+      const useEditor = editorLanguage && getSnapshot().features?.codeFolding !== false
+      const highlight = language !== '' && !editorLanguage && getSnapshot().features?.codeFolding !== false
       const [tokenLines, setTokenLines] = React.useState(null)
       React.useEffect(() => {
         if (!highlight) {
@@ -13951,7 +13984,7 @@ window.__ModuleLoader__.load({
       /* DOC-23: the shell body needs a CodeMirror editor for folding, so hand
        * the whole host body to the DOC-17 viewer with the shell chunk. It
        * stays inside the host native text preview and toolbar. */
-      if (shell) return h(ShellPlainBody, props)
+      if (useEditor) return language === 'shell' ? h(ShellPlainBody, props) : h(PhpPlainBody, props)
       const params = tab?.navigation?.params
       const target = params !== undefined && 'line' in params ? params.line : undefined
       const styleMap = highlight ? PLAIN_BODY_TOKEN_STYLES[language] : undefined
@@ -14456,9 +14489,9 @@ window.__ModuleLoader__.load({
     const codeFoldStyle = {
       root: {
         display: 'flex', flexDirection: 'column', height: '100%', minHeight: 0,
-        background: 'var(--shiki-background, var(--dsw-alias-bg-base, transparent))',
+        background: 'transparent',
         color: 'var(--shiki-foreground, var(--dsw-alias-label-primary, inherit))',
-        fontFamily: 'var(--ds-font-family-code, ui-monospace, SFMono-Regular, Menlo, monospace)',
+        font: 'var(--dsw-font-markdown-code-block, 11px/19px var(--ds-font-family-code, ui-monospace, SFMono-Regular, Menlo, monospace))',
       },
       toolbar: {
         display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap',
@@ -15154,17 +15187,25 @@ window.__ModuleLoader__.load({
       copyTooLarge: 'Content is too large to copy',
       largeFile: 'File is large; showing source view',
       treeTooLarge: 'Structure is large; showing source view',
+      formatView: 'Format view',
+      originalFormat: 'Show original',
+      formatHint: 'Formatted display only; does not write the file',
+      formattedNotice: 'Formatted display only; the file is not modified',
+      noFoldable: 'Nothing to fold in this view',
+      editorLabel: 'JSON source',
     }
     const JSON_PREVIEW_STRINGS = {
       zh: {
         menuToggle: 'JSON 预览（折叠与 JSON5）', viewerTitle: 'JSON 预览（可折叠）', treeView: '树视图', sourceView: '源码',
         parseError: 'JSON 解析失败（第 {line} 行，第 {column} 列）', fallbackJson5: '按 JSON5 查看', treeLabel: 'JSON 结构',
         copyValue: '复制值', copyJson: '复制 JSON', copyPretty: '复制格式化 JSON', copyPath: '复制路径', copyTooLarge: '内容过大，未复制', largeFile: '文件较大，已降级为源码视图', treeTooLarge: '结构较大，已降级为源码视图',
+        formatView: '格式化显示', originalFormat: '显示原文', formatHint: '仅格式化显示，不会写回文件', formattedNotice: '仅格式化显示，不会写回文件', noFoldable: '当前视图没有可折叠的内容', editorLabel: 'JSON 源码',
       },
       'zh-Hant': {
         menuToggle: 'JSON 預覽（摺疊與 JSON5）', viewerTitle: 'JSON 預覽（可摺疊）', treeView: '樹狀檢視', sourceView: '原始碼',
         parseError: 'JSON 解析失敗（第 {line} 行，第 {column} 列）', fallbackJson5: '以 JSON5 檢視', treeLabel: 'JSON 結構',
         copyValue: '複製值', copyJson: '複製 JSON', copyPretty: '複製格式化 JSON', copyPath: '複製路徑', copyTooLarge: '內容過大，未複製', largeFile: '檔案過大，已降級為原始碼檢視', treeTooLarge: '結構過大，已降級為原始碼檢視',
+        formatView: '格式化顯示', originalFormat: '顯示原文', formatHint: '僅格式化顯示，不會寫回檔案', formattedNotice: '僅格式化顯示，不會寫回檔案', noFoldable: '目前檢視沒有可摺疊的內容', editorLabel: 'JSON 原始碼',
       },
       en: JSON_PREVIEW_EN,
       ar: {
@@ -15511,6 +15552,36 @@ window.__ModuleLoader__.load({
       return tree.nodes.filter(node => node.isContainer === true).map(node => node.id)
     }
 
+    /**
+     * Fold ranges for the source view, derived from the same Momoa AST as the
+     * tree. Non-empty objects and arrays fold between (not including) their
+     * opening and closing brackets, so a collapsed line still reads `{…}`.
+     * A formatted document has one fold per opening line; a minified document
+     * still folds its root inline. When several containers start on one line,
+     * the outermost (largest) range wins because CodeMirror's gutter has one
+     * marker per line.
+     * @returns {{startLine: number, endLine: number, from: number, to: number}[]}
+     */
+    function jsonPreviewSourceFoldRanges(tree) {
+      if (tree === undefined || tree === null || !Array.isArray(tree.nodes)) return []
+      const byLine = new Map()
+      for (const node of tree.nodes) {
+        if (node === null || typeof node !== 'object') continue
+        if (node.isContainer !== true || !Array.isArray(node.children) || node.children.length === 0) continue
+        const from = Number(node.start) + 1
+        const to = Number(node.end) - 1
+        const startLine = Number(node.startLine)
+        const endLine = Number(node.endLine)
+        if (!Number.isInteger(startLine) || startLine < 1 || !Number.isInteger(endLine) || endLine < startLine) continue
+        if (!Number.isFinite(from) || !Number.isFinite(to) || !(to > from)) continue
+        const previous = byLine.get(startLine)
+        if (previous === undefined || to - from > previous.to - previous.from) {
+          byLine.set(startLine, { startLine, endLine, from, to })
+        }
+      }
+      return [...byLine.values()].sort((left, right) => left.startLine - right.startLine)
+    }
+
     /** Ancestor ids of one node, nearest last. */
     function jsonPreviewAncestors(tree, nodeId) {
       const result = []
@@ -15594,6 +15665,108 @@ window.__ModuleLoader__.load({
       return rows
     }
 
+    /* --------------------------------------------------- JSON source editor */
+
+    /* The JSON source tab uses the same lazy CodeMirror core as DOC-17 so its
+     * line-number gutter, fold icons, selection, search and theming match the
+     * code-file preview. Momoa remains the only JSON/JSON5 parser: the viewer
+     * passes its token offsets and AST-derived fold ranges as CodeMirror
+     * decorations/services, so no second JSON grammar is bundled. */
+
+    const jsonSourceViewStyle = {
+      root: { display: 'flex', flex: '1 1 auto', minHeight: 0, minWidth: 0, overflow: 'hidden' },
+      host: { display: 'flex', flex: '1 1 auto', minHeight: 0, minWidth: 0, overflow: 'hidden' },
+    }
+
+    /**
+     * Mount the read-only JSON source editor and keep its controller in the
+     * same WeakMap the search/selection/navigation adapters already read.
+     * @param {object} props - text, Momoa token ranges, AST fold ranges, wrap and fallback.
+     * @returns {import('react').ReactNode}
+     */
+    function JsonSourceEditor(props) {
+      const rootRef = React.useRef(null)
+      const hostRef = React.useRef(null)
+      const controllerRef = React.useRef(undefined)
+      const propsRef = React.useRef(props)
+      propsRef.current = props
+      const [failed, setFailed] = React.useState(false)
+
+      React.useEffect(() => {
+        let cancelled = false
+        let controller
+        const root = rootRef.current
+        const host = hostRef.current
+        if (root === null || host === null) return undefined
+        setFailed(false)
+        void codeFoldLoadCore().then(core => {
+          if (cancelled || rootRef.current === null || hostRef.current === null) return
+          const current = propsRef.current
+          try {
+            controller = core.mountEditor({
+              parent: host,
+              doc: current.text,
+              languageExtensions: [],
+              foldRanges: current.foldRanges,
+              tokenRanges: current.tokens,
+              wrap: current.wrap !== false,
+              ariaLabel: current.ariaLabel,
+              onUpdate: update => {
+                if (update.docChanged === true && typeof codeFoldSearchDocChanged === 'function') {
+                  codeFoldSearchDocChanged(root)
+                }
+              },
+            })
+          } catch (_error) {
+            if (!cancelled) setFailed(true)
+            return
+          }
+          controllerRef.current = controller
+          codeFoldControllers.set(root, controller)
+          codeFoldControllersLive.add(controller)
+          try { if (typeof current.onController === 'function') current.onController(controller) } catch (_error) { /* observer */ }
+          try {
+            if (typeof current.scrollportRef === 'function') current.scrollportRef(controller.scrollDOM)
+          } catch (_error) { /* host may be gone */ }
+          try { if (typeof current.onReady === 'function') current.onReady(true) } catch (_error) { /* observer */ }
+          if (typeof codeFoldSearchDocChanged === 'function') codeFoldSearchDocChanged(root)
+        }).catch(() => {
+          if (!cancelled) setFailed(true)
+        })
+        return () => {
+          cancelled = true
+          const mountedController = controllerRef.current ?? controller
+          controllerRef.current = undefined
+          if (root !== null) codeFoldControllers.delete(root)
+          if (mountedController !== undefined) {
+            codeFoldControllersLive.delete(mountedController)
+            const current = propsRef.current
+            try {
+              if (typeof current.scrollportRef === 'function') current.scrollportRef(null)
+            } catch (_error) { /* host may be gone */ }
+            try { mountedController.destroy() } catch (_error) { /* already disposed */ }
+            try { if (typeof current.onController === 'function') current.onController(undefined) } catch (_error) { /* observer */ }
+            try { if (typeof current.onReady === 'function') current.onReady(false) } catch (_error) { /* observer */ }
+          }
+        }
+        // Arrays come from the viewer's stable useMemo source display.
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+      }, [props.text, props.tokens, props.foldRanges, props.editorKey])
+
+      React.useEffect(() => {
+        const controller = controllerRef.current
+        if (controller !== undefined) controller.setWrap(props.wrap !== false)
+      }, [props.wrap, props.editorKey])
+
+      if (failed) return props.fallback ?? null
+      return h('div', {
+        ref: rootRef, style: jsonSourceViewStyle.root,
+        'data-files-workbench-code-fold': '',
+        'data-files-workbench-json-source': '',
+        'data-files-workbench-json-source-editor': '',
+      }, h('div', { ref: hostRef, style: jsonSourceViewStyle.host }))
+    }
+
     /* ------------------------------------------------------- JSON preview UI */
 
     let jsonMomoaPromise
@@ -15602,10 +15775,9 @@ window.__ModuleLoader__.load({
     const jsonPreviewStyle = {
       root: {
         display: 'flex', flexDirection: 'column', height: '100%', minHeight: 0,
-        background: 'var(--shiki-background, var(--dsw-alias-bg-base, transparent))',
+        background: 'transparent',
         color: 'var(--shiki-foreground, var(--dsw-alias-label-primary, inherit))',
-        fontFamily: 'var(--ds-font-family-code, ui-monospace, SFMono-Regular, Menlo, monospace)',
-        fontSize: 13,
+        font: 'var(--dsw-font-markdown-code-block, 11px/19px var(--ds-font-family-code, ui-monospace, SFMono-Regular, Menlo, monospace))',
       },
       toolbar: {
         display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap',
@@ -15766,7 +15938,7 @@ window.__ModuleLoader__.load({
       const [state, setState] = React.useState({
         phase: 'loading', text: '', version: '', tree: undefined, tokens: [], parseError: undefined,
         baseView: 'source', view: 'source', fallbackAvailable: false, forceJson5: false, forceJson5Path: '',
-        errorCode: '', tooLargeTree: false, textPlain: false, parserFailed: false, copyState: '',
+        errorCode: '', tooLargeTree: false, textPlain: false, parserFailed: false, copyState: '', formatView: false,
       })
       const contentRef = React.useRef(props.content)
       contentRef.current = props.content
@@ -15774,9 +15946,11 @@ window.__ModuleLoader__.load({
       const readTokenRef = React.useRef(0)
       const rootRef = React.useRef(null)
       const scrollRef = React.useRef(null)
+      const sourceControllerRef = React.useRef(undefined)
       const treeRef = React.useRef(null)
       const expandedRef = React.useRef(new Set(['$']))
       const [expanded, setExpanded] = React.useState(() => new Set(['$']))
+      const [sourceReady, setSourceReady] = React.useState(false)
       const [copyState, setCopyState] = React.useState('')
       const copyTimerRef = React.useRef(0)
       const searchRef = React.useRef({ matches: [], ids: new Set(), current: '', ranges: new Map() })
@@ -15789,6 +15963,28 @@ window.__ModuleLoader__.load({
       const stateRef = React.useRef(state)
       stateRef.current = state
       const dataRef = React.useRef({ expanded, searchView })
+
+      // The source tab displays either the untouched raw text or a read-only
+      // pretty-printed view of the same parsed tree. Re-tokenize/re-fold the
+      // formatted text so the gutter and highlights describe what is on screen.
+      const sourceDisplay = React.useMemo(() => {
+        let text = state.text
+        let tokens = state.tokens
+        let foldRanges = state.tree !== undefined ? jsonPreviewSourceFoldRanges(state.tree) : []
+        let formatted = false
+        if (state.formatView === true && state.tree !== undefined) {
+          const next = jsonPreviewSerialize(state.tree, '$', true)
+          const mode = jsonPreviewModeForPath(path, state.forceJson5 === true && state.forceJson5Path === path)
+          const parsed = jsonPreviewParse(next, mode, jsonMomoaApi)
+          if (parsed.ok === true && parsed.tree !== undefined) {
+            text = next
+            tokens = parsed.tokens ?? []
+            foldRanges = jsonPreviewSourceFoldRanges(parsed.tree)
+            formatted = true
+          }
+        }
+        return { text, tokens, foldRanges, formatted }
+      }, [state.text, state.tokens, state.tree, state.formatView, state.forceJson5, state.forceJson5Path, path])
 
       React.useEffect(() => () => {
         mountedRef.current = false
@@ -15808,6 +16004,11 @@ window.__ModuleLoader__.load({
         })
       }, [])
       const expandAll = React.useCallback(() => {
+        if (stateRef.current.view === 'source') {
+          const controller = sourceControllerRef.current
+          if (controller !== undefined) controller.unfoldAll()
+          return
+        }
         const tree = stateRef.current.tree
         if (tree === undefined) return
         const next = new Set(jsonPreviewContainerIds(tree))
@@ -15815,9 +16016,23 @@ window.__ModuleLoader__.load({
         setExpanded(next)
       }, [])
       const collapseAll = React.useCallback(() => {
+        if (stateRef.current.view === 'source') {
+          const controller = sourceControllerRef.current
+          if (controller === undefined) return
+          if (typeof controller.countFoldable === 'function' && controller.countFoldable() > CODE_FOLD_FOLD_ALL_LIMIT) {
+            navShowToast(codeFoldText('foldLimit'))
+            return
+          }
+          controller.foldAll()
+          return
+        }
         const next = new Set()
         expandedRef.current = next
         setExpanded(next)
+      }, [])
+      const toggleFormatView = React.useCallback(() => {
+        if (stateRef.current.view !== 'source' || stateRef.current.tree === undefined) return
+        setState(previous => ({ ...previous, formatView: previous.formatView !== true }))
       }, [])
       const copyText = React.useCallback((text, marker) => {
         if (text === '') return
@@ -15892,12 +16107,12 @@ window.__ModuleLoader__.load({
             setState(previous => ({
               ...previous, phase: 'ready', text: result.firstPage, version: result.version, tree: undefined, tokens: [],
               parseError: undefined, baseView: 'source', view: 'source', fallbackAvailable: false, errorCode: '',
-              tooLargeTree: false, textPlain: true, parserFailed: false, copyState: '',
+              tooLargeTree: false, textPlain: true, parserFailed: false, copyState: '', formatView: false,
             }))
             return
           }
           if (jsonPreviewLooksEmpty(result.text)) {
-            setState(previous => ({ ...previous, phase: 'empty', text: '', version: result.version, tree: undefined, tokens: [], parseError: undefined }))
+            setState(previous => ({ ...previous, phase: 'empty', text: '', version: result.version, tree: undefined, tokens: [], parseError: undefined, formatView: false }))
             return
           }
           let api
@@ -15908,7 +16123,7 @@ window.__ModuleLoader__.load({
               setState(previous => ({
                 ...previous, phase: 'ready', text: result.text, version: result.version, tree: undefined,
                 tokens: [], parseError: undefined, baseView: 'source', view: 'source', fallbackAvailable: false,
-                errorCode: '', tooLargeTree: false, textPlain: true, parserFailed: true, copyState: '',
+                errorCode: '', tooLargeTree: false, textPlain: true, parserFailed: true, copyState: '', formatView: false,
               }))
             }
             return
@@ -15937,7 +16152,7 @@ window.__ModuleLoader__.load({
           setState(previous => ({
             ...previous, phase: 'ready', text: result.text, version: result.version, tree,
             tokens, parseError, baseView: view, view, fallbackAvailable,
-            errorCode: '', tooLargeTree, textPlain: false, parserFailed: false, copyState: '',
+            errorCode: '', tooLargeTree, textPlain: false, parserFailed: false, copyState: '', formatView: false,
           }))
           if (tree !== undefined) {
             const existing = expandedRef.current
@@ -15952,7 +16167,7 @@ window.__ModuleLoader__.load({
           if (error?.code === 'aborted' || abort.signal.aborted === true) return
           const code = typeof error?.code === 'string' ? error.code : 'gateway/internal'
           if (typeof contentRef.current?.failed === 'function') contentRef.current.failed()
-          setState(previous => ({ ...previous, phase: 'error', errorCode: code, text: '', tree: undefined, tokens: [], parseError: undefined }))
+          setState(previous => ({ ...previous, phase: 'error', errorCode: code, text: '', tree: undefined, tokens: [], parseError: undefined, formatView: false }))
         })
         return () => {
           cancelled = true
@@ -16054,6 +16269,10 @@ window.__ModuleLoader__.load({
         return text.trim() === '' ? undefined : { text, textOnly: true }
       }
       controller.revealLine = line => {
+        if (stateRef.current.view === 'source' && sourceControllerRef.current !== undefined) {
+          sourceControllerRef.current.revealLine(line)
+          return
+        }
         const tree = stateRef.current.tree
         if (stateRef.current.view === 'tree' && tree !== undefined) {
           const node = tree.nodes.find(item => item.startLine <= line && line <= item.endLine)
@@ -16086,7 +16305,7 @@ window.__ModuleLoader__.load({
       dataRef.current = { expanded, searchView }
 
       React.useEffect(() => {
-        if (state.phase !== 'ready') return
+        if (state.phase !== 'ready' || state.view !== 'tree' || state.tree === undefined) return
         if (typeof props.scrollportRef === 'function') {
           try { props.scrollportRef(scrollRef.current) } catch (_error) { /* host may be gone */ }
         }
@@ -16103,6 +16322,7 @@ window.__ModuleLoader__.load({
         if (navigation === undefined || navigation === null) return
         const line = navigation.params !== undefined && 'line' in navigation.params ? navigation.params.line : undefined
         if (line === undefined || navigation.revision === navigationRef.current) return
+        if (state.view === 'source' && sourceControllerRef.current === undefined) return
         navigationRef.current = navigation.revision
         if (Number.isFinite(Number(line))) controller.revealLine(Number(line))
       }, [tab.navigation, state.phase, state.tree, state.view])
@@ -16128,16 +16348,30 @@ window.__ModuleLoader__.load({
         setState(previous => ({
           ...previous, tree: parsed.tooLarge === true ? undefined : parsed.tree, tokens: parsed.tokens ?? [],
           parseError: parsed.error, baseView: 'tree', view: parsed.tooLarge === true ? 'source' : 'tree',
-          fallbackAvailable: false, forceJson5: true, forceJson5Path: path, tooLargeTree: parsed.tooLarge === true, textPlain: false,
+          fallbackAvailable: false, forceJson5: true, forceJson5Path: path, tooLargeTree: parsed.tooLarge === true,
+          textPlain: false, formatView: false,
         }))
       }
 
+      const formattedShown = state.view === 'source' && sourceDisplay.formatted === true
+      const treeFoldable = state.tree !== undefined
+        && state.tree.nodes.some(node => node.isContainer === true && node.children.length > 0)
+      const sourceFoldable = sourceReady && sourceDisplay.foldRanges.length > 0
+      const canFoldAll = state.phase === 'ready' && (state.view === 'tree' ? treeFoldable : sourceFoldable)
+      const foldDisabledTitle = canFoldAll ? '' : jsonPreviewText('noFoldable')
+      const formatDisabled = state.view !== 'source' || state.tree === undefined
       const toolbar = h('div', { style: jsonPreviewStyle.toolbar, role: 'toolbar', 'data-files-workbench-json-toolbar': '' },
         h('button', { type: 'button', style: state.view === 'tree' ? jsonPreviewStyle.activeButton : jsonPreviewStyle.button, disabled: state.tree === undefined, 'data-files-workbench-json-tree-toggle': '', onClick: () => switchView('tree') }, jsonPreviewText('treeView')),
         h('button', { type: 'button', style: state.view === 'tree' ? jsonPreviewStyle.button : jsonPreviewStyle.activeButton, 'data-files-workbench-json-source-toggle': '', onClick: () => switchView('source') }, jsonPreviewText('sourceView')),
-        h('button', { type: 'button', style: jsonPreviewStyle.button, disabled: state.phase !== 'ready' || state.tree === undefined, 'data-files-workbench-json-expand-all': '', onClick: expandAll }, codeFoldText('unfoldAll')),
-        h('button', { type: 'button', style: jsonPreviewStyle.button, disabled: state.phase !== 'ready' || state.tree === undefined, 'data-files-workbench-json-collapse-all': '', onClick: collapseAll }, codeFoldText('foldAll')),
-        h('button', { type: 'button', style: jsonPreviewStyle.button, 'data-files-workbench-json-copy-all': '', onClick: () => copyText(state.text, 'source') }, copyState === 'source' ? codeFoldText('copied') : codeFoldText('copyCode')))
+        h('button', {
+          type: 'button', style: formattedShown ? jsonPreviewStyle.activeButton : jsonPreviewStyle.button,
+          disabled: formatDisabled, 'aria-pressed': formattedShown ? 'true' : 'false',
+          title: jsonPreviewText('formatHint'), 'data-files-workbench-json-format': '',
+          onClick: toggleFormatView,
+        }, jsonPreviewText(formattedShown ? 'originalFormat' : 'formatView')),
+        h('button', { type: 'button', style: jsonPreviewStyle.button, disabled: !canFoldAll, title: foldDisabledTitle, 'data-files-workbench-json-expand-all': '', onClick: expandAll }, codeFoldText('unfoldAll')),
+        h('button', { type: 'button', style: jsonPreviewStyle.button, disabled: !canFoldAll, title: foldDisabledTitle, 'data-files-workbench-json-collapse-all': '', onClick: collapseAll }, codeFoldText('foldAll')),
+        h('button', { type: 'button', style: jsonPreviewStyle.button, 'data-files-workbench-json-copy-all': '', onClick: () => copyText(state.view === 'source' ? sourceDisplay.text : state.text, 'source') }, copyState === 'source' ? codeFoldText('copied') : codeFoldText('copyCode')))
 
       if (state.phase === 'loading') {
         return h('div', { ref: rootRef, style: jsonPreviewStyle.root, [JSON_PREVIEW_ROOT_ATTR]: '', [JSON_PREVIEW_STATE_ATTR]: 'loading' }, toolbar,
@@ -16158,20 +16392,41 @@ window.__ModuleLoader__.load({
               : null))
       }
 
-      const sourceRows = jsonPreviewSourceRows(state.text, state.tokens)
       const visible = state.tree === undefined ? [] : jsonPreviewVisibleNodes(state.tree, expanded)
       const treeWarning = state.tooLargeTree === true ? jsonPreviewText('treeTooLarge') : state.textPlain === true ? (state.parserFailed === true ? codeFoldText('languageUnavailable') : codeFoldText('largeFile')) : ''
       const currentSearch = searchView
-      const sourceView = h('div', {
+      const legacySourceRows = jsonPreviewSourceRows(state.text, state.tokens)
+      const legacySourceView = h('div', {
         ref: scrollRef, style: jsonPreviewStyle.scroller, 'data-files-workbench-json-source': '',
       },
         h('div', { 'data-textpreview-plain': '', style: jsonPreviewStyle.plain },
-          sourceRows.map(row => h('div', { key: row.line, style: { display: 'flex' } },
+          legacySourceRows.map(row => h('div', { key: row.line, style: { display: 'flex' } },
             h('span', { 'aria-hidden': 'true', style: { width: 42, flex: '0 0 42px', textAlign: 'right', paddingRight: 10, color: 'var(--dsw-alias-label-tertiary, inherit)', userSelect: 'none' } }, String(row.line)),
             h('div', { 'data-textpreview-line': row.line, style: { ...jsonPreviewStyle.plainRow, padding: 0, flex: '1 1 auto', minWidth: 0 } },
               row.segments.map((segment, index) => h('span', {
                 key: index, style: { color: JSON_TOKEN_COLORS[segment.cls] ?? 'inherit' },
               }, segment.text === '' ? '\u00a0' : segment.text)))))))
+      const sourceView = h(JsonSourceEditor, {
+        text: sourceDisplay.text,
+        tokens: sourceDisplay.tokens,
+        foldRanges: sourceDisplay.foldRanges,
+        wrap: props.wrap !== false,
+        ariaLabel: jsonPreviewText('editorLabel'),
+        editorKey: `${state.version}:${sourceDisplay.formatted ? 'formatted' : 'raw'}:${state.forceJson5 === true ? 'json5' : 'auto'}`,
+        scrollportRef: props.scrollportRef,
+        onReady: ready => {
+          setSourceReady(ready)
+          if (ready !== true || sourceControllerRef.current === undefined) return
+          const navigation = tab.navigation
+          if (navigation === undefined || navigation === null) return
+          const line = navigation.params !== undefined && 'line' in navigation.params ? navigation.params.line : undefined
+          if (line === undefined || navigation.revision === navigationRef.current) return
+          navigationRef.current = navigation.revision
+          if (Number.isFinite(Number(line))) sourceControllerRef.current.revealLine(Number(line))
+        },
+        onController: controller => { sourceControllerRef.current = controller },
+        fallback: legacySourceView,
+      })
       const treeView = state.tree === undefined ? null : h('div', {
         ref: scrollRef, style: jsonPreviewStyle.scroller, 'data-files-workbench-json-scroll': '',
       },
@@ -16226,6 +16481,7 @@ window.__ModuleLoader__.load({
             }, jsonPreviewText('fallbackJson5')))
           : null,
         treeWarning !== '' ? h('div', { style: jsonPreviewStyle.banner, role: 'status' }, treeWarning) : null,
+        formattedShown ? h('div', { style: jsonPreviewStyle.banner, role: 'status', 'data-files-workbench-json-formatted-banner': '' }, jsonPreviewText('formattedNotice')) : null,
         state.view === 'tree' && state.tree !== undefined ? treeView : sourceView,
         copyMenuNode)
     }
@@ -16417,10 +16673,25 @@ window.__ModuleLoader__.load({
       'env.secret', 'env.backup', 'env.bak', 'env.old',
       'env.development.local', 'env.production.local', 'env.test.local',
     ]
+    /* Ignore files share the gitignore wildcard/negation/directory syntax.
+     * These suffixes are safe to claim: each is a conventional, dot-prefixed
+     * ignore basename (or the `<Dockerfile>.dockerignore` companion form). */
+    const CONFIG_PREVIEW_IGNORE_SUFFIXES = [
+      'gitignore', 'dockerignore', 'npmignore', 'eslintignore', 'prettierignore',
+      'stylelintignore', 'vscodeignore', 'vercelignore', 'netlifyignore', 'babelignore',
+      'slugignore', 'gcloudignore', 'helmignore', 'cfignore',
+    ]
+    /* `.gitattributes` is not an ignore file: patterns are followed by
+     * whitespace-separated attributes, so it gets its own thin tokenizer. */
+    const CONFIG_PREVIEW_GITATTRIBUTES_SUFFIXES = ['gitattributes']
+    const CONFIG_PREVIEW_RULE_LANGUAGES = {
+      ...Object.fromEntries(CONFIG_PREVIEW_IGNORE_SUFFIXES.map(suffix => [suffix, 'gitignore'])),
+      ...Object.fromEntries(CONFIG_PREVIEW_GITATTRIBUTES_SUFFIXES.map(suffix => [suffix, 'gitattributes'])),
+    }
     const CONFIG_PREVIEW_EXTENSIONS = [
       ...CONFIG_PREVIEW_ENV_SUFFIXES,
-      'gitignore',
-      'gitignore.example',
+      ...CONFIG_PREVIEW_IGNORE_SUFFIXES.flatMap(suffix => [suffix, suffix + '.example']),
+      ...CONFIG_PREVIEW_GITATTRIBUTES_SUFFIXES.flatMap(suffix => [suffix, suffix + '.example']),
     ]
 
     /* The extension table used only for the `.example` re-evaluation pass.
@@ -16428,6 +16699,7 @@ window.__ModuleLoader__.load({
      * `.gitignore`, `Makefile`) run before this table. */
     const CONFIG_PREVIEW_EXTENSION_LANGUAGES = {
       env: 'dotenv',
+      ...CONFIG_PREVIEW_RULE_LANGUAGES,
       json: 'json', jsonc: 'jsonc', json5: 'json5',
       yaml: 'yaml', yml: 'yaml',
       toml: 'toml', ini: 'ini', conf: 'ini', cfg: 'ini', properties: 'ini',
@@ -16523,11 +16795,12 @@ window.__ModuleLoader__.load({
 
     /** Tokenize the value part of a dotenv line (quotes handled by caller). */
     function configPreviewValueSegments(text, mode, push) {
+      const valueClass = mode === 'bare' ? 'value' : 'string'
       let index = 0
       let buffer = ''
       const flush = () => {
         if (buffer !== '') {
-          push(buffer, 'string')
+          push(buffer, valueClass)
           buffer = ''
         }
       }
@@ -16548,8 +16821,16 @@ window.__ModuleLoader__.load({
           const interpolation = rest.match(/^\$\{[A-Za-z_][A-Za-z0-9_]*\}/u) ?? rest.match(/^\$[A-Za-z_][A-Za-z0-9_]*/u)
           if (interpolation !== null) {
             flush()
-            push(interpolation[0], 'variable')
-            index += interpolation[0].length
+            const matched = interpolation[0]
+            if (matched.startsWith('${')) {
+              push('${', 'keyword')
+              push(matched.slice(2, -1), mode === 'bare' ? 'variable' : 'string')
+              push('}', 'keyword')
+            } else {
+              push('$', 'keyword')
+              push(matched.slice(1), mode === 'bare' ? 'variable' : 'string')
+            }
+            index += matched.length
             continue
           }
         }
@@ -16732,6 +17013,140 @@ window.__ModuleLoader__.load({
     }
 
     /**
+     * One `.gitattributes` line. The first token is a path pattern (possibly
+     * quoted); the remaining whitespace-separated tokens are attributes:
+     * `attr`, `-attr`, `!attr`, `attr=value`, or a `[attr]macro ...` definition.
+     * This is a thin lexical highlight only; Git's matching semantics stay in
+     * Git and are not reimplemented here.
+     */
+    function configPreviewGitAttributesLine(line) {
+      const { segments, push } = configPreviewSegments()
+      if (/^\s*#/u.test(line)) {
+        push(line, 'comment')
+        return segments
+      }
+      let index = 0
+      const leading = line.match(/^\s+/u)
+      if (leading !== null) {
+        push(leading[0], 'plain')
+        index = leading[0].length
+      }
+      if (index >= line.length) return segments
+
+      const pushPattern = text => {
+        let at = 0
+        while (at < text.length) {
+          const ch = text[at]
+          if (ch === '\\' && at + 1 < text.length) {
+            push(text.slice(at, at + 2), 'escape')
+            at += 2
+            continue
+          }
+          if (ch === '[') {
+            const close = text.indexOf(']', at + 1)
+            if (close > at + 1) {
+              push(text.slice(at, close + 1), 'charclass')
+              at = close + 1
+              continue
+            }
+          }
+          if (ch === '*') {
+            const double = text[at + 1] === '*'
+            push(double ? '**' : '*', 'glob')
+            at += double ? 2 : 1
+            continue
+          }
+          if (ch === '?') {
+            push('?', 'glob')
+            at += 1
+            continue
+          }
+          if (ch === '/') {
+            push('/', at === 0 ? 'anchor' : 'slash')
+            at += 1
+            continue
+          }
+          push(ch, 'path')
+          at += 1
+        }
+      }
+
+      if (line[index] === '"') {
+        push('"', 'quote')
+        index += 1
+        const start = index
+        while (index < line.length) {
+          const ch = line[index]
+          if (ch === '\\' && index + 1 < line.length) {
+            index += 2
+            continue
+          }
+          if (ch === '"') break
+          index += 1
+        }
+        pushPattern(line.slice(start, index))
+        if (line[index] === '"') {
+          push('"', 'quote')
+          index += 1
+        }
+      } else if (line.startsWith('[attr]', index)) {
+        push('[attr]', 'keyword')
+        index += '[attr]'.length
+        const start = index
+        while (index < line.length && !/\s/u.test(line[index])) index += 1
+        if (index > start) push(line.slice(start, index), 'attribute')
+      } else {
+        const start = index
+        while (index < line.length) {
+          const ch = line[index]
+          if (ch === '\\' && index + 1 < line.length) {
+            index += 2
+            continue
+          }
+          if (ch === '[') {
+            const close = line.indexOf(']', index + 1)
+            if (close > index + 1) {
+              index = close + 1
+              continue
+            }
+          }
+          if (/\s/u.test(ch)) break
+          index += 1
+        }
+        pushPattern(line.slice(start, index))
+      }
+
+      while (index < line.length) {
+        const gap = line.slice(index).match(/^\s+/u)
+        if (gap !== null) {
+          push(gap[0], 'plain')
+          index += gap[0].length
+          continue
+        }
+        let end = index
+        while (end < line.length && !/\s/u.test(line[end])) end += 1
+        const token = line.slice(index, end)
+        index = end
+        let at = 0
+        if (token[at] === '-' || token[at] === '!') {
+          push(token[at], token[at] === '!' ? 'negation' : 'operator')
+          at += 1
+        }
+        const equals = token.indexOf('=', at)
+        if (equals >= 0) {
+          if (equals > at) push(token.slice(at, equals), 'attribute')
+          push('=', 'operator')
+          if (equals + 1 < token.length) push(token.slice(equals + 1), 'attrvalue')
+        } else if (at < token.length) {
+          push(token.slice(at), 'attribute')
+        } else if (token !== '') {
+          push(token, 'plain')
+        }
+      }
+      return segments
+    }
+
+    /**
      * Tokenize a whole document into rows. Any tokenizer failure or a mismatch
      * falls back to plain segments for that line (silent plain fallback).
      */
@@ -16746,7 +17161,9 @@ window.__ModuleLoader__.load({
         ? configPreviewDotenvLine
         : language === 'gitignore'
           ? configPreviewIgnoreLine
-          : undefined
+          : language === 'gitattributes'
+            ? configPreviewGitAttributesLine
+            : undefined
       return lines.map((line, index) => {
         let segments = []
         if (tokenizeLine !== undefined) {
@@ -16772,18 +17189,17 @@ window.__ModuleLoader__.load({
     const configPreviewStyle = {
       root: {
         display: 'flex', flexDirection: 'column', height: '100%', minHeight: 0,
-        background: 'var(--shiki-background, var(--dsw-alias-bg-base, transparent))',
+        background: 'transparent',
         color: 'var(--shiki-foreground, var(--dsw-alias-label-primary, inherit))',
-        fontFamily: 'var(--ds-font-family-code, ui-monospace, SFMono-Regular, Menlo, monospace)',
-        fontSize: 13,
+        font: 'var(--dsw-font-markdown-code-block, 11px/19px var(--ds-font-family-code, ui-monospace, SFMono-Regular, Menlo, monospace))',
       },
-      scroller: { flex: '1 1 auto', minHeight: 0, overflow: 'auto', padding: '8px 0' },
-      row: { display: 'flex', alignItems: 'baseline', minHeight: '1.6em', lineHeight: 1.6 },
+      scroller: { flex: '1 1 auto', minHeight: 0, overflow: 'auto', padding: '12px 0' },
+      row: { display: 'flex', alignItems: 'baseline', minHeight: '1lh' },
       gutter: {
-        width: 44, flex: '0 0 44px', textAlign: 'right', paddingRight: 10,
+        minWidth: 44, flex: '0 0 auto', textAlign: 'right', padding: '0 8px 0 16px',
         color: 'var(--dsw-alias-label-tertiary, inherit)', userSelect: 'none',
       },
-      line: { flex: '1 1 auto', minWidth: 0, paddingRight: 12, whiteSpace: 'pre' },
+      line: { flex: '1 1 auto', minWidth: 0, paddingRight: 16, whiteSpace: 'pre' },
       wrappedLine: { whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' },
       status: {
         padding: 14, color: 'var(--dsw-alias-label-tertiary, inherit)',
@@ -16804,22 +17220,24 @@ window.__ModuleLoader__.load({
     /* Only the host theme's shiki token variables, each with a label fallback. */
     const CONFIG_PREVIEW_TOKEN_COLORS = {
       comment: 'var(--shiki-token-comment, var(--dsw-alias-label-tertiary, inherit))',
-      key: 'var(--shiki-token-function, var(--shiki-token-parameter, var(--dsw-alias-label-primary, inherit)))',
+      key: 'var(--shiki-foreground, var(--dsw-alias-label-primary, inherit))',
       keyword: 'var(--shiki-token-keyword, var(--dsw-alias-label-primary, inherit))',
       negation: 'var(--shiki-token-keyword, var(--dsw-alias-label-primary, inherit))',
       anchor: 'var(--shiki-token-keyword, var(--dsw-alias-label-primary, inherit))',
-      operator: 'var(--shiki-token-punctuation, var(--dsw-alias-label-tertiary, inherit))',
+      operator: 'var(--shiki-token-keyword, var(--dsw-alias-label-primary, inherit))',
       punctuation: 'var(--shiki-token-punctuation, var(--dsw-alias-label-tertiary, inherit))',
-      quote: 'var(--shiki-token-punctuation, var(--dsw-alias-label-tertiary, inherit))',
+      quote: 'var(--shiki-token-string-expression, var(--shiki-token-string, var(--dsw-alias-label-primary, inherit)))',
       slash: 'var(--shiki-token-punctuation, var(--dsw-alias-label-tertiary, inherit))',
       directory: 'var(--shiki-token-punctuation, var(--dsw-alias-label-tertiary, inherit))',
-      string: 'var(--shiki-token-string, var(--dsw-alias-label-primary, inherit))',
-      value: 'var(--shiki-token-string, var(--dsw-alias-label-primary, inherit))',
+      string: 'var(--shiki-token-string-expression, var(--shiki-token-string, var(--dsw-alias-label-primary, inherit)))',
+      value: 'var(--shiki-foreground, var(--dsw-alias-label-primary, inherit))',
       path: 'var(--shiki-token-string, var(--dsw-alias-label-primary, inherit))',
-      variable: 'var(--shiki-token-constant, var(--dsw-alias-label-primary, inherit))',
+      variable: 'var(--shiki-foreground, var(--dsw-alias-label-primary, inherit))',
       escape: 'var(--shiki-token-string-expression, var(--dsw-alias-label-primary, inherit))',
       glob: 'var(--shiki-token-keyword, var(--dsw-alias-label-primary, inherit))',
       charclass: 'var(--shiki-token-string-expression, var(--dsw-alias-label-primary, inherit))',
+      attribute: 'var(--shiki-token-function, var(--dsw-alias-label-primary, inherit))',
+      attrvalue: 'var(--shiki-token-string-expression, var(--shiki-token-string, var(--dsw-alias-label-primary, inherit)))',
       plain: 'inherit',
     }
 
@@ -16922,7 +17340,9 @@ window.__ModuleLoader__.load({
         setRetryTick(value => value + 1)
       }
 
-      const displayLanguage = language === 'dotenv' || language === 'gitignore' ? language : 'plain'
+      const displayLanguage = language === 'dotenv' || language === 'gitignore' || language === 'gitattributes'
+        ? language
+        : 'plain'
       if (state.phase === 'loading') {
         return h('div', {
           ref: rootRef, style: configPreviewStyle.root,

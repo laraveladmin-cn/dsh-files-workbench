@@ -20,10 +20,25 @@
       'env.secret', 'env.backup', 'env.bak', 'env.old',
       'env.development.local', 'env.production.local', 'env.test.local',
     ]
+    /* Ignore files share the gitignore wildcard/negation/directory syntax.
+     * These suffixes are safe to claim: each is a conventional, dot-prefixed
+     * ignore basename (or the `<Dockerfile>.dockerignore` companion form). */
+    const CONFIG_PREVIEW_IGNORE_SUFFIXES = [
+      'gitignore', 'dockerignore', 'npmignore', 'eslintignore', 'prettierignore',
+      'stylelintignore', 'vscodeignore', 'vercelignore', 'netlifyignore', 'babelignore',
+      'slugignore', 'gcloudignore', 'helmignore', 'cfignore',
+    ]
+    /* `.gitattributes` is not an ignore file: patterns are followed by
+     * whitespace-separated attributes, so it gets its own thin tokenizer. */
+    const CONFIG_PREVIEW_GITATTRIBUTES_SUFFIXES = ['gitattributes']
+    const CONFIG_PREVIEW_RULE_LANGUAGES = {
+      ...Object.fromEntries(CONFIG_PREVIEW_IGNORE_SUFFIXES.map(suffix => [suffix, 'gitignore'])),
+      ...Object.fromEntries(CONFIG_PREVIEW_GITATTRIBUTES_SUFFIXES.map(suffix => [suffix, 'gitattributes'])),
+    }
     const CONFIG_PREVIEW_EXTENSIONS = [
       ...CONFIG_PREVIEW_ENV_SUFFIXES,
-      'gitignore',
-      'gitignore.example',
+      ...CONFIG_PREVIEW_IGNORE_SUFFIXES.flatMap(suffix => [suffix, suffix + '.example']),
+      ...CONFIG_PREVIEW_GITATTRIBUTES_SUFFIXES.flatMap(suffix => [suffix, suffix + '.example']),
     ]
 
     /* The extension table used only for the `.example` re-evaluation pass.
@@ -31,6 +46,7 @@
      * `.gitignore`, `Makefile`) run before this table. */
     const CONFIG_PREVIEW_EXTENSION_LANGUAGES = {
       env: 'dotenv',
+      ...CONFIG_PREVIEW_RULE_LANGUAGES,
       json: 'json', jsonc: 'jsonc', json5: 'json5',
       yaml: 'yaml', yml: 'yaml',
       toml: 'toml', ini: 'ini', conf: 'ini', cfg: 'ini', properties: 'ini',
@@ -126,11 +142,12 @@
 
     /** Tokenize the value part of a dotenv line (quotes handled by caller). */
     function configPreviewValueSegments(text, mode, push) {
+      const valueClass = mode === 'bare' ? 'value' : 'string'
       let index = 0
       let buffer = ''
       const flush = () => {
         if (buffer !== '') {
-          push(buffer, 'string')
+          push(buffer, valueClass)
           buffer = ''
         }
       }
@@ -151,8 +168,16 @@
           const interpolation = rest.match(/^\$\{[A-Za-z_][A-Za-z0-9_]*\}/u) ?? rest.match(/^\$[A-Za-z_][A-Za-z0-9_]*/u)
           if (interpolation !== null) {
             flush()
-            push(interpolation[0], 'variable')
-            index += interpolation[0].length
+            const matched = interpolation[0]
+            if (matched.startsWith('${')) {
+              push('${', 'keyword')
+              push(matched.slice(2, -1), mode === 'bare' ? 'variable' : 'string')
+              push('}', 'keyword')
+            } else {
+              push('$', 'keyword')
+              push(matched.slice(1), mode === 'bare' ? 'variable' : 'string')
+            }
+            index += matched.length
             continue
           }
         }
@@ -335,6 +360,140 @@
     }
 
     /**
+     * One `.gitattributes` line. The first token is a path pattern (possibly
+     * quoted); the remaining whitespace-separated tokens are attributes:
+     * `attr`, `-attr`, `!attr`, `attr=value`, or a `[attr]macro ...` definition.
+     * This is a thin lexical highlight only; Git's matching semantics stay in
+     * Git and are not reimplemented here.
+     */
+    function configPreviewGitAttributesLine(line) {
+      const { segments, push } = configPreviewSegments()
+      if (/^\s*#/u.test(line)) {
+        push(line, 'comment')
+        return segments
+      }
+      let index = 0
+      const leading = line.match(/^\s+/u)
+      if (leading !== null) {
+        push(leading[0], 'plain')
+        index = leading[0].length
+      }
+      if (index >= line.length) return segments
+
+      const pushPattern = text => {
+        let at = 0
+        while (at < text.length) {
+          const ch = text[at]
+          if (ch === '\\' && at + 1 < text.length) {
+            push(text.slice(at, at + 2), 'escape')
+            at += 2
+            continue
+          }
+          if (ch === '[') {
+            const close = text.indexOf(']', at + 1)
+            if (close > at + 1) {
+              push(text.slice(at, close + 1), 'charclass')
+              at = close + 1
+              continue
+            }
+          }
+          if (ch === '*') {
+            const double = text[at + 1] === '*'
+            push(double ? '**' : '*', 'glob')
+            at += double ? 2 : 1
+            continue
+          }
+          if (ch === '?') {
+            push('?', 'glob')
+            at += 1
+            continue
+          }
+          if (ch === '/') {
+            push('/', at === 0 ? 'anchor' : 'slash')
+            at += 1
+            continue
+          }
+          push(ch, 'path')
+          at += 1
+        }
+      }
+
+      if (line[index] === '"') {
+        push('"', 'quote')
+        index += 1
+        const start = index
+        while (index < line.length) {
+          const ch = line[index]
+          if (ch === '\\' && index + 1 < line.length) {
+            index += 2
+            continue
+          }
+          if (ch === '"') break
+          index += 1
+        }
+        pushPattern(line.slice(start, index))
+        if (line[index] === '"') {
+          push('"', 'quote')
+          index += 1
+        }
+      } else if (line.startsWith('[attr]', index)) {
+        push('[attr]', 'keyword')
+        index += '[attr]'.length
+        const start = index
+        while (index < line.length && !/\s/u.test(line[index])) index += 1
+        if (index > start) push(line.slice(start, index), 'attribute')
+      } else {
+        const start = index
+        while (index < line.length) {
+          const ch = line[index]
+          if (ch === '\\' && index + 1 < line.length) {
+            index += 2
+            continue
+          }
+          if (ch === '[') {
+            const close = line.indexOf(']', index + 1)
+            if (close > index + 1) {
+              index = close + 1
+              continue
+            }
+          }
+          if (/\s/u.test(ch)) break
+          index += 1
+        }
+        pushPattern(line.slice(start, index))
+      }
+
+      while (index < line.length) {
+        const gap = line.slice(index).match(/^\s+/u)
+        if (gap !== null) {
+          push(gap[0], 'plain')
+          index += gap[0].length
+          continue
+        }
+        let end = index
+        while (end < line.length && !/\s/u.test(line[end])) end += 1
+        const token = line.slice(index, end)
+        index = end
+        let at = 0
+        if (token[at] === '-' || token[at] === '!') {
+          push(token[at], token[at] === '!' ? 'negation' : 'operator')
+          at += 1
+        }
+        const equals = token.indexOf('=', at)
+        if (equals >= 0) {
+          if (equals > at) push(token.slice(at, equals), 'attribute')
+          push('=', 'operator')
+          if (equals + 1 < token.length) push(token.slice(equals + 1), 'attrvalue')
+        } else if (at < token.length) {
+          push(token.slice(at), 'attribute')
+        } else if (token !== '') {
+          push(token, 'plain')
+        }
+      }
+      return segments
+    }
+
+    /**
      * Tokenize a whole document into rows. Any tokenizer failure or a mismatch
      * falls back to plain segments for that line (silent plain fallback).
      */
@@ -349,7 +508,9 @@
         ? configPreviewDotenvLine
         : language === 'gitignore'
           ? configPreviewIgnoreLine
-          : undefined
+          : language === 'gitattributes'
+            ? configPreviewGitAttributesLine
+            : undefined
       return lines.map((line, index) => {
         let segments = []
         if (tokenizeLine !== undefined) {

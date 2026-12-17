@@ -6,10 +6,9 @@
     const jsonPreviewStyle = {
       root: {
         display: 'flex', flexDirection: 'column', height: '100%', minHeight: 0,
-        background: 'var(--shiki-background, var(--dsw-alias-bg-base, transparent))',
+        background: 'transparent',
         color: 'var(--shiki-foreground, var(--dsw-alias-label-primary, inherit))',
-        fontFamily: 'var(--ds-font-family-code, ui-monospace, SFMono-Regular, Menlo, monospace)',
-        fontSize: 13,
+        font: 'var(--dsw-font-markdown-code-block, 11px/19px var(--ds-font-family-code, ui-monospace, SFMono-Regular, Menlo, monospace))',
       },
       toolbar: {
         display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap',
@@ -170,7 +169,7 @@
       const [state, setState] = React.useState({
         phase: 'loading', text: '', version: '', tree: undefined, tokens: [], parseError: undefined,
         baseView: 'source', view: 'source', fallbackAvailable: false, forceJson5: false, forceJson5Path: '',
-        errorCode: '', tooLargeTree: false, textPlain: false, parserFailed: false, copyState: '',
+        errorCode: '', tooLargeTree: false, textPlain: false, parserFailed: false, copyState: '', formatView: false,
       })
       const contentRef = React.useRef(props.content)
       contentRef.current = props.content
@@ -178,9 +177,11 @@
       const readTokenRef = React.useRef(0)
       const rootRef = React.useRef(null)
       const scrollRef = React.useRef(null)
+      const sourceControllerRef = React.useRef(undefined)
       const treeRef = React.useRef(null)
       const expandedRef = React.useRef(new Set(['$']))
       const [expanded, setExpanded] = React.useState(() => new Set(['$']))
+      const [sourceReady, setSourceReady] = React.useState(false)
       const [copyState, setCopyState] = React.useState('')
       const copyTimerRef = React.useRef(0)
       const searchRef = React.useRef({ matches: [], ids: new Set(), current: '', ranges: new Map() })
@@ -193,6 +194,28 @@
       const stateRef = React.useRef(state)
       stateRef.current = state
       const dataRef = React.useRef({ expanded, searchView })
+
+      // The source tab displays either the untouched raw text or a read-only
+      // pretty-printed view of the same parsed tree. Re-tokenize/re-fold the
+      // formatted text so the gutter and highlights describe what is on screen.
+      const sourceDisplay = React.useMemo(() => {
+        let text = state.text
+        let tokens = state.tokens
+        let foldRanges = state.tree !== undefined ? jsonPreviewSourceFoldRanges(state.tree) : []
+        let formatted = false
+        if (state.formatView === true && state.tree !== undefined) {
+          const next = jsonPreviewSerialize(state.tree, '$', true)
+          const mode = jsonPreviewModeForPath(path, state.forceJson5 === true && state.forceJson5Path === path)
+          const parsed = jsonPreviewParse(next, mode, jsonMomoaApi)
+          if (parsed.ok === true && parsed.tree !== undefined) {
+            text = next
+            tokens = parsed.tokens ?? []
+            foldRanges = jsonPreviewSourceFoldRanges(parsed.tree)
+            formatted = true
+          }
+        }
+        return { text, tokens, foldRanges, formatted }
+      }, [state.text, state.tokens, state.tree, state.formatView, state.forceJson5, state.forceJson5Path, path])
 
       React.useEffect(() => () => {
         mountedRef.current = false
@@ -212,6 +235,11 @@
         })
       }, [])
       const expandAll = React.useCallback(() => {
+        if (stateRef.current.view === 'source') {
+          const controller = sourceControllerRef.current
+          if (controller !== undefined) controller.unfoldAll()
+          return
+        }
         const tree = stateRef.current.tree
         if (tree === undefined) return
         const next = new Set(jsonPreviewContainerIds(tree))
@@ -219,9 +247,23 @@
         setExpanded(next)
       }, [])
       const collapseAll = React.useCallback(() => {
+        if (stateRef.current.view === 'source') {
+          const controller = sourceControllerRef.current
+          if (controller === undefined) return
+          if (typeof controller.countFoldable === 'function' && controller.countFoldable() > CODE_FOLD_FOLD_ALL_LIMIT) {
+            navShowToast(codeFoldText('foldLimit'))
+            return
+          }
+          controller.foldAll()
+          return
+        }
         const next = new Set()
         expandedRef.current = next
         setExpanded(next)
+      }, [])
+      const toggleFormatView = React.useCallback(() => {
+        if (stateRef.current.view !== 'source' || stateRef.current.tree === undefined) return
+        setState(previous => ({ ...previous, formatView: previous.formatView !== true }))
       }, [])
       const copyText = React.useCallback((text, marker) => {
         if (text === '') return
@@ -296,12 +338,12 @@
             setState(previous => ({
               ...previous, phase: 'ready', text: result.firstPage, version: result.version, tree: undefined, tokens: [],
               parseError: undefined, baseView: 'source', view: 'source', fallbackAvailable: false, errorCode: '',
-              tooLargeTree: false, textPlain: true, parserFailed: false, copyState: '',
+              tooLargeTree: false, textPlain: true, parserFailed: false, copyState: '', formatView: false,
             }))
             return
           }
           if (jsonPreviewLooksEmpty(result.text)) {
-            setState(previous => ({ ...previous, phase: 'empty', text: '', version: result.version, tree: undefined, tokens: [], parseError: undefined }))
+            setState(previous => ({ ...previous, phase: 'empty', text: '', version: result.version, tree: undefined, tokens: [], parseError: undefined, formatView: false }))
             return
           }
           let api
@@ -312,7 +354,7 @@
               setState(previous => ({
                 ...previous, phase: 'ready', text: result.text, version: result.version, tree: undefined,
                 tokens: [], parseError: undefined, baseView: 'source', view: 'source', fallbackAvailable: false,
-                errorCode: '', tooLargeTree: false, textPlain: true, parserFailed: true, copyState: '',
+                errorCode: '', tooLargeTree: false, textPlain: true, parserFailed: true, copyState: '', formatView: false,
               }))
             }
             return
@@ -341,7 +383,7 @@
           setState(previous => ({
             ...previous, phase: 'ready', text: result.text, version: result.version, tree,
             tokens, parseError, baseView: view, view, fallbackAvailable,
-            errorCode: '', tooLargeTree, textPlain: false, parserFailed: false, copyState: '',
+            errorCode: '', tooLargeTree, textPlain: false, parserFailed: false, copyState: '', formatView: false,
           }))
           if (tree !== undefined) {
             const existing = expandedRef.current
@@ -356,7 +398,7 @@
           if (error?.code === 'aborted' || abort.signal.aborted === true) return
           const code = typeof error?.code === 'string' ? error.code : 'gateway/internal'
           if (typeof contentRef.current?.failed === 'function') contentRef.current.failed()
-          setState(previous => ({ ...previous, phase: 'error', errorCode: code, text: '', tree: undefined, tokens: [], parseError: undefined }))
+          setState(previous => ({ ...previous, phase: 'error', errorCode: code, text: '', tree: undefined, tokens: [], parseError: undefined, formatView: false }))
         })
         return () => {
           cancelled = true
@@ -458,6 +500,10 @@
         return text.trim() === '' ? undefined : { text, textOnly: true }
       }
       controller.revealLine = line => {
+        if (stateRef.current.view === 'source' && sourceControllerRef.current !== undefined) {
+          sourceControllerRef.current.revealLine(line)
+          return
+        }
         const tree = stateRef.current.tree
         if (stateRef.current.view === 'tree' && tree !== undefined) {
           const node = tree.nodes.find(item => item.startLine <= line && line <= item.endLine)
@@ -490,7 +536,7 @@
       dataRef.current = { expanded, searchView }
 
       React.useEffect(() => {
-        if (state.phase !== 'ready') return
+        if (state.phase !== 'ready' || state.view !== 'tree' || state.tree === undefined) return
         if (typeof props.scrollportRef === 'function') {
           try { props.scrollportRef(scrollRef.current) } catch (_error) { /* host may be gone */ }
         }
@@ -507,6 +553,7 @@
         if (navigation === undefined || navigation === null) return
         const line = navigation.params !== undefined && 'line' in navigation.params ? navigation.params.line : undefined
         if (line === undefined || navigation.revision === navigationRef.current) return
+        if (state.view === 'source' && sourceControllerRef.current === undefined) return
         navigationRef.current = navigation.revision
         if (Number.isFinite(Number(line))) controller.revealLine(Number(line))
       }, [tab.navigation, state.phase, state.tree, state.view])
@@ -532,16 +579,30 @@
         setState(previous => ({
           ...previous, tree: parsed.tooLarge === true ? undefined : parsed.tree, tokens: parsed.tokens ?? [],
           parseError: parsed.error, baseView: 'tree', view: parsed.tooLarge === true ? 'source' : 'tree',
-          fallbackAvailable: false, forceJson5: true, forceJson5Path: path, tooLargeTree: parsed.tooLarge === true, textPlain: false,
+          fallbackAvailable: false, forceJson5: true, forceJson5Path: path, tooLargeTree: parsed.tooLarge === true,
+          textPlain: false, formatView: false,
         }))
       }
 
+      const formattedShown = state.view === 'source' && sourceDisplay.formatted === true
+      const treeFoldable = state.tree !== undefined
+        && state.tree.nodes.some(node => node.isContainer === true && node.children.length > 0)
+      const sourceFoldable = sourceReady && sourceDisplay.foldRanges.length > 0
+      const canFoldAll = state.phase === 'ready' && (state.view === 'tree' ? treeFoldable : sourceFoldable)
+      const foldDisabledTitle = canFoldAll ? '' : jsonPreviewText('noFoldable')
+      const formatDisabled = state.view !== 'source' || state.tree === undefined
       const toolbar = h('div', { style: jsonPreviewStyle.toolbar, role: 'toolbar', 'data-files-workbench-json-toolbar': '' },
         h('button', { type: 'button', style: state.view === 'tree' ? jsonPreviewStyle.activeButton : jsonPreviewStyle.button, disabled: state.tree === undefined, 'data-files-workbench-json-tree-toggle': '', onClick: () => switchView('tree') }, jsonPreviewText('treeView')),
         h('button', { type: 'button', style: state.view === 'tree' ? jsonPreviewStyle.button : jsonPreviewStyle.activeButton, 'data-files-workbench-json-source-toggle': '', onClick: () => switchView('source') }, jsonPreviewText('sourceView')),
-        h('button', { type: 'button', style: jsonPreviewStyle.button, disabled: state.phase !== 'ready' || state.tree === undefined, 'data-files-workbench-json-expand-all': '', onClick: expandAll }, codeFoldText('unfoldAll')),
-        h('button', { type: 'button', style: jsonPreviewStyle.button, disabled: state.phase !== 'ready' || state.tree === undefined, 'data-files-workbench-json-collapse-all': '', onClick: collapseAll }, codeFoldText('foldAll')),
-        h('button', { type: 'button', style: jsonPreviewStyle.button, 'data-files-workbench-json-copy-all': '', onClick: () => copyText(state.text, 'source') }, copyState === 'source' ? codeFoldText('copied') : codeFoldText('copyCode')))
+        h('button', {
+          type: 'button', style: formattedShown ? jsonPreviewStyle.activeButton : jsonPreviewStyle.button,
+          disabled: formatDisabled, 'aria-pressed': formattedShown ? 'true' : 'false',
+          title: jsonPreviewText('formatHint'), 'data-files-workbench-json-format': '',
+          onClick: toggleFormatView,
+        }, jsonPreviewText(formattedShown ? 'originalFormat' : 'formatView')),
+        h('button', { type: 'button', style: jsonPreviewStyle.button, disabled: !canFoldAll, title: foldDisabledTitle, 'data-files-workbench-json-expand-all': '', onClick: expandAll }, codeFoldText('unfoldAll')),
+        h('button', { type: 'button', style: jsonPreviewStyle.button, disabled: !canFoldAll, title: foldDisabledTitle, 'data-files-workbench-json-collapse-all': '', onClick: collapseAll }, codeFoldText('foldAll')),
+        h('button', { type: 'button', style: jsonPreviewStyle.button, 'data-files-workbench-json-copy-all': '', onClick: () => copyText(state.view === 'source' ? sourceDisplay.text : state.text, 'source') }, copyState === 'source' ? codeFoldText('copied') : codeFoldText('copyCode')))
 
       if (state.phase === 'loading') {
         return h('div', { ref: rootRef, style: jsonPreviewStyle.root, [JSON_PREVIEW_ROOT_ATTR]: '', [JSON_PREVIEW_STATE_ATTR]: 'loading' }, toolbar,
@@ -562,20 +623,41 @@
               : null))
       }
 
-      const sourceRows = jsonPreviewSourceRows(state.text, state.tokens)
       const visible = state.tree === undefined ? [] : jsonPreviewVisibleNodes(state.tree, expanded)
       const treeWarning = state.tooLargeTree === true ? jsonPreviewText('treeTooLarge') : state.textPlain === true ? (state.parserFailed === true ? codeFoldText('languageUnavailable') : codeFoldText('largeFile')) : ''
       const currentSearch = searchView
-      const sourceView = h('div', {
+      const legacySourceRows = jsonPreviewSourceRows(state.text, state.tokens)
+      const legacySourceView = h('div', {
         ref: scrollRef, style: jsonPreviewStyle.scroller, 'data-files-workbench-json-source': '',
       },
         h('div', { 'data-textpreview-plain': '', style: jsonPreviewStyle.plain },
-          sourceRows.map(row => h('div', { key: row.line, style: { display: 'flex' } },
+          legacySourceRows.map(row => h('div', { key: row.line, style: { display: 'flex' } },
             h('span', { 'aria-hidden': 'true', style: { width: 42, flex: '0 0 42px', textAlign: 'right', paddingRight: 10, color: 'var(--dsw-alias-label-tertiary, inherit)', userSelect: 'none' } }, String(row.line)),
             h('div', { 'data-textpreview-line': row.line, style: { ...jsonPreviewStyle.plainRow, padding: 0, flex: '1 1 auto', minWidth: 0 } },
               row.segments.map((segment, index) => h('span', {
                 key: index, style: { color: JSON_TOKEN_COLORS[segment.cls] ?? 'inherit' },
               }, segment.text === '' ? '\u00a0' : segment.text)))))))
+      const sourceView = h(JsonSourceEditor, {
+        text: sourceDisplay.text,
+        tokens: sourceDisplay.tokens,
+        foldRanges: sourceDisplay.foldRanges,
+        wrap: props.wrap !== false,
+        ariaLabel: jsonPreviewText('editorLabel'),
+        editorKey: `${state.version}:${sourceDisplay.formatted ? 'formatted' : 'raw'}:${state.forceJson5 === true ? 'json5' : 'auto'}`,
+        scrollportRef: props.scrollportRef,
+        onReady: ready => {
+          setSourceReady(ready)
+          if (ready !== true || sourceControllerRef.current === undefined) return
+          const navigation = tab.navigation
+          if (navigation === undefined || navigation === null) return
+          const line = navigation.params !== undefined && 'line' in navigation.params ? navigation.params.line : undefined
+          if (line === undefined || navigation.revision === navigationRef.current) return
+          navigationRef.current = navigation.revision
+          if (Number.isFinite(Number(line))) sourceControllerRef.current.revealLine(Number(line))
+        },
+        onController: controller => { sourceControllerRef.current = controller },
+        fallback: legacySourceView,
+      })
       const treeView = state.tree === undefined ? null : h('div', {
         ref: scrollRef, style: jsonPreviewStyle.scroller, 'data-files-workbench-json-scroll': '',
       },
@@ -630,6 +712,7 @@
             }, jsonPreviewText('fallbackJson5')))
           : null,
         treeWarning !== '' ? h('div', { style: jsonPreviewStyle.banner, role: 'status' }, treeWarning) : null,
+        formattedShown ? h('div', { style: jsonPreviewStyle.banner, role: 'status', 'data-files-workbench-json-formatted-banner': '' }, jsonPreviewText('formattedNotice')) : null,
         state.view === 'tree' && state.tree !== undefined ? treeView : sourceView,
         copyMenuNode)
     }

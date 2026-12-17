@@ -1,5 +1,16 @@
 # 变更记录 · Changelog
 
+## 0.30.0 — 2026-12-17
+
+### 新增/修复：JSON 源码折叠、点文件高亮、预览样式统一与 PHP 内容嗅探（DOC-25）
+
+- **JSON 源码模式支持逐块折叠**：新增 `88-json-source.js` 的 `JsonSourceEditor`，源码视图复用代码折叠的 CodeMirror 核心与行号旁 fold gutter；折叠范围来自 Momoa AST（非空对象/数组、忽略字符串内括号、同起始行取最外层、单行根可折叠）。`全部折叠/全部展开` 改为按当前视图执行（树视图改树，源码视图改 CodeMirror）；没有可折叠内容时按钮按实际状态禁用并给出说明，不再「点了没反应」。源码选区、搜索（命中折叠块自动展开）、行号定位与代码跳转继续走 DOC-17 适配器。
+- **只读「格式化显示」**：JSON 工具栏新增「格式化显示 / 显示原文」显示态（`aria-pressed`，banner「仅格式化显示，不会写回文件」）；用 `jsonPreviewSerialize(tree,'$',true)` 重新输出 2 空格文本并重新分词/计算折叠范围，未格式化/单行 JSON 可先格式化再做块级折叠。不会修改原文件；非法/无树时按钮禁用。
+- **忽略规则与 gitattributes 家族**：`.dockerignore` 及 `.npmignore`、`.eslintignore`、`.prettierignore`、`.stylelintignore`、`.vscodeignore`、`.vercelignore`、`.netlifyignore`、`.babelignore`、`.slugignore`、`.gcloudignore`、`.helmignore`、`.cfignore` 与对应 `.example` 命中统一忽略词法（不注册裸 `example`/`env`、不误伤 `.npmrc` 等）；新增 `.gitattributes` 专属薄词法（引号/转义 pattern、glob、`-attr`/`!attr`/`attr=value`、注释与 `[attr]` 宏），并按语义说明其不支持折叠。
+- **统一高亮预览样式**：`CodeFoldBody`、JSON 源码、配置文件查看器、PHP/代码 CodeMirror 的字体统一为宿主 `--dsw-font-markdown-code-block`（当前主题 11px/19px，跟随代码字号设置）、透明背景并复刻宿主 SourcePreview 的行/行号间距；dotenv token 颜色对齐宿主 dotenv Shiki（键/裸值为 foreground、`=`/插值为 keyword、带引号值及引号内文字为 string-expression），`.env` 与 `.env.example` 在同一主题下字号/行高/字体族及逐字符颜色一致。
+- **含 `<?php` 的非 `.php` 文件**：共享 plain-body 阴影新增 PHP 开标签内容嗅探（BOM/空白/可选 shebang 后起始 `<?php`），`.php_cs`、`.php_cs.dist` 及类似未知后缀文件复用 DOC-17 `CodeFoldBody` + PHP chunk 获得语法高亮、折叠、全部折叠/展开与搜索/选中/行定位；不注册 `.php_cs`/空后缀，仅正文中提及 PHP 的文档保持纯文本。宿主原生工具栏保留。
+- **测试/文档**：`npm run build`、`npm test`（347 项）、`npm run check` 全绿；新增 `test/preview-style.test.mjs`、`.dockerignore`/`.gitattributes` fixtures；新增 [需求-22](docs/需求-22-源码折叠与文件高亮增强.md)（DOC-25），更新 `docs/README.md`、`docs/实现记录.md` §70 / M50、`AGENTS.md` 规则 31、README、版本（package/lock/meta）与产品描述。隔离宿主 DSH 0.3.0-rc.3 + headless Chrome CDP（DOM/计算样式/事件，无截图）验证真实 `.env`/`.env.example`、`.dockerignore`、`.gitattributes`、`pretty.json`、`minified.json`、`invalid.json5`、`.php_cs`、`sample.inc`、`notes.txt`，0 未捕获异常。
+
 ## 0.29.1 — 2026-12-16
 
 ### 修复：DSH 升级后代码点击跳转反复失效（本地 LSP 兜底）

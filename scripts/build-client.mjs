@@ -138,6 +138,7 @@ export const ORDER = [
   '85-code-fold-adapters.js',
   '86-json-strings.js',
   '87-json-model.js',
+  '88-json-source.js',
   '88-json-viewer.js',
   '89-json-registration.js',
   '90-json-adapters.js',

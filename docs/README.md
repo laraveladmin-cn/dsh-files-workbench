@@ -10,6 +10,7 @@
 > **0.28.0 已实现，0.29.0 修订**：DOC-23 shebang shell 脚本识别、高亮与折叠（`.sh/.bash/.zsh` 走 DOC-17；无扩展名/`.sample` hook 走共享 plain-body 阴影内 `ShellPlainBody`→`CodeFoldBody`，原生工具栏保留；实现记录 §62 / §64 / §68 / M44 / M48）。
 > **0.29.0 已实现**：DOC-24 Git config 路径识别与高亮（`.gitmodules`/`.gitconfig` 走 DOC-17 含 `[section]` 折叠；`.git/config` 等走共享 plain-body 阴影仅高亮，实现记录 §63 / §67 / M45 / M47）。
 > **0.29.1 已修复**：DSH 升级后点击代码跳转反复失效。根因是 profile 的 `@deepseek-ai/dsh-lsp` / `dsh-lsp-stdio` 锁 exact 版本，运行时升级（rc.2→rc.3）后旧包被预检禁用、`ctx.lsp` 缺席；新增 Host 本地 LSP 兜底（`host/lsp-fallback.js`，status `fallback:true`），官方 seam 缺失时 catalog 内语言仍可跳转，并已同步升级 desktop profile 的 LSP 包。需求 §14 / 实现记录 §69 / M49。
+> **0.30.0 已实现**：源码预览折叠与高亮增强（DOC-25 / 需求-22）——JSON 源码模式复用代码折叠同款 CodeMirror 行号旁折叠图标，新增只读「格式化显示」与当前视图的「全部折叠/全部展开」；`.dockerignore`/`.gitattributes` 与常见 ignore 家族高亮；`.env.example` 等自定义高亮预览统一到 DSH 原生代码字号/行高/主题，并让 dotenv token 配色对齐宿主；`.php_cs` 等含 `<?php` 的非 `.php` 文件在宿主原生预览中恢复 PHP 高亮与折叠（实现记录 §70 / M50）。
 
 ---
 
@@ -46,6 +47,7 @@
 | DOC-23 | [需求-20-Shebang脚本高亮与折叠.md](./需求-20-Shebang脚本高亮与折叠.md) | v0.4 | **已实现（0.29.0 修订：宿主原生工具栏；§62 / §64 / §68 / M44 / M48；无扩展名/`.sample` hook 走共享 plain-body 阴影内 shell 高亮与折叠，P1 解释器未实现；上游提案-07 未提交）** | `.sh/.bash/.zsh` 通过 DOC-17 获得宿主原生工具栏下的 shell 高亮与 if/for/while/case/函数折叠；无扩展名/`.sample` hook 通过共享 plain-body 阴影（priority -1）在宿主原生 `text` 预览内识别首行 shebang 并渲染 shell 高亮 + 控制块/函数折叠（原生工具栏保留；不注册空后缀/`.sample` 全局语言；无 shebang/未知解释器保持纯文本；打开方式仍为宿主纯文本）；AC-241…AC-246、Q-127…Q-133 | 2026-12-16 |
 | DOC-24 | [需求-21-Git配置预览支持.md](./需求-21-Git配置预览支持.md) | v0.4 | **已实现（0.29.0 修订：宿主原生工具栏；§63 / §67 / M45 / M47；`.gitmodules`/`.gitconfig` 含折叠，`.git/config` 等 plain-body 高亮无折叠；上游提案-08 未提交）** | `.gitmodules`/`.gitconfig` 通过 DOC-17 `documentPreviews` 获得宿主原生工具栏 + Git config 高亮 + `[section]` 折叠；`.git/config`/`.git/config.worktree`/`.git/worktrees/*/config`/无后缀 `gitconfig` 通过共享 plain-body 阴影在宿主原生 `text` 预览内高亮（原生工具栏保留；无折叠）；不匹配普通 `config`/`.ini`/`.conf`；AC-247…AC-252、Q-134…Q-140 | 2026-12-16 |
 | DOC-18 | [需求-15-环境与忽略文件语法高亮.md](./需求-15-环境与忽略文件语法高亮.md) | v0.2 | **已按推荐默认实施（0.23.0，§57 / M40）** | `.env.example`/`.env.*` 与 `.gitignore` 预览高亮；`.example` 只剥最终段回退，不全局映射；宿主 0.3.0-rc.2 未原生支持（只按最后扩展名、Shiki 无 gitignore grammar），插件第 13 个开关 `configHighlight` + 窄范围 `documentPreviews` 只读兜底；`.env` 仍走宿主原生，`config.example` 保持纯文本；AC-208…AC-214、Q-92…Q-98 | 2026-12-15 |
+| DOC-25 | [需求-22-源码折叠与文件高亮增强.md](./需求-22-源码折叠与文件高亮增强.md) | v1.0 | **已实现（0.30.0，§70 / M50）** | JSON 源码折叠/格式化显示/全部折叠展开按当前视图；`.dockerignore`、`.gitattributes`、常见 ignore 规则高亮；自定义高亮预览字体/行高/主题对齐 DSH 原生；含 `<?php` 的非 `.php` 文件复用 PHP 高亮折叠；AC-260…AC-267 | 2026-12-17 |
 | DOC-19 | [需求-16-文件树右键查找替换重命名删除.md](./需求-16-文件树右键查找替换重命名删除.md) | v0.2 | **已实施（0.24.0，§58 / M41；0.25.0 增补新建文件/文件夹 §59；静态/单测全绿，隔离宿主 CDP 待补）** | 目录右键查找/替换、新建文件/文件夹；文件与目录右键重命名/删除；参考主流编辑器的确认、废纸篓、路径围栏、冲突/版本保护、标签页同步与 P1 补充；AC-215…AC-222、Q-99…Q-106 | 2026-12-15 |
 | 上游提案 | [上游提案-01-DSH原生代码折叠.md](./上游提案-01-DSH原生代码折叠.md) | v0.1 | **材料完成，待提交上游 issue/PR** | DSH 原生代码折叠 issue/PR 正文（背景/复现/方案 A-C/HTML·CSS·Blade 建议/兼容迁移/验证数据）；当前环境无上游仓库写凭据，未实际创建 issue/PR；不阻塞插件验收 | 2026-12-15 |
 

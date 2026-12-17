@@ -70,6 +70,25 @@
     }
 
     /**
+     * Content sniff for PHP in host plain-body files. A non-`.php` suffix such
+     * as `.php_cs` / `.php_cs.dist`, or an extensionless/unknown file, reaches
+     * the host text renderer. Only an opening `<?php` tag at the start of the
+     * document (after BOM, whitespace, or a leading shebang line) is accepted;
+     * a docs file that merely mentions PHP in the middle stays plain text.
+     * @param {string} text - host-loaded file text.
+     * @returns {'php' | ''}
+     */
+    function phpPlainBodyLanguageFromText(text) {
+      let source = typeof text === 'string' ? text : ''
+      if (source.charCodeAt(0) === 0xFEFF) source = source.slice(1)
+      if (source.startsWith('#!')) {
+        const newline = source.indexOf('\n')
+        source = newline < 0 ? '' : source.slice(newline + 1)
+      }
+      return /^\s*<\?php(?=\s|$)/iu.test(source) ? 'php' : ''
+    }
+
+    /**
      * The highlight language of one host plain-body file. Path-only rules
      * (Dockerfile / Git config) run first; a shell shebang is read from the
      * first line of the host-loaded text and only for extensionless or
@@ -78,7 +97,7 @@
      * shell shebang keeps the host plain text untouched.
      * @param {string} path - decoded file path.
      * @param {string} [text] - host-loaded file text (first line is used).
-     * @returns {'dockerfile' | 'gitconfig' | 'shell' | ''}
+     * @returns {'dockerfile' | 'gitconfig' | 'shell' | 'php' | ''}
      */
     function plainBodyContentLanguage(path, text) {
       const byPath = plainBodyHighlightLanguage(path)
@@ -89,6 +108,7 @@
         && shellShebangLanguageFromText(typeof text === 'string' ? text : '') === 'shell') {
         return 'shell'
       }
+      if (phpPlainBodyLanguageFromText(text) === 'php') return 'php'
       return ''
     }
 
@@ -109,7 +129,19 @@
       return null
     }
 
-    /** Plain-body slot replacement: Dockerfile / Git config tokens or the shell viewer. */
+    /** PHP reaches the plain-body shadow only for unknown/non-PHP suffixes with a real open tag. */
+    function PhpPlainBody(props) {
+      const address = typeof props.resourceAddress === 'string' ? props.resourceAddress : ''
+      const sessionId = address === '' ? '' : navAddressSessionOf(address, FILE_PREFIX) ?? ''
+      const path = address === '' ? '' : navAddressPathOf(address, FILE_PREFIX) ?? ''
+      return h(CodeFoldBody, {
+        ...props,
+        revision: props.content,
+        specialPreview: { id: 'dsh-files-workbench/php-plain', address, sessionId, path, language: 'php' },
+      })
+    }
+
+    /** Plain-body slot replacement: Dockerfile / Git config tokens or a CodeMirror language body. */
     function PlainBodyHighlight(props) {
       const content = props.content
       const tab = props.useTabInfo().tab
@@ -117,8 +149,9 @@
       const path = typeof address === 'string' ? navAddressPathOf(address, FILE_PREFIX) ?? '' : ''
       const text = content?.kind === 'text' ? content.text : ''
       const language = plainBodyContentLanguage(path, text)
-      const shell = language === 'shell' && getSnapshot().features?.codeFolding !== false
-      const highlight = language !== '' && language !== 'shell' && getSnapshot().features?.codeFolding !== false
+      const editorLanguage = language === 'shell' || language === 'php'
+      const useEditor = editorLanguage && getSnapshot().features?.codeFolding !== false
+      const highlight = language !== '' && !editorLanguage && getSnapshot().features?.codeFolding !== false
       const [tokenLines, setTokenLines] = React.useState(null)
       React.useEffect(() => {
         if (!highlight) {
@@ -144,7 +177,7 @@
       /* DOC-23: the shell body needs a CodeMirror editor for folding, so hand
        * the whole host body to the DOC-17 viewer with the shell chunk. It
        * stays inside the host native text preview and toolbar. */
-      if (shell) return h(ShellPlainBody, props)
+      if (useEditor) return language === 'shell' ? h(ShellPlainBody, props) : h(PhpPlainBody, props)
       const params = tab?.navigation?.params
       const target = params !== undefined && 'line' in params ? params.line : undefined
       const styleMap = highlight ? PLAIN_BODY_TOKEN_STYLES[language] : undefined

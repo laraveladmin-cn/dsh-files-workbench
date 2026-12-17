@@ -19,7 +19,7 @@ const model = new Function(`${source}\nreturn {
   JSON_PREVIEW_EXTENSIONS, JSON_PREVIEW_MAX_TREE_NODES, JSON_PREVIEW_MAX_DEPTH,
   jsonPreviewLanguageForPath, jsonPreviewIsSupportedPath, jsonPreviewModeForPath,
   jsonPreviewLooksEmpty, jsonPreviewParse, jsonPreviewVisibleNodes, jsonPreviewContainerIds,
-  jsonPreviewAncestors, jsonPreviewNodeSearchText, jsonPreviewSourceRows,
+  jsonPreviewAncestors, jsonPreviewNodeSearchText, jsonPreviewSourceRows, jsonPreviewSourceFoldRanges,
   jsonPreviewSerialize, jsonPreviewCopyValue, JSON_PREVIEW_COPY_LIMIT,
 }`)()
 
@@ -134,6 +134,56 @@ test('source rows preserve original text and token colors', () => {
   assert.equal(rows[0].segments.some(segment => segment.cls === 'key'), true)
   assert.equal(rows[0].segments.some(segment => segment.cls === 'constant'), true)
   assert.equal(rows[1].line, 2)
+})
+
+test('source fold ranges come from the JSON AST and cover nested blocks only once per line', () => {
+  const text = [
+    '{',
+    '  "a": {',
+    '    "s": "} not a brace [",',
+    '    "arr": [',
+    '      1,',
+    '      {"z": []}',
+    '    ]',
+    '  },',
+    '  "empty": {}',
+    '}',
+  ].join('\n')
+  const parsed = model.jsonPreviewParse(text, 'json5', api)
+  assert.equal(parsed.ok, true)
+  const folds = model.jsonPreviewSourceFoldRanges(parsed.tree)
+  assert.deepEqual(folds.map(range => [range.startLine, range.endLine]), [[1, 10], [2, 8], [4, 7], [6, 6]])
+  for (const range of folds) {
+    assert.equal(text[range.from - 1] === '{' || text[range.from - 1] === '[', true)
+    assert.equal(text[range.to] === '}' || text[range.to] === ']', true)
+  }
+  assert.equal(folds.some(range => range.startLine === 3), false, 'braces inside a string never fold')
+  assert.equal(folds.some(range => range.startLine === 9), false, 'empty containers never fold')
+})
+
+test('minified JSON folds inline and formatted display exposes block-level folds', () => {
+  const minified = '{"a":{"b":1},"arr":[1,2]}'
+  const parsed = model.jsonPreviewParse(minified, 'json', api)
+  const rawFolds = model.jsonPreviewSourceFoldRanges(parsed.tree)
+  assert.equal(rawFolds.length, 1)
+  assert.deepEqual([rawFolds[0].startLine, rawFolds[0].endLine, rawFolds[0].from, rawFolds[0].to], [1, 1, 1, minified.length - 1])
+
+  const formatted = model.jsonPreviewSerialize(parsed.tree, '$', true)
+  const formattedTree = model.jsonPreviewParse(formatted, 'json', api)
+  assert.equal(formattedTree.ok, true)
+  assert.deepEqual(model.jsonPreviewSourceFoldRanges(formattedTree.tree).map(range => range.startLine), [1, 2, 5])
+  assert.ok(formatted.split('\n').length > minified.split('\n').length)
+})
+
+test('source folding is empty for scalars, empty containers and invalid JSON', () => {
+  for (const text of ['1', 'true', 'null', '{}', '[]', '"text"']) {
+    const parsed = model.jsonPreviewParse(text, 'json5', api)
+    assert.equal(parsed.ok, true, text)
+    assert.deepEqual(model.jsonPreviewSourceFoldRanges(parsed.tree), [], text)
+  }
+  const invalid = model.jsonPreviewParse('{ a: }', 'json5', api)
+  assert.equal(invalid.ok, false)
+  assert.deepEqual(model.jsonPreviewSourceFoldRanges(undefined), [])
 })
 
 test('empty/comment-only inputs are recognized as empty', () => {

@@ -29,6 +29,7 @@ const model = new Function('getSnapshot', `${source}\nreturn {
   shellPreviewCanOpen, shellPendingOpen,
   plainBodyHighlightLanguage,
   plainBodyContentLanguage,
+  phpPlainBodyLanguageFromText,
 }`)(() => ({ features }))
 
 test('Dockerfile / Containerfile names are recognised and generic files are not', () => {
@@ -101,6 +102,34 @@ test('host plain-body shebang dispatch recognises shell candidates from the firs
   assert.equal(model.plainBodyContentLanguage('README.md', '#!/bin/sh\n'), '')
   assert.equal(model.plainBodyContentLanguage('Dockerfile', '#!/bin/sh\n'), 'dockerfile')
   assert.equal(model.plainBodyContentLanguage('.git/config', '#!/bin/sh\n'), 'gitconfig')
+})
+
+test('host plain-body content sniff recognises PHP opening tags for .php_cs and unknown suffixes', () => {
+  for (const text of [
+    '<?php\nreturn true;\n',
+    '  \n\t<?php echo 1;\n',
+    '\uFEFF<?php\necho 1;\n',
+    '#!/usr/bin/env php\n<?php\necho 1;\n',
+    '<?php',
+  ]) {
+    assert.equal(model.phpPlainBodyLanguageFromText(text), 'php', JSON.stringify(text.slice(0, 30)))
+  }
+  for (const text of [
+    'A PHP example follows: <?php echo 1; ?>',
+    '# PHP example\n\n```php\n<?php echo 1;\n```',
+    '<?phpx echo 1;',
+    '<?xml version="1.0"?>',
+    '',
+  ]) {
+    assert.equal(model.phpPlainBodyLanguageFromText(text), '', JSON.stringify(text.slice(0, 30)))
+  }
+  assert.equal(model.plainBodyContentLanguage('.php_cs', '<?php\nreturn [];\n'), 'php')
+  assert.equal(model.plainBodyContentLanguage('/vendor/pkg/.php_cs.dist', '\uFEFF<?php\nreturn [];\n'), 'php')
+  assert.equal(model.plainBodyContentLanguage('scripts/php-config', '<?php\nreturn [];\n'), 'php')
+  assert.equal(model.plainBodyContentLanguage('notes.txt', 'PHP example: <?php echo 1;'), '')
+  assert.equal(model.plainBodyContentLanguage('.githooks/post-commit', '#!/bin/sh\nif true; then\n  echo ok\nfi\n'), 'shell')
+  assert.equal(model.plainBodyContentLanguage('Dockerfile', '<?php\n'), 'dockerfile')
+  assert.equal(model.plainBodyContentLanguage('.git/config', '<?php\n'), 'gitconfig')
 })
 
 test('shebang sniff candidates are extensionless or .sample files only', () => {

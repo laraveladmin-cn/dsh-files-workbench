@@ -54,20 +54,21 @@ const editorTheme = EditorView.theme({
   '&': {
     height: '100%',
     color: 'var(--shiki-foreground, var(--dsw-alias-label-primary, inherit))',
-    backgroundColor: 'var(--shiki-background, var(--dsw-alias-bg-base, transparent))',
-    fontFamily: 'var(--ds-font-family-code, ui-monospace, SFMono-Regular, Menlo, monospace)',
-    fontSize: 'inherit',
+    backgroundColor: 'transparent',
+    /* Same typography as DSH's native code / source preview. The host token
+     * follows the user's code-font size setting; hard-coded 11/13px values
+     * made foldable previews look different from the native `.env` code view. */
+    font: 'var(--dsw-font-markdown-code-block, 11px/19px var(--ds-font-family-code, ui-monospace, SFMono-Regular, Menlo, monospace))',
   },
-  '.cm-scroller': { overflow: 'auto', fontFamily: 'inherit' },
-  '.cm-content': { fontFamily: 'inherit', padding: '10px 0' },
-  '.cm-line': { padding: '0 10px' },
+  '.cm-scroller': { overflow: 'auto', font: 'inherit' },
+  '.cm-content': { font: 'inherit', padding: '12px 0' },
+  '.cm-line': { padding: '0 16px 0 8px' },
   '.cm-gutters': {
-    backgroundColor: 'var(--shiki-background, var(--dsw-alias-bg-base, transparent))',
+    backgroundColor: 'var(--dsw-alias-bg-base, transparent)',
     color: 'var(--dsw-alias-label-tertiary, var(--shiki-token-comment))',
-    border: 'none',
-    borderRight: '1px solid var(--dsw-alias-border-l1, transparent)',
+    border: '0',
   },
-  '.cm-lineNumbers .cm-gutterElement': { padding: '0 10px 0 8px' },
+  '.cm-lineNumbers .cm-gutterElement': { padding: '0 8px 0 16px' },
   '.cm-foldGutter .cm-gutterElement': { padding: '0 5px', cursor: 'pointer' },
   '.cm-foldPlaceholder': {
     backgroundColor: 'var(--dsw-alias-bg-layer-3, transparent)',
@@ -116,9 +117,64 @@ const editorTheme = EditorView.theme({
   '.dsh-fw-dockerfile-variable': { color: 'var(--shiki-token-constant)' },
   '.dsh-fw-dockerfile-flag': { color: 'var(--shiki-token-keyword)' },
   '.dsh-fw-dockerfile-heredoc': { color: 'var(--shiki-token-string)' },
+  /* JSON/JSON5 source view: Momoa tokens passed by the JSON renderer. */
+  '.dsh-fw-json-comment': { color: 'var(--shiki-token-comment)', fontStyle: 'italic' },
+  '.dsh-fw-json-string': { color: 'var(--shiki-token-string)' },
+  '.dsh-fw-json-key': { color: 'var(--shiki-token-property-name, var(--shiki-token-function))' },
+  '.dsh-fw-json-constant': { color: 'var(--shiki-token-constant)' },
+  '.dsh-fw-json-identifier': { color: 'var(--shiki-token-variable-name, var(--dsw-alias-label-primary))' },
+  '.dsh-fw-json-punctuation': { color: 'var(--shiki-token-punctuation)' },
 })
 
 const wrapCompartment = new Compartment()
+
+const JSON_TOKEN_CLASSES = new Set(['comment', 'string', 'key', 'constant', 'identifier', 'punctuation'])
+
+/**
+ * Static token decorations for the JSON/JSON5 source renderer. Momoa already
+ * tokenized the same text; mapping those UTF-16 offsets keeps the JSON preview
+ * colours on the host `--shiki-token-*` palette without loading a JS grammar.
+ */
+function sourceTokenDecorations(docLength, ranges) {
+  if (!Array.isArray(ranges) || ranges.length === 0) return Decoration.none
+  const marks = []
+  for (const range of ranges) {
+    if (range === null || typeof range !== 'object' || !JSON_TOKEN_CLASSES.has(range.cls)) continue
+    const from = Math.max(0, Math.min(docLength, Number(range.start)))
+    const to = Math.max(0, Math.min(docLength, Number(range.end)))
+    if (!(to > from)) continue
+    marks.push(Decoration.mark({ class: 'dsh-fw-json-' + range.cls }).range(from, to))
+  }
+  marks.sort((left, right) => left.from - right.from || left.to - right.to)
+  return marks.length === 0 ? Decoration.none : Decoration.set(marks, true)
+}
+
+/**
+ * Fold JSON/JSON5 containers from the offsets/lines of the Momoa AST. The
+ * fold starts just after `{`/`[` and stops before its closing bracket so the
+ * collapsed line still shows the structural brackets. One range per line:
+ * when containers share a start line the outermost (largest) wins.
+ */
+function sourceFoldExtension(ranges) {
+  const byLine = new Map()
+  for (const range of Array.isArray(ranges) ? ranges : []) {
+    if (range === null || typeof range !== 'object') continue
+    const line = Number(range.startLine)
+    const from = Number(range.from)
+    const to = Number(range.to)
+    if (!Number.isInteger(line) || line < 1 || !Number.isFinite(from) || !Number.isFinite(to) || !(to > from)) continue
+    const previous = byLine.get(line)
+    if (previous === undefined || to - from > previous.to - previous.from) byLine.set(line, { from, to })
+  }
+  return foldService.of((state, lineStart) => {
+    const line = state.doc.lineAt(lineStart)
+    const range = byLine.get(line.number)
+    if (range === undefined) return null
+    const from = Math.max(line.from, Math.min(state.doc.length, range.from))
+    const to = Math.max(from, Math.min(state.doc.length, range.to))
+    return to > from ? { from, to } : null
+  })
+}
 
 /* Search decoration state (DOC-12 integration). The main client computes
  * offsets and dispatches them here; the decorations are plain marks, never
@@ -158,8 +214,11 @@ const searchField = StateField.define({
  */
 export function mountEditor(options) {
   const {
-    parent, doc, languageExtensions = [], wrap = true, ariaLabel = 'Code preview', onUpdate,
+    parent, doc, languageExtensions = [], foldRanges = [], tokenRanges = [], wrap = true,
+    ariaLabel = 'Code preview', onUpdate,
   } = options
+  const sourceFold = Array.isArray(foldRanges) && foldRanges.length > 0 ? sourceFoldExtension(foldRanges) : []
+  const sourceTokens = sourceTokenDecorations(typeof doc === 'string' ? doc.length : 0, tokenRanges)
   const state = EditorState.create({
     doc,
     extensions: [
@@ -181,6 +240,8 @@ export function mountEditor(options) {
       }),
       keymap.of([...foldKeymap]),
       ...(Array.isArray(languageExtensions) ? languageExtensions : []),
+      ...(Array.isArray(sourceFold) ? sourceFold : [sourceFold]),
+      EditorView.decorations.of(sourceTokens),
       searchField,
       EditorView.decorations.from(searchField),
       EditorView.updateListener.of(update => {

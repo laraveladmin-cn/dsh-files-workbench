@@ -1,0 +1,7 @@
+# Docker build context
+.git
+.docker/data/
+**/node_modules
+!keep/node_modules/README.md
+*.log
+build/[a-z]*

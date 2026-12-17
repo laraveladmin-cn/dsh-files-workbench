@@ -15,6 +15,7 @@ const modelSource = readFileSync(join(ROOT, 'src/client', '82-code-fold-model.js
   + '\n' + readFileSync(join(ROOT, 'src/client', '92-config-model.js'), 'utf8')
 const model = new Function(`${modelSource}\nreturn {
   CONFIG_PREVIEW_ID, CONFIG_PREVIEW_EXTENSIONS, CONFIG_PREVIEW_ENV_SUFFIXES,
+  CONFIG_PREVIEW_IGNORE_SUFFIXES, CONFIG_PREVIEW_GITATTRIBUTES_SUFFIXES,
   configPreviewLanguageForPath, configPreviewClaimableExtensions,
   configPreviewTokenize, configPreviewNormalizeLines,
 }`)()
@@ -38,6 +39,17 @@ test('.env and .env.* are dotenv while bare .example is never a language', () =>
   assert.equal(model.configPreviewLanguageForPath('C:\\app\\.env.testing'), 'dotenv')
   assert.equal(model.configPreviewLanguageForPath('app.env'), 'dotenv')
   assert.equal(model.configPreviewLanguageForPath('.gitignore'), 'gitignore')
+  assert.equal(model.configPreviewLanguageForPath('.dockerignore'), 'gitignore')
+  assert.equal(model.configPreviewLanguageForPath('foo.dockerignore'), 'gitignore')
+  assert.equal(model.configPreviewLanguageForPath('.npmignore'), 'gitignore')
+  assert.equal(model.configPreviewLanguageForPath('.prettierignore'), 'gitignore')
+  assert.equal(model.configPreviewLanguageForPath('.vscodeignore'), 'gitignore')
+  assert.equal(model.configPreviewLanguageForPath('.gitattributes'), 'gitattributes')
+  assert.equal(model.configPreviewLanguageForPath('dir/.GITATTRIBUTES'), 'gitattributes')
+  assert.equal(model.configPreviewLanguageForPath('.dockerignore.example'), 'gitignore')
+  assert.equal(model.configPreviewLanguageForPath('.gitattributes.example'), 'gitattributes')
+  assert.equal(model.configPreviewLanguageForPath('.npmrc'), '')
+  assert.equal(model.configPreviewLanguageForPath('.envrc'), '')
   assert.equal(model.configPreviewLanguageForPath('config.example'), '')
   assert.equal(model.configPreviewLanguageForPath('model.example'), '')
   assert.equal(model.configPreviewLanguageForPath('foo.example'), '')
@@ -56,9 +68,7 @@ test('.example is stripped exactly once before re-evaluating the name', () => {
   assert.equal(model.configPreviewLanguageForPath('config.json.example.example'), '')
   assert.equal(model.configPreviewLanguageForPath('foo.example.example'), '')
   assert.equal(model.configPreviewLanguageForPath('.env.example.example'), 'dotenv')
-  // Other ignore-family names stay out of this round (P1).
-  assert.equal(model.configPreviewLanguageForPath('.dockerignore'), '')
-  assert.equal(model.configPreviewLanguageForPath('.npmignore'), '')
+  assert.equal(model.configPreviewLanguageForPath('.dockerignore.example.example'), '')
 })
 
 test('the fallback claims only dotenv/ignore compound suffixes, never bare example', () => {
@@ -66,7 +76,8 @@ test('the fallback claims only dotenv/ignore compound suffixes, never bare examp
   for (const required of [
     'env.example', 'env.sample', 'env.template', 'env.dist',
     'env.local', 'env.development', 'env.production', 'env.testing',
-    'gitignore', 'gitignore.example',
+    'gitignore', 'gitignore.example', 'dockerignore', 'dockerignore.example',
+    'npmignore', 'prettierignore', 'vscodeignore', 'gitattributes', 'gitattributes.example',
   ]) {
     assert.ok(extensions.includes(required), `missing suffix ${required}`)
   }
@@ -78,7 +89,15 @@ test('the fallback claims only dotenv/ignore compound suffixes, never bare examp
   assert.equal(new Set(extensions).size, extensions.length, 'suffix list must be unique')
   for (const suffix of extensions) {
     const language = model.configPreviewLanguageForPath('.' + suffix)
-    assert.ok(language === 'dotenv' || language === 'gitignore', `${suffix} resolved to ${language}`)
+    assert.ok(language === 'dotenv' || language === 'gitignore' || language === 'gitattributes', `${suffix} resolved to ${language}`)
+  }
+  for (const suffix of model.CONFIG_PREVIEW_IGNORE_SUFFIXES) {
+    assert.equal(model.configPreviewLanguageForPath('.' + suffix), 'gitignore', suffix)
+    assert.ok(extensions.includes(suffix), `missing ignore suffix ${suffix}`)
+  }
+  for (const suffix of model.CONFIG_PREVIEW_GITATTRIBUTES_SUFFIXES) {
+    assert.equal(model.configPreviewLanguageForPath('.' + suffix), 'gitattributes', suffix)
+    assert.ok(extensions.includes(suffix), `missing attributes suffix ${suffix}`)
   }
 })
 
@@ -111,11 +130,11 @@ test('the dotenv fixture covers comments, keys, =, values, quotes, export, escap
   const appName = rowOf(rows, 'APP_NAME=')
   assert.equal(appName.segments.find(segment => segment.text === 'APP_NAME').cls, 'key')
   assert.equal(appName.segments.find(segment => segment.text === '=').cls, 'operator')
-  assert.equal(appName.segments.find(segment => segment.text === 'Example Admin').cls, 'string')
+  assert.equal(appName.segments.find(segment => segment.text === 'Example Admin').cls, 'value')
 
   const spaced = rowOf(rows, 'DB_HOST = mysql')
   assert.equal(spaced.segments.find(segment => segment.text === 'DB_HOST').cls, 'key')
-  assert.ok(spaced.segments.some(segment => segment.cls === 'string' && segment.text === 'mysql'))
+  assert.ok(spaced.segments.some(segment => segment.cls === 'value' && segment.text === 'mysql'))
 
   const quoted = rowOf(rows, 'MAIL_FROM=')
   assert.ok(quoted.segments.some(segment => segment.cls === 'quote' && segment.text === '"'))
@@ -127,11 +146,13 @@ test('the dotenv fixture covers comments, keys, =, values, quotes, export, escap
   const escapeRow = rowOf(rows, 'WELCOME_MSG=')
   assert.ok(escapeRow.segments.some(segment => segment.cls === 'escape' && segment.text === '\\"'))
   assert.ok(escapeRow.segments.some(segment => segment.cls === 'escape' && segment.text === '\\n'))
-  assert.ok(escapeRow.segments.some(segment => segment.cls === 'variable' && segment.text === '${APP_NAME}'))
+  assert.ok(escapeRow.segments.some(segment => segment.cls === 'keyword' && segment.text === '${'))
+  assert.ok(escapeRow.segments.some(segment => segment.cls === 'string' && segment.text === 'APP_NAME'))
 
   const dsn = rowOf(rows, 'DB_DSN=')
-  assert.ok(dsn.segments.some(segment => segment.cls === 'variable' && segment.text === '${DB_USER}'))
-  assert.ok(dsn.segments.some(segment => segment.cls === 'variable' && segment.text === '${DB_DATABASE}'))
+  assert.ok(dsn.segments.some(segment => segment.cls === 'keyword' && segment.text === '${'))
+  assert.ok(dsn.segments.some(segment => segment.cls === 'string' && segment.text === 'DB_USER'))
+  assert.ok(dsn.segments.some(segment => segment.cls === 'string' && segment.text === 'DB_DATABASE'))
 
   const empty = rowOf(rows, 'REDIS_PASSWORD=')
   assert.equal(empty.segments[empty.segments.length - 1].cls, 'operator')
@@ -139,7 +160,7 @@ test('the dotenv fixture covers comments, keys, =, values, quotes, export, escap
   const inline = rowOf(rows, 'CACHE_DRIVER=')
   assert.equal(inline.segments[inline.segments.length - 1].cls, 'comment')
   assert.equal(inline.segments[inline.segments.length - 1].text, '# local cache')
-  assert.ok(inline.segments.some(segment => segment.cls === 'string' && segment.text === 'redis'))
+  assert.ok(inline.segments.some(segment => segment.cls === 'value' && segment.text === 'redis'))
 
   const exported = rowOf(rows, 'export EXPORTED_FLAG=')
   assert.equal(exported.segments.find(segment => segment.text === 'export').cls, 'keyword')
@@ -150,7 +171,7 @@ test('the dotenv fixture covers comments, keys, =, values, quotes, export, escap
   assert.ok(indented.segments.some(segment => segment.cls === 'comment'))
 
   const literalHash = rowOf(rows, 'INLINE_without_space=')
-  assert.ok(literalHash.segments.some(segment => segment.cls === 'string' && segment.text === 'abc#def'))
+  assert.ok(literalHash.segments.some(segment => segment.cls === 'value' && segment.text === 'abc#def'))
 })
 
 test('the gitignore fixture covers comments, negation, slash forms, globs and escapes', () => {
@@ -216,6 +237,44 @@ test('the gitignore fixture covers comments, negation, slash forms, globs and es
 
   const middle = rowOf(rows, 'foo/**/bar')
   assert.deepEqual(classesOf(middle), ['path', 'slash', 'glob', 'slash', 'path'])
+})
+
+test('the dockerignore fixture reuses ignore syntax without misclassifying other files', () => {
+  const text = readFileSync(join(ROOT, 'test/fixtures/ignore/.dockerignore'), 'utf8')
+  const rows = model.configPreviewTokenize(text, 'gitignore')
+  assert.ok(rows.length >= 7)
+  for (const row of rows) assert.equal(segmentsText(row), row.text, `line ${row.line} must round-trip`)
+  assert.deepEqual(classesOf(rows.find(row => row.text === '.git')), ['path'])
+  assert.deepEqual(classesOf(rowOf(rows, '.docker/data/')), ['path', 'slash', 'path', 'directory'])
+  assert.deepEqual(classesOf(rowOf(rows, '!keep/')), ['negation', 'path', 'slash', 'path', 'slash', 'path'])
+  assert.equal(rowOf(rows, '**/node_modules').segments[0].cls, 'glob')
+  assert.equal(rowOf(rows, '*.log').segments[0].cls, 'glob')
+  assert.ok(rowOf(rows, 'build/[a-z]*').segments.some(segment => segment.cls === 'charclass'))
+})
+
+test('the gitattributes fixture distinguishes patterns, quoted paths, attributes and macros', () => {
+  const text = readFileSync(join(ROOT, 'test/fixtures/gitattributes/gitattributes.txt'), 'utf8')
+  const rows = model.configPreviewTokenize(text, 'gitattributes')
+  assert.equal(rows.length, 9)
+  for (const row of rows) assert.equal(segmentsText(row), row.text, `line ${row.line} must round-trip`)
+
+  assert.deepEqual(classesOf(rows.find(row => row.text.startsWith('# Attributes'))), ['comment'])
+  assert.deepEqual(classesOf(rowOf(rows, '* text=auto')), ['glob', 'plain', 'attribute', 'operator', 'attrvalue'])
+  assert.deepEqual(classesOf(rowOf(rows, '*.png binary')), ['glob', 'path', 'plain', 'attribute'])
+  assert.deepEqual(classesOf(rowOf(rows, '*.jpg ')), ['glob', 'path', 'plain', 'operator', 'attribute', 'plain', 'attribute', 'operator', 'attrvalue'])
+  const glob = rowOf(rows, 'docs/**/notes?.md')
+  assert.deepEqual(classesOf(glob), ['path', 'slash', 'glob', 'slash', 'path', 'glob', 'path', 'plain', 'negation', 'attribute', 'plain', 'attribute', 'operator', 'attrvalue'])
+  assert.ok(glob.segments.some(segment => segment.cls === 'attrvalue' && segment.text === 'Markdown'))
+
+  const quoted = rowOf(rows, '"path with space.txt"')
+  assert.deepEqual(classesOf(quoted).slice(0, 3), ['quote', 'path', 'quote'])
+  assert.equal(quoted.segments[1].text, 'path with space.txt')
+
+  const macro = rowOf(rows, '[attr]custom')
+  assert.deepEqual(classesOf(macro), ['keyword', 'attribute', 'plain', 'operator', 'attribute', 'plain', 'operator', 'attribute'])
+  assert.deepEqual(classesOf(rowOf(rows, '/root-only')), ['anchor', 'path', 'plain', 'attribute'])
+  assert.deepEqual(classesOf(rowOf(rows, '\\#hash.txt')), ['escape', 'path', 'plain', 'attribute'])
+  assert.deepEqual(model.configPreviewTokenize('', 'gitattributes'), [])
 })
 
 test('malformed or unsupported input falls back to plain rows without throwing', () => {

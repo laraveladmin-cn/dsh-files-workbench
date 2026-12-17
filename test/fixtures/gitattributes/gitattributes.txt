@@ -1,0 +1,9 @@
+# Attributes fixture
+* text=auto
+*.png binary
+*.jpg -text diff=jpg
+docs/**/notes?.md !export-ignore linguist-language=Markdown
+"path with space.txt" text eol=lf
+[attr]custom -text -diff
+/root-only export-ignore
+\#hash.txt export-ignore

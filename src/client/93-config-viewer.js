@@ -6,18 +6,17 @@
     const configPreviewStyle = {
       root: {
         display: 'flex', flexDirection: 'column', height: '100%', minHeight: 0,
-        background: 'var(--shiki-background, var(--dsw-alias-bg-base, transparent))',
+        background: 'transparent',
         color: 'var(--shiki-foreground, var(--dsw-alias-label-primary, inherit))',
-        fontFamily: 'var(--ds-font-family-code, ui-monospace, SFMono-Regular, Menlo, monospace)',
-        fontSize: 13,
+        font: 'var(--dsw-font-markdown-code-block, 11px/19px var(--ds-font-family-code, ui-monospace, SFMono-Regular, Menlo, monospace))',
       },
-      scroller: { flex: '1 1 auto', minHeight: 0, overflow: 'auto', padding: '8px 0' },
-      row: { display: 'flex', alignItems: 'baseline', minHeight: '1.6em', lineHeight: 1.6 },
+      scroller: { flex: '1 1 auto', minHeight: 0, overflow: 'auto', padding: '12px 0' },
+      row: { display: 'flex', alignItems: 'baseline', minHeight: '1lh' },
       gutter: {
-        width: 44, flex: '0 0 44px', textAlign: 'right', paddingRight: 10,
+        minWidth: 44, flex: '0 0 auto', textAlign: 'right', padding: '0 8px 0 16px',
         color: 'var(--dsw-alias-label-tertiary, inherit)', userSelect: 'none',
       },
-      line: { flex: '1 1 auto', minWidth: 0, paddingRight: 12, whiteSpace: 'pre' },
+      line: { flex: '1 1 auto', minWidth: 0, paddingRight: 16, whiteSpace: 'pre' },
       wrappedLine: { whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' },
       status: {
         padding: 14, color: 'var(--dsw-alias-label-tertiary, inherit)',
@@ -38,22 +37,24 @@
     /* Only the host theme's shiki token variables, each with a label fallback. */
     const CONFIG_PREVIEW_TOKEN_COLORS = {
       comment: 'var(--shiki-token-comment, var(--dsw-alias-label-tertiary, inherit))',
-      key: 'var(--shiki-token-function, var(--shiki-token-parameter, var(--dsw-alias-label-primary, inherit)))',
+      key: 'var(--shiki-foreground, var(--dsw-alias-label-primary, inherit))',
       keyword: 'var(--shiki-token-keyword, var(--dsw-alias-label-primary, inherit))',
       negation: 'var(--shiki-token-keyword, var(--dsw-alias-label-primary, inherit))',
       anchor: 'var(--shiki-token-keyword, var(--dsw-alias-label-primary, inherit))',
-      operator: 'var(--shiki-token-punctuation, var(--dsw-alias-label-tertiary, inherit))',
+      operator: 'var(--shiki-token-keyword, var(--dsw-alias-label-primary, inherit))',
       punctuation: 'var(--shiki-token-punctuation, var(--dsw-alias-label-tertiary, inherit))',
-      quote: 'var(--shiki-token-punctuation, var(--dsw-alias-label-tertiary, inherit))',
+      quote: 'var(--shiki-token-string-expression, var(--shiki-token-string, var(--dsw-alias-label-primary, inherit)))',
       slash: 'var(--shiki-token-punctuation, var(--dsw-alias-label-tertiary, inherit))',
       directory: 'var(--shiki-token-punctuation, var(--dsw-alias-label-tertiary, inherit))',
-      string: 'var(--shiki-token-string, var(--dsw-alias-label-primary, inherit))',
-      value: 'var(--shiki-token-string, var(--dsw-alias-label-primary, inherit))',
+      string: 'var(--shiki-token-string-expression, var(--shiki-token-string, var(--dsw-alias-label-primary, inherit)))',
+      value: 'var(--shiki-foreground, var(--dsw-alias-label-primary, inherit))',
       path: 'var(--shiki-token-string, var(--dsw-alias-label-primary, inherit))',
-      variable: 'var(--shiki-token-constant, var(--dsw-alias-label-primary, inherit))',
+      variable: 'var(--shiki-foreground, var(--dsw-alias-label-primary, inherit))',
       escape: 'var(--shiki-token-string-expression, var(--dsw-alias-label-primary, inherit))',
       glob: 'var(--shiki-token-keyword, var(--dsw-alias-label-primary, inherit))',
       charclass: 'var(--shiki-token-string-expression, var(--dsw-alias-label-primary, inherit))',
+      attribute: 'var(--shiki-token-function, var(--dsw-alias-label-primary, inherit))',
+      attrvalue: 'var(--shiki-token-string-expression, var(--shiki-token-string, var(--dsw-alias-label-primary, inherit)))',
       plain: 'inherit',
     }
 
@@ -156,7 +157,9 @@
         setRetryTick(value => value + 1)
       }
 
-      const displayLanguage = language === 'dotenv' || language === 'gitignore' ? language : 'plain'
+      const displayLanguage = language === 'dotenv' || language === 'gitignore' || language === 'gitattributes'
+        ? language
+        : 'plain'
       if (state.phase === 'loading') {
         return h('div', {
           ref: rootRef, style: configPreviewStyle.root,

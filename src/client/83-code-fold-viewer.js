@@ -13,9 +13,9 @@
     const codeFoldStyle = {
       root: {
         display: 'flex', flexDirection: 'column', height: '100%', minHeight: 0,
-        background: 'var(--shiki-background, var(--dsw-alias-bg-base, transparent))',
+        background: 'transparent',
         color: 'var(--shiki-foreground, var(--dsw-alias-label-primary, inherit))',
-        fontFamily: 'var(--ds-font-family-code, ui-monospace, SFMono-Regular, Menlo, monospace)',
+        font: 'var(--dsw-font-markdown-code-block, 11px/19px var(--ds-font-family-code, ui-monospace, SFMono-Regular, Menlo, monospace))',
       },
       toolbar: {
         display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap',

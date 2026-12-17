@@ -242,6 +242,36 @@
       return tree.nodes.filter(node => node.isContainer === true).map(node => node.id)
     }
 
+    /**
+     * Fold ranges for the source view, derived from the same Momoa AST as the
+     * tree. Non-empty objects and arrays fold between (not including) their
+     * opening and closing brackets, so a collapsed line still reads `{…}`.
+     * A formatted document has one fold per opening line; a minified document
+     * still folds its root inline. When several containers start on one line,
+     * the outermost (largest) range wins because CodeMirror's gutter has one
+     * marker per line.
+     * @returns {{startLine: number, endLine: number, from: number, to: number}[]}
+     */
+    function jsonPreviewSourceFoldRanges(tree) {
+      if (tree === undefined || tree === null || !Array.isArray(tree.nodes)) return []
+      const byLine = new Map()
+      for (const node of tree.nodes) {
+        if (node === null || typeof node !== 'object') continue
+        if (node.isContainer !== true || !Array.isArray(node.children) || node.children.length === 0) continue
+        const from = Number(node.start) + 1
+        const to = Number(node.end) - 1
+        const startLine = Number(node.startLine)
+        const endLine = Number(node.endLine)
+        if (!Number.isInteger(startLine) || startLine < 1 || !Number.isInteger(endLine) || endLine < startLine) continue
+        if (!Number.isFinite(from) || !Number.isFinite(to) || !(to > from)) continue
+        const previous = byLine.get(startLine)
+        if (previous === undefined || to - from > previous.to - previous.from) {
+          byLine.set(startLine, { startLine, endLine, from, to })
+        }
+      }
+      return [...byLine.values()].sort((left, right) => left.startLine - right.startLine)
+    }
+
     /** Ancestor ids of one node, nearest last. */
     function jsonPreviewAncestors(tree, nodeId) {
       const result = []
