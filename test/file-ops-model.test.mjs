@@ -15,7 +15,7 @@ const model = new Function('FILE_PREFIX', `${source}
 return {
   fileOpsCompileQuery, fileOpsFindMatchesInLine, fileOpsSplitLines, fileOpsSnippet,
   fileOpsScanText, fileOpsReplaceText, fileOpsDecodeBytes, fileOpsWithBom,
-  fileOpsValidateName, fileOpsBasename, fileOpsDirname, fileOpsJoinPath,
+  fileOpsValidateName, fileOpsBasename, fileOpsDirname, fileOpsJoinPath, fileOpsSamePath,
   fileOpsPathUnder, fileOpsRewriteAddress, fileOpsCompileGlob, fileOpsGlobMatch,
   fileOpsSplitGlobs, fileOpsParseGitignore, fileOpsGitignoreIgnored,
   fileOpsDefaultIgnoredName, fileOpsErrorKey, FILE_OPS_MAX_MATCHES,
@@ -154,5 +154,20 @@ test('paths and file addresses follow a renamed file or directory', () => {
   assert.deepEqual(model.fileOpsSplitLines('a\r\nb\n'), [{ text: 'a', eol: '\r\n' }, { text: 'b', eol: '\n' }])
   assert.equal(model.fileOpsErrorKey('reserved'), 'errReserved')
   assert.equal(model.fileOpsErrorKey('stale'), 'errStale')
+  assert.equal(model.fileOpsErrorKey('into-self'), 'errIntoSelf')
+  assert.equal(model.fileOpsErrorKey('source-outside'), 'errSourceOutside')
+  assert.equal(model.fileOpsErrorKey('cross-device'), 'errCrossDevice')
+  assert.equal(model.fileOpsErrorKey('too-many'), 'errTooMany')
+  assert.equal(model.fileOpsErrorKey('too-deep'), 'errTooDeep')
+  assert.equal(model.fileOpsErrorKey('unsupported-type'), 'errUnsupportedType')
+  assert.equal(model.fileOpsErrorKey('busy'), 'errBusy')
   assert.equal(model.FILE_OPS_MAX_MATCHES, 5000)
+})
+
+test('workspace-root comparisons tolerate trailing separators and case on macOS/Windows only', () => {
+  assert.equal(model.fileOpsSamePath('/ws/', '/ws', 'linux'), true)
+  assert.equal(model.fileOpsSamePath('/ws/Project', '/ws/project', 'darwin'), true)
+  assert.equal(model.fileOpsSamePath('/ws/Project', '/ws/project', 'linux'), false)
+  assert.equal(model.fileOpsSamePath('', '', 'linux'), false)
+  assert.equal(model.fileOpsSamePath('/ws', '/ws/sub', 'linux'), false)
 })

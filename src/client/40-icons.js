@@ -241,3 +241,23 @@
       h('path', { d: 'M2.2 4.2a1 1 0 0 1 1-1h3l1.4 1.6h5.2a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1H3.2a1 1 0 0 1-1-1Z' }),
       h('path', { d: 'M8 7.2v3.8M6.1 9.1h3.8' }))
     }
+
+    /* Cut and paste for the DOC-26 tree clipboard, matching the menu glyph box. */
+    function IconCut({ size = 16 }) {
+      return h('svg', {
+        width: size, height: size, viewBox: '0 0 16 16', fill: 'none', stroke: 'currentColor',
+        strokeWidth: 1.4, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': 'true',
+      },
+      h('circle', { cx: 4.3, cy: 11.8, r: 2 }),
+      h('circle', { cx: 11.7, cy: 11.8, r: 2 }),
+      h('path', { d: 'M5.8 10.3 11 2.2M10.2 10.3 5 2.2' }))
+    }
+
+    function IconPaste({ size = 16 }) {
+      return h('svg', {
+        width: size, height: size, viewBox: '0 0 16 16', fill: 'none', stroke: 'currentColor',
+        strokeWidth: 1.4, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': 'true',
+      },
+      h('rect', { x: 3.2, y: 3.4, width: 9.6, height: 10.4, rx: 1.4 }),
+      h('path', { d: 'M5.8 3.4V2.3h4.4v1.1M5.7 7.3h4.6M5.7 10h4.6' }))
+    }

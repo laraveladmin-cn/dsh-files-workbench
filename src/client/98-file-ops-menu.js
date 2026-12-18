@@ -1,13 +1,17 @@
         /* ------------------------------------------- file operations menu */
 
         /* DOC-19 shared file/directory menu rows: two host context-menu
-         * providers, their four icon cells and the fileManagement switch gate. */
+         * providers, their icon cells and the fileManagement switch gate.
+         * DOC-26 adds Cut/Copy/Paste and the blank-tree/clipboard/drop entry. */
         const FILE_OPS_ICON_FIND = 'dsh-files-workbench/find'
         const FILE_OPS_ICON_REPLACE = 'dsh-files-workbench/replace'
         const FILE_OPS_ICON_RENAME = 'dsh-files-workbench/rename'
         const FILE_OPS_ICON_DELETE = 'dsh-files-workbench/delete'
         const FILE_OPS_ICON_NEW_FILE = 'dsh-files-workbench/new-file'
         const FILE_OPS_ICON_NEW_FOLDER = 'dsh-files-workbench/new-folder'
+        const FILE_OPS_ICON_CUT = 'dsh-files-workbench/cut'
+        const FILE_OPS_ICON_COPY = 'dsh-files-workbench/copy'
+        const FILE_OPS_ICON_PASTE = 'dsh-files-workbench/paste'
 
         /** Register the shared file/directory menu rows behind the fileManagement switch. */
         function installFileOpsMenu() {
@@ -22,12 +26,44 @@
               isDirectory: isDirectory === true,
             })
           }
+          const validValue = value => getSnapshot().features?.fileManagement !== false
+            && value !== undefined && value !== null
+            && typeof value.sessionId === 'string' && value.sessionId !== ''
+            && typeof value.path === 'string' && value.path !== ''
+          const cutAction = (value, isDirectory) => ({
+            id: 'cut',
+            label: fileOpsText('cut'),
+            icon: { key: FILE_OPS_ICON_CUT },
+            failureLabel: fileOpsText('errIo'),
+            run: () => {
+              fileOpsClipboardSet('cut', {
+                sessionId: value.sessionId, path: value.path, isDirectory: isDirectory === true,
+              })
+            },
+          })
+          const copyAction = (value, isDirectory) => ({
+            id: 'copy',
+            label: fileOpsText('copy'),
+            icon: { key: FILE_OPS_ICON_COPY },
+            failureLabel: fileOpsText('errIo'),
+            run: () => {
+              fileOpsClipboardSet('copy', {
+                sessionId: value.sessionId, path: value.path, isDirectory: isDirectory === true,
+              })
+            },
+          })
+          const pasteAction = value => ({
+            id: 'paste',
+            label: fileOpsText('paste'),
+            icon: { key: FILE_OPS_ICON_PASTE },
+            failureLabel: fileOpsText('errIo'),
+            run: () => fileOpsPasteInto(value.sessionId, fileOpsAbsolutePath(value.sessionId, value.path)),
+          })
           const resolveFile = value => {
-            if (getSnapshot().features?.fileManagement === false) return []
-            if (value === undefined || value === null) return []
-            if (typeof value.sessionId !== 'string' || value.sessionId === '') return []
-            if (typeof value.path !== 'string' || value.path === '') return []
+            if (!validValue(value)) return []
             return [
+              cutAction(value, false),
+              copyAction(value, false),
               {
                 id: 'rename',
                 label: fileOpsText('rename'),
@@ -46,11 +82,9 @@
             ]
           }
           const resolveDirectory = value => {
-            if (getSnapshot().features?.fileManagement === false) return []
-            if (value === undefined || value === null) return []
-            if (typeof value.sessionId !== 'string' || value.sessionId === '') return []
-            if (typeof value.path !== 'string' || value.path === '') return []
-            return [
+            if (!validValue(value)) return []
+            const isRoot = fileOpsIsWorkspaceRoot(value.sessionId, value.path)
+            const actions = [
               {
                 id: 'new-file',
                 label: fileOpsText('newFile'),
@@ -65,6 +99,9 @@
                 failureLabel: fileOpsText('errIo'),
                 run: open('newFolder', value, true),
               },
+            ]
+            if (fileOpsClipboardFor(value.sessionId) !== null) actions.push(pasteAction(value))
+            actions.push(
               {
                 id: 'find-in-files',
                 label: fileOpsText('findInFiles'),
@@ -79,22 +116,31 @@
                 failureLabel: fileOpsText('errIo'),
                 run: open('replace', value, true),
               },
-              {
-                id: 'rename',
-                label: fileOpsText('rename'),
-                icon: { key: FILE_OPS_ICON_RENAME },
-                failureLabel: fileOpsText('errIo'),
-                run: open('rename', value, true),
-              },
-              {
-                id: 'delete',
-                label: fileOpsText('delete'),
-                icon: { key: FILE_OPS_ICON_DELETE },
-                danger: true,
-                failureLabel: fileOpsText('errIo'),
-                run: open('delete', value, true),
-              },
-            ]
+            )
+            /* The root cannot be renamed, deleted, moved or copied as an
+             * entry; keep New/Paste/Find/Replace plus the host reveal/path rows. */
+            if (!isRoot) {
+              actions.push(
+                cutAction(value, true),
+                copyAction(value, true),
+                {
+                  id: 'rename',
+                  label: fileOpsText('rename'),
+                  icon: { key: FILE_OPS_ICON_RENAME },
+                  failureLabel: fileOpsText('errIo'),
+                  run: open('rename', value, true),
+                },
+                {
+                  id: 'delete',
+                  label: fileOpsText('delete'),
+                  icon: { key: FILE_OPS_ICON_DELETE },
+                  danger: true,
+                  failureLabel: fileOpsText('errIo'),
+                  run: open('delete', value, true),
+                },
+              )
+            }
+            return actions
           }
           const register = () => {
             try {
@@ -117,11 +163,15 @@
                 ctx.slots.register({ name: 'contextMenu.icon', key: FILE_OPS_ICON_DELETE }, () => h(IconTrash, { size: 14 })),
                 ctx.slots.register({ name: 'contextMenu.icon', key: FILE_OPS_ICON_NEW_FILE }, () => h(IconFilePlus, { size: 14 })),
                 ctx.slots.register({ name: 'contextMenu.icon', key: FILE_OPS_ICON_NEW_FOLDER }, () => h(IconFolderPlus, { size: 14 })),
+                ctx.slots.register({ name: 'contextMenu.icon', key: FILE_OPS_ICON_CUT }, () => h(IconCut, { size: 14 })),
+                ctx.slots.register({ name: 'contextMenu.icon', key: FILE_OPS_ICON_COPY }, () => h(IconCopy, { size: 14 })),
+                ctx.slots.register({ name: 'contextMenu.icon', key: FILE_OPS_ICON_PASTE }, () => h(IconPaste, { size: 14 })),
               ])
               if (typeof iconEffect === 'function') disposers.push(iconEffect)
             } catch (_error) {
               /* The menu service is optional; the feature stays callable elsewhere. */
             }
+            disposers.push(installFileOpsTreeEvents())
           }
           const dispose = () => {
             for (const release of disposers.splice(0).reverse()) {

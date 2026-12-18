@@ -19,6 +19,7 @@ import { randomBytes } from 'node:crypto'
 import { homedir } from 'node:os'
 import { basename, dirname, isAbsolute, join, resolve } from 'node:path'
 import { insideRoot, readJsonBody } from './lsp-route.js'
+import { transferEntries } from './file-transfer.js'
 
 /** Route the browser uses for file operations. */
 export const ROUTE_FILES = '/files-workbench/files'
@@ -690,6 +691,12 @@ export function createFilesRoute(ctx) {
           platform: process.platform,
           readOnly,
           policy: scope.policy,
+        })
+      } else if (action === 'transfer') {
+        outcome = await transferEntries(scope.root, rawPath, payload.sources, {
+          mode: payload.mode,
+          readOnly,
+          platform: process.platform,
         })
       } else {
         reply(res, 400, { ok: false, code: 'invalid-action' })

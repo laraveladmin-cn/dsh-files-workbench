@@ -149,6 +149,8 @@ export const ORDER = [
   '95-file-ops-strings.js',
   '96-file-ops-model.js',
   '97-file-ops-run.js',
+  '97-file-ops-transfer-run.js',
+  '98-file-ops-tree-events.js',
   '98-file-ops-menu.js',
   '98-file-ops-ui.js',
   '98-file-ops-create.js',

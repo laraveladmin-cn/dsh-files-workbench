@@ -3690,7 +3690,7 @@ window.__ModuleLoader__.load({
     /** The plugin's own preview tab type up to 0.3.x, retired in 0.4.0. */
     const LEGACY_PREVIEW_KIND = 'files-workbench-preview'
     const STORAGE_KEY = 'dsh-files-workbench.state.v1'
-    const PLUGIN_VERSION = '0.30.2'
+    const PLUGIN_VERSION = '0.31.0'
     /** The npm package name, also the id the Plugins panel knows the bundle by. */
     const PACKAGE_NAME = 'dsh-files-workbench'
     const CURRENT_KEY = 'current'
@@ -4156,6 +4156,26 @@ window.__ModuleLoader__.load({
       },
       h('path', { d: 'M2.2 4.2a1 1 0 0 1 1-1h3l1.4 1.6h5.2a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1H3.2a1 1 0 0 1-1-1Z' }),
       h('path', { d: 'M8 7.2v3.8M6.1 9.1h3.8' }))
+    }
+
+    /* Cut and paste for the DOC-26 tree clipboard, matching the menu glyph box. */
+    function IconCut({ size = 16 }) {
+      return h('svg', {
+        width: size, height: size, viewBox: '0 0 16 16', fill: 'none', stroke: 'currentColor',
+        strokeWidth: 1.4, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': 'true',
+      },
+      h('circle', { cx: 4.3, cy: 11.8, r: 2 }),
+      h('circle', { cx: 11.7, cy: 11.8, r: 2 }),
+      h('path', { d: 'M5.8 10.3 11 2.2M10.2 10.3 5 2.2' }))
+    }
+
+    function IconPaste({ size = 16 }) {
+      return h('svg', {
+        width: size, height: size, viewBox: '0 0 16 16', fill: 'none', stroke: 'currentColor',
+        strokeWidth: 1.4, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': 'true',
+      },
+      h('rect', { x: 3.2, y: 3.4, width: 9.6, height: 10.4, rx: 1.4 }),
+      h('path', { d: 'M5.8 3.4V2.3h4.4v1.1M5.7 7.3h4.6M5.7 10h4.6' }))
     }
 
     /* --------------------------------------------------------------- styles */
@@ -17531,6 +17551,25 @@ window.__ModuleLoader__.load({
           delete: 'Delete…',
           newFile: 'New File',
           newFolder: 'New Folder',
+          cut: 'Cut',
+          copy: 'Copy',
+          paste: 'Paste',
+          copiedItem: 'Copied “{name}”',
+          cutItem: 'Cut “{name}”',
+          rootClipboard: 'The project root cannot be cut or copied',
+          clipboardEmpty: 'Nothing to paste',
+          transferBusy: 'Another file operation is still running',
+          transferImported: 'Imported {count} items',
+          transferPasted: 'Pasted {count} items',
+          transferMoved: 'Moved {count} items',
+          transferCopied: 'Copied {count} items',
+          transferFailed: '{count} failed',
+          transferSkipped: '{count} skipped',
+          transferFirstError: '{name}: {message}',
+          dropToFolder: 'Drop to copy into “{name}”',
+          dropOnlyFolder: 'Drop onto a folder',
+          dropDesktopOnly: 'Dragging files in is available in the DSH desktop app',
+          dropPathUnavailable: 'Could not read the dropped file paths',
           newFileTitle: 'New File',
           newFolderTitle: 'New Folder',
           createConfirm: 'Create',
@@ -17601,6 +17640,14 @@ window.__ModuleLoader__.load({
           errTooLarge: 'The file is too large',
           errBinary: 'Binary or non-UTF-8 files are not searched or modified',
           errTrash: 'System trash is unavailable',
+          errIntoSelf: 'A folder cannot be copied or moved into itself',
+          errSourceOutside: 'Files outside the workspace cannot be moved; copy instead',
+          errCrossDevice: 'Cannot move across disks; copy instead',
+          errTooMany: 'Too many items to copy at once',
+          errTooDeep: 'The folder is nested too deeply to copy',
+          errUnsupportedType: 'This file type is not supported',
+          errBusy: 'A file operation is already in progress',
+          errCleanup: 'an incomplete copy could not be cleaned up',
           errNotDirectory: 'The parent path is not a folder',
           deleteTitle: 'Delete',
           deleteConfirm: 'This moves the item to the system trash. Continue?',
@@ -17627,6 +17674,25 @@ window.__ModuleLoader__.load({
             replaceInFiles: '在文件中替换…',
             rename: '重命名…',
             delete: '删除…',
+            cut: '剪切',
+            copy: '复制',
+            paste: '粘贴',
+            copiedItem: '已复制「{name}」',
+            cutItem: '已剪切「{name}」',
+            rootClipboard: '项目根目录不能剪切或复制',
+            clipboardEmpty: '没有可粘贴的文件',
+            transferBusy: '已有文件操作正在进行，请稍候',
+            transferImported: '已导入 {count} 项',
+            transferPasted: '已粘贴 {count} 项',
+            transferMoved: '已移动 {count} 项',
+            transferCopied: '已复制 {count} 项',
+            transferFailed: '{count} 项失败',
+            transferSkipped: '跳过 {count} 项',
+            transferFirstError: '{name}：{message}',
+            dropToFolder: '释放以复制到「{name}」',
+            dropOnlyFolder: '请拖到文件夹上',
+            dropDesktopOnly: '外部拖拽导入仅支持 DSH 桌面版',
+            dropPathUnavailable: '无法读取拖入文件的路径',
             findTitle: '在文件中查找',
             replaceTitle: '在文件中替换',
             scopeLabel: '范围：{path}',
@@ -17690,6 +17756,14 @@ window.__ModuleLoader__.load({
             errTooLarge: '文件过大',
             errBinary: '二进制或非 UTF-8 文件不会被搜索或修改',
             errTrash: '系统废纸篓不可用',
+            errIntoSelf: '不能将文件夹复制或移动到其自身内部',
+            errSourceOutside: '不能移动工作区外的文件；请改用复制',
+            errCrossDevice: '无法跨磁盘移动，请改用复制',
+            errTooMany: '项目过大，无法一次复制（超过条目上限）',
+            errTooDeep: '文件夹嵌套过深，无法复制',
+            errUnsupportedType: '不支持这种文件类型',
+            errBusy: '已有文件操作正在进行，请稍候',
+            errCleanup: '不完整的副本未能清理',
             deleteTitle: '删除',
             deleteConfirm: '将把该项移到系统废纸篓，继续吗？',
             deletePath: '路径：{path}',
@@ -17709,6 +17783,33 @@ window.__ModuleLoader__.load({
             tabsUpdated: '已更新 {count} 个打开的预览',
           },
           'zh-Hant': {
+            cut: '剪下',
+            copy: '複製',
+            paste: '貼上',
+            copiedItem: '已複製「{name}」',
+            cutItem: '已剪下「{name}」',
+            rootClipboard: '專案根目錄不能剪下或複製',
+            clipboardEmpty: '沒有可貼上的檔案',
+            transferBusy: '已有檔案操作正在進行，請稍候',
+            transferImported: '已匯入 {count} 項',
+            transferPasted: '已貼上 {count} 項',
+            transferMoved: '已移動 {count} 項',
+            transferCopied: '已複製 {count} 項',
+            transferFailed: '{count} 項失敗',
+            transferSkipped: '略過 {count} 項',
+            transferFirstError: '{name}：{message}',
+            dropToFolder: '放開以複製到「{name}」',
+            dropOnlyFolder: '請拖到資料夾上',
+            dropDesktopOnly: '外部拖曳匯入僅支援 DSH 桌面版',
+            dropPathUnavailable: '無法讀取拖入檔案的路徑',
+            errIntoSelf: '不能將資料夾複製或移動到其自身內部',
+            errSourceOutside: '不能移動工作區外的檔案；請改用複製',
+            errCrossDevice: '無法跨磁碟移動，請改用複製',
+            errTooMany: '專案過大，無法一次複製（超過項目上限）',
+            errTooDeep: '資料夾巢狀過深，無法複製',
+            errUnsupportedType: '不支援這種檔案類型',
+            errBusy: '已有檔案操作正在進行，請稍候',
+            errCleanup: '不完整的副本未能清理',
             menuToggle: '檔案管理',
             findInFiles: '在檔案中尋找…',
             replaceInFiles: '在檔案中取代…',
@@ -18166,6 +18267,21 @@ window.__ModuleLoader__.load({
           return directory.replace(/[/\\]+$/, '') + separator + name
         }
 
+        /** A comparison key for client-side root checks (Windows/macOS fold common case spellings). */
+        function fileOpsPathKey(path, platform) {
+          if (typeof path !== 'string') return ''
+          let value = path.replace(/\\/g, '/')
+          if (value.length > 1) value = value.replace(/\/+$/, '')
+          const active = typeof platform === 'string' ? platform : fileOpsPlatform()
+          return active === 'win32' || active === 'darwin' ? value.toLowerCase() : value
+        }
+
+        /** Whether two tree paths name the same directory/file (case-insensitive on macOS/Windows). */
+        function fileOpsSamePath(left, right, platform) {
+          const a = fileOpsPathKey(left, platform)
+          return a !== '' && a === fileOpsPathKey(right, platform)
+        }
+
         /**
          * Map one path through a rename: the exact source path and every
          * descendant of a renamed directory follow the new path.
@@ -18429,6 +18545,13 @@ window.__ModuleLoader__.load({
             case 'too-large': return 'errTooLarge'
             case 'not-text': return 'errBinary'
             case 'trash-unavailable': return 'errTrash'
+            case 'into-self': return 'errIntoSelf'
+            case 'source-outside': return 'errSourceOutside'
+            case 'cross-device': return 'errCrossDevice'
+            case 'too-many': return 'errTooMany'
+            case 'too-deep': return 'errTooDeep'
+            case 'unsupported-type': return 'errUnsupportedType'
+            case 'busy': return 'errBusy'
             case 'fs-unavailable':
             case 'unknown-session':
             case 'unavailable':
@@ -19155,16 +19278,673 @@ window.__ModuleLoader__.load({
           return { ...outcome, path: createdPath }
         }
 
+        /* ---------------------------------- file operations transfer run */
+
+        /* DOC-26 browser-side clipboard, drag-import and move/copy calls. The
+         * clipboard is one window-local single-entry record; the Host remains
+         * the authority for fences, uniqueness, readonly and per-item results. */
+        const FILE_OPS_TRANSFER_TIMEOUT_MS = 300000
+        let fileOpsClipboard = null
+        let fileOpsTransferBusy = false
+
+        /** The clipboard record usable in one Session, or null. */
+        function fileOpsClipboardFor(sessionId) {
+          return fileOpsClipboard !== null
+            && typeof sessionId === 'string'
+            && fileOpsClipboard.sessionId === sessionId
+            ? fileOpsClipboard
+            : null
+        }
+
+        function fileOpsClipboardClear() {
+          fileOpsClipboard = null
+        }
+
+        /** Whether a tree path is the Session workspace root. */
+        function fileOpsIsWorkspaceRoot(sessionId, path) {
+          const cwd = fileOpsSessionCwd(sessionId)
+          return cwd !== undefined && fileOpsSamePath(cwd, fileOpsAbsolutePath(sessionId, path))
+        }
+
+        /** Put one non-root tree entry on the in-memory clipboard. */
+        function fileOpsClipboardSet(op, target) {
+          if (target === null || target === undefined || typeof target !== 'object') return false
+          const sessionId = target.sessionId
+          if (typeof sessionId !== 'string' || sessionId === '' || typeof target.path !== 'string') return false
+          const path = fileOpsAbsolutePath(sessionId, target.path)
+          if (path === '' || fileOpsIsWorkspaceRoot(sessionId, path)) {
+            fileOpsNotify(fileOpsText('rootClipboard'), false)
+            return false
+          }
+          const entry = {
+            op: op === 'cut' ? 'cut' : 'copy',
+            sessionId,
+            path,
+            name: fileOpsBasename(path),
+            isDirectory: target.isDirectory === true,
+          }
+          fileOpsClipboard = entry
+          fileOpsNotify(
+            fileOpsText(entry.op === 'cut' ? 'cutItem' : 'copiedItem', { name: entry.name }),
+            true,
+          )
+          return true
+        }
+
+        /** The toast line for one transfer outcome; counts come from Host items, never optimistic UI. */
+        function fileOpsTransferToast(outcome, baseKey) {
+          const items = Array.isArray(outcome?.items) ? outcome.items : []
+          const completed = typeof outcome?.completed === 'number'
+            ? outcome.completed
+            : items.filter(item => item?.ok === true && item.action !== 'skip').length
+          const failed = typeof outcome?.failed === 'number'
+            ? outcome.failed
+            : items.filter(item => item?.ok === false).length
+          const skipped = typeof outcome?.skipped === 'number'
+            ? outcome.skipped
+            : items.filter(item => item?.ok === true && item.action === 'skip').length
+          const parts = [fileOpsText(baseKey, { count: completed })]
+          if (failed > 0) parts.push(fileOpsText('transferFailed', { count: failed }))
+          if (skipped > 0) parts.push(fileOpsText('transferSkipped', { count: skipped }))
+          const firstFailure = items.find(item => item?.ok === false)
+          if (firstFailure !== undefined) {
+            const sourceName = fileOpsBasename(typeof firstFailure.source === 'string' ? firstFailure.source : '')
+            parts.push(fileOpsText('transferFirstError', {
+              name: sourceName === '' ? '?' : sourceName,
+              message: fileOpsText(fileOpsErrorKey(firstFailure.code)),
+            }))
+          }
+          if (items.some(item => item?.cleanupFailed === true)) parts.push(fileOpsText('errCleanup'))
+          return parts.join(' · ')
+        }
+
+        /**
+         * Run one copy/move batch against the fenced Host route. Successful
+         * moves follow the existing rename tab-sync path; copies never touch
+         * tabs. A cut clipboard clears only when the whole paste succeeded.
+         */
+        async function fileOpsRunTransfer(sessionId, targetPath, sources, mode, origin, clipboardRef) {
+          if (fileOpsTransferBusy) {
+            fileOpsNotify(fileOpsText('transferBusy'), false)
+            return { ok: false, code: 'busy' }
+          }
+          const target = fileOpsAbsolutePath(sessionId, targetPath)
+          const list = (Array.isArray(sources) ? sources : [])
+            .filter(path => typeof path === 'string' && path !== '')
+            .map(path => fileOpsAbsolutePath(sessionId, path))
+          if (target === '' || list.length === 0) {
+            fileOpsNotify(fileOpsText(fileOpsErrorKey('invalid-arguments')), false)
+            return { ok: false, code: 'invalid-arguments' }
+          }
+          fileOpsTransferBusy = true
+          let outcome
+          try {
+            outcome = await fileOpsPost('transfer', {
+              sessionId,
+              path: target,
+              sources: list,
+              mode: mode === 'move' ? 'move' : 'copy',
+            }, { timeoutMs: FILE_OPS_TRANSFER_TIMEOUT_MS })
+          } finally {
+            fileOpsTransferBusy = false
+          }
+          if (outcome === null || typeof outcome !== 'object' || !Array.isArray(outcome.items)) {
+            const code = outcome !== null && typeof outcome === 'object' ? outcome.code : 'io'
+            fileOpsNotify(fileOpsText(fileOpsErrorKey(code)), false)
+            return outcome !== null && typeof outcome === 'object' ? outcome : { ok: false, code: 'io' }
+          }
+          let updatedTabs = 0
+          for (const item of outcome.items) {
+            if (item === null || item === undefined || item.ok !== true || item.action !== 'move') continue
+            if (typeof item.source !== 'string' || typeof item.path !== 'string') continue
+            const sync = fileOpsSyncRenameTabs(item.source, item.path, item.kind === 'directory')
+            updatedTabs += sync.updated
+          }
+          const baseKey = origin === 'drop'
+            ? 'transferImported'
+            : origin === 'paste'
+              ? (mode === 'move' ? 'transferMoved' : 'transferPasted')
+              : (mode === 'move' ? 'transferMoved' : 'transferCopied')
+          fileOpsNotify(fileOpsTransferToast(outcome, baseKey), outcome.failed === 0)
+          if (origin === 'paste' && mode === 'move' && clipboardRef !== null
+            && fileOpsClipboard === clipboardRef && outcome.failed === 0) {
+            fileOpsClipboardClear()
+          }
+          return { ...outcome, updatedTabs }
+        }
+
+        /** Paste the window-local clipboard into one directory. */
+        async function fileOpsPasteInto(sessionId, targetPath) {
+          const clip = fileOpsClipboardFor(sessionId)
+          if (clip === null) {
+            fileOpsNotify(fileOpsText('clipboardEmpty'), false)
+            return { ok: false, code: 'clipboard-empty' }
+          }
+          return fileOpsRunTransfer(
+            sessionId, targetPath, [clip.path], clip.op === 'cut' ? 'move' : 'copy', 'paste', clip,
+          )
+        }
+
+        /** Import OS-dropped absolute paths as copies into one directory. */
+        async function fileOpsImportInto(sessionId, targetPath, sources) {
+          return fileOpsRunTransfer(sessionId, targetPath, sources, 'copy', 'drop', null)
+        }
+
+        /* ---------------------------------------- file ops tree events */
+
+        /* DOC-26: the host only performs native context-menu and drop handling
+         * on real rows/path labels. These listeners give the otherwise inert
+         * empty/background tree surface the shared directory menu, file-tree
+         * clipboard shortcuts and the Desktop file-drop target. No host node is
+         * modified; the drag guide is one own, pointer-events-none overlay. */
+        let fileOpsDropGuide = null
+        let fileOpsDropGuideNode = null
+        let fileOpsMaskStyle = null
+        let fileOpsLastTreeTarget = null
+
+        function fileOpsHostPathBridge() {
+          try {
+            const bridge = globalThis.__DSH_HOST_PATHS__
+            return bridge !== null && typeof bridge === 'object' && typeof bridge.pathFor === 'function'
+              ? bridge
+              : undefined
+          } catch (_error) {
+            return undefined
+          }
+        }
+
+        function fileOpsEditableNode(node) {
+          const element = node !== null && node !== undefined && node.nodeType === 1 ? node : node?.parentElement
+          return element !== null && element !== undefined && typeof element.closest === 'function'
+            && element.closest('input, textarea, select, [contenteditable]:not([contenteditable="false"]), [role="textbox"]') !== null
+        }
+
+        function fileOpsScopedSelector(node, selector) {
+          return node !== null && node !== undefined && typeof node.closest === 'function' ? node.closest(selector) : null
+        }
+
+        /** The Session owning one navigator root: mounted first, then cwd match. */
+        function fileOpsTreeSessionForRoot(root) {
+          if (typeof root !== 'string' || root === '') return undefined
+          try {
+            const byId = ctx.sessions.list.getSnapshot().byId
+            let mounted
+            try { mounted = ctx.sidebarRight?.mounted?.getSnapshot?.() } catch (_error) { mounted = undefined }
+            if (typeof mounted === 'string' && byId[mounted] !== undefined
+              && fileOpsSamePath(byId[mounted].cwd, root)) return mounted
+            for (const id of Object.keys(byId)) {
+              if (byId[id] !== null && byId[id] !== undefined && fileOpsSamePath(byId[id].cwd, root)) return id
+            }
+          } catch (_error) { /* unavailable session service: leave the menu native */ }
+          return undefined
+        }
+
+        /** One tree row or the navigator root as a clipboard/menu target. */
+        function fileOpsTargetForNode(navigator, node) {
+          const root = navigator.getAttribute('data-files-root') ?? ''
+          if (root === '') return null
+          const sessionId = fileOpsTreeSessionForRoot(root)
+          if (sessionId === undefined) return null
+          const row = fileOpsScopedSelector(node, 'li[data-files-entry]')
+          if (row !== null && navigator.contains(row)) {
+            const rawPath = row.getAttribute('data-files-path') ?? ''
+            if (rawPath === '') return null
+            const path = fileOpsAbsolutePath(sessionId, rawPath)
+            return {
+              navigator, sessionId, root, path,
+              isDirectory: row.getAttribute('data-files-entry') === 'directory',
+              isRoot: fileOpsIsWorkspaceRoot(sessionId, path),
+              name: fileOpsBasename(path),
+            }
+          }
+          const body = navigator.querySelector('[data-files-body]')
+          if (body === null || node === null || node === undefined || typeof navigator.contains !== 'function'
+            || !body.contains(node)) return null
+          return {
+            navigator, sessionId, root,
+            path: fileOpsAbsolutePath(sessionId, root),
+            isDirectory: true,
+            isRoot: true,
+            name: fileOpsBasename(root),
+          }
+        }
+
+        /** Right-click on blank/empty-note tree surface: open the host's shared directory menu. */
+        function fileOpsBlankContextMenu(event) {
+          if (event.defaultPrevented) return
+          const node = event.target
+          const navigator = fileOpsScopedSelector(node, '[data-files-navigator]')
+          if (navigator === null) return
+          if (fileOpsScopedSelector(node, 'li[data-files-entry]') !== null) return
+          const body = fileOpsScopedSelector(node, '[data-files-body]')
+          if (body === null || !navigator.contains(body)) return
+          if (fileOpsScopedSelector(node, 'button, a, input, textarea, select, [contenteditable]:not([contenteditable="false"]), [role="button"], [role="textbox"], [role="menuitem"]') !== null) return
+          const target = fileOpsTargetForNode(navigator, node)
+          if (target === null || target.isDirectory !== true) return
+          if (typeof ctx.contextMenus?.open !== 'function') return
+          event.preventDefault()
+          try {
+            ctx.contextMenus.open(
+              { kind: 'directory', value: { sessionId: target.sessionId, path: target.root } },
+              { x: event.clientX, y: event.clientY },
+            )
+          } catch (_error) { /* the native menu remains a safe fallback */ }
+        }
+
+        function fileOpsTransferHasFiles(transfer) {
+          if (transfer === null || transfer === undefined || transfer.types === null || transfer.types === undefined) return false
+          for (let index = 0; index < transfer.types.length; index += 1) {
+            if (transfer.types[index] === 'Files') return true
+          }
+          return false
+        }
+
+        /** Files in a drop, matching DSH's own file-intake traversal for directories. */
+        function fileOpsFilesFromTransfer(transfer) {
+          const files = []
+          if (transfer !== null && transfer !== undefined && transfer.items !== null && transfer.items !== undefined) {
+            for (const item of Array.from(transfer.items)) {
+              if (item.kind !== 'file' || typeof item.getAsFile !== 'function') continue
+              const file = item.getAsFile()
+              if (file !== null && file !== undefined) files.push(file)
+            }
+          }
+          if (files.length === 0 && transfer !== null && transfer !== undefined && transfer.files !== null && transfer.files !== undefined) {
+            files.push(...Array.from(transfer.files))
+          }
+          return files
+        }
+
+        /**
+         * The right sidebar that contains a file tree is the pinned file +
+         * preview region. While a recent DSH host, that panel is a sibling of
+         * the conversation's drop mask; file drags belong to the tree, not to
+         * the chat composer.
+         */
+        function fileOpsProtectedDropRegion(node) {
+          const navigator = fileOpsScopedSelector(node, '[data-files-navigator]')
+          if (navigator !== null) return fileOpsScopedSelector(navigator, '[data-sidebar-right-panel]') ?? navigator
+          const panel = fileOpsScopedSelector(node, '[data-sidebar-right-panel]')
+          if (panel === null) return null
+          if (typeof panel.querySelector === 'function' && panel.querySelector('[data-files-navigator]') === null) return null
+          return panel
+        }
+
+        /**
+         * The host attachment view renders its drag invitation in a body
+         * portal at z-index 1000. Keep a pinned tree+preview sidebar above that
+         * invitation while a file drag is active so its file and preview stay
+         * readable. The invitation is flex-centered in the full viewport; move
+         * only its own content into the remaining chat area so its illustration
+         * and localized title do not disappear behind the raised sidebar. The
+         * temporary style is own DOM and is removed when the drag ends.
+         */
+        function fileOpsEnsurePinnedAboveMaskStyle() {
+          if (typeof document === 'undefined' || document.head === null || document.head === undefined) return
+          let dropMaskShift = 0
+          let dropMaskMaxWidth = 0
+          try {
+            if (typeof document.querySelectorAll === 'function' && typeof window !== 'undefined'
+              && Number.isFinite(window.innerWidth)) {
+              for (const panel of Array.from(document.querySelectorAll('[data-sidebar-right-panel]'))) {
+                if (typeof panel.querySelector !== 'function'
+                  || panel.querySelector('[data-files-navigator]') === null
+                  || panel.querySelector('[data-files-workbench-pinned]') === null) continue
+                const rect = panel.getBoundingClientRect()
+                if (rect.left <= 0 || rect.left >= window.innerWidth) continue
+                dropMaskShift = rect.left / 2 - window.innerWidth / 2
+                dropMaskMaxWidth = Math.max(160, Math.round(rect.left - 32))
+                break
+              }
+            }
+          } catch (_error) { /* no measurable pinned panel: leave the host invitation centered */ }
+          const rules = [
+            '[data-sidebar-right-panel]:has([data-files-navigator]):has([data-files-workbench-pinned]) { z-index: 1001 !important; }',
+          ]
+          if (Math.abs(dropMaskShift) >= 0.5) {
+            rules.push(
+              'div[role="status"]:has(> div > div > svg) > div:first-child {'
+              + ' transform: translateX(' + dropMaskShift.toFixed(1) + 'px) !important;'
+              + ' max-width: ' + dropMaskMaxWidth + 'px; }',
+            )
+          }
+          if (fileOpsMaskStyle !== null) {
+            fileOpsMaskStyle.textContent = rules.join('\n')
+            return
+          }
+          const style = document.createElement('style')
+          style.setAttribute('data-files-workbench-drop-exclusion', '')
+          style.textContent = rules.join('\n')
+          document.head.append(style)
+          fileOpsMaskStyle = style
+        }
+
+        function fileOpsRemovePinnedAboveMaskStyle() {
+          if (fileOpsMaskStyle === null) return
+          try { fileOpsMaskStyle.remove() } catch (_error) { /* detached */ }
+          fileOpsMaskStyle = null
+        }
+
+        function fileOpsFinishDragSession() {
+          fileOpsRemoveDropGuide()
+          fileOpsRemovePinnedAboveMaskStyle()
+        }
+
+        /** The directory target under one drag event, or null outside a tree body. */
+        function fileOpsDropTarget(event) {
+          const node = event.target
+          const navigator = fileOpsScopedSelector(node, '[data-files-navigator]')
+          if (navigator === null) return null
+          const body = fileOpsScopedSelector(node, '[data-files-body]')
+          if (body === null || !navigator.contains(body)) return null
+          const root = navigator.getAttribute('data-files-root') ?? ''
+          if (root === '') return null
+          const sessionId = fileOpsTreeSessionForRoot(root)
+          if (sessionId === undefined) return { valid: false, rect: body.getBoundingClientRect() }
+          const row = fileOpsScopedSelector(node, 'li[data-files-entry]')
+          if (row !== null && navigator.contains(row)) {
+            const rect = row.getBoundingClientRect()
+            const main = row.querySelector(':scope > div > button')
+            if (row.getAttribute('data-files-entry') !== 'directory' || main === null || !main.contains(node)) {
+              return { valid: false, rect }
+            }
+            const rawPath = row.getAttribute('data-files-path') ?? ''
+            if (rawPath === '') return { valid: false, rect }
+            const path = fileOpsAbsolutePath(sessionId, rawPath)
+            return {
+              valid: true, sessionId, path, root, rect,
+              name: fileOpsBasename(path), node: row,
+            }
+          }
+          const path = fileOpsAbsolutePath(sessionId, root)
+          return { valid: true, sessionId, path, root, rect: body.getBoundingClientRect(), name: fileOpsBasename(path), node: body }
+        }
+
+        function fileOpsRemoveDropGuide() {
+          if (fileOpsDropGuide !== null) {
+            try { fileOpsDropGuide.remove() } catch (_error) { /* detached */ }
+            fileOpsDropGuide = null
+          }
+          fileOpsDropGuideNode = null
+        }
+
+        /** One own overlay (not inserted into the host tree) shows the drop target. */
+        function fileOpsShowDropGuide(text, rect, valid) {
+          if (typeof document === 'undefined' || document.body === null) return
+          if (fileOpsDropGuide === null || fileOpsDropGuide.isConnected !== true) {
+            const guide = document.createElement('div')
+            guide.setAttribute('data-files-workbench-drop-guide', '')
+            guide.setAttribute('aria-hidden', 'true')
+            guide.style.position = 'fixed'
+            guide.style.zIndex = '2147483000'
+            guide.style.boxSizing = 'border-box'
+            guide.style.pointerEvents = 'none'
+            guide.style.border = '2px solid var(--dsw-alias-state-business-primary, #4d6bfe)'
+            guide.style.borderRadius = '7px'
+            guide.style.padding = '4px'
+            guide.style.overflow = 'hidden'
+            const label = document.createElement('div')
+            label.setAttribute('data-files-workbench-drop-guide-label', '')
+            label.style.display = 'inline-block'
+            label.style.maxWidth = '100%'
+            label.style.boxSizing = 'border-box'
+            label.style.padding = '2px 6px'
+            label.style.borderRadius = '4px'
+            label.style.overflow = 'hidden'
+            label.style.textOverflow = 'ellipsis'
+            label.style.whiteSpace = 'nowrap'
+            label.style.font = '12px/18px var(--dsw-alias-font-sans, system-ui, sans-serif)'
+            label.style.boxShadow = '0 1px 4px rgba(0, 0, 0, 0.12)'
+            guide.append(label)
+            document.body.append(guide)
+            fileOpsDropGuide = guide
+          }
+          const left = Math.max(0, Math.round(rect.left))
+          const top = Math.max(0, Math.round(rect.top))
+          const width = Math.max(1, Math.round(rect.width))
+          const height = Math.max(1, Math.round(rect.height))
+          fileOpsDropGuide.style.left = left + 'px'
+          fileOpsDropGuide.style.top = top + 'px'
+          fileOpsDropGuide.style.width = width + 'px'
+          fileOpsDropGuide.style.height = height + 'px'
+          fileOpsDropGuide.style.borderColor = valid
+            ? 'var(--dsw-alias-state-business-primary, #4d6bfe)'
+            : 'var(--dsw-alias-state-error-primary, #b42318)'
+          fileOpsDropGuide.style.background = valid
+            ? 'var(--dsw-alias-interactive-bg-hover, rgba(77, 107, 254, 0.08))'
+            : 'transparent'
+          const label = fileOpsDropGuide.firstElementChild
+          if (label !== null) {
+            label.textContent = text
+            label.style.background = 'var(--dsw-alias-bg-layer-1, var(--dsw-specific-menu, #ffffff))'
+            label.style.color = valid
+              ? 'var(--dsw-alias-label-primary, inherit)'
+              : 'var(--dsw-alias-state-error-label, var(--dsw-alias-state-error-primary, #b42318))'
+          }
+        }
+
+        /** Capture-phase handler for a file drag over the document. */
+        function fileOpsHandleDocumentFileDrag(event) {
+          if (!fileOpsTransferHasFiles(event.dataTransfer)) return
+          fileOpsEnsurePinnedAboveMaskStyle()
+          if (fileOpsProtectedDropRegion(event.target) === null) return
+          event.preventDefault()
+          event.stopImmediatePropagation()
+          const target = fileOpsDropTarget(event)
+          if (target === null) {
+            fileOpsRemoveDropGuide()
+            try { event.dataTransfer.dropEffect = 'none' } catch (_error) { /* read-only */ }
+            return
+          }
+          fileOpsDropGuideNode = target.node
+          if (target.valid !== true) {
+            try { event.dataTransfer.dropEffect = 'none' } catch (_error) { /* read-only */ }
+            fileOpsShowDropGuide(fileOpsText('dropOnlyFolder'), target.rect, false)
+            return
+          }
+          if (fileOpsHostPathBridge() === undefined) {
+            try { event.dataTransfer.dropEffect = 'none' } catch (_error) { /* read-only */ }
+            fileOpsShowDropGuide(fileOpsText('dropDesktopOnly'), target.rect, false)
+            return
+          }
+          try { event.dataTransfer.dropEffect = 'copy' } catch (_error) { /* read-only */ }
+          fileOpsShowDropGuide(fileOpsText('dropToFolder', { name: target.name }), target.rect, true)
+        }
+
+        function fileOpsHandleTreeDrop(event) {
+          if (!fileOpsTransferHasFiles(event.dataTransfer)) return
+          const target = fileOpsDropTarget(event)
+          if (target === null) return
+          event.preventDefault()
+          fileOpsRemoveDropGuide()
+          if (target.valid !== true) {
+            fileOpsNotify(fileOpsText('dropOnlyFolder'), false)
+            return
+          }
+          if (fileOpsTransferBusy) {
+            fileOpsNotify(fileOpsText('transferBusy'), false)
+            return
+          }
+          const bridge = fileOpsHostPathBridge()
+          if (bridge === undefined) {
+            fileOpsNotify(fileOpsText('dropDesktopOnly'), false)
+            return
+          }
+          const paths = []
+          const seen = new Set()
+          for (const file of fileOpsFilesFromTransfer(event.dataTransfer)) {
+            let path
+            try { path = bridge.pathFor(file) } catch (_error) { path = '' }
+            if (typeof path !== 'string' || path === '' || seen.has(path)) continue
+            seen.add(path)
+            paths.push(path)
+          }
+          if (paths.length === 0) {
+            fileOpsNotify(fileOpsText('dropPathUnavailable'), false)
+            return
+          }
+          void fileOpsImportInto(target.sessionId, target.path, paths)
+        }
+
+        /** Capture-phase drop: a drop on the protected sidebar never reaches the chat composer. */
+        function fileOpsHandleDocumentFileDrop(event) {
+          if (!fileOpsTransferHasFiles(event.dataTransfer)) return
+          const region = fileOpsProtectedDropRegion(event.target)
+          if (region !== null) {
+            event.preventDefault()
+            event.stopImmediatePropagation()
+            if (fileOpsDropTarget(event) === null) fileOpsNotify(fileOpsText('dropOnlyFolder'), false)
+            else fileOpsHandleTreeDrop(event)
+          }
+          fileOpsFinishDragSession()
+        }
+
+        function fileOpsDragLeftViewport(event) {
+          const width = typeof window !== 'undefined' && Number.isFinite(window.innerWidth) ? window.innerWidth : 0
+          const height = typeof window !== 'undefined' && Number.isFinite(window.innerHeight) ? window.innerHeight : 0
+          if (width <= 0 || height <= 0) return false
+          return event.clientX <= 0 || event.clientY <= 0 || event.clientX >= width || event.clientY >= height
+        }
+
+        /** Capture-phase leave: keep host enter/leave accounting away from the protected sidebar. */
+        function fileOpsHandleDocumentFileDragLeave(event) {
+          if (!fileOpsTransferHasFiles(event.dataTransfer)) return
+          const region = fileOpsProtectedDropRegion(event.target)
+          const related = event.relatedTarget
+          const leftViewport = fileOpsDragLeftViewport(event)
+          if (region !== null) {
+            event.stopImmediatePropagation()
+            if (!(fileOpsDropGuideNode !== null && related !== null && related !== undefined
+              && fileOpsDropGuideNode.contains(related))) {
+              fileOpsRemoveDropGuide()
+            }
+            if ((related === null || related === undefined) && leftViewport) fileOpsFinishDragSession()
+            return
+          }
+          if (leftViewport) fileOpsFinishDragSession()
+        }
+
+        function fileOpsTreeKeyboardTarget() {
+          const active = document.activeElement
+          const activeNavigator = fileOpsScopedSelector(active, '[data-files-navigator]')
+          if (fileOpsLastTreeTarget !== null && fileOpsLastTreeTarget.navigator.isConnected
+            && (activeNavigator === fileOpsLastTreeTarget.navigator
+              || (activeNavigator === null && (active === document.body || active === null)))) {
+            return fileOpsLastTreeTarget
+          }
+          if (activeNavigator === null) return null
+          return fileOpsTargetForNode(activeNavigator, active)
+        }
+
+        /** Cmd/Ctrl+C/X/V only while the file tree owns focus. */
+        function fileOpsTreeKeyDown(event) {
+          if (event.defaultPrevented || event.isComposing || event.repeat || event.altKey || event.shiftKey) return
+          if (!(event.metaKey || event.ctrlKey)) return
+          const key = event.key.toLowerCase()
+          if (key !== 'c' && key !== 'x' && key !== 'v') return
+          if (fileOpsEditableNode(event.target) || fileOpsEditableNode(document.activeElement)) return
+          const dialog = getSnapshot().fileOps
+          if (dialog !== null && dialog !== undefined) return
+          try {
+            const activeMenu = ctx.contextMenus.active?.getSnapshot?.()
+            if (activeMenu !== null && activeMenu !== undefined) return
+          } catch (_error) { /* optional diagnostic surface */ }
+          const target = fileOpsTreeKeyboardTarget()
+          if (target === null) return
+          if (key === 'v') {
+            event.preventDefault()
+            const directory = target.isDirectory === true ? target.path : fileOpsDirname(target.path)
+            void fileOpsPasteInto(target.sessionId, directory)
+            return
+          }
+          event.preventDefault()
+          fileOpsClipboardSet(key === 'x' ? 'cut' : 'copy', {
+            sessionId: target.sessionId, path: target.path, isDirectory: target.isDirectory === true,
+          })
+        }
+
+        /**
+         * Install the blank-surface menu, drag/drop, clipboard-shortcut and
+         * session-invalidation listeners. Called only while the fileManagement
+         * switch is on; the disposer removes every listener and the guide.
+         */
+        function installFileOpsTreeEvents() {
+          if (typeof document === 'undefined') return () => {}
+          const disposers = []
+          const listen = (target, type, handler, capture) => {
+            target.addEventListener(type, handler, capture === true)
+            disposers.push(() => target.removeEventListener(type, handler, capture === true))
+          }
+          const onPointerDown = event => {
+            const navigator = fileOpsScopedSelector(event.target, '[data-files-navigator]')
+            if (navigator === null) {
+              fileOpsLastTreeTarget = null
+              return
+            }
+            fileOpsLastTreeTarget = fileOpsTargetForNode(navigator, event.target)
+          }
+          const onFocusIn = event => {
+            if (fileOpsEditableNode(event.target)) return
+            const navigator = fileOpsScopedSelector(event.target, '[data-files-navigator]')
+            if (navigator === null) return
+            fileOpsLastTreeTarget = fileOpsTargetForNode(navigator, event.target)
+          }
+          const onDrop = event => fileOpsHandleDocumentFileDrop(event)
+          const onDragEnd = () => fileOpsFinishDragSession()
+          listen(document, 'pointerdown', onPointerDown, true)
+          listen(document, 'focusin', onFocusIn, true)
+          listen(document, 'contextmenu', fileOpsBlankContextMenu)
+          listen(document, 'keydown', fileOpsTreeKeyDown)
+          listen(document, 'dragenter', fileOpsHandleDocumentFileDrag, true)
+          listen(document, 'dragover', fileOpsHandleDocumentFileDrag, true)
+          listen(document, 'dragleave', fileOpsHandleDocumentFileDragLeave, true)
+          listen(document, 'drop', onDrop, true)
+          listen(document, 'dragend', onDragEnd)
+          listen(window, 'blur', onDragEnd)
+          let mounted
+          try { mounted = ctx.sidebarRight?.mounted?.getSnapshot?.() } catch (_error) { mounted = undefined }
+          let offMounted
+          try {
+            if (typeof ctx.sidebarRight?.mounted?.subscribe === 'function') {
+              offMounted = ctx.sidebarRight.mounted.subscribe(() => {
+                let next
+                try { next = ctx.sidebarRight.mounted.getSnapshot() } catch (_error) { next = undefined }
+                if (next === mounted) return
+                mounted = next
+                fileOpsClipboardClear()
+                fileOpsLastTreeTarget = null
+                fileOpsFinishDragSession()
+              })
+            }
+          } catch (_error) { offMounted = undefined }
+          if (typeof offMounted === 'function') disposers.push(offMounted)
+          fileOpsClipboardClear()
+          fileOpsLastTreeTarget = null
+          fileOpsFinishDragSession()
+          return () => {
+            for (const dispose of disposers.splice(0).reverse()) {
+              try { dispose() } catch (_error) { /* already disposed */ }
+            }
+            fileOpsFinishDragSession()
+            fileOpsClipboardClear()
+            fileOpsLastTreeTarget = null
+          }
+        }
+
         /* ------------------------------------------- file operations menu */
 
         /* DOC-19 shared file/directory menu rows: two host context-menu
-         * providers, their four icon cells and the fileManagement switch gate. */
+         * providers, their icon cells and the fileManagement switch gate.
+         * DOC-26 adds Cut/Copy/Paste and the blank-tree/clipboard/drop entry. */
         const FILE_OPS_ICON_FIND = 'dsh-files-workbench/find'
         const FILE_OPS_ICON_REPLACE = 'dsh-files-workbench/replace'
         const FILE_OPS_ICON_RENAME = 'dsh-files-workbench/rename'
         const FILE_OPS_ICON_DELETE = 'dsh-files-workbench/delete'
         const FILE_OPS_ICON_NEW_FILE = 'dsh-files-workbench/new-file'
         const FILE_OPS_ICON_NEW_FOLDER = 'dsh-files-workbench/new-folder'
+        const FILE_OPS_ICON_CUT = 'dsh-files-workbench/cut'
+        const FILE_OPS_ICON_COPY = 'dsh-files-workbench/copy'
+        const FILE_OPS_ICON_PASTE = 'dsh-files-workbench/paste'
 
         /** Register the shared file/directory menu rows behind the fileManagement switch. */
         function installFileOpsMenu() {
@@ -19179,12 +19959,44 @@ window.__ModuleLoader__.load({
               isDirectory: isDirectory === true,
             })
           }
+          const validValue = value => getSnapshot().features?.fileManagement !== false
+            && value !== undefined && value !== null
+            && typeof value.sessionId === 'string' && value.sessionId !== ''
+            && typeof value.path === 'string' && value.path !== ''
+          const cutAction = (value, isDirectory) => ({
+            id: 'cut',
+            label: fileOpsText('cut'),
+            icon: { key: FILE_OPS_ICON_CUT },
+            failureLabel: fileOpsText('errIo'),
+            run: () => {
+              fileOpsClipboardSet('cut', {
+                sessionId: value.sessionId, path: value.path, isDirectory: isDirectory === true,
+              })
+            },
+          })
+          const copyAction = (value, isDirectory) => ({
+            id: 'copy',
+            label: fileOpsText('copy'),
+            icon: { key: FILE_OPS_ICON_COPY },
+            failureLabel: fileOpsText('errIo'),
+            run: () => {
+              fileOpsClipboardSet('copy', {
+                sessionId: value.sessionId, path: value.path, isDirectory: isDirectory === true,
+              })
+            },
+          })
+          const pasteAction = value => ({
+            id: 'paste',
+            label: fileOpsText('paste'),
+            icon: { key: FILE_OPS_ICON_PASTE },
+            failureLabel: fileOpsText('errIo'),
+            run: () => fileOpsPasteInto(value.sessionId, fileOpsAbsolutePath(value.sessionId, value.path)),
+          })
           const resolveFile = value => {
-            if (getSnapshot().features?.fileManagement === false) return []
-            if (value === undefined || value === null) return []
-            if (typeof value.sessionId !== 'string' || value.sessionId === '') return []
-            if (typeof value.path !== 'string' || value.path === '') return []
+            if (!validValue(value)) return []
             return [
+              cutAction(value, false),
+              copyAction(value, false),
               {
                 id: 'rename',
                 label: fileOpsText('rename'),
@@ -19203,11 +20015,9 @@ window.__ModuleLoader__.load({
             ]
           }
           const resolveDirectory = value => {
-            if (getSnapshot().features?.fileManagement === false) return []
-            if (value === undefined || value === null) return []
-            if (typeof value.sessionId !== 'string' || value.sessionId === '') return []
-            if (typeof value.path !== 'string' || value.path === '') return []
-            return [
+            if (!validValue(value)) return []
+            const isRoot = fileOpsIsWorkspaceRoot(value.sessionId, value.path)
+            const actions = [
               {
                 id: 'new-file',
                 label: fileOpsText('newFile'),
@@ -19222,6 +20032,9 @@ window.__ModuleLoader__.load({
                 failureLabel: fileOpsText('errIo'),
                 run: open('newFolder', value, true),
               },
+            ]
+            if (fileOpsClipboardFor(value.sessionId) !== null) actions.push(pasteAction(value))
+            actions.push(
               {
                 id: 'find-in-files',
                 label: fileOpsText('findInFiles'),
@@ -19236,22 +20049,31 @@ window.__ModuleLoader__.load({
                 failureLabel: fileOpsText('errIo'),
                 run: open('replace', value, true),
               },
-              {
-                id: 'rename',
-                label: fileOpsText('rename'),
-                icon: { key: FILE_OPS_ICON_RENAME },
-                failureLabel: fileOpsText('errIo'),
-                run: open('rename', value, true),
-              },
-              {
-                id: 'delete',
-                label: fileOpsText('delete'),
-                icon: { key: FILE_OPS_ICON_DELETE },
-                danger: true,
-                failureLabel: fileOpsText('errIo'),
-                run: open('delete', value, true),
-              },
-            ]
+            )
+            /* The root cannot be renamed, deleted, moved or copied as an
+             * entry; keep New/Paste/Find/Replace plus the host reveal/path rows. */
+            if (!isRoot) {
+              actions.push(
+                cutAction(value, true),
+                copyAction(value, true),
+                {
+                  id: 'rename',
+                  label: fileOpsText('rename'),
+                  icon: { key: FILE_OPS_ICON_RENAME },
+                  failureLabel: fileOpsText('errIo'),
+                  run: open('rename', value, true),
+                },
+                {
+                  id: 'delete',
+                  label: fileOpsText('delete'),
+                  icon: { key: FILE_OPS_ICON_DELETE },
+                  danger: true,
+                  failureLabel: fileOpsText('errIo'),
+                  run: open('delete', value, true),
+                },
+              )
+            }
+            return actions
           }
           const register = () => {
             try {
@@ -19274,11 +20096,15 @@ window.__ModuleLoader__.load({
                 ctx.slots.register({ name: 'contextMenu.icon', key: FILE_OPS_ICON_DELETE }, () => h(IconTrash, { size: 14 })),
                 ctx.slots.register({ name: 'contextMenu.icon', key: FILE_OPS_ICON_NEW_FILE }, () => h(IconFilePlus, { size: 14 })),
                 ctx.slots.register({ name: 'contextMenu.icon', key: FILE_OPS_ICON_NEW_FOLDER }, () => h(IconFolderPlus, { size: 14 })),
+                ctx.slots.register({ name: 'contextMenu.icon', key: FILE_OPS_ICON_CUT }, () => h(IconCut, { size: 14 })),
+                ctx.slots.register({ name: 'contextMenu.icon', key: FILE_OPS_ICON_COPY }, () => h(IconCopy, { size: 14 })),
+                ctx.slots.register({ name: 'contextMenu.icon', key: FILE_OPS_ICON_PASTE }, () => h(IconPaste, { size: 14 })),
               ])
               if (typeof iconEffect === 'function') disposers.push(iconEffect)
             } catch (_error) {
               /* The menu service is optional; the feature stays callable elsewhere. */
             }
+            disposers.push(installFileOpsTreeEvents())
           }
           const dispose = () => {
             for (const release of disposers.splice(0).reverse()) {

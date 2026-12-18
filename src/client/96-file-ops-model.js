@@ -303,6 +303,21 @@
           return directory.replace(/[/\\]+$/, '') + separator + name
         }
 
+        /** A comparison key for client-side root checks (Windows/macOS fold common case spellings). */
+        function fileOpsPathKey(path, platform) {
+          if (typeof path !== 'string') return ''
+          let value = path.replace(/\\/g, '/')
+          if (value.length > 1) value = value.replace(/\/+$/, '')
+          const active = typeof platform === 'string' ? platform : fileOpsPlatform()
+          return active === 'win32' || active === 'darwin' ? value.toLowerCase() : value
+        }
+
+        /** Whether two tree paths name the same directory/file (case-insensitive on macOS/Windows). */
+        function fileOpsSamePath(left, right, platform) {
+          const a = fileOpsPathKey(left, platform)
+          return a !== '' && a === fileOpsPathKey(right, platform)
+        }
+
         /**
          * Map one path through a rename: the exact source path and every
          * descendant of a renamed directory follow the new path.
@@ -566,6 +581,13 @@
             case 'too-large': return 'errTooLarge'
             case 'not-text': return 'errBinary'
             case 'trash-unavailable': return 'errTrash'
+            case 'into-self': return 'errIntoSelf'
+            case 'source-outside': return 'errSourceOutside'
+            case 'cross-device': return 'errCrossDevice'
+            case 'too-many': return 'errTooMany'
+            case 'too-deep': return 'errTooDeep'
+            case 'unsupported-type': return 'errUnsupportedType'
+            case 'busy': return 'errBusy'
             case 'fs-unavailable':
             case 'unknown-session':
             case 'unavailable':
