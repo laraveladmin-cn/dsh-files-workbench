@@ -126,8 +126,11 @@ function fakeDocument() {
 
 function fakeWindow() {
   const listeners = new Map()
+  const stats = { selectionClears: 0 }
   return {
     innerWidth: 1024, innerHeight: 768,
+    __stats: stats,
+    getSelection: () => ({ removeAllRanges() { stats.selectionClears += 1 } }),
     addEventListener(type, handler) {
       const list = listeners.get(type) ?? []
       list.push(handler)
@@ -167,6 +170,17 @@ function harness() {
   aside.append(body)
   panel.append(aside, preview)
   document.body.append(panel)
+  const filesPage = new FakeElement('div', { 'data-files-page': '' })
+  const pathLabel = new FakeElement('span', { 'data-path-label': '', 'data-files-path': 'true', title: '/ws' })
+  const pathInner = new FakeElement('span', {})
+  pathLabel.append(pathInner)
+  filesPage.append(pathLabel)
+  const previewPath = new FakeElement('span', { 'data-path-label': '', 'data-textpreview-path': '', title: '/ws/a.txt' })
+  const previewPathInner = new FakeElement('span', {})
+  previewPath.append(previewPathInner)
+  preview.append(previewPath)
+  const unrelatedPath = new FakeElement('span', { 'data-path-label': '', title: '/other/path.txt' })
+  document.body.append(filesPage, unrelatedPath)
   document.activeElement = fileButton
 
   let mounted = 's1'
@@ -174,6 +188,8 @@ function harness() {
   const notices = []
   const opened = []
   const posts = []
+  const clipboard = { paths: [], ok: true }
+  let features = { copyPath: true }
   let response = {
     ok: true, operation: 'transfer', mode: 'copy', completed: 1, failed: 0, skipped: 0,
     items: [{ ok: true, action: 'copy', source: '/ws/a.txt', path: '/ws/sub/a.txt', kind: 'file' }],
@@ -203,24 +219,30 @@ function harness() {
   }
   const source = [
     read('95-file-ops-strings.js'), read('96-file-ops-model.js'), read('97-file-ops-run.js'),
-    read('97-file-ops-transfer-run.js'), read('98-file-ops-tree-events.js'),
+    read('97-file-ops-transfer-run.js'), read('98-file-ops-tree-events.js'), read('98-files-path-copy.js'),
   ].join('\n')
   const api = new Function(
     'ctx', 'navActiveLocale', 'FILE_PREFIX', 'navAddressPathOf', 'sessionKey', 'getSnapshot',
     'rememberPreview', 'openInPreviewPane', 'largePendingOpen', 'LARGE_PREVIEW_KIND', 'fileAddressOf',
-    'navShowToast', 'subscribe', 'openFileOps', 'fetch', 'document', 'window',
+    'navShowToast', 'subscribe', 'openFileOps', 'fetch', 't', 'navWriteClipboard', 'document', 'window',
     `${source}
-return { installFileOpsTreeEvents, fileOpsClipboardFor, fileOpsClipboardSet }`,
+return { installFileOpsTreeEvents, fileOpsClipboardFor, fileOpsClipboardSet, installFilePathCopyFeature }`,
   )(
     ctx, () => 'zh', 'dsh-resource://file/', () => undefined, id => id ?? 'current',
-    () => ({ previews: {}, pins: {}, fileOps: null }), () => {}, () => false, new Set(),
+    () => ({ previews: {}, pins: {}, fileOps: null, features }), () => {}, () => false, new Set(),
     'files-workbench-large-preview', () => 'dsh-resource://file/x', () => {}, () => () => {}, () => {}, fetchStub,
+    key => ({ 'preview.copiedPath': '已复制路径', 'preview.copyPathFailed': '复制路径失败' }[key] ?? key),
+    async path => { clipboard.paths.push(path); return clipboard.ok },
     document, window,
   )
-  const dispose = api.installFileOpsTreeEvents()
+  const disposeTree = api.installFileOpsTreeEvents()
+  const disposePathCopy = api.installFilePathCopyFeature()
+  const dispose = () => { disposeTree(); disposePathCopy() }
   return {
     api, ctx, document, window, aside, panel, preview, body, empty, dirRow, dirButton, fileRow, fileButton, search,
-    notices, opened, posts, mountedListeners, dispose,
+    filesPage, pathLabel, pathInner, previewPath, previewPathInner, unrelatedPath,
+    notices, opened, posts, mountedListeners, clipboard, dispose,
+    setCopyPath: value => { features = { ...features, copyPath: value } },
     setResponse: value => { response = value },
     switchMounted: id => { mounted = id; for (const listener of mountedListeners) listener() },
     notice: () => notices.at(-1),
@@ -445,4 +467,55 @@ test('pinned tree+preview region excludes the host chat drop mask without blocki
     if (originalBridge === undefined) delete globalThis.__DSH_HOST_PATHS__
     else globalThis.__DSH_HOST_PATHS__ = originalBridge
   }
+})
+
+test('double-clicking a Files-page or preview path copies its full title and honors the copyPath switch', async () => {
+  const h = harness()
+  try {
+    const page = event(h.pathInner, { button: 0 })
+    h.document.fire('dblclick', page)
+    await new Promise(resolve => setImmediate(resolve))
+    assert.equal(page.defaultPrevented, true)
+    assert.deepEqual(h.clipboard.paths, ['/ws'])
+    assert.equal(h.notice().text, '已复制路径')
+    assert.equal(h.notice().success, true)
+    assert.equal(h.window.__stats.selectionClears, 1)
+
+    const preview = event(h.previewPathInner, { button: 0 })
+    h.document.fire('dblclick', preview)
+    await new Promise(resolve => setImmediate(resolve))
+    assert.equal(preview.defaultPrevented, true)
+    assert.deepEqual(h.clipboard.paths, ['/ws', '/ws/a.txt'])
+
+    for (const other of [h.unrelatedPath, h.fileButton]) {
+      const untouched = event(other, { button: 0 })
+      h.document.fire('dblclick', untouched)
+      assert.equal(untouched.defaultPrevented, false)
+    }
+    for (const extra of [{ button: 2 }, { button: 0, metaKey: true }, { button: 0, altKey: true }]) {
+      const untouched = event(h.pathLabel, extra)
+      h.document.fire('dblclick', untouched)
+      assert.equal(untouched.defaultPrevented, false)
+    }
+    assert.deepEqual(h.clipboard.paths, ['/ws', '/ws/a.txt'])
+
+    h.clipboard.ok = false
+    const failed = event(h.pathLabel, { button: 0 })
+    h.document.fire('dblclick', failed)
+    await new Promise(resolve => setImmediate(resolve))
+    assert.equal(h.notice().text, '复制路径失败')
+    assert.equal(h.notice().success, false)
+
+    h.clipboard.ok = true
+    h.setCopyPath(false)
+    const disabled = event(h.pathLabel, { button: 0 })
+    h.document.fire('dblclick', disabled)
+    await new Promise(resolve => setImmediate(resolve))
+    assert.equal(disabled.defaultPrevented, false)
+    assert.deepEqual(h.clipboard.paths, ['/ws', '/ws/a.txt', '/ws'])
+    assert.equal((h.document.listeners.get('dblclick') ?? []).length, 1)
+  } finally {
+    h.dispose()
+  }
+  assert.equal((h.document.listeners.get('dblclick') ?? []).length, 0)
 })

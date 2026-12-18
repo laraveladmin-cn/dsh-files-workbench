@@ -1,5 +1,14 @@
 # 变更记录 · Changelog
 
+## 0.32.0 — 2026-12-18
+
+### 新增：文件树/预览路径双击复制（DOC-27）
+
+- **双击文件树顶部路径直接复制**：在工作区文件树页顶部显示地址的位置双击，复制该地址的完整绝对路径（取宿主 `PathLabel` 的 `title`，不使用可能被裁切的可见文字）；不附加引号、换行或 `file://` 前缀。双击会清掉默认选词，成功通过宿主 toast 显示「已复制路径」，失败显示「复制路径失败」；无模态框、无宿主节点修改。
+- **同时支持预览头部路径**：预览框头部的 `[data-textpreview-path][data-path-label]` 也按同一委托逻辑复制其完整路径（可见且可点击时生效）。只处理文件页与预览头部的 `PathLabel`；其它路径 label、树行、按钮、正文编辑器不受影响，单击/右键/键盘复制行为保持不变。
+- **开关与范围**：沿用既有 `copyPath`（「复制路径按钮」）开关，关闭时完全跳过（不 `preventDefault`，保留原生文本选择）；打开即恢复，无需刷新。复用现有 `navWriteClipboard` 与 `preview.copiedPath` / `preview.copyPathFailed` 19 语言文案；不新增开关、i18n 键、Host 路由、依赖或 DOM 节点。事件在 document 捕获阶段委托，插件卸载/热重载时移除监听。
+- **文档/验证**：新增 DOC-27 / [需求-24](docs/需求-24-文件树路径双击复制.md)，实现记录 §72 / M52、AGENTS 规则 33、README/DETAIL 中英文（en/zh）与 docs/README/CHANGELOG 同步，版本 0.32.0。新增 `test/file-ops-tree-events.test.mjs` 双击复制用例与 `test/client.test.mjs` 契约断言；`npm run build`、`npm test`（368 项）、`npm run check` 全绿。隔离宿主 DSH 0.3.0-rc.4 + headless Chrome（1600×1000）实测：文件树页顶部 `/Users/zhangshiping/code/test` 双击后剪贴板完全一致、选区清空、toast「已复制路径」；关闭 `copyPath` 后双击不写剪贴板、不拦截原生选择（剪贴板保持 sentinel），重新开启恢复；pageerror/console error 0。
+
 ## 0.31.0 — 2026-12-18
 
 ### 新增：空目录右键、外部拖入与文件树剪贴板（DOC-26）

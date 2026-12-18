@@ -353,6 +353,10 @@
         // find/replace/rename/delete, gated by the fileManagement switch.
         ctx.effect(() => installFileOpsMenu(), 'files-workbench: file management menu')
 
+        // DOC-27: double-clicking the path label at the top of the Files page
+        // or a preview frame copies that exact path; the copyPath switch gates it.
+        ctx.effect(() => installFilePathCopyFeature(), 'files-workbench: path double-click copy')
+
         ctx.effect(() => installActionStyles(), 'files-workbench: header action styles')
 
         // The plugin adds one entry to the official workspace-files page header;
