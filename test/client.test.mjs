@@ -359,8 +359,8 @@ test('code navigation uses the Host bridge and never takes over the preview', ()
   assert.ok(client.includes('data-files-workbench-toggle-copy-path'))
   assert.ok(client.includes('data-files-workbench-toggle-locate'))
   assert.ok(client.includes('data-files-workbench-toggle-navigation'))
-  assert.ok(client.includes("const FEATURE_NAMES = ['copyPath', 'locate', 'navigation', 'selectionMenu', 'addToChat', 'symlinks', 'segmentedPreview', 'previewSearch', 'hotReload', 'closeAllMenu', 'codeFolding', 'jsonPreview', 'configHighlight', 'fileManagement']"))
-  assert.match(client, /DEFAULT_FEATURES = \{ copyPath: true, locate: true, navigation: true, selectionMenu: true, addToChat: true, symlinks: true, segmentedPreview: true, previewSearch: true, hotReload: true, closeAllMenu: true, codeFolding: true, jsonPreview: true, configHighlight: true, fileManagement: true \}/)
+  assert.ok(client.includes("const FEATURE_NAMES = ['copyPath', 'locate', 'navigation', 'selectionMenu', 'addToChat', 'symlinks', 'segmentedPreview', 'previewSearch', 'hotReload', 'closeAllMenu', 'codeFolding', 'jsonPreview', 'autoWrap', 'configHighlight', 'fileManagement']"))
+  assert.match(client, /DEFAULT_FEATURES = \{ copyPath: true, locate: true, navigation: true, selectionMenu: true, addToChat: true, symlinks: true, segmentedPreview: true, previewSearch: true, hotReload: true, closeAllMenu: true, codeFolding: true, jsonPreview: true, autoWrap: true, configHighlight: true, fileManagement: true \}/)
   assert.ok(client.includes('data-files-workbench-toggle-code-folding'), 'code-folding toggle is missing')
   assert.ok(client.includes('data-files-workbench-toggle-json-preview'), 'json-preview toggle is missing')
   assert.ok(client.includes('data-files-workbench-toggle-config-highlight'), 'config-highlight toggle is missing')
@@ -578,6 +578,27 @@ test('preview hot reload aligns the host control with the ninth switch', () => {
   assert.ok(client.includes('hotReloadUnavailableNotified'), 'the unsupported notice is one-shot')
   assert.ok(!client.includes('files-workbench/hot-reload'), 'hot reload must not add a Host route')
   assert.ok(client.includes("ctx.effect(() => installHotReloadFeature()"), 'hot-reload installer is not registered')
+})
+
+test('the global auto-wrap switch presses the host wrap button for every preview', () => {
+  // One persisted switch (default on) applies the host's own per-tab wrap
+  // button to every preview: JSON tree/source, code folding and host code.
+  assert.ok(client.includes("const AUTO_WRAP_CONTROL = '[data-textpreview-tool=\"wrap\"]'"))
+  assert.ok(client.includes("probe: 'data-files-workbench-toggle-auto-wrap'"), 'auto-wrap menu row is missing')
+  assert.ok(client.includes("navMenuText('autoWrap')"), 'auto-wrap menu label is missing')
+  assert.ok(client.includes('IconWrap'), 'auto-wrap menu icon is missing')
+  assert.match(client, /state\.features\.autoWrap !== false/)
+  assert.ok(client.includes('function installAutoWrapFeature()'), 'auto-wrap installer is missing')
+  assert.ok(client.includes('function autoWrapSync()'), 'auto-wrap sync is missing')
+  assert.ok(client.includes('function autoWrapAlign('), 'auto-wrap per-control alignment is missing')
+  assert.ok(client.includes('autoWrapAlign(control, want)'), 'auto-wrap must align both directions')
+  assert.ok(client.includes("value !== 'true' && value !== 'false'"), 'an unknown wrap state must not be clicked')
+  assert.ok(client.includes('control.click()'), 'the host wrap button must be pressed, not rewritten')
+  assert.ok(client.includes('ctx.sidebarRight.openTabs.subscribe(() => autoWrapSchedule())'), 'new preview tabs must be aligned')
+  assert.ok(client.includes('subscribe(autoWrapOnStore)'), 'the menu switch must trigger alignment')
+  assert.ok(client.includes('autoWrapSeen.has(control)'), 'per-tab choices must survive later new previews')
+  assert.ok(client.includes("ctx.effect(() => installAutoWrapFeature()"), 'auto-wrap installer is not registered')
+  assert.ok(!client.includes('files-workbench/auto-wrap'), 'auto wrap must not add a Host route')
 })
 
 test('preview search keeps the read-only contracts of the other features', () => {

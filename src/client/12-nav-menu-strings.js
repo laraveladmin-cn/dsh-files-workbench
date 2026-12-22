@@ -2,6 +2,7 @@
      * out of the shared dictionary so 10-i18n.js stays inside its line budget). */
     const NAV_MENU_STRINGS = {
       'zh': {
+        autoWrap: '自动换行',
         copyPath: '复制路径按钮',
         locate: '定位图标',
         navigation: '代码点击跳转',
@@ -31,6 +32,7 @@
         hostStale: '跳转功能已更新：请完全退出并重开 DSH 后生效（当前运行的是旧版核心）。',
       },
       'zh-Hant': {
+        autoWrap: '自動換行',
         copyPath: '複製路徑按鈕',
         locate: '定位圖示',
         navigation: '程式碼點擊跳轉',
@@ -60,6 +62,7 @@
         hostStale: '跳轉功能已更新：請完全結束並重新開啟 DSH 後生效（目前執行的是舊版核心）。',
       },
       'en': {
+        autoWrap: 'Auto wrap',
         copyPath: 'Copy path button',
         locate: 'Locate icon',
         navigation: 'Code click navigation',
@@ -89,6 +92,7 @@
         hostStale: 'Navigation was updated: fully quit and reopen DSH for it to take effect (the running core is older).',
       },
       'ar': {
+        autoWrap: 'التفاف السطور تلقائيًا',
         copyPath: 'زر نسخ المسار',
         locate: 'أيقونة التحديد',
         navigation: 'التنقل بالنقر في الكود',
@@ -118,6 +122,7 @@
         hostStale: 'تم تحديث التنقل: أغلق DSH بالكامل وأعد فتحه ليصبح ساريًا (النواة العاملة أقدم).',
       },
       'de': {
+        autoWrap: 'Automatischer Zeilenumbruch',
         copyPath: 'Pfad-kopieren-Schaltfläche',
         locate: 'Positionieren-Symbol',
         navigation: 'Klick-Navigation im Code',
@@ -147,6 +152,7 @@
         hostStale: 'Navigation wurde aktualisiert: DSH vollständig beenden und neu öffnen (der laufende Kern ist älter).',
       },
       'es': {
+        autoWrap: 'Ajuste de línea automático',
         copyPath: 'Botón copiar ruta',
         locate: 'Icono de localización',
         navigation: 'Navegación al hacer clic en el código',
@@ -176,6 +182,7 @@
         hostStale: 'La navegación se actualizó: cierra DSH por completo y vuelve a abrirlo (el núcleo en ejecución es anterior).',
       },
       'fr': {
+        autoWrap: 'Retour à la ligne automatique',
         copyPath: 'Bouton copier le chemin',
         locate: 'Icône de localisation',
         navigation: 'Navigation au clic dans le code',
@@ -205,6 +212,7 @@
         hostStale: 'La navigation a été mise à jour : quittez complètement DSH et rouvrez-le (le noyau en cours est plus ancien).',
       },
       'hi': {
+        autoWrap: 'स्वचालित पंक्ति रैप',
         copyPath: 'पथ कॉपी बटन',
         locate: 'लोकेट आइकन',
         navigation: 'कोड क्लिक नेविगेशन',
@@ -234,6 +242,7 @@
         hostStale: 'नेविगेशन अपडेट हुआ: पूरी तरह DSH बंद कर फिर खोलें (चल रहा कोर पुराना है)।',
       },
       'id': {
+        autoWrap: 'Bungkus baris otomatis',
         copyPath: 'Tombol salin jalur',
         locate: 'Ikon lokasi',
         navigation: 'Navigasi klik kode',
@@ -263,6 +272,7 @@
         hostStale: 'Navigasi diperbarui: tutup DSH sepenuhnya lalu buka lagi (inti yang berjalan lebih lama).',
       },
       'it': {
+        autoWrap: 'A capo automatico',
         copyPath: 'Pulsante copia percorso',
         locate: 'Icona posizione',
         navigation: 'Navigazione con clic nel codice',
@@ -292,6 +302,7 @@
         hostStale: 'Navigazione aggiornata: chiudi completamente DSH e riaprilo (il core in esecuzione è più vecchio).',
       },
       'ja': {
+        autoWrap: '自動折り返し',
         copyPath: 'パスをコピー',
         locate: '位置アイコン',
         navigation: 'コードクリック遷移',
@@ -321,6 +332,7 @@
         hostStale: 'ナビゲーションが更新されました。DSH を完全に終了して再起動してください（実行中のコアが古いままです）。',
       },
       'ko': {
+        autoWrap: '자동 줄 바꿈',
         copyPath: '경로 복사 버튼',
         locate: '위치 아이콘',
         navigation: '코드 클릭 이동',
@@ -350,6 +362,7 @@
         hostStale: '탐색이 업데이트되었습니다. DSH를 완전히 종료했다가 다시 여세요(실행 중인 코어가 이전 버전입니다).',
       },
       'nl': {
+        autoWrap: 'Automatische regelterugloop',
         copyPath: 'Knop pad kopiëren',
         locate: 'Locatiepictogram',
         navigation: 'Kliknavigatie in code',
@@ -379,6 +392,7 @@
         hostStale: 'Navigatie is bijgewerkt: sluit DSH volledig af en open opnieuw (de actieve kern is ouder).',
       },
       'pl': {
+        autoWrap: 'Automatyczne zawijanie wierszy',
         copyPath: 'Przycisk kopiowania ścieżki',
         locate: 'Ikona lokalizacji',
         navigation: 'Nawigacja kliknięciem w kodzie',
@@ -408,6 +422,7 @@
         hostStale: 'Nawigacja została zaktualizowana: zamknij całkowicie DSH i uruchom ponownie (działa starszy rdzeń).',
       },
       'pt': {
+        autoWrap: 'Quebra de linha automática',
         copyPath: 'Botão copiar caminho',
         locate: 'Ícone de localização',
         navigation: 'Navegação por clique no código',
@@ -437,6 +452,7 @@
         hostStale: 'A navegação foi atualizada: feche o DSH por completo e abra novamente (o núcleo em execução é antigo).',
       },
       'ru': {
+        autoWrap: 'Автоматический перенос строк',
         copyPath: 'Кнопка копирования пути',
         locate: 'Значок перехода',
         navigation: 'Переход по клику в коде',
@@ -466,6 +482,7 @@
         hostStale: 'Навигация обновлена: полностью закройте DSH и откройте снова (работает старое ядро).',
       },
       'th': {
+        autoWrap: 'ตัดบรรทัดอัตโนมัติ',
         copyPath: 'ปุ่มคัดลอกพาธ',
         locate: 'ไอคอนระบุตำแหน่ง',
         navigation: 'นำทางด้วยการคลิกโค้ด',
@@ -495,6 +512,7 @@
         hostStale: 'การนำทางอัปเดตแล้ว: ปิด DSH ทั้งหมดแล้วเปิดใหม่ (คอร์ที่รันอยู่เป็นเวอร์ชันเก่า)',
       },
       'tr': {
+        autoWrap: 'Otomatik satır kaydırma',
         copyPath: 'Yol kopyalama düğmesi',
         locate: 'Konum simgesi',
         navigation: 'Kod tıklama gezinmesi',
@@ -524,6 +542,7 @@
         hostStale: 'Gezinme güncellendi: DSH’yi tamamen kapatıp yeniden açın (çalışan çekirdek eski).',
       },
       'vi': {
+        autoWrap: 'Tự động xuống dòng',
         copyPath: 'Nút sao chép đường dẫn',
         locate: 'Biểu tượng định vị',
         navigation: 'Điều hướng nhấp mã',

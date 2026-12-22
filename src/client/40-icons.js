@@ -261,3 +261,14 @@
       h('rect', { x: 3.2, y: 3.4, width: 9.6, height: 10.4, rx: 1.4 }),
       h('path', { d: 'M5.8 3.4V2.3h4.4v1.1M5.7 7.3h4.6M5.7 10h4.6' }))
     }
+
+    /* Wrapped lines with a return arrow for the global auto-wrap switch. */
+    function IconWrap({ size = 16 }) {
+      return h('svg', {
+        width: size, height: size, viewBox: '0 0 16 16', fill: 'none', stroke: 'currentColor',
+        strokeWidth: 1.4, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': 'true',
+      },
+      h('path', { d: 'M2.4 3.6h10.2M2.4 7.4h8.8a2.1 2.1 0 0 1 0 4.2H6.3' }),
+      h('path', { d: 'm8.2 9.3-2 2.3 2 2.2' }),
+      h('path', { d: 'M2.4 13.2h3.2' }))
+    }

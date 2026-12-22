@@ -325,6 +325,12 @@
         // control aligned with the plugin's ninth switch.
         ctx.effect(() => installHotReloadFeature(), 'files-workbench: preview hot reload')
 
+        // Global auto wrap: press the host preview toolbar's own wrap button
+        // for every current and later preview so the JSON tree/source, code
+        // folding and host code views share one persisted switch. After that
+        // pass an individual tab can still use its toolbar button.
+        ctx.effect(() => installAutoWrapFeature(), 'files-workbench: preview auto wrap')
+
         // Multi-language code folding (DOC-17): the switch is on by default;
         // only the document-previews metadata is toggled, while the body slot
         // stays registered. The lazy CodeMirror chunk loads on first use.

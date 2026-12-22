@@ -32,7 +32,7 @@ test('every locale carries the same install-brief fields', () => {
 })
 
 test('menu feature labels cover every locale', () => {
-  const fields = ['copyPath', 'locate', 'navigation', 'selectionMenu', 'addToChat', 'symlinks', 'brokenSymlink', 'waiting', 'cancel', 'retry', 'cancelled', 'timeout', 'vueUnsupported', 'dismiss', 'hostStale', 'copySelection', 'newChat', 'recentChat', 'previewActions', 'hotReload', 'hotReloadUnavailable', 'chatFailed', 'copyFailed', 'tableFailed', 'closeAllTabs', 'closeAllTabsSwitch', 'closeAllTabsFailed']
+  const fields = ['copyPath', 'locate', 'navigation', 'selectionMenu', 'addToChat', 'symlinks', 'brokenSymlink', 'waiting', 'cancel', 'retry', 'cancelled', 'timeout', 'vueUnsupported', 'dismiss', 'hostStale', 'copySelection', 'newChat', 'recentChat', 'previewActions', 'autoWrap', 'hotReload', 'hotReloadUnavailable', 'chatFailed', 'copyFailed', 'tableFailed', 'closeAllTabs', 'closeAllTabsSwitch', 'closeAllTabsFailed']
   assert.deepEqual(Object.keys(menu).sort(), [...LOCALES].sort())
   for (const locale of LOCALES) {
     assert.deepEqual(Object.keys(menu[locale]).sort(), [...fields].sort(), `${locale}: menu fields`)
@@ -54,6 +54,11 @@ test('the add-to-conversation switch reads as a paste action', () => {
   assert.match(menu.zh.chatFailed, /^粘贴到对话失败/)
   assert.equal(menu.en.addToChat, 'Paste into conversation')
   assert.match(menu.en.chatFailed, /^Could not paste into the conversation/)
+})
+
+test('the global auto-wrap switch is labelled in the reader’s language', () => {
+  assert.equal(menu.zh.autoWrap, '自动换行')
+  assert.equal(menu.en.autoWrap, 'Auto wrap')
 })
 
 test('placeholders match the Chinese baseline', () => {

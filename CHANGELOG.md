@@ -1,5 +1,13 @@
 # 变更记录 · Changelog
 
+## 0.34.0 — 2026-12-22
+
+### 新增：全局「自动换行」开关（DOC-29）
+
+- **工作区树菜单新增第 15 个功能开关「自动换行」**：`features.autoWrap` 默认开、全局持久化，菜单行 `data-files-workbench-toggle-auto-wrap`（`menuitemcheckbox`，`aria-checked` 反映开关状态，带新 `IconWrap` 图标；19 语言标签）。它统一控制 JSON 树/源码、代码折叠预览、配置高亮预览及宿主代码/纯文本预览的折行状态。
+- **按宿主自己的换行按钮对齐**：新分节 `74-auto-wrap.js` 读取 `[data-textpreview-tool="wrap"]` 的 `aria-pressed`，不一致时才 `control.click()`：关闭全局开关会把当前所有预览切成不折行（`props.wrap=false` → JSON 树单行横向滚动、CodeMirror 去掉 lineWrapping、代码折叠 `setWrap(false)`）；打开则全部折回（`break-spaces`）。通过 `MutationObserver`（仅 `childList`，120ms 去抖）与 `openTabs.subscribe` 让之后新开的预览也自动跟随；`autoWrapSeen` 使已见过的控件不被后续新增重复改写，全局切换后单个 tab 仍可用标题栏「自动换行」按钮临时覆盖；WeakMap 500ms guard 防重渲染双击。只点宿主按钮，不改宿主 DOM、不新增 Host 路由、不写文件。
+- **验证**：`test/auto-wrap.test.mjs` 4 项 + `client.test.mjs` 契约 + `nav-strings.test.mjs` 的 19 语言 `autoWrap` 键；`npm run build`、`npm test`（380 项）、`npm run check` 全绿。隔离 DSH 0.3.0-rc.4 + headless Chrome：菜单开关默认 `aria-checked=true`；关 → 宿主 wrap `aria-pressed=false`、JSON 树 `data-files-workbench-json-wrap=off`、滚动容器 `scrollWidth=2436`（clientWidth 360）；开 → on/360；关闭时新开 JS 代码折叠预览 `.cm-line` `white-space=pre`、开 → `break-spaces`；全局开时点单 tab 宿主按钮 500ms 后仍保持关闭（不回弹）；console/page error 0。文档：新增 [DOC-29](docs/需求-26-全局自动换行开关.md)、实现记录 §74 / M54、AGENTS 规则 35、docs/README 索引与 README/DETAIL 中英文同步；功能开关说明从 14 个更新为 15 个。
+
 ## 0.33.0 — 2026-12-22
 
 ### 新增：JSON 预览换行显示与全部折叠/展开按钮状态（DOC-28）

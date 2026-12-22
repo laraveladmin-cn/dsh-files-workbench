@@ -107,6 +107,7 @@ export const ORDER = [
   '73-selection-actions.js',
   '73-chat-actions.js',
   '74-hot-reload.js',
+  '74-auto-wrap.js',
   '74-support.js',
   '75-large-model.js',
   '75-search-model.js',

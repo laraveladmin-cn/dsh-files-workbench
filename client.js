@@ -1100,6 +1100,7 @@ window.__ModuleLoader__.load({
      * out of the shared dictionary so 10-i18n.js stays inside its line budget). */
     const NAV_MENU_STRINGS = {
       'zh': {
+        autoWrap: '自动换行',
         copyPath: '复制路径按钮',
         locate: '定位图标',
         navigation: '代码点击跳转',
@@ -1129,6 +1130,7 @@ window.__ModuleLoader__.load({
         hostStale: '跳转功能已更新：请完全退出并重开 DSH 后生效（当前运行的是旧版核心）。',
       },
       'zh-Hant': {
+        autoWrap: '自動換行',
         copyPath: '複製路徑按鈕',
         locate: '定位圖示',
         navigation: '程式碼點擊跳轉',
@@ -1158,6 +1160,7 @@ window.__ModuleLoader__.load({
         hostStale: '跳轉功能已更新：請完全結束並重新開啟 DSH 後生效（目前執行的是舊版核心）。',
       },
       'en': {
+        autoWrap: 'Auto wrap',
         copyPath: 'Copy path button',
         locate: 'Locate icon',
         navigation: 'Code click navigation',
@@ -1187,6 +1190,7 @@ window.__ModuleLoader__.load({
         hostStale: 'Navigation was updated: fully quit and reopen DSH for it to take effect (the running core is older).',
       },
       'ar': {
+        autoWrap: 'التفاف السطور تلقائيًا',
         copyPath: 'زر نسخ المسار',
         locate: 'أيقونة التحديد',
         navigation: 'التنقل بالنقر في الكود',
@@ -1216,6 +1220,7 @@ window.__ModuleLoader__.load({
         hostStale: 'تم تحديث التنقل: أغلق DSH بالكامل وأعد فتحه ليصبح ساريًا (النواة العاملة أقدم).',
       },
       'de': {
+        autoWrap: 'Automatischer Zeilenumbruch',
         copyPath: 'Pfad-kopieren-Schaltfläche',
         locate: 'Positionieren-Symbol',
         navigation: 'Klick-Navigation im Code',
@@ -1245,6 +1250,7 @@ window.__ModuleLoader__.load({
         hostStale: 'Navigation wurde aktualisiert: DSH vollständig beenden und neu öffnen (der laufende Kern ist älter).',
       },
       'es': {
+        autoWrap: 'Ajuste de línea automático',
         copyPath: 'Botón copiar ruta',
         locate: 'Icono de localización',
         navigation: 'Navegación al hacer clic en el código',
@@ -1274,6 +1280,7 @@ window.__ModuleLoader__.load({
         hostStale: 'La navegación se actualizó: cierra DSH por completo y vuelve a abrirlo (el núcleo en ejecución es anterior).',
       },
       'fr': {
+        autoWrap: 'Retour à la ligne automatique',
         copyPath: 'Bouton copier le chemin',
         locate: 'Icône de localisation',
         navigation: 'Navigation au clic dans le code',
@@ -1303,6 +1310,7 @@ window.__ModuleLoader__.load({
         hostStale: 'La navigation a été mise à jour : quittez complètement DSH et rouvrez-le (le noyau en cours est plus ancien).',
       },
       'hi': {
+        autoWrap: 'स्वचालित पंक्ति रैप',
         copyPath: 'पथ कॉपी बटन',
         locate: 'लोकेट आइकन',
         navigation: 'कोड क्लिक नेविगेशन',
@@ -1332,6 +1340,7 @@ window.__ModuleLoader__.load({
         hostStale: 'नेविगेशन अपडेट हुआ: पूरी तरह DSH बंद कर फिर खोलें (चल रहा कोर पुराना है)।',
       },
       'id': {
+        autoWrap: 'Bungkus baris otomatis',
         copyPath: 'Tombol salin jalur',
         locate: 'Ikon lokasi',
         navigation: 'Navigasi klik kode',
@@ -1361,6 +1370,7 @@ window.__ModuleLoader__.load({
         hostStale: 'Navigasi diperbarui: tutup DSH sepenuhnya lalu buka lagi (inti yang berjalan lebih lama).',
       },
       'it': {
+        autoWrap: 'A capo automatico',
         copyPath: 'Pulsante copia percorso',
         locate: 'Icona posizione',
         navigation: 'Navigazione con clic nel codice',
@@ -1390,6 +1400,7 @@ window.__ModuleLoader__.load({
         hostStale: 'Navigazione aggiornata: chiudi completamente DSH e riaprilo (il core in esecuzione è più vecchio).',
       },
       'ja': {
+        autoWrap: '自動折り返し',
         copyPath: 'パスをコピー',
         locate: '位置アイコン',
         navigation: 'コードクリック遷移',
@@ -1419,6 +1430,7 @@ window.__ModuleLoader__.load({
         hostStale: 'ナビゲーションが更新されました。DSH を完全に終了して再起動してください（実行中のコアが古いままです）。',
       },
       'ko': {
+        autoWrap: '자동 줄 바꿈',
         copyPath: '경로 복사 버튼',
         locate: '위치 아이콘',
         navigation: '코드 클릭 이동',
@@ -1448,6 +1460,7 @@ window.__ModuleLoader__.load({
         hostStale: '탐색이 업데이트되었습니다. DSH를 완전히 종료했다가 다시 여세요(실행 중인 코어가 이전 버전입니다).',
       },
       'nl': {
+        autoWrap: 'Automatische regelterugloop',
         copyPath: 'Knop pad kopiëren',
         locate: 'Locatiepictogram',
         navigation: 'Kliknavigatie in code',
@@ -1477,6 +1490,7 @@ window.__ModuleLoader__.load({
         hostStale: 'Navigatie is bijgewerkt: sluit DSH volledig af en open opnieuw (de actieve kern is ouder).',
       },
       'pl': {
+        autoWrap: 'Automatyczne zawijanie wierszy',
         copyPath: 'Przycisk kopiowania ścieżki',
         locate: 'Ikona lokalizacji',
         navigation: 'Nawigacja kliknięciem w kodzie',
@@ -1506,6 +1520,7 @@ window.__ModuleLoader__.load({
         hostStale: 'Nawigacja została zaktualizowana: zamknij całkowicie DSH i uruchom ponownie (działa starszy rdzeń).',
       },
       'pt': {
+        autoWrap: 'Quebra de linha automática',
         copyPath: 'Botão copiar caminho',
         locate: 'Ícone de localização',
         navigation: 'Navegação por clique no código',
@@ -1535,6 +1550,7 @@ window.__ModuleLoader__.load({
         hostStale: 'A navegação foi atualizada: feche o DSH por completo e abra novamente (o núcleo em execução é antigo).',
       },
       'ru': {
+        autoWrap: 'Автоматический перенос строк',
         copyPath: 'Кнопка копирования пути',
         locate: 'Значок перехода',
         navigation: 'Переход по клику в коде',
@@ -1564,6 +1580,7 @@ window.__ModuleLoader__.load({
         hostStale: 'Навигация обновлена: полностью закройте DSH и откройте снова (работает старое ядро).',
       },
       'th': {
+        autoWrap: 'ตัดบรรทัดอัตโนมัติ',
         copyPath: 'ปุ่มคัดลอกพาธ',
         locate: 'ไอคอนระบุตำแหน่ง',
         navigation: 'นำทางด้วยการคลิกโค้ด',
@@ -1593,6 +1610,7 @@ window.__ModuleLoader__.load({
         hostStale: 'การนำทางอัปเดตแล้ว: ปิด DSH ทั้งหมดแล้วเปิดใหม่ (คอร์ที่รันอยู่เป็นเวอร์ชันเก่า)',
       },
       'tr': {
+        autoWrap: 'Otomatik satır kaydırma',
         copyPath: 'Yol kopyalama düğmesi',
         locate: 'Konum simgesi',
         navigation: 'Kod tıklama gezinmesi',
@@ -1622,6 +1640,7 @@ window.__ModuleLoader__.load({
         hostStale: 'Gezinme güncellendi: DSH’yi tamamen kapatıp yeniden açın (çalışan çekirdek eski).',
       },
       'vi': {
+        autoWrap: 'Tự động xuống dòng',
         copyPath: 'Nút sao chép đường dẫn',
         locate: 'Biểu tượng định vị',
         navigation: 'Điều hướng nhấp mã',
@@ -3690,7 +3709,7 @@ window.__ModuleLoader__.load({
     /** The plugin's own preview tab type up to 0.3.x, retired in 0.4.0. */
     const LEGACY_PREVIEW_KIND = 'files-workbench-preview'
     const STORAGE_KEY = 'dsh-files-workbench.state.v1'
-    const PLUGIN_VERSION = '0.33.0'
+    const PLUGIN_VERSION = '0.34.0'
     /** The npm package name, also the id the Plugins panel knows the bundle by. */
     const PACKAGE_NAME = 'dsh-files-workbench'
     const CURRENT_KEY = 'current'
@@ -3728,8 +3747,8 @@ window.__ModuleLoader__.load({
      * auto-refresh control with the reader's choice in both directions.
      * `closeAllMenu` drives the tenth switch: it shows or hides the tab
      * context menu's "close all" contribution (DOC-15). */
-    const FEATURE_NAMES = ['copyPath', 'locate', 'navigation', 'selectionMenu', 'addToChat', 'symlinks', 'segmentedPreview', 'previewSearch', 'hotReload', 'closeAllMenu', 'codeFolding', 'jsonPreview', 'configHighlight', 'fileManagement']
-    const DEFAULT_FEATURES = { copyPath: true, locate: true, navigation: true, selectionMenu: true, addToChat: true, symlinks: true, segmentedPreview: true, previewSearch: true, hotReload: true, closeAllMenu: true, codeFolding: true, jsonPreview: true, configHighlight: true, fileManagement: true }
+    const FEATURE_NAMES = ['copyPath', 'locate', 'navigation', 'selectionMenu', 'addToChat', 'symlinks', 'segmentedPreview', 'previewSearch', 'hotReload', 'closeAllMenu', 'codeFolding', 'jsonPreview', 'autoWrap', 'configHighlight', 'fileManagement']
+    const DEFAULT_FEATURES = { copyPath: true, locate: true, navigation: true, selectionMenu: true, addToChat: true, symlinks: true, segmentedPreview: true, previewSearch: true, hotReload: true, closeAllMenu: true, codeFolding: true, jsonPreview: true, autoWrap: true, configHighlight: true, fileManagement: true }
 
     function loadState() {
       const empty = { pins: {}, previews: {}, modes: {}, ratios: {}, features: { ...DEFAULT_FEATURES } }
@@ -4176,6 +4195,17 @@ window.__ModuleLoader__.load({
       },
       h('rect', { x: 3.2, y: 3.4, width: 9.6, height: 10.4, rx: 1.4 }),
       h('path', { d: 'M5.8 3.4V2.3h4.4v1.1M5.7 7.3h4.6M5.7 10h4.6' }))
+    }
+
+    /* Wrapped lines with a return arrow for the global auto-wrap switch. */
+    function IconWrap({ size = 16 }) {
+      return h('svg', {
+        width: size, height: size, viewBox: '0 0 16 16', fill: 'none', stroke: 'currentColor',
+        strokeWidth: 1.4, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': 'true',
+      },
+      h('path', { d: 'M2.4 3.6h10.2M2.4 7.4h8.8a2.1 2.1 0 0 1 0 4.2H6.3' }),
+      h('path', { d: 'm8.2 9.3-2 2.3 2 2.2' }),
+      h('path', { d: 'M2.4 13.2h3.2' }))
     }
 
     /* --------------------------------------------------------------- styles */
@@ -7706,6 +7736,13 @@ window.__ModuleLoader__.load({
               onClick: () => choose(() => setFeature('jsonPreview', state.features.jsonPreview === false)),
             }),
             h(MenuItem, {
+              label: navMenuText('autoWrap'),
+              icon: h(IconWrap),
+              checked: state.features.autoWrap !== false,
+              probe: 'data-files-workbench-toggle-auto-wrap',
+              onClick: () => choose(() => setFeature('autoWrap', state.features.autoWrap === false)),
+            }),
+            h(MenuItem, {
               label: configPreviewText('menuToggle'),
               icon: h(IconCode),
               checked: state.features.configHighlight !== false,
@@ -9063,6 +9100,126 @@ window.__ModuleLoader__.load({
             if (hotReloadGraceTimer !== 0) {
               clearTimeout(hotReloadGraceTimer)
               hotReloadGraceTimer = 0
+            }
+          }
+        }
+
+        /* ---------------------------------------------------- preview auto wrap */
+
+        /* The host's preview toolbar already owns the per-tab "自动换行"
+         * button (`[data-textpreview-tool="wrap"]`, `aria-pressed`, default
+         * on) and passes that state to every preview body as `props.wrap`.
+         * The plugin's global switch applies the value to every preview that
+         * is already drawn and to previews opened later by pressing the host's
+         * own button. After that pass an individual tab can still use its
+         * toolbar button. No file read, no route, no host node is edited. */
+
+        const AUTO_WRAP_CONTROL = '[data-textpreview-tool="wrap"]'
+        /** Coalesce a burst of host mutations into one alignment pass. */
+        const AUTO_WRAP_DEBOUNCE_MS = 120
+        /** Ignore the observer echo of a click this feature itself made. */
+        const AUTO_WRAP_CLICK_GUARD_MS = 500
+
+        let autoWrapTimer = 0
+        /* Whether the next pass must revisit already-seen controls too: set on
+         * install and whenever the global switch itself changes. */
+        let autoWrapAll = false
+        let autoWrapLastWant = null
+        const autoWrapSeen = new WeakSet()
+        /* The last click this feature aimed at one control, so a re-render
+         * between the click and React's state commit never double-toggles. */
+        const autoWrapClickedAt = new WeakMap()
+
+        /**
+         * Align one host wrap control with the global switch.
+         * @param control - the host's wrap button.
+         * @param want - whether line wrapping should be on.
+         * @returns whether this call pressed the control.
+         */
+        function autoWrapAlign(control, want) {
+          /* Only a control that states its state may be pressed: an unknown
+           * attribute could mean a future host shape this switch cannot read. */
+          const value = control.getAttribute('aria-pressed')
+          if (value !== 'true' && value !== 'false') return false
+          const pressed = value === 'true'
+          if (pressed === want) return false
+          const now = Date.now()
+          const last = autoWrapClickedAt.get(control)
+          if (last !== undefined && last.want === want && now - last.at < AUTO_WRAP_CLICK_GUARD_MS) return false
+          autoWrapClickedAt.set(control, { at: now, want })
+          try {
+            control.click()
+            return true
+          } catch (_error) {
+            return false
+          }
+        }
+
+        /**
+         * Apply the global switch: every control on install / feature change,
+         * only unseen controls for later previews (so a single tab's toolbar
+         * choice survives).
+         */
+        function autoWrapSync() {
+          autoWrapTimer = 0
+          const want = getSnapshot().features?.autoWrap !== false
+          const all = autoWrapAll
+          autoWrapAll = false
+          for (const control of document.querySelectorAll(AUTO_WRAP_CONTROL)) {
+            if (all !== true && autoWrapSeen.has(control)) continue
+            const value = control.getAttribute('aria-pressed')
+            if (value !== 'true' && value !== 'false') continue
+            autoWrapSeen.add(control)
+            autoWrapAlign(control, want)
+          }
+        }
+
+        /** Coalesce one alignment pass into the next debounce window. */
+        function autoWrapSchedule(all = false) {
+          if (all === true) autoWrapAll = true
+          if (autoWrapTimer !== 0) return
+          autoWrapTimer = setTimeout(autoWrapSync, AUTO_WRAP_DEBOUNCE_MS)
+        }
+
+        /** Re-align every tab only when the global switch value itself changed. */
+        function autoWrapOnStore() {
+          const want = getSnapshot().features?.autoWrap !== false
+          if (want === autoWrapLastWant) return
+          autoWrapLastWant = want
+          autoWrapSchedule(true)
+        }
+
+        /**
+         * Watch preview tabs and their toolbar buttons for the plugin's life.
+         * The observer reads only the host's own DOM and presses its button.
+         * @returns the disposer removing the observer and the subscriptions.
+         */
+        function installAutoWrapFeature() {
+          if (document.body === null) return () => {}
+          autoWrapLastWant = getSnapshot().features?.autoWrap !== false
+          autoWrapSchedule(true)
+          const observer = new MutationObserver(mutations => {
+            for (const mutation of mutations) {
+              for (const node of mutation.addedNodes) {
+                if (!(node instanceof Element)) continue
+                if (node.matches(AUTO_WRAP_CONTROL) || node.querySelector(AUTO_WRAP_CONTROL) !== null) {
+                  autoWrapSchedule()
+                  return
+                }
+              }
+            }
+          })
+          observer.observe(document.body, { subtree: true, childList: true })
+          const offTabs = ctx.sidebarRight.openTabs.subscribe(() => autoWrapSchedule())
+          const offState = subscribe(autoWrapOnStore)
+          return () => {
+            observer.disconnect()
+            offTabs()
+            offState()
+            autoWrapLastWant = null
+            if (autoWrapTimer !== 0) {
+              clearTimeout(autoWrapTimer)
+              autoWrapTimer = 0
             }
           }
         }
@@ -21354,6 +21511,12 @@ window.__ModuleLoader__.load({
         // version changes; this effect keeps the host's hidden auto-refresh
         // control aligned with the plugin's ninth switch.
         ctx.effect(() => installHotReloadFeature(), 'files-workbench: preview hot reload')
+
+        // Global auto wrap: press the host preview toolbar's own wrap button
+        // for every current and later preview so the JSON tree/source, code
+        // folding and host code views share one persisted switch. After that
+        // pass an individual tab can still use its toolbar button.
+        ctx.effect(() => installAutoWrapFeature(), 'files-workbench: preview auto wrap')
 
         // Multi-language code folding (DOC-17): the switch is on by default;
         // only the document-previews metadata is toggled, while the body slot

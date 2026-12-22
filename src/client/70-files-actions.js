@@ -470,6 +470,13 @@
               onClick: () => choose(() => setFeature('jsonPreview', state.features.jsonPreview === false)),
             }),
             h(MenuItem, {
+              label: navMenuText('autoWrap'),
+              icon: h(IconWrap),
+              checked: state.features.autoWrap !== false,
+              probe: 'data-files-workbench-toggle-auto-wrap',
+              onClick: () => choose(() => setFeature('autoWrap', state.features.autoWrap === false)),
+            }),
+            h(MenuItem, {
               label: configPreviewText('menuToggle'),
               icon: h(IconCode),
               checked: state.features.configHighlight !== false,
