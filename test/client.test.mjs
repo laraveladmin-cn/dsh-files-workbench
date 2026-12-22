@@ -11,7 +11,7 @@ import { fileURLToPath } from 'node:url'
 import { test } from 'node:test'
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
-const client = readFileSync(join(ROOT, 'client.js'), 'utf8')
+const client = readFileSync(join(ROOT, 'dist', 'client.js'), 'utf8')
 const pkg = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8'))
 
 test('the plugin decorates the official files page and adds one narrow fallback viewer', () => {
@@ -836,4 +836,23 @@ test('the Files-page and preview path labels wire double-click copy without edit
   assert.ok(client.includes("t(copied === true ? 'preview.copiedPath' : 'preview.copyPathFailed')"))
   assert.ok(client.includes('removeAllRanges'))
   assert.ok(client.includes("installFilePathCopyFeature(), 'files-workbench: path double-click copy'"))
+})
+
+test('DOC-30/31/32 contract markers are present in the built client', () => {
+  assert.ok(client.includes('function fileOpsPreviewDropTargetFromNode('))
+  assert.ok(client.includes("'[data-sidebar-right-guide]'"))
+  assert.ok(client.includes("'[data-textpreview-state]'"))
+  assert.ok(client.includes('function fileOpsHandlePreviewDrop('))
+  assert.ok(client.includes('function fileOpsOpenDroppedPreview('))
+  assert.ok(client.includes("const JSON_PREVIEW_EXTENSIONS = ['json5', 'jsonc', 'json', 'lock']"))
+  assert.ok(client.includes('function composerLockPreviewPath('))
+  assert.ok(client.includes('jsonPreviewSourceRows(text, tokens)'))
+  assert.ok(client.includes('function configPreviewTextLanguageOf('))
+  assert.ok(client.includes('function configPreviewRequirementsLine('))
+  assert.ok(client.includes('function configPreviewRobotsLine('))
+  assert.ok(client.includes("case 'cmake': return configPreviewCmakeLine"))
+  assert.ok(client.includes('function configPreviewTextLineTokenizer('))
+  assert.ok(client.includes("'txt',"))
+  assert.ok(client.includes('lastNavigationRef'))
+  assert.ok(client.includes('const navigation = tab.navigation'))
 })

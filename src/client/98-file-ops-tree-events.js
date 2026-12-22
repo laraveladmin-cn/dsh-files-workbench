@@ -295,6 +295,13 @@
         function fileOpsHandleDocumentFileDrag(event) {
           if (!fileOpsTransferHasFiles(event.dataTransfer)) return
           fileOpsEnsurePinnedAboveMaskStyle()
+          const previewTarget = fileOpsPreviewDropTargetFromNode(event.target)
+          if (previewTarget !== null) {
+            event.preventDefault()
+            event.stopImmediatePropagation()
+            fileOpsPreviewDropGuide(event, previewTarget)
+            return
+          }
           if (fileOpsProtectedDropRegion(event.target) === null) return
           event.preventDefault()
           event.stopImmediatePropagation()
@@ -357,6 +364,14 @@
         /** Capture-phase drop: a drop on the protected sidebar never reaches the chat composer. */
         function fileOpsHandleDocumentFileDrop(event) {
           if (!fileOpsTransferHasFiles(event.dataTransfer)) return
+          const previewTarget = fileOpsPreviewDropTargetFromNode(event.target)
+          if (previewTarget !== null) {
+            event.preventDefault()
+            event.stopImmediatePropagation()
+            fileOpsHandlePreviewDrop(event, previewTarget)
+            fileOpsFinishDragSession()
+            return
+          }
           const region = fileOpsProtectedDropRegion(event.target)
           if (region !== null) {
             event.preventDefault()
@@ -377,6 +392,18 @@
         /** Capture-phase leave: keep host enter/leave accounting away from the protected sidebar. */
         function fileOpsHandleDocumentFileDragLeave(event) {
           if (!fileOpsTransferHasFiles(event.dataTransfer)) return
+          const previewTarget = fileOpsPreviewDropTargetFromNode(event.target)
+          if (previewTarget !== null) {
+            event.preventDefault()
+            event.stopImmediatePropagation()
+            const related = event.relatedTarget
+            if (!(fileOpsDropGuideNode !== null && related !== null && related !== undefined
+              && fileOpsDropGuideNode.contains(related))) {
+              fileOpsRemoveDropGuide()
+            }
+            if ((related === null || related === undefined) && fileOpsDragLeftViewport(event)) fileOpsFinishDragSession()
+            return
+          }
           const region = fileOpsProtectedDropRegion(event.target)
           const related = event.relatedTarget
           const leftViewport = fileOpsDragLeftViewport(event)

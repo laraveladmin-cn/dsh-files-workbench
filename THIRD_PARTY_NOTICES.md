@@ -1,6 +1,6 @@
 # Third-party notices
 
-`client.fold-core.js` and the `client.fold-<group>.js` language chunks bundle the
+`dist/client.fold-core.js` and the `dist/client.fold-<group>.js` language chunks bundle the
 following MIT-licensed CodeMirror 6 and Lezer packages, generated at build time and shipped with this plugin. They are used
 only for the optional, lazily loaded code-folding preview (DOC-17).
 
@@ -11,11 +11,11 @@ only for the optional, lazily loaded code-folding preview (DOC-17).
 - `@codemirror/lint` 6.9.8
 - `@lezer/common` 1.5.7
 - `@lezer/lr` 1.4.14
-- `@codemirror/legacy-modes` 6.5.5 (MIT) — shell and Dockerfile stream modes bundled only into the lazy `client.fold-shell.js` and `client.fold-dockerfile.js` chunks (DOC-22/DOC-23)
+- `@codemirror/legacy-modes` 6.5.5 (MIT) — shell and Dockerfile stream modes bundled only into the lazy `dist/client.fold-shell.js` and `dist/client.fold-dockerfile.js` chunks (DOC-22/DOC-23)
 
 ## Momoa
 
-- `@humanwhocodes/momoa` 3.3.13 — Apache-2.0; JSON/JSONC/JSON5 AST and tokenizer used by the lazy `client.json.js` chunk. See `vendor/momoa/LICENSE` and `vendor/momoa/NOTICE`.
+- `@humanwhocodes/momoa` 3.3.13 — Apache-2.0; JSON/JSONC/JSON5 AST and tokenizer used by the lazy `dist/client.json.js` chunk. See `vendor/momoa/LICENSE` and `vendor/momoa/NOTICE`.
 - `@codemirror/lang-javascript` 6.2.5
 - `@codemirror/lang-python` 6.2.1
 - `@codemirror/lang-java` 6.0.3

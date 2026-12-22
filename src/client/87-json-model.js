@@ -7,14 +7,14 @@
     const JSON_PREVIEW_ROOT_ATTR = 'data-files-workbench-json-root'
     const JSON_PREVIEW_TREE_ATTR = 'data-files-workbench-json'
     const JSON_PREVIEW_STATE_ATTR = 'data-files-workbench-json-state'
-    const JSON_PREVIEW_EXTENSIONS = ['json5', 'jsonc', 'json']
-    const JSON_PREVIEW_MAX_TREE_NODES = 5000
+    const JSON_PREVIEW_EXTENSIONS = ['json5', 'jsonc', 'json', 'lock']
+    const JSON_PREVIEW_MAX_TREE_NODES = 10000
     const JSON_PREVIEW_MAX_DEPTH = 128
     const JSON_PREVIEW_COPY_LIMIT = 1024 * 1024
     const jsonControllersLive = new Set()
     const jsonControllers = new WeakMap()
 
-    /** The lowercase suffix (`json`, `jsonc`, `json5`) handled by this renderer. */
+    /** The lowercase suffix (`json`, `jsonc`, `json5`, `lock`) handled by this renderer. */
     function jsonPreviewSuffixOf(path) {
       const name = codeFoldFileName(path)
       for (const suffix of JSON_PREVIEW_EXTENSIONS) {
@@ -37,7 +37,7 @@
     function jsonPreviewModeForPath(path, asJson5 = false) {
       if (asJson5 === true) return 'json5'
       const suffix = jsonPreviewSuffixOf(path)
-      return suffix === 'json' ? 'json' : 'json5'
+      return suffix === 'json' || suffix === 'lock' ? 'json' : 'json5'
     }
 
     /** Strip comments/whitespace just enough to recognise an empty JSON5 file. */

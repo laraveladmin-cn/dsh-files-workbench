@@ -85,7 +85,7 @@ test('the package exposes the files the plugin needs at runtime', () => {
   const pkg = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'))
   assert.equal(pkg.name, 'dsh-files-workbench')
   assert.equal(pkg.type, 'module')
-  assert.ok(pkg.files.includes('client.js'))
+  assert.ok(pkg.files.includes('dist'))
   assert.ok(pkg.files.includes('locale'))
   assert.ok(pkg.files.includes('i18n'))
   assert.ok(pkg.files.includes('docs'))

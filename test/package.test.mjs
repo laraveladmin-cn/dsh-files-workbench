@@ -18,16 +18,16 @@ test('the language-service guide is part of the npm package', () => {
 })
 
 test('the lazy code-folding chunk and its license notice are part of the npm package', () => {
-  assert.ok(Array.isArray(pkg.files) && pkg.files.includes('client.fold*.js'))
+  assert.ok(Array.isArray(pkg.files) && pkg.files.includes('dist'))
   assert.ok(pkg.files.includes('THIRD_PARTY_NOTICES.md'))
   assert.ok(pkg.devDependencies?.['@codemirror/state'] !== undefined)
   assert.ok(pkg.devDependencies?.esbuild !== undefined)
-  assert.ok(existsSync(join(ROOT, 'client.fold-core.js')))
+  assert.ok(existsSync(join(ROOT, 'dist', 'client.fold-core.js')))
   assert.ok(existsSync(join(ROOT, 'THIRD_PARTY_NOTICES.md')))
-  assert.ok(Array.isArray(pkg.files) && pkg.files.includes('client.json.js'))
+  assert.ok(pkg.files.includes('dist'))
   assert.ok(pkg.files.includes('vendor/momoa'))
   assert.ok(pkg.devDependencies?.['@humanwhocodes/momoa'] !== undefined)
-  assert.ok(existsSync(join(ROOT, 'client.json.js')))
+  assert.ok(existsSync(join(ROOT, 'dist', 'client.json.js')))
   assert.ok(existsSync(join(ROOT, 'vendor', 'momoa', 'LICENSE')))
 })
 
@@ -41,6 +41,18 @@ test('runtime source never hardcodes a developer home path', () => {
 })
 
 test('the client keeps a GitHub fallback for the guide', () => {
-  const client = readFileSync(join(ROOT, 'client.js'), 'utf8')
+  const client = readFileSync(join(ROOT, 'dist', 'client.js'), 'utf8')
   assert.ok(client.includes('https://github.com/laraveladmin-cn/dsh-files-workbench/blob/main/docs/'))
+})
+
+test('DOC-33 keeps client artifacts in dist/ and exposes them through package exports/files', () => {
+  assert.equal(pkg.exports['./client'], './dist/client.js')
+  assert.ok(pkg.files.includes('dist'))
+  const rootClient = readdirSync(ROOT).filter(name => /^client.*\.js$/u.test(name))
+  assert.deepEqual(rootClient, [], 'no built client file may remain at the repository root')
+  const distClient = readdirSync(join(ROOT, 'dist')).filter(name => /^client.*\.js$/u.test(name))
+  assert.equal(distClient.length, 21)
+  assert.ok(existsSync(join(ROOT, 'dist', 'client.js')))
+  assert.ok(existsSync(join(ROOT, 'dist', 'client.json.js')))
+  assert.ok(existsSync(join(ROOT, 'dist', 'client.fold-core.js')))
 })

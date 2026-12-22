@@ -39,6 +39,7 @@
       ...CONFIG_PREVIEW_ENV_SUFFIXES,
       ...CONFIG_PREVIEW_IGNORE_SUFFIXES.flatMap(suffix => [suffix, suffix + '.example']),
       ...CONFIG_PREVIEW_GITATTRIBUTES_SUFFIXES.flatMap(suffix => [suffix, suffix + '.example']),
+      'txt',
     ]
 
     /* The extension table used only for the `.example` re-evaluation pass.
@@ -71,6 +72,8 @@
       if (name === '.env' || name.startsWith('.env.')) return 'dotenv'
       if (name === '.gitignore') return 'gitignore'
       if (name === 'makefile') return 'make'
+      const textLanguage = configPreviewTextLanguageOf(name)
+      if (textLanguage !== '') return textLanguage
       const dot = name.lastIndexOf('.')
       if (dot < 0) return ''
       const extension = name.slice(dot + 1)
@@ -510,7 +513,7 @@
           ? configPreviewIgnoreLine
           : language === 'gitattributes'
             ? configPreviewGitAttributesLine
-            : undefined
+            : configPreviewTextLineTokenizer(language)
       return lines.map((line, index) => {
         let segments = []
         if (tokenizeLine !== undefined) {

@@ -51,9 +51,47 @@
       punctuation: { color: 'var(--shiki-token-punctuation)' },
     }
 
+    const PLAIN_BODY_JSON_STYLE = {
+      comment: { color: 'var(--shiki-token-comment, var(--dsw-alias-label-tertiary, inherit))' },
+      string: { color: 'var(--shiki-token-string, var(--dsw-alias-label-primary, inherit))' },
+      key: { color: 'var(--shiki-token-property-name, var(--shiki-token-function, var(--dsw-alias-label-primary, inherit)))' },
+      constant: { color: 'var(--shiki-token-constant, var(--shiki-token-number, var(--dsw-alias-label-primary, inherit)))' },
+      identifier: { color: 'var(--shiki-token-variable-name, var(--dsw-alias-label-primary, inherit))' },
+      punctuation: { color: 'var(--shiki-token-punctuation, var(--dsw-alias-label-tertiary, inherit))' },
+    }
+
+    const PLAIN_BODY_TEXT_LINE_STYLE = {
+      row: { display: 'flex', alignItems: 'baseline' },
+      gutter: {
+        flex: '0 0 auto', textAlign: 'right', marginRight: 12,
+        color: 'var(--dsw-alias-label-tertiary, inherit)', userSelect: 'none',
+      },
+      line: { flex: '1 1 auto', minWidth: 0, padding: 0 },
+    }
+
     const PLAIN_BODY_TOKEN_STYLES = {
       dockerfile: PLAIN_BODY_DOCKERFILE_STYLE,
       gitconfig: PLAIN_BODY_GITCONFIG_STYLE,
+      composerlock: PLAIN_BODY_JSON_STYLE,
+    }
+
+    /** DOC-31: exact composer.lock (and x.composer.lock), never a bare `.lock` claim. */
+    function composerLockPreviewPath(path) {
+      const name = codeFoldFileName(path)
+      return name === 'composer.lock' || name.endsWith('.composer.lock')
+    }
+
+    /* DOC-32 v0.4: conventional extensionless plain-text files (LICENSE etc.)
+     * have no suffix for documentPreviews; the host plain body shadow adds
+     * line numbers only, using the same configHighlight switch as `.txt`. */
+    const PLAIN_TEXT_LINE_NAMES = new Set([
+      'license', 'licence', 'copying', 'copyright', 'notice', 'authors', 'contributors',
+      'patents', 'readme', 'changelog', 'changes', 'install', 'uninstall', 'version',
+      'todo', 'credits', 'thanks', 'unlicense',
+    ])
+
+    function plainBodyTextLinesPath(path) {
+      return PLAIN_TEXT_LINE_NAMES.has(codeFoldFileName(path))
     }
 
     /**
@@ -66,6 +104,8 @@
     function plainBodyHighlightLanguage(path) {
       if (dockerfilePreviewIsPath(path) === true) return 'dockerfile'
       if (gitconfigPreviewIsPath(path) === true) return 'gitconfig'
+      if (composerLockPreviewPath(path) === true) return 'composerlock'
+      if (plainBodyTextLinesPath(path) === true) return 'plaintext'
       return ''
     }
 
@@ -151,7 +191,13 @@
       const language = plainBodyContentLanguage(path, text)
       const editorLanguage = language === 'shell' || language === 'php'
       const useEditor = editorLanguage && getSnapshot().features?.codeFolding !== false
-      const highlight = language !== '' && !editorLanguage && getSnapshot().features?.codeFolding !== false
+      const lineNumbers = language === 'plaintext' && getSnapshot().features?.configHighlight !== false
+      const languageEnabled = language === 'composerlock'
+        ? getSnapshot().features?.jsonPreview !== false
+        : language === 'plaintext'
+          ? getSnapshot().features?.configHighlight !== false
+          : getSnapshot().features?.codeFolding !== false
+      const highlight = language !== '' && language !== 'plaintext' && !editorLanguage && languageEnabled
       const [tokenLines, setTokenLines] = React.useState(null)
       React.useEffect(() => {
         if (!highlight) {
@@ -164,9 +210,16 @@
         }
         let cancelled = false
         setTokenLines(null)
-        codeFoldLoadLanguage(language).then(chunk => {
-          if (cancelled) return
-          const lines = plainBodyTokenLines(language, chunk, text)
+        const tokenTask = language === 'composerlock'
+          ? jsonLoadMomoa().then(api => {
+              const tokens = jsonPreviewTokens(text, 'json', api)
+              return jsonPreviewSourceRows(text, tokens).map(row => ({
+                text: row.segments.map(segment => segment.text).join(''),
+                tokens: row.segments.map(segment => ({ kind: segment.cls, text: segment.text })),
+              }))
+            })
+          : codeFoldLoadLanguage(language).then(chunk => plainBodyTokenLines(language, chunk, text))
+        tokenTask.then(lines => {
           if (!cancelled) setTokenLines(Array.isArray(lines) ? lines : null)
         }, () => {
           if (!cancelled) setTokenLines(null)
@@ -181,14 +234,20 @@
       const params = tab?.navigation?.params
       const target = params !== undefined && 'line' in params ? params.line : undefined
       const styleMap = highlight ? PLAIN_BODY_TOKEN_STYLES[language] : undefined
+      const lineStyle = lineNumbers ? { ...PLAIN_BODY_STYLE.line, ...PLAIN_BODY_TEXT_LINE_STYLE.line } : PLAIN_BODY_STYLE.line
       const linesOf = page => page.lines === 0 ? [] : page.text.split('\n')
+      const numberWidth = Math.max(2, String(Math.max(1, content.pages.reduce((max, page) => Math.max(max, page.offset + linesOf(page).length), 0))).length) + 'ch'
       const tokensOf = (lineNumber, lineText) => {
         if (!highlight || !Array.isArray(tokenLines)) return null
         const entry = lineNumber > 0 ? tokenLines[lineNumber - 1] : undefined
         if (entry === undefined || entry === null || entry.text !== lineText) return null
         return Array.isArray(entry.tokens) ? entry.tokens : null
       }
-      return h('div', { style: PLAIN_BODY_STYLE.document, 'data-textpreview-plain': '' },
+      return h('div', {
+        style: lineNumbers ? { ...PLAIN_BODY_STYLE.document, padding: 16 } : PLAIN_BODY_STYLE.document,
+        'data-textpreview-plain': '',
+        ...(lineNumbers ? { 'data-files-workbench-line-numbers': 'plaintext' } : {}),
+      },
         content.pages.map(page => h('pre', {
           key: page.offset,
           style: PLAIN_BODY_STYLE.page,
@@ -204,12 +263,16 @@
                   : segment.text),
                 '\n',
               ]
-          return h('div', {
+          const lineNode = h('div', {
             key: number,
-            style: PLAIN_BODY_STYLE.line,
+            style: lineStyle,
             'data-textpreview-line': number,
             ...(number === target ? { 'data-textpreview-target': number } : {}),
           }, ...children)
+          if (!lineNumbers) return lineNode
+          return h('div', { key: number, style: PLAIN_BODY_TEXT_LINE_STYLE.row },
+            h('span', { 'aria-hidden': 'true', style: { ...PLAIN_BODY_TEXT_LINE_STYLE.gutter, width: numberWidth } }, String(number)),
+            lineNode)
         }))))
     }
 
@@ -219,7 +282,7 @@
       let bodyEffect
       const sync = () => {
         if (disposed) return
-        const want = getSnapshot().features?.codeFolding !== false
+        const want = getSnapshot().features?.codeFolding !== false || getSnapshot().features?.jsonPreview !== false || getSnapshot().features?.configHighlight !== false
         if (want) {
           if (bodyEffect === undefined) {
             try {

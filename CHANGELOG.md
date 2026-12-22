@@ -1,5 +1,33 @@
 # 变更记录 · Changelog
 
+## 0.35.0 — 2026-12-22
+
+### 新增：外部文件拖入右栏「开始」/预览直接打开（DOC-30）
+
+- 在 DSH Desktop 里把**单个外部文件**拖到右栏「开始」引导页或文件预览窗上，直接只读打开原位置文件（宿主原生预览；JSON/代码折叠/换行等照旧）。不复制到工作区、不进文件树、不写入、不加入对话、不调用 transfer。用 `window.__DSH_HOST_PATHS__.pathFor(file)` → `fileAddressOf(sessionId,'',绝对路径)`，路径含空格/中文/`#`/`?` 正确编码；不依赖 `file/absolute`。
+- 开始页被预览替换（不留重复 guide）；预览窗跟随当前 `previewMode`（tabs 新标签/同文件聚焦，replace 替换当前预览）；目标 pane 可识别时不新拆栏、不落树栏。document 捕获阶段接管 guide/preview，阻止宿主 DropOverlay/附件；对话区、树区和 DOC-26 的树导入/剪贴板/右键不回归；未固定（无 navigator）的右栏 guide/preview 也能用。
+- 拖拽中显示主题 token 引导（合法「释放以打开「name」」/非法原因）；只接受真实 DataTransfer File 的合成外部路径；目录、多文件、Web 无桥、空/非法路径做本地化提示不打开；符号链接走只读 `/files-workbench/resolve`（悬空提示，`features.symlinks` 关闭时跳过）。沿用 `features.fileManagement` 开关生命周期（不新增开关/Host 路由/DOM）。
+- 新 `src/client/98-file-ops-preview-drop.js`、`98-file-ops-tree-events.js` 捕获分支、`95-file-ops-strings.js` 19 语言 4 个新键（zh/zh-Hant 译文，其余英文回退）；`test/file-ops-tree-events.test.mjs` 新 4 用例。CDP 已验证 guide 替换与 preview 打开外部文件；原生 Finder 拖拽仍未自动化。
+
+### 修复：`composer.lock` 预览没有 JSON 高亮（DOC-31）
+
+- 根因：`.lock` 不在宿主 `languageForPath` 也不在插件的 JSON 预览扩展名表 → 宿主普通纯文本（无 token）。
+- **最终（v0.4，用户要求与 composer.json 一样）**：`JSON_PREVIEW_EXTENSIONS` 增加 `lock`（宿主只能按带点后缀匹配，`.lock` 统一走 JSON 预览）→ `jsonPreviewLanguageForPath(composer.lock)='lock'`、`jsonPreviewModeForPath` 对 `lock` 用严格 `json`；`JSON_PREVIEW_MAX_TREE_NODES` 5,000→**10,000**，实际 5,389 节点 composer.lock 显示 **JSON 树**（与 composer.json 同一 `dsh-files-workbench/json-preview`，含折叠/全部展开折叠/格式化显示/源码切换/搜索）。v0.3 的 plain-body `composerlock` token 高亮保留为「打开方式→纯文本」/jsonPreview 关时的回退，不再默认。`.lock` 后缀共享 JSON 预览：Cargo.lock 等非 JSON lock 进入既有解析错误/源码回退（可在打开方式选回宿主纯文本）；这是宿主没有文件名谓词下的取舍。
+- **CDP（v0.4 最终）**：隔离 DSH 0.3.0-rc.4 + headless Chrome 同页打开 fixture 的 composer.json 与 composer.lock（实际文件副本）→ 两者 `data-document-preview=dsh-files-workbench/json-preview`、`data-files-workbench-json-state=ready`、`data-files-workbench-json-view=tree`、viewer「JSON 预览（可折叠）」；composer.lock 根 `$: {12}`、可见 13 行、`packages: [78]`、无「结构较大」；composer.json 根 `$: {16}`、可见 17 行；无 console/page error。
+
+### 新增：`.txt` 文本高亮与行号（DOC-32）
+
+- 新增 `92-config-text-model.js`：`CONFIG_PREVIEW_EXTENSIONS` 加 `txt`（经既有 claim 过滤）→ 全部 `.txt` 由 config viewer 显示行号；basename 识别：requirements/constraints 家族（`requirements-dev.txt`、`requirements_test.txt`、`dev-requirements.txt`、`pip-requirements.txt`、`constraints.txt` 等）→`requirements`；`robots.txt`、`CMakeLists.txt`、`conanfile.txt`、`ads.txt`/`app-ads.txt`、`security.txt`、`llms.txt`、`humans.txt`、`sitemap.txt` → 各自的薄词法；其它 `.txt`→`text`（仅行号，不误染色）。不按内容嗅探、不认 `.text`/`.md`。
+- requirements/robots 及 CMake（命令/变量/字符串/注释）、Conan（节/包引用）、ads（逗号字段/DIRECT|RESELLER）、security（RFC 9116 字段/URL/日期）、llms（Markdown 标题/链接）、humans（`/* TEAM */`/字段）、sitemap（URL 行）着色；只读、主题 token 色、逐行 `segments.join==line`、未知/异常安全回退 plain；不新增开关/路由/依赖。`93-config-viewer.js` 透传 language 并新增 `tab.navigation.params.line` 滚动，补回 `.txt` 原先的宿主行定位；保留搜索/选中/换行/大文件降级/`configHighlight` 关回宿主纯文本。
+- 测试：`test/config-highlight.test.mjs` 增 DOC-32 识别/token 用例（15 项全绿）；CDP 实际 requirements.txt（6 行、lang requirements、多色）、robots.txt（2 行）、notes.txt（text、单色）及 CMake/conan/ads/security/llms/humans/sitemap 样本均 lang/行号/颜色正确；`params.line` 的 CDP 滚动与 `configHighlight=false` CDP 未单独触发（代码/静态覆盖）。
+- **v0.4 补充（用户反馈 `LICENSE`）**：`.txt` 的 `LICENSE.txt` 已由 config viewer 显示 32 行行号（若窗口仍加载旧 0.34.0 bundle 则需重新加载 DSH 窗口）。无扩展名常见文本名（`LICENSE`/`LICENCE`/`COPYING`/`COPYRIGHT`/`NOTICE`/`AUTHORS`/`CONTRIBUTORS`/`PATENTS`/`README`/`CHANGELOG`/`CHANGES`/`INSTALL`/`UNINSTALL`/`VERSION`/`TODO`/`CREDITS`/`THANKS`/`UNLICENSE`）走宿主 text 预览 plain-body 阴影加行号（`data-files-workbench-line-numbers=plaintext`，`features.configHighlight` 控制，不染色、无新开关）；`LICENSE.md`/`README.rst`/`Makefile` 等不命中。CDP 验证 21 行 gutter + 空行，无 console/page error；`test/special-preview-model.test.mjs` 正反例。 行号 gutter 对齐宿主 CodeBlock 编号样式：padding 16px、宽度 max(2,digits)ch、右对齐、与正文 12px 间距（`.txt` 与无扩展名 plaintext 共用）。 行号 gutter 按用户反馈缩窄（minWidth 20、左内边距 0，保留右对齐/自动按位数加宽）——`.txt` config viewer 与无扩展名 plain-body 预览均生效。
+
+### 重构：根目录 21 个 `client*.js` 迁入 `dist/`（DOC-33）
+
+- `client.js`、`client.json.js`、19 个 `client.fold-*.js` 全部移到 `dist/`（sha256 逐一一致、纯 rename，根目录不再有 `client*.js`）。`package.json` `exports['./client']='./dist/client.js'`、files 含 `dist`、check `node --check dist/client.js`；`.gitignore` 移除 dist 忽略（产物继续入仓+发 npm）；CI 同步；`scripts/build-client.mjs` 全部输出/检查/chunk 走 `OUT_DIR=ROOT/dist`；6 个测试读 `dist/...` 并断言根无旧文件；文档路径同步 `dist/…`。chunk 文件名/注册名与宿主 URL 不变（Host 按 `dirname(clientPath)` 读 chunk，**无需改宿主**）。
+- 验证：`npm run build`、`npm test`（**391** 项）、`npm run check` 全绿；`npm pack --dry-run`（临时 cache）179 文件、dist 21、根无旧 client；CDP 已加载 dist 入口及 `client.fold-core.js`/`client.fold-js.js`（JS 折叠预览 ready）、`client.json.js` 请求成功，console/page error 0。
+- 文档：新增 DOC-30…33 四份需求 + 四份审计报告（`docs/30-…33-需求审计报告.md`），实现记录 §75 / M55、AGENTS 规则 36、docs/README、README/DETAIL 中英文与版本/市场索引同步；版本 0.35.0。
+
 ## 0.34.0 — 2026-12-22
 
 ### 新增：全局「自动换行」开关（DOC-29）
@@ -207,7 +235,7 @@
 - 新增第十二个功能开关「JSON 预览（折叠与 JSON5）」（`features.jsonPreview`，默认开）；通过宿主公开的 `documentPreviews` 扩展点注册 `dsh-files-workbench/json-preview`，接管 `.json`、`.jsonc`、`.json5`，不新建 tab 类型、不改宿主 DOM；开关关闭立即回退宿主「代码/纯文本」候选。
 - 默认受控 JSON 树：根节点展开、顶层子节点可见（嵌套容器默认折叠）；箭头/键名点击、Enter/Space、左右方向键折叠展开；全部展开/全部折叠；树行显示键名、原文值/容器摘要与复制原值按钮；保留重复键、`__proto__` 等键、`9007199254740993` 等大整数原文、注释与单引号 JSON5 语法。
 - JSON5 源码视图：树/源码切换；Momoa 3.3.13 tokens（注释/键/字符串/常量/标点/标识符）映射宿主 `--shiki-token-*`；源码行号在独立 gutter（不进入搜索/选区文本）。`.json` 严格解析失败但 JSON5 可解析时显示错误条 +「按 JSON5 查看」按钮；纯非法内容显示行列错误并回退源码。
-- 兼容：JSON 树搜索（跨折叠分支命中、当前命中自动展开祖先并滚动，行高亮）、源码视图沿用宿主纯文本搜索；树选区以 `textOnly` 进入 DOC-08 选中菜单，源码选区保留精确行列；自动刷新/重载、行定位、`workspace-file/too-large` 分段入口、大文件（>5 MiB 或 >50,000 行）源码降级；超过 5,000 节点/128 深度的树降级源码并提示。
+- 兼容：JSON 树搜索（跨折叠分支命中、当前命中自动展开祖先并滚动，行高亮）、源码视图沿用宿主纯文本搜索；树选区以 `textOnly` 进入 DOC-08 选中菜单，源码选区保留精确行列；自动刷新/重载、行定位、`workspace-file/too-large` 分段入口、大文件（>5 MiB 或 >50,000 行）源码降级；超过 10,000 节点/128 深度的树降级源码并提示。
 - 依赖与包体：`@humanwhocodes/momoa@3.3.13`（Apache-2.0）打入惰性 `client.json.js` 分块（约 20 KB gzip；开关关闭/未打开 JSON 文件不加载）；`vendor/momoa/LICENSE`、`NOTICE` 与 `THIRD_PARTY_NOTICES.md` 保留许可。
 - 注释案例：新增 `docs/demo/json5-comments-demo.json5`（API 响应示例，每个字段行右侧都有字段说明注释）；树视图按 Momoa 注释 token 把注释关联到字段并在对应行显示 `// 注释`（根/数组标量项除外），注释可被搜索命中；源码视图显示注释 token。
 - 测试：`test/json-preview.test.mjs` 覆盖 demo 解析（126 节点/36 顶层成员）、注释案例 34 个字段注释、严格 JSON 回退、重复键/大整数/`__proto__`、树展开集合、源码 token 行、复制序列化、19 语言 JSON 文案；`npm test` 共 249 项通过。

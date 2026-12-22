@@ -186,10 +186,19 @@ function harness() {
   let mounted = 's1'
   const mountedListeners = new Set()
   const notices = []
+  const navToasts = []
   const opened = []
   const posts = []
   const clipboard = { paths: [], ok: true }
   let features = { copyPath: true }
+  let previewMode = 'tabs'
+  let resolveResponse = null
+  let openTabs = []
+  let previews = {}
+  let previewPaneResult = false
+  const resolveCalls = []
+  const openedResources = []
+  const focused = []
   let response = {
     ok: true, operation: 'transfer', mode: 'copy', completed: 1, failed: 0, skipped: 0,
     items: [{ ok: true, action: 'copy', source: '/ws/a.txt', path: '/ws/sub/a.txt', kind: 'file' }],
@@ -202,7 +211,9 @@ function harness() {
       active: { getSnapshot: () => null },
     },
     sidebarRight: {
-      openTabs: { getSnapshot: () => [] },
+      openTabs: { getSnapshot: () => openTabs },
+      openResource: (address, options) => { openedResources.push({ address, options }) },
+      focus: tabId => { focused.push(tabId) },
       tabsIn: () => [],
       mounted: {
         getSnapshot: () => mounted,
@@ -219,21 +230,25 @@ function harness() {
   }
   const source = [
     read('95-file-ops-strings.js'), read('96-file-ops-model.js'), read('97-file-ops-run.js'),
-    read('97-file-ops-transfer-run.js'), read('98-file-ops-tree-events.js'), read('98-files-path-copy.js'),
+    read('97-file-ops-transfer-run.js'), read('98-file-ops-tree-events.js'), read('98-file-ops-preview-drop.js'), read('98-files-path-copy.js'),
   ].join('\n')
   const api = new Function(
     'ctx', 'navActiveLocale', 'FILE_PREFIX', 'navAddressPathOf', 'sessionKey', 'getSnapshot',
     'rememberPreview', 'openInPreviewPane', 'largePendingOpen', 'LARGE_PREVIEW_KIND', 'fileAddressOf',
     'navShowToast', 'subscribe', 'openFileOps', 'fetch', 't', 'navWriteClipboard', 'document', 'window',
+    'navRequestResolve', 'navSymlinkNotice', 'previewModeOf',
     `${source}
 return { installFileOpsTreeEvents, fileOpsClipboardFor, fileOpsClipboardSet, installFilePathCopyFeature }`,
   )(
     ctx, () => 'zh', 'dsh-resource://file/', () => undefined, id => id ?? 'current',
-    () => ({ previews: {}, pins: {}, fileOps: null, features }), () => {}, () => false, new Set(),
-    'files-workbench-large-preview', () => 'dsh-resource://file/x', () => {}, () => () => {}, () => {}, fetchStub,
+    () => ({ previews, pins: {}, fileOps: null, features }), () => {}, () => previewPaneResult, new Set(),
+    'files-workbench-large-preview', (sid, root, p) => 'dsh-resource://file/session/' + encodeURIComponent(sid).replace(/%3A/gi, ':') + '/' + String(p).split('/').map(seg => encodeURIComponent(seg).replace(/%3A/gi, ':')).join('/'), (...args) => navToasts.push(args), () => () => {}, () => {}, fetchStub,
     key => ({ 'preview.copiedPath': '已复制路径', 'preview.copyPathFailed': '复制路径失败' }[key] ?? key),
     async path => { clipboard.paths.push(path); return clipboard.ok },
     document, window,
+    async path => { resolveCalls.push(path); return typeof resolveResponse === 'function' ? resolveResponse(path) : (resolveResponse ?? { ok: true, path, symlink: false, kind: 'file' }) },
+    target => '无法跟随软链接：' + String(target ?? ''),
+    () => previewMode,
   )
   const disposeTree = api.installFileOpsTreeEvents()
   const disposePathCopy = api.installFilePathCopyFeature()
@@ -241,7 +256,13 @@ return { installFileOpsTreeEvents, fileOpsClipboardFor, fileOpsClipboardSet, ins
   return {
     api, ctx, document, window, aside, panel, preview, body, empty, dirRow, dirButton, fileRow, fileButton, search,
     filesPage, pathLabel, pathInner, previewPath, previewPathInner, unrelatedPath,
-    notices, opened, posts, mountedListeners, clipboard, dispose,
+    notices, navToasts, opened, posts, mountedListeners, clipboard, dispose,
+    openedResources, focused, resolveCalls,
+    setPreviewMode: value => { previewMode = value },
+    setResolveResponse: value => { resolveResponse = value },
+    setOpenTabs: value => { openTabs = value },
+    setPreviews: value => { previews = value },
+    setPreviewPaneResult: value => { previewPaneResult = value },
     setCopyPath: value => { features = { ...features, copyPath: value } },
     setResponse: value => { response = value },
     switchMounted: id => { mounted = id; for (const listener of mountedListeners) listener() },
@@ -518,4 +539,188 @@ test('double-clicking a Files-page or preview path copies its full title and hon
     h.dispose()
   }
   assert.equal((h.document.listeners.get('dblclick') ?? []).length, 0)
+})
+
+
+function transferOf(files) {
+  return {
+    types: ['Files'], dropEffect: '',
+    files: [...files],
+    items: files.map(file => ({
+      kind: 'file', getAsFile: () => file,
+      webkitGetAsEntry: () => ({ isDirectory: file !== null && file !== undefined && file.directory === true }),
+    })),
+  }
+}
+
+function addGuideTarget(h, session = 's1') {
+  const pane = new FakeElement('div', { 'data-dockkit-pane': 'pane-guide', 'data-dockkit-column': '2' }, { left: 560, top: 80, width: 360, height: 600 })
+  const guide = new FakeElement('div', { 'data-sidebar-right-guide': '', 'data-sidebar-right-tab': 'guide-tab' }, { left: 600, top: 120, width: 300, height: 480 })
+  pane.append(guide)
+  h.panel.setAttribute('data-sidebar-right-session', session)
+  h.panel.append(pane)
+  return { pane, guide }
+}
+
+function addPreviewTarget(h, session = 's1') {
+  const panel = new FakeElement('div', { 'data-sidebar-right-panel': 'fullscreen', 'data-sidebar-right-session': session }, { left: 520, top: 0, width: 504, height: 900 })
+  const pane = new FakeElement('div', { 'data-dockkit-pane': 'pane-preview', 'data-dockkit-column': '2' }, { left: 560, top: 60, width: 360, height: 700 })
+  const preview = new FakeElement('div', { 'data-textpreview-state': 'ready', 'data-sidebar-right-tab': 'tab-preview' }, { left: 560, top: 80, width: 360, height: 600 })
+  pane.append(preview)
+  panel.append(pane)
+  h.document.body.append(panel)
+  return { panel, pane, preview }
+}
+
+test('DOC-30 dropping a Desktop file on the guide opens the encoded session address and replaces the guide', async () => {
+  const originalBridge = globalThis.__DSH_HOST_PATHS__
+  const h = harness()
+  try {
+    const { guide } = addGuideTarget(h)
+    const file = { name: 'a b#c?.txt' }
+    globalThis.__DSH_HOST_PATHS__ = { pathFor: f => f === file ? '/private/tmp/a b#c?.txt' : '' }
+    const over = event(guide, { dataTransfer: transferOf([file]) })
+    h.document.fire('dragover', over)
+    assert.equal(over.defaultPrevented, true)
+    assert.equal(over.stopped, true)
+    assert.equal(over.dataTransfer.dropEffect, 'copy')
+    const overlay = h.document.body.children.find(child => child.getAttribute('data-files-workbench-drop-guide') !== null)
+    assert.ok(overlay)
+    assert.match(overlay.firstElementChild.textContent, /释放以打开「a b#c\?\.txt」/)
+    assert.equal(overlay.style.left, '600px')
+    const drop = event(guide, { dataTransfer: transferOf([file]) })
+    h.document.fire('drop', drop)
+    assert.equal(drop.defaultPrevented, true)
+    assert.equal(drop.stopped, true)
+    await new Promise(resolve => setImmediate(resolve))
+    assert.equal(h.openedResources.length, 1)
+    assert.equal(h.openedResources[0].address, 'dsh-resource://file/session/s1//private/tmp/a%20b%23c%3F.txt')
+    assert.deepEqual(h.openedResources[0].options, { replaceTab: 'guide-tab' })
+    assert.deepEqual(h.resolveCalls, ['/private/tmp/a b#c?.txt'])
+    assert.equal(h.notices.length, 0)
+    assert.equal(h.document.body.children.some(child => child.getAttribute('data-files-workbench-drop-guide') !== null), false)
+  } finally {
+    h.dispose()
+    if (originalBridge === undefined) delete globalThis.__DSH_HOST_PATHS__
+    else globalThis.__DSH_HOST_PATHS__ = originalBridge
+  }
+})
+
+test('DOC-30 preview drops follow tabs/replace, use the target pane and focus an already-open file', async () => {
+  const originalBridge = globalThis.__DSH_HOST_PATHS__
+  const h = harness()
+  try {
+    const { preview } = addPreviewTarget(h)
+    const file = { name: 'preview-note.txt' }
+    globalThis.__DSH_HOST_PATHS__ = { pathFor: f => f === file ? '/private/tmp/preview-note.txt' : '' }
+    h.setPreviewMode('tabs')
+    h.document.fire('drop', event(preview, { dataTransfer: transferOf([file]) }))
+    await new Promise(resolve => setImmediate(resolve))
+    assert.deepEqual(h.openedResources.at(-1), {
+      address: 'dsh-resource://file/session/s1//private/tmp/preview-note.txt',
+      options: { paneId: 'pane-preview' },
+    })
+
+    h.setPreviewMode('replace')
+    h.document.fire('drop', event(preview, { dataTransfer: transferOf([file]) }))
+    await new Promise(resolve => setImmediate(resolve))
+    assert.deepEqual(h.openedResources.at(-1).options, { replaceTab: 'tab-preview' })
+
+    const before = h.openedResources.length
+    h.setOpenTabs([{ tabId: 'already-open', sessionId: 's1', contentId: 'dsh-resource://file/session/s1//private/tmp/preview-note.txt' }])
+    h.document.fire('drop', event(preview, { dataTransfer: transferOf([file]) }))
+    await new Promise(resolve => setImmediate(resolve))
+    assert.equal(h.openedResources.length, before)
+    assert.deepEqual(h.focused, ['already-open'])
+  } finally {
+    h.dispose()
+    if (originalBridge === undefined) delete globalThis.__DSH_HOST_PATHS__
+    else globalThis.__DSH_HOST_PATHS__ = originalBridge
+  }
+})
+
+test('DOC-30 rejects directories, several files, Web/no-bridge, bad paths and symlink errors without opening', async () => {
+  const originalBridge = globalThis.__DSH_HOST_PATHS__
+  const h = harness()
+  try {
+    const { preview } = addPreviewTarget(h)
+    const file = { name: 'note.txt' }
+    const folder = { name: 'folder', directory: true }
+    globalThis.__DSH_HOST_PATHS__ = { pathFor: f => f === file ? '/outside/note.txt' : f === folder ? '/outside/folder' : '' }
+    const folderOver = event(preview, { dataTransfer: transferOf([folder]) })
+    h.document.fire('dragover', folderOver)
+    assert.equal(folderOver.dataTransfer.dropEffect, 'none')
+    const folderGuide = h.document.body.children.find(child => child.getAttribute('data-files-workbench-drop-guide') !== null)
+    assert.equal(folderGuide.firstElementChild.textContent, '这里只能打开文件')
+    h.document.fire('drop', event(preview, { dataTransfer: transferOf([folder]) }))
+    await new Promise(resolve => setImmediate(resolve))
+    assert.equal(h.notice().text, '这里只能打开文件')
+    assert.equal(h.notice().success, false)
+    assert.equal(h.openedResources.length, 0)
+
+    h.document.fire('drop', event(preview, { dataTransfer: transferOf([file, { name: 'two.txt' }]) }))
+    await new Promise(resolve => setImmediate(resolve))
+    assert.equal(h.notice().text, '一次只能打开一个文件')
+    assert.equal(h.openedResources.length, 0)
+
+    delete globalThis.__DSH_HOST_PATHS__
+    h.document.fire('drop', event(preview, { dataTransfer: transferOf([file]) }))
+    await new Promise(resolve => setImmediate(resolve))
+    assert.equal(h.notice().text, '外部拖拽导入仅支持 DSH 桌面版')
+    assert.equal(h.openedResources.length, 0)
+
+    globalThis.__DSH_HOST_PATHS__ = { pathFor: () => 'relative/note.txt' }
+    h.document.fire('drop', event(preview, { dataTransfer: transferOf([file]) }))
+    await new Promise(resolve => setImmediate(resolve))
+    assert.equal(h.notice().text, '无法读取拖入文件的路径')
+    assert.equal(h.openedResources.length, 0)
+
+    globalThis.__DSH_HOST_PATHS__ = { pathFor: () => '/outside/note.txt' }
+    h.setResolveResponse({ ok: true, path: '/outside/note.txt', symlink: false, kind: 'directory' })
+    h.document.fire('drop', event(preview, { dataTransfer: transferOf([file]) }))
+    await new Promise(resolve => setImmediate(resolve))
+    assert.equal(h.navToasts.at(-1)[0], '这里只能打开文件')
+    assert.equal(h.openedResources.length, 0)
+
+    h.setResolveResponse({ ok: false, code: 'broken-symlink', target: '/missing/file' })
+    h.document.fire('drop', event(preview, { dataTransfer: transferOf([file]) }))
+    await new Promise(resolve => setImmediate(resolve))
+    assert.equal(h.navToasts.at(-1)[0], '无法跟随软链接：/missing/file')
+    assert.equal(h.openedResources.length, 0)
+
+    h.setResolveResponse({ ok: true, path: '/real/linked target.txt', symlink: true, kind: 'file', target: '/outside/link.txt' })
+    h.document.fire('drop', event(preview, { dataTransfer: transferOf([file]) }))
+    await new Promise(resolve => setImmediate(resolve))
+    assert.equal(h.openedResources.at(-1).address, 'dsh-resource://file/session/s1//real/linked%20target.txt')
+  } finally {
+    h.dispose()
+    if (originalBridge === undefined) delete globalThis.__DSH_HOST_PATHS__
+    else globalThis.__DSH_HOST_PATHS__ = originalBridge
+  }
+})
+
+test('DOC-30 dragleave inside the target keeps its guide, leaving removes it, and unmounted/unmarked areas stay native', async () => {
+  const originalBridge = globalThis.__DSH_HOST_PATHS__
+  const h = harness()
+  try {
+    const { guide } = addGuideTarget(h)
+    const file = { name: 'note.txt' }
+    globalThis.__DSH_HOST_PATHS__ = { pathFor: () => '/outside/note.txt' }
+    h.document.fire('dragover', event(guide, { dataTransfer: transferOf([file]) }))
+    assert.ok(h.document.body.children.some(child => child.getAttribute('data-files-workbench-drop-guide') !== null))
+    const inside = event(guide, { dataTransfer: transferOf([file]), relatedTarget: guide })
+    h.document.fire('dragleave', inside)
+    assert.equal(inside.stopped, true)
+    assert.ok(h.document.body.children.some(child => child.getAttribute('data-files-workbench-drop-guide') !== null))
+    const leave = event(guide, { dataTransfer: transferOf([file]), relatedTarget: h.document.body, clientX: 10, clientY: 10 })
+    h.document.fire('dragleave', leave)
+    assert.equal(h.document.body.children.some(child => child.getAttribute('data-files-workbench-drop-guide') !== null), false)
+    const outside = event(new FakeElement('div'), { dataTransfer: transferOf([file]) })
+    h.document.fire('dragover', outside)
+    assert.equal(outside.defaultPrevented, false)
+  } finally {
+    h.dispose()
+    if (originalBridge === undefined) delete globalThis.__DSH_HOST_PATHS__
+    else globalThis.__DSH_HOST_PATHS__ = originalBridge
+  }
 })

@@ -10,13 +10,13 @@
         color: 'var(--shiki-foreground, var(--dsw-alias-label-primary, inherit))',
         font: 'var(--dsw-font-markdown-code-block, 11px/19px var(--ds-font-family-code, ui-monospace, SFMono-Regular, Menlo, monospace))',
       },
-      scroller: { flex: '1 1 auto', minHeight: 0, overflow: 'auto', padding: '12px 0' },
+      scroller: { flex: '1 1 auto', minHeight: 0, overflow: 'auto', padding: 16 },
       row: { display: 'flex', alignItems: 'baseline', minHeight: '1lh' },
       gutter: {
-        minWidth: 44, flex: '0 0 auto', textAlign: 'right', padding: '0 8px 0 16px',
+        flex: '0 0 auto', textAlign: 'right', marginRight: 12,
         color: 'var(--dsw-alias-label-tertiary, inherit)', userSelect: 'none',
       },
-      line: { flex: '1 1 auto', minWidth: 0, paddingRight: 16, whiteSpace: 'pre' },
+      line: { flex: '1 1 auto', minWidth: 0, whiteSpace: 'pre' },
       wrappedLine: { whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' },
       status: {
         padding: 14, color: 'var(--dsw-alias-label-tertiary, inherit)',
@@ -55,6 +55,11 @@
       charclass: 'var(--shiki-token-string-expression, var(--dsw-alias-label-primary, inherit))',
       attribute: 'var(--shiki-token-function, var(--dsw-alias-label-primary, inherit))',
       attrvalue: 'var(--shiki-token-string-expression, var(--shiki-token-string, var(--dsw-alias-label-primary, inherit)))',
+      constant: 'var(--shiki-token-constant, var(--shiki-foreground, var(--dsw-alias-label-primary, inherit)))',
+      section: 'var(--shiki-token-keyword, var(--dsw-alias-label-primary, inherit))',
+      name: 'var(--shiki-token-function, var(--dsw-alias-label-primary, inherit))',
+      function: 'var(--shiki-token-function, var(--dsw-alias-label-primary, inherit))',
+      link: 'var(--shiki-token-string-expression, var(--shiki-token-string, var(--dsw-alias-label-primary, inherit)))',
       plain: 'inherit',
     }
 
@@ -80,6 +85,7 @@
       const scrollRef = React.useRef(null)
       const readTokenRef = React.useRef(0)
       const mountedRef = React.useRef(true)
+      const lastNavigationRef = React.useRef(undefined)
 
       React.useEffect(() => () => {
         mountedRef.current = false
@@ -146,6 +152,23 @@
         }
       }, [state.phase, state.version])
 
+      // `.txt` files used to be host text-pages previews, where TextPreview
+      // handled `params.line`. This renderer must scroll once per navigation
+      // revision now that it owns the lines.
+      React.useEffect(() => {
+        if (state.phase !== 'ready' && state.phase !== 'plain') return
+        const navigation = tab.navigation
+        if (navigation === undefined || navigation === null) return
+        const line = navigation.params !== undefined && 'line' in navigation.params ? navigation.params.line : undefined
+        if (line === undefined || navigation.revision === lastNavigationRef.current) return
+        lastNavigationRef.current = navigation.revision
+        if (!Number.isFinite(Number(line))) return
+        const row = scrollRef.current?.querySelector(`[data-textpreview-line="${Number(line)}"]`)
+        if (row !== null && row !== undefined && typeof row.scrollIntoView === 'function') {
+          row.scrollIntoView({ block: 'center' })
+        }
+      }, [tab.navigation, state.phase, state.version])
+
       const retry = () => {
         try {
           if (typeof contentRef.current?.reload === 'function') {
@@ -157,9 +180,7 @@
         setRetryTick(value => value + 1)
       }
 
-      const displayLanguage = language === 'dotenv' || language === 'gitignore' || language === 'gitattributes'
-        ? language
-        : 'plain'
+      const displayLanguage = language === '' ? 'plain' : language
       if (state.phase === 'loading') {
         return h('div', {
           ref: rootRef, style: configPreviewStyle.root,
@@ -196,6 +217,9 @@
       }
       const tokenLanguage = state.phase === 'ready' ? language : ''
       const rows = configPreviewTokenize(state.text, tokenLanguage)
+      /* Match the host CodeBlock's numbered gutters (DOC-17/TextPreview code):
+       * width = max(2, digits)ch, 12px gap, 16px pre padding. */
+      const gutterWidth = Math.max(2, String(Math.max(1, rows.length)).length) + 'ch'
       const wrap = props.wrap !== false
       const message = state.large === true
         ? codeFoldText('largeFile')
@@ -211,7 +235,7 @@
         h('div', {
           ref: scrollRef, 'data-textpreview-plain': '', style: configPreviewStyle.scroller,
         }, rows.map(row => h('div', { key: row.line, style: configPreviewStyle.row },
-          h('span', { 'aria-hidden': 'true', style: configPreviewStyle.gutter }, String(row.line)),
+          h('span', { 'aria-hidden': 'true', style: { ...configPreviewStyle.gutter, width: gutterWidth } }, String(row.line)),
           h('div', {
             'data-textpreview-line': row.line,
             style: wrap ? { ...configPreviewStyle.line, ...configPreviewStyle.wrappedLine } : configPreviewStyle.line,

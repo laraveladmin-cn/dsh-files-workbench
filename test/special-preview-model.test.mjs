@@ -93,6 +93,24 @@ test('host plain-body highlighting dispatches only exact Dockerfile / Git config
   }
 })
 
+test('DOC-31 composer.lock uses the plain-body JSON path without claiming other lock files', () => {
+  for (const path of ['composer.lock', '/repo/server/composer.lock', 'x.composer.lock', 'C:\\repo\\COMPOSER.LOCK']) {
+    assert.equal(model.plainBodyHighlightLanguage(path), 'composerlock', path)
+  }
+  for (const path of ['Cargo.lock', 'poetry.lock', 'yarn.lock', 'Gemfile.lock', 'foo.lock', 'composer.lock.bak', 'mycomposer.lock', 'composer-lock', '']) {
+    assert.notEqual(model.plainBodyHighlightLanguage(path), 'composerlock', path)
+  }
+})
+
+test('DOC-32 v0.4 extensionless LICENSE/README and similar names use the line-number plain-body path', () => {
+  for (const path of ['LICENSE', '/repo/LICENSE', 'server/LICENSE.txt'.replace('.txt',''), 'README', 'CHANGELOG', 'NOTICE', 'AUTHORS', 'LICENCE']) {
+    assert.equal(model.plainBodyHighlightLanguage(path), 'plaintext', path)
+  }
+  for (const path of ['LICENSE.md', 'README.rst', 'LICENSEX', 'myLICENSE', 'Makefile', 'package.json', '']) {
+    assert.notEqual(model.plainBodyHighlightLanguage(path), 'plaintext', path)
+  }
+})
+
 test('host plain-body shebang dispatch recognises shell candidates from the first line', () => {
   assert.equal(model.plainBodyContentLanguage('.githooks/post-commit', '#!/bin/sh\nset -eu\nif true; then\n  echo ok\nfi\n'), 'shell')
   assert.equal(model.plainBodyContentLanguage('.git/hooks/applypatch-msg.sample', '#!/usr/bin/env bash\n'), 'shell')

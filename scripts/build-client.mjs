@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 /**
- * Assemble `client.js` from the ordered sources in `src/client/`.
+ * Assemble `dist/client.js` from the ordered sources in `src/client/`.
  *
- * The host loads one client entry (`"exports": { "./client": "./client.js" }`)
+ * The host loads one client entry (`"exports": { "./client": "./dist/client.js" }`)
  * through `window.__ModuleLoader__.load`, so the client half stays a single
  * loadable file. It is written as one function body split into feature
  * sections here — each section is a plain slice of that body, so the assembled
@@ -18,7 +18,7 @@
  * section is written by hand.
  *
  * Usage:
- *   node scripts/build-client.mjs           # write client.js + fold chunks
+ *   node scripts/build-client.mjs           # write dist/client.js + chunks
  *   node scripts/build-client.mjs --check   # exit 1 when anything is stale
  */
 
@@ -30,7 +30,8 @@ import { buildSync } from 'esbuild'
 
 const ROOT = path.resolve(new URL('..', import.meta.url).pathname)
 const SRC_DIR = path.join(ROOT, 'src', 'client')
-const CLIENT_FILE = path.join(ROOT, 'client.js')
+const OUT_DIR = path.join(ROOT, 'dist')
+const CLIENT_FILE = path.join(OUT_DIR, 'client.js')
 const FOLD_DIR = path.join(ROOT, 'src', 'fold')
 const CORE_ENTRY = path.join(FOLD_DIR, 'core.js')
 const JSON_ENTRY = path.join(ROOT, 'src', 'json', 'momoa-entry.js')
@@ -145,6 +146,7 @@ export const ORDER = [
   '90-json-adapters.js',
   '91-config-strings.js',
   '92-config-model.js',
+  '92-config-text-model.js',
   '93-config-viewer.js',
   '94-config-registration.js',
   '95-file-ops-strings.js',
@@ -152,6 +154,7 @@ export const ORDER = [
   '97-file-ops-run.js',
   '97-file-ops-transfer-run.js',
   '98-file-ops-tree-events.js',
+  '98-file-ops-preview-drop.js',
   '98-files-path-copy.js',
   '98-file-ops-menu.js',
   '98-file-ops-ui.js',
@@ -261,6 +264,7 @@ export function assembleJsonChunk() {
 
 function main() {
   const check = process.argv.includes('--check')
+  fs.mkdirSync(OUT_DIR, { recursive: true })
   let output
   let chunks
   let jsonChunk
@@ -283,13 +287,13 @@ function main() {
       stale = true
     }
     for (const [name, text] of chunks) {
-      const file = path.join(ROOT, name)
+      const file = path.join(OUT_DIR, name)
       if (!fs.existsSync(file) || fs.readFileSync(file, 'utf8') !== text) {
         console.error(`build-client: ${name} is stale — run \`node scripts/build-client.mjs\``)
         stale = true
       }
     }
-    const jsonFile = path.join(ROOT, jsonChunk.name)
+    const jsonFile = path.join(OUT_DIR, jsonChunk.name)
     if (!fs.existsSync(jsonFile) || fs.readFileSync(jsonFile, 'utf8') !== jsonChunk.text) {
       console.error(`build-client: ${jsonChunk.name} is stale — run \`node scripts/build-client.mjs\``)
       stale = true
@@ -308,7 +312,7 @@ function main() {
     console.log(`build-client: client.js already up to date (${lines} lines)`)
   }
   for (const [name, text] of chunks) {
-    const file = path.join(ROOT, name)
+    const file = path.join(OUT_DIR, name)
     const existing = fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : undefined
     if (existing !== text) {
       fs.writeFileSync(file, text)
@@ -319,7 +323,7 @@ function main() {
   for (const [name] of chunks) {
     if (name !== 'client.fold-core.js') console.log(`build-client: ${name} up to date`)
   }
-  const jsonFile = path.join(ROOT, jsonChunk.name)
+  const jsonFile = path.join(OUT_DIR, jsonChunk.name)
   const existingJson = fs.existsSync(jsonFile) ? fs.readFileSync(jsonFile, 'utf8') : undefined
   if (existingJson !== jsonChunk.text) {
     fs.writeFileSync(jsonFile, jsonChunk.text)

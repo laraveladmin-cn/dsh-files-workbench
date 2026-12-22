@@ -3709,7 +3709,7 @@ window.__ModuleLoader__.load({
     /** The plugin's own preview tab type up to 0.3.x, retired in 0.4.0. */
     const LEGACY_PREVIEW_KIND = 'files-workbench-preview'
     const STORAGE_KEY = 'dsh-files-workbench.state.v1'
-    const PLUGIN_VERSION = '0.34.0'
+    const PLUGIN_VERSION = '0.35.0'
     /** The npm package name, also the id the Plugins panel knows the bundle by. */
     const PACKAGE_NAME = 'dsh-files-workbench'
     const CURRENT_KEY = 'current'
@@ -14044,9 +14044,47 @@ window.__ModuleLoader__.load({
       punctuation: { color: 'var(--shiki-token-punctuation)' },
     }
 
+    const PLAIN_BODY_JSON_STYLE = {
+      comment: { color: 'var(--shiki-token-comment, var(--dsw-alias-label-tertiary, inherit))' },
+      string: { color: 'var(--shiki-token-string, var(--dsw-alias-label-primary, inherit))' },
+      key: { color: 'var(--shiki-token-property-name, var(--shiki-token-function, var(--dsw-alias-label-primary, inherit)))' },
+      constant: { color: 'var(--shiki-token-constant, var(--shiki-token-number, var(--dsw-alias-label-primary, inherit)))' },
+      identifier: { color: 'var(--shiki-token-variable-name, var(--dsw-alias-label-primary, inherit))' },
+      punctuation: { color: 'var(--shiki-token-punctuation, var(--dsw-alias-label-tertiary, inherit))' },
+    }
+
+    const PLAIN_BODY_TEXT_LINE_STYLE = {
+      row: { display: 'flex', alignItems: 'baseline' },
+      gutter: {
+        flex: '0 0 auto', textAlign: 'right', marginRight: 12,
+        color: 'var(--dsw-alias-label-tertiary, inherit)', userSelect: 'none',
+      },
+      line: { flex: '1 1 auto', minWidth: 0, padding: 0 },
+    }
+
     const PLAIN_BODY_TOKEN_STYLES = {
       dockerfile: PLAIN_BODY_DOCKERFILE_STYLE,
       gitconfig: PLAIN_BODY_GITCONFIG_STYLE,
+      composerlock: PLAIN_BODY_JSON_STYLE,
+    }
+
+    /** DOC-31: exact composer.lock (and x.composer.lock), never a bare `.lock` claim. */
+    function composerLockPreviewPath(path) {
+      const name = codeFoldFileName(path)
+      return name === 'composer.lock' || name.endsWith('.composer.lock')
+    }
+
+    /* DOC-32 v0.4: conventional extensionless plain-text files (LICENSE etc.)
+     * have no suffix for documentPreviews; the host plain body shadow adds
+     * line numbers only, using the same configHighlight switch as `.txt`. */
+    const PLAIN_TEXT_LINE_NAMES = new Set([
+      'license', 'licence', 'copying', 'copyright', 'notice', 'authors', 'contributors',
+      'patents', 'readme', 'changelog', 'changes', 'install', 'uninstall', 'version',
+      'todo', 'credits', 'thanks', 'unlicense',
+    ])
+
+    function plainBodyTextLinesPath(path) {
+      return PLAIN_TEXT_LINE_NAMES.has(codeFoldFileName(path))
     }
 
     /**
@@ -14059,6 +14097,8 @@ window.__ModuleLoader__.load({
     function plainBodyHighlightLanguage(path) {
       if (dockerfilePreviewIsPath(path) === true) return 'dockerfile'
       if (gitconfigPreviewIsPath(path) === true) return 'gitconfig'
+      if (composerLockPreviewPath(path) === true) return 'composerlock'
+      if (plainBodyTextLinesPath(path) === true) return 'plaintext'
       return ''
     }
 
@@ -14144,7 +14184,13 @@ window.__ModuleLoader__.load({
       const language = plainBodyContentLanguage(path, text)
       const editorLanguage = language === 'shell' || language === 'php'
       const useEditor = editorLanguage && getSnapshot().features?.codeFolding !== false
-      const highlight = language !== '' && !editorLanguage && getSnapshot().features?.codeFolding !== false
+      const lineNumbers = language === 'plaintext' && getSnapshot().features?.configHighlight !== false
+      const languageEnabled = language === 'composerlock'
+        ? getSnapshot().features?.jsonPreview !== false
+        : language === 'plaintext'
+          ? getSnapshot().features?.configHighlight !== false
+          : getSnapshot().features?.codeFolding !== false
+      const highlight = language !== '' && language !== 'plaintext' && !editorLanguage && languageEnabled
       const [tokenLines, setTokenLines] = React.useState(null)
       React.useEffect(() => {
         if (!highlight) {
@@ -14157,9 +14203,16 @@ window.__ModuleLoader__.load({
         }
         let cancelled = false
         setTokenLines(null)
-        codeFoldLoadLanguage(language).then(chunk => {
-          if (cancelled) return
-          const lines = plainBodyTokenLines(language, chunk, text)
+        const tokenTask = language === 'composerlock'
+          ? jsonLoadMomoa().then(api => {
+              const tokens = jsonPreviewTokens(text, 'json', api)
+              return jsonPreviewSourceRows(text, tokens).map(row => ({
+                text: row.segments.map(segment => segment.text).join(''),
+                tokens: row.segments.map(segment => ({ kind: segment.cls, text: segment.text })),
+              }))
+            })
+          : codeFoldLoadLanguage(language).then(chunk => plainBodyTokenLines(language, chunk, text))
+        tokenTask.then(lines => {
           if (!cancelled) setTokenLines(Array.isArray(lines) ? lines : null)
         }, () => {
           if (!cancelled) setTokenLines(null)
@@ -14174,14 +14227,20 @@ window.__ModuleLoader__.load({
       const params = tab?.navigation?.params
       const target = params !== undefined && 'line' in params ? params.line : undefined
       const styleMap = highlight ? PLAIN_BODY_TOKEN_STYLES[language] : undefined
+      const lineStyle = lineNumbers ? { ...PLAIN_BODY_STYLE.line, ...PLAIN_BODY_TEXT_LINE_STYLE.line } : PLAIN_BODY_STYLE.line
       const linesOf = page => page.lines === 0 ? [] : page.text.split('\n')
+      const numberWidth = Math.max(2, String(Math.max(1, content.pages.reduce((max, page) => Math.max(max, page.offset + linesOf(page).length), 0))).length) + 'ch'
       const tokensOf = (lineNumber, lineText) => {
         if (!highlight || !Array.isArray(tokenLines)) return null
         const entry = lineNumber > 0 ? tokenLines[lineNumber - 1] : undefined
         if (entry === undefined || entry === null || entry.text !== lineText) return null
         return Array.isArray(entry.tokens) ? entry.tokens : null
       }
-      return h('div', { style: PLAIN_BODY_STYLE.document, 'data-textpreview-plain': '' },
+      return h('div', {
+        style: lineNumbers ? { ...PLAIN_BODY_STYLE.document, padding: 16 } : PLAIN_BODY_STYLE.document,
+        'data-textpreview-plain': '',
+        ...(lineNumbers ? { 'data-files-workbench-line-numbers': 'plaintext' } : {}),
+      },
         content.pages.map(page => h('pre', {
           key: page.offset,
           style: PLAIN_BODY_STYLE.page,
@@ -14197,12 +14256,16 @@ window.__ModuleLoader__.load({
                   : segment.text),
                 '\n',
               ]
-          return h('div', {
+          const lineNode = h('div', {
             key: number,
-            style: PLAIN_BODY_STYLE.line,
+            style: lineStyle,
             'data-textpreview-line': number,
             ...(number === target ? { 'data-textpreview-target': number } : {}),
           }, ...children)
+          if (!lineNumbers) return lineNode
+          return h('div', { key: number, style: PLAIN_BODY_TEXT_LINE_STYLE.row },
+            h('span', { 'aria-hidden': 'true', style: { ...PLAIN_BODY_TEXT_LINE_STYLE.gutter, width: numberWidth } }, String(number)),
+            lineNode)
         }))))
     }
 
@@ -14212,7 +14275,7 @@ window.__ModuleLoader__.load({
       let bodyEffect
       const sync = () => {
         if (disposed) return
-        const want = getSnapshot().features?.codeFolding !== false
+        const want = getSnapshot().features?.codeFolding !== false || getSnapshot().features?.jsonPreview !== false || getSnapshot().features?.configHighlight !== false
         if (want) {
           if (bodyEffect === undefined) {
             try {
@@ -15536,14 +15599,14 @@ window.__ModuleLoader__.load({
     const JSON_PREVIEW_ROOT_ATTR = 'data-files-workbench-json-root'
     const JSON_PREVIEW_TREE_ATTR = 'data-files-workbench-json'
     const JSON_PREVIEW_STATE_ATTR = 'data-files-workbench-json-state'
-    const JSON_PREVIEW_EXTENSIONS = ['json5', 'jsonc', 'json']
-    const JSON_PREVIEW_MAX_TREE_NODES = 5000
+    const JSON_PREVIEW_EXTENSIONS = ['json5', 'jsonc', 'json', 'lock']
+    const JSON_PREVIEW_MAX_TREE_NODES = 10000
     const JSON_PREVIEW_MAX_DEPTH = 128
     const JSON_PREVIEW_COPY_LIMIT = 1024 * 1024
     const jsonControllersLive = new Set()
     const jsonControllers = new WeakMap()
 
-    /** The lowercase suffix (`json`, `jsonc`, `json5`) handled by this renderer. */
+    /** The lowercase suffix (`json`, `jsonc`, `json5`, `lock`) handled by this renderer. */
     function jsonPreviewSuffixOf(path) {
       const name = codeFoldFileName(path)
       for (const suffix of JSON_PREVIEW_EXTENSIONS) {
@@ -15566,7 +15629,7 @@ window.__ModuleLoader__.load({
     function jsonPreviewModeForPath(path, asJson5 = false) {
       if (asJson5 === true) return 'json5'
       const suffix = jsonPreviewSuffixOf(path)
-      return suffix === 'json' ? 'json' : 'json5'
+      return suffix === 'json' || suffix === 'lock' ? 'json' : 'json5'
     }
 
     /** Strip comments/whitespace just enough to recognise an empty JSON5 file. */
@@ -16971,6 +17034,7 @@ window.__ModuleLoader__.load({
       ...CONFIG_PREVIEW_ENV_SUFFIXES,
       ...CONFIG_PREVIEW_IGNORE_SUFFIXES.flatMap(suffix => [suffix, suffix + '.example']),
       ...CONFIG_PREVIEW_GITATTRIBUTES_SUFFIXES.flatMap(suffix => [suffix, suffix + '.example']),
+      'txt',
     ]
 
     /* The extension table used only for the `.example` re-evaluation pass.
@@ -17003,6 +17067,8 @@ window.__ModuleLoader__.load({
       if (name === '.env' || name.startsWith('.env.')) return 'dotenv'
       if (name === '.gitignore') return 'gitignore'
       if (name === 'makefile') return 'make'
+      const textLanguage = configPreviewTextLanguageOf(name)
+      if (textLanguage !== '') return textLanguage
       const dot = name.lastIndexOf('.')
       if (dot < 0) return ''
       const extension = name.slice(dot + 1)
@@ -17442,7 +17508,7 @@ window.__ModuleLoader__.load({
           ? configPreviewIgnoreLine
           : language === 'gitattributes'
             ? configPreviewGitAttributesLine
-            : undefined
+            : configPreviewTextLineTokenizer(language)
       return lines.map((line, index) => {
         let segments = []
         if (tokenizeLine !== undefined) {
@@ -17460,6 +17526,521 @@ window.__ModuleLoader__.load({
       })
     }
 
+    /* ------------------------------------------------- DOC-32 .txt text family */
+
+    /* Pure filename rules and thin tokenizers for the extra text formats in
+     * DOC-32 v0.3. They share configPreviewSegments/tokenize with DOC-18 and
+     * never read files or host state. Compound/known names only: general
+     * `.txt` is line-numbered plain text. */
+
+    const CONFIG_TEXT_REQUIREMENTS_FAMILY = /(^|[-_.])(requirements|constraints)([-_.]|$)/u
+    const CONFIG_TEXT_SPECIAL_NAMES = new Map([
+      ['robots.txt', 'robots'],
+      ['cmakelists.txt', 'cmake'],
+      ['conanfile.txt', 'conan'],
+      ['ads.txt', 'ads'],
+      ['app-ads.txt', 'ads'],
+      ['security.txt', 'security'],
+      ['llms.txt', 'llms'],
+      ['humans.txt', 'humans'],
+      ['sitemap.txt', 'sitemap'],
+    ])
+    const CONFIG_TEXT_ROBOTS_DIRECTIVES = new Set([
+      'user-agent', 'disallow', 'allow', 'sitemap', 'crawl-delay', 'clean-param',
+      'host', 'request-rate', 'visit-time', 'noindex', 'content-signal',
+    ])
+    const CONFIG_TEXT_CMAKE_CONTROLS = new Set([
+      'if', 'elseif', 'else', 'endif', 'foreach', 'endforeach', 'while', 'endwhile',
+      'function', 'endfunction', 'macro', 'endmacro', 'include', 'return', 'break', 'continue',
+    ])
+    const CONFIG_TEXT_CMAKE_CONSTANTS = new Set(['true', 'false', 'on', 'off', 'yes', 'no', 'and', 'or', 'not'])
+    const CONFIG_TEXT_SECURITY_FIELDS = new Set([
+      'contact', 'expires', 'encryption', 'acknowledgments', 'preferred-languages',
+      'canonical', 'policy', 'hiring', 'csaf',
+    ])
+    const CONFIG_TEXT_HUMANS_FIELDS = new Set([
+      'chef', 'contact', 'twitter', 'site', 'location', 'from', 'thanks', 'team', 'component',
+      'github', 'email', 'facebook', 'instagram', 'linkedin', 'youtube', 'mastodon', 'bluesky',
+    ])
+
+    /** Language id of one lowercased basename for the DOC-32 text family. */
+    function configPreviewTextLanguageOf(name) {
+      if (typeof name !== 'string' || !name.endsWith('.txt')) return ''
+      const special = CONFIG_TEXT_SPECIAL_NAMES.get(name)
+      if (special !== undefined) return special
+      const stem = name.slice(0, -4)
+      return CONFIG_TEXT_REQUIREMENTS_FAMILY.test(stem) ? 'requirements' : 'text'
+    }
+
+    /** Thin line tokenizer selected for a DOC-32 language, or undefined for plain text. */
+    function configPreviewTextLineTokenizer(language) {
+      switch (language) {
+        case 'requirements': return configPreviewRequirementsLine
+        case 'robots': return configPreviewRobotsLine
+        case 'cmake': return configPreviewCmakeLine
+        case 'conan': return configPreviewConanLine
+        case 'ads': return configPreviewAdsLine
+        case 'security': return configPreviewSecurityLine
+        case 'llms': return configPreviewLlmsLine
+        case 'humans': return configPreviewHumansLine
+        case 'sitemap': return configPreviewSitemapLine
+        default: return undefined
+      }
+    }
+
+    function configPreviewRequirementsLine(line) {
+      const { segments, push } = configPreviewSegments()
+      let index = 0
+      const length = line.length
+      const space = ch => /\s/u.test(ch)
+      while (index < length) {
+        const ch = line[index]
+        if (space(ch)) {
+          let end = index + 1
+          while (end < length && space(line[end])) end += 1
+          push(line.slice(index, end), 'plain')
+          index = end
+          continue
+        }
+        if (ch === '#') {
+          push(line.slice(index), 'comment')
+          break
+        }
+        if (ch === '-' && index + 1 < length
+          && (/[A-Za-z]/u.test(line[index + 1]) || (line[index + 1] === '-' && index + 2 < length && /[A-Za-z]/u.test(line[index + 2])))) {
+          let end = index + 1
+          while (end < length && !space(line[end]) && !/[=,;]/u.test(line[end])) end += 1
+          push(line.slice(index, end), 'keyword')
+          index = end
+          continue
+        }
+        if (/^(?:git\+|hg\+|svn\+|bzr\+|https?:\/\/|file:|\.{1,2}\/|\/)/u.test(line.slice(index))) {
+          let end = index
+          while (end < length && !space(line[end])) end += 1
+          push(line.slice(index, end), 'string')
+          index = end
+          continue
+        }
+        if (ch === '[') {
+          const close = line.indexOf(']', index + 1)
+          if (close > index) {
+            push(line.slice(index, close + 1), 'attribute')
+            index = close + 1
+            continue
+          }
+        }
+        if (ch === ',' || ch === ';') {
+          push(ch, 'punctuation')
+          index += 1
+          continue
+        }
+        if ('=!~<>'.includes(ch)) {
+          let end = index + 1
+          while (end < length && /[=~<>]/u.test(line[end])) end += 1
+          const op = line.slice(index, end)
+          if (['=', '==', '===', '!=', '~=', '<=', '>=', '<', '>'].includes(op)) {
+            push(op, 'operator')
+            index = end
+            continue
+          }
+          push(line.slice(index, index + 1), 'plain')
+          index += 1
+          continue
+        }
+        if (ch === '"' || ch === "'") {
+          let end = index + 1
+          while (end < length) {
+            if (line[end] === '\\') { end += 2; continue }
+            if (line[end] === ch) { end += 1; break }
+            end += 1
+          }
+          push(line.slice(index, end), 'string')
+          index = end
+          continue
+        }
+        let end = index
+        while (end < length && !/[\s[\],;=!~<>"'#]/u.test(line[end])) end += 1
+        if (end === index) {
+          push(line[index], 'plain')
+          index += 1
+          continue
+        }
+        const token = line.slice(index, end)
+        if (/^[vV]?\d+(?:\.\d+)*(?:[A-Za-z0-9_.+-]*)?$/u.test(token) || token === '*') push(token, 'constant')
+        else push(token, 'name')
+        index = end
+      }
+      return segments
+    }
+
+    function configPreviewRobotsValue(text, push) {
+      let index = 0
+      while (index < text.length) {
+        if (/\s/u.test(text[index])) {
+          let end = index + 1
+          while (end < text.length && /\s/u.test(text[end])) end += 1
+          push(text.slice(index, end), 'plain')
+          index = end
+          continue
+        }
+        if (text[index] === '#') {
+          push(text.slice(index), 'comment')
+          return
+        }
+        const matched = text.slice(index).match(/^(?:https?:\/\/[^\s#]+|\/[^\s#]*|\*+|\$+|[^\s#]+)/u)
+        if (matched === null) {
+          push(text[index], 'plain')
+          index += 1
+          continue
+        }
+        const token = matched[0]
+        if (/^https?:\/\//u.test(token)) push(token, 'string')
+        else if (token.startsWith('/')) push(token, 'path')
+        else if (/^[*$]+$/u.test(token)) push(token, 'keyword')
+        else if (/^\d+$/u.test(token)) push(token, 'constant')
+        else push(token, 'value')
+        index += token.length
+      }
+    }
+
+    function configPreviewRobotsLine(line) {
+      const { segments, push } = configPreviewSegments()
+      const leading = line.match(/^\s*/u)[0]
+      if (leading !== '') push(leading, 'plain')
+      const rest = line.slice(leading.length)
+      if (rest === '') return segments
+      if (rest.startsWith('#')) {
+        push(rest, 'comment')
+        return segments
+      }
+      const matched = rest.match(/^([A-Za-z][A-Za-z0-9-]*)(\s*):(.*)$/u)
+      if (matched === null) {
+        push(rest, 'plain')
+        return segments
+      }
+      const known = CONFIG_TEXT_ROBOTS_DIRECTIVES.has(matched[1].toLowerCase())
+      push(matched[1], known ? 'keyword' : 'plain')
+      if (matched[2] !== '') push(matched[2], 'plain')
+      push(':', 'punctuation')
+      configPreviewRobotsValue(matched[3], push)
+      return segments
+    }
+
+    function configPreviewCmakeLine(line) {
+      const { segments, push } = configPreviewSegments()
+      let index = 0
+      const length = line.length
+      while (index < length) {
+        const ch = line[index]
+        if (/\s/u.test(ch)) {
+          let end = index + 1
+          while (end < length && /\s/u.test(line[end])) end += 1
+          push(line.slice(index, end), 'plain')
+          index = end
+          continue
+        }
+        if (ch === '#') {
+          push(line.slice(index), 'comment')
+          break
+        }
+        if (ch === '"') {
+          let end = index + 1
+          while (end < length) {
+            if (line[end] === '\\') { end += 2; continue }
+            if (line[end] === '"') { end += 1; break }
+            end += 1
+          }
+          push(line.slice(index, end), 'string')
+          index = end
+          continue
+        }
+        if (ch === '$') {
+          const variable = line.slice(index).match(/^(?:\$\{[^}]+\}|\$ENV\{[^}]+\}|\$<[^>]*>)/u)
+          if (variable !== null) {
+            push(variable[0], 'variable')
+            index += variable[0].length
+            continue
+          }
+        }
+        if ('()[]{}'.includes(ch)) {
+          push(ch, 'punctuation')
+          index += 1
+          continue
+        }
+        const command = line.slice(index).match(/^[A-Za-z_][A-Za-z0-9_-]*(?=\s*\()/u)
+        if (command !== null) {
+          push(command[0], CONFIG_TEXT_CMAKE_CONTROLS.has(command[0].toLowerCase()) ? 'keyword' : 'function')
+          index += command[0].length
+          continue
+        }
+        const number = line.slice(index).match(/^-?\d+(?:\.\d+)?(?=$|[^\w.])/u)
+        if (number !== null) {
+          push(number[0], 'constant')
+          index += number[0].length
+          continue
+        }
+        const word = line.slice(index).match(/^[A-Za-z_][A-Za-z0-9_-]*/u)
+        if (word !== null) {
+          push(word[0], CONFIG_TEXT_CMAKE_CONSTANTS.has(word[0].toLowerCase()) ? 'constant' : 'plain')
+          index += word[0].length
+          continue
+        }
+        push(ch, 'plain')
+        index += 1
+      }
+      return segments
+    }
+
+    function configPreviewConanLine(line) {
+      const { segments, push } = configPreviewSegments()
+      const section = line.match(/^(\s*)\[([^\]]+)\](\s*)$/u)
+      if (section !== null) {
+        if (section[1] !== '') push(section[1], 'plain')
+        push('[', 'punctuation')
+        push(section[2], 'section')
+        push(']', 'punctuation')
+        if (section[3] !== '') push(section[3], 'plain')
+        return segments
+      }
+      let index = 0
+      const length = line.length
+      while (index < length) {
+        const ch = line[index]
+        if (/\s/u.test(ch)) {
+          let end = index + 1
+          while (end < length && /\s/u.test(line[end])) end += 1
+          push(line.slice(index, end), 'plain')
+          index = end
+          continue
+        }
+        if (ch === '#') {
+          push(line.slice(index), 'comment')
+          break
+        }
+        if (ch === '[' || ch === ']' || ch === ',' || ch === '=') {
+          push(ch, 'punctuation')
+          index += 1
+          continue
+        }
+        if (ch === '"' || ch === "'") {
+          let end = index + 1
+          while (end < length) {
+            if (line[end] === '\\') { end += 2; continue }
+            if (line[end] === ch) { end += 1; break }
+            end += 1
+          }
+          push(line.slice(index, end), 'string')
+          index = end
+          continue
+        }
+        let end = index
+        while (end < length && !/[\s[\],=#]/u.test(line[end])) end += 1
+        if (end === index) { push(ch, 'plain'); index += 1; continue }
+        const token = line.slice(index, end)
+        if (token === 'True' || token === 'False') push(token, 'constant')
+        else if (token.includes('/')) push(token, 'name')
+        else push(token, 'value')
+        index = end
+      }
+      return segments
+    }
+
+    function configPreviewAdsFieldClass(field, part) {
+      const value = part.trim()
+      if (value === '') return 'plain'
+      if (field === 0) return 'name'
+      if (field === 1) return 'constant'
+      if (field === 2) return /^(?:DIRECT|RESELLER)$/iu.test(value) ? 'keyword' : 'value'
+      if (field === 3) return 'string'
+      return 'plain'
+    }
+
+    function configPreviewAdsLine(line) {
+      const { segments, push } = configPreviewSegments()
+      const leading = line.match(/^\s*/u)[0]
+      if (leading !== '') push(leading, 'plain')
+      const rest = line.slice(leading.length)
+      if (rest === '') return segments
+      if (rest.startsWith('#')) { push(rest, 'comment'); return segments }
+      const commentAt = rest.indexOf('#')
+      const body = commentAt >= 0 ? rest.slice(0, commentAt) : rest
+      const comment = commentAt >= 0 ? rest.slice(commentAt) : ''
+      const assigned = body.match(/^([A-Za-z][A-Za-z0-9_-]*)(\s*)=(.*)$/u)
+      if (assigned !== null) {
+        push(assigned[1], 'attribute')
+        push(assigned[2], 'plain')
+        push('=', 'operator')
+        if (assigned[3] !== '') push(assigned[3], 'value')
+        if (comment !== '') push(comment, 'comment')
+        return segments
+      }
+      let index = 0
+      let field = 0
+      while (index <= body.length) {
+        let end = index
+        while (end < body.length && body[end] !== ',') end += 1
+        const part = body.slice(index, end)
+        if (part !== '') push(part, configPreviewAdsFieldClass(field, part))
+        if (end >= body.length) break
+        push(',', 'punctuation')
+        index = end + 1
+        field += 1
+        if (index === body.length) { push('', 'plain'); break }
+      }
+      if (comment !== '') push(comment, 'comment')
+      return segments
+    }
+
+    function configPreviewSecurityValue(text, push) {
+      const leading = text.match(/^\s*/u)[0]
+      if (leading !== '') push(leading, 'plain')
+      let rest = text.slice(leading.length)
+      let comment = ''
+      const commentAt = rest.search(/\s#/u)
+      if (rest.startsWith('#')) { push(rest, 'comment'); return }
+      if (commentAt >= 0) {
+        comment = rest.slice(commentAt)
+        rest = rest.slice(0, commentAt)
+      }
+      if (rest !== '') {
+        if (/^(?:https?:\/\/|mailto:)/iu.test(rest)) push(rest, 'string')
+        else if (/^\d{4}-\d{2}-\d{2}(?:[T ][0-9:.+\-Zz]+)?$/u.test(rest)) push(rest, 'constant')
+        else push(rest, 'value')
+      }
+      if (comment !== '') push(comment, 'comment')
+    }
+
+    function configPreviewSecurityLine(line) {
+      const { segments, push } = configPreviewSegments()
+      const leading = line.match(/^\s*/u)[0]
+      const rest = line.slice(leading.length)
+      if (rest === '') return segments
+      if (rest.startsWith('#')) { push(line, 'comment'); return segments }
+      const matched = rest.match(/^([A-Za-z][A-Za-z0-9-]*)(\s*):(.*)$/u)
+      if (matched === null) {
+        if (leading !== '') push(leading, 'plain')
+        push(rest, 'plain')
+        return segments
+      }
+      if (leading !== '') push(leading, 'plain')
+      push(matched[1], CONFIG_TEXT_SECURITY_FIELDS.has(matched[1].toLowerCase()) ? 'keyword' : 'plain')
+      if (matched[2] !== '') push(matched[2], 'plain')
+      push(':', 'punctuation')
+      configPreviewSecurityValue(matched[3], push)
+      return segments
+    }
+
+    function configPreviewPushMarkdownLinks(text, push, baseClass) {
+      const linkPattern = /\[([^\]]*)\]\(([^)]*)\)/gu
+      let last = 0
+      let matched = linkPattern.exec(text)
+      while (matched !== null) {
+        if (matched.index > last) push(text.slice(last, matched.index), baseClass)
+        push('[', 'punctuation')
+        push(matched[1], 'string')
+        push('](', 'punctuation')
+        push(matched[2], 'link')
+        push(')', 'punctuation')
+        last = linkPattern.lastIndex
+        matched = linkPattern.exec(text)
+      }
+      if (last < text.length) push(text.slice(last), baseClass)
+    }
+
+    function configPreviewLlmsLine(line) {
+      const { segments, push } = configPreviewSegments()
+      const heading = line.match(/^(\s*)(#{1,6})(\s+)(.*)$/u)
+      if (heading !== null) {
+        if (heading[1] !== '') push(heading[1], 'plain')
+        push(heading[2], 'keyword')
+        push(heading[3], 'plain')
+        configPreviewPushMarkdownLinks(heading[4], push, 'keyword')
+        return segments
+      }
+      const base = line.match(/^(\s*)(Base URL)(\s*):(.*)$/iu)
+      if (base !== null) {
+        if (base[1] !== '') push(base[1], 'plain')
+        push(base[2], 'keyword')
+        if (base[3] !== '') push(base[3], 'plain')
+        push(':', 'punctuation')
+        push(base[4], 'link')
+        return segments
+      }
+      const quote = line.match(/^(\s*)(>\s?)(.*)$/u)
+      if (quote !== null) {
+        if (quote[1] !== '') push(quote[1], 'plain')
+        push(quote[2], 'punctuation')
+        configPreviewPushMarkdownLinks(quote[3], push, 'plain')
+        return segments
+      }
+      const list = line.match(/^(\s*)([-*+]\s+)(.*)$/u)
+      if (list !== null) {
+        if (list[1] !== '') push(list[1], 'plain')
+        push(list[2], 'punctuation')
+        configPreviewPushMarkdownLinks(list[3], push, 'plain')
+        return segments
+      }
+      configPreviewPushMarkdownLinks(line, push, 'plain')
+      return segments
+    }
+
+    function configPreviewHumansValue(text, push) {
+      const leading = text.match(/^\s*/u)[0]
+      const trailing = text.match(/\s*$/u)[0]
+      const value = text.slice(leading.length, text.length - trailing.length)
+      if (leading !== '') push(leading, 'plain')
+      if (value !== '') {
+        if (/^https?:\/\//iu.test(value)) push(value, 'string')
+        else if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/u.test(value)) push(value, 'string')
+        else push(value, 'value')
+      }
+      if (trailing !== '') push(trailing, 'plain')
+    }
+
+    function configPreviewHumansLine(line) {
+      const { segments, push } = configPreviewSegments()
+      const trimmed = line.trim()
+      if (trimmed === '') {
+        if (line !== '') push(line, 'plain')
+        return segments
+      }
+      if (trimmed.startsWith('/*') || trimmed.startsWith('//') || trimmed.startsWith('#')) {
+        push(line, 'comment')
+        return segments
+      }
+      const matched = line.match(/^(\s*)([A-Za-z][A-Za-z ]{0,39})(\s*):(.*)$/u)
+      if (matched === null) {
+        push(line, 'plain')
+        return segments
+      }
+      if (matched[1] !== '') push(matched[1], 'plain')
+      const label = matched[2].trim().toLowerCase()
+      push(matched[2], CONFIG_TEXT_HUMANS_FIELDS.has(label) ? 'keyword' : 'plain')
+      if (matched[3] !== '') push(matched[3], 'plain')
+      push(':', 'punctuation')
+      configPreviewHumansValue(matched[4], push)
+      return segments
+    }
+
+    function configPreviewSitemapLine(line) {
+      const { segments, push } = configPreviewSegments()
+      const leading = line.match(/^\s*/u)[0]
+      const trimmed = line.trim()
+      if (trimmed === '') {
+        if (line !== '') push(line, 'plain')
+        return segments
+      }
+      if (/^https?:\/\//iu.test(trimmed)) {
+        if (leading !== '') push(leading, 'plain')
+        push(trimmed, 'string')
+        const trailing = line.slice(leading.length + trimmed.length)
+        if (trailing !== '') push(trailing, 'plain')
+        return segments
+      }
+      push(line, 'plain')
+      return segments
+    }
+
     /* -------------------------------------------------- config viewer */
 
     /* React body for the DOC-18 fallback. It is a read-only highlighter: no
@@ -17472,13 +18053,13 @@ window.__ModuleLoader__.load({
         color: 'var(--shiki-foreground, var(--dsw-alias-label-primary, inherit))',
         font: 'var(--dsw-font-markdown-code-block, 11px/19px var(--ds-font-family-code, ui-monospace, SFMono-Regular, Menlo, monospace))',
       },
-      scroller: { flex: '1 1 auto', minHeight: 0, overflow: 'auto', padding: '12px 0' },
+      scroller: { flex: '1 1 auto', minHeight: 0, overflow: 'auto', padding: 16 },
       row: { display: 'flex', alignItems: 'baseline', minHeight: '1lh' },
       gutter: {
-        minWidth: 44, flex: '0 0 auto', textAlign: 'right', padding: '0 8px 0 16px',
+        flex: '0 0 auto', textAlign: 'right', marginRight: 12,
         color: 'var(--dsw-alias-label-tertiary, inherit)', userSelect: 'none',
       },
-      line: { flex: '1 1 auto', minWidth: 0, paddingRight: 16, whiteSpace: 'pre' },
+      line: { flex: '1 1 auto', minWidth: 0, whiteSpace: 'pre' },
       wrappedLine: { whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' },
       status: {
         padding: 14, color: 'var(--dsw-alias-label-tertiary, inherit)',
@@ -17517,6 +18098,11 @@ window.__ModuleLoader__.load({
       charclass: 'var(--shiki-token-string-expression, var(--dsw-alias-label-primary, inherit))',
       attribute: 'var(--shiki-token-function, var(--dsw-alias-label-primary, inherit))',
       attrvalue: 'var(--shiki-token-string-expression, var(--shiki-token-string, var(--dsw-alias-label-primary, inherit)))',
+      constant: 'var(--shiki-token-constant, var(--shiki-foreground, var(--dsw-alias-label-primary, inherit)))',
+      section: 'var(--shiki-token-keyword, var(--dsw-alias-label-primary, inherit))',
+      name: 'var(--shiki-token-function, var(--dsw-alias-label-primary, inherit))',
+      function: 'var(--shiki-token-function, var(--dsw-alias-label-primary, inherit))',
+      link: 'var(--shiki-token-string-expression, var(--shiki-token-string, var(--dsw-alias-label-primary, inherit)))',
       plain: 'inherit',
     }
 
@@ -17542,6 +18128,7 @@ window.__ModuleLoader__.load({
       const scrollRef = React.useRef(null)
       const readTokenRef = React.useRef(0)
       const mountedRef = React.useRef(true)
+      const lastNavigationRef = React.useRef(undefined)
 
       React.useEffect(() => () => {
         mountedRef.current = false
@@ -17608,6 +18195,23 @@ window.__ModuleLoader__.load({
         }
       }, [state.phase, state.version])
 
+      // `.txt` files used to be host text-pages previews, where TextPreview
+      // handled `params.line`. This renderer must scroll once per navigation
+      // revision now that it owns the lines.
+      React.useEffect(() => {
+        if (state.phase !== 'ready' && state.phase !== 'plain') return
+        const navigation = tab.navigation
+        if (navigation === undefined || navigation === null) return
+        const line = navigation.params !== undefined && 'line' in navigation.params ? navigation.params.line : undefined
+        if (line === undefined || navigation.revision === lastNavigationRef.current) return
+        lastNavigationRef.current = navigation.revision
+        if (!Number.isFinite(Number(line))) return
+        const row = scrollRef.current?.querySelector(`[data-textpreview-line="${Number(line)}"]`)
+        if (row !== null && row !== undefined && typeof row.scrollIntoView === 'function') {
+          row.scrollIntoView({ block: 'center' })
+        }
+      }, [tab.navigation, state.phase, state.version])
+
       const retry = () => {
         try {
           if (typeof contentRef.current?.reload === 'function') {
@@ -17619,9 +18223,7 @@ window.__ModuleLoader__.load({
         setRetryTick(value => value + 1)
       }
 
-      const displayLanguage = language === 'dotenv' || language === 'gitignore' || language === 'gitattributes'
-        ? language
-        : 'plain'
+      const displayLanguage = language === '' ? 'plain' : language
       if (state.phase === 'loading') {
         return h('div', {
           ref: rootRef, style: configPreviewStyle.root,
@@ -17658,6 +18260,9 @@ window.__ModuleLoader__.load({
       }
       const tokenLanguage = state.phase === 'ready' ? language : ''
       const rows = configPreviewTokenize(state.text, tokenLanguage)
+      /* Match the host CodeBlock's numbered gutters (DOC-17/TextPreview code):
+       * width = max(2, digits)ch, 12px gap, 16px pre padding. */
+      const gutterWidth = Math.max(2, String(Math.max(1, rows.length)).length) + 'ch'
       const wrap = props.wrap !== false
       const message = state.large === true
         ? codeFoldText('largeFile')
@@ -17673,7 +18278,7 @@ window.__ModuleLoader__.load({
         h('div', {
           ref: scrollRef, 'data-textpreview-plain': '', style: configPreviewStyle.scroller,
         }, rows.map(row => h('div', { key: row.line, style: configPreviewStyle.row },
-          h('span', { 'aria-hidden': 'true', style: configPreviewStyle.gutter }, String(row.line)),
+          h('span', { 'aria-hidden': 'true', style: { ...configPreviewStyle.gutter, width: gutterWidth } }, String(row.line)),
           h('div', {
             'data-textpreview-line': row.line,
             style: wrap ? { ...configPreviewStyle.line, ...configPreviewStyle.wrappedLine } : configPreviewStyle.line,
@@ -17807,6 +18412,10 @@ window.__ModuleLoader__.load({
           dropOnlyFolder: 'Drop onto a folder',
           dropDesktopOnly: 'Dragging files in is available in the DSH desktop app',
           dropPathUnavailable: 'Could not read the dropped file paths',
+          dropToPreview: 'Drop to open “{name}”',
+          dropPreviewOnly: 'Only files can be opened here',
+          dropPreviewOneFile: 'Open one file at a time',
+          dropPreviewOpenFailed: 'Could not open the dropped file',
           newFileTitle: 'New File',
           newFolderTitle: 'New Folder',
           createConfirm: 'Create',
@@ -17930,6 +18539,10 @@ window.__ModuleLoader__.load({
             dropOnlyFolder: '请拖到文件夹上',
             dropDesktopOnly: '外部拖拽导入仅支持 DSH 桌面版',
             dropPathUnavailable: '无法读取拖入文件的路径',
+            dropToPreview: '释放以打开「{name}」',
+            dropPreviewOnly: '这里只能打开文件',
+            dropPreviewOneFile: '一次只能打开一个文件',
+            dropPreviewOpenFailed: '无法打开拖入的文件',
             findTitle: '在文件中查找',
             replaceTitle: '在文件中替换',
             scopeLabel: '范围：{path}',
@@ -18039,6 +18652,10 @@ window.__ModuleLoader__.load({
             dropOnlyFolder: '請拖到資料夾上',
             dropDesktopOnly: '外部拖曳匯入僅支援 DSH 桌面版',
             dropPathUnavailable: '無法讀取拖入檔案的路徑',
+            dropToPreview: '放開以開啟「{name}」',
+            dropPreviewOnly: '這裡只能開啟檔案',
+            dropPreviewOneFile: '一次只能開啟一個檔案',
+            dropPreviewOpenFailed: '無法開啟拖入的檔案',
             errIntoSelf: '不能將資料夾複製或移動到其自身內部',
             errSourceOutside: '不能移動工作區外的檔案；請改用複製',
             errCrossDevice: '無法跨磁碟移動，請改用複製',
@@ -19964,6 +20581,13 @@ window.__ModuleLoader__.load({
         function fileOpsHandleDocumentFileDrag(event) {
           if (!fileOpsTransferHasFiles(event.dataTransfer)) return
           fileOpsEnsurePinnedAboveMaskStyle()
+          const previewTarget = fileOpsPreviewDropTargetFromNode(event.target)
+          if (previewTarget !== null) {
+            event.preventDefault()
+            event.stopImmediatePropagation()
+            fileOpsPreviewDropGuide(event, previewTarget)
+            return
+          }
           if (fileOpsProtectedDropRegion(event.target) === null) return
           event.preventDefault()
           event.stopImmediatePropagation()
@@ -20026,6 +20650,14 @@ window.__ModuleLoader__.load({
         /** Capture-phase drop: a drop on the protected sidebar never reaches the chat composer. */
         function fileOpsHandleDocumentFileDrop(event) {
           if (!fileOpsTransferHasFiles(event.dataTransfer)) return
+          const previewTarget = fileOpsPreviewDropTargetFromNode(event.target)
+          if (previewTarget !== null) {
+            event.preventDefault()
+            event.stopImmediatePropagation()
+            fileOpsHandlePreviewDrop(event, previewTarget)
+            fileOpsFinishDragSession()
+            return
+          }
           const region = fileOpsProtectedDropRegion(event.target)
           if (region !== null) {
             event.preventDefault()
@@ -20046,6 +20678,18 @@ window.__ModuleLoader__.load({
         /** Capture-phase leave: keep host enter/leave accounting away from the protected sidebar. */
         function fileOpsHandleDocumentFileDragLeave(event) {
           if (!fileOpsTransferHasFiles(event.dataTransfer)) return
+          const previewTarget = fileOpsPreviewDropTargetFromNode(event.target)
+          if (previewTarget !== null) {
+            event.preventDefault()
+            event.stopImmediatePropagation()
+            const related = event.relatedTarget
+            if (!(fileOpsDropGuideNode !== null && related !== null && related !== undefined
+              && fileOpsDropGuideNode.contains(related))) {
+              fileOpsRemoveDropGuide()
+            }
+            if ((related === null || related === undefined) && fileOpsDragLeftViewport(event)) fileOpsFinishDragSession()
+            return
+          }
           const region = fileOpsProtectedDropRegion(event.target)
           const related = event.relatedTarget
           const leftViewport = fileOpsDragLeftViewport(event)
@@ -20166,6 +20810,192 @@ window.__ModuleLoader__.load({
             fileOpsClipboardClear()
             fileOpsLastTreeTarget = null
           }
+        }
+
+        /* ------------------------------- DOC-30 dropped file -> right preview */
+
+        /* External Desktop file drops on the right sidebar's guide or native
+         * document preview open the original file read-only through the host's
+         * file address. Only a real DataTransfer File's Desktop path is used;
+         * no copy, write, new host route or custom viewer is involved. */
+
+        function fileOpsPreviewDropPath(value) {
+          return typeof value === 'string' && value.length > 0 && value.length <= 4096
+            && value.includes('\0') === false
+            && (value.startsWith('/') || /^[A-Za-z]:[\\/]/u.test(value) || value.startsWith('\\\\'))
+        }
+
+        /** The right-sidebar guide or document-preview drop target under node. */
+        function fileOpsPreviewDropTargetFromNode(node) {
+          const panel = fileOpsScopedSelector(node, '[data-sidebar-right-panel]')
+          if (panel === null) return null
+          if (fileOpsScopedSelector(node, '[data-files-navigator]') !== null) return null
+          const guide = fileOpsScopedSelector(node, '[data-sidebar-right-guide]')
+          const preview = fileOpsScopedSelector(node, '[data-textpreview-state]')
+          let root = null
+          let kind = ''
+          if (guide !== null && panel.contains(guide)) { root = guide; kind = 'guide' }
+          else if (preview !== null && panel.contains(preview)) { root = preview; kind = 'preview' }
+          if (root === null) return null
+          const sessionNode = root.closest !== undefined ? root.closest('[data-sidebar-right-session]') : null
+          let sessionId = sessionNode !== null && sessionNode !== undefined
+            ? sessionNode.getAttribute('data-sidebar-right-session')
+            : ''
+          if (typeof sessionId !== 'string' || sessionId === '') {
+            try {
+              const mounted = ctx.sidebarRight?.mounted?.getSnapshot?.()
+              if (typeof mounted === 'string' && mounted !== '') sessionId = mounted
+            } catch (_error) { sessionId = '' }
+          }
+          if (typeof sessionId !== 'string' || sessionId === '') return null
+          const tabNode = root.closest !== undefined ? root.closest('[data-sidebar-right-tab]') : null
+          const tabId = tabNode !== null && tabNode !== undefined ? tabNode.getAttribute('data-sidebar-right-tab') ?? undefined : undefined
+          const paneNode = root.closest !== undefined ? root.closest('[data-dockkit-pane],[data-dockkit-float]') : null
+          const paneId = paneNode !== null && paneNode !== undefined
+            ? paneNode.getAttribute('data-dockkit-pane') ?? paneNode.getAttribute('data-dockkit-float') ?? undefined
+            : undefined
+          let rect
+          try { rect = root.getBoundingClientRect() } catch (_error) { rect = panel.getBoundingClientRect() }
+          return { kind, root, rect, sessionId, tabId, paneId: typeof paneId === 'string' && paneId !== '' ? paneId : undefined }
+        }
+
+        /** File count, directory hint and File references of one transfer. */
+        function fileOpsPreviewDropInfo(transfer) {
+          const items = []
+          let fileCount = 0
+          let directory = false
+          if (transfer !== null && transfer !== undefined && transfer.items !== null && transfer.items !== undefined) {
+            for (const item of Array.from(transfer.items)) {
+              if (item.kind !== 'file') continue
+              fileCount += 1
+              try {
+                const entry = typeof item.webkitGetAsEntry === 'function' ? item.webkitGetAsEntry() : null
+                if (entry !== null && entry !== undefined && entry.isDirectory === true) directory = true
+              } catch (_error) { /* some hosts throw for synthetic items */ }
+              try {
+                if (typeof item.getAsFile === 'function') {
+                  const file = item.getAsFile()
+                  if (file !== null && file !== undefined) items.push(file)
+                }
+              } catch (_error) { /* fall through to files */ }
+            }
+          }
+          if (fileCount === 0 && transfer !== null && transfer !== undefined && transfer.files !== null && transfer.files !== undefined) {
+            const files = Array.from(transfer.files)
+            fileCount = files.length
+            for (const file of files) if (file !== null && file !== undefined) items.push(file)
+          }
+          return { files: items, count: fileCount, directory }
+        }
+
+        /** Localized reason a preview drop is invalid before reading its path. */
+        function fileOpsPreviewDropReason(info) {
+          if (info.count > 1) return 'dropPreviewOneFile'
+          if (info.directory === true) return 'dropPreviewOnly'
+          if (info.count !== 1) return 'dropPathUnavailable'
+          if (fileOpsHostPathBridge() === undefined) return 'dropDesktopOnly'
+          return ''
+        }
+
+        function fileOpsPreviewDropGuide(event, target) {
+          const info = fileOpsPreviewDropInfo(event.dataTransfer)
+          const reason = fileOpsPreviewDropReason(info)
+          fileOpsDropGuideNode = target.root
+          if (reason !== '') {
+            try { event.dataTransfer.dropEffect = 'none' } catch (_error) { /* read-only */ }
+            fileOpsShowDropGuide(fileOpsText(reason), target.rect, false)
+            return
+          }
+          const file = info.files[0]
+          const name = file !== null && file !== undefined && typeof file.name === 'string' ? file.name : ''
+          try { event.dataTransfer.dropEffect = 'copy' } catch (_error) { /* read-only */ }
+          fileOpsShowDropGuide(fileOpsText('dropToPreview', { name }), target.rect, true)
+        }
+
+        /** Open a possibly-symlinked external absolute path in the target's right pane. */
+        async function fileOpsOpenDroppedPreview(target, rawPath) {
+          let path = rawPath
+          if (getSnapshot().features?.symlinks !== false && typeof navRequestResolve === 'function') {
+            const result = await navRequestResolve(path)
+            if (result.ok === true) {
+              if (result.kind !== 'file') {
+                navShowToast(fileOpsText('dropPreviewOnly'))
+                return
+              }
+              if (typeof result.path === 'string' && result.path !== '' && fileOpsPreviewDropPath(result.path)) path = result.path
+            } else if (result.code === 'broken-symlink') {
+              navShowToast(navSymlinkNotice(result.target))
+              return
+            } else if (result.code === 'invalid-path') {
+              navShowToast(fileOpsText('dropPathUnavailable'))
+              return
+            }
+            /* NotFound/network/http errors proceed to the host, whose native
+             * preview can show its own readable failure state. */
+          }
+          const address = fileAddressOf(target.sessionId, '', path)
+          if (!fileOpsOpenPreviewAddress(target, address)) {
+            navShowToast(fileOpsText('dropPreviewOpenFailed'))
+          }
+        }
+
+        /** Focus an already-open file, otherwise open it in the drop target's pane. */
+        function fileOpsOpenPreviewAddress(target, address) {
+          const sidebar = ctx.sidebarRight
+          if (sidebar === undefined || sidebar === null || typeof sidebar.openResource !== 'function') return false
+          let tabs = []
+          try { tabs = sidebar.openTabs.getSnapshot() } catch (_error) { tabs = [] }
+          const existing = tabs.find(tab => tab.sessionId === target.sessionId && tab.contentId === address)
+          if (existing !== undefined) {
+            try {
+              if (typeof sidebar.focus === 'function') sidebar.focus(existing.tabId)
+              else return false
+              return true
+            } catch (_error) { /* fall back to openResource */ }
+          }
+          const key = target.sessionId
+          let known = {}
+          try { known = getSnapshot().previews?.[key] ?? {} } catch (_error) { known = {} }
+          if (known.paneId !== undefined && target.paneId === known.paneId && typeof openInPreviewPane === 'function') {
+            try { if (openInPreviewPane(key, address)) return true } catch (_error) { /* host fallback below */ }
+          }
+          const options = {}
+          if (target.kind === 'guide' && target.tabId !== undefined) {
+            options.replaceTab = target.tabId
+          } else if (target.kind === 'preview') {
+            let mode = 'tabs'
+            try { mode = previewModeOf(key) } catch (_error) { mode = 'tabs' }
+            if (mode === 'replace' && target.tabId !== undefined) options.replaceTab = target.tabId
+            else if (target.paneId !== undefined) options.paneId = target.paneId
+            else if (target.tabId !== undefined) options.replaceTab = target.tabId
+          } else if (target.paneId !== undefined) {
+            options.paneId = target.paneId
+          }
+          try {
+            sidebar.openResource(address, options)
+            return true
+          } catch (_error) { return false }
+        }
+
+        /** Capture-phase drop on guide/preview: never let it become a chat attachment. */
+        function fileOpsHandlePreviewDrop(event, target) {
+          fileOpsRemoveDropGuide()
+          const info = fileOpsPreviewDropInfo(event.dataTransfer)
+          const reason = fileOpsPreviewDropReason(info)
+          if (reason !== '') {
+            fileOpsNotify(fileOpsText(reason), false)
+            return
+          }
+          const bridge = fileOpsHostPathBridge()
+          let path = ''
+          try { path = bridge.pathFor(info.files[0]) } catch (_error) { path = '' }
+          if (!fileOpsPreviewDropPath(path)) {
+            fileOpsNotify(fileOpsText('dropPathUnavailable'), false)
+            return
+          }
+          void fileOpsOpenDroppedPreview(target, path).catch(() => {
+            fileOpsNotify(fileOpsText('dropPreviewOpenFailed'), false)
+          })
         }
 
         /* ------------------------------------ files path double-click copy */

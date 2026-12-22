@@ -13,6 +13,7 @@ import { fileURLToPath } from 'node:url'
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 const modelSource = readFileSync(join(ROOT, 'src/client', '82-code-fold-model.js'), 'utf8')
   + '\n' + readFileSync(join(ROOT, 'src/client', '92-config-model.js'), 'utf8')
+  + '\n' + readFileSync(join(ROOT, 'src/client', '92-config-text-model.js'), 'utf8')
 const model = new Function(`${modelSource}\nreturn {
   CONFIG_PREVIEW_ID, CONFIG_PREVIEW_EXTENSIONS, CONFIG_PREVIEW_ENV_SUFFIXES,
   CONFIG_PREVIEW_IGNORE_SUFFIXES, CONFIG_PREVIEW_GITATTRIBUTES_SUFFIXES,
@@ -71,7 +72,7 @@ test('.example is stripped exactly once before re-evaluating the name', () => {
   assert.equal(model.configPreviewLanguageForPath('.dockerignore.example.example'), '')
 })
 
-test('the fallback claims only dotenv/ignore compound suffixes, never bare example', () => {
+test('the fallback claims dotenv/ignore compound suffixes and txt, never bare example', () => {
   const extensions = model.CONFIG_PREVIEW_EXTENSIONS
   for (const required of [
     'env.example', 'env.sample', 'env.template', 'env.dist',
@@ -89,7 +90,7 @@ test('the fallback claims only dotenv/ignore compound suffixes, never bare examp
   assert.equal(new Set(extensions).size, extensions.length, 'suffix list must be unique')
   for (const suffix of extensions) {
     const language = model.configPreviewLanguageForPath('.' + suffix)
-    assert.ok(language === 'dotenv' || language === 'gitignore' || language === 'gitattributes', `${suffix} resolved to ${language}`)
+    assert.ok(['dotenv', 'gitignore', 'gitattributes', 'text'].includes(language), `${suffix} resolved to ${language}`)
   }
   for (const suffix of model.CONFIG_PREVIEW_IGNORE_SUFFIXES) {
     assert.equal(model.configPreviewLanguageForPath('.' + suffix), 'gitignore', suffix)
@@ -295,7 +296,7 @@ test('malformed or unsupported input falls back to plain rows without throwing',
 })
 
 test('the fallback registration stays narrow and wires the thirteenth switch', () => {
-  const client = readFileSync(join(ROOT, 'client.js'), 'utf8')
+  const client = readFileSync(join(ROOT, 'dist', 'client.js'), 'utf8')
   assert.ok(client.includes("const CONFIG_PREVIEW_ID = 'dsh-files-workbench/config-highlight'"))
   assert.ok(client.includes('function installConfigPreviewFeature()'))
   assert.ok(client.includes("ctx.effect(() => installConfigPreviewFeature(), 'files-workbench: config highlight')"))
@@ -323,4 +324,82 @@ test('every locale carries the complete config-highlight label set', () => {
       assert.ok(strings.CONFIG_PREVIEW_STRINGS[locale][key].trim().length > 0, `${locale}.${key}`)
     }
   }
+})
+
+
+test('DOC-32 .txt recognition is basename driven and never content sniffed', () => {
+  const lang = model.configPreviewLanguageForPath
+  for (const name of ['requirements.txt', 'requirements-dev.txt', 'requirements_test.txt', 'dev-requirements.txt', 'pip-requirements.txt', 'constraints.txt', 'constraints-dev.txt']) {
+    assert.equal(lang('/x/' + name), 'requirements', name)
+  }
+  assert.equal(lang('/x/server/public/robots.txt'), 'robots')
+  assert.equal(lang('CMakeLists.txt'), 'cmake')
+  assert.equal(lang('conanfile.txt'), 'conan')
+  assert.equal(lang('ads.txt'), 'ads')
+  assert.equal(lang('app-ads.txt'), 'ads')
+  assert.equal(lang('/.well-known/security.txt'), 'security')
+  assert.equal(lang('docs/llms.txt'), 'llms')
+  assert.equal(lang('humans.txt'), 'humans')
+  assert.equal(lang('sitemap.txt'), 'sitemap')
+  assert.equal(lang('/x/notes.txt'), 'text')
+  assert.equal(lang('/x/REQUIREMENTS.TXT'), 'requirements')
+  assert.equal(lang('C:\\x\\CMakeLists.TXT'), 'cmake')
+  for (const no of ['myads.txt', 'robots.txt.bak', 'security.txt.bak', 'myrequirements.txt', 'requirementsfoo.txt', 'README.txt.bak', 'foo.text', 'foo.md', 'README']) {
+    assert.equal(lang(no) === 'requirements' || lang(no) === 'robots' || lang(no) === 'ads' || lang(no) === 'security' || lang(no) === 'cmake' || lang(no) === 'conan' || lang(no) === 'llms' || lang(no) === 'humans' || lang(no) === 'sitemap', false, no)
+  }
+  assert.equal(model.CONFIG_PREVIEW_EXTENSIONS.includes('txt'), true)
+  assert.equal(model.configPreviewClaimableExtensions([{ id: 'other', extensions: ['txt'] }]).includes('txt'), false)
+})
+
+test('DOC-32 requirements lineage tokenizes names, extras, operators, versions and comments', () => {
+  const text = 'fastapi>=0.115.0\nuvicorn[standard]>=0.32.0\nmarkitdown[docx]>=0.1.0\npython-multipart>=0.0.12\n# a comment\n-r base.txt\n--index-url https://example.test/simple\n; python_version >= "3.10"\n'
+  const rows = model.configPreviewTokenize(text, 'requirements')
+  const fast = rows[0]
+  assert.equal(fast.text, 'fastapi>=0.115.0')
+  assert.deepEqual(classesOf(fast), ['name', 'operator', 'constant'])
+  assert.equal(segmentsText(fast), fast.text)
+  const uvicorn = rows[1]
+  assert.deepEqual(classesOf(uvicorn), ['name', 'attribute', 'operator', 'constant'])
+  assert.equal(segmentsText(uvicorn), uvicorn.text)
+  const comment = rows[4]
+  assert.deepEqual(classesOf(comment), ['comment'])
+  assert.equal(rows[5].segments[0].cls, 'keyword')
+  assert.equal(rows[6].segments[0].cls, 'keyword')
+  assert.equal(rows[6].segments[2].cls, 'string')
+  for (const row of rows) assert.equal(segmentsText(row), row.text)
+})
+
+test('DOC-32 robots tokenizes directives, wildcard paths, URLs and comments', () => {
+  const rows = model.configPreviewTokenize('User-agent: *\nDisallow: /admin/\nAllow: /public/\nSitemap: https://example.test/sitemap.xml\n# comment\nCrawl-delay: 2\n', 'robots')
+  assert.equal(rows[0].segments[0].cls, 'keyword')
+  assert.equal(rows[0].segments[3].cls, 'keyword')
+  assert.equal(rows[1].segments[3].cls, 'path')
+  assert.equal(rows[3].segments[3].cls, 'string')
+  assert.equal(rows[4].segments[0].cls, 'comment')
+  assert.equal(rows[5].segments[3].cls, 'constant')
+  for (const row of rows) assert.equal(segmentsText(row), row.text)
+})
+
+test('DOC-32 extra .txt tokenizers keep the exact line text', () => {
+  const cases = {
+    cmake: 'function(add_app)\n  set(VAR "hello")\n  add_executable(app ${VAR})\n  # note\nendfunction()\n',
+    conan: '[requires]\npoco/1.9.4\n# c\n[options]\nshared=True\n',
+    ads: '# comment\nexample.test, 12345, DIRECT, abc123\nownerdomain=example.test\n',
+    security: 'Contact: mailto:security@example.test\nExpires: 2027-01-01T00:00:00Z\n# note\n',
+    llms: '# Docs\n> summary\n- [Page](https://example.test/page)\nBase URL: https://example.test\n',
+    humans: '/* TEAM */\nChef: Jane Doe\nContact: jane@example.test\n',
+    sitemap: 'https://example.test/a\nhttps://example.test/b\n',
+  }
+  for (const [language, text] of Object.entries(cases)) {
+    const rows = model.configPreviewTokenize(text, language)
+    assert.ok(rows.length >= 2, language)
+    let colored = false
+    for (const row of rows) {
+      assert.equal(segmentsText(row), row.text, `${language}: ${row.text}`)
+      if (row.segments.some(segment => segment.cls !== 'plain' && segment.cls !== 'value')) colored = true
+    }
+    assert.equal(colored, true, `${language} should have a non-plain token`)
+  }
+  assert.deepEqual(classesOf(model.configPreviewTokenize('x', 'text')[0]), ['plain'])
+  assert.deepEqual(classesOf(model.configPreviewTokenize('x', 'unknown')[0]), ['plain'])
 })

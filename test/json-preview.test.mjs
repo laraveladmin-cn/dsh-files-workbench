@@ -27,8 +27,8 @@ const model = new Function(`${source}\nreturn {
 const stringsSource = readFileSync(join(ROOT, 'src/client', '86-json-strings.js'), 'utf8')
 const strings = new Function('navActiveLocale', `${stringsSource}\nreturn { JSON_PREVIEW_STRINGS, JSON_PREVIEW_EN }`)(() => 'zh')
 
-test('the JSON preview owns only json/json5/jsonc paths', () => {
-  assert.deepEqual([...model.JSON_PREVIEW_EXTENSIONS].sort(), ['json', 'json5', 'jsonc'])
+test('the JSON preview owns json/json5/jsonc and lock paths (composer.lock is a strict JSON preview)', () => {
+  assert.deepEqual([...model.JSON_PREVIEW_EXTENSIONS].sort(), ['json', 'json5', 'jsonc', 'lock'])
   assert.equal(model.jsonPreviewLanguageForPath('a.json'), 'json')
   assert.equal(model.jsonPreviewLanguageForPath('a.jsonc'), 'jsonc')
   assert.equal(model.jsonPreviewLanguageForPath('a.json5'), 'json5')
@@ -40,6 +40,16 @@ test('the JSON preview owns only json/json5/jsonc paths', () => {
   assert.equal(model.jsonPreviewModeForPath('a.json'), 'json')
   assert.equal(model.jsonPreviewModeForPath('a.json', true), 'json5')
   assert.equal(model.jsonPreviewModeForPath('a.jsonc'), 'json5')
+  assert.equal(model.jsonPreviewLanguageForPath('/x/server/composer.lock'), 'lock')
+  assert.equal(model.jsonPreviewLanguageForPath('x.composer.lock'), 'lock')
+  assert.equal(model.jsonPreviewModeForPath('/x/server/composer.lock'), 'json')
+  assert.equal(model.jsonPreviewModeForPath('/x/server/composer.lock', true), 'json5')
+  // Any `.lock` suffix goes through the shared JSON preview; composer.lock gets the strict mode above.
+  // Other `.lock` names share the suffix; non-JSON formats get the JSON parse-error/source fallback and the host text viewer stays selectable via Open with.
+  assert.equal(model.jsonPreviewIsSupportedPath('Cargo.lock'), true)
+  for (const no of ['composer.lock.bak', 'foo.lock.bak']) {
+    assert.equal(model.jsonPreviewIsSupportedPath(no), false, no + ' must stay outside the JSON preview')
+  }
 })
 
 test('the commented JSON5 demo attaches a right-side comment to every field', () => {
@@ -211,6 +221,14 @@ test('source folding is empty for scalars, empty containers and invalid JSON', (
   assert.deepEqual(model.jsonPreviewSourceFoldRanges(undefined), [])
 })
 
+test('JSON preview accepts a 6000-node document now that the tree limit covers composer.lock', () => {
+  const text = '[' + Array(6000).fill('0').join(',') + ']'
+  const parsed = model.jsonPreviewParse(text, 'json', api)
+  assert.equal(parsed.ok, true)
+  assert.equal(parsed.tooLarge, false)
+  assert.equal(parsed.tree.nodes.length, 6001)
+})
+
 test('empty/comment-only inputs are recognized as empty', () => {
   assert.equal(model.jsonPreviewLooksEmpty(''), true)
   assert.equal(model.jsonPreviewLooksEmpty('  // only\n/* block */\n'), true)
@@ -218,7 +236,7 @@ test('empty/comment-only inputs are recognized as empty', () => {
 })
 
 test('the tree limits are conservative and finite', () => {
-  assert.equal(model.JSON_PREVIEW_MAX_TREE_NODES, 5000)
+  assert.equal(model.JSON_PREVIEW_MAX_TREE_NODES, 10000)
   assert.equal(model.JSON_PREVIEW_MAX_DEPTH, 128)
 })
 

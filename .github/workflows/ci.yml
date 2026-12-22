@@ -17,7 +17,7 @@ jobs:
       - name: Install dependencies
         run: npm ci --no-audit --no-fund
       - name: Syntax check
-        run: node --check client.js && node --check index.js
+        run: node --check dist/client.js && node --check index.js
       - name: Client assembly
         run: node scripts/build-client.mjs --check
       - name: Market index
