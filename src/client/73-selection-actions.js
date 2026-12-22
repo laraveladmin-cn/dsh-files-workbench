@@ -13,7 +13,7 @@
         /** The largest spreadsheet (TSV) quote the plugin accepts. */
         const NAV_TABLE_TEXT_LIMIT = 512 * 1024
         /** Icon keys the plugin registers on the host's `contextMenu.icon` slot. */
-        const NAV_ICON_COPY = 'dsh-files-workbench/copy'
+        const NAV_ICON_COPY = 'dsh-files-workbench/selection-copy'
         const NAV_ICON_CHAT = 'dsh-files-workbench/chat'
         /** Fence languages for the common previewed code types. */
         const NAV_FENCE_LANGUAGES = {

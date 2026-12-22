@@ -856,3 +856,12 @@ test('DOC-30/31/32 contract markers are present in the built client', () => {
   assert.ok(client.includes('lastNavigationRef'))
   assert.ok(client.includes('const navigation = tab.navigation'))
 })
+
+test('context-menu icon slot keys used by selection and file-operation actions are unique', () => {
+  const keys = [...client.matchAll(/const (?:NAV_ICON_[A-Z_]+|FILE_OPS_ICON_[A-Z_]+) = '([^']+)'/g)].map(match => match[1])
+  assert.ok(keys.length >= 10)
+  assert.equal(new Set(keys).size, keys.length, 'duplicate contextMenu.icon slot key would drop the whole icon injection')
+  assert.ok(keys.includes('dsh-files-workbench/chat'))
+  assert.ok(keys.includes('dsh-files-workbench/selection-copy'))
+  assert.ok(!keys.includes('dsh-files-workbench/copy') || keys.filter(key => key === 'dsh-files-workbench/copy').length === 1)
+})

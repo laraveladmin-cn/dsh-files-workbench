@@ -1,3 +1,4 @@
+> **0.35.1 已发布（2026-12-22）**：修复文件/目录右键「粘贴到新会话 / 粘贴到最近会话」没有图标——`contextMenu.icon` 的 slot key `dsh-files-workbench/copy` 与 file-ops 冲突导致整批注册失败；selection copy 改为 `dsh-files-workbench/selection-copy`，chat 保持 `dsh-files-workbench/chat`；CDP 验证图标恢复，测试 394。
 # 文档索引（docs/README.md）
 
 > 本文件是 `dsh-files-workbench` 插件文档的**总入口**。新增/修改任何需求文档后，请先更新本索引（§4 规则）。

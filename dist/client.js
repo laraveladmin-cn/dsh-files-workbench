@@ -3709,7 +3709,7 @@ window.__ModuleLoader__.load({
     /** The plugin's own preview tab type up to 0.3.x, retired in 0.4.0. */
     const LEGACY_PREVIEW_KIND = 'files-workbench-preview'
     const STORAGE_KEY = 'dsh-files-workbench.state.v1'
-    const PLUGIN_VERSION = '0.35.0'
+    const PLUGIN_VERSION = '0.35.1'
     /** The npm package name, also the id the Plugins panel knows the bundle by. */
     const PACKAGE_NAME = 'dsh-files-workbench'
     const CURRENT_KEY = 'current'
@@ -8119,7 +8119,7 @@ window.__ModuleLoader__.load({
         /** The largest spreadsheet (TSV) quote the plugin accepts. */
         const NAV_TABLE_TEXT_LIMIT = 512 * 1024
         /** Icon keys the plugin registers on the host's `contextMenu.icon` slot. */
-        const NAV_ICON_COPY = 'dsh-files-workbench/copy'
+        const NAV_ICON_COPY = 'dsh-files-workbench/selection-copy'
         const NAV_ICON_CHAT = 'dsh-files-workbench/chat'
         /** Fence languages for the common previewed code types. */
         const NAV_FENCE_LANGUAGES = {

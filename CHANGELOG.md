@@ -1,5 +1,13 @@
 # 变更记录 · Changelog
 
+## 0.35.1 — 2026-12-22
+
+### 修复：文件/目录右键「粘贴到新会话 / 粘贴到最近会话」没有图标
+
+- **根因**：`73-selection-actions.js` 的 `NAV_ICON_COPY = 'dsh-files-workbench/copy'` 与 `98-file-ops-menu.js` 的 `FILE_OPS_ICON_COPY` 使用了同一个 `contextMenu.icon` slot key。`ctx.slots.inject('contextMenu.icon', () => [copy, chat])` 一次注册整个数组时，重复 key 抛错被外层 catch 吞掉，导致复制/对话两个图标都没注册（菜单槽为空，回退到 host 空 slot）；文件管理图标（new-file 等）正常，所以只有这些「添加到会话」项缺图标。
+- **修复**：把 selection 的复制图标 key 改为 `dsh-files-workbench/selection-copy`；对话图标保持 `dsh-files-workbench/chat`；两套注册不再冲突。文件树 file/directory 菜单的「粘贴到新会话 / 粘贴到最近会话」现在显示对话气泡图标（与预览选区菜单同一图标），`复制` 菜单项与预览选区「复制选中内容」图标恢复。
+- **验证**：`test/client.test.mjs` 增 contextMenu.icon key 唯一性断言；`npm run build`、`npm test`（394 项）、`npm run check` 全绿。隔离 DSH 0.3.0-rc.4 + headless Chrome：打开目录右键菜单，修复前两项 `svg=0`、slot 的 `data-plugin=@deepseek-ai/dsh-client-ui-context-menu`；修复后两项 `svg=1`、`data-plugin=dsh-files-workbench`，console/page error 0。
+
 ## 0.35.0 — 2026-12-22
 
 ### 新增：外部文件拖入右栏「开始」/预览直接打开（DOC-30）
