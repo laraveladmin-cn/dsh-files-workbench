@@ -26,7 +26,7 @@ import {
 } from '@codemirror/view'
 import {
   codeFolding, foldGutter, foldKeymap, foldService, foldAll, unfoldAll, foldedRanges, unfoldEffect,
-  syntaxHighlighting, HighlightStyle, foldable as foldableAt,
+  syntaxHighlighting, HighlightStyle, foldable as foldableAt, syntaxTree,
 } from '@codemirror/language'
 import { tags as t } from '@lezer/highlight'
 
@@ -182,6 +182,44 @@ function sourceFoldExtension(ranges) {
   })
 }
 
+/**
+ * Summarize the fold state for the Expand all / Collapse all buttons.
+ *
+ * "Collapse all" can still do something while at least one outermost foldable
+ * range is not folded yet; the scan mirrors CodeMirror's foldAll (after a
+ * foldable line it continues after the range's last line, so nested ranges do
+ * not count again). "Expand all" can do something while any fold exists.
+ * @param {EditorState} state - the editor state to inspect.
+ * @returns {{canExpandAll: boolean, canCollapseAll: boolean, foldedCount: number}}
+ */
+export function foldStateSummary(state) {
+  const doc = state.doc
+  const folded = foldedRanges(state)
+  let foldedCount = 0
+  folded.between(0, doc.length, () => { foldedCount += 1 })
+  let canCollapseAll = false
+  let pos = 0
+  while (!canCollapseAll && pos < doc.length) {
+    const line = doc.lineAt(pos)
+    const range = foldableAt(state, line.from, line.to)
+    if (range) {
+      let alreadyFolded = false
+      folded.between(range.from, range.from, (from, to) => {
+        if (from === range.from && to === range.to) alreadyFolded = true
+      })
+      if (!alreadyFolded) {
+        canCollapseAll = true
+        break
+      }
+      const endLine = doc.lineAt(Math.min(doc.length, Math.max(range.from, range.to)))
+      pos = endLine.to + 1
+    } else {
+      pos = line.to + 1
+    }
+  }
+  return { canExpandAll: foldedCount > 0, canCollapseAll, foldedCount }
+}
+
 /* Search decoration state (DOC-12 integration). The main client computes
  * offsets and dispatches them here; the decorations are plain marks, never
  * DOM or document mutations. */
@@ -249,9 +287,23 @@ export function mountEditor(options) {
       searchField,
       EditorView.decorations.from(searchField),
       EditorView.updateListener.of(update => {
-        if (update.docChanged || update.selectionSet) {
+        const foldChanged = foldedRanges(update.startState) !== foldedRanges(update.state)
+        /* A language parser that finishes after mount can add new foldable
+         * ranges without changing the document or the fold state. Re-read the
+         * all-fold buttons when the syntax tree object changes as well. */
+        let treeChanged = false
+        try { treeChanged = syntaxTree(update.startState) !== syntaxTree(update.state) } catch (_error) { treeChanged = false }
+        if (update.docChanged || update.selectionSet || foldChanged || treeChanged) {
           if (typeof onUpdate === 'function') {
-            try { onUpdate({ docChanged: update.docChanged, selectionSet: update.selectionSet }) } catch (_error) { /* observer only */ }
+            const summary = update.docChanged || foldChanged || treeChanged ? foldStateSummary(update.state) : undefined
+            try {
+              onUpdate({
+                docChanged: update.docChanged,
+                selectionSet: update.selectionSet,
+                foldChanged,
+                foldState: summary,
+              })
+            } catch (_error) { /* observer only */ }
           }
         }
       }),
@@ -288,6 +340,10 @@ export function mountEditor(options) {
         }
       }
       return count
+    },
+    /** Current all-fold button state ({canExpandAll, canCollapseAll}). */
+    foldState() {
+      return foldStateSummary(view.state)
     },
     setSearch(matches, index = -1) {
       view.dispatch({ effects: setSearch.of({ matches, index }) })

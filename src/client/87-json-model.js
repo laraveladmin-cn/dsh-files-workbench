@@ -242,6 +242,30 @@
       return tree.nodes.filter(node => node.isContainer === true).map(node => node.id)
     }
 
+    /** Container ids that actually hold children; empty objects/arrays never fold. */
+    function jsonPreviewFoldableContainerIds(tree) {
+      if (tree === undefined || tree === null || !Array.isArray(tree.nodes)) return []
+      return tree.nodes
+        .filter(node => node.isContainer === true && Array.isArray(node.children) && node.children.length > 0)
+        .map(node => node.id)
+    }
+
+    /**
+     * Whether the tree view's Expand all / Collapse all buttons can still
+     * change what is shown. Expansion considers every foldable container;
+     * collapsing only considers containers whose row is currently visible
+     * (an ancestor being collapsed already hides its whole branch).
+     */
+    function jsonPreviewTreeFoldState(tree, expanded) {
+      const ids = jsonPreviewFoldableContainerIds(tree)
+      if (ids.length === 0) return { canExpandAll: false, canCollapseAll: false }
+      const open = expanded !== undefined && expanded !== null && typeof expanded.has === 'function' ? expanded : new Set()
+      const visible = jsonPreviewVisibleNodes(tree, open)
+      const canCollapseAll = visible.some(node => node.isContainer === true
+        && Array.isArray(node.children) && node.children.length > 0 && open.has(node.id))
+      return { canExpandAll: ids.some(id => !open.has(id)), canCollapseAll }
+    }
+
     /**
      * Fold ranges for the source view, derived from the same Momoa AST as the
      * tree. Non-empty objects and arrays fold between (not including) their

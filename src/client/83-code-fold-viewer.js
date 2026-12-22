@@ -26,6 +26,11 @@
         background: 'transparent', color: 'inherit', borderRadius: 'var(--dsw-radius-sm, 4px)',
         padding: '2px 8px', font: 'inherit', fontSize: 12, cursor: 'pointer',
       },
+      disabledToolButton: {
+        border: '1px solid var(--dsw-alias-border-l2, transparent)',
+        background: 'transparent', color: 'inherit', borderRadius: 'var(--dsw-radius-sm, 4px)',
+        padding: '2px 8px', font: 'inherit', fontSize: 12, cursor: 'not-allowed', opacity: 0.42,
+      },
       editorHost: { flex: '1 1 auto', minHeight: 0, overflow: 'hidden' },
       status: {
         padding: 14, color: 'var(--dsw-alias-label-tertiary, inherit)',
@@ -241,6 +246,7 @@
       const language = specialPreview !== undefined ? specialPreview.language : codeFoldLanguageForPath(path)
       const revision = props.content?.kind === 'renderer' ? props.content.revision : props.revision
       const [state, setState] = React.useState({ phase: 'loading', text: '', version: '', large: false, errorCode: '', copyState: '', chunkFailed: false, phpPlain: false, retryTick: 0 })
+      const [foldUi, setFoldUi] = React.useState({ canExpandAll: false, canCollapseAll: false })
       const contentRef = React.useRef(props.content)
       contentRef.current = props.content
       const docRef = React.useRef('')
@@ -325,9 +331,11 @@
             ariaLabel: codeFoldText('editorLabel'),
             onUpdate: update => {
               if (update.docChanged === true) codeFoldSearchDocChanged(rootRef.current)
+              if (update.foldState !== undefined) setFoldUi(update.foldState)
             },
           })
           controllerRef.current = controller
+          setFoldUi(controller.foldState())
           codeFoldControllers.set(rootRef.current, controller)
           codeFoldControllersLive.add(controller)
           if (typeof props.scrollportRef === 'function') {
@@ -360,6 +368,7 @@
             }
             try { controller.destroy() } catch (_error) { /* already disposed */ }
           }
+          setFoldUi({ canExpandAll: false, canCollapseAll: false })
         }
         // eslint-disable-next-line react-hooks/exhaustive-deps
       }, [state.phase, state.phpPlain, language, tab?.id])
@@ -435,17 +444,27 @@
 
       const folding = codeFoldLanguageSupportsFolding(language)
       const hostIni = language === 'ini'
+      const foldKnown = state.phase === 'ready'
+        && (foldUi.canExpandAll === true || foldUi.canCollapseAll === true)
+      const nothingFoldable = state.phase === 'ready' && foldKnown !== true
+      const canExpandAll = foldKnown && foldUi.canExpandAll === true
+      const canCollapseAll = foldKnown && foldUi.canCollapseAll === true
+      const foldTitle = (enabled, activeKey, doneKey) => (state.phase !== 'ready'
+        ? codeFoldText(activeKey)
+        : nothingFoldable ? codeFoldText('noFoldable') : enabled ? codeFoldText(activeKey) : codeFoldText(doneKey))
       const toolbar = hostIni ? null : (h('div', { style: codeFoldStyle.toolbar, role: 'toolbar', 'data-files-workbench-code-fold-toolbar': '' },
         folding ? h('button', {
-          type: 'button', style: codeFoldStyle.toolButton, title: codeFoldText('foldAll'),
+          type: 'button', style: canCollapseAll ? codeFoldStyle.toolButton : codeFoldStyle.disabledToolButton,
+          title: foldTitle(canCollapseAll, 'foldAll', 'foldAllDone'),
           'aria-label': codeFoldText('foldAll'), 'data-files-workbench-code-fold-all': '',
-          disabled: state.phase !== 'ready',
+          disabled: !canCollapseAll,
           onClick: foldAll,
         }, codeFoldText('foldAll')) : null,
         folding ? h('button', {
-          type: 'button', style: codeFoldStyle.toolButton, title: codeFoldText('unfoldAll'),
+          type: 'button', style: canExpandAll ? codeFoldStyle.toolButton : codeFoldStyle.disabledToolButton,
+          title: foldTitle(canExpandAll, 'unfoldAll', 'unfoldAllDone'),
           'aria-label': codeFoldText('unfoldAll'), 'data-files-workbench-code-unfold-all': '',
-          disabled: state.phase !== 'ready',
+          disabled: !canExpandAll,
           onClick: () => controllerRef.current?.unfoldAll(),
         }, codeFoldText('unfoldAll')) : null,
         h('button', {

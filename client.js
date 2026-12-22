@@ -3690,7 +3690,7 @@ window.__ModuleLoader__.load({
     /** The plugin's own preview tab type up to 0.3.x, retired in 0.4.0. */
     const LEGACY_PREVIEW_KIND = 'files-workbench-preview'
     const STORAGE_KEY = 'dsh-files-workbench.state.v1'
-    const PLUGIN_VERSION = '0.32.0'
+    const PLUGIN_VERSION = '0.33.0'
     /** The npm package name, also the id the Plugins panel knows the bundle by. */
     const PACKAGE_NAME = 'dsh-files-workbench'
     const CURRENT_KEY = 'current'
@@ -13156,6 +13156,9 @@ window.__ModuleLoader__.load({
       foldLimit: 'Too many foldable ranges to collapse all',
       unavailable: 'Code folding unavailable; using the host preview',
       editorLabel: 'Code preview',
+      noFoldable: 'Nothing to fold here',
+      foldAllDone: 'Everything is already collapsed',
+      unfoldAllDone: 'Everything is already expanded',
     }
 
     const CODE_FOLD_STRINGS = {
@@ -13179,6 +13182,9 @@ window.__ModuleLoader__.load({
         foldLimit: '可折叠区域过多，已限制全部折叠',
         unavailable: '代码折叠不可用，已使用宿主预览',
         editorLabel: '代码预览',
+        noFoldable: '当前没有可折叠的内容',
+        foldAllDone: '已全部折叠',
+        unfoldAllDone: '已全部展开',
       },
       'zh-Hant': {
         menuToggle: '程式碼摺疊預覽',
@@ -13200,6 +13206,9 @@ window.__ModuleLoader__.load({
         foldLimit: '可摺疊區域過多，已限制全部摺疊',
         unavailable: '程式碼摺疊不可用，已使用宿主預覽',
         editorLabel: '程式碼預覽',
+        noFoldable: '目前沒有可摺疊的內容',
+        foldAllDone: '已全部摺疊',
+        unfoldAllDone: '已全部展開',
       },
       en: CODE_FOLD_EN,
       ar: {
@@ -14522,6 +14531,11 @@ window.__ModuleLoader__.load({
         background: 'transparent', color: 'inherit', borderRadius: 'var(--dsw-radius-sm, 4px)',
         padding: '2px 8px', font: 'inherit', fontSize: 12, cursor: 'pointer',
       },
+      disabledToolButton: {
+        border: '1px solid var(--dsw-alias-border-l2, transparent)',
+        background: 'transparent', color: 'inherit', borderRadius: 'var(--dsw-radius-sm, 4px)',
+        padding: '2px 8px', font: 'inherit', fontSize: 12, cursor: 'not-allowed', opacity: 0.42,
+      },
       editorHost: { flex: '1 1 auto', minHeight: 0, overflow: 'hidden' },
       status: {
         padding: 14, color: 'var(--dsw-alias-label-tertiary, inherit)',
@@ -14737,6 +14751,7 @@ window.__ModuleLoader__.load({
       const language = specialPreview !== undefined ? specialPreview.language : codeFoldLanguageForPath(path)
       const revision = props.content?.kind === 'renderer' ? props.content.revision : props.revision
       const [state, setState] = React.useState({ phase: 'loading', text: '', version: '', large: false, errorCode: '', copyState: '', chunkFailed: false, phpPlain: false, retryTick: 0 })
+      const [foldUi, setFoldUi] = React.useState({ canExpandAll: false, canCollapseAll: false })
       const contentRef = React.useRef(props.content)
       contentRef.current = props.content
       const docRef = React.useRef('')
@@ -14821,9 +14836,11 @@ window.__ModuleLoader__.load({
             ariaLabel: codeFoldText('editorLabel'),
             onUpdate: update => {
               if (update.docChanged === true) codeFoldSearchDocChanged(rootRef.current)
+              if (update.foldState !== undefined) setFoldUi(update.foldState)
             },
           })
           controllerRef.current = controller
+          setFoldUi(controller.foldState())
           codeFoldControllers.set(rootRef.current, controller)
           codeFoldControllersLive.add(controller)
           if (typeof props.scrollportRef === 'function') {
@@ -14856,6 +14873,7 @@ window.__ModuleLoader__.load({
             }
             try { controller.destroy() } catch (_error) { /* already disposed */ }
           }
+          setFoldUi({ canExpandAll: false, canCollapseAll: false })
         }
         // eslint-disable-next-line react-hooks/exhaustive-deps
       }, [state.phase, state.phpPlain, language, tab?.id])
@@ -14931,17 +14949,27 @@ window.__ModuleLoader__.load({
 
       const folding = codeFoldLanguageSupportsFolding(language)
       const hostIni = language === 'ini'
+      const foldKnown = state.phase === 'ready'
+        && (foldUi.canExpandAll === true || foldUi.canCollapseAll === true)
+      const nothingFoldable = state.phase === 'ready' && foldKnown !== true
+      const canExpandAll = foldKnown && foldUi.canExpandAll === true
+      const canCollapseAll = foldKnown && foldUi.canCollapseAll === true
+      const foldTitle = (enabled, activeKey, doneKey) => (state.phase !== 'ready'
+        ? codeFoldText(activeKey)
+        : nothingFoldable ? codeFoldText('noFoldable') : enabled ? codeFoldText(activeKey) : codeFoldText(doneKey))
       const toolbar = hostIni ? null : (h('div', { style: codeFoldStyle.toolbar, role: 'toolbar', 'data-files-workbench-code-fold-toolbar': '' },
         folding ? h('button', {
-          type: 'button', style: codeFoldStyle.toolButton, title: codeFoldText('foldAll'),
+          type: 'button', style: canCollapseAll ? codeFoldStyle.toolButton : codeFoldStyle.disabledToolButton,
+          title: foldTitle(canCollapseAll, 'foldAll', 'foldAllDone'),
           'aria-label': codeFoldText('foldAll'), 'data-files-workbench-code-fold-all': '',
-          disabled: state.phase !== 'ready',
+          disabled: !canCollapseAll,
           onClick: foldAll,
         }, codeFoldText('foldAll')) : null,
         folding ? h('button', {
-          type: 'button', style: codeFoldStyle.toolButton, title: codeFoldText('unfoldAll'),
+          type: 'button', style: canExpandAll ? codeFoldStyle.toolButton : codeFoldStyle.disabledToolButton,
+          title: foldTitle(canExpandAll, 'unfoldAll', 'unfoldAllDone'),
           'aria-label': codeFoldText('unfoldAll'), 'data-files-workbench-code-unfold-all': '',
-          disabled: state.phase !== 'ready',
+          disabled: !canExpandAll,
           onClick: () => controllerRef.current?.unfoldAll(),
         }, codeFoldText('unfoldAll')) : null,
         h('button', {
@@ -15586,6 +15614,30 @@ window.__ModuleLoader__.load({
       return tree.nodes.filter(node => node.isContainer === true).map(node => node.id)
     }
 
+    /** Container ids that actually hold children; empty objects/arrays never fold. */
+    function jsonPreviewFoldableContainerIds(tree) {
+      if (tree === undefined || tree === null || !Array.isArray(tree.nodes)) return []
+      return tree.nodes
+        .filter(node => node.isContainer === true && Array.isArray(node.children) && node.children.length > 0)
+        .map(node => node.id)
+    }
+
+    /**
+     * Whether the tree view's Expand all / Collapse all buttons can still
+     * change what is shown. Expansion considers every foldable container;
+     * collapsing only considers containers whose row is currently visible
+     * (an ancestor being collapsed already hides its whole branch).
+     */
+    function jsonPreviewTreeFoldState(tree, expanded) {
+      const ids = jsonPreviewFoldableContainerIds(tree)
+      if (ids.length === 0) return { canExpandAll: false, canCollapseAll: false }
+      const open = expanded !== undefined && expanded !== null && typeof expanded.has === 'function' ? expanded : new Set()
+      const visible = jsonPreviewVisibleNodes(tree, open)
+      const canCollapseAll = visible.some(node => node.isContainer === true
+        && Array.isArray(node.children) && node.children.length > 0 && open.has(node.id))
+      return { canExpandAll: ids.some(id => !open.has(id)), canCollapseAll }
+    }
+
     /**
      * Fold ranges for the source view, derived from the same Momoa AST as the
      * tree. Non-empty objects and arrays fold between (not including) their
@@ -15752,6 +15804,11 @@ window.__ModuleLoader__.load({
                 if (update.docChanged === true && typeof codeFoldSearchDocChanged === 'function') {
                   codeFoldSearchDocChanged(root)
                 }
+                if (update.foldState !== undefined) {
+                  try {
+                    if (typeof propsRef.current.onFoldState === 'function') propsRef.current.onFoldState(update.foldState)
+                  } catch (_error) { /* observer */ }
+                }
               },
             })
           } catch (_error) {
@@ -15762,6 +15819,7 @@ window.__ModuleLoader__.load({
           codeFoldControllers.set(root, controller)
           codeFoldControllersLive.add(controller)
           try { if (typeof current.onController === 'function') current.onController(controller) } catch (_error) { /* observer */ }
+          try { if (typeof current.onFoldState === 'function') current.onFoldState(controller.foldState()) } catch (_error) { /* observer */ }
           try {
             if (typeof current.scrollportRef === 'function') current.scrollportRef(controller.scrollDOM)
           } catch (_error) { /* host may be gone */ }
@@ -15782,6 +15840,7 @@ window.__ModuleLoader__.load({
               if (typeof current.scrollportRef === 'function') current.scrollportRef(null)
             } catch (_error) { /* host may be gone */ }
             try { mountedController.destroy() } catch (_error) { /* already disposed */ }
+            try { if (typeof current.onFoldState === 'function') current.onFoldState(null) } catch (_error) { /* observer */ }
             try { if (typeof current.onController === 'function') current.onController(undefined) } catch (_error) { /* observer */ }
             try { if (typeof current.onReady === 'function') current.onReady(false) } catch (_error) { /* observer */ }
           }
@@ -15844,13 +15903,13 @@ window.__ModuleLoader__.load({
       scroller: { flex: '1 1 auto', minHeight: 0, overflow: 'auto' },
       tree: { padding: '6px 0', minHeight: '100%' },
       row: { display: 'flex', alignItems: 'baseline', gap: 4, whiteSpace: 'pre', minHeight: '1.7em', lineHeight: 1.7, paddingRight: 12 },
-      arrow: { border: 'none', background: 'transparent', color: 'inherit', cursor: 'pointer', font: 'inherit', padding: '0 2px', width: 18, textAlign: 'center' },
+      arrow: { border: 'none', background: 'transparent', color: 'inherit', cursor: 'pointer', font: 'inherit', padding: '0 2px', width: 18, textAlign: 'center', flexShrink: 0 },
       key: { color: 'var(--shiki-token-property-name, var(--shiki-token-function, var(--dsw-alias-label-primary, inherit)))', cursor: 'pointer' },
-      colon: { color: 'var(--shiki-token-punctuation, var(--dsw-alias-label-tertiary, inherit))' },
+      colon: { color: 'var(--shiki-token-punctuation, var(--dsw-alias-label-tertiary, inherit))', flexShrink: 0 },
       value: { color: 'var(--shiki-token-string, var(--dsw-alias-label-secondary, inherit))', cursor: 'text' },
       containerValue: { color: 'var(--dsw-alias-label-tertiary, inherit)' },
       comment: { color: 'var(--dsw-alias-label-tertiary, inherit)', fontSize: 12, marginLeft: 4 },
-      copy: { border: 'none', background: 'transparent', color: 'var(--dsw-alias-label-tertiary, inherit)', cursor: 'pointer', fontSize: 12, padding: '0 3px' },
+      copy: { border: 'none', background: 'transparent', color: 'var(--dsw-alias-label-tertiary, inherit)', cursor: 'pointer', fontSize: 12, padding: '0 3px', flexShrink: 0 },
       plain: { margin: 0, padding: '10px 0', fontFamily: 'inherit', fontSize: 'inherit', lineHeight: 1.5 },
       plainRow: { whiteSpace: 'pre', minHeight: '1.5em', padding: '0 14px' },
       searchHit: { backgroundColor: 'var(--dsw-alias-state-warn-tertiary, rgba(245,158,11,0.25))' },
@@ -15913,9 +15972,20 @@ window.__ModuleLoader__.load({
 
     /** One tree row; rendered inside the controlled JSON tree. */
     function JsonTreeRow(props) {
-      const { node, expanded, onToggle, onCopyMenu, copyState, selected, searchHit, searchCurrent, searchRanges } = props
+      const { node, expanded, onToggle, onCopyMenu, copyState, selected, searchHit, searchCurrent, searchRanges, wrap } = props
       const open = expanded.has(node.id) === true
       const rowStyle = { ...jsonPreviewStyle.row, paddingLeft: 10 + node.depth * 16 }
+      if (wrap === true) {
+        rowStyle.whiteSpace = 'pre-wrap'
+        rowStyle.overflowWrap = 'anywhere'
+        rowStyle.wordBreak = 'break-word'
+      }
+      /* One inline-flow block after the arrow: wrapped rows keep the full
+       * text column (key, value and comment flow together) instead of flex
+       * shrinking a lone long value to a few characters between its siblings. */
+      const contentStyle = wrap === true
+        ? { flex: '1 1 auto', minWidth: 0 }
+        : { flex: '0 0 auto', whiteSpace: 'pre' }
       if (searchCurrent === true) rowStyle.backgroundColor = jsonPreviewStyle.searchCurrent.backgroundColor
       else if (searchHit === true) rowStyle.backgroundColor = jsonPreviewStyle.searchHit.backgroundColor
       const label = node.key === '$' ? '$' : node.key
@@ -15945,19 +16015,20 @@ window.__ModuleLoader__.load({
             onClick: event => { event.stopPropagation(); onToggle(node.id) },
           }, open ? '▾' : '▸')
           : h('span', { style: { ...jsonPreviewStyle.arrow, visibility: 'hidden' } }, '▸'),
-        h('span', {
-          style: jsonPreviewStyle.key, 'data-files-workbench-json-key': node.key,
-          onClick: event => { if (node.isContainer === true) { event.stopPropagation(); onToggle(node.id) } },
-        }, jsonMarkedText(label, 0, searchRanges)),
-        h('span', { style: jsonPreviewStyle.colon }, ':'),
-        h('span', {
-          style: node.isContainer === true ? jsonPreviewStyle.containerValue : jsonPreviewStyle.value,
-          'data-files-workbench-json-value': node.type,
-        }, jsonMarkedText(node.display, label.length + 2, searchRanges)),
-        node.comment === undefined ? null : h('span', {
-          style: jsonPreviewStyle.comment, 'data-files-workbench-json-comment': '',
-          title: node.comment,
-        }, '// ', jsonMarkedText(node.comment, label.length + 2 + node.display.length + 3, searchRanges)),
+        h('span', { style: contentStyle },
+          h('span', {
+            style: jsonPreviewStyle.key, 'data-files-workbench-json-key': node.key,
+            onClick: event => { if (node.isContainer === true) { event.stopPropagation(); onToggle(node.id) } },
+          }, jsonMarkedText(label, 0, searchRanges)),
+          h('span', { style: jsonPreviewStyle.colon }, ': '),
+          h('span', {
+            style: node.isContainer === true ? jsonPreviewStyle.containerValue : jsonPreviewStyle.value,
+            'data-files-workbench-json-value': node.type,
+          }, jsonMarkedText(node.display, label.length + 2, searchRanges)),
+          node.comment === undefined ? null : h('span', {
+            style: jsonPreviewStyle.comment, 'data-files-workbench-json-comment': '',
+            title: node.comment,
+          }, '// ', jsonMarkedText(node.comment, label.length + 2 + node.display.length + 3, searchRanges))),
         h('button', {
           type: 'button', style: jsonPreviewStyle.copy, tabIndex: -1,
           title: jsonPreviewText('copyValue'), 'aria-label': jsonPreviewText('copyValue'),
@@ -15993,6 +16064,7 @@ window.__ModuleLoader__.load({
       const expandedRef = React.useRef(new Set(['$']))
       const [expanded, setExpanded] = React.useState(() => new Set(['$']))
       const [sourceReady, setSourceReady] = React.useState(false)
+      const [sourceFold, setSourceFold] = React.useState(null)
       const [copyState, setCopyState] = React.useState('')
       const copyTimerRef = React.useRef(0)
       const searchRef = React.useRef({ matches: [], ids: new Set(), current: '', ranges: new Map() })
@@ -16005,6 +16077,7 @@ window.__ModuleLoader__.load({
       const stateRef = React.useRef(state)
       stateRef.current = state
       const dataRef = React.useRef({ expanded, searchView })
+      const wrapEnabled = props.wrap !== false
 
       // The source tab displays either the untouched raw text or a read-only
       // pretty-printed view of the same parsed tree. Re-tokenize/re-fold the
@@ -16053,7 +16126,7 @@ window.__ModuleLoader__.load({
         }
         const tree = stateRef.current.tree
         if (tree === undefined) return
-        const next = new Set(jsonPreviewContainerIds(tree))
+        const next = new Set(jsonPreviewFoldableContainerIds(tree))
         expandedRef.current = next
         setExpanded(next)
       }, [])
@@ -16398,9 +16471,13 @@ window.__ModuleLoader__.load({
       const formattedShown = state.view === 'source' && sourceDisplay.formatted === true
       const treeFoldable = state.tree !== undefined
         && state.tree.nodes.some(node => node.isContainer === true && node.children.length > 0)
+      const treeFold = jsonPreviewTreeFoldState(state.tree, expanded)
       const sourceFoldable = sourceReady && sourceDisplay.foldRanges.length > 0
-      const canFoldAll = state.phase === 'ready' && (state.view === 'tree' ? treeFoldable : sourceFoldable)
-      const foldDisabledTitle = canFoldAll ? '' : jsonPreviewText('noFoldable')
+      const foldKnown = state.phase === 'ready' && (state.view === 'tree' ? treeFoldable : sourceFoldable && sourceFold !== null)
+      const activeFold = state.view === 'tree' ? treeFold : sourceFold
+      const canExpandAll = foldKnown && activeFold !== null && activeFold.canExpandAll === true
+      const canCollapseAll = foldKnown && activeFold !== null && activeFold.canCollapseAll === true
+      const foldDisabledTitle = jsonPreviewText('noFoldable')
       const formatDisabled = state.view !== 'source' || state.tree === undefined
       const toolbar = h('div', { style: jsonPreviewStyle.toolbar, role: 'toolbar', 'data-files-workbench-json-toolbar': '' },
         h('button', { type: 'button', style: state.tree === undefined ? jsonPreviewStyle.disabledButton : state.view === 'tree' ? jsonPreviewStyle.activeButton : jsonPreviewStyle.button, disabled: state.tree === undefined, 'data-files-workbench-json-tree-toggle': '', onClick: () => switchView('tree') }, jsonPreviewText('treeView')),
@@ -16411,8 +16488,8 @@ window.__ModuleLoader__.load({
           title: jsonPreviewText('formatHint'), 'data-files-workbench-json-format': '',
           onClick: toggleFormatView,
         }, jsonPreviewText(formattedShown ? 'originalFormat' : 'formatView')),
-        h('button', { type: 'button', style: canFoldAll ? jsonPreviewStyle.button : jsonPreviewStyle.disabledButton, disabled: !canFoldAll, title: foldDisabledTitle, 'data-files-workbench-json-expand-all': '', onClick: expandAll }, codeFoldText('unfoldAll')),
-        h('button', { type: 'button', style: canFoldAll ? jsonPreviewStyle.button : jsonPreviewStyle.disabledButton, disabled: !canFoldAll, title: foldDisabledTitle, 'data-files-workbench-json-collapse-all': '', onClick: collapseAll }, codeFoldText('foldAll')),
+        h('button', { type: 'button', style: canExpandAll ? jsonPreviewStyle.button : jsonPreviewStyle.disabledButton, disabled: !canExpandAll, title: canExpandAll ? '' : (foldKnown ? codeFoldText('unfoldAllDone') : foldDisabledTitle), 'data-files-workbench-json-expand-all': '', onClick: expandAll }, codeFoldText('unfoldAll')),
+        h('button', { type: 'button', style: canCollapseAll ? jsonPreviewStyle.button : jsonPreviewStyle.disabledButton, disabled: !canCollapseAll, title: canCollapseAll ? '' : (foldKnown ? codeFoldText('foldAllDone') : foldDisabledTitle), 'data-files-workbench-json-collapse-all': '', onClick: collapseAll }, codeFoldText('foldAll')),
         h('button', { type: 'button', style: jsonPreviewStyle.button, 'data-files-workbench-json-copy-all': '', onClick: () => copyText(state.view === 'source' ? sourceDisplay.text : state.text, 'source') }, copyState === 'source' ? codeFoldText('copied') : codeFoldText('copyCode')))
 
       if (state.phase === 'loading') {
@@ -16444,7 +16521,7 @@ window.__ModuleLoader__.load({
         h('div', { 'data-textpreview-plain': '', style: jsonPreviewStyle.plain },
           legacySourceRows.map(row => h('div', { key: row.line, style: { display: 'flex' } },
             h('span', { 'aria-hidden': 'true', style: { width: 42, flex: '0 0 42px', textAlign: 'right', paddingRight: 10, color: 'var(--dsw-alias-label-tertiary, inherit)', userSelect: 'none' } }, String(row.line)),
-            h('div', { 'data-textpreview-line': row.line, style: { ...jsonPreviewStyle.plainRow, padding: 0, flex: '1 1 auto', minWidth: 0 } },
+            h('div', { 'data-textpreview-line': row.line, style: { ...jsonPreviewStyle.plainRow, padding: 0, flex: '1 1 auto', minWidth: 0, ...(wrapEnabled ? { whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' } : {}) } },
               row.segments.map((segment, index) => h('span', {
                 key: index, style: { color: JSON_TOKEN_COLORS[segment.cls] ?? 'inherit' },
               }, segment.text === '' ? '\u00a0' : segment.text)))))))
@@ -16452,13 +16529,14 @@ window.__ModuleLoader__.load({
         text: sourceDisplay.text,
         tokens: sourceDisplay.tokens,
         foldRanges: sourceDisplay.foldRanges,
-        wrap: props.wrap !== false,
+        wrap: wrapEnabled,
         ariaLabel: jsonPreviewText('editorLabel'),
         editorKey: `${state.version}:${sourceDisplay.formatted ? 'formatted' : 'raw'}:${state.forceJson5 === true ? 'json5' : 'auto'}`,
         scrollportRef: props.scrollportRef,
         onReady: ready => {
           setSourceReady(ready)
-          if (ready !== true || sourceControllerRef.current === undefined) return
+          if (ready !== true) { setSourceFold(null); return }
+          if (sourceControllerRef.current === undefined) return
           const navigation = tab.navigation
           if (navigation === undefined || navigation === null) return
           const line = navigation.params !== undefined && 'line' in navigation.params ? navigation.params.line : undefined
@@ -16467,6 +16545,7 @@ window.__ModuleLoader__.load({
           if (Number.isFinite(Number(line))) sourceControllerRef.current.revealLine(Number(line))
         },
         onController: controller => { sourceControllerRef.current = controller },
+        onFoldState: next => setSourceFold(next),
         fallback: legacySourceView,
       })
       const treeView = state.tree === undefined ? null : h('div', {
@@ -16476,7 +16555,7 @@ window.__ModuleLoader__.load({
           role: 'tree', 'aria-label': jsonPreviewText('treeLabel'), 'data-files-workbench-json': '', ref: treeRef,
           style: jsonPreviewStyle.tree,
         }, visible.map(node => h(JsonTreeRow, {
-          key: node.id, node, expanded,
+          key: node.id, node, expanded, wrap: wrapEnabled,
           onToggle: toggleNode,
           onCopyMenu: (node, event) => {
             const rect = event.currentTarget.getBoundingClientRect()
@@ -16512,6 +16591,7 @@ window.__ModuleLoader__.load({
         ref: rootRef, style: jsonPreviewStyle.root,
         [JSON_PREVIEW_ROOT_ATTR]: '', [JSON_PREVIEW_STATE_ATTR]: state.phase,
         'data-files-workbench-json-view': state.view, 'data-files-workbench-json-path': path,
+        'data-files-workbench-json-wrap': wrapEnabled ? 'on' : 'off',
       },
         toolbar,
         state.parseError !== undefined

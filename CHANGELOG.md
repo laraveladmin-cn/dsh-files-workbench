@@ -1,5 +1,14 @@
 # 变更记录 · Changelog
 
+## 0.33.0 — 2026-12-22
+
+### 新增：JSON 预览换行显示与全部折叠/展开按钮状态（DOC-28）
+
+- **JSON 树视图跟随「自动换行」**：此前源码视图已经跟随宿主预览标题栏的「自动换行」按钮（`[data-textpreview-tool="wrap"]` / `props.wrap`，默认开），但树视图的行样式写死单行，长键、长值、长注释只能横向滚动、显示不全。现在换行开启时树行的键/冒号/值/注释放进同一个可换行的行内流容器（`pre-wrap` + `overflow-wrap:anywhere`），在预览栏内折行完整显示，箭头与复制按钮固定在两端，滚动容器不再横向溢出；关闭后恢复原有的单行 + 横向滚动，内容不丢失。复用宿主既有按钮，不新增重复控件或开关；源码视图仍跟随同一开关（CodeMirror `lineWrapping`）。根节点新增只读属性 `data-files-workbench-json-wrap="on|off"`。
+- **「全部展开 / 全部折叠」按实际状态禁用**：新增 `src/fold/core.js` 的 `foldStateSummary(state)`（与 CodeMirror `foldAll` 同为最外层范围扫描）与 `87-json-model.js` 的 `jsonPreviewTreeFoldState(tree, expanded)`（空对象/空数组不计可折叠；祖先折叠后的不可见后代不计入折叠按钮状态）。JSON 树视图、JSON 源码视图与代码折叠预览（非 JSON）工具栏的按钮现在在「已全部展开」时禁用「全部展开」、在「已全部折叠」时禁用「全部折叠」、没有可折叠内容时两者禁用并沿用说明；带原生 `disabled` 与 0.42 透明度 / `not-allowed` 禁用样式，title 分别为「已全部展开 / 已全部折叠 / 当前视图没有可折叠的内容」。手动点折叠箭头/键名/键盘、搜索自动展开、切换树/源码视图、格式化显示、自动刷新、CodeMirror gutter 折叠，以及语法解析稍后完成时都会即时重算；禁用的按钮不再能点出无反应的事务。
+- **文案**：`81-code-fold-strings.js` 新增 `foldAllDone` / `unfoldAllDone` / `noFoldable`（zh / zh-Hant 翻译，其余语言沿用英文回退；19 语言表键集合完整）。未改 `i18n/*.json`、未新增功能开关/Host 路由/文件写入，不改宿主 DOM。
+- **验证**：`test/fold-state.test.mjs`（3 项）、`test/json-preview.test.mjs` 树折叠状态用例、`test/preview-style.test.mjs` 静态契约；`npm run build`、`npm test`（374 项）、`npm run check` 全绿。隔离 DSH 0.3.0-rc.4 + headless Chrome（1600×1000）实测：360px 预览栏内长值折成 163px 高、272px 宽，`scrollWidth=360=clientWidth`；关闭宿主换行后行回到 19px 高、`scrollWidth=2436` 可横向滚动，重新开启恢复；源码视图 `.cm-line` 的 `white-space` 随按钮在 `break-spaces` ↔ `pre` 切换；JSON 树展开全部后展开按钮禁用（title「已全部展开」）、折叠全部后折叠按钮禁用（title「已全部折叠」）、只展开根/部分展开时两者都可用，`flat.json` 初始展开按钮即禁用；源码视图全部折叠（1 行 / 1 占位）与全部展开（15 行）及嵌套 gutter 部分折叠状态正确；代码折叠预览 js 初始/全折（3 行 / 2 占位）/全展开（10 行）状态正确；pageerror/console error 0。文档：新增 [DOC-28](docs/需求-25-JSON预览换行与折叠按钮状态.md)、实现记录 §73 / M53、AGENTS 规则 34、docs/README 索引与 README/DETAIL 中英文同步。
+
 ## 0.32.0 — 2026-12-18
 
 ### 新增：文件树/预览路径双击复制（DOC-27）

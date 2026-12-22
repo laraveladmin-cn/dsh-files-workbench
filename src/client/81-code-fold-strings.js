@@ -25,6 +25,9 @@
       foldLimit: 'Too many foldable ranges to collapse all',
       unavailable: 'Code folding unavailable; using the host preview',
       editorLabel: 'Code preview',
+      noFoldable: 'Nothing to fold here',
+      foldAllDone: 'Everything is already collapsed',
+      unfoldAllDone: 'Everything is already expanded',
     }
 
     const CODE_FOLD_STRINGS = {
@@ -48,6 +51,9 @@
         foldLimit: '可折叠区域过多，已限制全部折叠',
         unavailable: '代码折叠不可用，已使用宿主预览',
         editorLabel: '代码预览',
+        noFoldable: '当前没有可折叠的内容',
+        foldAllDone: '已全部折叠',
+        unfoldAllDone: '已全部展开',
       },
       'zh-Hant': {
         menuToggle: '程式碼摺疊預覽',
@@ -69,6 +75,9 @@
         foldLimit: '可摺疊區域過多，已限制全部摺疊',
         unavailable: '程式碼摺疊不可用，已使用宿主預覽',
         editorLabel: '程式碼預覽',
+        noFoldable: '目前沒有可摺疊的內容',
+        foldAllDone: '已全部摺疊',
+        unfoldAllDone: '已全部展開',
       },
       en: CODE_FOLD_EN,
       ar: {

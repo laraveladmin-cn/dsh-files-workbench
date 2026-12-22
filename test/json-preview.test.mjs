@@ -19,6 +19,7 @@ const model = new Function(`${source}\nreturn {
   JSON_PREVIEW_EXTENSIONS, JSON_PREVIEW_MAX_TREE_NODES, JSON_PREVIEW_MAX_DEPTH,
   jsonPreviewLanguageForPath, jsonPreviewIsSupportedPath, jsonPreviewModeForPath,
   jsonPreviewLooksEmpty, jsonPreviewParse, jsonPreviewVisibleNodes, jsonPreviewContainerIds,
+  jsonPreviewFoldableContainerIds, jsonPreviewTreeFoldState,
   jsonPreviewAncestors, jsonPreviewNodeSearchText, jsonPreviewSourceRows, jsonPreviewSourceFoldRanges,
   jsonPreviewSerialize, jsonPreviewCopyValue, JSON_PREVIEW_COPY_LIMIT,
 }`)()
@@ -123,6 +124,30 @@ test('row copy serialization keeps raw numbers and normalizes JSON5 strings/keys
   assert.ok(pretty.includes('"c": NaN'))
   assert.equal(model.jsonPreviewSerialize(tree, tree.root.id, false).includes('\n'), false)
   assert.ok(model.JSON_PREVIEW_COPY_LIMIT === 1024 * 1024)
+})
+
+test('the tree all-fold buttons follow the expanded set and skip empty containers', () => {
+  const parsed = model.jsonPreviewParse('{ a: { b: 1 }, c: [2, 3], empty: {} }', 'json5', api)
+  const tree = parsed.tree
+  const ids = model.jsonPreviewFoldableContainerIds(tree)
+  const empty = tree.nodes.find(node => node.key === 'empty')
+  assert.equal(ids.length, 3, 'root, a and c are foldable; empty {} is not')
+  assert.equal(ids.includes(empty.id), false)
+  assert.deepEqual(model.jsonPreviewFoldableContainerIds(undefined), [])
+
+  const stateOf = set => model.jsonPreviewTreeFoldState(tree, set)
+  assert.deepEqual(stateOf(new Set()), { canExpandAll: true, canCollapseAll: false })
+  assert.deepEqual(stateOf(new Set(['$'])), { canExpandAll: true, canCollapseAll: true })
+  assert.deepEqual(stateOf(new Set(ids)), { canExpandAll: false, canCollapseAll: true })
+  assert.deepEqual(stateOf(new Set(['$', tree.nodes.find(node => node.key === 'a').id])), { canExpandAll: true, canCollapseAll: true })
+
+  const withoutRoot = new Set(ids.filter(id => id !== '$'))
+  assert.deepEqual(stateOf(withoutRoot), { canExpandAll: true, canCollapseAll: false },
+    'a hidden expanded descendant is not something Collapse all can collapse on screen')
+
+  const scalar = model.jsonPreviewParse('1', 'json5', api)
+  assert.deepEqual(model.jsonPreviewTreeFoldState(scalar.tree, new Set(['$'])), { canExpandAll: false, canCollapseAll: false })
+  assert.deepEqual(model.jsonPreviewTreeFoldState(undefined, new Set()), { canExpandAll: false, canCollapseAll: false })
 })
 
 test('source rows preserve original text and token colors', () => {

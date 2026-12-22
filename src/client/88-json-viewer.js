@@ -38,13 +38,13 @@
       scroller: { flex: '1 1 auto', minHeight: 0, overflow: 'auto' },
       tree: { padding: '6px 0', minHeight: '100%' },
       row: { display: 'flex', alignItems: 'baseline', gap: 4, whiteSpace: 'pre', minHeight: '1.7em', lineHeight: 1.7, paddingRight: 12 },
-      arrow: { border: 'none', background: 'transparent', color: 'inherit', cursor: 'pointer', font: 'inherit', padding: '0 2px', width: 18, textAlign: 'center' },
+      arrow: { border: 'none', background: 'transparent', color: 'inherit', cursor: 'pointer', font: 'inherit', padding: '0 2px', width: 18, textAlign: 'center', flexShrink: 0 },
       key: { color: 'var(--shiki-token-property-name, var(--shiki-token-function, var(--dsw-alias-label-primary, inherit)))', cursor: 'pointer' },
-      colon: { color: 'var(--shiki-token-punctuation, var(--dsw-alias-label-tertiary, inherit))' },
+      colon: { color: 'var(--shiki-token-punctuation, var(--dsw-alias-label-tertiary, inherit))', flexShrink: 0 },
       value: { color: 'var(--shiki-token-string, var(--dsw-alias-label-secondary, inherit))', cursor: 'text' },
       containerValue: { color: 'var(--dsw-alias-label-tertiary, inherit)' },
       comment: { color: 'var(--dsw-alias-label-tertiary, inherit)', fontSize: 12, marginLeft: 4 },
-      copy: { border: 'none', background: 'transparent', color: 'var(--dsw-alias-label-tertiary, inherit)', cursor: 'pointer', fontSize: 12, padding: '0 3px' },
+      copy: { border: 'none', background: 'transparent', color: 'var(--dsw-alias-label-tertiary, inherit)', cursor: 'pointer', fontSize: 12, padding: '0 3px', flexShrink: 0 },
       plain: { margin: 0, padding: '10px 0', fontFamily: 'inherit', fontSize: 'inherit', lineHeight: 1.5 },
       plainRow: { whiteSpace: 'pre', minHeight: '1.5em', padding: '0 14px' },
       searchHit: { backgroundColor: 'var(--dsw-alias-state-warn-tertiary, rgba(245,158,11,0.25))' },
@@ -107,9 +107,20 @@
 
     /** One tree row; rendered inside the controlled JSON tree. */
     function JsonTreeRow(props) {
-      const { node, expanded, onToggle, onCopyMenu, copyState, selected, searchHit, searchCurrent, searchRanges } = props
+      const { node, expanded, onToggle, onCopyMenu, copyState, selected, searchHit, searchCurrent, searchRanges, wrap } = props
       const open = expanded.has(node.id) === true
       const rowStyle = { ...jsonPreviewStyle.row, paddingLeft: 10 + node.depth * 16 }
+      if (wrap === true) {
+        rowStyle.whiteSpace = 'pre-wrap'
+        rowStyle.overflowWrap = 'anywhere'
+        rowStyle.wordBreak = 'break-word'
+      }
+      /* One inline-flow block after the arrow: wrapped rows keep the full
+       * text column (key, value and comment flow together) instead of flex
+       * shrinking a lone long value to a few characters between its siblings. */
+      const contentStyle = wrap === true
+        ? { flex: '1 1 auto', minWidth: 0 }
+        : { flex: '0 0 auto', whiteSpace: 'pre' }
       if (searchCurrent === true) rowStyle.backgroundColor = jsonPreviewStyle.searchCurrent.backgroundColor
       else if (searchHit === true) rowStyle.backgroundColor = jsonPreviewStyle.searchHit.backgroundColor
       const label = node.key === '$' ? '$' : node.key
@@ -139,19 +150,20 @@
             onClick: event => { event.stopPropagation(); onToggle(node.id) },
           }, open ? '▾' : '▸')
           : h('span', { style: { ...jsonPreviewStyle.arrow, visibility: 'hidden' } }, '▸'),
-        h('span', {
-          style: jsonPreviewStyle.key, 'data-files-workbench-json-key': node.key,
-          onClick: event => { if (node.isContainer === true) { event.stopPropagation(); onToggle(node.id) } },
-        }, jsonMarkedText(label, 0, searchRanges)),
-        h('span', { style: jsonPreviewStyle.colon }, ':'),
-        h('span', {
-          style: node.isContainer === true ? jsonPreviewStyle.containerValue : jsonPreviewStyle.value,
-          'data-files-workbench-json-value': node.type,
-        }, jsonMarkedText(node.display, label.length + 2, searchRanges)),
-        node.comment === undefined ? null : h('span', {
-          style: jsonPreviewStyle.comment, 'data-files-workbench-json-comment': '',
-          title: node.comment,
-        }, '// ', jsonMarkedText(node.comment, label.length + 2 + node.display.length + 3, searchRanges)),
+        h('span', { style: contentStyle },
+          h('span', {
+            style: jsonPreviewStyle.key, 'data-files-workbench-json-key': node.key,
+            onClick: event => { if (node.isContainer === true) { event.stopPropagation(); onToggle(node.id) } },
+          }, jsonMarkedText(label, 0, searchRanges)),
+          h('span', { style: jsonPreviewStyle.colon }, ': '),
+          h('span', {
+            style: node.isContainer === true ? jsonPreviewStyle.containerValue : jsonPreviewStyle.value,
+            'data-files-workbench-json-value': node.type,
+          }, jsonMarkedText(node.display, label.length + 2, searchRanges)),
+          node.comment === undefined ? null : h('span', {
+            style: jsonPreviewStyle.comment, 'data-files-workbench-json-comment': '',
+            title: node.comment,
+          }, '// ', jsonMarkedText(node.comment, label.length + 2 + node.display.length + 3, searchRanges))),
         h('button', {
           type: 'button', style: jsonPreviewStyle.copy, tabIndex: -1,
           title: jsonPreviewText('copyValue'), 'aria-label': jsonPreviewText('copyValue'),
@@ -187,6 +199,7 @@
       const expandedRef = React.useRef(new Set(['$']))
       const [expanded, setExpanded] = React.useState(() => new Set(['$']))
       const [sourceReady, setSourceReady] = React.useState(false)
+      const [sourceFold, setSourceFold] = React.useState(null)
       const [copyState, setCopyState] = React.useState('')
       const copyTimerRef = React.useRef(0)
       const searchRef = React.useRef({ matches: [], ids: new Set(), current: '', ranges: new Map() })
@@ -199,6 +212,7 @@
       const stateRef = React.useRef(state)
       stateRef.current = state
       const dataRef = React.useRef({ expanded, searchView })
+      const wrapEnabled = props.wrap !== false
 
       // The source tab displays either the untouched raw text or a read-only
       // pretty-printed view of the same parsed tree. Re-tokenize/re-fold the
@@ -247,7 +261,7 @@
         }
         const tree = stateRef.current.tree
         if (tree === undefined) return
-        const next = new Set(jsonPreviewContainerIds(tree))
+        const next = new Set(jsonPreviewFoldableContainerIds(tree))
         expandedRef.current = next
         setExpanded(next)
       }, [])
@@ -592,9 +606,13 @@
       const formattedShown = state.view === 'source' && sourceDisplay.formatted === true
       const treeFoldable = state.tree !== undefined
         && state.tree.nodes.some(node => node.isContainer === true && node.children.length > 0)
+      const treeFold = jsonPreviewTreeFoldState(state.tree, expanded)
       const sourceFoldable = sourceReady && sourceDisplay.foldRanges.length > 0
-      const canFoldAll = state.phase === 'ready' && (state.view === 'tree' ? treeFoldable : sourceFoldable)
-      const foldDisabledTitle = canFoldAll ? '' : jsonPreviewText('noFoldable')
+      const foldKnown = state.phase === 'ready' && (state.view === 'tree' ? treeFoldable : sourceFoldable && sourceFold !== null)
+      const activeFold = state.view === 'tree' ? treeFold : sourceFold
+      const canExpandAll = foldKnown && activeFold !== null && activeFold.canExpandAll === true
+      const canCollapseAll = foldKnown && activeFold !== null && activeFold.canCollapseAll === true
+      const foldDisabledTitle = jsonPreviewText('noFoldable')
       const formatDisabled = state.view !== 'source' || state.tree === undefined
       const toolbar = h('div', { style: jsonPreviewStyle.toolbar, role: 'toolbar', 'data-files-workbench-json-toolbar': '' },
         h('button', { type: 'button', style: state.tree === undefined ? jsonPreviewStyle.disabledButton : state.view === 'tree' ? jsonPreviewStyle.activeButton : jsonPreviewStyle.button, disabled: state.tree === undefined, 'data-files-workbench-json-tree-toggle': '', onClick: () => switchView('tree') }, jsonPreviewText('treeView')),
@@ -605,8 +623,8 @@
           title: jsonPreviewText('formatHint'), 'data-files-workbench-json-format': '',
           onClick: toggleFormatView,
         }, jsonPreviewText(formattedShown ? 'originalFormat' : 'formatView')),
-        h('button', { type: 'button', style: canFoldAll ? jsonPreviewStyle.button : jsonPreviewStyle.disabledButton, disabled: !canFoldAll, title: foldDisabledTitle, 'data-files-workbench-json-expand-all': '', onClick: expandAll }, codeFoldText('unfoldAll')),
-        h('button', { type: 'button', style: canFoldAll ? jsonPreviewStyle.button : jsonPreviewStyle.disabledButton, disabled: !canFoldAll, title: foldDisabledTitle, 'data-files-workbench-json-collapse-all': '', onClick: collapseAll }, codeFoldText('foldAll')),
+        h('button', { type: 'button', style: canExpandAll ? jsonPreviewStyle.button : jsonPreviewStyle.disabledButton, disabled: !canExpandAll, title: canExpandAll ? '' : (foldKnown ? codeFoldText('unfoldAllDone') : foldDisabledTitle), 'data-files-workbench-json-expand-all': '', onClick: expandAll }, codeFoldText('unfoldAll')),
+        h('button', { type: 'button', style: canCollapseAll ? jsonPreviewStyle.button : jsonPreviewStyle.disabledButton, disabled: !canCollapseAll, title: canCollapseAll ? '' : (foldKnown ? codeFoldText('foldAllDone') : foldDisabledTitle), 'data-files-workbench-json-collapse-all': '', onClick: collapseAll }, codeFoldText('foldAll')),
         h('button', { type: 'button', style: jsonPreviewStyle.button, 'data-files-workbench-json-copy-all': '', onClick: () => copyText(state.view === 'source' ? sourceDisplay.text : state.text, 'source') }, copyState === 'source' ? codeFoldText('copied') : codeFoldText('copyCode')))
 
       if (state.phase === 'loading') {
@@ -638,7 +656,7 @@
         h('div', { 'data-textpreview-plain': '', style: jsonPreviewStyle.plain },
           legacySourceRows.map(row => h('div', { key: row.line, style: { display: 'flex' } },
             h('span', { 'aria-hidden': 'true', style: { width: 42, flex: '0 0 42px', textAlign: 'right', paddingRight: 10, color: 'var(--dsw-alias-label-tertiary, inherit)', userSelect: 'none' } }, String(row.line)),
-            h('div', { 'data-textpreview-line': row.line, style: { ...jsonPreviewStyle.plainRow, padding: 0, flex: '1 1 auto', minWidth: 0 } },
+            h('div', { 'data-textpreview-line': row.line, style: { ...jsonPreviewStyle.plainRow, padding: 0, flex: '1 1 auto', minWidth: 0, ...(wrapEnabled ? { whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' } : {}) } },
               row.segments.map((segment, index) => h('span', {
                 key: index, style: { color: JSON_TOKEN_COLORS[segment.cls] ?? 'inherit' },
               }, segment.text === '' ? '\u00a0' : segment.text)))))))
@@ -646,13 +664,14 @@
         text: sourceDisplay.text,
         tokens: sourceDisplay.tokens,
         foldRanges: sourceDisplay.foldRanges,
-        wrap: props.wrap !== false,
+        wrap: wrapEnabled,
         ariaLabel: jsonPreviewText('editorLabel'),
         editorKey: `${state.version}:${sourceDisplay.formatted ? 'formatted' : 'raw'}:${state.forceJson5 === true ? 'json5' : 'auto'}`,
         scrollportRef: props.scrollportRef,
         onReady: ready => {
           setSourceReady(ready)
-          if (ready !== true || sourceControllerRef.current === undefined) return
+          if (ready !== true) { setSourceFold(null); return }
+          if (sourceControllerRef.current === undefined) return
           const navigation = tab.navigation
           if (navigation === undefined || navigation === null) return
           const line = navigation.params !== undefined && 'line' in navigation.params ? navigation.params.line : undefined
@@ -661,6 +680,7 @@
           if (Number.isFinite(Number(line))) sourceControllerRef.current.revealLine(Number(line))
         },
         onController: controller => { sourceControllerRef.current = controller },
+        onFoldState: next => setSourceFold(next),
         fallback: legacySourceView,
       })
       const treeView = state.tree === undefined ? null : h('div', {
@@ -670,7 +690,7 @@
           role: 'tree', 'aria-label': jsonPreviewText('treeLabel'), 'data-files-workbench-json': '', ref: treeRef,
           style: jsonPreviewStyle.tree,
         }, visible.map(node => h(JsonTreeRow, {
-          key: node.id, node, expanded,
+          key: node.id, node, expanded, wrap: wrapEnabled,
           onToggle: toggleNode,
           onCopyMenu: (node, event) => {
             const rect = event.currentTarget.getBoundingClientRect()
@@ -706,6 +726,7 @@
         ref: rootRef, style: jsonPreviewStyle.root,
         [JSON_PREVIEW_ROOT_ATTR]: '', [JSON_PREVIEW_STATE_ATTR]: state.phase,
         'data-files-workbench-json-view': state.view, 'data-files-workbench-json-path': path,
+        'data-files-workbench-json-wrap': wrapEnabled ? 'on' : 'off',
       },
         toolbar,
         state.parseError !== undefined

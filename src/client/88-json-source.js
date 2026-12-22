@@ -51,6 +51,11 @@
                 if (update.docChanged === true && typeof codeFoldSearchDocChanged === 'function') {
                   codeFoldSearchDocChanged(root)
                 }
+                if (update.foldState !== undefined) {
+                  try {
+                    if (typeof propsRef.current.onFoldState === 'function') propsRef.current.onFoldState(update.foldState)
+                  } catch (_error) { /* observer */ }
+                }
               },
             })
           } catch (_error) {
@@ -61,6 +66,7 @@
           codeFoldControllers.set(root, controller)
           codeFoldControllersLive.add(controller)
           try { if (typeof current.onController === 'function') current.onController(controller) } catch (_error) { /* observer */ }
+          try { if (typeof current.onFoldState === 'function') current.onFoldState(controller.foldState()) } catch (_error) { /* observer */ }
           try {
             if (typeof current.scrollportRef === 'function') current.scrollportRef(controller.scrollDOM)
           } catch (_error) { /* host may be gone */ }
@@ -81,6 +87,7 @@
               if (typeof current.scrollportRef === 'function') current.scrollportRef(null)
             } catch (_error) { /* host may be gone */ }
             try { mountedController.destroy() } catch (_error) { /* already disposed */ }
+            try { if (typeof current.onFoldState === 'function') current.onFoldState(null) } catch (_error) { /* observer */ }
             try { if (typeof current.onController === 'function') current.onController(undefined) } catch (_error) { /* observer */ }
             try { if (typeof current.onReady === 'function') current.onReady(false) } catch (_error) { /* observer */ }
           }
