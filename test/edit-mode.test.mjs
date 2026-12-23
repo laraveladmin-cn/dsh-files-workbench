@@ -25,12 +25,11 @@ test('IDE mode is an opt-in persisted 17th feature and its menu row is wired', (
   assert.equal((strings.match(/^        ideEdit: '[^']+',$/gm) ?? []).length, 19)
 })
 
-test('every editable carrier starts in the shared editor in IDE mode and can fall back', () => {
-  const carriers = [
-    'src/client/83-code-fold-viewer.js', 'src/client/88-json-viewer.js', 'src/client/93-config-viewer.js',
-    'src/client/81-code-fold-plain-body.js', 'src/client/96-markdown-edit.js', 'src/client/96-code-edit.js',
-  ]
-  for (const rel of carriers) {
+test('source views open directly editable in IDE mode; rendered Markdown and JSON tree stay previews', () => {
+  for (const rel of [
+    'src/client/83-code-fold-viewer.js', 'src/client/93-config-viewer.js',
+    'src/client/81-code-fold-plain-body.js', 'src/client/96-code-edit.js',
+  ]) {
     const source = read(rel)
     assert.match(source, /DocumentEditorView/, rel)
     assert.match(source, /docEditShouldStartEditing\(/, rel)
@@ -44,6 +43,16 @@ test('every editable carrier starts in the shared editor in IDE mode and can fal
   assert.match(ui, /autoExitUnavailableRef = React\.useRef\(props\.autoExitOnUnavailable === true\)/)
   assert.match(ui, /snapshot\.phase !== 'unavailable' && snapshot\.phase !== 'error'/)
   assert.match(ui, /propsRef\.current\.onExit\(null\)/)
+  // Rendered Markdown remains a preview; only its Edit button / Code / Text modes edit.
+  const markdown = read('src/client/96-markdown-edit.js')
+  assert.match(markdown, /const \[editing, setEditing\] = React\.useState\(\(\) => docEditSessionForTab\(sessionId, tab\.id, path\) !== undefined\)/)
+  assert.ok(!markdown.includes('docEditShouldStartEditing'), 'Markdown rendered body must not auto-enter edit mode')
+  // JSON tree stays the default preview; only the source view auto-edits.
+  const json = read('src/client/88-json-viewer.js')
+  assert.match(json, /const \[editing, setEditing\] = React\.useState\(\(\) => docEditSessionForTab\(sessionId, tab\.id, path\) !== undefined\)/)
+  assert.match(json, /const ideAutoEditRef = React\.useRef\(getSnapshot\(\)\.features\?\.ideEdit === true && docEditSessionForTab\(sessionId, tab\.id, path\) === undefined\)/)
+  assert.match(json, /state\.view !== 'source' \|\| state\.formatView === true/)
+  assert.match(json, /if \(next === 'source' && editing !== true && state\.formatView !== true && getSnapshot\(\)\.features\?\.ideEdit === true\)/)
 })
 
 test('host generic Code viewer shadows with shared editor while preserving its metadata', () => {

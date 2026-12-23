@@ -1,10 +1,18 @@
 # 变更记录 · Changelog
 
+## 0.36.1 — 2026-12-23
+
+### 修复：IDE 模式不能替换 Markdown 渲染预览和 JSON 树（DOC-35 v0.3）
+
+- **用户复测**：0.36.0 的 `features.ideEdit` 初始编辑判断被套到所有载体，导致打开 Markdown 渲染视图或默认 JSON 树时直接变成源码编辑器，用户看不到渲染稿。用户明确要求：**预览仍然是预览，只有切到代码或文本（源码）模式才自动直接编辑**。
+- **修正**：`96-markdown-edit.js` 的初始 `editing` 只恢复内存会话（`docEditSessionForTab`），不再用 `docEditShouldStartEditing`；Markdown 默认始终渲染 `[data-document-markdown]`（h1/strong 等），保留「编辑」按钮，只有 `打开方式 → 代码`（CodeEditBody）或 `纯文本`（PlainBodyHighlight）在 IDE 模式自动进入编辑。`88-json-viewer.js` 默认树视图同样不再自动编辑；新增 `ideAutoEditRef` 仅当 `state.view === 'source'`（非 loading、非 formatView）时自动进入编辑，`switchView('source')` 也直接进入编辑，退出后不自动重入；JSON 默认 `json-view=tree` 仍显示树。CodeFold、ConfigPreview、PlainBodyHighlight、宿主通用 code 视图（源码/代码/文本）保持 IDE 模式直接编辑与不可编辑自动回退。
+- **文件/测试**：`96-markdown-edit.js` 156 行、`88-json-viewer.js` 786 行（仍 ≤800）、`test/edit-mode.test.mjs` 74 行、`test/doc-edit-contract.test.mjs` 84 行；`dist/client.js` 24049 行（90 sections），fold chunks gzip 420,727 B ≤430,080 B。`npm test` **425/425**、`npm run check` 全绿。隔离 DSH + headless Chrome 复测：IDE 模式打开 `notes.md` 得 `docEdit=false`、markdown=true、h1 `Notes` + strong `preview`、有编辑按钮；Open with→代码 `docEdit=true`；→纯文本 `docEdit=true`；再回 Markdown `docEdit=false` 且渲染恢复；打开 `data.json` 得 `docEdit=false`、`data-files-workbench-json-view=tree`；点源码→`docEdit=true`；退出保持源码只读。IDE 下 `demo.js`/`config.txt`/`LICENSE`/`sample.toml` 仍直接编辑；console/page error 0。详见 [DOC-35 v0.3](docs/需求-32-可配置编辑模式与代码视图.md) 与 [审计报告](docs/35-需求审计报告.md)。
+
 ## 0.36.0 — 2026-12-23
 
 ### 新增：可配置编辑模式（标准 / IDE）与宿主通用代码视图编辑（DOC-35）
 
-- **设置**：新增第 17 个全局持久化开关 `features.ideEdit`（默认 `false`）；工作区树菜单 `data-files-workbench-toggle-ide-edit`，19 语言文案 `filesWorkBenchEdit.ideEdit`。标准模式完全保持既有「编辑」按钮与只读默认；开启后对新挂载/重新打开的可编辑预览直接进入编辑器，点击「完成」回到只读阅读视图。切换设置不重挂当前已打开标签。
+- **设置**：新增第 17 个全局持久化开关 `features.ideEdit`（默认 `false`）；工作区树菜单 `data-files-workbench-toggle-ide-edit`，19 语言文案 `filesWorkBenchEdit.ideEdit`。标准模式完全保持既有「编辑」按钮与只读默认；开启后对源码/代码/纯文本视图直接进入编辑器（0.36.0 初版曾误把 Markdown 渲染和 JSON 树也直接编辑，已在 0.36.1 修正：渲染视图保持预览），点击「完成」回到只读阅读视图（0.36.1 语义为准）。切换设置不重挂当前已打开标签。
 - **6 个可编辑载体**：CodeFold、JSON 源码、ConfigPreview、PlainBodyHighlight、Markdown 渲染视图、**宿主通用 Code 视图**均由 `docEditShouldStartEditing` 初始化；`DocumentEditorView` 的 `autoExitOnUnavailable` 使 >1MiB/二进制/读取错误在 IDE 初始挂载时自动 discard 空会话并回退只读，不卡住。`autoSave` 保持独立默认开，dirty/守卫/冲突不变。
 - **宿主代码选项**：新增 `src/client/96-code-edit.js`（103 行）shadow `@deepseek-ai/dsh-client-ui-sidebar-documentpreview/code` body（`priority:-2`，优先于宿主 SourceBody 的 -1）；阅读态复用宿主公开 `CodeBlock`/`languageForPath`（保留宿主 metadata/viewer 菜单/header），编辑态 `DocumentEditorView` + `codeFoldLanguageForPath`；无匹配语言仍可纯文本编辑。标准/IDE 两个模式都可用；已真机验证 `sample.toml`（默认 code 定义）与 Markdown「打开方式→代码」。
 - **测试/文件**：新增 `test/edit-mode.test.mjs`（65 行，3 项）；`doc-edit-model` 加了 IDE 模式默认 false/持久化/autoSave 独立测试；`doc-edit-contract` 更新 6 载体契约；行数变化 `96-doc-edit-store.js` 307、`96-doc-edit-ui.js` 322、`96-doc-edit-strings.js` 209、`96-markdown-edit.js` 154、`25-store.js` 199、`70-files-actions.js` 542、`76-registration.js` 476、`build-client.mjs` 347（90 sections）。`npm test` **425/425**、`npm run check` 全绿；真实隔离 DSH UI：标准模式 `demo.js` 只读点编辑；IDE 模式 `demo.js`/`notes.md`/`data.json`/`config.txt`/`LICENSE`/`sample.toml` 直接编辑并保存/退出；`big.js` 自动回退只读；关闭 IDE 后 `demo.js` 回到只读；console/page error 0。详见 [DOC-35](docs/需求-32-可配置编辑模式与代码视图.md) / [审计](docs/35-需求审计报告.md) / 实现记录 §76.5。

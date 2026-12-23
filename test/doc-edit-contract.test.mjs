@@ -46,7 +46,7 @@ test('official @codemirror/commands drives editing history and keyboard maps', (
   assert.ok(!/\bnew\s+Function\s*\(/.test(core))
 })
 
-test('all editable carriers include the shared editor and IDE-aware edit state', () => {
+test('all editable carriers include the shared editor and edit entry', () => {
   for (const rel of [
     'src/client/83-code-fold-viewer.js', 'src/client/88-json-viewer.js', 'src/client/93-config-viewer.js',
     'src/client/81-code-fold-plain-body.js', 'src/client/96-markdown-edit.js', 'src/client/96-code-edit.js',
@@ -54,7 +54,6 @@ test('all editable carriers include the shared editor and IDE-aware edit state',
     const source = read(rel)
     assert.match(source, /DocumentEditorView/, `${rel}: shared editor`)
     assert.match(source, /data-files-workbench-edit-open/, `${rel}: edit entry`)
-    assert.match(source, /docEditShouldStartEditing/, `${rel}: IDE mode / restored session decides initial editing`)
   }
 })
 

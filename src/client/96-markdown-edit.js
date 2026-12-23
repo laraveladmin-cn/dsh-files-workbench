@@ -71,7 +71,10 @@
       const path = typeof address === 'string' ? navAddressPathOf(address, FILE_PREFIX) ?? '' : ''
       const sessionId = typeof address === 'string' ? navAddressSessionOf(address, FILE_PREFIX) ?? tab.sessionId : tab.sessionId
       const text = content?.kind === 'text' ? content.text : ''
-      const [editing, setEditing] = React.useState(() => docEditShouldStartEditing(sessionId, tab.id, path))
+      /* Rendered Markdown is a reading view even in IDE mode. The Edit button
+       * below still switches to source editing; choosing Open with → Code or
+       * plain text is what opens directly editable in IDE mode. */
+      const [editing, setEditing] = React.useState(() => docEditSessionForTab(sessionId, tab.id, path) !== undefined)
       const [savedText, setSavedText] = React.useState(null)
       const displayText = savedText === null ? text : savedText
       React.useEffect(() => { setSavedText(null) }, [text])
@@ -100,7 +103,6 @@
         return h(DocumentEditorView, {
           sessionId, tabId: tab.id, path, contentId: address,
           language: '', wrap: true, scrollportRef: props.scrollportRef, onExit: finishEdit,
-          autoExitOnUnavailable: getSnapshot().features?.ideEdit === true,
         })
       }
       if (content === undefined || content === null || content.kind !== 'text') return null

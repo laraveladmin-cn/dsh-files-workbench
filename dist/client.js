@@ -3709,7 +3709,7 @@ window.__ModuleLoader__.load({
     /** The plugin's own preview tab type up to 0.3.x, retired in 0.4.0. */
     const LEGACY_PREVIEW_KIND = 'files-workbench-preview'
     const STORAGE_KEY = 'dsh-files-workbench.state.v1'
-    const PLUGIN_VERSION = '0.36.0'
+    const PLUGIN_VERSION = '0.36.1'
     /** The npm package name, also the id the Plugins panel knows the bundle by. */
     const PACKAGE_NAME = 'dsh-files-workbench'
     const CURRENT_KEY = 'current'
@@ -16362,7 +16362,9 @@ window.__ModuleLoader__.load({
       const path = navAddressPathOf(resourceAddress, FILE_PREFIX) ?? ''
       const sessionId = navAddressSessionOf(resourceAddress, FILE_PREFIX) ?? tab.sessionId
       const revision = props.content?.kind === 'renderer' ? props.content.revision : undefined
-      const [editing, setEditing] = React.useState(() => docEditShouldStartEditing(sessionId, tab.id, path))
+      /* The default JSON view is the tree preview, not source: IDE mode only
+       * auto-edits the source view (and the empty/source-only fallback). */
+      const [editing, setEditing] = React.useState(() => docEditSessionForTab(sessionId, tab.id, path) !== undefined)
       const [state, setState] = React.useState({
         phase: 'loading', text: '', version: '', tree: undefined, tokens: [], parseError: undefined,
         baseView: 'source', view: 'source', fallbackAvailable: false, forceJson5: false, forceJson5Path: '',
@@ -16393,6 +16395,16 @@ window.__ModuleLoader__.load({
       stateRef.current = state
       const dataRef = React.useRef({ expanded, searchView })
       const wrapEnabled = props.wrap !== false
+
+      const ideAutoEditRef = React.useRef(getSnapshot().features?.ideEdit === true && docEditSessionForTab(sessionId, tab.id, path) === undefined)
+      React.useEffect(() => {
+        if (ideAutoEditRef.current !== true || editing) return
+        if (state.phase !== 'ready' && state.phase !== 'empty') return
+        if (state.view !== 'source' || state.formatView === true) return
+        ideAutoEditRef.current = false
+        docEditOpen({ sessionId, tabId: tab.id, path, contentId: resourceAddress })
+        setEditing(true)
+      }, [editing, state.phase, state.view, state.formatView, sessionId, tab.id, path, resourceAddress])
 
       // The source tab displays either the untouched raw text or a read-only
       // pretty-printed view of the same parsed tree. Re-tokenize/re-fold the
@@ -16766,6 +16778,13 @@ window.__ModuleLoader__.load({
       const switchView = next => {
         if (next === 'tree' && state.tree === undefined) return
         setState(previous => ({ ...previous, view: next }))
+        /* IDE mode: choosing Source/代码 enters editing directly; Tree stays a
+         * rendered preview. */
+        if (next === 'source' && editing !== true && state.formatView !== true && getSnapshot().features?.ideEdit === true) {
+          ideAutoEditRef.current = false
+          docEditOpen({ sessionId, tabId: tab.id, path, contentId: resourceAddress })
+          setEditing(true)
+        }
       }
       const useJson5 = () => {
         const api = jsonMomoaApi
@@ -16796,6 +16815,7 @@ window.__ModuleLoader__.load({
       const formatDisabled = state.view !== 'source' || state.tree === undefined
       const editAvailable = state.phase === 'ready' || state.phase === 'empty'
       const beginEdit = () => {
+        ideAutoEditRef.current = false
         docEditOpen({ sessionId, tabId: tab.id, path, contentId: resourceAddress })
         setCopyMenu(null)
         setEditing(true)
@@ -20672,7 +20692,10 @@ window.__ModuleLoader__.load({
       const path = typeof address === 'string' ? navAddressPathOf(address, FILE_PREFIX) ?? '' : ''
       const sessionId = typeof address === 'string' ? navAddressSessionOf(address, FILE_PREFIX) ?? tab.sessionId : tab.sessionId
       const text = content?.kind === 'text' ? content.text : ''
-      const [editing, setEditing] = React.useState(() => docEditShouldStartEditing(sessionId, tab.id, path))
+      /* Rendered Markdown is a reading view even in IDE mode. The Edit button
+       * below still switches to source editing; choosing Open with → Code or
+       * plain text is what opens directly editable in IDE mode. */
+      const [editing, setEditing] = React.useState(() => docEditSessionForTab(sessionId, tab.id, path) !== undefined)
       const [savedText, setSavedText] = React.useState(null)
       const displayText = savedText === null ? text : savedText
       React.useEffect(() => { setSavedText(null) }, [text])
@@ -20701,7 +20724,6 @@ window.__ModuleLoader__.load({
         return h(DocumentEditorView, {
           sessionId, tabId: tab.id, path, contentId: address,
           language: '', wrap: true, scrollportRef: props.scrollportRef, onExit: finishEdit,
-          autoExitOnUnavailable: getSnapshot().features?.ideEdit === true,
         })
       }
       if (content === undefined || content === null || content.kind !== 'text') return null

@@ -183,7 +183,9 @@
       const path = navAddressPathOf(resourceAddress, FILE_PREFIX) ?? ''
       const sessionId = navAddressSessionOf(resourceAddress, FILE_PREFIX) ?? tab.sessionId
       const revision = props.content?.kind === 'renderer' ? props.content.revision : undefined
-      const [editing, setEditing] = React.useState(() => docEditShouldStartEditing(sessionId, tab.id, path))
+      /* The default JSON view is the tree preview, not source: IDE mode only
+       * auto-edits the source view (and the empty/source-only fallback). */
+      const [editing, setEditing] = React.useState(() => docEditSessionForTab(sessionId, tab.id, path) !== undefined)
       const [state, setState] = React.useState({
         phase: 'loading', text: '', version: '', tree: undefined, tokens: [], parseError: undefined,
         baseView: 'source', view: 'source', fallbackAvailable: false, forceJson5: false, forceJson5Path: '',
@@ -214,6 +216,16 @@
       stateRef.current = state
       const dataRef = React.useRef({ expanded, searchView })
       const wrapEnabled = props.wrap !== false
+
+      const ideAutoEditRef = React.useRef(getSnapshot().features?.ideEdit === true && docEditSessionForTab(sessionId, tab.id, path) === undefined)
+      React.useEffect(() => {
+        if (ideAutoEditRef.current !== true || editing) return
+        if (state.phase !== 'ready' && state.phase !== 'empty') return
+        if (state.view !== 'source' || state.formatView === true) return
+        ideAutoEditRef.current = false
+        docEditOpen({ sessionId, tabId: tab.id, path, contentId: resourceAddress })
+        setEditing(true)
+      }, [editing, state.phase, state.view, state.formatView, sessionId, tab.id, path, resourceAddress])
 
       // The source tab displays either the untouched raw text or a read-only
       // pretty-printed view of the same parsed tree. Re-tokenize/re-fold the
@@ -587,6 +599,13 @@
       const switchView = next => {
         if (next === 'tree' && state.tree === undefined) return
         setState(previous => ({ ...previous, view: next }))
+        /* IDE mode: choosing Source/代码 enters editing directly; Tree stays a
+         * rendered preview. */
+        if (next === 'source' && editing !== true && state.formatView !== true && getSnapshot().features?.ideEdit === true) {
+          ideAutoEditRef.current = false
+          docEditOpen({ sessionId, tabId: tab.id, path, contentId: resourceAddress })
+          setEditing(true)
+        }
       }
       const useJson5 = () => {
         const api = jsonMomoaApi
@@ -617,6 +636,7 @@
       const formatDisabled = state.view !== 'source' || state.tree === undefined
       const editAvailable = state.phase === 'ready' || state.phase === 'empty'
       const beginEdit = () => {
+        ideAutoEditRef.current = false
         docEditOpen({ sessionId, tabId: tab.id, path, contentId: resourceAddress })
         setCopyMenu(null)
         setEditing(true)
