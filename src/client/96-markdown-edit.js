@@ -23,6 +23,42 @@
       return typeof path === 'string' && /\.(?:md|markdown|mdown|mkdn|mkd|mdwn|mdx)$/iu.test(path)
     }
 
+    /** Likely top-level heading source lines, ignoring fenced code and frontmatter.
+     * Used only to anchor two-way scroll sync; callers fall back to proportional
+     * mapping when the rendered heading count does not match. */
+    function markdownEditSourceHeadings(text) {
+      if (typeof text !== 'string' || text === '') return []
+      const lines = text.split(/\r\n|\r|\n/)
+      let start = 0
+      const frontmatter = MARKDOWN_EDIT_FRONTMATTER.exec(text)
+      if (frontmatter !== null) start = Math.max(0, frontmatter[0].split(/\r\n|\r|\n/).length - 1)
+      const headings = []
+      let fenceChar = ''
+      let fenceLength = 0
+      for (let index = start; index < lines.length; index += 1) {
+        const line = lines[index]
+        const fence = /^ {0,3}(`{3,}|~{3,})/.exec(line)
+        if (fence !== null) {
+          const marker = fence[1]
+          if (fenceChar === '') { fenceChar = marker[0]; fenceLength = marker.length }
+          else if (marker[0] === fenceChar && marker.length >= fenceLength) { fenceChar = ''; fenceLength = 0 }
+          continue
+        }
+        if (fenceChar !== '') continue
+        const atx = /^ {0,3}(#{1,6})(?:[ \t]+|$)/.exec(line)
+        if (atx !== null) { headings.push({ line: index + 1, level: atx[1].length }); continue }
+        if (index + 1 < lines.length && /[^ \t]/.test(line) && !/^ {0,3}(?:>|#{1,6}(?:\s|$))/.test(line)
+          && !/^ {0,3}(?:[-*+] |\d+[.)] |>)/.test(line)) {
+          const setext = /^ {0,3}(=+|-+)[ \t]*$/.exec(lines[index + 1])
+          if (setext !== null) {
+            headings.push({ line: index + 1, level: setext[1][0] === '=' ? 1 : 2 })
+            index += 1
+          }
+        }
+      }
+      return headings
+    }
+
     function markdownEditIsAbsolutePath(path) {
       return path.startsWith('/') || /^[A-Za-z]:[/\\]/.test(path) || path.startsWith('\\\\')
     }
@@ -53,7 +89,7 @@
     const MARKDOWN_EDIT_STYLE = {
       root: { display: 'flex', flexDirection: 'column', minWidth: 0 },
       document: {
-        minWidth: 0, padding: '10px 12px', fontFamily: 'var(--dsw-font, inherit)', whiteSpace: 'normal',
+        minWidth: 0, boxSizing: 'border-box', padding: '16px 20px 24px', fontFamily: 'var(--dsw-font, inherit)', whiteSpace: 'normal',
       },
       frontmatter: {
         margin: '0 0 16px', padding: '10px 12px', border: '0.5px solid var(--dsw-alias-border-l2)',

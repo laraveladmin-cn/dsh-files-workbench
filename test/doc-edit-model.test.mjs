@@ -17,7 +17,7 @@ const FORMATS = [
 const EDIT_KEYS = [
   'ideEdit', 'edit', 'save', 'saving', 'saved', 'clean', 'dirty', 'conflict', 'reloadDisk', 'copyDraft',
   'copied', 'copyFailed', 'exit', 'discard', 'confirmDiscard', 'undo', 'redo', 'autoSave',
-  'blockedClose', 'tooLarge', 'binary', 'loadFailed', 'editorLabel', 'retry',
+  'blockedClose', 'tooLarge', 'binary', 'loadFailed', 'editorLabel', 'retry', 'markdownPreview',
 ]
 
 function modelApi() {

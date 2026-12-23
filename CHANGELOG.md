@@ -1,5 +1,15 @@
 # 变更记录 · Changelog
 
+## 0.37.1 — 2026-12-23
+
+### 增强：Markdown 编辑预览可开关、预览区留白、双向平滑滚动同步
+
+- **用户要求**：Markdown 源码编辑的左右预览要可以按需开关（给按钮）；右侧内容预览缺 padding、不好看；预览滚动要和编辑位置对应，做到丝滑同步。
+- **预览开关**：`96-doc-edit-ui.js`（486 行）为 Markdown 编辑工具栏增加「预览」按钮 `data-files-workbench-markdown-preview-toggle`（`aria-pressed`，19 语言 `markdownPreview`，`96-doc-edit-strings.js` 228 行）；默认开启，点一下关闭后编辑器占满全宽，再点恢复 50/50 分栏。root 带 `data-files-workbench-markdown-preview=open|closed`。**关键（UI 测试发现的 bug）**：预览开关必须保持 Markdown split wrapper 常驻，只条件挂载预览子节点；若关闭时把 wrapper 换成 editorHost 同类型 div，React 会复用外层并把 CodeMirror 子节点清掉导致编辑器消失。已改为 wrapper 始终存在，仅 `data-files-workbench-markdown-split` 属性在关闭时移除，CodeMirror 实例保持挂载。
+- **留白**：右侧 `[data-files-workbench-markdown-split-preview]` 加 `padding: 16px 20px 24px`（`box-sizing:border-box`）；Markdown 渲染阅读 view 同步改为 `16px 20px 24px`，不再贴边。
+- **滚动同步（主流 line-anchor 思路）**：`96-markdown-edit.js`（176 行）新增 `markdownEditSourceHeadings(text)`：忽略 frontmatter 与 fenced code，识别 ATX / setext 标题的行号；`96-doc-edit-ui.js` 的 scroll-sync effect：源标题数与预览 `h1..h6` 数一致时，用预览标题的 `getBoundingClientRect` 建 `{sourceLine, previewTop}` 锚点，按段线性插值（等价于主流编辑器的 source-line marker + anchor interpolation；无匹配时退回整篇比例）。编辑→预览用 `view.lineBlockAtHeight(view.scrollDOM.scrollTop)` 得到 top line 并映射 preview.scrollTop；预览→编辑用 topToLine + `view.lineBlockAt(docLine.from).top` 回设 scrollTop。两向 scroll listener 均 passive，coalesce 到一个 `requestAnimationFrame`；120ms owner/suppress guard 屏蔽程序性 scroll 的反馈回路，不用会抖动/滞后的 `scrollTo({behavior:'smooth'})` 动画；文本每次变化和重新开启预览后再对齐一次。编辑、预览独立滚动均保持。
+- **验证**：`npm test` **431/431**、`npm run check` 全绿；`test/markdown-edit.test.mjs` 118 行 7 项（新增 source headings 测试 + toggle/padding/rAF 双向同步契约）。隔离 DSH 0.3.0-rc.4 + headless Chrome（`DSH_HOME=/tmp/fw-scroll-home`，port 63959，long.md 451 行 / 26 标题）：splitPreview 计算 padding `[16px,20px,24px,20px]`；编辑器 7 档 scroll 比值下 preview.scrollTop 从 2881 连续增到 41562（无回退）；预览滚到 Section 12 后 editor scrollTop 由 36265→18848 且可见首行是 `## Section 12`，350ms 后两向无振荡；点「预览」后 split=false、aria-pressed=false、state=closed（CodeMirror 仍在），再点恢复 split=true/state=open、preview 重新对齐到 Section 12 附近，padding 保持；console/page error 0。截图 `/tmp/fw-scroll-on.png`、`/tmp/fw-scroll-off.png`（测后清理临时环境）。
+
 ## 0.37.0 — 2026-12-23
 
 ### 调整：Markdown 渲染预览去掉「编辑」按钮；Markdown 源码编辑支持左编辑右实时预览

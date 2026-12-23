@@ -16,7 +16,7 @@ function markdownEditApi() {
   const start = source.indexOf('const MARKDOWN_EDIT_BODY_ID')
   const end = source.indexOf('const MARKDOWN_EDIT_STYLE')
   assert.ok(start >= 0 && end > start)
-  return new Function(source.slice(start, end) + '\nreturn { MARKDOWN_EDIT_BODY_ID, markdownEditSplitFrontmatter, markdownEditImageUrl, markdownEditIsMarkdownPath }')()
+  return new Function(source.slice(start, end) + '\nreturn { MARKDOWN_EDIT_BODY_ID, markdownEditSplitFrontmatter, markdownEditImageUrl, markdownEditIsMarkdownPath, markdownEditSourceHeadings }')()
 }
 
 test('Markdown frontmatter splitter keeps CRLF/BOM and only takes a closed leading block', () => {
@@ -74,12 +74,45 @@ test('Markdown source editing mounts a 50/50 live preview next to the shared edi
   const ui = read('src/client/96-doc-edit-ui.js')
   assert.match(ui, /const markdownSplit = isEditing && typeof markdownEditIsMarkdownPath === 'function' && markdownEditIsMarkdownPath\(props\.path\)/)
   assert.match(ui, /splitEditor: \{ flex: '1 1 50%'/)
-  assert.match(ui, /splitPreview: \{ flex: '1 1 50%'/)
-  assert.match(ui, /'data-files-workbench-markdown-split': ''/)
+  assert.match(ui, /splitPreview: \{/)
+  assert.match(ui, /'data-files-workbench-markdown-split': showMarkdownPreview \? '' : undefined/)
   assert.match(ui, /'data-files-workbench-markdown-split-preview': ''/)
   assert.match(ui, /h\(MarkdownEditPreview, \{ text: snapshot\.text, path: props\.path, streaming: false \}\)/)
   const md = read('src/client/96-markdown-edit.js')
   assert.match(md, /function markdownEditIsMarkdownPath\(path\)/)
   assert.match(md, /function MarkdownEditPreview\(props\)/)
   assert.match(md, /h\(MarkdownText, \{/)
+})
+
+test('Markdown scroll anchors ignore frontmatter/fenced code and include ATX and setext headings', () => {
+  const headings = markdownEditApi().markdownEditSourceHeadings
+  const source = [
+    '---', 'title: Demo', '---', '# Title', '', '```md', '# not a heading', '```', '',
+    'Chapter', '-------', '#### Deep',
+  ].join('\n')
+  assert.deepEqual(headings(source), [
+    { line: 4, level: 1 },
+    { line: 10, level: 2 },
+    { line: 12, level: 4 },
+  ])
+  assert.deepEqual(headings(''), [])
+  assert.deepEqual(headings('```\n# only a fence\n```\n'), [])
+})
+
+test('Markdown split can toggle live preview, pads content, and wires rAF two-way scroll sync', () => {
+  const ui = read('src/client/96-doc-edit-ui.js')
+  assert.match(ui, /'data-files-workbench-markdown-preview-toggle': ''/)
+  assert.match(ui, /'aria-pressed': markdownPreviewOpen \? 'true' : 'false'/)
+  assert.match(ui, /onClick: \(\) => setMarkdownPreviewOpen\(value => !value\)/)
+  assert.match(ui, /const showMarkdownPreview = markdownSplit === true && markdownPreviewOpen === true/)
+  assert.match(ui, /'data-files-workbench-markdown-preview': markdownSplit \? \(showMarkdownPreview \? 'open' : 'closed'\) : undefined/)
+  assert.match(ui, /splitPreview: \{\n\s+flex: '1 1 50%'[^\n]*\n\s+padding: '16px 20px 24px'/)
+  assert.match(ui, /markdownEditSourceHeadings\(text\)/)
+  assert.match(ui, /lineBlockAtHeight/)
+  assert.match(ui, /if \(raf === 0\) raf = requestAnimationFrame\(run\)/)
+  assert.match(ui, /view\.scrollDOM\.addEventListener\('scroll', onEditorScroll, \{ passive: true \}\)/)
+  assert.match(ui, /preview\.addEventListener\('scroll', onPreviewScroll, \{ passive: true \}\)/)
+  assert.match(ui, /if \(lastSource !== '' && lastSource !== source && stamp < suppressUntil\) return/)
+  assert.match(ui, /markdownScrollSyncRef\.current = \(\) => schedule\('editor'\)/)
+  assert.match(ui, /markdownPreviewRef = React\.useRef\(null\)/)
 })

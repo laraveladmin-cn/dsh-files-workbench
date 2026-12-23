@@ -3709,7 +3709,7 @@ window.__ModuleLoader__.load({
     /** The plugin's own preview tab type up to 0.3.x, retired in 0.4.0. */
     const LEGACY_PREVIEW_KIND = 'files-workbench-preview'
     const STORAGE_KEY = 'dsh-files-workbench.state.v1'
-    const PLUGIN_VERSION = '0.37.0'
+    const PLUGIN_VERSION = '0.37.1'
     /** The npm package name, also the id the Plugins panel knows the bundle by. */
     const PACKAGE_NAME = 'dsh-files-workbench'
     const CURRENT_KEY = 'current'
@@ -19599,6 +19599,7 @@ window.__ModuleLoader__.load({
     const DOC_EDIT_STRINGS = {
       zh: {
         ideEdit: 'IDE 模式（打开即可编辑）',
+        markdownPreview: '预览',
         edit: '编辑', save: '保存', saving: '保存中…', saved: '已保存', clean: '未修改',
         dirty: '未保存修改', conflict: '文件已在磁盘上变更', reloadDisk: '重新加载磁盘版本',
         copyDraft: '复制草稿', copied: '已复制', copyFailed: '复制失败', exit: '完成',
@@ -19609,6 +19610,7 @@ window.__ModuleLoader__.load({
       },
       'zh-Hant': {
         ideEdit: 'IDE 模式（開啟即可編輯）',
+        markdownPreview: '預覽',
         edit: '編輯', save: '儲存', saving: '儲存中…', saved: '已儲存', clean: '未修改',
         dirty: '未儲存的修改', conflict: '檔案已在磁碟上變更', reloadDisk: '重新載入磁碟版本',
         copyDraft: '複製草稿', copied: '已複製', copyFailed: '複製失敗', exit: '完成',
@@ -19619,6 +19621,7 @@ window.__ModuleLoader__.load({
       },
       en: {
         ideEdit: 'IDE mode (edit on open)',
+        markdownPreview: 'Preview',
         edit: 'Edit', save: 'Save', saving: 'Saving…', saved: 'Saved', clean: 'No changes',
         dirty: 'Unsaved changes', conflict: 'File changed on disk', reloadDisk: 'Reload disk version',
         copyDraft: 'Copy draft', copied: 'Copied', copyFailed: 'Copy failed', exit: 'Done',
@@ -19629,6 +19632,7 @@ window.__ModuleLoader__.load({
       },
       ar: {
         ideEdit: 'وضع IDE (تحرير عند الفتح)',
+        markdownPreview: 'معاينة',
         edit: 'تحرير', save: 'حفظ', saving: 'جارٍ الحفظ…', saved: 'تم الحفظ', clean: 'لا تغييرات',
         dirty: 'تغييرات غير محفوظة', conflict: 'تغيّر الملف على القرص', reloadDisk: 'إعادة التحميل من القرص',
         copyDraft: 'نسخ المسودة', copied: 'تم النسخ', copyFailed: 'فشل النسخ', exit: 'تم',
@@ -19639,6 +19643,7 @@ window.__ModuleLoader__.load({
       },
       de: {
         ideEdit: 'IDE-Modus (beim Öffnen bearbeiten)',
+        markdownPreview: 'Vorschau',
         edit: 'Bearbeiten', save: 'Speichern', saving: 'Speichern…', saved: 'Gespeichert', clean: 'Unverändert',
         dirty: 'Ungespeicherte Änderungen', conflict: 'Datei auf dem Datenträger geändert', reloadDisk: 'Vom Datenträger neu laden',
         copyDraft: 'Entwurf kopieren', copied: 'Kopiert', copyFailed: 'Kopieren fehlgeschlagen', exit: 'Fertig',
@@ -19649,6 +19654,7 @@ window.__ModuleLoader__.load({
       },
       es: {
         ideEdit: 'Modo IDE (editar al abrir)',
+        markdownPreview: 'Vista previa',
         edit: 'Editar', save: 'Guardar', saving: 'Guardando…', saved: 'Guardado', clean: 'Sin cambios',
         dirty: 'Cambios sin guardar', conflict: 'El archivo cambió en el disco', reloadDisk: 'Recargar versión del disco',
         copyDraft: 'Copiar borrador', copied: 'Copiado', copyFailed: 'No se pudo copiar', exit: 'Listo',
@@ -19659,6 +19665,7 @@ window.__ModuleLoader__.load({
       },
       fr: {
         ideEdit: 'Mode IDE (modifier à l’ouverture)',
+        markdownPreview: 'Aperçu',
         edit: 'Modifier', save: 'Enregistrer', saving: 'Enregistrement…', saved: 'Enregistré', clean: 'Aucune modification',
         dirty: 'Modifications non enregistrées', conflict: 'Le fichier a changé sur le disque', reloadDisk: 'Recharger depuis le disque',
         copyDraft: 'Copier le brouillon', copied: 'Copié', copyFailed: 'Échec de la copie', exit: 'Terminé',
@@ -19669,6 +19676,7 @@ window.__ModuleLoader__.load({
       },
       hi: {
         ideEdit: 'IDE मोड (खोलते ही संपादन)',
+        markdownPreview: 'पूर्वावलोकन',
         edit: 'संपादित करें', save: 'सहेजें', saving: 'सहेज रहे हैं…', saved: 'सहेजा गया', clean: 'कोई बदलाव नहीं',
         dirty: 'असहेजे बदलाव', conflict: 'डिस्क पर फ़ाइल बदल गई', reloadDisk: 'डिस्क संस्करण फिर लोड करें',
         copyDraft: 'ड्राफ़्ट कॉपी करें', copied: 'कॉपी किया गया', copyFailed: 'कॉपी विफल', exit: 'पूरा',
@@ -19679,6 +19687,7 @@ window.__ModuleLoader__.load({
       },
       id: {
         ideEdit: 'Mode IDE (edit saat dibuka)',
+        markdownPreview: 'Pratinjau',
         edit: 'Edit', save: 'Simpan', saving: 'Menyimpan…', saved: 'Tersimpan', clean: 'Tidak ada perubahan',
         dirty: 'Perubahan belum disimpan', conflict: 'Berkas berubah di disk', reloadDisk: 'Muat ulang versi disk',
         copyDraft: 'Salin draf', copied: 'Tersalin', copyFailed: 'Gagal menyalin', exit: 'Selesai',
@@ -19689,6 +19698,7 @@ window.__ModuleLoader__.load({
       },
       it: {
         ideEdit: 'Modalità IDE (modifica all’apertura)',
+        markdownPreview: 'Anteprima',
         edit: 'Modifica', save: 'Salva', saving: 'Salvataggio…', saved: 'Salvato', clean: 'Nessuna modifica',
         dirty: 'Modifiche non salvate', conflict: 'Il file è cambiato su disco', reloadDisk: 'Ricarica dal disco',
         copyDraft: 'Copia bozza', copied: 'Copiato', copyFailed: 'Copia non riuscita', exit: 'Fatto',
@@ -19699,6 +19709,7 @@ window.__ModuleLoader__.load({
       },
       ja: {
         ideEdit: 'IDE モード（開いたら編集）',
+        markdownPreview: 'プレビュー',
         edit: '編集', save: '保存', saving: '保存中…', saved: '保存済み', clean: '変更なし',
         dirty: '未保存の変更', conflict: 'ディスク上のファイルが変更されました', reloadDisk: 'ディスクの版を再読み込み',
         copyDraft: '下書きをコピー', copied: 'コピーしました', copyFailed: 'コピーに失敗しました', exit: '完了',
@@ -19709,6 +19720,7 @@ window.__ModuleLoader__.load({
       },
       ko: {
         ideEdit: 'IDE 모드(열자마자 편집)',
+        markdownPreview: '미리보기',
         edit: '편집', save: '저장', saving: '저장 중…', saved: '저장됨', clean: '변경 없음',
         dirty: '저장하지 않은 변경', conflict: '디스크의 파일이 변경됨', reloadDisk: '디스크 버전 다시 불러오기',
         copyDraft: '초안 복사', copied: '복사됨', copyFailed: '복사 실패', exit: '완료',
@@ -19719,6 +19731,7 @@ window.__ModuleLoader__.load({
       },
       nl: {
         ideEdit: 'IDE-modus (bewerken bij openen)',
+        markdownPreview: 'Voorvertoning',
         edit: 'Bewerken', save: 'Opslaan', saving: 'Opslaan…', saved: 'Opgeslagen', clean: 'Geen wijzigingen',
         dirty: 'Niet-opgeslagen wijzigingen', conflict: 'Bestand gewijzigd op schijf', reloadDisk: 'Schijfversie herladen',
         copyDraft: 'Concept kopiëren', copied: 'Gekopieerd', copyFailed: 'Kopiëren mislukt', exit: 'Klaar',
@@ -19729,6 +19742,7 @@ window.__ModuleLoader__.load({
       },
       pl: {
         ideEdit: 'Tryb IDE (edytuj przy otwarciu)',
+        markdownPreview: 'Podgląd',
         edit: 'Edytuj', save: 'Zapisz', saving: 'Zapisywanie…', saved: 'Zapisano', clean: 'Brak zmian',
         dirty: 'Niezapisane zmiany', conflict: 'Plik zmienił się na dysku', reloadDisk: 'Wczytaj ponownie wersję z dysku',
         copyDraft: 'Kopiuj szkic', copied: 'Skopiowano', copyFailed: 'Nie udało się skopiować', exit: 'Gotowe',
@@ -19739,6 +19753,7 @@ window.__ModuleLoader__.load({
       },
       pt: {
         ideEdit: 'Modo IDE (editar ao abrir)',
+        markdownPreview: 'Visualização',
         edit: 'Editar', save: 'Salvar', saving: 'Salvando…', saved: 'Salvo', clean: 'Sem alterações',
         dirty: 'Alterações não salvas', conflict: 'O arquivo mudou no disco', reloadDisk: 'Recarregar versão do disco',
         copyDraft: 'Copiar rascunho', copied: 'Copiado', copyFailed: 'Falha ao copiar', exit: 'Concluído',
@@ -19749,6 +19764,7 @@ window.__ModuleLoader__.load({
       },
       ru: {
         ideEdit: 'Режим IDE (редактирование при открытии)',
+        markdownPreview: 'Предпросмотр',
         edit: 'Редактировать', save: 'Сохранить', saving: 'Сохранение…', saved: 'Сохранено', clean: 'Нет изменений',
         dirty: 'Несохранённые изменения', conflict: 'Файл изменён на диске', reloadDisk: 'Загрузить версию с диска',
         copyDraft: 'Копировать черновик', copied: 'Скопировано', copyFailed: 'Не удалось скопировать', exit: 'Готово',
@@ -19759,6 +19775,7 @@ window.__ModuleLoader__.load({
       },
       th: {
         ideEdit: 'โหมด IDE (แก้ไขเมื่อเปิด)',
+        markdownPreview: 'ดูตัวอย่าง',
         edit: 'แก้ไข', save: 'บันทึก', saving: 'กำลังบันทึก…', saved: 'บันทึกแล้ว', clean: 'ไม่มีการเปลี่ยนแปลง',
         dirty: 'การเปลี่ยนแปลงที่ยังไม่บันทึก', conflict: 'ไฟล์เปลี่ยนแปลงบนดิสก์', reloadDisk: 'โหลดเวอร์ชันจากดิสก์ใหม่',
         copyDraft: 'คัดลอกฉบับร่าง', copied: 'คัดลอกแล้ว', copyFailed: 'คัดลอกไม่สำเร็จ', exit: 'เสร็จสิ้น',
@@ -19769,6 +19786,7 @@ window.__ModuleLoader__.load({
       },
       tr: {
         ideEdit: 'IDE modu (açınca düzenle)',
+        markdownPreview: 'Önizleme',
         edit: 'Düzenle', save: 'Kaydet', saving: 'Kaydediliyor…', saved: 'Kaydedildi', clean: 'Değişiklik yok',
         dirty: 'Kaydedilmemiş değişiklikler', conflict: 'Dosya diskte değişti', reloadDisk: 'Disk sürümünü yeniden yükle',
         copyDraft: 'Taslağı kopyala', copied: 'Kopyalandı', copyFailed: 'Kopyalanamadı', exit: 'Tamam',
@@ -19779,6 +19797,7 @@ window.__ModuleLoader__.load({
       },
       vi: {
         ideEdit: 'Chế độ IDE (chỉnh sửa khi mở)',
+        markdownPreview: 'Xem trước',
         edit: 'Chỉnh sửa', save: 'Lưu', saving: 'Đang lưu…', saved: 'Đã lưu', clean: 'Không có thay đổi',
         dirty: 'Thay đổi chưa lưu', conflict: 'Tệp đã thay đổi trên đĩa', reloadDisk: 'Tải lại phiên bản trên đĩa',
         copyDraft: 'Sao chép bản nháp', copied: 'Đã sao chép', copyFailed: 'Sao chép thất bại', exit: 'Xong',
@@ -20357,7 +20376,10 @@ window.__ModuleLoader__.load({
       editorHost: { flex: '1 1 auto', minHeight: 0, minWidth: 0, overflow: 'hidden' },
       split: { display: 'flex', flex: '1 1 auto', alignItems: 'stretch', minHeight: 0, minWidth: 0, width: '100%', overflow: 'hidden' },
       splitEditor: { flex: '1 1 50%', minHeight: 0, minWidth: 0, height: '100%', overflow: 'hidden', borderRight: '1px solid var(--dsw-alias-border-l1, transparent)' },
-      splitPreview: { flex: '1 1 50%', minHeight: 0, minWidth: 0, overflow: 'auto', background: 'var(--dsw-alias-bg-base, transparent)' },
+      splitPreview: {
+        flex: '1 1 50%', minHeight: 0, minWidth: 0, overflow: 'auto', boxSizing: 'border-box',
+        padding: '16px 20px 24px', background: 'var(--dsw-alias-bg-base, transparent)',
+      },
       statusBody: { padding: 14, color: 'var(--dsw-alias-label-tertiary, inherit)', fontSize: 13, lineHeight: 1.5 },
     }
 
@@ -20397,6 +20419,10 @@ window.__ModuleLoader__.load({
       const [confirmDiscard, setConfirmDiscard] = React.useState(false)
       const [copyNotice, setCopyNotice] = React.useState('')
       const [reloadBusy, setReloadBusy] = React.useState(false)
+      const markdownPreviewRef = React.useRef(null)
+      const markdownScrollSyncRef = React.useRef(null)
+      const [markdownPreviewOpen, setMarkdownPreviewOpen] = React.useState(true)
+      const [editorMounted, setEditorMounted] = React.useState(0)
 
       React.useEffect(() => { void docEditLoad(session) }, [session])
       React.useEffect(() => { setConfirmDiscard(false) }, [snapshot.text])
@@ -20471,6 +20497,7 @@ window.__ModuleLoader__.load({
             try { propsRef.current.scrollportRef(controller.scrollDOM) } catch (_error) { /* host may be gone */ }
           }
           controller.focus()
+          setEditorMounted(value => value + 1)
         }
         void mount().catch(error => {
           if (cancelled) return
@@ -20536,6 +20563,139 @@ window.__ModuleLoader__.load({
       const isEditing = snapshot.phase === 'editing'
       /* Markdown source editing (Code / plain-text views): live preview on the right. */
       const markdownSplit = isEditing && typeof markdownEditIsMarkdownPath === 'function' && markdownEditIsMarkdownPath(props.path)
+      const showMarkdownPreview = markdownSplit === true && markdownPreviewOpen === true
+      /* 0.37.1: two-way scroll sync for the Markdown split. Mainstream editors
+       * map source lines to rendered blocks (VS Code/Joplin attach source-line
+       * markers; BoltDown falls back to anchor interpolation). The host's public
+       * MarkdownText exposes no source-line markers, so we use its rendered
+       * heading elements as stable anchors (verified by matching heading count
+       * against a fence/frontmatter-aware source scan), interpolate between
+       * anchors, and fall back to whole-document ratio when anchors are not
+       * available. Scroll handlers coalesce into one rAF and guard against
+       * programmatic-scroll feedback loops; no smooth-scroll animation is used
+       * because that lags/oscillates when both panes emit scroll events. */
+      React.useEffect(() => {
+        if (showMarkdownPreview !== true || editorMounted === 0) return undefined
+        const controller = controllerRef.current
+        const preview = markdownPreviewRef.current
+        if (controller === undefined || preview === null) return undefined
+        const view = controller.view
+        if (view === undefined || typeof view.lineBlockAtHeight !== 'function') return undefined
+        let disposed = false
+        let raf = 0
+        let pendingSource = ''
+        let lastSource = ''
+        let suppressUntil = 0
+        const now = () => (typeof performance !== 'undefined' && typeof performance.now === 'function' ? performance.now() : Date.now())
+        const clamp = (value, low, high) => Math.max(low, Math.min(high, value))
+        const anchorsFor = () => {
+          const text = session.getSnapshot().text
+          const totalLines = Math.max(1, text.split(/\r\n|\r|\n/).length)
+          const maxPreview = Math.max(0, preview.scrollHeight - preview.clientHeight)
+          const maxEditor = Math.max(0, view.scrollDOM.scrollHeight - view.scrollDOM.clientHeight)
+          const points = [{ line: 1, top: 0 }]
+          const headings = typeof markdownEditSourceHeadings === 'function' ? markdownEditSourceHeadings(text) : []
+          const rendered = Array.from(preview.querySelectorAll('h1,h2,h3,h4,h5,h6'))
+          if (headings.length > 0 && headings.length === rendered.length) {
+            for (let index = 0; index < headings.length; index += 1) {
+              const item = headings[index]
+              const node = rendered[index]
+              const top = clamp(node.getBoundingClientRect().top - preview.getBoundingClientRect().top + preview.scrollTop, 0, maxPreview)
+              const previous = points[points.length - 1]
+              if (item.line <= previous.line || top < previous.top) continue
+              points.push({ line: item.line, top })
+            }
+          }
+          const last = points[points.length - 1]
+          if (last.line < totalLines) points.push({ line: totalLines, top: maxPreview })
+          if (points.length === 1) return { points: [{ line: 1, top: 0 }, { line: Math.max(2, totalLines), top: maxPreview }], totalLines, maxPreview, maxEditor }
+          return { points, totalLines, maxPreview, maxEditor }
+        }
+        const lineToTop = (anchors, line) => {
+          const points = anchors.points
+          if (points.length < 2) return 0
+          if (line <= points[0].line) return points[0].top
+          for (let index = 0; index < points.length - 1; index += 1) {
+            const a = points[index]
+            const b = points[index + 1]
+            if (line > b.line) continue
+            const span = b.line - a.line
+            if (span <= 0) return b.top
+            return a.top + (b.top - a.top) * clamp((line - a.line) / span, 0, 1)
+          }
+          return points[points.length - 1].top
+        }
+        const topToLine = (anchors, top) => {
+          const points = anchors.points
+          if (points.length < 2) return 1
+          for (let index = 0; index < points.length - 1; index += 1) {
+            const a = points[index]
+            const b = points[index + 1]
+            if (top > b.top) continue
+            const span = b.top - a.top
+            if (span <= 0) return b.line
+            return a.line + (b.line - a.line) * clamp((top - a.top) / span, 0, 1)
+          }
+          return points[points.length - 1].line
+        }
+        const syncFromEditor = anchors => {
+          let line = 1
+          try {
+            const block = view.lineBlockAtHeight(Math.max(0, view.scrollDOM.scrollTop))
+            line = view.state.doc.lineAt(block.from).number
+          } catch (_error) { /* view changed between rAF and scroll */ }
+          const top = clamp(lineToTop(anchors, line), 0, anchors.maxPreview)
+          if (Math.abs(preview.scrollTop - top) >= 1) preview.scrollTop = top
+        }
+        const syncFromPreview = anchors => {
+          const line = clamp(Math.round(topToLine(anchors, preview.scrollTop)), 1, anchors.totalLines)
+          let top = 0
+          try {
+            top = clamp(view.lineBlockAt(view.state.doc.line(line).from).top, 0, anchors.maxEditor)
+          } catch (_error) { return }
+          if (Math.abs(view.scrollDOM.scrollTop - top) >= 1) view.scrollDOM.scrollTop = top
+        }
+        const run = () => {
+          raf = 0
+          if (disposed) return
+          const source = pendingSource
+          pendingSource = ''
+          const anchors = anchorsFor()
+          if (source === 'editor') syncFromEditor(anchors)
+          else if (source === 'preview') syncFromPreview(anchors)
+        }
+        const schedule = source => {
+          if (disposed) return
+          const stamp = now()
+          if (lastSource !== '' && lastSource !== source && stamp < suppressUntil) return
+          lastSource = source
+          suppressUntil = stamp + 120
+          pendingSource = source
+          if (raf === 0) raf = requestAnimationFrame(run)
+        }
+        const onEditorScroll = () => schedule('editor')
+        const onPreviewScroll = () => schedule('preview')
+        view.scrollDOM.addEventListener('scroll', onEditorScroll, { passive: true })
+        preview.addEventListener('scroll', onPreviewScroll, { passive: true })
+        markdownScrollSyncRef.current = () => schedule('editor')
+        schedule('editor')
+        return () => {
+          disposed = true
+          markdownScrollSyncRef.current = null
+          if (raf !== 0) cancelAnimationFrame(raf)
+          view.scrollDOM.removeEventListener('scroll', onEditorScroll)
+          preview.removeEventListener('scroll', onPreviewScroll)
+        }
+      }, [showMarkdownPreview, editorMounted, session])
+
+      React.useEffect(() => {
+        if (showMarkdownPreview !== true) return undefined
+        const frame = requestAnimationFrame(() => {
+          if (markdownScrollSyncRef.current !== null) markdownScrollSyncRef.current()
+        })
+        return () => cancelAnimationFrame(frame)
+      }, [snapshot.text, showMarkdownPreview])
+
       const busy = snapshot.saving === true
       const canSave = isEditing && snapshot.dirty === true && busy !== true && snapshot.conflict !== true && mountError === ''
       const canDiscard = isEditing && (snapshot.dirty === true || snapshot.saving === true || snapshot.conflict === true)
@@ -20554,6 +20714,12 @@ window.__ModuleLoader__.load({
         h('span', { style: docEditStyle.status, role: 'status', 'data-files-workbench-edit-status': snapshot.status },
           status),
         h('span', { style: docEditStyle.spacer }),
+        markdownSplit ? h('button', {
+          type: 'button', style: markdownPreviewOpen ? docEditStyle.activeButton : docEditStyle.button,
+          'aria-pressed': markdownPreviewOpen ? 'true' : 'false', 'data-files-workbench-markdown-preview-toggle': '',
+          title: docEditText('markdownPreview'), 'aria-label': docEditText('markdownPreview'),
+          onClick: () => setMarkdownPreviewOpen(value => !value),
+        }, docEditText('markdownPreview')) : null,
         isEditing ? h('button', {
           type: 'button', style: canSave ? docEditStyle.button : docEditStyle.disabledButton, disabled: !canSave,
           'data-files-workbench-edit-save': '', onClick: onSaveClick, 'aria-label': docEditText('save'), title: docEditText('save'),
@@ -20610,16 +20776,22 @@ window.__ModuleLoader__.load({
       let body
       if (isEditing) {
         const editorHost = h('div', {
-          ref: hostRef, style: markdownSplit ? docEditStyle.splitEditor : docEditStyle.editorHost,
+          ref: hostRef, style: showMarkdownPreview ? docEditStyle.splitEditor : docEditStyle.editorHost,
           'data-files-workbench-doc-edit-host': '',
         })
+        /* Keep this wrapper mounted for both open and closed preview states so
+         * React never repurposes the ref-carrying editor host node: toggling
+         * must only add/remove the preview child, never remount CodeMirror. */
         body = markdownSplit
-          ? h('div', { style: docEditStyle.split, 'data-files-workbench-markdown-split': '' },
-            editorHost,
-            h('div', {
-              style: docEditStyle.splitPreview, 'data-files-workbench-markdown-split-preview': '',
-              role: 'region', 'aria-label': 'Markdown',
-            }, h(MarkdownEditPreview, { text: snapshot.text, path: props.path, streaming: false })))
+          ? h('div', {
+            style: docEditStyle.split,
+            'data-files-workbench-markdown-split': showMarkdownPreview ? '' : undefined,
+          },
+          editorHost,
+          showMarkdownPreview ? h('div', {
+            ref: markdownPreviewRef, style: docEditStyle.splitPreview, 'data-files-workbench-markdown-split-preview': '',
+            role: 'region', 'aria-label': 'Markdown',
+          }, h(MarkdownEditPreview, { text: snapshot.text, path: props.path, streaming: false })) : null)
           : editorHost
       } else if (snapshot.phase === 'loading') {
         body = h('div', { style: docEditStyle.statusBody, role: 'status' }, codeFoldText('loading'))
@@ -20639,6 +20811,7 @@ window.__ModuleLoader__.load({
         'data-files-workbench-edit-state': snapshot.phase,
         'data-files-workbench-edit-dirty': snapshot.dirty === true ? 'true' : 'false',
         'data-files-workbench-edit-language': typeof props.language === 'string' && props.language !== '' ? props.language : 'plain',
+        'data-files-workbench-markdown-preview': markdownSplit ? (showMarkdownPreview ? 'open' : 'closed') : undefined,
       }, toolbar, h('div', {
         'data-files-workbench-edit-notices': '', style: { display: 'contents' },
       }, ...notices), body)
@@ -20667,6 +20840,42 @@ window.__ModuleLoader__.load({
 
     function markdownEditIsMarkdownPath(path) {
       return typeof path === 'string' && /\.(?:md|markdown|mdown|mkdn|mkd|mdwn|mdx)$/iu.test(path)
+    }
+
+    /** Likely top-level heading source lines, ignoring fenced code and frontmatter.
+     * Used only to anchor two-way scroll sync; callers fall back to proportional
+     * mapping when the rendered heading count does not match. */
+    function markdownEditSourceHeadings(text) {
+      if (typeof text !== 'string' || text === '') return []
+      const lines = text.split(/\r\n|\r|\n/)
+      let start = 0
+      const frontmatter = MARKDOWN_EDIT_FRONTMATTER.exec(text)
+      if (frontmatter !== null) start = Math.max(0, frontmatter[0].split(/\r\n|\r|\n/).length - 1)
+      const headings = []
+      let fenceChar = ''
+      let fenceLength = 0
+      for (let index = start; index < lines.length; index += 1) {
+        const line = lines[index]
+        const fence = /^ {0,3}(`{3,}|~{3,})/.exec(line)
+        if (fence !== null) {
+          const marker = fence[1]
+          if (fenceChar === '') { fenceChar = marker[0]; fenceLength = marker.length }
+          else if (marker[0] === fenceChar && marker.length >= fenceLength) { fenceChar = ''; fenceLength = 0 }
+          continue
+        }
+        if (fenceChar !== '') continue
+        const atx = /^ {0,3}(#{1,6})(?:[ \t]+|$)/.exec(line)
+        if (atx !== null) { headings.push({ line: index + 1, level: atx[1].length }); continue }
+        if (index + 1 < lines.length && /[^ \t]/.test(line) && !/^ {0,3}(?:>|#{1,6}(?:\s|$))/.test(line)
+          && !/^ {0,3}(?:[-*+] |\d+[.)] |>)/.test(line)) {
+          const setext = /^ {0,3}(=+|-+)[ \t]*$/.exec(lines[index + 1])
+          if (setext !== null) {
+            headings.push({ line: index + 1, level: setext[1][0] === '=' ? 1 : 2 })
+            index += 1
+          }
+        }
+      }
+      return headings
     }
 
     function markdownEditIsAbsolutePath(path) {
@@ -20699,7 +20908,7 @@ window.__ModuleLoader__.load({
     const MARKDOWN_EDIT_STYLE = {
       root: { display: 'flex', flexDirection: 'column', minWidth: 0 },
       document: {
-        minWidth: 0, padding: '10px 12px', fontFamily: 'var(--dsw-font, inherit)', whiteSpace: 'normal',
+        minWidth: 0, boxSizing: 'border-box', padding: '16px 20px 24px', fontFamily: 'var(--dsw-font, inherit)', whiteSpace: 'normal',
       },
       frontmatter: {
         margin: '0 0 16px', padding: '10px 12px', border: '0.5px solid var(--dsw-alias-border-l2)',

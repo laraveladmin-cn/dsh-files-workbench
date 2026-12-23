@@ -7,6 +7,7 @@
     const DOC_EDIT_STRINGS = {
       zh: {
         ideEdit: 'IDE 模式（打开即可编辑）',
+        markdownPreview: '预览',
         edit: '编辑', save: '保存', saving: '保存中…', saved: '已保存', clean: '未修改',
         dirty: '未保存修改', conflict: '文件已在磁盘上变更', reloadDisk: '重新加载磁盘版本',
         copyDraft: '复制草稿', copied: '已复制', copyFailed: '复制失败', exit: '完成',
@@ -17,6 +18,7 @@
       },
       'zh-Hant': {
         ideEdit: 'IDE 模式（開啟即可編輯）',
+        markdownPreview: '預覽',
         edit: '編輯', save: '儲存', saving: '儲存中…', saved: '已儲存', clean: '未修改',
         dirty: '未儲存的修改', conflict: '檔案已在磁碟上變更', reloadDisk: '重新載入磁碟版本',
         copyDraft: '複製草稿', copied: '已複製', copyFailed: '複製失敗', exit: '完成',
@@ -27,6 +29,7 @@
       },
       en: {
         ideEdit: 'IDE mode (edit on open)',
+        markdownPreview: 'Preview',
         edit: 'Edit', save: 'Save', saving: 'Saving…', saved: 'Saved', clean: 'No changes',
         dirty: 'Unsaved changes', conflict: 'File changed on disk', reloadDisk: 'Reload disk version',
         copyDraft: 'Copy draft', copied: 'Copied', copyFailed: 'Copy failed', exit: 'Done',
@@ -37,6 +40,7 @@
       },
       ar: {
         ideEdit: 'وضع IDE (تحرير عند الفتح)',
+        markdownPreview: 'معاينة',
         edit: 'تحرير', save: 'حفظ', saving: 'جارٍ الحفظ…', saved: 'تم الحفظ', clean: 'لا تغييرات',
         dirty: 'تغييرات غير محفوظة', conflict: 'تغيّر الملف على القرص', reloadDisk: 'إعادة التحميل من القرص',
         copyDraft: 'نسخ المسودة', copied: 'تم النسخ', copyFailed: 'فشل النسخ', exit: 'تم',
@@ -47,6 +51,7 @@
       },
       de: {
         ideEdit: 'IDE-Modus (beim Öffnen bearbeiten)',
+        markdownPreview: 'Vorschau',
         edit: 'Bearbeiten', save: 'Speichern', saving: 'Speichern…', saved: 'Gespeichert', clean: 'Unverändert',
         dirty: 'Ungespeicherte Änderungen', conflict: 'Datei auf dem Datenträger geändert', reloadDisk: 'Vom Datenträger neu laden',
         copyDraft: 'Entwurf kopieren', copied: 'Kopiert', copyFailed: 'Kopieren fehlgeschlagen', exit: 'Fertig',
@@ -57,6 +62,7 @@
       },
       es: {
         ideEdit: 'Modo IDE (editar al abrir)',
+        markdownPreview: 'Vista previa',
         edit: 'Editar', save: 'Guardar', saving: 'Guardando…', saved: 'Guardado', clean: 'Sin cambios',
         dirty: 'Cambios sin guardar', conflict: 'El archivo cambió en el disco', reloadDisk: 'Recargar versión del disco',
         copyDraft: 'Copiar borrador', copied: 'Copiado', copyFailed: 'No se pudo copiar', exit: 'Listo',
@@ -67,6 +73,7 @@
       },
       fr: {
         ideEdit: 'Mode IDE (modifier à l’ouverture)',
+        markdownPreview: 'Aperçu',
         edit: 'Modifier', save: 'Enregistrer', saving: 'Enregistrement…', saved: 'Enregistré', clean: 'Aucune modification',
         dirty: 'Modifications non enregistrées', conflict: 'Le fichier a changé sur le disque', reloadDisk: 'Recharger depuis le disque',
         copyDraft: 'Copier le brouillon', copied: 'Copié', copyFailed: 'Échec de la copie', exit: 'Terminé',
@@ -77,6 +84,7 @@
       },
       hi: {
         ideEdit: 'IDE मोड (खोलते ही संपादन)',
+        markdownPreview: 'पूर्वावलोकन',
         edit: 'संपादित करें', save: 'सहेजें', saving: 'सहेज रहे हैं…', saved: 'सहेजा गया', clean: 'कोई बदलाव नहीं',
         dirty: 'असहेजे बदलाव', conflict: 'डिस्क पर फ़ाइल बदल गई', reloadDisk: 'डिस्क संस्करण फिर लोड करें',
         copyDraft: 'ड्राफ़्ट कॉपी करें', copied: 'कॉपी किया गया', copyFailed: 'कॉपी विफल', exit: 'पूरा',
@@ -87,6 +95,7 @@
       },
       id: {
         ideEdit: 'Mode IDE (edit saat dibuka)',
+        markdownPreview: 'Pratinjau',
         edit: 'Edit', save: 'Simpan', saving: 'Menyimpan…', saved: 'Tersimpan', clean: 'Tidak ada perubahan',
         dirty: 'Perubahan belum disimpan', conflict: 'Berkas berubah di disk', reloadDisk: 'Muat ulang versi disk',
         copyDraft: 'Salin draf', copied: 'Tersalin', copyFailed: 'Gagal menyalin', exit: 'Selesai',
@@ -97,6 +106,7 @@
       },
       it: {
         ideEdit: 'Modalità IDE (modifica all’apertura)',
+        markdownPreview: 'Anteprima',
         edit: 'Modifica', save: 'Salva', saving: 'Salvataggio…', saved: 'Salvato', clean: 'Nessuna modifica',
         dirty: 'Modifiche non salvate', conflict: 'Il file è cambiato su disco', reloadDisk: 'Ricarica dal disco',
         copyDraft: 'Copia bozza', copied: 'Copiato', copyFailed: 'Copia non riuscita', exit: 'Fatto',
@@ -107,6 +117,7 @@
       },
       ja: {
         ideEdit: 'IDE モード（開いたら編集）',
+        markdownPreview: 'プレビュー',
         edit: '編集', save: '保存', saving: '保存中…', saved: '保存済み', clean: '変更なし',
         dirty: '未保存の変更', conflict: 'ディスク上のファイルが変更されました', reloadDisk: 'ディスクの版を再読み込み',
         copyDraft: '下書きをコピー', copied: 'コピーしました', copyFailed: 'コピーに失敗しました', exit: '完了',
@@ -117,6 +128,7 @@
       },
       ko: {
         ideEdit: 'IDE 모드(열자마자 편집)',
+        markdownPreview: '미리보기',
         edit: '편집', save: '저장', saving: '저장 중…', saved: '저장됨', clean: '변경 없음',
         dirty: '저장하지 않은 변경', conflict: '디스크의 파일이 변경됨', reloadDisk: '디스크 버전 다시 불러오기',
         copyDraft: '초안 복사', copied: '복사됨', copyFailed: '복사 실패', exit: '완료',
@@ -127,6 +139,7 @@
       },
       nl: {
         ideEdit: 'IDE-modus (bewerken bij openen)',
+        markdownPreview: 'Voorvertoning',
         edit: 'Bewerken', save: 'Opslaan', saving: 'Opslaan…', saved: 'Opgeslagen', clean: 'Geen wijzigingen',
         dirty: 'Niet-opgeslagen wijzigingen', conflict: 'Bestand gewijzigd op schijf', reloadDisk: 'Schijfversie herladen',
         copyDraft: 'Concept kopiëren', copied: 'Gekopieerd', copyFailed: 'Kopiëren mislukt', exit: 'Klaar',
@@ -137,6 +150,7 @@
       },
       pl: {
         ideEdit: 'Tryb IDE (edytuj przy otwarciu)',
+        markdownPreview: 'Podgląd',
         edit: 'Edytuj', save: 'Zapisz', saving: 'Zapisywanie…', saved: 'Zapisano', clean: 'Brak zmian',
         dirty: 'Niezapisane zmiany', conflict: 'Plik zmienił się na dysku', reloadDisk: 'Wczytaj ponownie wersję z dysku',
         copyDraft: 'Kopiuj szkic', copied: 'Skopiowano', copyFailed: 'Nie udało się skopiować', exit: 'Gotowe',
@@ -147,6 +161,7 @@
       },
       pt: {
         ideEdit: 'Modo IDE (editar ao abrir)',
+        markdownPreview: 'Visualização',
         edit: 'Editar', save: 'Salvar', saving: 'Salvando…', saved: 'Salvo', clean: 'Sem alterações',
         dirty: 'Alterações não salvas', conflict: 'O arquivo mudou no disco', reloadDisk: 'Recarregar versão do disco',
         copyDraft: 'Copiar rascunho', copied: 'Copiado', copyFailed: 'Falha ao copiar', exit: 'Concluído',
@@ -157,6 +172,7 @@
       },
       ru: {
         ideEdit: 'Режим IDE (редактирование при открытии)',
+        markdownPreview: 'Предпросмотр',
         edit: 'Редактировать', save: 'Сохранить', saving: 'Сохранение…', saved: 'Сохранено', clean: 'Нет изменений',
         dirty: 'Несохранённые изменения', conflict: 'Файл изменён на диске', reloadDisk: 'Загрузить версию с диска',
         copyDraft: 'Копировать черновик', copied: 'Скопировано', copyFailed: 'Не удалось скопировать', exit: 'Готово',
@@ -167,6 +183,7 @@
       },
       th: {
         ideEdit: 'โหมด IDE (แก้ไขเมื่อเปิด)',
+        markdownPreview: 'ดูตัวอย่าง',
         edit: 'แก้ไข', save: 'บันทึก', saving: 'กำลังบันทึก…', saved: 'บันทึกแล้ว', clean: 'ไม่มีการเปลี่ยนแปลง',
         dirty: 'การเปลี่ยนแปลงที่ยังไม่บันทึก', conflict: 'ไฟล์เปลี่ยนแปลงบนดิสก์', reloadDisk: 'โหลดเวอร์ชันจากดิสก์ใหม่',
         copyDraft: 'คัดลอกฉบับร่าง', copied: 'คัดลอกแล้ว', copyFailed: 'คัดลอกไม่สำเร็จ', exit: 'เสร็จสิ้น',
@@ -177,6 +194,7 @@
       },
       tr: {
         ideEdit: 'IDE modu (açınca düzenle)',
+        markdownPreview: 'Önizleme',
         edit: 'Düzenle', save: 'Kaydet', saving: 'Kaydediliyor…', saved: 'Kaydedildi', clean: 'Değişiklik yok',
         dirty: 'Kaydedilmemiş değişiklikler', conflict: 'Dosya diskte değişti', reloadDisk: 'Disk sürümünü yeniden yükle',
         copyDraft: 'Taslağı kopyala', copied: 'Kopyalandı', copyFailed: 'Kopyalanamadı', exit: 'Tamam',
@@ -187,6 +205,7 @@
       },
       vi: {
         ideEdit: 'Chế độ IDE (chỉnh sửa khi mở)',
+        markdownPreview: 'Xem trước',
         edit: 'Chỉnh sửa', save: 'Lưu', saving: 'Đang lưu…', saved: 'Đã lưu', clean: 'Không có thay đổi',
         dirty: 'Thay đổi chưa lưu', conflict: 'Tệp đã thay đổi trên đĩa', reloadDisk: 'Tải lại phiên bản trên đĩa',
         copyDraft: 'Sao chép bản nháp', copied: 'Đã sao chép', copyFailed: 'Sao chép thất bại', exit: 'Xong',

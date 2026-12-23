@@ -44,7 +44,10 @@
       editorHost: { flex: '1 1 auto', minHeight: 0, minWidth: 0, overflow: 'hidden' },
       split: { display: 'flex', flex: '1 1 auto', alignItems: 'stretch', minHeight: 0, minWidth: 0, width: '100%', overflow: 'hidden' },
       splitEditor: { flex: '1 1 50%', minHeight: 0, minWidth: 0, height: '100%', overflow: 'hidden', borderRight: '1px solid var(--dsw-alias-border-l1, transparent)' },
-      splitPreview: { flex: '1 1 50%', minHeight: 0, minWidth: 0, overflow: 'auto', background: 'var(--dsw-alias-bg-base, transparent)' },
+      splitPreview: {
+        flex: '1 1 50%', minHeight: 0, minWidth: 0, overflow: 'auto', boxSizing: 'border-box',
+        padding: '16px 20px 24px', background: 'var(--dsw-alias-bg-base, transparent)',
+      },
       statusBody: { padding: 14, color: 'var(--dsw-alias-label-tertiary, inherit)', fontSize: 13, lineHeight: 1.5 },
     }
 
@@ -84,6 +87,10 @@
       const [confirmDiscard, setConfirmDiscard] = React.useState(false)
       const [copyNotice, setCopyNotice] = React.useState('')
       const [reloadBusy, setReloadBusy] = React.useState(false)
+      const markdownPreviewRef = React.useRef(null)
+      const markdownScrollSyncRef = React.useRef(null)
+      const [markdownPreviewOpen, setMarkdownPreviewOpen] = React.useState(true)
+      const [editorMounted, setEditorMounted] = React.useState(0)
 
       React.useEffect(() => { void docEditLoad(session) }, [session])
       React.useEffect(() => { setConfirmDiscard(false) }, [snapshot.text])
@@ -158,6 +165,7 @@
             try { propsRef.current.scrollportRef(controller.scrollDOM) } catch (_error) { /* host may be gone */ }
           }
           controller.focus()
+          setEditorMounted(value => value + 1)
         }
         void mount().catch(error => {
           if (cancelled) return
@@ -223,6 +231,139 @@
       const isEditing = snapshot.phase === 'editing'
       /* Markdown source editing (Code / plain-text views): live preview on the right. */
       const markdownSplit = isEditing && typeof markdownEditIsMarkdownPath === 'function' && markdownEditIsMarkdownPath(props.path)
+      const showMarkdownPreview = markdownSplit === true && markdownPreviewOpen === true
+      /* 0.37.1: two-way scroll sync for the Markdown split. Mainstream editors
+       * map source lines to rendered blocks (VS Code/Joplin attach source-line
+       * markers; BoltDown falls back to anchor interpolation). The host's public
+       * MarkdownText exposes no source-line markers, so we use its rendered
+       * heading elements as stable anchors (verified by matching heading count
+       * against a fence/frontmatter-aware source scan), interpolate between
+       * anchors, and fall back to whole-document ratio when anchors are not
+       * available. Scroll handlers coalesce into one rAF and guard against
+       * programmatic-scroll feedback loops; no smooth-scroll animation is used
+       * because that lags/oscillates when both panes emit scroll events. */
+      React.useEffect(() => {
+        if (showMarkdownPreview !== true || editorMounted === 0) return undefined
+        const controller = controllerRef.current
+        const preview = markdownPreviewRef.current
+        if (controller === undefined || preview === null) return undefined
+        const view = controller.view
+        if (view === undefined || typeof view.lineBlockAtHeight !== 'function') return undefined
+        let disposed = false
+        let raf = 0
+        let pendingSource = ''
+        let lastSource = ''
+        let suppressUntil = 0
+        const now = () => (typeof performance !== 'undefined' && typeof performance.now === 'function' ? performance.now() : Date.now())
+        const clamp = (value, low, high) => Math.max(low, Math.min(high, value))
+        const anchorsFor = () => {
+          const text = session.getSnapshot().text
+          const totalLines = Math.max(1, text.split(/\r\n|\r|\n/).length)
+          const maxPreview = Math.max(0, preview.scrollHeight - preview.clientHeight)
+          const maxEditor = Math.max(0, view.scrollDOM.scrollHeight - view.scrollDOM.clientHeight)
+          const points = [{ line: 1, top: 0 }]
+          const headings = typeof markdownEditSourceHeadings === 'function' ? markdownEditSourceHeadings(text) : []
+          const rendered = Array.from(preview.querySelectorAll('h1,h2,h3,h4,h5,h6'))
+          if (headings.length > 0 && headings.length === rendered.length) {
+            for (let index = 0; index < headings.length; index += 1) {
+              const item = headings[index]
+              const node = rendered[index]
+              const top = clamp(node.getBoundingClientRect().top - preview.getBoundingClientRect().top + preview.scrollTop, 0, maxPreview)
+              const previous = points[points.length - 1]
+              if (item.line <= previous.line || top < previous.top) continue
+              points.push({ line: item.line, top })
+            }
+          }
+          const last = points[points.length - 1]
+          if (last.line < totalLines) points.push({ line: totalLines, top: maxPreview })
+          if (points.length === 1) return { points: [{ line: 1, top: 0 }, { line: Math.max(2, totalLines), top: maxPreview }], totalLines, maxPreview, maxEditor }
+          return { points, totalLines, maxPreview, maxEditor }
+        }
+        const lineToTop = (anchors, line) => {
+          const points = anchors.points
+          if (points.length < 2) return 0
+          if (line <= points[0].line) return points[0].top
+          for (let index = 0; index < points.length - 1; index += 1) {
+            const a = points[index]
+            const b = points[index + 1]
+            if (line > b.line) continue
+            const span = b.line - a.line
+            if (span <= 0) return b.top
+            return a.top + (b.top - a.top) * clamp((line - a.line) / span, 0, 1)
+          }
+          return points[points.length - 1].top
+        }
+        const topToLine = (anchors, top) => {
+          const points = anchors.points
+          if (points.length < 2) return 1
+          for (let index = 0; index < points.length - 1; index += 1) {
+            const a = points[index]
+            const b = points[index + 1]
+            if (top > b.top) continue
+            const span = b.top - a.top
+            if (span <= 0) return b.line
+            return a.line + (b.line - a.line) * clamp((top - a.top) / span, 0, 1)
+          }
+          return points[points.length - 1].line
+        }
+        const syncFromEditor = anchors => {
+          let line = 1
+          try {
+            const block = view.lineBlockAtHeight(Math.max(0, view.scrollDOM.scrollTop))
+            line = view.state.doc.lineAt(block.from).number
+          } catch (_error) { /* view changed between rAF and scroll */ }
+          const top = clamp(lineToTop(anchors, line), 0, anchors.maxPreview)
+          if (Math.abs(preview.scrollTop - top) >= 1) preview.scrollTop = top
+        }
+        const syncFromPreview = anchors => {
+          const line = clamp(Math.round(topToLine(anchors, preview.scrollTop)), 1, anchors.totalLines)
+          let top = 0
+          try {
+            top = clamp(view.lineBlockAt(view.state.doc.line(line).from).top, 0, anchors.maxEditor)
+          } catch (_error) { return }
+          if (Math.abs(view.scrollDOM.scrollTop - top) >= 1) view.scrollDOM.scrollTop = top
+        }
+        const run = () => {
+          raf = 0
+          if (disposed) return
+          const source = pendingSource
+          pendingSource = ''
+          const anchors = anchorsFor()
+          if (source === 'editor') syncFromEditor(anchors)
+          else if (source === 'preview') syncFromPreview(anchors)
+        }
+        const schedule = source => {
+          if (disposed) return
+          const stamp = now()
+          if (lastSource !== '' && lastSource !== source && stamp < suppressUntil) return
+          lastSource = source
+          suppressUntil = stamp + 120
+          pendingSource = source
+          if (raf === 0) raf = requestAnimationFrame(run)
+        }
+        const onEditorScroll = () => schedule('editor')
+        const onPreviewScroll = () => schedule('preview')
+        view.scrollDOM.addEventListener('scroll', onEditorScroll, { passive: true })
+        preview.addEventListener('scroll', onPreviewScroll, { passive: true })
+        markdownScrollSyncRef.current = () => schedule('editor')
+        schedule('editor')
+        return () => {
+          disposed = true
+          markdownScrollSyncRef.current = null
+          if (raf !== 0) cancelAnimationFrame(raf)
+          view.scrollDOM.removeEventListener('scroll', onEditorScroll)
+          preview.removeEventListener('scroll', onPreviewScroll)
+        }
+      }, [showMarkdownPreview, editorMounted, session])
+
+      React.useEffect(() => {
+        if (showMarkdownPreview !== true) return undefined
+        const frame = requestAnimationFrame(() => {
+          if (markdownScrollSyncRef.current !== null) markdownScrollSyncRef.current()
+        })
+        return () => cancelAnimationFrame(frame)
+      }, [snapshot.text, showMarkdownPreview])
+
       const busy = snapshot.saving === true
       const canSave = isEditing && snapshot.dirty === true && busy !== true && snapshot.conflict !== true && mountError === ''
       const canDiscard = isEditing && (snapshot.dirty === true || snapshot.saving === true || snapshot.conflict === true)
@@ -241,6 +382,12 @@
         h('span', { style: docEditStyle.status, role: 'status', 'data-files-workbench-edit-status': snapshot.status },
           status),
         h('span', { style: docEditStyle.spacer }),
+        markdownSplit ? h('button', {
+          type: 'button', style: markdownPreviewOpen ? docEditStyle.activeButton : docEditStyle.button,
+          'aria-pressed': markdownPreviewOpen ? 'true' : 'false', 'data-files-workbench-markdown-preview-toggle': '',
+          title: docEditText('markdownPreview'), 'aria-label': docEditText('markdownPreview'),
+          onClick: () => setMarkdownPreviewOpen(value => !value),
+        }, docEditText('markdownPreview')) : null,
         isEditing ? h('button', {
           type: 'button', style: canSave ? docEditStyle.button : docEditStyle.disabledButton, disabled: !canSave,
           'data-files-workbench-edit-save': '', onClick: onSaveClick, 'aria-label': docEditText('save'), title: docEditText('save'),
@@ -297,16 +444,22 @@
       let body
       if (isEditing) {
         const editorHost = h('div', {
-          ref: hostRef, style: markdownSplit ? docEditStyle.splitEditor : docEditStyle.editorHost,
+          ref: hostRef, style: showMarkdownPreview ? docEditStyle.splitEditor : docEditStyle.editorHost,
           'data-files-workbench-doc-edit-host': '',
         })
+        /* Keep this wrapper mounted for both open and closed preview states so
+         * React never repurposes the ref-carrying editor host node: toggling
+         * must only add/remove the preview child, never remount CodeMirror. */
         body = markdownSplit
-          ? h('div', { style: docEditStyle.split, 'data-files-workbench-markdown-split': '' },
-            editorHost,
-            h('div', {
-              style: docEditStyle.splitPreview, 'data-files-workbench-markdown-split-preview': '',
-              role: 'region', 'aria-label': 'Markdown',
-            }, h(MarkdownEditPreview, { text: snapshot.text, path: props.path, streaming: false })))
+          ? h('div', {
+            style: docEditStyle.split,
+            'data-files-workbench-markdown-split': showMarkdownPreview ? '' : undefined,
+          },
+          editorHost,
+          showMarkdownPreview ? h('div', {
+            ref: markdownPreviewRef, style: docEditStyle.splitPreview, 'data-files-workbench-markdown-split-preview': '',
+            role: 'region', 'aria-label': 'Markdown',
+          }, h(MarkdownEditPreview, { text: snapshot.text, path: props.path, streaming: false })) : null)
           : editorHost
       } else if (snapshot.phase === 'loading') {
         body = h('div', { style: docEditStyle.statusBody, role: 'status' }, codeFoldText('loading'))
@@ -326,6 +479,7 @@
         'data-files-workbench-edit-state': snapshot.phase,
         'data-files-workbench-edit-dirty': snapshot.dirty === true ? 'true' : 'false',
         'data-files-workbench-edit-language': typeof props.language === 'string' && props.language !== '' ? props.language : 'plain',
+        'data-files-workbench-markdown-preview': markdownSplit ? (showMarkdownPreview ? 'open' : 'closed') : undefined,
       }, toolbar, h('div', {
         'data-files-workbench-edit-notices': '', style: { display: 'contents' },
       }, ...notices), body)
