@@ -71,7 +71,6 @@
       const session = sessionRef.current
       const snapshot = useDocEditSession(session)
       useWorkbenchState()
-      const autoSaveOn = getSnapshot().features?.autoSave !== false
       const propsRef = React.useRef(props)
       propsRef.current = props
       const rootRef = React.useRef(null)
@@ -249,11 +248,6 @@
           type: 'button', style: docEditStyle.button, 'data-files-workbench-edit-redo': '',
           onClick: () => { controllerRef.current?.redo(); controllerRef.current?.focus() }, title: docEditText('redo'),
         }, docEditText('redo')) : null,
-        isEditing ? h('button', {
-          type: 'button', style: autoSaveOn ? docEditStyle.activeButton : docEditStyle.button,
-          'aria-pressed': autoSaveOn ? 'true' : 'false', 'data-files-workbench-edit-autosave': '',
-          onClick: () => setFeature('autoSave', !autoSaveOn), title: docEditText('autoSave'),
-        }, docEditText('autoSave')) : null,
         isEditing ? h('button', {
           type: 'button', style: canDiscard ? docEditStyle.button : docEditStyle.disabledButton, disabled: !canDiscard,
           'data-files-workbench-edit-discard': '', onClick: onDiscard,

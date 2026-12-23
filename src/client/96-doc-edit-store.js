@@ -5,6 +5,18 @@
      * not cancel an auto-save or lose a draft. It never persists drafts. */
     const docEditSessions = new Map()
 
+    const docEditChangeListeners = new Set()
+    /** Subscribe to any edit-session state change (used by the tab status dot). */
+    function docEditSubscribe(listener) {
+      docEditChangeListeners.add(listener)
+      return () => { docEditChangeListeners.delete(listener) }
+    }
+    function docEditNotifyChange() {
+      for (const listener of [...docEditChangeListeners]) {
+        try { listener() } catch (_error) { /* observer only */ }
+      }
+    }
+
     /** Find the edit session for one tab/path (or any path for that tab). */
     function docEditSessionForTab(sessionId, tabId, path) {
       if (path !== undefined) return docEditSessions.get(docEditSessionKey(sessionId, tabId, path))
@@ -50,9 +62,11 @@
           for (const listener of [...listeners]) {
             try { listener() } catch (_error) { /* observer only */ }
           }
+          docEditNotifyChange()
         },
       }
       docEditSessions.set(key, session)
+      docEditNotifyChange()
       return session
     }
 
@@ -63,6 +77,7 @@
       if (session._timer !== 0) { clearTimeout(session._timer); session._timer = 0 }
       try { session._abort.abort() } catch (_error) { /* already aborted */ }
       docEditSessions.delete(session.key)
+      docEditNotifyChange()
     }
 
     /** Clear a pending auto-save timer. */

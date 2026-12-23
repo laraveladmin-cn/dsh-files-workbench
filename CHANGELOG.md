@@ -1,5 +1,13 @@
 # 变更记录 · Changelog
 
+## 0.36.2 — 2026-12-23
+
+### 调整：自动保存开关移出单文件编辑工具栏；未保存时页签标题前显示状态点
+
+- **用户要求**：自动保存不要在单个文件预览的编辑工具栏显示按钮；只在有未保存修改时于文件页签 title 前面加状态点。
+- **修改**：`96-doc-edit-ui.js` 移除编辑工具栏里的 `data-files-workbench-edit-autosave` 按钮（及 `autoSaveOn` 局部变量）；`features.autoSave` 的开关仍只在 `70-files-actions.js` 工作区树菜单（`data-files-workbench-toggle-auto-save`），保存策略仍默认开启/持久化。`96-doc-edit-store.js` 新增全局 `docEditSubscribe` / `docEditNotifyChange`（`_set`/session open/remove 广播）。`96-doc-edit-guards.js` 新增 `syncDocumentEditTabDots()`：遍历内存会话，`docEditIsGuarded(snapshot)`（dirty 或 saving，editing）为真时把 DockKit 页签 chip `[data-dockkit-tab]` 加上 `data-files-workbench-edit-dirty-tab="true"`，否则移除；`DOC_EDIT_TAB_DIRTY_STYLE` 为 chip 加 `::before` 6×6px 圆点（主题 warn 色），脚本注入一次；订阅 edit store + `openTabs.subscribe`，MutationObserver 在页签重绘后重放，保存/放弃/清理时移除。非活动页签的状态点仍保留（dirty session 仍在内存）。
+- **验证**：`npm test` **426/426**（`test/edit-mode.test.mjs` 96 行新增页签点/工具栏断言，`doc-edit-contract.test.mjs` 85 行），`npm run check` 全绿；`96-doc-edit-ui.js` 316 行、`96-doc-edit-guards.js` 129 行、`96-doc-edit-store.js` 322 行、`dist/client.js` 24100 行（90 sections），fold chunks gzip 420,727 B ≤430,080 B；隔离 DSH 0.3.0-rc.4 + headless Chrome（DSH_HOME=/tmp/fw-dot-home，port 63956）：编辑 `demo.js` 后工具栏 `[data-files-workbench-edit-autosave]` 数量为 0，菜单自动保存行存在且可关闭（关闭后 localStorage autoSave=false）；输入后 `data-files-workbench-edit-dirty-tab` 出现在 `demo.js` 的 `[data-dockkit-tab="tab7"]`，`::before` 6×6px、rgb(245,158,11)、content ""；保存后属性消失；自动保存关闭时 dirty 超过 1100ms 仍保留点，切到 notes.md 后该点仍在 demo 页签，切回后 dirty=true/点仍在，放弃（两次点击）后点清除且编辑态退出；console/page error 0。截图 `/tmp/fw-dot-dirty.png` 显示页签 `demo` 前的黄色点（测后清理临时环境）。
+
 ## 0.36.1 — 2026-12-23
 
 ### 修复：IDE 模式不能替换 Markdown 渲染预览和 JSON 树（DOC-35 v0.3）

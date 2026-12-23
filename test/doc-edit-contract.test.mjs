@@ -62,13 +62,14 @@ test('the workspace menu exposes the persisted auto-save switch and guards are i
   assert.match(actions, /label: docEditText\('autoSave'\)/)
   assert.match(actions, /probe: 'data-files-workbench-toggle-auto-save'/)
   assert.match(actions, /setFeature\('autoSave'/)
+  assert.ok(!read('src/client/96-doc-edit-ui.js').includes('data-files-workbench-edit-autosave'), 'auto-save switch must not be in the per-file editor toolbar')
   assert.match(read('src/client/76-registration.js'), /installDocumentEditGuards\(\)/)
   const client = read('dist/client.js')
   for (const marker of [
     'function DocumentEditorView', 'function docEditBlockTab', 'function installDocumentEditGuards',
     'data-files-workbench-toggle-auto-save', 'data-files-workbench-toggle-ide-edit', 'data-files-workbench-edit-open',
     'data-files-workbench-edit-save', 'data-files-workbench-edit-conflict',
-    'data-files-workbench-edit-discard', 'data-files-workbench-edit-autosave',
+    'data-files-workbench-edit-discard', 'data-files-workbench-edit-dirty-tab',
   ]) assert.ok(client.includes(marker), `assembled client misses ${marker}`)
 })
 

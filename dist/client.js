@@ -3709,7 +3709,7 @@ window.__ModuleLoader__.load({
     /** The plugin's own preview tab type up to 0.3.x, retired in 0.4.0. */
     const LEGACY_PREVIEW_KIND = 'files-workbench-preview'
     const STORAGE_KEY = 'dsh-files-workbench.state.v1'
-    const PLUGIN_VERSION = '0.36.1'
+    const PLUGIN_VERSION = '0.36.2'
     /** The npm package name, also the id the Plugins panel knows the bundle by. */
     const PACKAGE_NAME = 'dsh-files-workbench'
     const CURRENT_KEY = 'current'
@@ -19995,6 +19995,18 @@ window.__ModuleLoader__.load({
      * not cancel an auto-save or lose a draft. It never persists drafts. */
     const docEditSessions = new Map()
 
+    const docEditChangeListeners = new Set()
+    /** Subscribe to any edit-session state change (used by the tab status dot). */
+    function docEditSubscribe(listener) {
+      docEditChangeListeners.add(listener)
+      return () => { docEditChangeListeners.delete(listener) }
+    }
+    function docEditNotifyChange() {
+      for (const listener of [...docEditChangeListeners]) {
+        try { listener() } catch (_error) { /* observer only */ }
+      }
+    }
+
     /** Find the edit session for one tab/path (or any path for that tab). */
     function docEditSessionForTab(sessionId, tabId, path) {
       if (path !== undefined) return docEditSessions.get(docEditSessionKey(sessionId, tabId, path))
@@ -20040,9 +20052,11 @@ window.__ModuleLoader__.load({
           for (const listener of [...listeners]) {
             try { listener() } catch (_error) { /* observer only */ }
           }
+          docEditNotifyChange()
         },
       }
       docEditSessions.set(key, session)
+      docEditNotifyChange()
       return session
     }
 
@@ -20053,6 +20067,7 @@ window.__ModuleLoader__.load({
       if (session._timer !== 0) { clearTimeout(session._timer); session._timer = 0 }
       try { session._abort.abort() } catch (_error) { /* already aborted */ }
       docEditSessions.delete(session.key)
+      docEditNotifyChange()
     }
 
     /** Clear a pending auto-save timer. */
@@ -20369,7 +20384,6 @@ window.__ModuleLoader__.load({
       const session = sessionRef.current
       const snapshot = useDocEditSession(session)
       useWorkbenchState()
-      const autoSaveOn = getSnapshot().features?.autoSave !== false
       const propsRef = React.useRef(props)
       propsRef.current = props
       const rootRef = React.useRef(null)
@@ -20547,11 +20561,6 @@ window.__ModuleLoader__.load({
           type: 'button', style: docEditStyle.button, 'data-files-workbench-edit-redo': '',
           onClick: () => { controllerRef.current?.redo(); controllerRef.current?.focus() }, title: docEditText('redo'),
         }, docEditText('redo')) : null,
-        isEditing ? h('button', {
-          type: 'button', style: autoSaveOn ? docEditStyle.activeButton : docEditStyle.button,
-          'aria-pressed': autoSaveOn ? 'true' : 'false', 'data-files-workbench-edit-autosave': '',
-          onClick: () => setFeature('autoSave', !autoSaveOn), title: docEditText('autoSave'),
-        }, docEditText('autoSave')) : null,
         isEditing ? h('button', {
           type: 'button', style: canDiscard ? docEditStyle.button : docEditStyle.disabledButton, disabled: !canDiscard,
           'data-files-workbench-edit-discard': '', onClick: onDiscard,
@@ -20886,6 +20895,23 @@ window.__ModuleLoader__.load({
      * no cancellable close hook (registerCloseHandler is cleanup-only), so the
      * guards wrap the public closeIn/openResource methods plus the browser's
      * beforeunload. All drafts stay in the module-level store. */
+    const DOC_EDIT_TAB_DIRTY_ATTR = 'data-files-workbench-edit-dirty-tab'
+    const DOC_EDIT_TAB_DIRTY_STYLE = '[data-dockkit-tab][' + DOC_EDIT_TAB_DIRTY_ATTR + '="true"]::before{content:\'\';display:block;flex:0 0 auto;width:6px;height:6px;border-radius:50%;background:var(--dsw-alias-state-warn-primary,var(--dsw-alias-brand-primary-new-color,currentColor));}'
+    /** Mark/unmark DockKit tab chips whose in-memory edit session has unsaved work. */
+    function syncDocumentEditTabDots() {
+      if (typeof document === 'undefined' || document.body === null) return
+      const dirtyTabs = new Set()
+      for (const session of docEditSessions.values()) {
+        if (docEditIsGuarded(session.getSnapshot()) !== true) continue
+        if (typeof session.tabId === 'string' && session.tabId !== '') dirtyTabs.add(session.tabId)
+      }
+      for (const node of document.querySelectorAll('[data-dockkit-tab]')) {
+        const tabId = node.getAttribute('data-dockkit-tab')
+        if (tabId !== null && dirtyTabs.has(tabId)) node.setAttribute(DOC_EDIT_TAB_DIRTY_ATTR, 'true')
+        else node.removeAttribute(DOC_EDIT_TAB_DIRTY_ATTR)
+      }
+    }
+
     function installDocumentEditGuards() {
       const disposers = []
       const onBeforeUnload = event => {
@@ -20910,6 +20936,29 @@ window.__ModuleLoader__.load({
         docEditAutoSaveChanged()
       })
       disposers.push(offStore)
+
+      let dotStyle
+      let dotObserver
+      try {
+        dotStyle = document.createElement('style')
+        dotStyle.setAttribute('data-files-workbench-edit-tab-dots', '')
+        dotStyle.textContent = DOC_EDIT_TAB_DIRTY_STYLE
+        document.head.appendChild(dotStyle)
+      } catch (_error) { dotStyle = undefined }
+      try {
+        dotObserver = new MutationObserver(() => { syncDocumentEditTabDots() })
+        dotObserver.observe(document.body, { childList: true, subtree: true })
+      } catch (_error) { dotObserver = undefined }
+      const offEditChanges = docEditSubscribe(syncDocumentEditTabDots)
+      disposers.push(offEditChanges)
+      if (dotObserver !== undefined) disposers.push(() => dotObserver.disconnect())
+      disposers.push(() => {
+        try { if (dotStyle !== undefined) dotStyle.remove() } catch (_error) { /* already removed */ }
+        try {
+          for (const node of document.querySelectorAll('[' + DOC_EDIT_TAB_DIRTY_ATTR + ']')) node.removeAttribute(DOC_EDIT_TAB_DIRTY_ATTR)
+        } catch (_error) { /* document gone */ }
+      })
+      syncDocumentEditTabDots()
 
       const sidebar = ctx.sidebarRight
       if (sidebar !== undefined && sidebar !== null) {
@@ -20954,9 +21003,11 @@ window.__ModuleLoader__.load({
         if (tabs !== undefined && tabs !== null && typeof tabs.subscribe === 'function') {
           const offTabs = tabs.subscribe(() => {
             try { docEditSweep(tabs.getSnapshot()) } catch (_error) { /* tabs not ready */ }
+            syncDocumentEditTabDots()
           })
           disposers.push(offTabs)
           try { docEditSweep(tabs.getSnapshot()) } catch (_error) { /* tabs not ready */ }
+          syncDocumentEditTabDots()
         }
       }
 
