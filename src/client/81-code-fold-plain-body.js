@@ -199,12 +199,17 @@
           : getSnapshot().features?.codeFolding !== false
       const highlight = language !== '' && language !== 'plaintext' && !editorLanguage && languageEnabled
       const [tokenLines, setTokenLines] = React.useState(null)
+      const sessionId = typeof address === 'string' ? navAddressSessionOf(address, FILE_PREFIX) ?? tab.sessionId : tab.sessionId
+      const [editing, setEditing] = React.useState(() => docEditShouldStartEditing(sessionId, tab.id, path))
+      const [savedView, setSavedView] = React.useState(null)
+      const displayText = savedView === null ? text : savedView.text
+      React.useEffect(() => { setSavedView(null) }, [text])
       React.useEffect(() => {
         if (!highlight) {
           setTokenLines(null)
           return undefined
         }
-        if (text.length > PLAIN_BODY_HIGHLIGHT_MAX_BYTES || text.split('\n').length > PLAIN_BODY_HIGHLIGHT_MAX_LINES) {
+        if (displayText.length > PLAIN_BODY_HIGHLIGHT_MAX_BYTES || displayText.split('\n').length > PLAIN_BODY_HIGHLIGHT_MAX_LINES) {
           setTokenLines(null)
           return undefined
         }
@@ -212,31 +217,49 @@
         setTokenLines(null)
         const tokenTask = language === 'composerlock'
           ? jsonLoadMomoa().then(api => {
-              const tokens = jsonPreviewTokens(text, 'json', api)
-              return jsonPreviewSourceRows(text, tokens).map(row => ({
+              const tokens = jsonPreviewTokens(displayText, 'json', api)
+              return jsonPreviewSourceRows(displayText, tokens).map(row => ({
                 text: row.segments.map(segment => segment.text).join(''),
                 tokens: row.segments.map(segment => ({ kind: segment.cls, text: segment.text })),
               }))
             })
-          : codeFoldLoadLanguage(language).then(chunk => plainBodyTokenLines(language, chunk, text))
+          : codeFoldLoadLanguage(language).then(chunk => plainBodyTokenLines(language, chunk, displayText))
         tokenTask.then(lines => {
           if (!cancelled) setTokenLines(Array.isArray(lines) ? lines : null)
         }, () => {
           if (!cancelled) setTokenLines(null)
         })
         return () => { cancelled = true }
-      }, [highlight, language, text])
+      }, [highlight, language, displayText])
       if (content === undefined || content === null || content.kind !== 'text') return null
       /* DOC-23: the shell body needs a CodeMirror editor for folding, so hand
        * the whole host body to the DOC-17 viewer with the shell chunk. It
        * stays inside the host native text preview and toolbar. */
       if (useEditor) return language === 'shell' ? h(ShellPlainBody, props) : h(PhpPlainBody, props)
+      const beginEdit = () => {
+        docEditOpen({ sessionId, tabId: tab.id, path, contentId: address })
+        setEditing(true)
+      }
+      const finishEdit = result => {
+        setEditing(false)
+        if (result !== undefined && result !== null) {
+          setSavedView({ text: docEditHostDisplay(result.text), lines: docEditHostLineCount(result.text) })
+        }
+      }
+      if (editing) {
+        return h(DocumentEditorView, {
+          sessionId, tabId: tab.id, path, contentId: address,
+          language: '', wrap: props.wrap !== false, scrollportRef: props.scrollportRef, onExit: finishEdit,
+          autoExitOnUnavailable: getSnapshot().features?.ideEdit === true,
+        })
+      }
       const params = tab?.navigation?.params
       const target = params !== undefined && 'line' in params ? params.line : undefined
       const styleMap = highlight ? PLAIN_BODY_TOKEN_STYLES[language] : undefined
       const lineStyle = lineNumbers ? { ...PLAIN_BODY_STYLE.line, ...PLAIN_BODY_TEXT_LINE_STYLE.line } : PLAIN_BODY_STYLE.line
       const linesOf = page => page.lines === 0 ? [] : page.text.split('\n')
-      const numberWidth = Math.max(2, String(Math.max(1, content.pages.reduce((max, page) => Math.max(max, page.offset + linesOf(page).length), 0))).length) + 'ch'
+      const pages = savedView === null ? content.pages : [{ offset: 1, text: savedView.text, lines: savedView.lines }]
+      const numberWidth = Math.max(2, String(Math.max(1, pages.reduce((max, page) => Math.max(max, page.offset + linesOf(page).length), 0))).length) + 'ch'
       const tokensOf = (lineNumber, lineText) => {
         if (!highlight || !Array.isArray(tokenLines)) return null
         const entry = lineNumber > 0 ? tokenLines[lineNumber - 1] : undefined
@@ -248,7 +271,15 @@
         'data-textpreview-plain': '',
         ...(lineNumbers ? { 'data-files-workbench-line-numbers': 'plaintext' } : {}),
       },
-        content.pages.map(page => h('pre', {
+        h('div', { role: 'toolbar', 'data-files-workbench-plain-toolbar': '', style: { display: 'flex', alignItems: 'center', gap: 6, marginBottom: 6 } },
+          h('button', {
+            type: 'button', 'data-files-workbench-edit-open': '', title: docEditText('edit'), 'aria-label': docEditText('edit'),
+            style: { border: '1px solid var(--dsw-alias-border-l2, transparent)', background: 'transparent', color: 'inherit', borderRadius: 'var(--dsw-radius-sm, 4px)', padding: '2px 8px', font: 'inherit', fontSize: 12, cursor: 'pointer' },
+            onClick: beginEdit,
+          }, docEditText('edit'))),
+        savedView !== null && savedView.lines === 0
+          ? h('div', { role: 'status', style: { padding: '8px 0', color: 'var(--dsw-alias-label-tertiary, inherit)' } }, codeFoldText('empty'))
+          : pages.map(page => h('pre', {
           key: page.offset,
           style: PLAIN_BODY_STYLE.page,
           'data-textpreview-page': page.offset,

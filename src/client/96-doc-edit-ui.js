@@ -1,0 +1,322 @@
+    /* ---------------------------------------------- document edit UI */
+
+    /* DOC-34: shared editable body for every supported preview carrier. The
+     * heavy editing primitives come from CodeMirror (@codemirror/commands for
+     * history/defaultKeymap); this component only owns the toolbar, status and
+     * save/discard/conflict controls. */
+    const docEditStyle = {
+      root: {
+        display: 'flex', flexDirection: 'column', flex: '1 1 auto', width: '100%', minWidth: 0, minHeight: 0, height: '100%',
+        color: 'var(--shiki-foreground, var(--dsw-alias-label-primary, inherit))',
+        font: 'var(--dsw-font-markdown-code-block, 11px/19px var(--ds-font-family-code, ui-monospace, SFMono-Regular, Menlo, monospace))',
+      },
+      toolbar: {
+        display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap', padding: '6px 10px',
+        borderBottom: '1px solid var(--dsw-alias-border-l1, transparent)',
+      },
+      button: {
+        border: '1px solid var(--dsw-alias-border-l2, transparent)', background: 'transparent', color: 'inherit',
+        borderRadius: 'var(--dsw-radius-sm, 4px)', padding: '2px 8px', font: 'inherit', fontSize: 12, cursor: 'pointer',
+      },
+      activeButton: {
+        border: '1px solid var(--dsw-alias-state-business-primary, currentColor)', background: 'var(--dsw-alias-interactive-bg-active, transparent)',
+        color: 'inherit', borderRadius: 'var(--dsw-radius-sm, 4px)', padding: '2px 8px', font: 'inherit', fontSize: 12, cursor: 'pointer',
+      },
+      disabledButton: {
+        border: '1px solid var(--dsw-alias-border-l2, transparent)', background: 'transparent', color: 'inherit',
+        borderRadius: 'var(--dsw-radius-sm, 4px)', padding: '2px 8px', font: 'inherit', fontSize: 12, cursor: 'not-allowed', opacity: 0.42,
+      },
+      status: { color: 'var(--dsw-alias-label-secondary, inherit)', fontSize: 12, whiteSpace: 'nowrap' },
+      spacer: { flex: '1 1 auto' },
+      banner: {
+        padding: '6px 10px', borderBottom: '1px solid var(--dsw-alias-border-l1, transparent)',
+        background: 'var(--dsw-alias-bg-layer-2, transparent)', color: 'var(--dsw-alias-label-primary, inherit)',
+        fontSize: 12, lineHeight: 1.5, display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 6,
+      },
+      notice: {
+        padding: '6px 10px', background: 'var(--dsw-alias-state-warn-tertiary, rgba(245,158,11,0.16))',
+        color: 'var(--dsw-alias-label-primary, inherit)', fontSize: 12, lineHeight: 1.5,
+      },
+      error: {
+        padding: '6px 10px', background: 'var(--dsw-alias-state-error-tertiary, rgba(239,68,68,0.12))',
+        color: 'var(--dsw-alias-label-primary, inherit)', fontSize: 12, lineHeight: 1.5,
+      },
+      editorHost: { flex: '1 1 auto', minHeight: 0, minWidth: 0, overflow: 'hidden' },
+      statusBody: { padding: 14, color: 'var(--dsw-alias-label-tertiary, inherit)', fontSize: 13, lineHeight: 1.5 },
+    }
+
+    /** Short user-facing description for a save/load diagnostic code. */
+    function docEditErrorLine(code) {
+      const raw = typeof code === 'string' && code !== '' ? code : 'io'
+      return fileOpsText(docEditErrorMessage(raw)) + ' (' + raw + ')'
+    }
+
+    /** Reactive snapshot hook for one edit session. */
+    function useDocEditSession(session) {
+      return React.useSyncExternalStore(session.subscribe, session.getSnapshot, session.getSnapshot)
+    }
+
+    /**
+     * Editable document view shared by code-fold, JSON, config and plain-body
+     * carriers.
+     * @param {object} props - session/tab/path, optional language, wrap/scrollportRef, onExit.
+     * @returns {import('react').ReactNode}
+     */
+    function DocumentEditorView(props) {
+      const sessionRef = React.useRef(undefined)
+      if (sessionRef.current === undefined) {
+        sessionRef.current = docEditSessionForTab(props.sessionId, props.tabId, props.path)
+          ?? docEditOpen({ sessionId: props.sessionId, tabId: props.tabId, path: props.path, contentId: props.contentId })
+      }
+      const session = sessionRef.current
+      const snapshot = useDocEditSession(session)
+      useWorkbenchState()
+      const autoSaveOn = getSnapshot().features?.autoSave !== false
+      const propsRef = React.useRef(props)
+      propsRef.current = props
+      const rootRef = React.useRef(null)
+      const hostRef = React.useRef(null)
+      const controllerRef = React.useRef(undefined)
+      const [mountAttempt, setMountAttempt] = React.useState(0)
+      const [mountError, setMountError] = React.useState('')
+      const [confirmDiscard, setConfirmDiscard] = React.useState(false)
+      const [copyNotice, setCopyNotice] = React.useState('')
+      const [reloadBusy, setReloadBusy] = React.useState(false)
+
+      React.useEffect(() => { void docEditLoad(session) }, [session])
+      React.useEffect(() => { setConfirmDiscard(false) }, [snapshot.text])
+      /* IDE mode opens edit-on-view by default; a file that cannot be edited
+       * (too large, binary, unreadable) falls back to its read-only carrier
+       * instead of leaving the user on an unavailable editor. This happens
+       * once per mount; a manual retry from read-only mode still shows the
+       * normal diagnostic and close button. */
+      const autoExitUnavailableRef = React.useRef(props.autoExitOnUnavailable === true)
+      React.useEffect(() => {
+        if (autoExitUnavailableRef.current !== true) return
+        if (snapshot.phase !== 'unavailable' && snapshot.phase !== 'error') return
+        if (snapshot.dirty === true || snapshot.saving === true) return
+        autoExitUnavailableRef.current = false
+        try { docEditDiscard(session) } catch (_error) { /* already gone */ }
+        try { if (typeof propsRef.current.onExit === 'function') propsRef.current.onExit(null) } catch (_error) { /* parent gone */ }
+      }, [snapshot.phase, snapshot.dirty, snapshot.saving, session])
+
+      // Mount CodeMirror only while editing; the read-only viewer destroys its
+      // own controller on entering this state (see each carrier integration).
+      React.useEffect(() => {
+        if (snapshot.phase !== 'editing') return undefined
+        if (mountAttempt >= 0) setMountError('')
+        let cancelled = false
+        let controller
+        const root = rootRef.current
+        const host = hostRef.current
+        if (root === null || host === null) return undefined
+        const mount = async () => {
+          const core = await codeFoldLoadCore()
+          if (cancelled || rootRef.current === null || hostRef.current === null) return
+          let languageExtensions = []
+          const language = propsRef.current.language
+          if (typeof language === 'string' && language !== '') {
+            try {
+              const chunk = await codeFoldLoadLanguage(language)
+              const options = propsRef.current.languageOptions
+              if (typeof chunk.createLanguage === 'function') {
+                const next = chunk.createLanguage(language, options === undefined ? { text: session.getSnapshot().text } : options)
+                if (Array.isArray(next) && next.length > 0) languageExtensions = next
+              }
+            } catch (_error) {
+              // A missing/broken language chunk must never prevent editing.
+              languageExtensions = []
+            }
+          }
+          if (cancelled || rootRef.current === null || hostRef.current === null) return
+          if (typeof core.mountEditor !== 'function') throw new Error('files-workbench/chunk-api-missing')
+          controller = core.mountEditor({
+            parent: hostRef.current,
+            doc: session.getSnapshot().text,
+            languageExtensions,
+            wrap: propsRef.current.wrap === true,
+            ariaLabel: docEditText('editorLabel'),
+            editable: true,
+            onSave: () => { void docEditSave(session) },
+            onUpdate: update => {
+              if (update.docChanged === true && typeof update.text === 'string') {
+                docEditSetText(session, update.text)
+                if (typeof codeFoldSearchDocChanged === 'function') codeFoldSearchDocChanged(rootRef.current)
+              }
+            },
+          })
+          if (cancelled) {
+            try { controller.destroy() } catch (_error) { /* already gone */ }
+            return
+          }
+          controllerRef.current = controller
+          codeFoldControllers.set(rootRef.current, controller)
+          codeFoldControllersLive.add(controller)
+          if (typeof propsRef.current.scrollportRef === 'function') {
+            try { propsRef.current.scrollportRef(controller.scrollDOM) } catch (_error) { /* host may be gone */ }
+          }
+          controller.focus()
+        }
+        void mount().catch(error => {
+          if (cancelled) return
+          setMountError(typeof error?.message === 'string' ? error.message : 'editor-unavailable')
+        })
+        return () => {
+          cancelled = true
+          const mounted = controllerRef.current ?? controller
+          controllerRef.current = undefined
+          if (root !== null) codeFoldControllers.delete(root)
+          if (mounted !== undefined) {
+            codeFoldControllersLive.delete(mounted)
+            if (typeof propsRef.current.scrollportRef === 'function') {
+              try { propsRef.current.scrollportRef(null) } catch (_error) { /* host may be gone */ }
+            }
+            try { mounted.destroy() } catch (_error) { /* already disposed */ }
+          }
+        }
+      }, [snapshot.phase, session, mountAttempt])
+
+      React.useEffect(() => {
+        const controller = controllerRef.current
+        if (controller !== undefined && controller.getText() !== snapshot.text) {
+          controller.setDocument(snapshot.text)
+        }
+      }, [snapshot.text])
+
+      React.useEffect(() => {
+        const controller = controllerRef.current
+        if (controller !== undefined) controller.setWrap(props.wrap === true)
+      }, [props.wrap])
+
+      const exitWith = result => {
+        if (result === null || typeof propsRef.current.onExit !== 'function') return
+        try { propsRef.current.onExit(result) } catch (_error) { /* parent gone */ }
+      }
+
+      const onSaveClick = () => { void docEditSave(session) }
+      const onFinish = () => {
+        const result = docEditFinish(session)
+        if (result !== null) exitWith(result)
+      }
+      const onDiscard = () => {
+        if (snapshot.dirty === true || snapshot.saving === true) {
+          if (confirmDiscard !== true) { setConfirmDiscard(true); return }
+        }
+        exitWith(docEditDiscard(session))
+      }
+      const onReloadDisk = () => {
+        if (reloadBusy === true) return
+        setReloadBusy(true)
+        void docEditReloadDisk(session).finally(() => { setReloadBusy(false) })
+      }
+      const onCopyDraft = () => {
+        void navWriteClipboard(snapshot.text).then(ok => {
+          const next = ok === false ? 'copyFailed' : 'copied'
+          setCopyNotice(next)
+          if (ok === false) navShowToast(docEditText('copyFailed'))
+        })
+      }
+      const onCloseUnavailable = () => { exitWith(docEditDiscard(session)) }
+
+      const isEditing = snapshot.phase === 'editing'
+      const busy = snapshot.saving === true
+      const canSave = isEditing && snapshot.dirty === true && busy !== true && snapshot.conflict !== true && mountError === ''
+      const canDiscard = isEditing && (snapshot.dirty === true || snapshot.saving === true || snapshot.conflict === true)
+      let status = docEditText('clean')
+      if (snapshot.phase === 'loading') status = codeFoldText('loading')
+      else if (snapshot.phase === 'unavailable') status = snapshot.errorCode === 'too-large'
+        ? docEditText('tooLarge', { size: '1 MiB' }) : docEditText('binary')
+      else if (snapshot.phase === 'error') status = docEditText('loadFailed', { code: snapshot.errorCode || 'unknown' })
+      else if (snapshot.saving === true) status = docEditText('saving')
+      else if (snapshot.conflict === true) status = docEditText('conflict')
+      else if (snapshot.status === 'error') status = docEditText('dirty')
+      else if (snapshot.dirty === true) status = docEditText('dirty')
+      else if (snapshot.status === 'saved') status = docEditText('saved')
+
+      const toolbar = h('div', { style: docEditStyle.toolbar, role: 'toolbar', 'data-files-workbench-doc-edit-toolbar': '' },
+        h('span', { style: docEditStyle.status, role: 'status', 'data-files-workbench-edit-status': snapshot.status },
+          status),
+        h('span', { style: docEditStyle.spacer }),
+        isEditing ? h('button', {
+          type: 'button', style: canSave ? docEditStyle.button : docEditStyle.disabledButton, disabled: !canSave,
+          'data-files-workbench-edit-save': '', onClick: onSaveClick, 'aria-label': docEditText('save'), title: docEditText('save'),
+        }, busy ? docEditText('saving') : docEditText('save')) : null,
+        isEditing ? h('button', {
+          type: 'button', style: docEditStyle.button, 'data-files-workbench-edit-undo': '',
+          onClick: () => { controllerRef.current?.undo(); controllerRef.current?.focus() }, title: docEditText('undo'),
+        }, docEditText('undo')) : null,
+        isEditing ? h('button', {
+          type: 'button', style: docEditStyle.button, 'data-files-workbench-edit-redo': '',
+          onClick: () => { controllerRef.current?.redo(); controllerRef.current?.focus() }, title: docEditText('redo'),
+        }, docEditText('redo')) : null,
+        isEditing ? h('button', {
+          type: 'button', style: autoSaveOn ? docEditStyle.activeButton : docEditStyle.button,
+          'aria-pressed': autoSaveOn ? 'true' : 'false', 'data-files-workbench-edit-autosave': '',
+          onClick: () => setFeature('autoSave', !autoSaveOn), title: docEditText('autoSave'),
+        }, docEditText('autoSave')) : null,
+        isEditing ? h('button', {
+          type: 'button', style: canDiscard ? docEditStyle.button : docEditStyle.disabledButton, disabled: !canDiscard,
+          'data-files-workbench-edit-discard': '', onClick: onDiscard,
+          title: confirmDiscard ? docEditText('confirmDiscard') : docEditText('discard'),
+        }, confirmDiscard ? docEditText('confirmDiscard') : docEditText('discard')) : null,
+        isEditing ? h('button', {
+          type: 'button', style: docEditStyle.button, 'data-files-workbench-edit-exit': '', onClick: onFinish,
+          title: docEditText('exit'),
+        }, docEditText('exit')) : null,
+        !isEditing ? h('button', {
+          type: 'button', style: docEditStyle.button, 'data-files-workbench-edit-close': '', onClick: onCloseUnavailable,
+        }, fileOpsText('close')) : null,
+        snapshot.phase === 'error' ? h('button', {
+          type: 'button', style: docEditStyle.button, 'data-files-workbench-edit-retry': '',
+          onClick: () => { void docEditLoad(session) },
+        }, docEditText('retry')) : null)
+
+      const notices = []
+      if (snapshot.notice !== '') {
+        notices.push(h('div', { key: 'notice', style: docEditStyle.notice, role: 'status', 'data-files-workbench-edit-notice': snapshot.notice }, docEditText(snapshot.notice)))
+      }
+      if (snapshot.conflict === true) {
+        notices.push(h('div', { key: 'conflict', style: docEditStyle.banner, role: 'alert', 'data-files-workbench-edit-conflict': '' },
+          h('span', null, docEditText('conflict')),
+          h('button', { type: 'button', style: docEditStyle.button, 'data-files-workbench-edit-reload-disk': '', disabled: reloadBusy || busy, onClick: onReloadDisk }, docEditText('reloadDisk')),
+          h('button', { type: 'button', style: docEditStyle.button, 'data-files-workbench-edit-copy-draft': '', onClick: onCopyDraft }, docEditText('copyDraft'))))
+      } else if (snapshot.status === 'error' && snapshot.errorCode !== '') {
+        notices.push(h('div', { key: 'error', style: docEditStyle.error, role: 'alert', 'data-files-workbench-edit-error': snapshot.errorCode },
+          h('span', null, docEditErrorLine(snapshot.errorCode)),
+          h('button', { type: 'button', style: docEditStyle.button, 'data-files-workbench-edit-copy-draft': '', onClick: onCopyDraft }, docEditText('copyDraft'))))
+      }
+      if (copyNotice !== '') {
+        notices.push(h('div', { key: 'copy', style: docEditStyle.notice, role: 'status', 'data-files-workbench-edit-copy-status': copyNotice },
+          docEditText(copyNotice === 'copyFailed' ? 'copyFailed' : 'copied')))
+      }
+      if (mountError !== '') {
+        notices.push(h('div', { key: 'mount-error', style: docEditStyle.error, role: 'alert', 'data-files-workbench-edit-mount-error': mountError },
+          h('span', null, docEditText('loadFailed', { code: 'editor-unavailable' })),
+          h('button', { type: 'button', style: docEditStyle.button, 'data-files-workbench-edit-retry-mount': '', onClick: () => setMountAttempt(value => value + 1) }, docEditText('retry'))))
+      }
+
+      let body
+      if (isEditing) {
+        body = h('div', { ref: hostRef, style: docEditStyle.editorHost, 'data-files-workbench-doc-edit-host': '' })
+      } else if (snapshot.phase === 'loading') {
+        body = h('div', { style: docEditStyle.statusBody, role: 'status' }, codeFoldText('loading'))
+      } else {
+        const message = snapshot.errorCode === 'too-large'
+          ? docEditText('tooLarge', { size: '1 MiB' })
+          : snapshot.errorCode === 'binary'
+            ? docEditText('binary')
+            : docEditText('loadFailed', { code: snapshot.errorCode || 'unknown' })
+        body = h('div', { style: docEditStyle.statusBody, role: 'status', 'data-files-workbench-edit-unavailable': snapshot.errorCode }, message)
+      }
+
+      return h('div', {
+        ref: rootRef, style: docEditStyle.root,
+        'data-files-workbench-doc-edit': '', 'data-files-workbench-code-fold': '',
+        'data-files-workbench-code-fold-state': 'ready',
+        'data-files-workbench-edit-state': snapshot.phase,
+        'data-files-workbench-edit-dirty': snapshot.dirty === true ? 'true' : 'false',
+        'data-files-workbench-edit-language': typeof props.language === 'string' && props.language !== '' ? props.language : 'plain',
+      }, toolbar, h('div', {
+        'data-files-workbench-edit-notices': '', style: { display: 'contents' },
+      }, ...notices), body)
+    }

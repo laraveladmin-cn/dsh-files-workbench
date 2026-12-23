@@ -183,6 +183,7 @@
       const path = navAddressPathOf(resourceAddress, FILE_PREFIX) ?? ''
       const sessionId = navAddressSessionOf(resourceAddress, FILE_PREFIX) ?? tab.sessionId
       const revision = props.content?.kind === 'renderer' ? props.content.revision : undefined
+      const [editing, setEditing] = React.useState(() => docEditShouldStartEditing(sessionId, tab.id, path))
       const [state, setState] = React.useState({
         phase: 'loading', text: '', version: '', tree: undefined, tokens: [], parseError: undefined,
         baseView: 'source', view: 'source', fallbackAvailable: false, forceJson5: false, forceJson5Path: '',
@@ -614,6 +615,18 @@
       const canCollapseAll = foldKnown && activeFold !== null && activeFold.canCollapseAll === true
       const foldDisabledTitle = jsonPreviewText('noFoldable')
       const formatDisabled = state.view !== 'source' || state.tree === undefined
+      const editAvailable = state.phase === 'ready' || state.phase === 'empty'
+      const beginEdit = () => {
+        docEditOpen({ sessionId, tabId: tab.id, path, contentId: resourceAddress })
+        setCopyMenu(null)
+        setEditing(true)
+      }
+      const finishEdit = () => {
+        setEditing(false)
+        try {
+          if (typeof contentRef.current?.reload === 'function') contentRef.current.reload()
+        } catch (_error) { /* host may be gone */ }
+      }
       const toolbar = h('div', { style: jsonPreviewStyle.toolbar, role: 'toolbar', 'data-files-workbench-json-toolbar': '' },
         h('button', { type: 'button', style: state.tree === undefined ? jsonPreviewStyle.disabledButton : state.view === 'tree' ? jsonPreviewStyle.activeButton : jsonPreviewStyle.button, disabled: state.tree === undefined, 'data-files-workbench-json-tree-toggle': '', onClick: () => switchView('tree') }, jsonPreviewText('treeView')),
         h('button', { type: 'button', style: state.view === 'tree' ? jsonPreviewStyle.button : jsonPreviewStyle.activeButton, 'data-files-workbench-json-source-toggle': '', onClick: () => switchView('source') }, jsonPreviewText('sourceView')),
@@ -625,7 +638,16 @@
         }, jsonPreviewText(formattedShown ? 'originalFormat' : 'formatView')),
         h('button', { type: 'button', style: canExpandAll ? jsonPreviewStyle.button : jsonPreviewStyle.disabledButton, disabled: !canExpandAll, title: canExpandAll ? '' : (foldKnown ? codeFoldText('unfoldAllDone') : foldDisabledTitle), 'data-files-workbench-json-expand-all': '', onClick: expandAll }, codeFoldText('unfoldAll')),
         h('button', { type: 'button', style: canCollapseAll ? jsonPreviewStyle.button : jsonPreviewStyle.disabledButton, disabled: !canCollapseAll, title: canCollapseAll ? '' : (foldKnown ? codeFoldText('foldAllDone') : foldDisabledTitle), 'data-files-workbench-json-collapse-all': '', onClick: collapseAll }, codeFoldText('foldAll')),
-        h('button', { type: 'button', style: jsonPreviewStyle.button, 'data-files-workbench-json-copy-all': '', onClick: () => copyText(state.view === 'source' ? sourceDisplay.text : state.text, 'source') }, copyState === 'source' ? codeFoldText('copied') : codeFoldText('copyCode')))
+        h('button', { type: 'button', style: jsonPreviewStyle.button, 'data-files-workbench-json-copy-all': '', onClick: () => copyText(state.view === 'source' ? sourceDisplay.text : state.text, 'source') }, copyState === 'source' ? codeFoldText('copied') : codeFoldText('copyCode')),
+        h('button', { type: 'button', style: editAvailable ? jsonPreviewStyle.button : jsonPreviewStyle.disabledButton, disabled: !editAvailable, 'data-files-workbench-edit-open': '', title: docEditText('edit'), onClick: editAvailable ? beginEdit : undefined }, docEditText('edit')))
+
+      if (editing) {
+        return h(DocumentEditorView, {
+          sessionId, tabId: tab.id, path, contentId: resourceAddress,
+          language: '', wrap: wrapEnabled, scrollportRef: props.scrollportRef, onExit: finishEdit,
+          autoExitOnUnavailable: getSnapshot().features?.ideEdit === true,
+        })
+      }
 
       if (state.phase === 'loading') {
         return h('div', { ref: rootRef, style: jsonPreviewStyle.root, [JSON_PREVIEW_ROOT_ATTR]: '', [JSON_PREVIEW_STATE_ATTR]: 'loading' }, toolbar,

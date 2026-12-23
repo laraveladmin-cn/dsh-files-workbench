@@ -272,3 +272,13 @@
       h('path', { d: 'm8.2 9.3-2 2.3 2 2.2' }),
       h('path', { d: 'M2.4 13.2h3.2' }))
     }
+
+    /* DOC-34: a small floppy/save outline for the auto-save menu row. */
+    function IconSave({ size = 16 }) {
+      return h('svg', {
+        width: size, height: size, viewBox: '0 0 16 16', fill: 'none', stroke: 'currentColor',
+        strokeWidth: 1.4, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': 'true',
+      },
+      h('path', { d: 'M2.8 2.6h8.1l2.3 2.3v8.5H2.8Z' }),
+      h('path', { d: 'M5 2.6v3.6h5V2.6M5.2 13.4V9.6h5.6v3.8' }))
+    }

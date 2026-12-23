@@ -349,6 +349,9 @@
         // the DOC-17 documentPreviews path and get that native toolbar too.
         ctx.effect(() => installJsonPreviewFeature(), 'files-workbench: json preview')
         ctx.effect(() => installConfigPreviewFeature(), 'files-workbench: config highlight')
+        ctx.effect(() => installMarkdownEditFeature(), 'files-workbench: markdown edit body')
+        ctx.effect(() => installCodeEditFeature(), 'files-workbench: code edit body')
+        ctx.effect(() => installDocumentEditGuards(), 'files-workbench: document edit guards')
 
         // Tab-menu "close all" (DOC-15): one right-click row closes every tab
         // of the captured session. The tenth switch removes the contribution

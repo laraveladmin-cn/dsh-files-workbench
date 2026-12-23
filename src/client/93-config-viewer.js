@@ -32,6 +32,15 @@
         borderBottom: '1px solid var(--dsw-alias-border-l1, transparent)',
         fontSize: 12, lineHeight: 1.5,
       },
+      editToolbar: {
+        display: 'flex', alignItems: 'center', gap: 6, padding: '4px 10px',
+        borderBottom: '1px solid var(--dsw-alias-border-l1, transparent)',
+      },
+      editButton: {
+        border: '1px solid var(--dsw-alias-border-l2, transparent)', background: 'transparent',
+        color: 'inherit', borderRadius: 'var(--dsw-radius-sm, 4px)', padding: '2px 8px',
+        font: 'inherit', fontSize: 12, cursor: 'pointer',
+      },
     }
 
     /* Only the host theme's shiki token variables, each with a label fallback. */
@@ -75,6 +84,7 @@
       const sessionId = navAddressSessionOf(resourceAddress, FILE_PREFIX) ?? tab.sessionId
       const language = configPreviewLanguageForPath(path)
       const revision = props.content?.kind === 'renderer' ? props.content.revision : undefined
+      const [editing, setEditing] = React.useState(() => docEditShouldStartEditing(sessionId, tab.id, path))
       const [state, setState] = React.useState({
         phase: 'loading', text: '', version: '', errorCode: '', large: false, tokenFailed: false,
       })
@@ -146,11 +156,11 @@
       }, [resourceAddress, revision, sessionId, path, language, retryTick])
 
       React.useEffect(() => {
-        if (state.phase !== 'ready' && state.phase !== 'plain') return
+        if (editing || (state.phase !== 'ready' && state.phase !== 'plain')) return
         if (typeof props.scrollportRef === 'function') {
           try { props.scrollportRef(scrollRef.current) } catch (_error) { /* host may be gone */ }
         }
-      }, [state.phase, state.version])
+      }, [state.phase, state.version, editing])
 
       // `.txt` files used to be host text-pages previews, where TextPreview
       // handled `params.line`. This renderer must scroll once per navigation
@@ -180,6 +190,32 @@
         setRetryTick(value => value + 1)
       }
 
+      const beginEdit = () => {
+        docEditOpen({ sessionId, tabId: tab.id, path, contentId: resourceAddress })
+        setEditing(true)
+      }
+      const finishEdit = () => {
+        setEditing(false)
+        try {
+          if (typeof contentRef.current?.reload === 'function') contentRef.current.reload()
+        } catch (_error) { /* host may be gone */ }
+      }
+      if (editing) {
+        return h(DocumentEditorView, {
+          sessionId, tabId: tab.id, path, contentId: resourceAddress,
+          language: '', wrap: props.wrap !== false, scrollportRef: props.scrollportRef, onExit: finishEdit,
+          autoExitOnUnavailable: getSnapshot().features?.ideEdit === true,
+        })
+      }
+      const editAvailable = state.phase === 'empty'
+        || ((state.phase === 'ready' || state.phase === 'plain') && state.large !== true)
+      const editButton = h('button', {
+        type: 'button', style: configPreviewStyle.editButton, disabled: !editAvailable,
+        'data-files-workbench-edit-open': '', title: docEditText('edit'), 'aria-label': docEditText('edit'),
+        onClick: editAvailable ? beginEdit : undefined,
+      }, docEditText('edit'))
+      const editToolbar = h('div', { style: configPreviewStyle.editToolbar, role: 'toolbar', 'data-files-workbench-config-toolbar': '' }, editButton)
+
       const displayLanguage = language === '' ? 'plain' : language
       if (state.phase === 'loading') {
         return h('div', {
@@ -193,7 +229,7 @@
           ref: rootRef, style: configPreviewStyle.root,
           [CONFIG_PREVIEW_ROOT_ATTR]: '', [CONFIG_PREVIEW_STATE_ATTR]: 'empty',
           [CONFIG_PREVIEW_LANG_ATTR]: displayLanguage,
-        }, h('div', { style: configPreviewStyle.status, role: 'status' }, codeFoldText('empty')))
+        }, editToolbar, h('div', { style: configPreviewStyle.status, role: 'status' }, codeFoldText('empty')))
       }
       if (state.phase === 'error') {
         const tooLarge = state.errorCode === 'workspace-file/too-large'
@@ -231,6 +267,7 @@
         [CONFIG_PREVIEW_ROOT_ATTR]: '', [CONFIG_PREVIEW_STATE_ATTR]: state.phase,
         [CONFIG_PREVIEW_LANG_ATTR]: displayLanguage, 'data-files-workbench-config-path': path,
       },
+        editToolbar,
         message === '' ? null : h('div', { style: configPreviewStyle.banner, role: 'status' }, message),
         h('div', {
           ref: scrollRef, 'data-textpreview-plain': '', style: configPreviewStyle.scroller,

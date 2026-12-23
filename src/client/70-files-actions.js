@@ -477,6 +477,20 @@
               onClick: () => choose(() => setFeature('autoWrap', state.features.autoWrap === false)),
             }),
             h(MenuItem, {
+              label: docEditText('autoSave'),
+              icon: h(IconSave),
+              checked: state.features.autoSave !== false,
+              probe: 'data-files-workbench-toggle-auto-save',
+              onClick: () => choose(() => setFeature('autoSave', state.features.autoSave === false)),
+            }),
+            h(MenuItem, {
+              label: docEditText('ideEdit'),
+              icon: h(IconCode),
+              checked: state.features.ideEdit === true,
+              probe: 'data-files-workbench-toggle-ide-edit',
+              onClick: () => choose(() => setFeature('ideEdit', state.features.ideEdit !== true)),
+            }),
+            h(MenuItem, {
               label: configPreviewText('menuToggle'),
               icon: h(IconCode),
               checked: state.features.configHighlight !== false,

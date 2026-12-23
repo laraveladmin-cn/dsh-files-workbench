@@ -25,10 +25,11 @@ import {
   EditorView, Decoration, ViewPlugin, keymap, lineNumbers, drawSelection,
 } from '@codemirror/view'
 import {
-  codeFolding, foldGutter, foldKeymap, foldService, foldAll, unfoldAll, foldedRanges, unfoldEffect,
+  codeFolding, foldGutter, foldKeymap, foldService, foldAll, unfoldAll, foldedRanges, foldEffect, unfoldEffect,
   syntaxHighlighting, HighlightStyle, foldable as foldableAt, syntaxTree,
 } from '@codemirror/language'
 import { tags as t } from '@lezer/highlight'
+import { defaultKeymap, history, historyKeymap, redo, undo } from '@codemirror/commands'
 
 
 /* The host's Shiki CSS variables are the token palette. The light/dark values
@@ -62,6 +63,7 @@ const editorTheme = EditorView.theme({
   },
   '.cm-scroller': { overflow: 'auto', font: 'inherit' },
   '.cm-content': { font: 'inherit', padding: '12px 0' },
+  '.cm-content[contenteditable="true"]': { caretColor: 'var(--dsw-alias-label-primary, currentColor)' },
   '.cm-line': { padding: '0 16px 0 8px' },
   '.cm-gutters': {
     backgroundColor: 'var(--dsw-alias-bg-base, transparent)',
@@ -133,6 +135,55 @@ const editorTheme = EditorView.theme({
 })
 
 const wrapCompartment = new Compartment()
+
+/** Duration of the fold-gutter arrow rotation; kept in one test-visible place. */
+export const FOLD_ARROW_ANIMATION_MS = 150
+
+/**
+ * Visual state for one fold-gutter arrow. CodeMirror's `FoldMarker` compares
+ * open/closed markers as different values and replaces the marker DOM node
+ * whenever a fold toggles, so a CSS `transition` on one persistent node never
+ * fires. `animate` marks a freshly created node for the short keyframe that
+ * starts at the previous direction and ends at the new one.
+ * @param {boolean} open - whether the fold is expanded.
+ * @param {boolean} animate - whether this node was created by a fold toggle.
+ * @returns {{className: string, open: string, animation?: string}}
+ */
+export function foldArrowMarkerState(open, animate) {
+  return {
+    className: 'dsh-fw-fold-arrow',
+    open: open ? 'true' : 'false',
+    ...(animate ? { animation: open ? 'expand' : 'collapse' } : {}),
+  }
+}
+
+/** Stylesheet for the replacement fold-gutter marker DOM. */
+export const FOLD_ARROW_STYLE = [
+  '@keyframes dsh-fw-fold-arrow-collapse{from{transform:rotate(0deg)}to{transform:rotate(-90deg)}}',
+  '@keyframes dsh-fw-fold-arrow-expand{from{transform:rotate(-90deg)}to{transform:rotate(0deg)}}',
+  '.dsh-fw-fold-arrow{display:inline-flex;align-items:center;justify-content:center;width:14px;height:14px;font-size:14px;line-height:1;transform-origin:50% 50%;will-change:transform}',
+  '.dsh-fw-fold-arrow[data-open="true"]{transform:rotate(0deg)}',
+  '.dsh-fw-fold-arrow[data-open="false"]{transform:rotate(-90deg)}',
+  '.dsh-fw-fold-arrow[data-animation="collapse"]{animation:dsh-fw-fold-arrow-collapse 150ms cubic-bezier(.4,0,.2,1) both}',
+  '.dsh-fw-fold-arrow[data-animation="expand"]{animation:dsh-fw-fold-arrow-expand 150ms cubic-bezier(.4,0,.2,1) both}',
+  '@media (prefers-reduced-motion:reduce){.dsh-fw-fold-arrow{animation:none!important}}',
+].join('\n')
+
+let foldArrowStyleInstalled = false
+
+/** Install the arrow keyframes once per document. */
+function ensureFoldArrowStyle() {
+  if (foldArrowStyleInstalled || typeof document === 'undefined' || document.head === null) return
+  if (document.head.querySelector('style[data-dsh-files-workbench-fold-arrows]') !== null) {
+    foldArrowStyleInstalled = true
+    return
+  }
+  const style = document.createElement('style')
+  style.setAttribute('data-dsh-files-workbench-fold-arrows', '')
+  style.textContent = FOLD_ARROW_STYLE
+  document.head.appendChild(style)
+  foldArrowStyleInstalled = true
+}
 
 const JSON_TOKEN_CLASSES = new Set(['comment', 'string', 'key', 'constant', 'identifier', 'punctuation'])
 
@@ -259,33 +310,79 @@ const searchField = StateField.define({
 export function mountEditor(options) {
   const {
     parent, doc, languageExtensions = [], foldRanges = [], tokenRanges = [], wrap = true,
-    ariaLabel = 'Code preview', onUpdate,
+    ariaLabel = 'Code preview', onUpdate, editable = false, onSave,
   } = options
+  const editing = editable === true
+  ensureFoldArrowStyle()
+  /* The transaction filter runs before CodeMirror rebuilds the fold gutter, so
+   * new marker nodes know they are the result of a fold/unfold and animate
+   * from the previous direction. Initial render and viewport-revealed markers
+   * stay static (no distracting scroll-in motion). */
+  let pendingFoldArrowAnimation = false
+  let resetFoldArrowAnimation = false
+  const foldGutterMarker = open => {
+    const span = document.createElement('span')
+    const state = foldArrowMarkerState(open, pendingFoldArrowAnimation)
+    span.className = state.className
+    span.dataset.open = state.open
+    if (state.animation !== undefined) span.dataset.animation = state.animation
+    span.textContent = '⌄'
+    span.title = open ? 'Fold line' : 'Unfold line'
+    return span
+  }
   const sourceFold = Array.isArray(foldRanges) && foldRanges.length > 0 ? sourceFoldExtension(foldRanges) : []
   const sourceTokens = sourceTokenDecorations(typeof doc === 'string' ? doc.length : 0, tokenRanges)
   const state = EditorState.create({
     doc,
     extensions: [
       lineNumbers(),
-      foldGutter({ openText: '⌄', closedText: '⌄' }),
+      foldGutter({ markerDOM: foldGutterMarker }),
       codeFolding({ placeholderText: '…' }),
       drawSelection(),
       syntaxHighlighting(HOST_HIGHLIGHT, { fallback: true }),
       editorTheme,
       wrapCompartment.of(wrap ? EditorView.lineWrapping : []),
-      EditorState.readOnly.of(true),
-      EditorView.editable.of(false),
+      EditorState.readOnly.of(!editing),
+      EditorView.editable.of(editing),
       EditorView.contentAttributes.of({
         tabindex: '0',
         'aria-label': ariaLabel,
         spellcheck: 'false',
       }),
-      keymap.of([...foldKeymap]),
+      keymap.of([
+        ...(editing ? [
+          {
+            key: 'Mod-s',
+            run: () => {
+              if (typeof onSave !== 'function') return false
+              try { onSave() } catch (_error) { /* caller decides */ }
+              return true
+            },
+          },
+          ...historyKeymap,
+          ...defaultKeymap,
+        ] : []),
+        ...foldKeymap,
+      ]),
+      ...(editing ? [history()] : []),
       ...(Array.isArray(languageExtensions) ? languageExtensions : []),
       ...(Array.isArray(sourceFold) ? sourceFold : [sourceFold]),
       EditorView.decorations.of(sourceTokens),
       searchField,
       EditorView.decorations.from(searchField),
+      EditorState.transactionFilter.of(transaction => {
+        if (transaction.effects.some(effect => effect.is(foldEffect) || effect.is(unfoldEffect))) {
+          pendingFoldArrowAnimation = true
+          if (!resetFoldArrowAnimation) {
+            resetFoldArrowAnimation = true
+            queueMicrotask(() => {
+              pendingFoldArrowAnimation = false
+              resetFoldArrowAnimation = false
+            })
+          }
+        }
+        return transaction
+      }),
       EditorView.updateListener.of(update => {
         const foldChanged = foldedRanges(update.startState) !== foldedRanges(update.state)
         /* A language parser that finishes after mount can add new foldable
@@ -302,6 +399,7 @@ export function mountEditor(options) {
                 selectionSet: update.selectionSet,
                 foldChanged,
                 foldState: summary,
+                ...(update.docChanged === true ? { text: update.state.doc.toString() } : {}),
               })
             } catch (_error) { /* observer only */ }
           }
@@ -344,6 +442,15 @@ export function mountEditor(options) {
     /** Current all-fold button state ({canExpandAll, canCollapseAll}). */
     foldState() {
       return foldStateSummary(view.state)
+    },
+    undo() {
+      try { return undo(view) } catch (_error) { return false }
+    },
+    redo() {
+      try { return redo(view) } catch (_error) { return false }
+    },
+    focus() {
+      try { view.focus() } catch (_error) { /* view disposed */ }
     },
     setSearch(matches, index = -1) {
       view.dispatch({ effects: setSearch.of({ matches, index }) })

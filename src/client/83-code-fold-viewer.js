@@ -240,6 +240,7 @@
       const sessionId = specialPreview !== undefined
         ? specialPreview.sessionId
         : navAddressSessionOf(resourceAddress, FILE_PREFIX) ?? tab.sessionId
+      const [editing, setEditing] = React.useState(() => docEditShouldStartEditing(sessionId, tab.id, path))
       /* DOC-21/22/23/24: nginx/Dockerfile/Git config/shebang tabs have their
        * own kind and dedicated chunk; every other path keeps the DOC-17
        * suffix lookup. */
@@ -312,7 +313,7 @@
       // Mount the lazy editor for the ready phase; a chunk failure degrades to
       // plain text (never a blank preview).
       React.useEffect(() => {
-        if (language === 'ini' || state.phase !== 'ready' || rootRef.current === null) return undefined
+        if (editing || language === 'ini' || state.phase !== 'ready' || rootRef.current === null) return undefined
         let cancelled = false
         void Promise.all([codeFoldLoadCore(), codeFoldLoadLanguage(language)]).then(([core, languageChunk]) => {
           if (cancelled || rootRef.current === null || mountedRef.current !== true) return
@@ -371,7 +372,7 @@
           setFoldUi({ canExpandAll: false, canCollapseAll: false })
         }
         // eslint-disable-next-line react-hooks/exhaustive-deps
-      }, [state.phase, state.phpPlain, language, tab?.id])
+      }, [state.phase, state.phpPlain, language, tab?.id, editing])
 
       // Replace the document without remounting; CodeMirror transactions keep
       // the selection and map folds where they still fit.
@@ -442,6 +443,28 @@
         controller.foldAll()
       }
 
+      const beginEdit = () => {
+        docEditOpen({ sessionId, tabId: tab.id, path, contentId: resourceAddress })
+        setEditing(true)
+      }
+      const finishEdit = result => {
+        setEditing(false)
+        if (typeof contentRef.current?.reload === 'function') {
+          try { contentRef.current.reload(); return } catch (_error) { /* fall through to local update */ }
+        }
+        if (result !== undefined && result !== null) {
+          const text = typeof result.text === 'string' ? result.text : ''
+          setState(previous => ({
+            ...previous,
+            phase: text === '' ? 'empty' : 'ready',
+            text,
+            version: typeof result.version === 'string' && result.version !== '' ? result.version : previous.version,
+            large: false, errorCode: '', chunkFailed: false,
+            phpPlain: language === 'php' ? codeFoldPhpPlain(text) : false,
+          }))
+        }
+      }
+
       const folding = codeFoldLanguageSupportsFolding(language)
       const hostIni = language === 'ini'
       const foldKnown = state.phase === 'ready'
@@ -452,27 +475,43 @@
       const foldTitle = (enabled, activeKey, doneKey) => (state.phase !== 'ready'
         ? codeFoldText(activeKey)
         : nothingFoldable ? codeFoldText('noFoldable') : enabled ? codeFoldText(activeKey) : codeFoldText(doneKey))
-      const toolbar = hostIni ? null : (h('div', { style: codeFoldStyle.toolbar, role: 'toolbar', 'data-files-workbench-code-fold-toolbar': '' },
-        folding ? h('button', {
+      const editAvailable = state.phase === 'ready' || state.phase === 'empty'
+      const toolbar = h('div', { style: codeFoldStyle.toolbar, role: 'toolbar', 'data-files-workbench-code-fold-toolbar': '' },
+        folding && !hostIni ? h('button', {
           type: 'button', style: canCollapseAll ? codeFoldStyle.toolButton : codeFoldStyle.disabledToolButton,
           title: foldTitle(canCollapseAll, 'foldAll', 'foldAllDone'),
           'aria-label': codeFoldText('foldAll'), 'data-files-workbench-code-fold-all': '',
           disabled: !canCollapseAll,
           onClick: foldAll,
         }, codeFoldText('foldAll')) : null,
-        folding ? h('button', {
+        folding && !hostIni ? h('button', {
           type: 'button', style: canExpandAll ? codeFoldStyle.toolButton : codeFoldStyle.disabledToolButton,
           title: foldTitle(canExpandAll, 'unfoldAll', 'unfoldAllDone'),
           'aria-label': codeFoldText('unfoldAll'), 'data-files-workbench-code-unfold-all': '',
           disabled: !canExpandAll,
           onClick: () => controllerRef.current?.unfoldAll(),
         }, codeFoldText('unfoldAll')) : null,
-        h('button', {
+        hostIni ? null : h('button', {
           type: 'button', style: codeFoldStyle.toolButton, title: codeFoldText('copyCode'),
           'aria-label': codeFoldText('copyCode'), 'data-files-workbench-code-copy': '',
           onClick: copyAll,
         }, state.copyState === 'copied' ? codeFoldText('copied') : state.copyState === 'failed' ? codeFoldText('copyFailed') : codeFoldText('copyCode')),
-        props.toolbarExtra === undefined ? null : props.toolbarExtra))
+        h('button', {
+          type: 'button', style: editAvailable ? codeFoldStyle.toolButton : codeFoldStyle.disabledToolButton,
+          disabled: !editAvailable, 'data-files-workbench-edit-open': '', title: docEditText('edit'),
+          'aria-label': docEditText('edit'), onClick: editAvailable ? beginEdit : undefined,
+        }, docEditText('edit')),
+        props.toolbarExtra === undefined ? null : props.toolbarExtra)
+
+      if (editing) {
+        return h(DocumentEditorView, {
+          sessionId, tabId: tab.id, path, contentId: resourceAddress,
+          language: state.phpPlain === true ? 'php' : language,
+          languageOptions: { plain: state.phpPlain === true, text: state.text },
+          wrap: props.wrap !== false, scrollportRef: props.scrollportRef, onExit: finishEdit,
+          autoExitOnUnavailable: getSnapshot().features?.ideEdit === true,
+        })
+      }
 
       if (state.phase === 'loading') {
         return h('div', { style: codeFoldStyle.root, 'data-files-workbench-code-fold-state': 'loading', ref: rootRef },

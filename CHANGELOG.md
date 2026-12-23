@@ -1,5 +1,28 @@
 # 变更记录 · Changelog
 
+## 0.36.0 — 2026-12-23
+
+### 新增：可配置编辑模式（标准 / IDE）与宿主通用代码视图编辑（DOC-35）
+
+- **设置**：新增第 17 个全局持久化开关 `features.ideEdit`（默认 `false`）；工作区树菜单 `data-files-workbench-toggle-ide-edit`，19 语言文案 `filesWorkBenchEdit.ideEdit`。标准模式完全保持既有「编辑」按钮与只读默认；开启后对新挂载/重新打开的可编辑预览直接进入编辑器，点击「完成」回到只读阅读视图。切换设置不重挂当前已打开标签。
+- **6 个可编辑载体**：CodeFold、JSON 源码、ConfigPreview、PlainBodyHighlight、Markdown 渲染视图、**宿主通用 Code 视图**均由 `docEditShouldStartEditing` 初始化；`DocumentEditorView` 的 `autoExitOnUnavailable` 使 >1MiB/二进制/读取错误在 IDE 初始挂载时自动 discard 空会话并回退只读，不卡住。`autoSave` 保持独立默认开，dirty/守卫/冲突不变。
+- **宿主代码选项**：新增 `src/client/96-code-edit.js`（103 行）shadow `@deepseek-ai/dsh-client-ui-sidebar-documentpreview/code` body（`priority:-2`，优先于宿主 SourceBody 的 -1）；阅读态复用宿主公开 `CodeBlock`/`languageForPath`（保留宿主 metadata/viewer 菜单/header），编辑态 `DocumentEditorView` + `codeFoldLanguageForPath`；无匹配语言仍可纯文本编辑。标准/IDE 两个模式都可用；已真机验证 `sample.toml`（默认 code 定义）与 Markdown「打开方式→代码」。
+- **测试/文件**：新增 `test/edit-mode.test.mjs`（65 行，3 项）；`doc-edit-model` 加了 IDE 模式默认 false/持久化/autoSave 独立测试；`doc-edit-contract` 更新 6 载体契约；行数变化 `96-doc-edit-store.js` 307、`96-doc-edit-ui.js` 322、`96-doc-edit-strings.js` 209、`96-markdown-edit.js` 154、`25-store.js` 199、`70-files-actions.js` 542、`76-registration.js` 476、`build-client.mjs` 347（90 sections）。`npm test` **425/425**、`npm run check` 全绿；真实隔离 DSH UI：标准模式 `demo.js` 只读点编辑；IDE 模式 `demo.js`/`notes.md`/`data.json`/`config.txt`/`LICENSE`/`sample.toml` 直接编辑并保存/退出；`big.js` 自动回退只读；关闭 IDE 后 `demo.js` 回到只读；console/page error 0。详见 [DOC-35](docs/需求-32-可配置编辑模式与代码视图.md) / [审计](docs/35-需求审计报告.md) / 实现记录 §76.5。
+
+### 修复/增强：代码折叠箭头 90° 快速旋转动效（A，无新编号）
+
+- **根因**：`@codemirror/language@6.13.1` 的 `FoldMarker` 在 open/closed 切换时标记值不同，gutter 会移除旧 marker DOM 并重建；旧实现两态都显示同一个 `⌄`，不存在可 transition 的稳定节点或方向差异。
+- **实现**：只改 `src/fold/core.js` 折叠 gutter 动效：`foldGutter({ markerDOM })` 输出 `data-open=true/false`（展开朝下 0°、折叠朝右 **-90°**——`rotate(+90deg)` 在 CSS 中会指向左，切勿用正角）；`EditorState.transactionFilter` 识别 fold/unfold 事务并在本次 gutter 重建时给新节点 `data-animation=collapse/expand`，CSS 150ms `cubic-bezier(.4,0,.2,1)` keyframes 从上一方向转到新方向（初始渲染/滚动虚拟化不误触发；图标 14px 便于辨认）；`prefers-reduced-motion: reduce` 禁用动画但仍保持清晰的 0°/90° 静态方向；折叠语义、全部折叠/展开、键盘和 hit area 不变（测试 `test/fold-arrow.test.mjs` 4 项 + 真实 UI 复测）。**14:10 用户复测修正**：原 `cubic-bezier(.2,.8,.2,1)` 在 150ms 内前 ~45ms 已完成大部分旋转，看起来近似直接跳变；改为更均匀的 `cubic-bezier(.4,0,.2,1)`（34ms ≈16°、61ms ≈51°、103ms ≈83°、150ms 到 -90°），并修掉原 +90° 指向左的问题；已重新构建并触发运行中 DSH 的 HMR。
+
+### 新增：右侧栏预览内文档编辑与保存（B，DOC-34）
+
+- **需求/审计**：新增 [DOC-34 需求](docs/需求-31-文档预览编辑与保存.md) v0.4 与 [两轮审计报告](docs/34-需求审计报告.md)（首轮 P0 3/P1 6/P2 1 → 二轮 P1 4 → 无遗留 P0；按审计后设计实施）；开源选型复用现有 CodeMirror 6 + 官方 `@codemirror/commands@6.11.2`（MIT，history/defaultKeymap/historyKeymap/undo/redo），不引入 Monaco/Ace/CodeJar；复用现有 `/files-workbench/files` 受控 write（`replaceIfVersion`）和 `workspaceFiles.readBytes`，无新 Host 路由/无 shell/无直接 fs 写。
+- **可编辑载体**：CodeFold（含空态、普通代码、HTML/CSS/Blade/shell/nginx/gitconfig、PHP plain-body）、JSON 源码（树/格式化显示仍只读，编辑进入原始文件文本）、ConfigPreview（`.env.*` 模板/ignore 家族/`.gitattributes`/`.txt`）、PlainBodyHighlight（宿主 `text` fallback，如无扩展名 LICENSE；HTML 可经宿主“打开方式→纯文本”）、**Markdown 渲染视图**（2026-12-23 用户复测追补：`96-markdown-edit.js` shadow 宿主 keyed markdown body，阅读态用宿主公开 `MarkdownText`，body 顶部「编辑」源码按钮；新建/空白 `.md` 同样可编辑；frontmatter 以只读源码框显示）。编辑入口为各工具栏「编辑」（`data-files-workbench-edit-open`），共用 `DocumentEditorView`；宿主原生 `CodeBody`（如 `.env`）默认视图不直接编辑，需切纯文本 fallback。
+- **保存与开关**：手动保存按钮 + ⌘/Ctrl+S；新增第 16 个全局持久化开关 `features.autoSave`（默认开启，菜单 `data-files-workbench-toggle-auto-save` 与编辑工具栏 `data-files-workbench-edit-autosave` 同步）；dirty 后约 700ms 去抖自动保存（module-level store 单飞、跨组件卸载仍执行）；保存中再编辑保持 dirty 并再保存；改回原文清 dirty/取消 timer；conflict 不自动重试、保存按钮禁用。成功响应必须有字符串 version（缺失报 error 保草稿）；stale 进 conflict 保留本地草稿、不覆盖磁盘，可复制草稿/重新加载磁盘版本；其它失败显示本地化错误 code 并保留重试/草稿。自动保存 off 后只可手动保存。
+- **未保存保护**：包装 `sidebarRight.closeIn` / `openResource(replaceTab)` 阻止 dirty/saving 标签关闭/替换并提示，clean 正常放行；`beforeunload` 原生确认；标签切换/会话切换草稿在内存 store 保留并在返回时恢复编辑态（不持久化 localStorage）；openTabs sweep 清理孤儿 clean。CodeFold 进入编辑销毁旧只读 controller、退出按最新文本重挂；Config scrollport 重绑；PlainBody 无 reload 用 `savedView` 立即显示最新保存文本（去恰好一个尾 LF 的 host 行语义）；notices 固定单一容器防 React 位置复用清空编辑器。
+- **边界/安全**：编辑仅接受无 NUL 的有效 UTF-8 且 ≤1 MiB；`readBytes(0..1MiB+1)` 取原始字节，编辑器 LF 化；保留可选 UTF-8 BOM 与主 EOL（CRLF 优先、其次 LF/CR；混用统一为主风格）；空文件/无尾换行保留；>1MiB/二进制只读降级；只读会话/policy/围栏/regular-file 由既有 Host `writeEntry` 强制，`read-only` 等错误保留草稿。编辑 root 继续登记 `codeFoldControllers`（搜索/选中入对话/代码跳转兼容）；折叠语言 chunk 失败时编辑降级纯文本可保存；19 语言独立 `filesWorkBenchEdit` 表（23 key × 19 locale 完整非空译文）。
+- **文件/验证**：新增 `src/client/96-doc-edit-{strings,model,store,ui,guards}.js`（190/187/301/308/87 行）；改 `src/fold/core.js` 522、`83-code-fold-viewer.js` 578、`88-json-viewer.js` 765、`93-config-viewer.js` 286、`81-code-fold-plain-body.js` 343、`70-files-actions.js` 535、`25-store.js` 199、`40-icons.js` 284、`76-registration.js` 475、`scripts/build-client.mjs` 346、新增 `96-markdown-edit.js` 153、`package/package-lock/THIRD_PARTY_NOTICES`；`test/client.test.mjs` 仅两处精确字面量替换。新增 `test/doc-edit-model.test.mjs`（8）、`test/doc-edit-store.test.mjs`（7）、`test/doc-edit-contract.test.mjs`（5）、`test/markdown-edit.test.mjs`（3），`npm run build`、`npm test` **425/425**、`npm run check` 全绿；fold chunks gzip 420,727 B ≤ 430,080 B（含 JSON 懒块 430,952 B，不计入 fold 预算；无需改 `test/source.test.mjs`）。隔离 DSH 0.3.0-rc.4 + headless Chrome 已验证四载体 + Markdown 渲染 body（空 `.md` 编辑→自动保存→渲染→再编辑、已有 md 编辑、frontmatter body）编辑、真实剪贴板粘贴空白文件、手动/自动保存与开关持久化、BOM+CRLF 字节保留、标签切换草稿保留、dirty 关闭拦截、beforeunload 原生确认、stale 冲突/复制草稿/重载磁盘、>1MiB 只读；console/page error 0。未实测项（真实 IME composition、只读会话 UI 切入、宿主 CodeBody 直接编辑、编辑态实时语法高亮、跨刷新 undo、非 closeIn pane 关闭孤儿、非 Chromium）见 DOC-34 §11.3。文档/实现记录 §76；A+B 同批 0.36.0，未提交/推送/打 tag/发布。
+
 ## 0.35.1 — 2026-12-22
 
 ### 修复：文件/目录右键「粘贴到新会话 / 粘贴到最近会话」没有图标

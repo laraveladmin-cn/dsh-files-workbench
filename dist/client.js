@@ -3709,7 +3709,7 @@ window.__ModuleLoader__.load({
     /** The plugin's own preview tab type up to 0.3.x, retired in 0.4.0. */
     const LEGACY_PREVIEW_KIND = 'files-workbench-preview'
     const STORAGE_KEY = 'dsh-files-workbench.state.v1'
-    const PLUGIN_VERSION = '0.35.1'
+    const PLUGIN_VERSION = '0.36.0'
     /** The npm package name, also the id the Plugins panel knows the bundle by. */
     const PACKAGE_NAME = 'dsh-files-workbench'
     const CURRENT_KEY = 'current'
@@ -3747,8 +3747,8 @@ window.__ModuleLoader__.load({
      * auto-refresh control with the reader's choice in both directions.
      * `closeAllMenu` drives the tenth switch: it shows or hides the tab
      * context menu's "close all" contribution (DOC-15). */
-    const FEATURE_NAMES = ['copyPath', 'locate', 'navigation', 'selectionMenu', 'addToChat', 'symlinks', 'segmentedPreview', 'previewSearch', 'hotReload', 'closeAllMenu', 'codeFolding', 'jsonPreview', 'autoWrap', 'configHighlight', 'fileManagement']
-    const DEFAULT_FEATURES = { copyPath: true, locate: true, navigation: true, selectionMenu: true, addToChat: true, symlinks: true, segmentedPreview: true, previewSearch: true, hotReload: true, closeAllMenu: true, codeFolding: true, jsonPreview: true, autoWrap: true, configHighlight: true, fileManagement: true }
+    const FEATURE_NAMES = ['copyPath', 'locate', 'navigation', 'selectionMenu', 'addToChat', 'symlinks', 'segmentedPreview', 'previewSearch', 'hotReload', 'closeAllMenu', 'codeFolding', 'jsonPreview', 'autoWrap', 'configHighlight', 'fileManagement', 'autoSave', 'ideEdit']
+    const DEFAULT_FEATURES = { copyPath: true, locate: true, navigation: true, selectionMenu: true, addToChat: true, symlinks: true, segmentedPreview: true, previewSearch: true, hotReload: true, closeAllMenu: true, codeFolding: true, jsonPreview: true, autoWrap: true, configHighlight: true, fileManagement: true, autoSave: true, ideEdit: false }
 
     function loadState() {
       const empty = { pins: {}, previews: {}, modes: {}, ratios: {}, features: { ...DEFAULT_FEATURES } }
@@ -4206,6 +4206,16 @@ window.__ModuleLoader__.load({
       h('path', { d: 'M2.4 3.6h10.2M2.4 7.4h8.8a2.1 2.1 0 0 1 0 4.2H6.3' }),
       h('path', { d: 'm8.2 9.3-2 2.3 2 2.2' }),
       h('path', { d: 'M2.4 13.2h3.2' }))
+    }
+
+    /* DOC-34: a small floppy/save outline for the auto-save menu row. */
+    function IconSave({ size = 16 }) {
+      return h('svg', {
+        width: size, height: size, viewBox: '0 0 16 16', fill: 'none', stroke: 'currentColor',
+        strokeWidth: 1.4, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': 'true',
+      },
+      h('path', { d: 'M2.8 2.6h8.1l2.3 2.3v8.5H2.8Z' }),
+      h('path', { d: 'M5 2.6v3.6h5V2.6M5.2 13.4V9.6h5.6v3.8' }))
     }
 
     /* --------------------------------------------------------------- styles */
@@ -7741,6 +7751,20 @@ window.__ModuleLoader__.load({
               checked: state.features.autoWrap !== false,
               probe: 'data-files-workbench-toggle-auto-wrap',
               onClick: () => choose(() => setFeature('autoWrap', state.features.autoWrap === false)),
+            }),
+            h(MenuItem, {
+              label: docEditText('autoSave'),
+              icon: h(IconSave),
+              checked: state.features.autoSave !== false,
+              probe: 'data-files-workbench-toggle-auto-save',
+              onClick: () => choose(() => setFeature('autoSave', state.features.autoSave === false)),
+            }),
+            h(MenuItem, {
+              label: docEditText('ideEdit'),
+              icon: h(IconCode),
+              checked: state.features.ideEdit === true,
+              probe: 'data-files-workbench-toggle-ide-edit',
+              onClick: () => choose(() => setFeature('ideEdit', state.features.ideEdit !== true)),
             }),
             h(MenuItem, {
               label: configPreviewText('menuToggle'),
@@ -14192,12 +14216,17 @@ window.__ModuleLoader__.load({
           : getSnapshot().features?.codeFolding !== false
       const highlight = language !== '' && language !== 'plaintext' && !editorLanguage && languageEnabled
       const [tokenLines, setTokenLines] = React.useState(null)
+      const sessionId = typeof address === 'string' ? navAddressSessionOf(address, FILE_PREFIX) ?? tab.sessionId : tab.sessionId
+      const [editing, setEditing] = React.useState(() => docEditShouldStartEditing(sessionId, tab.id, path))
+      const [savedView, setSavedView] = React.useState(null)
+      const displayText = savedView === null ? text : savedView.text
+      React.useEffect(() => { setSavedView(null) }, [text])
       React.useEffect(() => {
         if (!highlight) {
           setTokenLines(null)
           return undefined
         }
-        if (text.length > PLAIN_BODY_HIGHLIGHT_MAX_BYTES || text.split('\n').length > PLAIN_BODY_HIGHLIGHT_MAX_LINES) {
+        if (displayText.length > PLAIN_BODY_HIGHLIGHT_MAX_BYTES || displayText.split('\n').length > PLAIN_BODY_HIGHLIGHT_MAX_LINES) {
           setTokenLines(null)
           return undefined
         }
@@ -14205,31 +14234,49 @@ window.__ModuleLoader__.load({
         setTokenLines(null)
         const tokenTask = language === 'composerlock'
           ? jsonLoadMomoa().then(api => {
-              const tokens = jsonPreviewTokens(text, 'json', api)
-              return jsonPreviewSourceRows(text, tokens).map(row => ({
+              const tokens = jsonPreviewTokens(displayText, 'json', api)
+              return jsonPreviewSourceRows(displayText, tokens).map(row => ({
                 text: row.segments.map(segment => segment.text).join(''),
                 tokens: row.segments.map(segment => ({ kind: segment.cls, text: segment.text })),
               }))
             })
-          : codeFoldLoadLanguage(language).then(chunk => plainBodyTokenLines(language, chunk, text))
+          : codeFoldLoadLanguage(language).then(chunk => plainBodyTokenLines(language, chunk, displayText))
         tokenTask.then(lines => {
           if (!cancelled) setTokenLines(Array.isArray(lines) ? lines : null)
         }, () => {
           if (!cancelled) setTokenLines(null)
         })
         return () => { cancelled = true }
-      }, [highlight, language, text])
+      }, [highlight, language, displayText])
       if (content === undefined || content === null || content.kind !== 'text') return null
       /* DOC-23: the shell body needs a CodeMirror editor for folding, so hand
        * the whole host body to the DOC-17 viewer with the shell chunk. It
        * stays inside the host native text preview and toolbar. */
       if (useEditor) return language === 'shell' ? h(ShellPlainBody, props) : h(PhpPlainBody, props)
+      const beginEdit = () => {
+        docEditOpen({ sessionId, tabId: tab.id, path, contentId: address })
+        setEditing(true)
+      }
+      const finishEdit = result => {
+        setEditing(false)
+        if (result !== undefined && result !== null) {
+          setSavedView({ text: docEditHostDisplay(result.text), lines: docEditHostLineCount(result.text) })
+        }
+      }
+      if (editing) {
+        return h(DocumentEditorView, {
+          sessionId, tabId: tab.id, path, contentId: address,
+          language: '', wrap: props.wrap !== false, scrollportRef: props.scrollportRef, onExit: finishEdit,
+          autoExitOnUnavailable: getSnapshot().features?.ideEdit === true,
+        })
+      }
       const params = tab?.navigation?.params
       const target = params !== undefined && 'line' in params ? params.line : undefined
       const styleMap = highlight ? PLAIN_BODY_TOKEN_STYLES[language] : undefined
       const lineStyle = lineNumbers ? { ...PLAIN_BODY_STYLE.line, ...PLAIN_BODY_TEXT_LINE_STYLE.line } : PLAIN_BODY_STYLE.line
       const linesOf = page => page.lines === 0 ? [] : page.text.split('\n')
-      const numberWidth = Math.max(2, String(Math.max(1, content.pages.reduce((max, page) => Math.max(max, page.offset + linesOf(page).length), 0))).length) + 'ch'
+      const pages = savedView === null ? content.pages : [{ offset: 1, text: savedView.text, lines: savedView.lines }]
+      const numberWidth = Math.max(2, String(Math.max(1, pages.reduce((max, page) => Math.max(max, page.offset + linesOf(page).length), 0))).length) + 'ch'
       const tokensOf = (lineNumber, lineText) => {
         if (!highlight || !Array.isArray(tokenLines)) return null
         const entry = lineNumber > 0 ? tokenLines[lineNumber - 1] : undefined
@@ -14241,7 +14288,15 @@ window.__ModuleLoader__.load({
         'data-textpreview-plain': '',
         ...(lineNumbers ? { 'data-files-workbench-line-numbers': 'plaintext' } : {}),
       },
-        content.pages.map(page => h('pre', {
+        h('div', { role: 'toolbar', 'data-files-workbench-plain-toolbar': '', style: { display: 'flex', alignItems: 'center', gap: 6, marginBottom: 6 } },
+          h('button', {
+            type: 'button', 'data-files-workbench-edit-open': '', title: docEditText('edit'), 'aria-label': docEditText('edit'),
+            style: { border: '1px solid var(--dsw-alias-border-l2, transparent)', background: 'transparent', color: 'inherit', borderRadius: 'var(--dsw-radius-sm, 4px)', padding: '2px 8px', font: 'inherit', fontSize: 12, cursor: 'pointer' },
+            onClick: beginEdit,
+          }, docEditText('edit'))),
+        savedView !== null && savedView.lines === 0
+          ? h('div', { role: 'status', style: { padding: '8px 0', color: 'var(--dsw-alias-label-tertiary, inherit)' } }, codeFoldText('empty'))
+          : pages.map(page => h('pre', {
           key: page.offset,
           style: PLAIN_BODY_STYLE.page,
           'data-textpreview-page': page.offset,
@@ -14965,6 +15020,7 @@ window.__ModuleLoader__.load({
       const sessionId = specialPreview !== undefined
         ? specialPreview.sessionId
         : navAddressSessionOf(resourceAddress, FILE_PREFIX) ?? tab.sessionId
+      const [editing, setEditing] = React.useState(() => docEditShouldStartEditing(sessionId, tab.id, path))
       /* DOC-21/22/23/24: nginx/Dockerfile/Git config/shebang tabs have their
        * own kind and dedicated chunk; every other path keeps the DOC-17
        * suffix lookup. */
@@ -15037,7 +15093,7 @@ window.__ModuleLoader__.load({
       // Mount the lazy editor for the ready phase; a chunk failure degrades to
       // plain text (never a blank preview).
       React.useEffect(() => {
-        if (language === 'ini' || state.phase !== 'ready' || rootRef.current === null) return undefined
+        if (editing || language === 'ini' || state.phase !== 'ready' || rootRef.current === null) return undefined
         let cancelled = false
         void Promise.all([codeFoldLoadCore(), codeFoldLoadLanguage(language)]).then(([core, languageChunk]) => {
           if (cancelled || rootRef.current === null || mountedRef.current !== true) return
@@ -15096,7 +15152,7 @@ window.__ModuleLoader__.load({
           setFoldUi({ canExpandAll: false, canCollapseAll: false })
         }
         // eslint-disable-next-line react-hooks/exhaustive-deps
-      }, [state.phase, state.phpPlain, language, tab?.id])
+      }, [state.phase, state.phpPlain, language, tab?.id, editing])
 
       // Replace the document without remounting; CodeMirror transactions keep
       // the selection and map folds where they still fit.
@@ -15167,6 +15223,28 @@ window.__ModuleLoader__.load({
         controller.foldAll()
       }
 
+      const beginEdit = () => {
+        docEditOpen({ sessionId, tabId: tab.id, path, contentId: resourceAddress })
+        setEditing(true)
+      }
+      const finishEdit = result => {
+        setEditing(false)
+        if (typeof contentRef.current?.reload === 'function') {
+          try { contentRef.current.reload(); return } catch (_error) { /* fall through to local update */ }
+        }
+        if (result !== undefined && result !== null) {
+          const text = typeof result.text === 'string' ? result.text : ''
+          setState(previous => ({
+            ...previous,
+            phase: text === '' ? 'empty' : 'ready',
+            text,
+            version: typeof result.version === 'string' && result.version !== '' ? result.version : previous.version,
+            large: false, errorCode: '', chunkFailed: false,
+            phpPlain: language === 'php' ? codeFoldPhpPlain(text) : false,
+          }))
+        }
+      }
+
       const folding = codeFoldLanguageSupportsFolding(language)
       const hostIni = language === 'ini'
       const foldKnown = state.phase === 'ready'
@@ -15177,27 +15255,43 @@ window.__ModuleLoader__.load({
       const foldTitle = (enabled, activeKey, doneKey) => (state.phase !== 'ready'
         ? codeFoldText(activeKey)
         : nothingFoldable ? codeFoldText('noFoldable') : enabled ? codeFoldText(activeKey) : codeFoldText(doneKey))
-      const toolbar = hostIni ? null : (h('div', { style: codeFoldStyle.toolbar, role: 'toolbar', 'data-files-workbench-code-fold-toolbar': '' },
-        folding ? h('button', {
+      const editAvailable = state.phase === 'ready' || state.phase === 'empty'
+      const toolbar = h('div', { style: codeFoldStyle.toolbar, role: 'toolbar', 'data-files-workbench-code-fold-toolbar': '' },
+        folding && !hostIni ? h('button', {
           type: 'button', style: canCollapseAll ? codeFoldStyle.toolButton : codeFoldStyle.disabledToolButton,
           title: foldTitle(canCollapseAll, 'foldAll', 'foldAllDone'),
           'aria-label': codeFoldText('foldAll'), 'data-files-workbench-code-fold-all': '',
           disabled: !canCollapseAll,
           onClick: foldAll,
         }, codeFoldText('foldAll')) : null,
-        folding ? h('button', {
+        folding && !hostIni ? h('button', {
           type: 'button', style: canExpandAll ? codeFoldStyle.toolButton : codeFoldStyle.disabledToolButton,
           title: foldTitle(canExpandAll, 'unfoldAll', 'unfoldAllDone'),
           'aria-label': codeFoldText('unfoldAll'), 'data-files-workbench-code-unfold-all': '',
           disabled: !canExpandAll,
           onClick: () => controllerRef.current?.unfoldAll(),
         }, codeFoldText('unfoldAll')) : null,
-        h('button', {
+        hostIni ? null : h('button', {
           type: 'button', style: codeFoldStyle.toolButton, title: codeFoldText('copyCode'),
           'aria-label': codeFoldText('copyCode'), 'data-files-workbench-code-copy': '',
           onClick: copyAll,
         }, state.copyState === 'copied' ? codeFoldText('copied') : state.copyState === 'failed' ? codeFoldText('copyFailed') : codeFoldText('copyCode')),
-        props.toolbarExtra === undefined ? null : props.toolbarExtra))
+        h('button', {
+          type: 'button', style: editAvailable ? codeFoldStyle.toolButton : codeFoldStyle.disabledToolButton,
+          disabled: !editAvailable, 'data-files-workbench-edit-open': '', title: docEditText('edit'),
+          'aria-label': docEditText('edit'), onClick: editAvailable ? beginEdit : undefined,
+        }, docEditText('edit')),
+        props.toolbarExtra === undefined ? null : props.toolbarExtra)
+
+      if (editing) {
+        return h(DocumentEditorView, {
+          sessionId, tabId: tab.id, path, contentId: resourceAddress,
+          language: state.phpPlain === true ? 'php' : language,
+          languageOptions: { plain: state.phpPlain === true, text: state.text },
+          wrap: props.wrap !== false, scrollportRef: props.scrollportRef, onExit: finishEdit,
+          autoExitOnUnavailable: getSnapshot().features?.ideEdit === true,
+        })
+      }
 
       if (state.phase === 'loading') {
         return h('div', { style: codeFoldStyle.root, 'data-files-workbench-code-fold-state': 'loading', ref: rootRef },
@@ -16268,6 +16362,7 @@ window.__ModuleLoader__.load({
       const path = navAddressPathOf(resourceAddress, FILE_PREFIX) ?? ''
       const sessionId = navAddressSessionOf(resourceAddress, FILE_PREFIX) ?? tab.sessionId
       const revision = props.content?.kind === 'renderer' ? props.content.revision : undefined
+      const [editing, setEditing] = React.useState(() => docEditShouldStartEditing(sessionId, tab.id, path))
       const [state, setState] = React.useState({
         phase: 'loading', text: '', version: '', tree: undefined, tokens: [], parseError: undefined,
         baseView: 'source', view: 'source', fallbackAvailable: false, forceJson5: false, forceJson5Path: '',
@@ -16699,6 +16794,18 @@ window.__ModuleLoader__.load({
       const canCollapseAll = foldKnown && activeFold !== null && activeFold.canCollapseAll === true
       const foldDisabledTitle = jsonPreviewText('noFoldable')
       const formatDisabled = state.view !== 'source' || state.tree === undefined
+      const editAvailable = state.phase === 'ready' || state.phase === 'empty'
+      const beginEdit = () => {
+        docEditOpen({ sessionId, tabId: tab.id, path, contentId: resourceAddress })
+        setCopyMenu(null)
+        setEditing(true)
+      }
+      const finishEdit = () => {
+        setEditing(false)
+        try {
+          if (typeof contentRef.current?.reload === 'function') contentRef.current.reload()
+        } catch (_error) { /* host may be gone */ }
+      }
       const toolbar = h('div', { style: jsonPreviewStyle.toolbar, role: 'toolbar', 'data-files-workbench-json-toolbar': '' },
         h('button', { type: 'button', style: state.tree === undefined ? jsonPreviewStyle.disabledButton : state.view === 'tree' ? jsonPreviewStyle.activeButton : jsonPreviewStyle.button, disabled: state.tree === undefined, 'data-files-workbench-json-tree-toggle': '', onClick: () => switchView('tree') }, jsonPreviewText('treeView')),
         h('button', { type: 'button', style: state.view === 'tree' ? jsonPreviewStyle.button : jsonPreviewStyle.activeButton, 'data-files-workbench-json-source-toggle': '', onClick: () => switchView('source') }, jsonPreviewText('sourceView')),
@@ -16710,7 +16817,16 @@ window.__ModuleLoader__.load({
         }, jsonPreviewText(formattedShown ? 'originalFormat' : 'formatView')),
         h('button', { type: 'button', style: canExpandAll ? jsonPreviewStyle.button : jsonPreviewStyle.disabledButton, disabled: !canExpandAll, title: canExpandAll ? '' : (foldKnown ? codeFoldText('unfoldAllDone') : foldDisabledTitle), 'data-files-workbench-json-expand-all': '', onClick: expandAll }, codeFoldText('unfoldAll')),
         h('button', { type: 'button', style: canCollapseAll ? jsonPreviewStyle.button : jsonPreviewStyle.disabledButton, disabled: !canCollapseAll, title: canCollapseAll ? '' : (foldKnown ? codeFoldText('foldAllDone') : foldDisabledTitle), 'data-files-workbench-json-collapse-all': '', onClick: collapseAll }, codeFoldText('foldAll')),
-        h('button', { type: 'button', style: jsonPreviewStyle.button, 'data-files-workbench-json-copy-all': '', onClick: () => copyText(state.view === 'source' ? sourceDisplay.text : state.text, 'source') }, copyState === 'source' ? codeFoldText('copied') : codeFoldText('copyCode')))
+        h('button', { type: 'button', style: jsonPreviewStyle.button, 'data-files-workbench-json-copy-all': '', onClick: () => copyText(state.view === 'source' ? sourceDisplay.text : state.text, 'source') }, copyState === 'source' ? codeFoldText('copied') : codeFoldText('copyCode')),
+        h('button', { type: 'button', style: editAvailable ? jsonPreviewStyle.button : jsonPreviewStyle.disabledButton, disabled: !editAvailable, 'data-files-workbench-edit-open': '', title: docEditText('edit'), onClick: editAvailable ? beginEdit : undefined }, docEditText('edit')))
+
+      if (editing) {
+        return h(DocumentEditorView, {
+          sessionId, tabId: tab.id, path, contentId: resourceAddress,
+          language: '', wrap: wrapEnabled, scrollportRef: props.scrollportRef, onExit: finishEdit,
+          autoExitOnUnavailable: getSnapshot().features?.ideEdit === true,
+        })
+      }
 
       if (state.phase === 'loading') {
         return h('div', { ref: rootRef, style: jsonPreviewStyle.root, [JSON_PREVIEW_ROOT_ATTR]: '', [JSON_PREVIEW_STATE_ATTR]: 'loading' }, toolbar,
@@ -18075,6 +18191,15 @@ window.__ModuleLoader__.load({
         borderBottom: '1px solid var(--dsw-alias-border-l1, transparent)',
         fontSize: 12, lineHeight: 1.5,
       },
+      editToolbar: {
+        display: 'flex', alignItems: 'center', gap: 6, padding: '4px 10px',
+        borderBottom: '1px solid var(--dsw-alias-border-l1, transparent)',
+      },
+      editButton: {
+        border: '1px solid var(--dsw-alias-border-l2, transparent)', background: 'transparent',
+        color: 'inherit', borderRadius: 'var(--dsw-radius-sm, 4px)', padding: '2px 8px',
+        font: 'inherit', fontSize: 12, cursor: 'pointer',
+      },
     }
 
     /* Only the host theme's shiki token variables, each with a label fallback. */
@@ -18118,6 +18243,7 @@ window.__ModuleLoader__.load({
       const sessionId = navAddressSessionOf(resourceAddress, FILE_PREFIX) ?? tab.sessionId
       const language = configPreviewLanguageForPath(path)
       const revision = props.content?.kind === 'renderer' ? props.content.revision : undefined
+      const [editing, setEditing] = React.useState(() => docEditShouldStartEditing(sessionId, tab.id, path))
       const [state, setState] = React.useState({
         phase: 'loading', text: '', version: '', errorCode: '', large: false, tokenFailed: false,
       })
@@ -18189,11 +18315,11 @@ window.__ModuleLoader__.load({
       }, [resourceAddress, revision, sessionId, path, language, retryTick])
 
       React.useEffect(() => {
-        if (state.phase !== 'ready' && state.phase !== 'plain') return
+        if (editing || (state.phase !== 'ready' && state.phase !== 'plain')) return
         if (typeof props.scrollportRef === 'function') {
           try { props.scrollportRef(scrollRef.current) } catch (_error) { /* host may be gone */ }
         }
-      }, [state.phase, state.version])
+      }, [state.phase, state.version, editing])
 
       // `.txt` files used to be host text-pages previews, where TextPreview
       // handled `params.line`. This renderer must scroll once per navigation
@@ -18223,6 +18349,32 @@ window.__ModuleLoader__.load({
         setRetryTick(value => value + 1)
       }
 
+      const beginEdit = () => {
+        docEditOpen({ sessionId, tabId: tab.id, path, contentId: resourceAddress })
+        setEditing(true)
+      }
+      const finishEdit = () => {
+        setEditing(false)
+        try {
+          if (typeof contentRef.current?.reload === 'function') contentRef.current.reload()
+        } catch (_error) { /* host may be gone */ }
+      }
+      if (editing) {
+        return h(DocumentEditorView, {
+          sessionId, tabId: tab.id, path, contentId: resourceAddress,
+          language: '', wrap: props.wrap !== false, scrollportRef: props.scrollportRef, onExit: finishEdit,
+          autoExitOnUnavailable: getSnapshot().features?.ideEdit === true,
+        })
+      }
+      const editAvailable = state.phase === 'empty'
+        || ((state.phase === 'ready' || state.phase === 'plain') && state.large !== true)
+      const editButton = h('button', {
+        type: 'button', style: configPreviewStyle.editButton, disabled: !editAvailable,
+        'data-files-workbench-edit-open': '', title: docEditText('edit'), 'aria-label': docEditText('edit'),
+        onClick: editAvailable ? beginEdit : undefined,
+      }, docEditText('edit'))
+      const editToolbar = h('div', { style: configPreviewStyle.editToolbar, role: 'toolbar', 'data-files-workbench-config-toolbar': '' }, editButton)
+
       const displayLanguage = language === '' ? 'plain' : language
       if (state.phase === 'loading') {
         return h('div', {
@@ -18236,7 +18388,7 @@ window.__ModuleLoader__.load({
           ref: rootRef, style: configPreviewStyle.root,
           [CONFIG_PREVIEW_ROOT_ATTR]: '', [CONFIG_PREVIEW_STATE_ATTR]: 'empty',
           [CONFIG_PREVIEW_LANG_ATTR]: displayLanguage,
-        }, h('div', { style: configPreviewStyle.status, role: 'status' }, codeFoldText('empty')))
+        }, editToolbar, h('div', { style: configPreviewStyle.status, role: 'status' }, codeFoldText('empty')))
       }
       if (state.phase === 'error') {
         const tooLarge = state.errorCode === 'workspace-file/too-large'
@@ -18274,6 +18426,7 @@ window.__ModuleLoader__.load({
         [CONFIG_PREVIEW_ROOT_ATTR]: '', [CONFIG_PREVIEW_STATE_ATTR]: state.phase,
         [CONFIG_PREVIEW_LANG_ATTR]: displayLanguage, 'data-files-workbench-config-path': path,
       },
+        editToolbar,
         message === '' ? null : h('div', { style: configPreviewStyle.banner, role: 'status' }, message),
         h('div', {
           ref: scrollRef, 'data-textpreview-plain': '', style: configPreviewStyle.scroller,
@@ -19416,6 +19569,1382 @@ window.__ModuleLoader__.load({
             default: return 'errIo'
           }
         }
+
+    /* ------------------------------------------ document edit strings */
+
+    /* DOC-34: every shipped locale carries every edit key. No new i18n JSON
+     * keys are needed; runtime fallback is defensive only. */
+    const DOC_EDIT_NS = 'filesWorkbenchEdit'
+
+    const DOC_EDIT_STRINGS = {
+      zh: {
+        ideEdit: 'IDE 模式（打开即可编辑）',
+        edit: '编辑', save: '保存', saving: '保存中…', saved: '已保存', clean: '未修改',
+        dirty: '未保存修改', conflict: '文件已在磁盘上变更', reloadDisk: '重新加载磁盘版本',
+        copyDraft: '复制草稿', copied: '已复制', copyFailed: '复制失败', exit: '完成',
+        discard: '放弃修改', confirmDiscard: '再次点击放弃修改', undo: '撤销', redo: '重做',
+        autoSave: '自动保存', blockedClose: '有未保存的修改，请先保存或放弃修改',
+        tooLarge: '文件超过 {size}，只能以只读方式预览', binary: '仅支持编辑 UTF-8 文本文件',
+        loadFailed: '无法打开编辑器：{code}', editorLabel: '文档编辑器', retry: '重试',
+      },
+      'zh-Hant': {
+        ideEdit: 'IDE 模式（開啟即可編輯）',
+        edit: '編輯', save: '儲存', saving: '儲存中…', saved: '已儲存', clean: '未修改',
+        dirty: '未儲存的修改', conflict: '檔案已在磁碟上變更', reloadDisk: '重新載入磁碟版本',
+        copyDraft: '複製草稿', copied: '已複製', copyFailed: '複製失敗', exit: '完成',
+        discard: '放棄修改', confirmDiscard: '再次點擊放棄修改', undo: '復原', redo: '重做',
+        autoSave: '自動儲存', blockedClose: '有未儲存的修改，請先儲存或放棄修改',
+        tooLarge: '檔案超過 {size}，只能以唯讀方式預覽', binary: '僅支援編輯 UTF-8 文字檔',
+        loadFailed: '無法開啟編輯器：{code}', editorLabel: '文件編輯器', retry: '重試',
+      },
+      en: {
+        ideEdit: 'IDE mode (edit on open)',
+        edit: 'Edit', save: 'Save', saving: 'Saving…', saved: 'Saved', clean: 'No changes',
+        dirty: 'Unsaved changes', conflict: 'File changed on disk', reloadDisk: 'Reload disk version',
+        copyDraft: 'Copy draft', copied: 'Copied', copyFailed: 'Copy failed', exit: 'Done',
+        discard: 'Discard changes', confirmDiscard: 'Click again to discard changes', undo: 'Undo', redo: 'Redo',
+        autoSave: 'Auto save', blockedClose: 'You have unsaved changes. Save or discard them before closing.',
+        tooLarge: 'This file is larger than {size} and only opens read-only', binary: 'Only UTF-8 text files can be edited',
+        loadFailed: 'Unable to open the editor: {code}', editorLabel: 'Document editor', retry: 'Retry',
+      },
+      ar: {
+        ideEdit: 'وضع IDE (تحرير عند الفتح)',
+        edit: 'تحرير', save: 'حفظ', saving: 'جارٍ الحفظ…', saved: 'تم الحفظ', clean: 'لا تغييرات',
+        dirty: 'تغييرات غير محفوظة', conflict: 'تغيّر الملف على القرص', reloadDisk: 'إعادة التحميل من القرص',
+        copyDraft: 'نسخ المسودة', copied: 'تم النسخ', copyFailed: 'فشل النسخ', exit: 'تم',
+        discard: 'تجاهل التغييرات', confirmDiscard: 'انقر مرة أخرى لتجاهل التغييرات', undo: 'تراجع', redo: 'إعادة',
+        autoSave: 'الحفظ التلقائي', blockedClose: 'توجد تغييرات غير محفوظة؛ احفظها أو تجاهلها قبل الإغلاق.',
+        tooLarge: 'الملف أكبر من {size} ويمكن معاينته للقراءة فقط', binary: 'يمكن تحرير ملفات UTF-8 النصية فقط',
+        loadFailed: 'تعذّر فتح المحرر: {code}', editorLabel: 'محرر المستند', retry: 'إعادة المحاولة',
+      },
+      de: {
+        ideEdit: 'IDE-Modus (beim Öffnen bearbeiten)',
+        edit: 'Bearbeiten', save: 'Speichern', saving: 'Speichern…', saved: 'Gespeichert', clean: 'Unverändert',
+        dirty: 'Ungespeicherte Änderungen', conflict: 'Datei auf dem Datenträger geändert', reloadDisk: 'Vom Datenträger neu laden',
+        copyDraft: 'Entwurf kopieren', copied: 'Kopiert', copyFailed: 'Kopieren fehlgeschlagen', exit: 'Fertig',
+        discard: 'Änderungen verwerfen', confirmDiscard: 'Erneut klicken zum Verwerfen', undo: 'Rückgängig', redo: 'Wiederholen',
+        autoSave: 'Automatisch speichern', blockedClose: 'Ungespeicherte Änderungen. Bitte zuerst speichern oder verwerfen.',
+        tooLarge: 'Die Datei ist größer als {size} und nur schreibgeschützt verfügbar', binary: 'Nur UTF-8-Textdateien können bearbeitet werden',
+        loadFailed: 'Editor konnte nicht geöffnet werden: {code}', editorLabel: 'Dokumenteditor', retry: 'Erneut versuchen',
+      },
+      es: {
+        ideEdit: 'Modo IDE (editar al abrir)',
+        edit: 'Editar', save: 'Guardar', saving: 'Guardando…', saved: 'Guardado', clean: 'Sin cambios',
+        dirty: 'Cambios sin guardar', conflict: 'El archivo cambió en el disco', reloadDisk: 'Recargar versión del disco',
+        copyDraft: 'Copiar borrador', copied: 'Copiado', copyFailed: 'No se pudo copiar', exit: 'Listo',
+        discard: 'Descartar cambios', confirmDiscard: 'Haz clic otra vez para descartar', undo: 'Deshacer', redo: 'Rehacer',
+        autoSave: 'Guardado automático', blockedClose: 'Hay cambios sin guardar. Guárdalos o descártalos antes de cerrar.',
+        tooLarge: 'El archivo supera {size} y solo se abre en modo de solo lectura', binary: 'Solo se pueden editar archivos de texto UTF-8',
+        loadFailed: 'No se pudo abrir el editor: {code}', editorLabel: 'Editor de documentos', retry: 'Reintentar',
+      },
+      fr: {
+        ideEdit: 'Mode IDE (modifier à l’ouverture)',
+        edit: 'Modifier', save: 'Enregistrer', saving: 'Enregistrement…', saved: 'Enregistré', clean: 'Aucune modification',
+        dirty: 'Modifications non enregistrées', conflict: 'Le fichier a changé sur le disque', reloadDisk: 'Recharger depuis le disque',
+        copyDraft: 'Copier le brouillon', copied: 'Copié', copyFailed: 'Échec de la copie', exit: 'Terminé',
+        discard: 'Abandonner les modifications', confirmDiscard: 'Cliquez encore pour abandonner', undo: 'Annuler', redo: 'Rétablir',
+        autoSave: 'Enregistrement automatique', blockedClose: 'Modifications non enregistrées. Enregistrez-les ou abandonnez-les avant de fermer.',
+        tooLarge: 'Le fichier dépasse {size} et ne s’ouvre qu’en lecture seule', binary: 'Seuls les fichiers texte UTF-8 peuvent être modifiés',
+        loadFailed: 'Impossible d’ouvrir l’éditeur : {code}', editorLabel: 'Éditeur de documents', retry: 'Réessayer',
+      },
+      hi: {
+        ideEdit: 'IDE मोड (खोलते ही संपादन)',
+        edit: 'संपादित करें', save: 'सहेजें', saving: 'सहेज रहे हैं…', saved: 'सहेजा गया', clean: 'कोई बदलाव नहीं',
+        dirty: 'असहेजे बदलाव', conflict: 'डिस्क पर फ़ाइल बदल गई', reloadDisk: 'डिस्क संस्करण फिर लोड करें',
+        copyDraft: 'ड्राफ़्ट कॉपी करें', copied: 'कॉपी किया गया', copyFailed: 'कॉपी विफल', exit: 'पूरा',
+        discard: 'बदलाव छोड़ें', confirmDiscard: 'छोड़ने के लिए फिर क्लिक करें', undo: 'पूर्ववत', redo: 'फिर करें',
+        autoSave: 'स्वचालित सहेजना', blockedClose: 'असहेजे बदलाव हैं। बंद करने से पहले उन्हें सहेजें या छोड़ें।',
+        tooLarge: 'फ़ाइल {size} से बड़ी है और केवल पढ़ने के लिए खुलती है', binary: 'केवल UTF-8 टेक्स्ट फ़ाइलें संपादित की जा सकती हैं',
+        loadFailed: 'संपादक नहीं खुल सका: {code}', editorLabel: 'दस्तावेज़ संपादक', retry: 'फिर कोशिश करें',
+      },
+      id: {
+        ideEdit: 'Mode IDE (edit saat dibuka)',
+        edit: 'Edit', save: 'Simpan', saving: 'Menyimpan…', saved: 'Tersimpan', clean: 'Tidak ada perubahan',
+        dirty: 'Perubahan belum disimpan', conflict: 'Berkas berubah di disk', reloadDisk: 'Muat ulang versi disk',
+        copyDraft: 'Salin draf', copied: 'Tersalin', copyFailed: 'Gagal menyalin', exit: 'Selesai',
+        discard: 'Buang perubahan', confirmDiscard: 'Klik lagi untuk membuang perubahan', undo: 'Urungkan', redo: 'Ulangi',
+        autoSave: 'Simpan otomatis', blockedClose: 'Ada perubahan yang belum disimpan. Simpan atau buang sebelum menutup.',
+        tooLarge: 'Berkas lebih besar dari {size} dan hanya dapat dibuka baca-saja', binary: 'Hanya berkas teks UTF-8 yang dapat diedit',
+        loadFailed: 'Tidak dapat membuka editor: {code}', editorLabel: 'Editor dokumen', retry: 'Coba lagi',
+      },
+      it: {
+        ideEdit: 'Modalità IDE (modifica all’apertura)',
+        edit: 'Modifica', save: 'Salva', saving: 'Salvataggio…', saved: 'Salvato', clean: 'Nessuna modifica',
+        dirty: 'Modifiche non salvate', conflict: 'Il file è cambiato su disco', reloadDisk: 'Ricarica dal disco',
+        copyDraft: 'Copia bozza', copied: 'Copiato', copyFailed: 'Copia non riuscita', exit: 'Fatto',
+        discard: 'Scarta modifiche', confirmDiscard: 'Fai clic di nuovo per scartare', undo: 'Annulla', redo: 'Ripeti',
+        autoSave: 'Salvataggio automatico', blockedClose: 'Ci sono modifiche non salvate. Salva o scarta prima di chiudere.',
+        tooLarge: 'Il file supera {size} e si apre solo in sola lettura', binary: 'È possibile modificare solo file di testo UTF-8',
+        loadFailed: 'Impossibile aprire l’editor: {code}', editorLabel: 'Editor di documenti', retry: 'Riprova',
+      },
+      ja: {
+        ideEdit: 'IDE モード（開いたら編集）',
+        edit: '編集', save: '保存', saving: '保存中…', saved: '保存済み', clean: '変更なし',
+        dirty: '未保存の変更', conflict: 'ディスク上のファイルが変更されました', reloadDisk: 'ディスクの版を再読み込み',
+        copyDraft: '下書きをコピー', copied: 'コピーしました', copyFailed: 'コピーに失敗しました', exit: '完了',
+        discard: '変更を破棄', confirmDiscard: 'もう一度クリックして破棄', undo: '元に戻す', redo: 'やり直す',
+        autoSave: '自動保存', blockedClose: '未保存の変更があります。閉じる前に保存または破棄してください。',
+        tooLarge: 'ファイルが {size} を超えるため読み取り専用で開きます', binary: '編集できるのは UTF-8 テキストファイルのみです',
+        loadFailed: 'エディターを開けません: {code}', editorLabel: 'ドキュメントエディター', retry: '再試行',
+      },
+      ko: {
+        ideEdit: 'IDE 모드(열자마자 편집)',
+        edit: '편집', save: '저장', saving: '저장 중…', saved: '저장됨', clean: '변경 없음',
+        dirty: '저장하지 않은 변경', conflict: '디스크의 파일이 변경됨', reloadDisk: '디스크 버전 다시 불러오기',
+        copyDraft: '초안 복사', copied: '복사됨', copyFailed: '복사 실패', exit: '완료',
+        discard: '변경 버리기', confirmDiscard: '다시 클릭하여 변경 버리기', undo: '실행 취소', redo: '다시 실행',
+        autoSave: '자동 저장', blockedClose: '저장하지 않은 변경이 있습니다. 닫기 전에 저장하거나 버리세요.',
+        tooLarge: '파일이 {size}보다 커서 읽기 전용으로만 열립니다', binary: 'UTF-8 텍스트 파일만 편집할 수 있습니다',
+        loadFailed: '편집기를 열 수 없습니다: {code}', editorLabel: '문서 편집기', retry: '다시 시도',
+      },
+      nl: {
+        ideEdit: 'IDE-modus (bewerken bij openen)',
+        edit: 'Bewerken', save: 'Opslaan', saving: 'Opslaan…', saved: 'Opgeslagen', clean: 'Geen wijzigingen',
+        dirty: 'Niet-opgeslagen wijzigingen', conflict: 'Bestand gewijzigd op schijf', reloadDisk: 'Schijfversie herladen',
+        copyDraft: 'Concept kopiëren', copied: 'Gekopieerd', copyFailed: 'Kopiëren mislukt', exit: 'Klaar',
+        discard: 'Wijzigingen negeren', confirmDiscard: 'Nogmaals klikken om te negeren', undo: 'Ongedaan maken', redo: 'Opnieuw',
+        autoSave: 'Automatisch opslaan', blockedClose: 'Er zijn niet-opgeslagen wijzigingen. Sla ze op of negeer ze voordat u sluit.',
+        tooLarge: 'Het bestand is groter dan {size} en wordt alleen-lezen geopend', binary: 'Alleen UTF-8-tekstbestanden kunnen worden bewerkt',
+        loadFailed: 'Kan de editor niet openen: {code}', editorLabel: 'Documenteditor', retry: 'Opnieuw proberen',
+      },
+      pl: {
+        ideEdit: 'Tryb IDE (edytuj przy otwarciu)',
+        edit: 'Edytuj', save: 'Zapisz', saving: 'Zapisywanie…', saved: 'Zapisano', clean: 'Brak zmian',
+        dirty: 'Niezapisane zmiany', conflict: 'Plik zmienił się na dysku', reloadDisk: 'Wczytaj ponownie wersję z dysku',
+        copyDraft: 'Kopiuj szkic', copied: 'Skopiowano', copyFailed: 'Nie udało się skopiować', exit: 'Gotowe',
+        discard: 'Odrzuć zmiany', confirmDiscard: 'Kliknij ponownie, aby odrzucić', undo: 'Cofnij', redo: 'Ponów',
+        autoSave: 'Automatyczny zapis', blockedClose: 'Masz niezapisane zmiany. Zapisz je lub odrzuć przed zamknięciem.',
+        tooLarge: 'Plik jest większy niż {size} i otwiera się tylko do odczytu', binary: 'Edytować można tylko pliki tekstowe UTF-8',
+        loadFailed: 'Nie można otworzyć edytora: {code}', editorLabel: 'Edytor dokumentów', retry: 'Ponów',
+      },
+      pt: {
+        ideEdit: 'Modo IDE (editar ao abrir)',
+        edit: 'Editar', save: 'Salvar', saving: 'Salvando…', saved: 'Salvo', clean: 'Sem alterações',
+        dirty: 'Alterações não salvas', conflict: 'O arquivo mudou no disco', reloadDisk: 'Recarregar versão do disco',
+        copyDraft: 'Copiar rascunho', copied: 'Copiado', copyFailed: 'Falha ao copiar', exit: 'Concluído',
+        discard: 'Descartar alterações', confirmDiscard: 'Clique novamente para descartar', undo: 'Desfazer', redo: 'Refazer',
+        autoSave: 'Salvamento automático', blockedClose: 'Há alterações não salvas. Salve ou descarte antes de fechar.',
+        tooLarge: 'O arquivo é maior que {size} e abre somente para leitura', binary: 'Somente arquivos de texto UTF-8 podem ser editados',
+        loadFailed: 'Não foi possível abrir o editor: {code}', editorLabel: 'Editor de documentos', retry: 'Tentar novamente',
+      },
+      ru: {
+        ideEdit: 'Режим IDE (редактирование при открытии)',
+        edit: 'Редактировать', save: 'Сохранить', saving: 'Сохранение…', saved: 'Сохранено', clean: 'Нет изменений',
+        dirty: 'Несохранённые изменения', conflict: 'Файл изменён на диске', reloadDisk: 'Загрузить версию с диска',
+        copyDraft: 'Копировать черновик', copied: 'Скопировано', copyFailed: 'Не удалось скопировать', exit: 'Готово',
+        discard: 'Отменить изменения', confirmDiscard: 'Нажмите ещё раз, чтобы отменить', undo: 'Отменить', redo: 'Повторить',
+        autoSave: 'Автосохранение', blockedClose: 'Есть несохранённые изменения. Сохраните или отмените их перед закрытием.',
+        tooLarge: 'Файл больше {size} и открывается только для чтения', binary: 'Редактировать можно только текстовые файлы UTF-8',
+        loadFailed: 'Не удалось открыть редактор: {code}', editorLabel: 'Редактор документов', retry: 'Повторить',
+      },
+      th: {
+        ideEdit: 'โหมด IDE (แก้ไขเมื่อเปิด)',
+        edit: 'แก้ไข', save: 'บันทึก', saving: 'กำลังบันทึก…', saved: 'บันทึกแล้ว', clean: 'ไม่มีการเปลี่ยนแปลง',
+        dirty: 'การเปลี่ยนแปลงที่ยังไม่บันทึก', conflict: 'ไฟล์เปลี่ยนแปลงบนดิสก์', reloadDisk: 'โหลดเวอร์ชันจากดิสก์ใหม่',
+        copyDraft: 'คัดลอกฉบับร่าง', copied: 'คัดลอกแล้ว', copyFailed: 'คัดลอกไม่สำเร็จ', exit: 'เสร็จสิ้น',
+        discard: 'ทิ้งการเปลี่ยนแปลง', confirmDiscard: 'คลิกอีกครั้งเพื่อทิ้งการเปลี่ยนแปลง', undo: 'เลิกทำ', redo: 'ทำซ้ำ',
+        autoSave: 'บันทึกอัตโนมัติ', blockedClose: 'มีการเปลี่ยนแปลงที่ยังไม่บันทึก โปรดบันทึกหรือทิ้งก่อนปิด',
+        tooLarge: 'ไฟล์มีขนาดใหญ่กว่า {size} และเปิดได้แบบอ่านอย่างเดียว', binary: 'แก้ไขได้เฉพาะไฟล์ข้อความ UTF-8',
+        loadFailed: 'ไม่สามารถเปิดโปรแกรมแก้ไข: {code}', editorLabel: 'ตัวแก้ไขเอกสาร', retry: 'ลองอีกครั้ง',
+      },
+      tr: {
+        ideEdit: 'IDE modu (açınca düzenle)',
+        edit: 'Düzenle', save: 'Kaydet', saving: 'Kaydediliyor…', saved: 'Kaydedildi', clean: 'Değişiklik yok',
+        dirty: 'Kaydedilmemiş değişiklikler', conflict: 'Dosya diskte değişti', reloadDisk: 'Disk sürümünü yeniden yükle',
+        copyDraft: 'Taslağı kopyala', copied: 'Kopyalandı', copyFailed: 'Kopyalanamadı', exit: 'Tamam',
+        discard: 'Değişiklikleri at', confirmDiscard: 'Atmak için tekrar tıklayın', undo: 'Geri al', redo: 'Yinele',
+        autoSave: 'Otomatik kaydet', blockedClose: 'Kaydedilmemiş değişiklikler var. Kapatmadan önce kaydedin veya atın.',
+        tooLarge: 'Dosya {size} boyutundan büyük ve yalnızca salt okunur açılır', binary: 'Yalnızca UTF-8 metin dosyaları düzenlenebilir',
+        loadFailed: 'Düzenleyici açılamadı: {code}', editorLabel: 'Belge düzenleyici', retry: 'Yeniden dene',
+      },
+      vi: {
+        ideEdit: 'Chế độ IDE (chỉnh sửa khi mở)',
+        edit: 'Chỉnh sửa', save: 'Lưu', saving: 'Đang lưu…', saved: 'Đã lưu', clean: 'Không có thay đổi',
+        dirty: 'Thay đổi chưa lưu', conflict: 'Tệp đã thay đổi trên đĩa', reloadDisk: 'Tải lại phiên bản trên đĩa',
+        copyDraft: 'Sao chép bản nháp', copied: 'Đã sao chép', copyFailed: 'Sao chép thất bại', exit: 'Xong',
+        discard: 'Bỏ thay đổi', confirmDiscard: 'Nhấp lần nữa để bỏ thay đổi', undo: 'Hoàn tác', redo: 'Làm lại',
+        autoSave: 'Tự động lưu', blockedClose: 'Có thay đổi chưa lưu. Hãy lưu hoặc bỏ trước khi đóng.',
+        tooLarge: 'Tệp lớn hơn {size} và chỉ mở để đọc', binary: 'Chỉ có thể chỉnh sửa tệp văn bản UTF-8',
+        loadFailed: 'Không thể mở trình chỉnh sửa: {code}', editorLabel: 'Trình chỉnh sửa tài liệu', retry: 'Thử lại',
+      },
+    }
+
+    /** One document-edit string in the active locale, with English as a defensive fallback. */
+    function docEditText(key, vars) {
+      const table = DOC_EDIT_STRINGS[navActiveLocale()] ?? DOC_EDIT_STRINGS.en
+      const template = table[key] ?? DOC_EDIT_STRINGS.en[key] ?? key
+      if (vars === undefined || vars === null) return template
+      return template.replace(/\{(\w+)\}/g, (match, name) => {
+        const value = vars[name]
+        return value === undefined || value === null ? match : String(value)
+      })
+    }
+
+    /* ------------------------------------------- document edit model */
+
+    /* DOC-34: pure document-edit helpers and state transitions. No DOM, no ctx,
+     * no React: the store owns I/O and timers, the editor UI owns rendering. */
+    const DOC_EDIT_MAX_BYTES = 1024 * 1024
+    const DOC_EDIT_AUTOSAVE_DELAY_MS = 700
+
+    /** Stable in-memory key for one tab/path edit session. */
+    function docEditSessionKey(sessionId, tabId, path) {
+      return [String(sessionId ?? ''), String(tabId ?? ''), String(path ?? '')].join('\u0000')
+    }
+
+    /**
+     * Detect the dominant line ending without mutating the text. CRLF wins a
+     * tie, then LF, then bare CR. A mixed file is normalised to this style on
+     * save (documented limitation, Q-165).
+     */
+    function docEditDetectEol(rawText) {
+      const text = typeof rawText === 'string' ? rawText : ''
+      let crlf = 0
+      let lf = 0
+      let cr = 0
+      for (let index = 0; index < text.length; index += 1) {
+        const code = text.charCodeAt(index)
+        if (code === 13) {
+          if (text.charCodeAt(index + 1) === 10) { crlf += 1; index += 1 } else cr += 1
+        } else if (code === 10) lf += 1
+      }
+      if (crlf > 0 && crlf >= lf && crlf >= cr) return '\r\n'
+      if (lf > 0 && lf >= cr) return '\n'
+      if (cr > 0) return '\r'
+      return '\n'
+    }
+
+    /** Editor text is always LF; the original style lives in snapshot.eol. */
+    function docEditNormalizeNewlines(text) {
+      return String(typeof text === 'string' ? text : '').replace(/\r\n?/g, '\n')
+    }
+
+    /**
+     * Decode original bytes for editing. UTF-8 BOM is stripped into `bom`,
+     * invalid UTF-8 or NUL is refused, and the editor gets LF-only text.
+     * @returns {{ok:true,text:string,eol:string,bom:boolean}|{ok:false,code:string}}
+     */
+    function docEditDecodeBytes(bytes) {
+      const decoded = fileOpsDecodeBytes(bytes)
+      if (decoded.ok !== true) return { ok: false, code: 'binary' }
+      return {
+        ok: true,
+        text: docEditNormalizeNewlines(decoded.text),
+        eol: docEditDetectEol(decoded.text),
+        bom: decoded.bom === true,
+      }
+    }
+
+    /** Encode editor LF text back to the original EOL and optional BOM. */
+    function docEditEncodeForSave(editorText, options) {
+      let text = docEditNormalizeNewlines(editorText)
+      const eol = options !== undefined && options !== null ? options.eol : '\n'
+      if (eol === '\r\n') text = text.replace(/\n/g, '\r\n')
+      else if (eol === '\r') text = text.replace(/\n/g, '\r')
+      return fileOpsWithBom(text, options?.bom === true)
+    }
+
+    /** Display text for PlainBody's text-pages fallback: at most one trailing LF is the terminator. */
+    function docEditHostDisplay(text) {
+      const normalized = docEditNormalizeNewlines(text)
+      return normalized.endsWith('\n') ? normalized.slice(0, -1) : normalized
+    }
+
+    /** The host-style line count matching docEditHostDisplay (a single newline is one empty line). */
+    function docEditHostLineCount(text) {
+      const normalized = docEditNormalizeNewlines(text)
+      if (normalized === '') return 0
+      const display = normalized.endsWith('\n') ? normalized.slice(0, -1) : normalized
+      return display === '' ? 1 : display.split('\n').length
+    }
+
+    /** Fresh in-memory session snapshot. */
+    function docEditInitialState() {
+      return {
+        phase: 'loading', text: '', original: '', version: '', bom: false, eol: '\n',
+        dirty: false, saving: false, conflict: false, errorCode: '', notice: '',
+        status: 'clean', savedEver: false, saveText: '', savedAt: 0,
+      }
+    }
+
+    /** State after a successful byte read: clean edit baseline. */
+    function docEditStateAfterLoad(previous, decoded, version) {
+      return {
+        ...previous,
+        phase: 'editing',
+        text: decoded.text,
+        original: decoded.text,
+        version: typeof version === 'string' ? version : '',
+        bom: decoded.bom === true,
+        eol: typeof decoded.eol === 'string' ? decoded.eol : '\n',
+        dirty: false, saving: false, conflict: false, errorCode: '', notice: '',
+        status: 'clean', savedEver: false, saveText: '', savedAt: 0,
+      }
+    }
+
+    /** State after an edit; returning exactly to `original` clears dirty and error. */
+    function docEditStateAfterText(snapshot, text) {
+      if (snapshot === null || snapshot === undefined || snapshot.phase !== 'editing') return snapshot
+      const next = typeof text === 'string' ? text : ''
+      if (next === snapshot.text) return snapshot
+      const dirty = next !== snapshot.original
+      let status = 'clean'
+      if (snapshot.conflict) status = 'conflict'
+      else if (snapshot.saving) status = 'saving'
+      else if (dirty) status = 'dirty'
+      else if (snapshot.savedEver) status = 'saved'
+      return {
+        ...snapshot,
+        text: next,
+        dirty,
+        status,
+        errorCode: snapshot.conflict ? snapshot.errorCode : '',
+        ...(dirty || snapshot.conflict ? {} : { notice: '' }),
+      }
+    }
+
+    /** Mark a single-flight save of `saveText` at the snapshot's current version. */
+    function docEditStateAfterSaveStart(snapshot, saveText) {
+      return { ...snapshot, saving: true, status: 'saving', saveText: typeof saveText === 'string' ? saveText : snapshot.text, notice: '' }
+    }
+
+    /** Apply a save success. New typing during the request stays dirty and reschedules. */
+    function docEditStateAfterSaveSuccess(snapshot, outcome) {
+      const savedText = typeof outcome?.text === 'string' ? outcome.text : snapshot.saveText
+      const nextDirty = snapshot.text !== savedText
+      return {
+        ...snapshot,
+        original: savedText,
+        version: typeof outcome?.version === 'string' ? outcome.version : snapshot.version,
+        saving: false, saveText: '', savedEver: true, savedAt: typeof outcome?.savedAt === 'number' ? outcome.savedAt : Date.now(),
+        dirty: nextDirty,
+        conflict: false, errorCode: '', notice: '',
+        status: nextDirty ? 'dirty' : 'saved',
+      }
+    }
+
+    /** A stale write is a conflict; all other failures stay retryable with the draft intact. */
+    function docEditStateAfterSaveFailure(snapshot, code) {
+      const conflict = code === 'stale'
+      return {
+        ...snapshot,
+        saving: false, saveText: '',
+        dirty: snapshot.text !== snapshot.original ? true : snapshot.dirty,
+        conflict,
+        status: conflict ? 'conflict' : 'error',
+        errorCode: typeof code === 'string' && code !== '' ? code : 'io',
+      }
+    }
+
+    /** Explicit reload-from-disk (conflict or manual): drop local edits, accept bytes/version. */
+    function docEditStateAfterDiskReload(snapshot, decoded, version) {
+      return {
+        ...snapshot,
+        phase: 'editing',
+        text: decoded.text,
+        original: decoded.text,
+        version: typeof version === 'string' ? version : '',
+        bom: decoded.bom === true,
+        eol: typeof decoded.eol === 'string' ? decoded.eol : '\n',
+        dirty: false, saving: false, conflict: false, errorCode: '', notice: '',
+        status: 'clean', saveText: '',
+      }
+    }
+
+    /** Whether a close/replace guard must prompt for this session. */
+    function docEditIsGuarded(snapshot) {
+      return snapshot !== null && snapshot !== undefined && snapshot.phase === 'editing'
+        && (snapshot.dirty === true || snapshot.saving === true)
+    }
+
+    /** Translate a host/route error code into a short diagnostic key for the UI. */
+    function docEditErrorMessage(code) {
+      if (code === 'read-only') return 'errReadOnly'
+      if (code === 'stale') return 'errStale'
+      if (code === 'too-large') return 'errTooLarge'
+      if (code === 'not-text' || code === 'binary') return 'errBinary'
+      if (code === 'timeout') return 'errTimeout'
+      if (code === 'network') return 'errNetwork'
+      return 'errSave'
+    }
+
+    /* ------------------------------------------- document edit store */
+
+    /* DOC-34: in-memory edit sessions keyed by (sessionId, tabId, path). The
+     * store owns timers/I/O and outlives React mounts, so switching tabs does
+     * not cancel an auto-save or lose a draft. It never persists drafts. */
+    const docEditSessions = new Map()
+
+    /** Find the edit session for one tab/path (or any path for that tab). */
+    function docEditSessionForTab(sessionId, tabId, path) {
+      if (path !== undefined) return docEditSessions.get(docEditSessionKey(sessionId, tabId, path))
+      for (const session of docEditSessions.values()) {
+        if (session.sessionId === sessionId && session.tabId === tabId) return session
+      }
+      return undefined
+    }
+
+    /** Whether a carrier should start its editor immediately: an existing
+     * (possibly restored) session, or the user-selected IDE edit-on-open mode. */
+    function docEditShouldStartEditing(sessionId, tabId, path) {
+      return docEditSessionForTab(sessionId, tabId, path) !== undefined || getSnapshot().features?.ideEdit === true
+    }
+
+    /** All sessions of one tab (used by close/replace guards). */
+    function docEditSessionsForTab(sessionId, tabId) {
+      return [...docEditSessions.values()].filter(session => session.sessionId === sessionId && session.tabId === tabId)
+    }
+
+    /** Create or reuse one in-memory session. */
+    function docEditOpen(fields) {
+      const sessionId = String(fields?.sessionId ?? '')
+      const tabId = String(fields?.tabId ?? '')
+      const path = String(fields?.path ?? '')
+      const key = docEditSessionKey(sessionId, tabId, path)
+      const existing = docEditSessions.get(key)
+      if (existing !== undefined) return existing
+      let state = docEditInitialState()
+      const listeners = new Set()
+      const session = {
+        key, sessionId, tabId, path, contentId: String(fields?.contentId ?? ''),
+        _timer: 0, _savePromise: undefined, _loadPromise: undefined, _closed: false,
+        _abort: new AbortController(),
+        getSnapshot: () => state,
+        subscribe(listener) {
+          listeners.add(listener)
+          return () => { listeners.delete(listener) }
+        },
+        _set(next) {
+          if (session._closed === true) return
+          state = next
+          for (const listener of [...listeners]) {
+            try { listener() } catch (_error) { /* observer only */ }
+          }
+        },
+      }
+      docEditSessions.set(key, session)
+      return session
+    }
+
+    /** Stop this session's timer/read and remove it from the registry. */
+    function docEditRemoveSession(session) {
+      if (session === undefined || session === null) return
+      session._closed = true
+      if (session._timer !== 0) { clearTimeout(session._timer); session._timer = 0 }
+      try { session._abort.abort() } catch (_error) { /* already aborted */ }
+      docEditSessions.delete(session.key)
+    }
+
+    /** Clear a pending auto-save timer. */
+    function docEditClearTimer(session) {
+      if (session._timer !== 0) { clearTimeout(session._timer); session._timer = 0 }
+    }
+
+    /** Read original bytes through the existing read-only workspaceFiles remote. */
+    async function docEditReadRaw(session) {
+      const service = ctx.remote === undefined ? undefined : ctx.remote.workspaceFiles
+      if (service === undefined || service === null || typeof service.readBytes !== 'function') {
+        return { ok: false, code: 'unavailable' }
+      }
+      try {
+        const result = await service.readBytes(
+          session.sessionId, session.path,
+          { range: { offset: 0, length: DOC_EDIT_MAX_BYTES + 1 } },
+          session._abort.signal,
+        )
+        if (result === null || typeof result !== 'object' || result.ok !== true) {
+          const error = result !== null && typeof result === 'object' ? result.error : undefined
+          return { ok: false, code: typeof error?.code === 'string' ? error.code : 'read-failed' }
+        }
+        const value = result.value
+        const data = value?.data
+        if (!(data instanceof Uint8Array)) return { ok: false, code: 'invalid-response' }
+        if (value.eof === false || data.length > DOC_EDIT_MAX_BYTES) return { ok: false, code: 'too-large' }
+        const decoded = docEditDecodeBytes(data)
+        if (decoded.ok !== true) return { ok: false, code: 'binary' }
+        if (typeof value.version !== 'string' || value.version === '') return { ok: false, code: 'invalid-response' }
+        return { ok: true, decoded, version: value.version }
+      } catch (error) {
+        const code = typeof error?.code === 'string' ? error.code : 'read-failed'
+        return { ok: false, code: code === 'workspace-file/too-large' ? 'too-large' : code }
+      }
+    }
+
+    /** Load original bytes once (retry is allowed after an error/unavailable state). */
+    function docEditLoad(session) {
+      if (session === undefined || session === null || session._closed === true) return Promise.resolve()
+      if (session.getSnapshot().phase === 'editing') return Promise.resolve()
+      if (session._loadPromise !== undefined) return session._loadPromise
+      session._loadPromise = docEditReadRaw(session).then(result => {
+        if (session._closed === true) return
+        if (result.ok !== true) {
+          const phase = result.code === 'too-large' || result.code === 'binary' ? 'unavailable' : 'error'
+          session._set({ ...session.getSnapshot(), phase, status: 'error', errorCode: result.code, dirty: false })
+          return
+        }
+        session._set(docEditStateAfterLoad(session.getSnapshot(), result.decoded, result.version))
+      }).finally(() => { session._loadPromise = undefined })
+      return session._loadPromise
+    }
+
+    /** Schedule one auto-save; disabled by feature, conflict, saving and clean state. */
+    function docEditSchedule(session) {
+      docEditClearTimer(session)
+      const state = session.getSnapshot()
+      if (session._closed === true || state.phase !== 'editing' || state.dirty !== true) return
+      if (state.saving === true || state.conflict === true) return
+      if (getSnapshot().features?.autoSave === false) return
+      session._timer = setTimeout(() => {
+        session._timer = 0
+        if (session._closed === true) return
+        void docEditSave(session)
+      }, DOC_EDIT_AUTOSAVE_DELAY_MS)
+    }
+
+    /** Apply one edit; returning to `original` clears dirty and any pending timer. */
+    function docEditSetText(session, text) {
+      if (session === undefined || session === null || session._closed === true) return
+      const before = session.getSnapshot()
+      if (before.phase !== 'editing') return
+      const next = docEditStateAfterText(before, text)
+      if (next === before || next === undefined) return
+      session._set(next)
+      if (next.dirty !== true || next.conflict === true) {
+        docEditClearTimer(session)
+        return
+      }
+      if (next.saving !== true) docEditSchedule(session)
+      else docEditClearTimer(session)
+    }
+
+    /** Save the current draft through the existing guarded file-management route. */
+    function docEditSave(session) {
+      if (session === undefined || session === null || session._closed === true) {
+        return Promise.resolve({ ok: false, code: 'cancelled' })
+      }
+      if (session._savePromise !== undefined) return session._savePromise
+      const snapshot = session.getSnapshot()
+      if (snapshot.phase !== 'editing') return Promise.resolve({ ok: false, code: 'not-ready' })
+      if (snapshot.conflict === true) return Promise.resolve({ ok: false, code: 'stale' })
+      if (snapshot.dirty !== true) return Promise.resolve({ ok: true, noop: true, version: snapshot.version })
+      docEditClearTimer(session)
+      const saveText = snapshot.text
+      const content = docEditEncodeForSave(saveText, { eol: snapshot.eol, bom: snapshot.bom })
+      if (fileOpsUtf8Bytes(content) > DOC_EDIT_MAX_BYTES) {
+        const failed = docEditStateAfterSaveFailure(session.getSnapshot(), 'too-large')
+        session._set(failed)
+        return Promise.resolve({ ok: false, code: 'too-large' })
+      }
+      session._set(docEditStateAfterSaveStart(session.getSnapshot(), saveText))
+      session._savePromise = (async () => {
+        try {
+          const outcome = await fileOpsPost('write', {
+            sessionId: session.sessionId, path: session.path, content, expectedVersion: snapshot.version,
+          })
+          if (session._closed === true) return { ok: false, code: 'cancelled' }
+          if (outcome !== null && typeof outcome === 'object' && outcome.ok === true
+            && typeof outcome.version === 'string' && outcome.version !== '') {
+            const after = docEditStateAfterSaveSuccess(session.getSnapshot(), {
+              text: saveText, version: outcome.version, savedAt: Date.now(),
+            })
+            session._set(after)
+            if (after.dirty === true) docEditSchedule(session)
+            return { ok: true, version: outcome.version }
+          }
+          const code = outcome !== null && typeof outcome === 'object' && outcome.ok === true
+            ? 'invalid-response'
+            : (typeof outcome?.code === 'string' ? outcome.code : 'io')
+          session._set(docEditStateAfterSaveFailure(session.getSnapshot(), code))
+          return { ok: false, code }
+        } catch (error) {
+          if (session._closed === true) return { ok: false, code: 'cancelled' }
+          const code = typeof error?.code === 'string' ? error.code : 'io'
+          session._set(docEditStateAfterSaveFailure(session.getSnapshot(), code))
+          return { ok: false, code }
+        } finally {
+          session._savePromise = undefined
+        }
+      })()
+      return session._savePromise
+    }
+
+    /** Explicitly discard local edits and accept the current disk bytes/version. */
+    async function docEditReloadDisk(session) {
+      if (session === undefined || session === null || session._closed === true) return { ok: false, code: 'cancelled' }
+      if (session.getSnapshot().saving === true) return { ok: false, code: 'saving' }
+      docEditClearTimer(session)
+      const result = await docEditReadRaw(session)
+      if (session._closed === true) return { ok: false, code: 'cancelled' }
+      if (result.ok !== true) {
+        const code = result.code === 'workspace-file/too-large' ? 'too-large' : result.code
+        const current = session.getSnapshot()
+        session._set({ ...current, status: current.conflict === true ? 'conflict' : 'error', errorCode: code })
+        return { ok: false, code }
+      }
+      const next = docEditStateAfterDiskReload(session.getSnapshot(), result.decoded, result.version)
+      session._set(next)
+      return { ok: true, text: next.text, version: next.version }
+    }
+
+    /** Result handed to the parent preview when leaving edit mode. */
+    function docEditExitResult(session) {
+      const state = session.getSnapshot()
+      return { saved: state.savedEver === true, text: state.original, version: state.version }
+    }
+
+    /** Leave edit mode when clean; a dirty/saving session stays and gets a notice. */
+    function docEditFinish(session) {
+      if (session === undefined || session === null || session._closed === true) return null
+      const state = session.getSnapshot()
+      if (docEditIsGuarded(state)) {
+        session._set({ ...state, notice: 'blockedClose' })
+        return null
+      }
+      const result = docEditExitResult(session)
+      docEditRemoveSession(session)
+      return result
+    }
+
+    /** Explicit discard (already confirmed by the UI's two-click discard control). */
+    function docEditDiscard(session) {
+      if (session === undefined || session === null) return null
+      const result = docEditExitResult(session)
+      docEditRemoveSession(session)
+      return result
+    }
+
+    /** Show one notice key in a session. */
+    function docEditSetNotice(session, key) {
+      if (session === undefined || session === null || session._closed === true) return
+      const state = session.getSnapshot()
+      if (state.notice === key) return
+      session._set({ ...state, notice: key })
+    }
+
+    /**
+     * Guard a tab close/replace. Dirty/saving sessions stay and get a notice;
+     * clean sessions are removed so the original close can proceed.
+     * @returns true when the caller must be blocked.
+     */
+    function docEditBlockTab(sessionId, tabId, noticeKey) {
+      const list = docEditSessionsForTab(sessionId, tabId)
+      if (list.length === 0) return false
+      let guarded = false
+      for (const session of list) {
+        if (docEditIsGuarded(session.getSnapshot())) {
+          guarded = true
+          docEditSetNotice(session, noticeKey ?? 'blockedClose')
+        }
+      }
+      if (guarded === true) {
+        try { navShowToast(docEditText(noticeKey ?? 'blockedClose')) } catch (_error) { /* toast is optional */ }
+        return true
+      }
+      for (const session of list) docEditRemoveSession(session)
+      return false
+    }
+
+    /** Remove edit sessions for tabs no longer present; dirty orphans stay in memory. */
+    function docEditSweep(openTabs) {
+      const alive = new Set()
+      for (const tab of Array.isArray(openTabs) ? openTabs : []) {
+        alive.add(String(tab?.sessionId ?? '') + '\u0000' + String(tab?.tabId ?? tab?.id ?? ''))
+      }
+      for (const session of [...docEditSessions.values()]) {
+        const tabKey = session.sessionId + '\u0000' + session.tabId
+        if (alive.has(tabKey)) continue
+        if (docEditIsGuarded(session.getSnapshot())) continue
+        docEditRemoveSession(session)
+      }
+    }
+
+    /** Reconcile timers after the global auto-save switch changes. */
+    function docEditAutoSaveChanged() {
+      const enabled = getSnapshot().features?.autoSave !== false
+      for (const session of [...docEditSessions.values()]) {
+        const state = session.getSnapshot()
+        if (enabled !== true) {
+          docEditClearTimer(session)
+        } else if (state.phase === 'editing' && state.dirty === true && state.saving !== true && state.conflict !== true) {
+          docEditSchedule(session)
+        }
+      }
+    }
+
+    /** Clear all timers/aborted reads when the plugin unloads. */
+    function docEditDisposeAll() {
+      for (const session of [...docEditSessions.values()]) docEditRemoveSession(session)
+    }
+
+    /* ---------------------------------------------- document edit UI */
+
+    /* DOC-34: shared editable body for every supported preview carrier. The
+     * heavy editing primitives come from CodeMirror (@codemirror/commands for
+     * history/defaultKeymap); this component only owns the toolbar, status and
+     * save/discard/conflict controls. */
+    const docEditStyle = {
+      root: {
+        display: 'flex', flexDirection: 'column', flex: '1 1 auto', width: '100%', minWidth: 0, minHeight: 0, height: '100%',
+        color: 'var(--shiki-foreground, var(--dsw-alias-label-primary, inherit))',
+        font: 'var(--dsw-font-markdown-code-block, 11px/19px var(--ds-font-family-code, ui-monospace, SFMono-Regular, Menlo, monospace))',
+      },
+      toolbar: {
+        display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap', padding: '6px 10px',
+        borderBottom: '1px solid var(--dsw-alias-border-l1, transparent)',
+      },
+      button: {
+        border: '1px solid var(--dsw-alias-border-l2, transparent)', background: 'transparent', color: 'inherit',
+        borderRadius: 'var(--dsw-radius-sm, 4px)', padding: '2px 8px', font: 'inherit', fontSize: 12, cursor: 'pointer',
+      },
+      activeButton: {
+        border: '1px solid var(--dsw-alias-state-business-primary, currentColor)', background: 'var(--dsw-alias-interactive-bg-active, transparent)',
+        color: 'inherit', borderRadius: 'var(--dsw-radius-sm, 4px)', padding: '2px 8px', font: 'inherit', fontSize: 12, cursor: 'pointer',
+      },
+      disabledButton: {
+        border: '1px solid var(--dsw-alias-border-l2, transparent)', background: 'transparent', color: 'inherit',
+        borderRadius: 'var(--dsw-radius-sm, 4px)', padding: '2px 8px', font: 'inherit', fontSize: 12, cursor: 'not-allowed', opacity: 0.42,
+      },
+      status: { color: 'var(--dsw-alias-label-secondary, inherit)', fontSize: 12, whiteSpace: 'nowrap' },
+      spacer: { flex: '1 1 auto' },
+      banner: {
+        padding: '6px 10px', borderBottom: '1px solid var(--dsw-alias-border-l1, transparent)',
+        background: 'var(--dsw-alias-bg-layer-2, transparent)', color: 'var(--dsw-alias-label-primary, inherit)',
+        fontSize: 12, lineHeight: 1.5, display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 6,
+      },
+      notice: {
+        padding: '6px 10px', background: 'var(--dsw-alias-state-warn-tertiary, rgba(245,158,11,0.16))',
+        color: 'var(--dsw-alias-label-primary, inherit)', fontSize: 12, lineHeight: 1.5,
+      },
+      error: {
+        padding: '6px 10px', background: 'var(--dsw-alias-state-error-tertiary, rgba(239,68,68,0.12))',
+        color: 'var(--dsw-alias-label-primary, inherit)', fontSize: 12, lineHeight: 1.5,
+      },
+      editorHost: { flex: '1 1 auto', minHeight: 0, minWidth: 0, overflow: 'hidden' },
+      statusBody: { padding: 14, color: 'var(--dsw-alias-label-tertiary, inherit)', fontSize: 13, lineHeight: 1.5 },
+    }
+
+    /** Short user-facing description for a save/load diagnostic code. */
+    function docEditErrorLine(code) {
+      const raw = typeof code === 'string' && code !== '' ? code : 'io'
+      return fileOpsText(docEditErrorMessage(raw)) + ' (' + raw + ')'
+    }
+
+    /** Reactive snapshot hook for one edit session. */
+    function useDocEditSession(session) {
+      return React.useSyncExternalStore(session.subscribe, session.getSnapshot, session.getSnapshot)
+    }
+
+    /**
+     * Editable document view shared by code-fold, JSON, config and plain-body
+     * carriers.
+     * @param {object} props - session/tab/path, optional language, wrap/scrollportRef, onExit.
+     * @returns {import('react').ReactNode}
+     */
+    function DocumentEditorView(props) {
+      const sessionRef = React.useRef(undefined)
+      if (sessionRef.current === undefined) {
+        sessionRef.current = docEditSessionForTab(props.sessionId, props.tabId, props.path)
+          ?? docEditOpen({ sessionId: props.sessionId, tabId: props.tabId, path: props.path, contentId: props.contentId })
+      }
+      const session = sessionRef.current
+      const snapshot = useDocEditSession(session)
+      useWorkbenchState()
+      const autoSaveOn = getSnapshot().features?.autoSave !== false
+      const propsRef = React.useRef(props)
+      propsRef.current = props
+      const rootRef = React.useRef(null)
+      const hostRef = React.useRef(null)
+      const controllerRef = React.useRef(undefined)
+      const [mountAttempt, setMountAttempt] = React.useState(0)
+      const [mountError, setMountError] = React.useState('')
+      const [confirmDiscard, setConfirmDiscard] = React.useState(false)
+      const [copyNotice, setCopyNotice] = React.useState('')
+      const [reloadBusy, setReloadBusy] = React.useState(false)
+
+      React.useEffect(() => { void docEditLoad(session) }, [session])
+      React.useEffect(() => { setConfirmDiscard(false) }, [snapshot.text])
+      /* IDE mode opens edit-on-view by default; a file that cannot be edited
+       * (too large, binary, unreadable) falls back to its read-only carrier
+       * instead of leaving the user on an unavailable editor. This happens
+       * once per mount; a manual retry from read-only mode still shows the
+       * normal diagnostic and close button. */
+      const autoExitUnavailableRef = React.useRef(props.autoExitOnUnavailable === true)
+      React.useEffect(() => {
+        if (autoExitUnavailableRef.current !== true) return
+        if (snapshot.phase !== 'unavailable' && snapshot.phase !== 'error') return
+        if (snapshot.dirty === true || snapshot.saving === true) return
+        autoExitUnavailableRef.current = false
+        try { docEditDiscard(session) } catch (_error) { /* already gone */ }
+        try { if (typeof propsRef.current.onExit === 'function') propsRef.current.onExit(null) } catch (_error) { /* parent gone */ }
+      }, [snapshot.phase, snapshot.dirty, snapshot.saving, session])
+
+      // Mount CodeMirror only while editing; the read-only viewer destroys its
+      // own controller on entering this state (see each carrier integration).
+      React.useEffect(() => {
+        if (snapshot.phase !== 'editing') return undefined
+        if (mountAttempt >= 0) setMountError('')
+        let cancelled = false
+        let controller
+        const root = rootRef.current
+        const host = hostRef.current
+        if (root === null || host === null) return undefined
+        const mount = async () => {
+          const core = await codeFoldLoadCore()
+          if (cancelled || rootRef.current === null || hostRef.current === null) return
+          let languageExtensions = []
+          const language = propsRef.current.language
+          if (typeof language === 'string' && language !== '') {
+            try {
+              const chunk = await codeFoldLoadLanguage(language)
+              const options = propsRef.current.languageOptions
+              if (typeof chunk.createLanguage === 'function') {
+                const next = chunk.createLanguage(language, options === undefined ? { text: session.getSnapshot().text } : options)
+                if (Array.isArray(next) && next.length > 0) languageExtensions = next
+              }
+            } catch (_error) {
+              // A missing/broken language chunk must never prevent editing.
+              languageExtensions = []
+            }
+          }
+          if (cancelled || rootRef.current === null || hostRef.current === null) return
+          if (typeof core.mountEditor !== 'function') throw new Error('files-workbench/chunk-api-missing')
+          controller = core.mountEditor({
+            parent: hostRef.current,
+            doc: session.getSnapshot().text,
+            languageExtensions,
+            wrap: propsRef.current.wrap === true,
+            ariaLabel: docEditText('editorLabel'),
+            editable: true,
+            onSave: () => { void docEditSave(session) },
+            onUpdate: update => {
+              if (update.docChanged === true && typeof update.text === 'string') {
+                docEditSetText(session, update.text)
+                if (typeof codeFoldSearchDocChanged === 'function') codeFoldSearchDocChanged(rootRef.current)
+              }
+            },
+          })
+          if (cancelled) {
+            try { controller.destroy() } catch (_error) { /* already gone */ }
+            return
+          }
+          controllerRef.current = controller
+          codeFoldControllers.set(rootRef.current, controller)
+          codeFoldControllersLive.add(controller)
+          if (typeof propsRef.current.scrollportRef === 'function') {
+            try { propsRef.current.scrollportRef(controller.scrollDOM) } catch (_error) { /* host may be gone */ }
+          }
+          controller.focus()
+        }
+        void mount().catch(error => {
+          if (cancelled) return
+          setMountError(typeof error?.message === 'string' ? error.message : 'editor-unavailable')
+        })
+        return () => {
+          cancelled = true
+          const mounted = controllerRef.current ?? controller
+          controllerRef.current = undefined
+          if (root !== null) codeFoldControllers.delete(root)
+          if (mounted !== undefined) {
+            codeFoldControllersLive.delete(mounted)
+            if (typeof propsRef.current.scrollportRef === 'function') {
+              try { propsRef.current.scrollportRef(null) } catch (_error) { /* host may be gone */ }
+            }
+            try { mounted.destroy() } catch (_error) { /* already disposed */ }
+          }
+        }
+      }, [snapshot.phase, session, mountAttempt])
+
+      React.useEffect(() => {
+        const controller = controllerRef.current
+        if (controller !== undefined && controller.getText() !== snapshot.text) {
+          controller.setDocument(snapshot.text)
+        }
+      }, [snapshot.text])
+
+      React.useEffect(() => {
+        const controller = controllerRef.current
+        if (controller !== undefined) controller.setWrap(props.wrap === true)
+      }, [props.wrap])
+
+      const exitWith = result => {
+        if (result === null || typeof propsRef.current.onExit !== 'function') return
+        try { propsRef.current.onExit(result) } catch (_error) { /* parent gone */ }
+      }
+
+      const onSaveClick = () => { void docEditSave(session) }
+      const onFinish = () => {
+        const result = docEditFinish(session)
+        if (result !== null) exitWith(result)
+      }
+      const onDiscard = () => {
+        if (snapshot.dirty === true || snapshot.saving === true) {
+          if (confirmDiscard !== true) { setConfirmDiscard(true); return }
+        }
+        exitWith(docEditDiscard(session))
+      }
+      const onReloadDisk = () => {
+        if (reloadBusy === true) return
+        setReloadBusy(true)
+        void docEditReloadDisk(session).finally(() => { setReloadBusy(false) })
+      }
+      const onCopyDraft = () => {
+        void navWriteClipboard(snapshot.text).then(ok => {
+          const next = ok === false ? 'copyFailed' : 'copied'
+          setCopyNotice(next)
+          if (ok === false) navShowToast(docEditText('copyFailed'))
+        })
+      }
+      const onCloseUnavailable = () => { exitWith(docEditDiscard(session)) }
+
+      const isEditing = snapshot.phase === 'editing'
+      const busy = snapshot.saving === true
+      const canSave = isEditing && snapshot.dirty === true && busy !== true && snapshot.conflict !== true && mountError === ''
+      const canDiscard = isEditing && (snapshot.dirty === true || snapshot.saving === true || snapshot.conflict === true)
+      let status = docEditText('clean')
+      if (snapshot.phase === 'loading') status = codeFoldText('loading')
+      else if (snapshot.phase === 'unavailable') status = snapshot.errorCode === 'too-large'
+        ? docEditText('tooLarge', { size: '1 MiB' }) : docEditText('binary')
+      else if (snapshot.phase === 'error') status = docEditText('loadFailed', { code: snapshot.errorCode || 'unknown' })
+      else if (snapshot.saving === true) status = docEditText('saving')
+      else if (snapshot.conflict === true) status = docEditText('conflict')
+      else if (snapshot.status === 'error') status = docEditText('dirty')
+      else if (snapshot.dirty === true) status = docEditText('dirty')
+      else if (snapshot.status === 'saved') status = docEditText('saved')
+
+      const toolbar = h('div', { style: docEditStyle.toolbar, role: 'toolbar', 'data-files-workbench-doc-edit-toolbar': '' },
+        h('span', { style: docEditStyle.status, role: 'status', 'data-files-workbench-edit-status': snapshot.status },
+          status),
+        h('span', { style: docEditStyle.spacer }),
+        isEditing ? h('button', {
+          type: 'button', style: canSave ? docEditStyle.button : docEditStyle.disabledButton, disabled: !canSave,
+          'data-files-workbench-edit-save': '', onClick: onSaveClick, 'aria-label': docEditText('save'), title: docEditText('save'),
+        }, busy ? docEditText('saving') : docEditText('save')) : null,
+        isEditing ? h('button', {
+          type: 'button', style: docEditStyle.button, 'data-files-workbench-edit-undo': '',
+          onClick: () => { controllerRef.current?.undo(); controllerRef.current?.focus() }, title: docEditText('undo'),
+        }, docEditText('undo')) : null,
+        isEditing ? h('button', {
+          type: 'button', style: docEditStyle.button, 'data-files-workbench-edit-redo': '',
+          onClick: () => { controllerRef.current?.redo(); controllerRef.current?.focus() }, title: docEditText('redo'),
+        }, docEditText('redo')) : null,
+        isEditing ? h('button', {
+          type: 'button', style: autoSaveOn ? docEditStyle.activeButton : docEditStyle.button,
+          'aria-pressed': autoSaveOn ? 'true' : 'false', 'data-files-workbench-edit-autosave': '',
+          onClick: () => setFeature('autoSave', !autoSaveOn), title: docEditText('autoSave'),
+        }, docEditText('autoSave')) : null,
+        isEditing ? h('button', {
+          type: 'button', style: canDiscard ? docEditStyle.button : docEditStyle.disabledButton, disabled: !canDiscard,
+          'data-files-workbench-edit-discard': '', onClick: onDiscard,
+          title: confirmDiscard ? docEditText('confirmDiscard') : docEditText('discard'),
+        }, confirmDiscard ? docEditText('confirmDiscard') : docEditText('discard')) : null,
+        isEditing ? h('button', {
+          type: 'button', style: docEditStyle.button, 'data-files-workbench-edit-exit': '', onClick: onFinish,
+          title: docEditText('exit'),
+        }, docEditText('exit')) : null,
+        !isEditing ? h('button', {
+          type: 'button', style: docEditStyle.button, 'data-files-workbench-edit-close': '', onClick: onCloseUnavailable,
+        }, fileOpsText('close')) : null,
+        snapshot.phase === 'error' ? h('button', {
+          type: 'button', style: docEditStyle.button, 'data-files-workbench-edit-retry': '',
+          onClick: () => { void docEditLoad(session) },
+        }, docEditText('retry')) : null)
+
+      const notices = []
+      if (snapshot.notice !== '') {
+        notices.push(h('div', { key: 'notice', style: docEditStyle.notice, role: 'status', 'data-files-workbench-edit-notice': snapshot.notice }, docEditText(snapshot.notice)))
+      }
+      if (snapshot.conflict === true) {
+        notices.push(h('div', { key: 'conflict', style: docEditStyle.banner, role: 'alert', 'data-files-workbench-edit-conflict': '' },
+          h('span', null, docEditText('conflict')),
+          h('button', { type: 'button', style: docEditStyle.button, 'data-files-workbench-edit-reload-disk': '', disabled: reloadBusy || busy, onClick: onReloadDisk }, docEditText('reloadDisk')),
+          h('button', { type: 'button', style: docEditStyle.button, 'data-files-workbench-edit-copy-draft': '', onClick: onCopyDraft }, docEditText('copyDraft'))))
+      } else if (snapshot.status === 'error' && snapshot.errorCode !== '') {
+        notices.push(h('div', { key: 'error', style: docEditStyle.error, role: 'alert', 'data-files-workbench-edit-error': snapshot.errorCode },
+          h('span', null, docEditErrorLine(snapshot.errorCode)),
+          h('button', { type: 'button', style: docEditStyle.button, 'data-files-workbench-edit-copy-draft': '', onClick: onCopyDraft }, docEditText('copyDraft'))))
+      }
+      if (copyNotice !== '') {
+        notices.push(h('div', { key: 'copy', style: docEditStyle.notice, role: 'status', 'data-files-workbench-edit-copy-status': copyNotice },
+          docEditText(copyNotice === 'copyFailed' ? 'copyFailed' : 'copied')))
+      }
+      if (mountError !== '') {
+        notices.push(h('div', { key: 'mount-error', style: docEditStyle.error, role: 'alert', 'data-files-workbench-edit-mount-error': mountError },
+          h('span', null, docEditText('loadFailed', { code: 'editor-unavailable' })),
+          h('button', { type: 'button', style: docEditStyle.button, 'data-files-workbench-edit-retry-mount': '', onClick: () => setMountAttempt(value => value + 1) }, docEditText('retry'))))
+      }
+
+      let body
+      if (isEditing) {
+        body = h('div', { ref: hostRef, style: docEditStyle.editorHost, 'data-files-workbench-doc-edit-host': '' })
+      } else if (snapshot.phase === 'loading') {
+        body = h('div', { style: docEditStyle.statusBody, role: 'status' }, codeFoldText('loading'))
+      } else {
+        const message = snapshot.errorCode === 'too-large'
+          ? docEditText('tooLarge', { size: '1 MiB' })
+          : snapshot.errorCode === 'binary'
+            ? docEditText('binary')
+            : docEditText('loadFailed', { code: snapshot.errorCode || 'unknown' })
+        body = h('div', { style: docEditStyle.statusBody, role: 'status', 'data-files-workbench-edit-unavailable': snapshot.errorCode }, message)
+      }
+
+      return h('div', {
+        ref: rootRef, style: docEditStyle.root,
+        'data-files-workbench-doc-edit': '', 'data-files-workbench-code-fold': '',
+        'data-files-workbench-code-fold-state': 'ready',
+        'data-files-workbench-edit-state': snapshot.phase,
+        'data-files-workbench-edit-dirty': snapshot.dirty === true ? 'true' : 'false',
+        'data-files-workbench-edit-language': typeof props.language === 'string' && props.language !== '' ? props.language : 'plain',
+      }, toolbar, h('div', {
+        'data-files-workbench-edit-notices': '', style: { display: 'contents' },
+      }, ...notices), body)
+    }
+
+    /* DOC-34 follow-up: the host's rendered Markdown body is the one
+     * documentPreview without an edit entry. Shadow its keyed body slot
+     * (same public priority mechanism as the host plain-body shadow) and keep
+     * using the host's own public MarkdownText primitive for reading mode.
+     * The host keeps selecting the builtin Markdown preview, its header,
+     * viewer picker, reload and wrap state; only the body gets an edit button.
+     */
+
+    const MARKDOWN_EDIT_BODY_ID = '@deepseek-ai/dsh-client-ui-sidebar-documentpreview/markdown'
+    const MARKDOWN_EDIT_FRONTMATTER = /^\uFEFF?---[ \t]*\r?\n(?:([\s\S]*?)\r?\n)??(?:---|\.\.\.)[ \t]*(?:\r?\n|$)/u
+
+    /** Split leading YAML frontmatter without interpreting its YAML (same rule as the host). */
+    function markdownEditSplitFrontmatter(text) {
+      const match = MARKDOWN_EDIT_FRONTMATTER.exec(text)
+      return match === null ? undefined : { source: match[1] ?? '', body: text.slice(match[0].length) }
+    }
+
+    function markdownEditIsAbsolutePath(path) {
+      return path.startsWith('/') || /^[A-Za-z]:[/\\]/.test(path) || path.startsWith('\\\\')
+    }
+
+    /** Resolve an authored Markdown image beside the edited file through the host file route. */
+    function markdownEditImageUrl(base, documentPath, destination) {
+      const suffix = destination.search(/[?#]/u)
+      let path
+      try {
+        path = decodeURIComponent(suffix === -1 ? destination : destination.slice(0, suffix))
+      } catch (_error) {
+        return undefined
+      }
+      if (path.length === 0) return undefined
+      const windowsDrive = /^[a-z]:[/\\]/iu.test(path)
+      if (!windowsDrive && /^[a-z][a-z\d+.-]*:/iu.test(path)) return undefined
+      if (!markdownEditIsAbsolutePath(path)) {
+        if (documentPath === undefined || documentPath === '') return undefined
+        const trimmed = documentPath.replace(/[/\\]+$/, '')
+        const cut = Math.max(trimmed.lastIndexOf('/'), trimmed.lastIndexOf('\\')) + 1
+        path = trimmed.slice(0, cut) + path
+      }
+      if ((!/^https?:/u.test(base) && !base.startsWith('dsh-app://app/'))
+        || !markdownEditIsAbsolutePath(path) || /^[/\\]{2}/u.test(path) || /[\u0000-\u001f\u007f]/u.test(path)) return undefined
+      return new URL(`api/file?path=${encodeURIComponent(path)}`, base).href
+    }
+
+    const MARKDOWN_EDIT_STYLE = {
+      root: { display: 'flex', flexDirection: 'column', minWidth: 0 },
+      toolbar: { display: 'flex', alignItems: 'center', gap: 6, padding: '6px 12px 0' },
+      button: {
+        border: '1px solid var(--dsw-alias-border-l2, transparent)', background: 'transparent', color: 'inherit',
+        borderRadius: 'var(--dsw-radius-sm, 4px)', padding: '2px 8px', font: 'inherit', fontSize: 12, cursor: 'pointer',
+      },
+      document: {
+        minWidth: 0, padding: '10px 12px', fontFamily: 'var(--dsw-font, inherit)', whiteSpace: 'normal',
+      },
+      frontmatter: {
+        margin: '0 0 16px', padding: '10px 12px', border: '0.5px solid var(--dsw-alias-border-l2)',
+        borderRadius: 'var(--dsw-radius-md)', background: 'var(--dsw-alias-bg-layer-1)',
+        font: 'var(--dsw-font-markdown-small)', color: 'var(--dsw-alias-label-primary)',
+        whiteSpace: 'pre-wrap', overflowWrap: 'anywhere',
+      },
+      frontmatterSource: { margin: 0, fontFamily: 'var(--ds-font-family-code)', whiteSpace: 'inherit' },
+      empty: { margin: 0, color: 'var(--dsw-alias-label-tertiary, inherit)', font: 'var(--dsw-font-markdown-small)' },
+      plain: { margin: 0, whiteSpace: 'pre-wrap', overflowWrap: 'anywhere', fontFamily: 'inherit' },
+    }
+
+    /** Rendered Markdown reading view with an explicit source-edit mode. */
+    function MarkdownEditBody(props) {
+      const content = props.content
+      const tab = props.useTabInfo().tab
+      const address = props.resourceAddress
+      const path = typeof address === 'string' ? navAddressPathOf(address, FILE_PREFIX) ?? '' : ''
+      const sessionId = typeof address === 'string' ? navAddressSessionOf(address, FILE_PREFIX) ?? tab.sessionId : tab.sessionId
+      const text = content?.kind === 'text' ? content.text : ''
+      const [editing, setEditing] = React.useState(() => docEditShouldStartEditing(sessionId, tab.id, path))
+      const [savedText, setSavedText] = React.useState(null)
+      const displayText = savedText === null ? text : savedText
+      React.useEffect(() => { setSavedText(null) }, [text])
+      const locale = navActiveLocale()
+      const labels = React.useMemo(() => ({
+        code: {
+          copyLabel: codeFoldText('copyCode'),
+          copiedLabel: codeFoldText('copied'),
+          toolbarLabels: { codeLabel: 'Code', wrapLabel: navMenuText('autoWrap'), unwrapLabel: navMenuText('autoWrap') },
+        },
+        footnotes: 'Footnotes',
+      }), [locale])
+      const pathImages = React.useMemo(() => ({
+        resolve: value => markdownEditImageUrl(document.baseURI, path, value),
+      }), [path])
+      const split = React.useMemo(() => markdownEditSplitFrontmatter(displayText), [displayText])
+      const beginEdit = () => {
+        docEditOpen({ sessionId, tabId: tab.id, path, contentId: address })
+        setEditing(true)
+      }
+      const finishEdit = result => {
+        setEditing(false)
+        if (result !== undefined && result !== null) setSavedText(result.text)
+      }
+      if (editing) {
+        return h(DocumentEditorView, {
+          sessionId, tabId: tab.id, path, contentId: address,
+          language: '', wrap: true, scrollportRef: props.scrollportRef, onExit: finishEdit,
+          autoExitOnUnavailable: getSnapshot().features?.ideEdit === true,
+        })
+      }
+      if (content === undefined || content === null || content.kind !== 'text') return null
+      const primitives = codeFoldHostPrimitivesApi()
+      /* React.memo returns an object, not a function; host MarkdownBody uses
+       * this same public export as a component. */
+      const MarkdownText = primitives !== null && primitives.MarkdownText !== undefined && primitives.MarkdownText !== null
+        ? primitives.MarkdownText
+        : null
+      let markdownBody
+      if (displayText.length === 0) {
+        markdownBody = h('p', { role: 'status', style: MARKDOWN_EDIT_STYLE.empty }, codeFoldText('empty'))
+      } else if (MarkdownText === null) {
+        markdownBody = h('pre', { style: MARKDOWN_EDIT_STYLE.plain }, split?.body ?? displayText)
+      } else {
+        markdownBody = h(MarkdownText, {
+          text: split?.body ?? displayText,
+          streaming: savedText === null && content.eof === false,
+          labels, pathImages,
+        })
+      }
+      return h('div', { style: MARKDOWN_EDIT_STYLE.root, 'data-files-workbench-markdown-edit-root': '' },
+        h('div', { role: 'toolbar', 'data-files-workbench-markdown-toolbar': '', style: MARKDOWN_EDIT_STYLE.toolbar },
+          h('button', {
+            type: 'button', 'data-files-workbench-edit-open': '', title: docEditText('edit'), 'aria-label': docEditText('edit'),
+            style: MARKDOWN_EDIT_STYLE.button, onClick: beginEdit,
+          }, docEditText('edit'))),
+        h('div', { 'data-document-markdown': '', style: MARKDOWN_EDIT_STYLE.document },
+          split === undefined ? null : h('div', { 'data-document-frontmatter': '', style: MARKDOWN_EDIT_STYLE.frontmatter },
+            h('pre', { style: MARKDOWN_EDIT_STYLE.frontmatterSource }, split.source)),
+          markdownBody))
+    }
+
+    /** Shadow the host Markdown body with the editable reading view. */
+    function installMarkdownEditFeature() {
+      let bodyEffect
+      try {
+        bodyEffect = ctx.slots.inject('sidebar.right.tab.document', () => ctx.slots.register({
+          name: 'sidebar.right.tab.document',
+          key: MARKDOWN_EDIT_BODY_ID,
+          priority: -1,
+        }, MarkdownEditBody))
+      } catch (_error) {
+        bodyEffect = undefined
+      }
+      return () => {
+        const dispose = bodyEffect
+        bodyEffect = undefined
+        try { if (typeof dispose === 'function') dispose() } catch (_error) { /* already disposed */ }
+      }
+    }
+
+    /* DOC-35 follow-up for the user's "代码" option: the host has a generic
+     * Code renderer (CodeBlock) besides our code-fold renderer. Shadow its
+     * keyed document body so choosing Open with → Code also gets the shared
+     * editor (and in IDE mode opens directly editable). The host keeps its
+     * metadata, viewer menu, header and text-pages loading; reading mode uses
+     * the same public CodeBlock primitive and languageForPath as host.
+     * Priority -2 is below the host SourceBody's opt-in -1 shadow so this
+     * editable body consistently wins without changing any host setting. */
+
+    const CODE_EDIT_BODY_ID = '@deepseek-ai/dsh-client-ui-sidebar-documentpreview/code'
+    const CODE_EDIT_STYLE = {
+      root: { display: 'flex', flexDirection: 'column', flex: '1 1 auto', width: '100%', minWidth: 0, minHeight: 0, height: '100%', overflow: 'hidden' },
+      toolbar: {
+        display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap',
+        padding: '6px 10px', borderBottom: '1px solid var(--dsw-alias-border-l1, transparent)',
+      },
+      button: {
+        border: '1px solid var(--dsw-alias-border-l2, transparent)', background: 'transparent', color: 'inherit',
+        borderRadius: 'var(--dsw-radius-sm, 4px)', padding: '2px 8px', font: 'inherit', fontSize: 12, cursor: 'pointer',
+      },
+      hostCode: { display: 'flex', flexDirection: 'column', flex: '1 1 auto', minWidth: 0, minHeight: 0, overflow: 'hidden' },
+      plain: { margin: 0, padding: 14, overflow: 'auto', flex: '1 1 auto', minHeight: 0, fontFamily: 'inherit', fontSize: 'inherit', lineHeight: 1.5, whiteSpace: 'pre-wrap' },
+    }
+
+    /** Host's generic Code renderer + edit entry; reading still uses CodeBlock. */
+    function CodeEditBody(props) {
+      const content = props.content
+      const tab = props.useTabInfo().tab
+      const address = props.resourceAddress
+      const path = typeof address === 'string' ? navAddressPathOf(address, FILE_PREFIX) ?? '' : ''
+      const sessionId = typeof address === 'string' ? navAddressSessionOf(address, FILE_PREFIX) ?? tab.sessionId : tab.sessionId
+      const text = content?.kind === 'text' ? content.text : ''
+      const wrap = props.wrap === true
+      const [editing, setEditing] = React.useState(() => docEditShouldStartEditing(sessionId, tab.id, path))
+      const [savedText, setSavedText] = React.useState(null)
+      const displayText = savedText === null ? text : savedText
+      React.useEffect(() => { setSavedText(null) }, [text])
+      const editorLanguage = codeFoldLanguageForPath(path)
+      const beginEdit = () => {
+        docEditOpen({ sessionId, tabId: tab.id, path, contentId: address })
+        setEditing(true)
+      }
+      const finishEdit = result => {
+        setEditing(false)
+        if (result !== undefined && result !== null) setSavedText(result.text)
+      }
+      if (editing) {
+        return h(DocumentEditorView, {
+          sessionId, tabId: tab.id, path, contentId: address,
+          language: editorLanguage ?? '', wrap, scrollportRef: props.scrollportRef, onExit: finishEdit,
+          autoExitOnUnavailable: getSnapshot().features?.ideEdit === true,
+        })
+      }
+      if (content === undefined || content === null || content.kind !== 'text') return null
+      const primitives = codeFoldHostPrimitivesApi()
+      let codeBody
+      if (primitives === null || typeof primitives.CodeBlock !== 'function') {
+        codeBody = h('pre', { style: CODE_EDIT_STYLE.plain }, displayText)
+      } else {
+        const lang = typeof primitives.languageForPath === 'function' ? primitives.languageForPath(path) : undefined
+        codeBody = h('div', {
+          'data-files-workbench-host-code': '', 'data-code-preview': true, 'data-wrap': wrap ? 'true' : 'false',
+          style: CODE_EDIT_STYLE.hostCode,
+        }, h(primitives.CodeBlock, {
+          className: 'dsh-fw-host-code',
+          contentRef: typeof props.scrollportRef === 'function' ? props.scrollportRef : undefined,
+          code: displayText,
+          lang,
+          streaming: savedText === null && content.eof === false,
+          wrap,
+          lineNumbers: true,
+          copyLabel: codeFoldText('copyCode'),
+          copiedLabel: codeFoldText('copied'),
+          toolbarLabels: { codeLabel: 'Code', wrapLabel: navMenuText('autoWrap'), unwrapLabel: navMenuText('autoWrap') },
+        }))
+      }
+      return h('div', { style: CODE_EDIT_STYLE.root, 'data-files-workbench-code-edit-root': '' },
+        h('div', { role: 'toolbar', 'data-files-workbench-code-edit-toolbar': '', style: CODE_EDIT_STYLE.toolbar },
+          h('button', {
+            type: 'button', 'data-files-workbench-edit-open': '', title: docEditText('edit'), 'aria-label': docEditText('edit'),
+            style: CODE_EDIT_STYLE.button, onClick: beginEdit,
+          }, docEditText('edit'))),
+        codeBody)
+    }
+
+    /** Shadow host generic Code body with the shared editable view. */
+    function installCodeEditFeature() {
+      let bodyEffect
+      try {
+        bodyEffect = ctx.slots.inject('sidebar.right.tab.document', () => ctx.slots.register({
+          name: 'sidebar.right.tab.document',
+          key: CODE_EDIT_BODY_ID,
+          priority: -2,
+        }, CodeEditBody))
+      } catch (_error) {
+        bodyEffect = undefined
+      }
+      return () => {
+        const dispose = bodyEffect
+        bodyEffect = undefined
+        try { if (typeof dispose === 'function') dispose() } catch (_error) { /* already disposed */ }
+      }
+    }
+
+    /* ------------------------------------------ document edit guards */
+
+    /* DOC-34: close/replace/beforeunload protection. The host sidebar exposes
+     * no cancellable close hook (registerCloseHandler is cleanup-only), so the
+     * guards wrap the public closeIn/openResource methods plus the browser's
+     * beforeunload. All drafts stay in the module-level store. */
+    function installDocumentEditGuards() {
+      const disposers = []
+      const onBeforeUnload = event => {
+        for (const session of docEditSessions.values()) {
+          if (docEditIsGuarded(session.getSnapshot()) !== true) continue
+          event.preventDefault()
+          event.returnValue = ''
+          return ''
+        }
+        return undefined
+      }
+      if (typeof window !== 'undefined' && typeof window.addEventListener === 'function') {
+        window.addEventListener('beforeunload', onBeforeUnload)
+        disposers.push(() => window.removeEventListener('beforeunload', onBeforeUnload))
+      }
+
+      let lastAutoSave = getSnapshot().features?.autoSave !== false
+      const offStore = subscribe(() => {
+        const next = getSnapshot().features?.autoSave !== false
+        if (next === lastAutoSave) return
+        lastAutoSave = next
+        docEditAutoSaveChanged()
+      })
+      disposers.push(offStore)
+
+      const sidebar = ctx.sidebarRight
+      if (sidebar !== undefined && sidebar !== null) {
+        if (typeof sidebar.closeIn === 'function') {
+          const originalCloseIn = sidebar.closeIn
+          const hadOwnCloseIn = Object.prototype.hasOwnProperty.call(sidebar, 'closeIn')
+          const wrappedCloseIn = function closeInWithEditGuard(sessionId, tabId) {
+            if (docEditBlockTab(sessionId, tabId, 'blockedClose') === true) return undefined
+            return originalCloseIn.call(sidebar, sessionId, tabId)
+          }
+          sidebar.closeIn = wrappedCloseIn
+          disposers.push(() => {
+            if (sidebar.closeIn !== wrappedCloseIn) return
+            if (hadOwnCloseIn) sidebar.closeIn = originalCloseIn
+            else delete sidebar.closeIn
+          })
+        }
+        if (typeof sidebar.openResource === 'function') {
+          const originalOpenResource = sidebar.openResource
+          const hadOwnOpenResource = Object.prototype.hasOwnProperty.call(sidebar, 'openResource')
+          const wrappedOpenResource = function openResourceWithEditGuard(address, options) {
+            try {
+              if (options !== undefined && options !== null
+                && typeof options.replaceTab === 'string' && options.replaceTab !== '') {
+                const mounted = typeof sidebar.mounted?.getSnapshot === 'function' ? sidebar.mounted.getSnapshot() : undefined
+                if (typeof mounted === 'string' && mounted !== ''
+                  && docEditBlockTab(mounted, options.replaceTab, 'blockedClose') === true) {
+                  return undefined
+                }
+              }
+            } catch (_error) { /* guard must never break the host open */ }
+            return originalOpenResource.call(sidebar, address, options)
+          }
+          sidebar.openResource = wrappedOpenResource
+          disposers.push(() => {
+            if (sidebar.openResource !== wrappedOpenResource) return
+            if (hadOwnOpenResource) sidebar.openResource = originalOpenResource
+            else delete sidebar.openResource
+          })
+        }
+        const tabs = sidebar.openTabs
+        if (tabs !== undefined && tabs !== null && typeof tabs.subscribe === 'function') {
+          const offTabs = tabs.subscribe(() => {
+            try { docEditSweep(tabs.getSnapshot()) } catch (_error) { /* tabs not ready */ }
+          })
+          disposers.push(offTabs)
+          try { docEditSweep(tabs.getSnapshot()) } catch (_error) { /* tabs not ready */ }
+        }
+      }
+
+      return () => {
+        for (const dispose of disposers.reverse()) {
+          try { dispose() } catch (_error) { /* already gone */ }
+        }
+        try { docEditDisposeAll() } catch (_error) { /* already disposed */ }
+      }
+    }
 
         /* --------------------------------------------- file operations run */
 
@@ -22366,6 +23895,9 @@ window.__ModuleLoader__.load({
         // the DOC-17 documentPreviews path and get that native toolbar too.
         ctx.effect(() => installJsonPreviewFeature(), 'files-workbench: json preview')
         ctx.effect(() => installConfigPreviewFeature(), 'files-workbench: config highlight')
+        ctx.effect(() => installMarkdownEditFeature(), 'files-workbench: markdown edit body')
+        ctx.effect(() => installCodeEditFeature(), 'files-workbench: code edit body')
+        ctx.effect(() => installDocumentEditGuards(), 'files-workbench: document edit guards')
 
         // Tab-menu "close all" (DOC-15): one right-click row closes every tab
         // of the captured session. The tenth switch removes the contribution

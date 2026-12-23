@@ -2,11 +2,12 @@
 
 `dist/client.fold-core.js` and the `dist/client.fold-<group>.js` language chunks bundle the
 following MIT-licensed CodeMirror 6 and Lezer packages, generated at build time and shipped with this plugin. They are used
-only for the optional, lazily loaded code-folding preview (DOC-17).
+for the optional, lazily loaded code-folding preview (DOC-17) and the explicit document editing mode (DOC-34).
 
 - `@codemirror/state` 6.7.6
 - `@codemirror/view` 6.44.3
 - `@codemirror/language` 6.13.1
+- `@codemirror/commands` 6.11.2
 - `@codemirror/autocomplete` 6.20.4
 - `@codemirror/lint` 6.9.8
 - `@lezer/common` 1.5.7
