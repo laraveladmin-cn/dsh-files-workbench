@@ -1,5 +1,13 @@
 # 变更记录 · Changelog
 
+## 0.36.3 — 2026-12-23
+
+### 修复：编辑加载态重复显示两条「正在加载代码预览…」
+
+- **用户反馈**：打开代码预览（如 `clean_system_logs.sh`）时页面同时出现两条「正在加载代码预览…」和「关闭」按钮。
+- **原因/修复**：`DocumentEditorView` 的 `status` 在 `loading` 阶段被设为 `codeFoldText('loading')`，而 body 的 `statusBody` 又渲染了一次同一句；unavailable/error 阶段也有同样的工具栏 + body 重复风险。现在 `loading`/`unavailable`/`error` 阶段工具栏 `status` 留空，诊断文案只在 body 的 `statusBody` 渲染一次（`role=status` 仍保留在 body）；`editing` 阶段的保存/冲突/错误状态照常显示在工具栏。工具栏的关闭按钮保留，便于加载失败时退出。
+- **测试**：`test/edit-mode.test.mjs` 新增 1 项断言（工具栏状态在 loading/unavailable/error 阶段为空、`96-doc-edit-ui.js` 中 `codeFoldText('loading')` 仅出现一次且在 body），共 104 行；`npm test` **427/427**、`npm run check` 全绿；`96-doc-edit-ui.js` 316 行、`dist/client.js` 24100 行（90 sections）、fold chunks gzip 420,727 B ≤ 430,080 B；`test/doc-edit-contract.test.mjs` 85 行。截图中的「关闭」按钮来自 DocumentEditorView 的 loading 工具栏（`!isEditing` 时保留退出入口），现在只余 body 一条加载文案。
+
 ## 0.36.2 — 2026-12-23
 
 ### 调整：自动保存开关移出单文件编辑工具栏；未保存时页签标题前显示状态点

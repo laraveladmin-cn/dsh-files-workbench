@@ -3709,7 +3709,7 @@ window.__ModuleLoader__.load({
     /** The plugin's own preview tab type up to 0.3.x, retired in 0.4.0. */
     const LEGACY_PREVIEW_KIND = 'files-workbench-preview'
     const STORAGE_KEY = 'dsh-files-workbench.state.v1'
-    const PLUGIN_VERSION = '0.36.2'
+    const PLUGIN_VERSION = '0.36.3'
     /** The npm package name, also the id the Plugins panel knows the bundle by. */
     const PACKAGE_NAME = 'dsh-files-workbench'
     const CURRENT_KEY = 'current'
@@ -20535,10 +20535,10 @@ window.__ModuleLoader__.load({
       const canSave = isEditing && snapshot.dirty === true && busy !== true && snapshot.conflict !== true && mountError === ''
       const canDiscard = isEditing && (snapshot.dirty === true || snapshot.saving === true || snapshot.conflict === true)
       let status = docEditText('clean')
-      if (snapshot.phase === 'loading') status = codeFoldText('loading')
-      else if (snapshot.phase === 'unavailable') status = snapshot.errorCode === 'too-large'
-        ? docEditText('tooLarge', { size: '1 MiB' }) : docEditText('binary')
-      else if (snapshot.phase === 'error') status = docEditText('loadFailed', { code: snapshot.errorCode || 'unknown' })
+      /* Loading/unavailable/error messages are rendered once in the body below
+       * (statusBody); keep the toolbar status empty so the same message is not
+       * shown twice (preview toolbar + body). */
+      if (snapshot.phase === 'loading' || snapshot.phase === 'unavailable' || snapshot.phase === 'error') status = ''
       else if (snapshot.saving === true) status = docEditText('saving')
       else if (snapshot.conflict === true) status = docEditText('conflict')
       else if (snapshot.status === 'error') status = docEditText('dirty')

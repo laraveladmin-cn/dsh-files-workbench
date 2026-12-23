@@ -94,3 +94,11 @@ test('dirty tab dot is driven by the shared edit store; auto-save stays only in 
   const actions = read('src/client/70-files-actions.js')
   assert.match(actions, /probe: 'data-files-workbench-toggle-auto-save'/)
 })
+
+
+test('DocumentEditorView renders loading and unavailable diagnostics once in the body', () => {
+  const ui = read('src/client/96-doc-edit-ui.js')
+  assert.match(ui, /if \(snapshot\.phase === 'loading' \|\| snapshot\.phase === 'unavailable' \|\| snapshot\.phase === 'error'\) status = ''/)
+  assert.equal((ui.match(/codeFoldText\('loading'\)/g) ?? []).length, 1, 'loading text must exist only in the body status, not duplicated in the toolbar')
+  assert.match(ui, /statusBody, role: 'status' \}, codeFoldText\('loading'\)\)/)
+})
