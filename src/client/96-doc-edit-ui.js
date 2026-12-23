@@ -26,7 +26,10 @@
         border: '1px solid var(--dsw-alias-border-l2, transparent)', background: 'transparent', color: 'inherit',
         borderRadius: 'var(--dsw-radius-sm, 4px)', padding: '2px 8px', font: 'inherit', fontSize: 12, cursor: 'not-allowed', opacity: 0.42,
       },
-      status: { color: 'var(--dsw-alias-label-secondary, inherit)', fontSize: 12, whiteSpace: 'nowrap' },
+      status: {
+        color: 'var(--dsw-alias-label-secondary, inherit)', fontSize: 12, whiteSpace: 'nowrap', lineHeight: '18px',
+        display: 'inline-flex', alignItems: 'center', padding: '2px 7px', borderRadius: 999,
+      },
       spacer: { flex: '1 1 auto' },
       banner: {
         padding: '6px 10px', borderBottom: '1px solid var(--dsw-alias-border-l1, transparent)',
@@ -385,7 +388,8 @@
         markdownSplit ? h('button', {
           type: 'button', style: markdownPreviewOpen ? docEditStyle.activeButton : docEditStyle.button,
           'aria-pressed': markdownPreviewOpen ? 'true' : 'false', 'data-files-workbench-markdown-preview-toggle': '',
-          title: docEditText('markdownPreview'), 'aria-label': docEditText('markdownPreview'),
+          title: docEditText(markdownPreviewOpen ? 'hidePreview' : 'showPreview'),
+          'aria-label': docEditText(markdownPreviewOpen ? 'hidePreview' : 'showPreview'),
           onClick: () => setMarkdownPreviewOpen(value => !value),
         }, docEditText('markdownPreview')) : null,
         isEditing ? h('button', {

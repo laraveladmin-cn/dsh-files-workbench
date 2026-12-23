@@ -1,5 +1,17 @@
 # 变更记录 · Changelog
 
+## 0.37.3 — 2026-12-24
+
+### 修复：保存成功后出现“文件已更新，当前显示为旧内容”横幅，并稳定编辑工具栏/页签状态
+
+- **用户反馈**：0.37.2 修复自动保存闪动后，保存明明成功却弹出宿主“文件已更新，当前显示为旧内容 / 重新载入”横幅；顶部“预览”等工具条仍闪；要求编辑时 title 显示更合理、状态标签有边距、尽量用现有图标位展示状态、不要跳动界面。
+- **根因**：0.37.2 为防自动保存后宿主 auto-refresh 重挂载编辑器，在编辑中的 tab 临时关闭了 auto-refresh。保存成功后宿主 `changed=true`（meta version 新于当前 renderer content），在 autoRefresh=false 时显示 `[data-textpreview-changed]` 横幅，并把工具栏往下推 59px——这既误报“旧内容”，又是用户看到的闪动。
+- **修复**：
+  - `50-styles.js` 增加窄范围规则 `[data-document-preview]:has([data-files-workbench-doc-edit]) [data-textpreview-changed] { display:none !important; }`：仅编辑器挂载的这个文档预览（此时编辑器持有最新已保存草稿）隐藏误导性横幅；其它预览、退出编辑后的正常重新载入不受影响。
+  - `74-hot-reload.js` 的 `docEditSubscribe` 改为**立即** `hotReloadSync()`（清掉 120ms debounce timer），编辑退出时马上恢复宿主 auto-refresh 并重新载入；逐帧验证退出后横幅可见帧数为 0（`bannerVisible=0`，最终 `[data-textpreview-changed]` 消失，auto-refresh aria=true）。
+  - `96-doc-edit-ui.js`：工具栏 `status` span 增 `display:inline-flex; align-items:center; padding:2px 7px; border-radius:999px; line-height:18px`，状态文字变化不再贴边/抖动；「预览」按钮的 `title`/`aria-label` 改为按状态取 `hidePreview`/`showPreview`（19 locale 新增 2 个文案键，`96-doc-edit-strings.js` 247 行、每表 26 key），文字仍「预览」+`aria-pressed`。
+  - `96-doc-edit-guards.js`：状态点从 flex 前插（会占 6px 挤标题）改为 **`position:absolute; left:15px; top:11px` 占用现有 16px 文件图标位**；dirty/saving 时把 tab title 的 `svg` `visibility:hidden`（保留图标布局宽度），保存/放弃后恢复图标并移掉伪元素。未改标题宽度（仍 102px）、图标左侧仍 950px，不挤 title。
+- **验证**：`npm test` **433/433**、`npm run check` 全绿；`test/edit-mode.test.mjs` 129 行 7 项（新增 status padding/preview title/绝对定位 icon-slot/隐藏 stale banner 契约）。隔离 DSH 0.3.0-rc.4 + headless Chrome（DSH_HOME=/tmp/fw-ui3-home，port 63961，viewport 1180×650）：CLEAN/DIRTY/SAVED 三态 toolbar top=76、height=69 恒定，按钮 x/y 完全一致（未保存修改→已保存、`hidePreview`→`showPreview` 切换也不移动）；状态 span 宽度随文字 50→74→50 但 flex spacer 吸收，padding [2px,7px]；tab width=102，iconLeft=950 稳定，dirty 时 iconVisibility=hidden、::before position=absolute/left=15px/width=6px，clean/saved visible 且 content=none；保存成功后 `[data-textpreview-changed]` 存在但 computed display=none/height=0，toolbar 不移动；退出后逐帧 68 帧 bannerVisible=0，最终 banner=null、docEdit=false、autoRefresh=true；console/page error 0。截图 `/tmp/fw-layout2-saved.png`。
 ## 0.37.2 — 2026-12-24
 
 ### 修复：自动保存后页面闪一下（编辑器被宿主自动刷新重挂载）

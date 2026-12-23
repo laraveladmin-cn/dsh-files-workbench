@@ -3709,7 +3709,7 @@ window.__ModuleLoader__.load({
     /** The plugin's own preview tab type up to 0.3.x, retired in 0.4.0. */
     const LEGACY_PREVIEW_KIND = 'files-workbench-preview'
     const STORAGE_KEY = 'dsh-files-workbench.state.v1'
-    const PLUGIN_VERSION = '0.37.2'
+    const PLUGIN_VERSION = '0.37.3'
     /** The npm package name, also the id the Plugins panel knows the bundle by. */
     const PACKAGE_NAME = 'dsh-files-workbench'
     const CURRENT_KEY = 'current'
@@ -4648,6 +4648,8 @@ window.__ModuleLoader__.load({
             '[data-files-workbench-host-code] .dsh-fw-host-code > [data-code-block-content] pre { box-sizing: border-box; white-space: pre; word-break: normal; overflow-wrap: normal; min-width: 100%; padding: 16px; overflow: visible; }',
             '[data-files-workbench-host-code][data-wrap=true] .dsh-fw-host-code { --dsl-code-block-line-white-space: pre-wrap; }',
             '[data-files-workbench-host-code][data-wrap=true] .dsh-fw-host-code > [data-code-block-content] pre { white-space: pre-wrap; overflow-wrap: anywhere; }',
+            /* While our editor owns the tab, host auto-refresh is suspended (it would remount the editor). The host version lag would otherwise show a misleading stale-content banner over our current draft; hide it only for the document preview containing our editor. After exit the banner/session is reconciled by the restored auto refresh. */
+            '[data-document-preview]:has([data-files-workbench-doc-edit]) [data-textpreview-changed] { display: none !important; }',
           ].join('\n')
 
     function installActionStyles() {
@@ -9136,7 +9138,10 @@ window.__ModuleLoader__.load({
           })
           const offTabs = ctx.sidebarRight.openTabs.subscribe(hotReloadSchedule)
           const offState = subscribe(hotReloadSchedule)
-          const offEdits = typeof docEditSubscribe === 'function' ? docEditSubscribe(hotReloadSchedule) : () => {}
+          const offEdits = typeof docEditSubscribe === 'function' ? docEditSubscribe(() => {
+            if (hotReloadTimer !== 0) { clearTimeout(hotReloadTimer); hotReloadTimer = 0 }
+            hotReloadSync()
+          }) : () => {}
           hotReloadSync()
           return () => {
             observer.disconnect()
@@ -19626,6 +19631,7 @@ window.__ModuleLoader__.load({
       zh: {
         ideEdit: 'IDE 模式（打开即可编辑）',
         markdownPreview: '预览',
+        hidePreview: '隐藏预览', showPreview: '显示预览',
         edit: '编辑', save: '保存', saving: '保存中…', saved: '已保存', clean: '未修改',
         dirty: '未保存修改', conflict: '文件已在磁盘上变更', reloadDisk: '重新加载磁盘版本',
         copyDraft: '复制草稿', copied: '已复制', copyFailed: '复制失败', exit: '完成',
@@ -19637,6 +19643,7 @@ window.__ModuleLoader__.load({
       'zh-Hant': {
         ideEdit: 'IDE 模式（開啟即可編輯）',
         markdownPreview: '預覽',
+        hidePreview: '隱藏預覽', showPreview: '顯示預覽',
         edit: '編輯', save: '儲存', saving: '儲存中…', saved: '已儲存', clean: '未修改',
         dirty: '未儲存的修改', conflict: '檔案已在磁碟上變更', reloadDisk: '重新載入磁碟版本',
         copyDraft: '複製草稿', copied: '已複製', copyFailed: '複製失敗', exit: '完成',
@@ -19648,6 +19655,7 @@ window.__ModuleLoader__.load({
       en: {
         ideEdit: 'IDE mode (edit on open)',
         markdownPreview: 'Preview',
+        hidePreview: 'Hide preview', showPreview: 'Show preview',
         edit: 'Edit', save: 'Save', saving: 'Saving…', saved: 'Saved', clean: 'No changes',
         dirty: 'Unsaved changes', conflict: 'File changed on disk', reloadDisk: 'Reload disk version',
         copyDraft: 'Copy draft', copied: 'Copied', copyFailed: 'Copy failed', exit: 'Done',
@@ -19659,6 +19667,7 @@ window.__ModuleLoader__.load({
       ar: {
         ideEdit: 'وضع IDE (تحرير عند الفتح)',
         markdownPreview: 'معاينة',
+        hidePreview: 'إخفاء المعاينة', showPreview: 'إظهار المعاينة',
         edit: 'تحرير', save: 'حفظ', saving: 'جارٍ الحفظ…', saved: 'تم الحفظ', clean: 'لا تغييرات',
         dirty: 'تغييرات غير محفوظة', conflict: 'تغيّر الملف على القرص', reloadDisk: 'إعادة التحميل من القرص',
         copyDraft: 'نسخ المسودة', copied: 'تم النسخ', copyFailed: 'فشل النسخ', exit: 'تم',
@@ -19670,6 +19679,7 @@ window.__ModuleLoader__.load({
       de: {
         ideEdit: 'IDE-Modus (beim Öffnen bearbeiten)',
         markdownPreview: 'Vorschau',
+        hidePreview: 'Vorschau ausblenden', showPreview: 'Vorschau einblenden',
         edit: 'Bearbeiten', save: 'Speichern', saving: 'Speichern…', saved: 'Gespeichert', clean: 'Unverändert',
         dirty: 'Ungespeicherte Änderungen', conflict: 'Datei auf dem Datenträger geändert', reloadDisk: 'Vom Datenträger neu laden',
         copyDraft: 'Entwurf kopieren', copied: 'Kopiert', copyFailed: 'Kopieren fehlgeschlagen', exit: 'Fertig',
@@ -19681,6 +19691,7 @@ window.__ModuleLoader__.load({
       es: {
         ideEdit: 'Modo IDE (editar al abrir)',
         markdownPreview: 'Vista previa',
+        hidePreview: 'Ocultar vista previa', showPreview: 'Mostrar vista previa',
         edit: 'Editar', save: 'Guardar', saving: 'Guardando…', saved: 'Guardado', clean: 'Sin cambios',
         dirty: 'Cambios sin guardar', conflict: 'El archivo cambió en el disco', reloadDisk: 'Recargar versión del disco',
         copyDraft: 'Copiar borrador', copied: 'Copiado', copyFailed: 'No se pudo copiar', exit: 'Listo',
@@ -19692,6 +19703,7 @@ window.__ModuleLoader__.load({
       fr: {
         ideEdit: 'Mode IDE (modifier à l’ouverture)',
         markdownPreview: 'Aperçu',
+        hidePreview: 'Masquer l’aperçu', showPreview: 'Afficher l’aperçu',
         edit: 'Modifier', save: 'Enregistrer', saving: 'Enregistrement…', saved: 'Enregistré', clean: 'Aucune modification',
         dirty: 'Modifications non enregistrées', conflict: 'Le fichier a changé sur le disque', reloadDisk: 'Recharger depuis le disque',
         copyDraft: 'Copier le brouillon', copied: 'Copié', copyFailed: 'Échec de la copie', exit: 'Terminé',
@@ -19703,6 +19715,7 @@ window.__ModuleLoader__.load({
       hi: {
         ideEdit: 'IDE मोड (खोलते ही संपादन)',
         markdownPreview: 'पूर्वावलोकन',
+        hidePreview: 'पूर्वावलोकन छिपाएं', showPreview: 'पूर्वावलोकन दिखाएं',
         edit: 'संपादित करें', save: 'सहेजें', saving: 'सहेज रहे हैं…', saved: 'सहेजा गया', clean: 'कोई बदलाव नहीं',
         dirty: 'असहेजे बदलाव', conflict: 'डिस्क पर फ़ाइल बदल गई', reloadDisk: 'डिस्क संस्करण फिर लोड करें',
         copyDraft: 'ड्राफ़्ट कॉपी करें', copied: 'कॉपी किया गया', copyFailed: 'कॉपी विफल', exit: 'पूरा',
@@ -19714,6 +19727,7 @@ window.__ModuleLoader__.load({
       id: {
         ideEdit: 'Mode IDE (edit saat dibuka)',
         markdownPreview: 'Pratinjau',
+        hidePreview: 'Sembunyikan pratinjau', showPreview: 'Tampilkan pratinjau',
         edit: 'Edit', save: 'Simpan', saving: 'Menyimpan…', saved: 'Tersimpan', clean: 'Tidak ada perubahan',
         dirty: 'Perubahan belum disimpan', conflict: 'Berkas berubah di disk', reloadDisk: 'Muat ulang versi disk',
         copyDraft: 'Salin draf', copied: 'Tersalin', copyFailed: 'Gagal menyalin', exit: 'Selesai',
@@ -19725,6 +19739,7 @@ window.__ModuleLoader__.load({
       it: {
         ideEdit: 'Modalità IDE (modifica all’apertura)',
         markdownPreview: 'Anteprima',
+        hidePreview: 'Nascondi anteprima', showPreview: 'Mostra anteprima',
         edit: 'Modifica', save: 'Salva', saving: 'Salvataggio…', saved: 'Salvato', clean: 'Nessuna modifica',
         dirty: 'Modifiche non salvate', conflict: 'Il file è cambiato su disco', reloadDisk: 'Ricarica dal disco',
         copyDraft: 'Copia bozza', copied: 'Copiato', copyFailed: 'Copia non riuscita', exit: 'Fatto',
@@ -19736,6 +19751,7 @@ window.__ModuleLoader__.load({
       ja: {
         ideEdit: 'IDE モード（開いたら編集）',
         markdownPreview: 'プレビュー',
+        hidePreview: 'プレビューを隠す', showPreview: 'プレビューを表示',
         edit: '編集', save: '保存', saving: '保存中…', saved: '保存済み', clean: '変更なし',
         dirty: '未保存の変更', conflict: 'ディスク上のファイルが変更されました', reloadDisk: 'ディスクの版を再読み込み',
         copyDraft: '下書きをコピー', copied: 'コピーしました', copyFailed: 'コピーに失敗しました', exit: '完了',
@@ -19747,6 +19763,7 @@ window.__ModuleLoader__.load({
       ko: {
         ideEdit: 'IDE 모드(열자마자 편집)',
         markdownPreview: '미리보기',
+        hidePreview: '미리보기 숨기기', showPreview: '미리보기 표시',
         edit: '편집', save: '저장', saving: '저장 중…', saved: '저장됨', clean: '변경 없음',
         dirty: '저장하지 않은 변경', conflict: '디스크의 파일이 변경됨', reloadDisk: '디스크 버전 다시 불러오기',
         copyDraft: '초안 복사', copied: '복사됨', copyFailed: '복사 실패', exit: '완료',
@@ -19758,6 +19775,7 @@ window.__ModuleLoader__.load({
       nl: {
         ideEdit: 'IDE-modus (bewerken bij openen)',
         markdownPreview: 'Voorvertoning',
+        hidePreview: 'Voorvertoning verbergen', showPreview: 'Voorvertoning tonen',
         edit: 'Bewerken', save: 'Opslaan', saving: 'Opslaan…', saved: 'Opgeslagen', clean: 'Geen wijzigingen',
         dirty: 'Niet-opgeslagen wijzigingen', conflict: 'Bestand gewijzigd op schijf', reloadDisk: 'Schijfversie herladen',
         copyDraft: 'Concept kopiëren', copied: 'Gekopieerd', copyFailed: 'Kopiëren mislukt', exit: 'Klaar',
@@ -19769,6 +19787,7 @@ window.__ModuleLoader__.load({
       pl: {
         ideEdit: 'Tryb IDE (edytuj przy otwarciu)',
         markdownPreview: 'Podgląd',
+        hidePreview: 'Ukryj podgląd', showPreview: 'Pokaż podgląd',
         edit: 'Edytuj', save: 'Zapisz', saving: 'Zapisywanie…', saved: 'Zapisano', clean: 'Brak zmian',
         dirty: 'Niezapisane zmiany', conflict: 'Plik zmienił się na dysku', reloadDisk: 'Wczytaj ponownie wersję z dysku',
         copyDraft: 'Kopiuj szkic', copied: 'Skopiowano', copyFailed: 'Nie udało się skopiować', exit: 'Gotowe',
@@ -19780,6 +19799,7 @@ window.__ModuleLoader__.load({
       pt: {
         ideEdit: 'Modo IDE (editar ao abrir)',
         markdownPreview: 'Visualização',
+        hidePreview: 'Ocultar visualização', showPreview: 'Mostrar visualização',
         edit: 'Editar', save: 'Salvar', saving: 'Salvando…', saved: 'Salvo', clean: 'Sem alterações',
         dirty: 'Alterações não salvas', conflict: 'O arquivo mudou no disco', reloadDisk: 'Recarregar versão do disco',
         copyDraft: 'Copiar rascunho', copied: 'Copiado', copyFailed: 'Falha ao copiar', exit: 'Concluído',
@@ -19791,6 +19811,7 @@ window.__ModuleLoader__.load({
       ru: {
         ideEdit: 'Режим IDE (редактирование при открытии)',
         markdownPreview: 'Предпросмотр',
+        hidePreview: 'Скрыть предпросмотр', showPreview: 'Показать предпросмотр',
         edit: 'Редактировать', save: 'Сохранить', saving: 'Сохранение…', saved: 'Сохранено', clean: 'Нет изменений',
         dirty: 'Несохранённые изменения', conflict: 'Файл изменён на диске', reloadDisk: 'Загрузить версию с диска',
         copyDraft: 'Копировать черновик', copied: 'Скопировано', copyFailed: 'Не удалось скопировать', exit: 'Готово',
@@ -19802,6 +19823,7 @@ window.__ModuleLoader__.load({
       th: {
         ideEdit: 'โหมด IDE (แก้ไขเมื่อเปิด)',
         markdownPreview: 'ดูตัวอย่าง',
+        hidePreview: 'ซ่อนตัวอย่าง', showPreview: 'แสดงตัวอย่าง',
         edit: 'แก้ไข', save: 'บันทึก', saving: 'กำลังบันทึก…', saved: 'บันทึกแล้ว', clean: 'ไม่มีการเปลี่ยนแปลง',
         dirty: 'การเปลี่ยนแปลงที่ยังไม่บันทึก', conflict: 'ไฟล์เปลี่ยนแปลงบนดิสก์', reloadDisk: 'โหลดเวอร์ชันจากดิสก์ใหม่',
         copyDraft: 'คัดลอกฉบับร่าง', copied: 'คัดลอกแล้ว', copyFailed: 'คัดลอกไม่สำเร็จ', exit: 'เสร็จสิ้น',
@@ -19813,6 +19835,7 @@ window.__ModuleLoader__.load({
       tr: {
         ideEdit: 'IDE modu (açınca düzenle)',
         markdownPreview: 'Önizleme',
+        hidePreview: 'Önizlemeyi gizle', showPreview: 'Önizlemeyi göster',
         edit: 'Düzenle', save: 'Kaydet', saving: 'Kaydediliyor…', saved: 'Kaydedildi', clean: 'Değişiklik yok',
         dirty: 'Kaydedilmemiş değişiklikler', conflict: 'Dosya diskte değişti', reloadDisk: 'Disk sürümünü yeniden yükle',
         copyDraft: 'Taslağı kopyala', copied: 'Kopyalandı', copyFailed: 'Kopyalanamadı', exit: 'Tamam',
@@ -19824,6 +19847,7 @@ window.__ModuleLoader__.load({
       vi: {
         ideEdit: 'Chế độ IDE (chỉnh sửa khi mở)',
         markdownPreview: 'Xem trước',
+        hidePreview: 'Ẩn xem trước', showPreview: 'Hiện xem trước',
         edit: 'Chỉnh sửa', save: 'Lưu', saving: 'Đang lưu…', saved: 'Đã lưu', clean: 'Không có thay đổi',
         dirty: 'Thay đổi chưa lưu', conflict: 'Tệp đã thay đổi trên đĩa', reloadDisk: 'Tải lại phiên bản trên đĩa',
         copyDraft: 'Sao chép bản nháp', copied: 'Đã sao chép', copyFailed: 'Sao chép thất bại', exit: 'Xong',
@@ -20384,7 +20408,10 @@ window.__ModuleLoader__.load({
         border: '1px solid var(--dsw-alias-border-l2, transparent)', background: 'transparent', color: 'inherit',
         borderRadius: 'var(--dsw-radius-sm, 4px)', padding: '2px 8px', font: 'inherit', fontSize: 12, cursor: 'not-allowed', opacity: 0.42,
       },
-      status: { color: 'var(--dsw-alias-label-secondary, inherit)', fontSize: 12, whiteSpace: 'nowrap' },
+      status: {
+        color: 'var(--dsw-alias-label-secondary, inherit)', fontSize: 12, whiteSpace: 'nowrap', lineHeight: '18px',
+        display: 'inline-flex', alignItems: 'center', padding: '2px 7px', borderRadius: 999,
+      },
       spacer: { flex: '1 1 auto' },
       banner: {
         padding: '6px 10px', borderBottom: '1px solid var(--dsw-alias-border-l1, transparent)',
@@ -20743,7 +20770,8 @@ window.__ModuleLoader__.load({
         markdownSplit ? h('button', {
           type: 'button', style: markdownPreviewOpen ? docEditStyle.activeButton : docEditStyle.button,
           'aria-pressed': markdownPreviewOpen ? 'true' : 'false', 'data-files-workbench-markdown-preview-toggle': '',
-          title: docEditText('markdownPreview'), 'aria-label': docEditText('markdownPreview'),
+          title: docEditText(markdownPreviewOpen ? 'hidePreview' : 'showPreview'),
+          'aria-label': docEditText(markdownPreviewOpen ? 'hidePreview' : 'showPreview'),
           onClick: () => setMarkdownPreviewOpen(value => !value),
         }, docEditText('markdownPreview')) : null,
         isEditing ? h('button', {
@@ -21131,7 +21159,11 @@ window.__ModuleLoader__.load({
      * guards wrap the public closeIn/openResource methods plus the browser's
      * beforeunload. All drafts stay in the module-level store. */
     const DOC_EDIT_TAB_DIRTY_ATTR = 'data-files-workbench-edit-dirty-tab'
-    const DOC_EDIT_TAB_DIRTY_STYLE = '[data-dockkit-tab][' + DOC_EDIT_TAB_DIRTY_ATTR + '="true"]::before{content:\'\';display:block;flex:0 0 auto;width:6px;height:6px;border-radius:50%;background:var(--dsw-alias-state-warn-primary,var(--dsw-alias-brand-primary-new-color,currentColor));}'
+    /* The dot reuses the host file icon's 16px slot (position:absolute), so a
+     * dirty/saving tab never grows or shifts its title; the icon is hidden but
+     * keeps its layout width via visibility, and returns on clean/saved. */
+    const DOC_EDIT_TAB_DIRTY_STYLE = '[data-dockkit-tab][' + DOC_EDIT_TAB_DIRTY_ATTR + '="true"]::before{content:\'\';position:absolute;left:15px;top:11px;width:6px;height:6px;border-radius:50%;pointer-events:none;background:var(--dsw-alias-state-warn-primary,var(--dsw-alias-brand-primary-new-color,currentColor));}'
+      + '[data-dockkit-tab][' + DOC_EDIT_TAB_DIRTY_ATTR + '="true"] [data-slot="sidebar.right.pane.tab.title"] > svg{visibility:hidden;}'
     /** Mark/unmark DockKit tab chips whose in-memory edit session has unsaved work. */
     function syncDocumentEditTabDots() {
       if (typeof document === 'undefined' || document.body === null) return

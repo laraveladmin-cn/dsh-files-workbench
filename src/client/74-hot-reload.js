@@ -175,7 +175,10 @@
           })
           const offTabs = ctx.sidebarRight.openTabs.subscribe(hotReloadSchedule)
           const offState = subscribe(hotReloadSchedule)
-          const offEdits = typeof docEditSubscribe === 'function' ? docEditSubscribe(hotReloadSchedule) : () => {}
+          const offEdits = typeof docEditSubscribe === 'function' ? docEditSubscribe(() => {
+            if (hotReloadTimer !== 0) { clearTimeout(hotReloadTimer); hotReloadTimer = 0 }
+            hotReloadSync()
+          }) : () => {}
           hotReloadSync()
           return () => {
             observer.disconnect()

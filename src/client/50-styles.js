@@ -428,6 +428,8 @@
             '[data-files-workbench-host-code] .dsh-fw-host-code > [data-code-block-content] pre { box-sizing: border-box; white-space: pre; word-break: normal; overflow-wrap: normal; min-width: 100%; padding: 16px; overflow: visible; }',
             '[data-files-workbench-host-code][data-wrap=true] .dsh-fw-host-code { --dsl-code-block-line-white-space: pre-wrap; }',
             '[data-files-workbench-host-code][data-wrap=true] .dsh-fw-host-code > [data-code-block-content] pre { white-space: pre-wrap; overflow-wrap: anywhere; }',
+            /* While our editor owns the tab, host auto-refresh is suspended (it would remount the editor). The host version lag would otherwise show a misleading stale-content banner over our current draft; hide it only for the document preview containing our editor. After exit the banner/session is reconciled by the restored auto refresh. */
+            '[data-document-preview]:has([data-files-workbench-doc-edit]) [data-textpreview-changed] { display: none !important; }',
           ].join('\n')
 
     function installActionStyles() {

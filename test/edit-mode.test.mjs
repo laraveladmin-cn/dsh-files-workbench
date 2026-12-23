@@ -110,7 +110,20 @@ test('editing tab suspends the host auto refresh so save-driven reload cannot re
   assert.match(hot, /if \(session\.tabId !== tabId\) continue/)
   assert.match(hot, /if \(session\.getSnapshot\(\)\.phase === 'editing'\) return true/)
   assert.match(hot, /const want = preferred && !hotReloadTabIsEditing\(control\)/)
-  assert.match(hot, /docEditSubscribe\(hotReloadSchedule\)/)
-  assert.match(hot, /offEdits = typeof docEditSubscribe === 'function' \? docEditSubscribe\(hotReloadSchedule\) : \(\) => \{\}/)
+  assert.match(hot, /offEdits = typeof docEditSubscribe === 'function' \? docEditSubscribe\(\(\) => \{/)
+  assert.match(hot, /if \(hotReloadTimer !== 0\) \{ clearTimeout\(hotReloadTimer\); hotReloadTimer = 0 \}\n\s+hotReloadSync\(\)/)
+  assert.ok(!hot.includes('docEditSubscribe(hotReloadSchedule)'), 'edit changes must restore sync immediately, not after the 120ms debounce')
   assert.match(hot, /const preferred = getSnapshot\(\)\.features\?\.hotReload !== false/)
+})
+
+
+test('edit toolbar status is padded, preview title reflects action, and dirty dot reuses the icon slot', () => {
+  const ui = read('src/client/96-doc-edit-ui.js')
+  assert.match(ui, /padding: '2px 7px', borderRadius: 999/)
+  assert.match(ui, /title: docEditText\(markdownPreviewOpen \? 'hidePreview' : 'showPreview'\)/)
+  const guards = read('src/client/96-doc-edit-guards.js')
+  assert.ok(guards.includes("::before{content:\\'\\';position:absolute;left:15px;top:11px;width:6px;height:6px"))
+  assert.match(guards, /\[data-slot="sidebar\.right\.pane\.tab\.title"\] > svg\{visibility:hidden;\}/)
+  const styles = read('src/client/50-styles.js')
+  assert.match(styles, /\[data-document-preview\]:has\(\[data-files-workbench-doc-edit\]\) \[data-textpreview-changed\] \{ display: none !important; \}/)
 })

@@ -5,7 +5,11 @@
      * guards wrap the public closeIn/openResource methods plus the browser's
      * beforeunload. All drafts stay in the module-level store. */
     const DOC_EDIT_TAB_DIRTY_ATTR = 'data-files-workbench-edit-dirty-tab'
-    const DOC_EDIT_TAB_DIRTY_STYLE = '[data-dockkit-tab][' + DOC_EDIT_TAB_DIRTY_ATTR + '="true"]::before{content:\'\';display:block;flex:0 0 auto;width:6px;height:6px;border-radius:50%;background:var(--dsw-alias-state-warn-primary,var(--dsw-alias-brand-primary-new-color,currentColor));}'
+    /* The dot reuses the host file icon's 16px slot (position:absolute), so a
+     * dirty/saving tab never grows or shifts its title; the icon is hidden but
+     * keeps its layout width via visibility, and returns on clean/saved. */
+    const DOC_EDIT_TAB_DIRTY_STYLE = '[data-dockkit-tab][' + DOC_EDIT_TAB_DIRTY_ATTR + '="true"]::before{content:\'\';position:absolute;left:15px;top:11px;width:6px;height:6px;border-radius:50%;pointer-events:none;background:var(--dsw-alias-state-warn-primary,var(--dsw-alias-brand-primary-new-color,currentColor));}'
+      + '[data-dockkit-tab][' + DOC_EDIT_TAB_DIRTY_ATTR + '="true"] [data-slot="sidebar.right.pane.tab.title"] > svg{visibility:hidden;}'
     /** Mark/unmark DockKit tab chips whose in-memory edit session has unsaved work. */
     function syncDocumentEditTabDots() {
       if (typeof document === 'undefined' || document.body === null) return
