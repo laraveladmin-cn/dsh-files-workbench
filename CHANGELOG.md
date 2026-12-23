@@ -1,5 +1,13 @@
 # 变更记录 · Changelog
 
+## 0.37.6 — 2026-12-24
+
+### 修复：工具栏操作区回到右侧；滚动同步缓存锚点消除卡顿
+
+- **用户反馈**：0.37.5 单行后所有按钮跑到左侧，要求操作按钮靠右；滚动预览又卡顿，询问是否能纯 CSS、是不是 JS 导致。
+- **右对齐**：`toolbar` 加 `justifyContent: 'flex-end'`，`statusSlot` 加 `marginRight: 'auto'`。状态槽仍固定 74px 宽（既保留 0.37.5 不跳动），各换行行按钮由 justify-end 右对齐；1180/1600 两个宽度下每一行按钮的 right 边都等于工具栏内容右边（1170/1590），CLEAN/DIRTY/SAVED 全部 rect 仍完全一致。即使窄宽度换行，第二行（无 status）也整体靠右。
+- **卡顿根因与 JS/CSS 结论**：纯 CSS 无法把两个独立滚动容器按源码位置双向同步（`animation-timeline: scroll()` 只能驱动样式/transform，不能跨容器读写/映射 scrollTop；`scroll-behavior:smooth` 只给单个滚动条做动画，反向会滞后振荡）。主流 VS Code/Joplin 同样用 JS 的 source-line 映射。真正让 JS 卡的是 0.37.4 的 `anchorsFor()` 每帧对 26 个标题执行 `getBoundingClientRect` + `view.lineBlockAt`（每帧强制量布局，52 次 DOM 测量/帧）。0.37.6 在该 effect 内缓存锚点：`anchorsCache` 命中条件（maxPreview/maxEditor 不变、`anchorsDirty=false`）直接线性插值；`snapshot.text` 变化时通过 `markdownScrollSyncRef` 显式 `anchorsDirty=true`，`window resize` 也置 dirty，`scrollHeight` 失配自动重算。滚动帧只做常量级计算 + 读滚动值，不再重排测量。
+- **验证**：`npm test` **433/433**、`npm run check` 全绿；`96-doc-edit-ui.js` 499 行、`test/markdown-edit.test.mjs` 124 行、`test/edit-mode.test.mjs` 139 行、`dist/client.js` 24376 行（90 sections）。`/tmp/fw-right-ui.mjs`（port 63964）：1180 宽每行 `预览/保存/撤销`（top82）与 `重做/放弃修改/完成`（top111）全部 right=1170；1600 宽 `预览/保存/撤销/重做` top82 与 `放弃修改/完成` top111 全部 right=1590；两宽度 CLEAN/DIRTY/SAVED 的 bar rect 与所有 child rect 完全相同；console error 0。滚动 3px 连续映射为 0.37.4 已验证算法（本次不重置），缓存保证该算法每帧不测量。
 ## 0.37.5 — 2026-12-24
 
 ### 修复：0.37.4 强制两行工具栏浪费空间——“预览/未修改”独占一行

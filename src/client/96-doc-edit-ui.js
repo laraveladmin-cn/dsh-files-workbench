@@ -11,10 +11,10 @@
         font: 'var(--dsw-font-markdown-code-block, 11px/19px var(--ds-font-family-code, ui-monospace, SFMono-Regular, Menlo, monospace))',
       },
       toolbar: {
-        display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: 4, padding: '6px 10px',
+        display: 'flex', alignItems: 'center', flexWrap: 'wrap', justifyContent: 'flex-end', gap: 4, padding: '6px 10px',
         borderBottom: '1px solid var(--dsw-alias-border-l1, transparent)',
       },
-      statusSlot: { position: 'relative', display: 'inline-block', flex: '0 0 auto', minWidth: 0, maxWidth: '100%' },
+      statusSlot: { position: 'relative', display: 'inline-block', flex: '0 0 auto', minWidth: 0, maxWidth: '100%', marginRight: 'auto' },
       button: {
         border: '1px solid var(--dsw-alias-border-l2, transparent)', background: 'transparent', color: 'inherit',
         borderRadius: 'var(--dsw-radius-sm, 4px)', padding: '2px 6px', font: 'inherit', fontSize: 12, cursor: 'pointer',
@@ -259,12 +259,20 @@
         let pendingSource = ''
         let lastSource = ''
         let suppressUntil = 0
+        let anchorsCache
+        let anchorsDirty = true
         const now = () => (typeof performance !== 'undefined' && typeof performance.now === 'function' ? performance.now() : Date.now())
         const clamp = (value, low, high) => Math.max(low, Math.min(high, value))
         const anchorsFor = () => {
           const maxPreview = Math.max(0, preview.scrollHeight - preview.clientHeight)
           const maxEditor = Math.max(0, view.scrollDOM.scrollHeight - view.scrollDOM.clientHeight)
-          if (maxEditor <= 0 || maxPreview <= 0) return { points: [{ e: 0, p: 0 }], maxEditor, maxPreview }
+          /* Measuring every heading (getBoundingClientRect + lineBlockAt) on every scroll
+           * frame forces layout and can jank long documents. Cache by both max scroll
+           * ranges; text changes invalidate explicitly and a height mismatch recomputes. */
+          if (anchorsDirty !== true && anchorsCache !== undefined
+            && anchorsCache.maxPreview === maxPreview && anchorsCache.maxEditor === maxEditor) return anchorsCache
+          const stop = result => { anchorsCache = result; anchorsDirty = false; return result }
+          if (maxEditor <= 0 || maxPreview <= 0) return stop({ points: [{ e: 0, p: 0 }], maxEditor, maxPreview })
           const text = session.getSnapshot().text
           const points = [{ e: 0, p: 0 }]
           const headings = typeof markdownEditSourceHeadings === 'function' ? markdownEditSourceHeadings(text) : []
@@ -284,9 +292,9 @@
             }
           }
           const last = points[points.length - 1]
-          if (points.length === 1) return { points: [{ e: 0, p: 0 }, { e: maxEditor, p: maxPreview }], maxEditor, maxPreview }
+          if (points.length === 1) return stop({ points: [{ e: 0, p: 0 }, { e: maxEditor, p: maxPreview }], maxEditor, maxPreview })
           if (last.e < maxEditor) points.push({ e: maxEditor, p: maxPreview })
-          return { points, maxEditor, maxPreview }
+          return stop({ points, maxEditor, maxPreview })
         }
         /* Continuous piecewise-linear pixel map. The previous version mapped
          * source *line numbers* to preview tops; any sub-line wheel motion
@@ -338,12 +346,15 @@
         const onPreviewScroll = () => schedule('preview')
         view.scrollDOM.addEventListener('scroll', onEditorScroll, { passive: true })
         preview.addEventListener('scroll', onPreviewScroll, { passive: true })
-        markdownScrollSyncRef.current = () => schedule('editor')
+        markdownScrollSyncRef.current = () => { anchorsDirty = true; schedule('editor') }
+        const onResize = () => { anchorsDirty = true }
+        window.addEventListener('resize', onResize)
         schedule('editor')
         return () => {
           disposed = true
           markdownScrollSyncRef.current = null
           if (raf !== 0) cancelAnimationFrame(raf)
+          window.removeEventListener('resize', onResize)
           view.scrollDOM.removeEventListener('scroll', onEditorScroll)
           preview.removeEventListener('scroll', onPreviewScroll)
         }

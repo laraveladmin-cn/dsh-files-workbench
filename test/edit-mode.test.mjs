@@ -121,6 +121,8 @@ test('edit toolbar status is padded, preview title reflects action, and dirty do
   const ui = read('src/client/96-doc-edit-ui.js')
   assert.match(ui, /padding: '2px 7px', borderRadius: 999/)
   assert.ok(!ui.includes('toolbarRow'), 'toolbar must stay a single wrapping row')
+  assert.match(ui, /flexWrap: 'wrap', justifyContent: 'flex-end'/, 'action buttons must be right aligned')
+  assert.match(ui, /statusSlot: \{ position: 'relative', display: 'inline-block', flex: '0 0 auto', minWidth: 0, maxWidth: '100%', marginRight: 'auto' \}/, 'status slot must absorb left space so buttons stay right')
   assert.match(ui, /statusSlot: \{ position: 'relative', display: 'inline-block', flex: '0 0 auto'/)
   assert.match(ui, /statusSamples = \['clean', 'dirty', 'saving', 'saved'\]/)
   assert.match(ui, /visibility: 'hidden' \} \}, statusTemplate\)/)

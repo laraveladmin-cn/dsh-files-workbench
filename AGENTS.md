@@ -153,3 +153,6 @@ test/config-highlight.test.mjs # DOC-18 配置文件高亮模型/文案/边界�
 
 
 补充（0.37.5）：编辑工具栏不能强制两行——必须为**单行 flex-wrap**；`statusSlot` 用 hidden 的最长常规状态模板撑固定宽度（inline-block，status 实际文本 absolute 叠放），这样状态文字不推按钮也不浪费整行；`预览` 后应紧接保存/撤销等同排。
+
+
+补充（0.37.6）：编辑工具栏操作按钮必须**靠右**（toolbar `justifyContent:'flex-end'`，statusSlot `marginRight:'auto'`；statusSlot 固定宽度不可丢）。滚动同步的 `anchorsFor` 必须缓存（`anchorsCache`/`anchorsDirty`，text/resize invalidate，maxPreview/maxEditor 失配重算）；禁止每滚动帧重新 getBoundingClientRect/lineBlockAt 多个标题，否则会强制布局卡顿。纯 CSS 无法双向同步两个独立滚动容器的 scrollTop（scroll-driven animation 只能动样式），主流编辑器同样用 JS 源位置映射。
