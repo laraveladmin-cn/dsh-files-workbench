@@ -1,5 +1,14 @@
 # 变更记录 · Changelog
 
+## 0.36.4 — 2026-12-23
+
+### 修复：编辑器光标在深色主题下不可见
+
+- **用户反馈**：进入编辑状态后看不到定位光标闪烁。
+- **原因**：编辑器自动 `focus()` 实际成功（headless Chrome 验证 `.cm-editor.cm-focused=true`、`.cm-content` 为 `contenteditable`、`.cm-cursor` 已创建），但 `drawSelection()` 绘制的 `.cm-cursor`/`.cm-dropCursor` 仍使用 CodeMirror 默认黑色；DSH 深色主题下背景很暗，黑色光标几乎看不见。此前只设置了原生 `caretColor`，而 `drawSelection()` 并不使用它。
+- **修复**：`src/fold/core.js` 的 CodeMirror theme 为 `.cm-cursor, .cm-dropCursor` 增加 `borderLeftColor: var(--dsw-alias-label-primary, var(--shiki-foreground, currentColor))`，光标/拖放光标跟随编辑器主题 ink；原生 `caretColor` 保留作为 fallback。无需用户重启 DSH；0.36.4 的 `dist/client.js` 由 HMR/刷新加载后光标可见。
+- **验证**：`npm test` **427/427**（`doc-edit-contract` 增加 cursor theme token 断言）、`npm run check` 全绿；隔离 DSH 0.3.0-rc.4 + headless Chrome：点击「编辑」后自动 focused，`.cm-cursor` 存在且 `borderLeftColor` 从默认 `rgb(0,0,0)` 变为 host 的 `rgb(15,17,21)`（即 `--dsw-alias-label-primary`）；手动聚焦与点击内容结果一致；输入 `//x` 正常。`dist/client.js` 24100 行（90 sections），fold chunks gzip 预计仍 420,727 B ≤430,080 B。
+
 ## 0.36.3 — 2026-12-23
 
 ### 修复：编辑加载态重复显示两条「正在加载代码预览…」

@@ -43,6 +43,7 @@ test('official @codemirror/commands drives editing history and keyboard maps', (
   assert.match(core, /undo\(\)/)
   assert.match(core, /redo\(\)/)
   assert.ok(core.includes('FOLD_ARROW_STYLE') && core.includes('markerDOM: foldGutterMarker'), 'A arrow animation must remain')
+  assert.match(core, /\.cm-cursor, \.cm-dropCursor[^\n]*borderLeftColor: 'var\(--dsw-alias-label-primary, var\(--shiki-foreground, currentColor\)\)'/, 'drawn cursor must follow the theme ink token (not CodeMirror default black)')
   assert.ok(!/\bnew\s+Function\s*\(/.test(core))
 })
 

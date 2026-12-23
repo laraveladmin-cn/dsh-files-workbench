@@ -64,6 +64,11 @@ const editorTheme = EditorView.theme({
   '.cm-scroller': { overflow: 'auto', font: 'inherit' },
   '.cm-content': { font: 'inherit', padding: '12px 0' },
   '.cm-content[contenteditable="true"]': { caretColor: 'var(--dsw-alias-label-primary, currentColor)' },
+  /* drawSelection() draws its own .cm-cursor; CodeMirror's dark base theme has
+   * no theme-aware cursor colour here, so the default black caret disappears
+   * on DSH's dark theme. Mirror the editor ink token for the drawn caret/
+   * drop cursor (native caretColor above remains the fallback). */
+  '.cm-cursor, .cm-dropCursor': { borderLeftColor: 'var(--dsw-alias-label-primary, var(--shiki-foreground, currentColor))' },
   '.cm-line': { padding: '0 16px 0 8px' },
   '.cm-gutters': {
     backgroundColor: 'var(--dsw-alias-bg-base, transparent)',
