@@ -3709,7 +3709,7 @@ window.__ModuleLoader__.load({
     /** The plugin's own preview tab type up to 0.3.x, retired in 0.4.0. */
     const LEGACY_PREVIEW_KIND = 'files-workbench-preview'
     const STORAGE_KEY = 'dsh-files-workbench.state.v1'
-    const PLUGIN_VERSION = '0.37.1'
+    const PLUGIN_VERSION = '0.37.2'
     /** The npm package name, also the id the Plugins panel knows the bundle by. */
     const PACKAGE_NAME = 'dsh-files-workbench'
     const CURRENT_KEY = 'current'
@@ -9017,6 +9017,26 @@ window.__ModuleLoader__.load({
         }
 
         /**
+         * Whether this preview tab currently has an open document edit session.
+         * Saving through the file route bumps the file version; the host's auto
+         * refresh would then reload the renderer (remounting our editor host and
+         * flashing the page). Suspend only this tab's auto refresh while editing.
+         * @param control - the host's auto-refresh button.
+         * @returns whether a session for the same tab is in editing phase.
+         */
+        function hotReloadTabIsEditing(control) {
+          if (typeof docEditSessions === 'undefined' || docEditSessions === null) return false
+          const tab = control.closest(NAV_TAB)
+          const tabId = tab === null ? '' : tab.getAttribute('data-sidebar-right-tab') ?? ''
+          if (tabId === '') return false
+          for (const session of docEditSessions.values()) {
+            if (session.tabId !== tabId) continue
+            if (session.getSnapshot().phase === 'editing') return true
+          }
+          return false
+        }
+
+        /**
          * Align every open preview with `features.hotReload`.
          *
          * Runs in both directions: off must actually stop the host's own
@@ -9027,17 +9047,21 @@ window.__ModuleLoader__.load({
          */
         function hotReloadSync() {
           hotReloadTimer = 0
-          const want = getSnapshot().features?.hotReload !== false
+          const preferred = getSnapshot().features?.hotReload !== false
           let controls = 0
           for (const control of document.querySelectorAll(HOT_RELOAD_CONTROL)) {
             if (control.closest(NAV_TAB) === null) continue
             controls += 1
+            /* Saving from our editor bumps the file version. The host's auto
+             * refresh would reload its renderer revision and remount the edit
+             * host (a visible page flash), so suspend only the editing tab. */
+            const want = preferred && !hotReloadTabIsEditing(control)
             hotReloadAlign(control, want)
           }
           const previews = controls === 0
             ? document.querySelectorAll('[data-textpreview-body], [data-pdf-preview], [data-document-markdown]').length
             : 0
-          if (want && controls === 0 && previews > 0) {
+          if (preferred && controls === 0 && previews > 0) {
             /* Text bodies exist but no control does: the host changed its
              * toolbar contract. Keep the switch usable, but tell the reader once
              * that the preference cannot take effect in this DSH version. The
@@ -9060,7 +9084,7 @@ window.__ModuleLoader__.load({
                 navShowToast(navMenuText('hotReloadUnavailable'), false, false, 8000, true)
               }
             }
-          } else if (!want || controls > 0 || previews === 0) {
+          } else if (!preferred || controls > 0 || previews === 0) {
             hotReloadMissingSince = 0
             if (hotReloadGraceTimer !== 0) {
               clearTimeout(hotReloadGraceTimer)
@@ -9112,11 +9136,13 @@ window.__ModuleLoader__.load({
           })
           const offTabs = ctx.sidebarRight.openTabs.subscribe(hotReloadSchedule)
           const offState = subscribe(hotReloadSchedule)
+          const offEdits = typeof docEditSubscribe === 'function' ? docEditSubscribe(hotReloadSchedule) : () => {}
           hotReloadSync()
           return () => {
             observer.disconnect()
             offTabs()
             offState()
+            offEdits()
             if (hotReloadTimer !== 0) {
               clearTimeout(hotReloadTimer)
               hotReloadTimer = 0

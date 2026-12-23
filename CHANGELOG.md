@@ -1,5 +1,13 @@
 # 变更记录 · Changelog
 
+## 0.37.2 — 2026-12-24
+
+### 修复：自动保存后页面闪一下（编辑器被宿主自动刷新重挂载）
+
+- **用户反馈**：编辑修改后自动保存会闪页面；对连续 bug 强烈不满。
+- **根因（真实 UI 逐帧复现）**：`features.hotReload` 默认开时，宿主 TextPreview 的文件版本变化 effect 会 `reload()` 渲染器；我们的自动保存通过 `/files-workbench/files write` 写入成功 → 宿主观察到 version 变化 → `rendererReload` / `reset` 使 renderer body 重挂载。逐帧观测：自动保存前 `[data-files-workbench-doc-edit]` root 为 A，700–800ms 保存完成后变为 B，MutationObserver 记录 1 次 `.cm-editor` removed + 1 次 added（`rootSame=false`、`splitSame=false`）。关闭 `hotReload` 后同一操作 0 次 editor 变更，证实为宿主自动刷新引起。
+- **修复**：`src/client/74-hot-reload.js`（194 行）新增 `hotReloadTabIsEditing(control)`（按 `control.closest(NAV_TAB)` 的 `data-sidebar-right-tab` 匹配 `docEditSessions` 中 `phase==='editing'` 的 tab）；`hotReloadSync` 中 `want = preferred && !hotReloadTabIsEditing(control)` —— 仅编辑中的 tab 的宿主 auto-refresh 控制暂时按 off，其它 tab 保持用户设置；`installHotReloadFeature` 增加 `docEditSubscribe(hotReloadSchedule)`，退出编辑（session removal）后自动恢复用户原设置（通常 aria-pressed=true）。不改 `features.hotReload` 偏好、不改宿主的文件写入/自动刷新契约、不加新路由。
+- **验证**：`npm test` **432/432**、`npm run check` 全绿；新增 `test/edit-mode.test.mjs` 第 6 项（116 行）。隔离 DSH 0.3.0-rc.4 + headless Chrome（`DSH_HOME=/tmp/fw-flash-home`，port 63960）：编辑 Markdown → 输入 `Hello **autosave**` → 自动保存完成（status 已保存、dirty=false）全程 rootSame=true、hostSame=true、MutationObserver 0 次 `.cm-editor` removed/added（修复前 root same 变 false、1 次 removed+added）；编辑中宿主 auto-refresh 控件 aria-pressed=false 而插件 `features.hotReload` 仍 true；`[data-files-workbench-edit-exit]` 退出后 aria-pressed 恢复 true，document preview 回到 code 视图；console/page error 0。`dist/client.js` 24335 行（90 sections）。说明：编辑中禁用的是该 tab 的宿主 auto-refresh，不是用户的全局开关；退出编辑后恢复。
 ## 0.37.1 — 2026-12-23
 
 ### 增强：Markdown 编辑预览可开关、预览区留白、双向平滑滚动同步

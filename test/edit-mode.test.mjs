@@ -103,3 +103,14 @@ test('DocumentEditorView renders loading and unavailable diagnostics once in the
   assert.equal((ui.match(/codeFoldText\('loading'\)/g) ?? []).length, 1, 'loading text must exist only in the body status, not duplicated in the toolbar')
   assert.match(ui, /statusBody, role: 'status' \}, codeFoldText\('loading'\)\)/)
 })
+
+test('editing tab suspends the host auto refresh so save-driven reload cannot remount the editor', () => {
+  const hot = read('src/client/74-hot-reload.js')
+  assert.match(hot, /function hotReloadTabIsEditing\(control\)/)
+  assert.match(hot, /if \(session\.tabId !== tabId\) continue/)
+  assert.match(hot, /if \(session\.getSnapshot\(\)\.phase === 'editing'\) return true/)
+  assert.match(hot, /const want = preferred && !hotReloadTabIsEditing\(control\)/)
+  assert.match(hot, /docEditSubscribe\(hotReloadSchedule\)/)
+  assert.match(hot, /offEdits = typeof docEditSubscribe === 'function' \? docEditSubscribe\(hotReloadSchedule\) : \(\) => \{\}/)
+  assert.match(hot, /const preferred = getSnapshot\(\)\.features\?\.hotReload !== false/)
+})
