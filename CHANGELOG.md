@@ -1,5 +1,15 @@
 # 变更记录 · Changelog
 
+## 0.37.4 — 2026-12-24
+
+### 修复：预览滚动仍是阶梯状 + 自动保存时“预览”等按钮位置跳动
+
+- **用户反馈**：预览滚动不丝滑，不能像左边编辑一样同步；保存时“预览”按钮位置还会跳，强调要保证位置不跳动。
+- **滚动平滑（根因+修复）**：0.37.1 的滚动同步把编辑器顶部源码**整数行号**映射到预览标题锚点——滚轮在两条源码行之间移动时预览不动，越过行边界才跳一整段（典型阶梯抖动），且反向用 `Math.round(line)` 同样跳。0.37.4 改为**连续像素锚点**：每个匹配标题取编辑器块顶 `view.lineBlockAt(doc.line(line).from).top` 与预览标题 top 两轴，`mapPosition` 做分段线性插值（e↔p 双向同一锚点表），不足/不匹配时用滚动范围比例回退；不再出现行级量化。阈值 0.5px。
+- **滚动实测**（隔离 DSH，`DSH_HOME=/tmp/fw-smooth-home`，port 63962，long.md 451 行/26 标题）：编辑器 3px 步进 24 次，preview.scrollTop 每步都变化（delta 2–3px，24/24 非零，最大 3；旧 line 映射会是 0 或 19+ 的阶梯）；preview 滚到 Section 12 → editor scrollTop 16508、可见首行 `## Section 12`；真实 wheel 120 → ed 16508→16628、p 20960→21087，350ms 后稳定无振荡；console/page error 0。
+- **工具栏不再因状态文本跳位**：`96-doc-edit-ui.js`（489 行）把单行 flex-wrap toolbar 改成**固定两行**：row1 = `status`（flex 1、minWidth0、ellipsis 的固定槽）+ 预览开关/关闭/重试；row2 = 独立 actions 组（保存/撤销/重做/放弃修改/完成，gap4、按钮 padding 2px6，窄宽度仍整组排列）。状态文字长度变化（50→74→50 或 188/204px 槽内）不改变任何按钮位置；保存按钮文字不再在保存中变“保存中…”（状态标签显示），避免按钮宽度变化。
+- **实测**（1180×650 与 1600×1000 两个宽度，CLEAN / DIRTY / SAVED 三态）：bar top=76、height=67 固定；预览按钮 rect 恒为 1180 下 `x=1132,y=82,w=38,h=25`，1600 下 `x=1552,y=82,w=38,h=25`；保存/撤销/重做/放弃修改/完成 rect 三态一致；row1 top=82、row2 top=111；status 槽宽恒 188/204（文字宽度变化不推动布局）；console/page error 0。`npm test` **433/433**、`npm run check` 全绿（`test/edit-mode.test.mjs` 136 行、`test/markdown-edit.test.mjs` 122 行）。
+- **保留** 0.37.3 的修复：编辑中隐藏本预览的宿主旧内容 banner（`[data-document-preview]:has([data-files-workbench-doc-edit]) [data-textpreview-changed]`）、退出立即恢复 auto-refresh、状态点占文件图标槽。
 ## 0.37.3 — 2026-12-24
 
 ### 修复：保存成功后出现“文件已更新，当前显示为旧内容”横幅，并稳定编辑工具栏/页签状态

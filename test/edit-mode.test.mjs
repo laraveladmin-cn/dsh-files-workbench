@@ -120,6 +120,13 @@ test('editing tab suspends the host auto refresh so save-driven reload cannot re
 test('edit toolbar status is padded, preview title reflects action, and dirty dot reuses the icon slot', () => {
   const ui = read('src/client/96-doc-edit-ui.js')
   assert.match(ui, /padding: '2px 7px', borderRadius: 999/)
+  assert.match(ui, /toolbarRow: \{ display: 'flex', alignItems: 'center', gap: 4/)
+  assert.match(ui, /toolbarActions: \{/)
+  assert.match(ui, /'data-files-workbench-edit-toolbar-row': 'status'/)
+  assert.match(ui, /'data-files-workbench-edit-toolbar-row': 'actions'/)
+  assert.match(ui, /display: 'block', flex: '1 1 auto', minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis'/)
+  assert.ok(!ui.includes("busy ? docEditText('saving') : docEditText('save')"), 'Save label must not change width during saving')
+  assert.match(ui, /padding: '2px 6px'/, 'compact toolbar buttons prevent a second wrap at narrow widths')
   assert.match(ui, /title: docEditText\(markdownPreviewOpen \? 'hidePreview' : 'showPreview'\)/)
   const guards = read('src/client/96-doc-edit-guards.js')
   assert.ok(guards.includes("::before{content:\\'\\';position:absolute;left:15px;top:11px;width:6px;height:6px"))

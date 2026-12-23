@@ -147,3 +147,6 @@ test/host-route.test.mjs  # Host 路由契约（校验/错误码/位置归一）
 test/paths.test.mjs       # 软链接解析路由（普通/有效/悬空/非法路径）
 test/config-highlight.test.mjs # DOC-18 配置文件高亮模型/文案/边界（fixtures: test/fixtures/env/.env.example、test/fixtures/ignore/.gitignore）
 ```
+
+
+补充（0.37.4）：Markdown 分栏滚动同步必须用 **连续像素锚点**（`anchorsFor` 的 e/p 双轴 + `mapPosition` 分段线性，标题不匹配用比例回退），不得用整数源码行号或 `Math.round(line)` 映射（会出现阶梯抖动）。编辑工具栏必须保持固定两行：row1 status（flex 1 1 auto/minWidth0/ellipsis）+ 预览开关，row2 独立 actions 组（gap4、按钮 padding 2px6）；Save 文字不得在保存中变化；不得让 status 文本长度影响按钮/行位置。

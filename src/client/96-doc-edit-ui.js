@@ -11,24 +11,30 @@
         font: 'var(--dsw-font-markdown-code-block, 11px/19px var(--ds-font-family-code, ui-monospace, SFMono-Regular, Menlo, monospace))',
       },
       toolbar: {
-        display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap', padding: '6px 10px',
+        display: 'flex', flexDirection: 'column', alignItems: 'stretch', gap: 4, padding: '6px 10px',
         borderBottom: '1px solid var(--dsw-alias-border-l1, transparent)',
+      },
+      toolbarRow: { display: 'flex', alignItems: 'center', gap: 4, minWidth: 0, minHeight: 25 },
+      toolbarActions: {
+        display: 'flex', alignItems: 'center', justifyContent: 'flex-end', flexWrap: 'wrap', gap: 4,
+        flex: '1 1 auto', minWidth: 0,
       },
       button: {
         border: '1px solid var(--dsw-alias-border-l2, transparent)', background: 'transparent', color: 'inherit',
-        borderRadius: 'var(--dsw-radius-sm, 4px)', padding: '2px 8px', font: 'inherit', fontSize: 12, cursor: 'pointer',
+        borderRadius: 'var(--dsw-radius-sm, 4px)', padding: '2px 6px', font: 'inherit', fontSize: 12, cursor: 'pointer',
       },
       activeButton: {
         border: '1px solid var(--dsw-alias-state-business-primary, currentColor)', background: 'var(--dsw-alias-interactive-bg-active, transparent)',
-        color: 'inherit', borderRadius: 'var(--dsw-radius-sm, 4px)', padding: '2px 8px', font: 'inherit', fontSize: 12, cursor: 'pointer',
+        color: 'inherit', borderRadius: 'var(--dsw-radius-sm, 4px)', padding: '2px 6px', font: 'inherit', fontSize: 12, cursor: 'pointer',
       },
       disabledButton: {
         border: '1px solid var(--dsw-alias-border-l2, transparent)', background: 'transparent', color: 'inherit',
-        borderRadius: 'var(--dsw-radius-sm, 4px)', padding: '2px 8px', font: 'inherit', fontSize: 12, cursor: 'not-allowed', opacity: 0.42,
+        borderRadius: 'var(--dsw-radius-sm, 4px)', padding: '2px 6px', font: 'inherit', fontSize: 12, cursor: 'not-allowed', opacity: 0.42,
       },
       status: {
         color: 'var(--dsw-alias-label-secondary, inherit)', fontSize: 12, whiteSpace: 'nowrap', lineHeight: '18px',
-        display: 'inline-flex', alignItems: 'center', padding: '2px 7px', borderRadius: 999,
+        display: 'block', flex: '1 1 auto', minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis',
+        padding: '2px 7px', borderRadius: 999,
       },
       spacer: { flex: '1 1 auto' },
       banner: {
@@ -239,10 +245,10 @@
        * map source lines to rendered blocks (VS Code/Joplin attach source-line
        * markers; BoltDown falls back to anchor interpolation). The host's public
        * MarkdownText exposes no source-line markers, so we use its rendered
-       * heading elements as stable anchors (verified by matching heading count
-       * against a fence/frontmatter-aware source scan), interpolate between
-       * anchors, and fall back to whole-document ratio when anchors are not
-       * available. Scroll handlers coalesce into one rAF and guard against
+       * heading elements as anchors (verified by matching heading count against
+       * a fence/frontmatter-aware source scan), with continuous pixel-space
+       * interpolation between anchors and whole-document ratio when anchors are
+       * not available. Scroll handlers coalesce into one rAF and guard against
        * programmatic-scroll feedback loops; no smooth-scroll animation is used
        * because that lags/oscillates when both panes emit scroll events. */
       React.useEffect(() => {
@@ -251,7 +257,7 @@
         const preview = markdownPreviewRef.current
         if (controller === undefined || preview === null) return undefined
         const view = controller.view
-        if (view === undefined || typeof view.lineBlockAtHeight !== 'function') return undefined
+        if (view === undefined || typeof view.lineBlockAt !== 'function') return undefined
         let disposed = false
         let raf = 0
         let pendingSource = ''
@@ -260,71 +266,59 @@
         const now = () => (typeof performance !== 'undefined' && typeof performance.now === 'function' ? performance.now() : Date.now())
         const clamp = (value, low, high) => Math.max(low, Math.min(high, value))
         const anchorsFor = () => {
-          const text = session.getSnapshot().text
-          const totalLines = Math.max(1, text.split(/\r\n|\r|\n/).length)
           const maxPreview = Math.max(0, preview.scrollHeight - preview.clientHeight)
           const maxEditor = Math.max(0, view.scrollDOM.scrollHeight - view.scrollDOM.clientHeight)
-          const points = [{ line: 1, top: 0 }]
+          if (maxEditor <= 0 || maxPreview <= 0) return { points: [{ e: 0, p: 0 }], maxEditor, maxPreview }
+          const text = session.getSnapshot().text
+          const points = [{ e: 0, p: 0 }]
           const headings = typeof markdownEditSourceHeadings === 'function' ? markdownEditSourceHeadings(text) : []
           const rendered = Array.from(preview.querySelectorAll('h1,h2,h3,h4,h5,h6'))
           if (headings.length > 0 && headings.length === rendered.length) {
             for (let index = 0; index < headings.length; index += 1) {
               const item = headings[index]
               const node = rendered[index]
-              const top = clamp(node.getBoundingClientRect().top - preview.getBoundingClientRect().top + preview.scrollTop, 0, maxPreview)
+              let editorTop
+              try {
+                editorTop = view.lineBlockAt(view.state.doc.line(item.line).from).top
+              } catch (_error) { continue }
+              const previewTop = clamp(node.getBoundingClientRect().top - preview.getBoundingClientRect().top + preview.scrollTop, 0, maxPreview)
               const previous = points[points.length - 1]
-              if (item.line <= previous.line || top < previous.top) continue
-              points.push({ line: item.line, top })
+              if (editorTop <= previous.e || previewTop <= previous.p) continue
+              points.push({ e: clamp(editorTop, 0, maxEditor), p: previewTop })
             }
           }
           const last = points[points.length - 1]
-          if (last.line < totalLines) points.push({ line: totalLines, top: maxPreview })
-          if (points.length === 1) return { points: [{ line: 1, top: 0 }, { line: Math.max(2, totalLines), top: maxPreview }], totalLines, maxPreview, maxEditor }
-          return { points, totalLines, maxPreview, maxEditor }
+          if (points.length === 1) return { points: [{ e: 0, p: 0 }, { e: maxEditor, p: maxPreview }], maxEditor, maxPreview }
+          if (last.e < maxEditor) points.push({ e: maxEditor, p: maxPreview })
+          return { points, maxEditor, maxPreview }
         }
-        const lineToTop = (anchors, line) => {
+        /* Continuous piecewise-linear pixel map. The previous version mapped
+         * source *line numbers* to preview tops; any sub-line wheel motion
+         * therefore stayed still and jumped a whole preview line at each line
+         * boundary (stair-step stutter). Pixel anchors use both the editor's
+         * heading block top and the rendered heading top, so both directions
+         * are continuous and symmetric. */
+        const mapPosition = (anchors, sourceKey, targetKey, value) => {
           const points = anchors.points
           if (points.length < 2) return 0
-          if (line <= points[0].line) return points[0].top
+          if (value <= points[0][sourceKey]) return points[0][targetKey]
           for (let index = 0; index < points.length - 1; index += 1) {
             const a = points[index]
             const b = points[index + 1]
-            if (line > b.line) continue
-            const span = b.line - a.line
-            if (span <= 0) return b.top
-            return a.top + (b.top - a.top) * clamp((line - a.line) / span, 0, 1)
+            if (value > b[sourceKey]) continue
+            const span = b[sourceKey] - a[sourceKey]
+            if (span <= 0) return b[targetKey]
+            return a[targetKey] + (b[targetKey] - a[targetKey]) * clamp((value - a[sourceKey]) / span, 0, 1)
           }
-          return points[points.length - 1].top
-        }
-        const topToLine = (anchors, top) => {
-          const points = anchors.points
-          if (points.length < 2) return 1
-          for (let index = 0; index < points.length - 1; index += 1) {
-            const a = points[index]
-            const b = points[index + 1]
-            if (top > b.top) continue
-            const span = b.top - a.top
-            if (span <= 0) return b.line
-            return a.line + (b.line - a.line) * clamp((top - a.top) / span, 0, 1)
-          }
-          return points[points.length - 1].line
+          return points[points.length - 1][targetKey]
         }
         const syncFromEditor = anchors => {
-          let line = 1
-          try {
-            const block = view.lineBlockAtHeight(Math.max(0, view.scrollDOM.scrollTop))
-            line = view.state.doc.lineAt(block.from).number
-          } catch (_error) { /* view changed between rAF and scroll */ }
-          const top = clamp(lineToTop(anchors, line), 0, anchors.maxPreview)
-          if (Math.abs(preview.scrollTop - top) >= 1) preview.scrollTop = top
+          const top = clamp(mapPosition(anchors, 'e', 'p', clamp(view.scrollDOM.scrollTop, 0, anchors.maxEditor)), 0, anchors.maxPreview)
+          if (Math.abs(preview.scrollTop - top) >= 0.5) preview.scrollTop = top
         }
         const syncFromPreview = anchors => {
-          const line = clamp(Math.round(topToLine(anchors, preview.scrollTop)), 1, anchors.totalLines)
-          let top = 0
-          try {
-            top = clamp(view.lineBlockAt(view.state.doc.line(line).from).top, 0, anchors.maxEditor)
-          } catch (_error) { return }
-          if (Math.abs(view.scrollDOM.scrollTop - top) >= 1) view.scrollDOM.scrollTop = top
+          const top = clamp(mapPosition(anchors, 'p', 'e', clamp(preview.scrollTop, 0, anchors.maxPreview)), 0, anchors.maxEditor)
+          if (Math.abs(view.scrollDOM.scrollTop - top) >= 0.5) view.scrollDOM.scrollTop = top
         }
         const run = () => {
           raf = 0
@@ -381,45 +375,50 @@
       else if (snapshot.dirty === true) status = docEditText('dirty')
       else if (snapshot.status === 'saved') status = docEditText('saved')
 
-      const toolbar = h('div', { style: docEditStyle.toolbar, role: 'toolbar', 'data-files-workbench-doc-edit-toolbar': '' },
-        h('span', { style: docEditStyle.status, role: 'status', 'data-files-workbench-edit-status': snapshot.status },
-          status),
-        h('span', { style: docEditStyle.spacer }),
-        markdownSplit ? h('button', {
-          type: 'button', style: markdownPreviewOpen ? docEditStyle.activeButton : docEditStyle.button,
-          'aria-pressed': markdownPreviewOpen ? 'true' : 'false', 'data-files-workbench-markdown-preview-toggle': '',
-          title: docEditText(markdownPreviewOpen ? 'hidePreview' : 'showPreview'),
-          'aria-label': docEditText(markdownPreviewOpen ? 'hidePreview' : 'showPreview'),
-          onClick: () => setMarkdownPreviewOpen(value => !value),
-        }, docEditText('markdownPreview')) : null,
-        isEditing ? h('button', {
+      const toolbarButtons = []
+      if (isEditing) toolbarButtons.push(
+        h('button', {
           type: 'button', style: canSave ? docEditStyle.button : docEditStyle.disabledButton, disabled: !canSave,
           'data-files-workbench-edit-save': '', onClick: onSaveClick, 'aria-label': docEditText('save'), title: docEditText('save'),
-        }, busy ? docEditText('saving') : docEditText('save')) : null,
-        isEditing ? h('button', {
+        }, docEditText('save')),
+        h('button', {
           type: 'button', style: docEditStyle.button, 'data-files-workbench-edit-undo': '',
           onClick: () => { controllerRef.current?.undo(); controllerRef.current?.focus() }, title: docEditText('undo'),
-        }, docEditText('undo')) : null,
-        isEditing ? h('button', {
+        }, docEditText('undo')),
+        h('button', {
           type: 'button', style: docEditStyle.button, 'data-files-workbench-edit-redo': '',
           onClick: () => { controllerRef.current?.redo(); controllerRef.current?.focus() }, title: docEditText('redo'),
-        }, docEditText('redo')) : null,
-        isEditing ? h('button', {
+        }, docEditText('redo')),
+        h('button', {
           type: 'button', style: canDiscard ? docEditStyle.button : docEditStyle.disabledButton, disabled: !canDiscard,
           'data-files-workbench-edit-discard': '', onClick: onDiscard,
           title: confirmDiscard ? docEditText('confirmDiscard') : docEditText('discard'),
-        }, confirmDiscard ? docEditText('confirmDiscard') : docEditText('discard')) : null,
-        isEditing ? h('button', {
+        }, docEditText('discard')),
+        h('button', {
           type: 'button', style: docEditStyle.button, 'data-files-workbench-edit-exit': '', onClick: onFinish,
           title: docEditText('exit'),
-        }, docEditText('exit')) : null,
-        !isEditing ? h('button', {
-          type: 'button', style: docEditStyle.button, 'data-files-workbench-edit-close': '', onClick: onCloseUnavailable,
-        }, fileOpsText('close')) : null,
-        snapshot.phase === 'error' ? h('button', {
-          type: 'button', style: docEditStyle.button, 'data-files-workbench-edit-retry': '',
-          onClick: () => { void docEditLoad(session) },
-        }, docEditText('retry')) : null)
+        }, docEditText('exit')))
+      const toolbar = h('div', { style: docEditStyle.toolbar, role: 'toolbar', 'data-files-workbench-doc-edit-toolbar': '' },
+        h('div', { style: docEditStyle.toolbarRow, 'data-files-workbench-edit-toolbar-row': 'status' },
+          h('span', {
+            style: docEditStyle.status, role: 'status', 'data-files-workbench-edit-status': snapshot.status,
+            title: status,
+          }, status),
+          markdownSplit ? h('button', {
+            type: 'button', style: markdownPreviewOpen ? docEditStyle.activeButton : docEditStyle.button,
+            'aria-pressed': markdownPreviewOpen ? 'true' : 'false', 'data-files-workbench-markdown-preview-toggle': '',
+            title: docEditText(markdownPreviewOpen ? 'hidePreview' : 'showPreview'),
+            'aria-label': docEditText(markdownPreviewOpen ? 'hidePreview' : 'showPreview'),
+            onClick: () => setMarkdownPreviewOpen(value => !value),
+          }, docEditText('markdownPreview')) : null,
+          !isEditing ? h('button', {
+            type: 'button', style: docEditStyle.button, 'data-files-workbench-edit-close': '', onClick: onCloseUnavailable,
+          }, fileOpsText('close')) : null,
+          snapshot.phase === 'error' ? h('button', {
+            type: 'button', style: docEditStyle.button, 'data-files-workbench-edit-retry': '',
+            onClick: () => { void docEditLoad(session) },
+          }, docEditText('retry')) : null),
+        isEditing ? h('div', { style: docEditStyle.toolbarActions, 'data-files-workbench-edit-toolbar-row': 'actions' }, ...toolbarButtons) : null)
 
       const notices = []
       if (snapshot.notice !== '') {
