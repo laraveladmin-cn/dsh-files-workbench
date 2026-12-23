@@ -11,14 +11,10 @@
         font: 'var(--dsw-font-markdown-code-block, 11px/19px var(--ds-font-family-code, ui-monospace, SFMono-Regular, Menlo, monospace))',
       },
       toolbar: {
-        display: 'flex', flexDirection: 'column', alignItems: 'stretch', gap: 4, padding: '6px 10px',
+        display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: 4, padding: '6px 10px',
         borderBottom: '1px solid var(--dsw-alias-border-l1, transparent)',
       },
-      toolbarRow: { display: 'flex', alignItems: 'center', gap: 4, minWidth: 0, minHeight: 25 },
-      toolbarActions: {
-        display: 'flex', alignItems: 'center', justifyContent: 'flex-end', flexWrap: 'wrap', gap: 4,
-        flex: '1 1 auto', minWidth: 0,
-      },
+      statusSlot: { position: 'relative', display: 'inline-block', flex: '0 0 auto', minWidth: 0, maxWidth: '100%' },
       button: {
         border: '1px solid var(--dsw-alias-border-l2, transparent)', background: 'transparent', color: 'inherit',
         borderRadius: 'var(--dsw-radius-sm, 4px)', padding: '2px 6px', font: 'inherit', fontSize: 12, cursor: 'pointer',
@@ -33,7 +29,7 @@
       },
       status: {
         color: 'var(--dsw-alias-label-secondary, inherit)', fontSize: 12, whiteSpace: 'nowrap', lineHeight: '18px',
-        display: 'block', flex: '1 1 auto', minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis',
+        display: 'block', minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis',
         padding: '2px 7px', borderRadius: 999,
       },
       spacer: { flex: '1 1 auto' },
@@ -375,50 +371,53 @@
       else if (snapshot.dirty === true) status = docEditText('dirty')
       else if (snapshot.status === 'saved') status = docEditText('saved')
 
-      const toolbarButtons = []
-      if (isEditing) toolbarButtons.push(
-        h('button', {
+      const statusSamples = ['clean', 'dirty', 'saving', 'saved'].map(key => docEditText(key))
+      const statusTemplate = statusSamples.reduce((longest, text) => text.length > longest.length ? text : longest, '')
+      const statusSlot = h('span', { style: docEditStyle.statusSlot, 'data-files-workbench-edit-status-slot': '' },
+        /* Invisible template reserves the widest normal status width for this locale;
+         * status text changes then never move a single toolbar button (yet no extra row). */
+        h('span', { 'aria-hidden': true, style: { ...docEditStyle.status, visibility: 'hidden' } }, statusTemplate),
+        h('span', {
+          style: { ...docEditStyle.status, position: 'absolute', left: 0, right: 0, top: 0, bottom: 0 },
+          role: 'status', 'data-files-workbench-edit-status': snapshot.status, title: status,
+        }, status))
+      const toolbar = h('div', { style: docEditStyle.toolbar, role: 'toolbar', 'data-files-workbench-doc-edit-toolbar': '' },
+        statusSlot,
+        markdownSplit ? h('button', {
+          type: 'button', style: markdownPreviewOpen ? docEditStyle.activeButton : docEditStyle.button,
+          'aria-pressed': markdownPreviewOpen ? 'true' : 'false', 'data-files-workbench-markdown-preview-toggle': '',
+          title: docEditText(markdownPreviewOpen ? 'hidePreview' : 'showPreview'),
+          'aria-label': docEditText(markdownPreviewOpen ? 'hidePreview' : 'showPreview'),
+          onClick: () => setMarkdownPreviewOpen(value => !value),
+        }, docEditText('markdownPreview')) : null,
+        isEditing ? h('button', {
           type: 'button', style: canSave ? docEditStyle.button : docEditStyle.disabledButton, disabled: !canSave,
           'data-files-workbench-edit-save': '', onClick: onSaveClick, 'aria-label': docEditText('save'), title: docEditText('save'),
-        }, docEditText('save')),
-        h('button', {
+        }, docEditText('save')) : null,
+        isEditing ? h('button', {
           type: 'button', style: docEditStyle.button, 'data-files-workbench-edit-undo': '',
           onClick: () => { controllerRef.current?.undo(); controllerRef.current?.focus() }, title: docEditText('undo'),
-        }, docEditText('undo')),
-        h('button', {
+        }, docEditText('undo')) : null,
+        isEditing ? h('button', {
           type: 'button', style: docEditStyle.button, 'data-files-workbench-edit-redo': '',
           onClick: () => { controllerRef.current?.redo(); controllerRef.current?.focus() }, title: docEditText('redo'),
-        }, docEditText('redo')),
-        h('button', {
+        }, docEditText('redo')) : null,
+        isEditing ? h('button', {
           type: 'button', style: canDiscard ? docEditStyle.button : docEditStyle.disabledButton, disabled: !canDiscard,
           'data-files-workbench-edit-discard': '', onClick: onDiscard,
           title: confirmDiscard ? docEditText('confirmDiscard') : docEditText('discard'),
-        }, docEditText('discard')),
-        h('button', {
+        }, docEditText('discard')) : null,
+        isEditing ? h('button', {
           type: 'button', style: docEditStyle.button, 'data-files-workbench-edit-exit': '', onClick: onFinish,
           title: docEditText('exit'),
-        }, docEditText('exit')))
-      const toolbar = h('div', { style: docEditStyle.toolbar, role: 'toolbar', 'data-files-workbench-doc-edit-toolbar': '' },
-        h('div', { style: docEditStyle.toolbarRow, 'data-files-workbench-edit-toolbar-row': 'status' },
-          h('span', {
-            style: docEditStyle.status, role: 'status', 'data-files-workbench-edit-status': snapshot.status,
-            title: status,
-          }, status),
-          markdownSplit ? h('button', {
-            type: 'button', style: markdownPreviewOpen ? docEditStyle.activeButton : docEditStyle.button,
-            'aria-pressed': markdownPreviewOpen ? 'true' : 'false', 'data-files-workbench-markdown-preview-toggle': '',
-            title: docEditText(markdownPreviewOpen ? 'hidePreview' : 'showPreview'),
-            'aria-label': docEditText(markdownPreviewOpen ? 'hidePreview' : 'showPreview'),
-            onClick: () => setMarkdownPreviewOpen(value => !value),
-          }, docEditText('markdownPreview')) : null,
-          !isEditing ? h('button', {
-            type: 'button', style: docEditStyle.button, 'data-files-workbench-edit-close': '', onClick: onCloseUnavailable,
-          }, fileOpsText('close')) : null,
-          snapshot.phase === 'error' ? h('button', {
-            type: 'button', style: docEditStyle.button, 'data-files-workbench-edit-retry': '',
-            onClick: () => { void docEditLoad(session) },
-          }, docEditText('retry')) : null),
-        isEditing ? h('div', { style: docEditStyle.toolbarActions, 'data-files-workbench-edit-toolbar-row': 'actions' }, ...toolbarButtons) : null)
+        }, docEditText('exit')) : null,
+        !isEditing ? h('button', {
+          type: 'button', style: docEditStyle.button, 'data-files-workbench-edit-close': '', onClick: onCloseUnavailable,
+        }, fileOpsText('close')) : null,
+        snapshot.phase === 'error' ? h('button', {
+          type: 'button', style: docEditStyle.button, 'data-files-workbench-edit-retry': '',
+          onClick: () => { void docEditLoad(session) },
+        }, docEditText('retry')) : null)
 
       const notices = []
       if (snapshot.notice !== '') {

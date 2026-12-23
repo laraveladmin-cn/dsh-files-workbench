@@ -1,5 +1,12 @@
 # 变更记录 · Changelog
 
+## 0.37.5 — 2026-12-24
+
+### 修复：0.37.4 强制两行工具栏浪费空间——“预览/未修改”独占一行
+
+- **用户反馈**：0.37.4 把 `预览`、`未修改` 单独占了一行（首行只 status+切换按钮），太浪费空间；仍要求不跳动。
+- **修复**：`96-doc-edit-ui.js` 回到**单行 flex-wrap**，不再强制两行；给 status 加**固定宽度槽**：`statusSlot`（inline-block）内放一个 `aria-hidden`、`visibility:hidden` 的“最长常规状态”模板（当前 locale 的 clean/dirty/saving/saved 取最长，zh 为“未保存修改”）撑开槽位，实际 `role=status` 文本绝对定位叠在同一格（`title`=完整文案，超长省略）。这样状态文本从 未修改→未保存修改→已保存 不会改变任何后续按钮的位置；若一行放不下，仅按固定宽度整组自然换行，不再出现单独的“预览/未修改”行。按钮 padding 2px6、gap4（0.37.4 已有）。
+- **验证**：`npm test` **433/433**、`npm run check` 全绿；`96-doc-edit-ui.js` 488 行、`dist/client.js` 24365 行（90 sections）。隔离 DSH（DSH_HOME=/tmp/fw-bar-home，port 63963，long.md 451 行/26 标题），1180×650：CLEAN/DIRTY/SAVED 三态 bar top=76/height=67，status 槽恒 74px（h22），`预览` 与 `保存`、`撤销` 同处第一行（不再独占），第一行按钮始终 `[预览,保存,撤销]`、第二行 `[重做,放弃修改,完成]`；三态所有元素 left/top/width/height 完全一致。1600×1000：第一行变为 `[预览,保存,撤销,重做]`、第二行 `[放弃修改,完成]`，三态仍完全一致；console/page error 0。
 ## 0.37.4 — 2026-12-24
 
 ### 修复：预览滚动仍是阶梯状 + 自动保存时“预览”等按钮位置跳动
