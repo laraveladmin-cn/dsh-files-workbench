@@ -1,5 +1,14 @@
 # 变更记录 · Changelog
 
+## 0.37.0 — 2026-12-23
+
+### 调整：Markdown 渲染预览去掉「编辑」按钮；Markdown 源码编辑支持左编辑右实时预览
+
+- **用户要求**：Markdown 默认直接预览，不需要「编辑」按钮；要维护 Markdown 时切「打开方式 → 代码 / 纯文本」编辑，并对 Markdown 的源码编辑提供左边编辑、右边预览的实时效果，方便调整。
+- **预览纯化**：`96-markdown-edit.js`（140 行）移除 MarkdownEditBody 的 editing 状态、工具栏 `data-files-workbench-edit-open` 按钮和 `DocumentEditorView` 挂载；Markdown 渲染视图只读（仍是 host keyed markdown body shadow，复用公开 `MarkdownText`，保留 frontmatter / 同目录相对图片处理；IDE 模式也不出现编辑态）。渲染/预览逻辑提取为 `MarkdownEditPreview`，供阅读态和编辑分栏复用。
+- **编辑分栏**：`96-doc-edit-ui.js`（332 行）在 `DocumentEditorView` 中检测 Markdown 路径（`markdownEditIsMarkdownPath`，`.md/.markdown/.mdown/.mkdn/.mkd/.mdwn/.mdx`），且仅在 `phase==='editing'` 时把正文排成 50/50 横向 flex：左 `[data-files-workbench-doc-edit-host]` CodeMirror，右 `[data-files-workbench-markdown-split-preview]`，外层 `[data-files-workbench-markdown-split]`；右侧用 `MarkdownEditPreview` 直接读 `snapshot.text`，每次输入即时重渲染（流式标志 false，frontmatter/相对图片逻辑同阅读态）。「打开方式 → 代码」与「纯文本」都适用；`.js` 等非 Markdown 不显示分栏。原来 Markdown 的阅读态编辑路径彻底移除；空/新建 `.md` 仍可切代码/纯文本编辑（IDE 模式自动进入）。
+- **验证**：`npm test` **429/429**、`npm run check` 全绿；`test/markdown-edit.test.mjs` 85 行 5 项（frontmatter、图片 URL、preview-only no-edit-button/no-DocumentEditorView、路径识别、50/50 split 契约）；`test/edit-mode.test.mjs` 105 行 5 项、`test/doc-edit-contract.test.mjs` 89 行 5 项；`96-markdown-edit.js` 140 行、`96-doc-edit-ui.js` 332 行、`dist/client.js` 24100 行（90 sections）。隔离 DSH 0.3.0-rc.4 + headless Chrome（DSH_HOME=/tmp/fw-md-home，port 63958）：Markdown 默认 `editButtons=0`、h1 Notes；切代码后标准模式有 1 个编辑入口，点击后 `split=true`/`splitPreview=true`/h1 Notes；输入 `## Live Section` 和 `**bold**` 后右栏立即出现 h2 Live Section 与 strong bold；保存退出回代码只读，再切回 Markdown 渲染含新 h2 且仍 0 编辑按钮；纯文本编辑同样出现分栏；IDE 模式下代码/纯文本自动进入编辑且带分栏，Markdown 预览仍 0 编辑按钮、无 docEdit；IDE 下 `demo.js` 直接编辑但 `split=false`；console/page error 0。截图 `/tmp/fw-md-split.png`（测后清理临时环境）。
+
 ## 0.36.4 — 2026-12-23
 
 ### 修复：编辑器光标在深色主题下不可见

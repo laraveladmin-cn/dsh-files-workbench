@@ -42,6 +42,9 @@
         color: 'var(--dsw-alias-label-primary, inherit)', fontSize: 12, lineHeight: 1.5,
       },
       editorHost: { flex: '1 1 auto', minHeight: 0, minWidth: 0, overflow: 'hidden' },
+      split: { display: 'flex', flex: '1 1 auto', alignItems: 'stretch', minHeight: 0, minWidth: 0, width: '100%', overflow: 'hidden' },
+      splitEditor: { flex: '1 1 50%', minHeight: 0, minWidth: 0, height: '100%', overflow: 'hidden', borderRight: '1px solid var(--dsw-alias-border-l1, transparent)' },
+      splitPreview: { flex: '1 1 50%', minHeight: 0, minWidth: 0, overflow: 'auto', background: 'var(--dsw-alias-bg-base, transparent)' },
       statusBody: { padding: 14, color: 'var(--dsw-alias-label-tertiary, inherit)', fontSize: 13, lineHeight: 1.5 },
     }
 
@@ -218,6 +221,8 @@
       const onCloseUnavailable = () => { exitWith(docEditDiscard(session)) }
 
       const isEditing = snapshot.phase === 'editing'
+      /* Markdown source editing (Code / plain-text views): live preview on the right. */
+      const markdownSplit = isEditing && typeof markdownEditIsMarkdownPath === 'function' && markdownEditIsMarkdownPath(props.path)
       const busy = snapshot.saving === true
       const canSave = isEditing && snapshot.dirty === true && busy !== true && snapshot.conflict !== true && mountError === ''
       const canDiscard = isEditing && (snapshot.dirty === true || snapshot.saving === true || snapshot.conflict === true)
@@ -291,7 +296,18 @@
 
       let body
       if (isEditing) {
-        body = h('div', { ref: hostRef, style: docEditStyle.editorHost, 'data-files-workbench-doc-edit-host': '' })
+        const editorHost = h('div', {
+          ref: hostRef, style: markdownSplit ? docEditStyle.splitEditor : docEditStyle.editorHost,
+          'data-files-workbench-doc-edit-host': '',
+        })
+        body = markdownSplit
+          ? h('div', { style: docEditStyle.split, 'data-files-workbench-markdown-split': '' },
+            editorHost,
+            h('div', {
+              style: docEditStyle.splitPreview, 'data-files-workbench-markdown-split-preview': '',
+              role: 'region', 'aria-label': 'Markdown',
+            }, h(MarkdownEditPreview, { text: snapshot.text, path: props.path, streaming: false })))
+          : editorHost
       } else if (snapshot.phase === 'loading') {
         body = h('div', { style: docEditStyle.statusBody, role: 'status' }, codeFoldText('loading'))
       } else {

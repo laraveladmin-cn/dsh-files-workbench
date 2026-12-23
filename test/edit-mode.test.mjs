@@ -43,9 +43,10 @@ test('source views open directly editable in IDE mode; rendered Markdown and JSO
   assert.match(ui, /autoExitUnavailableRef = React\.useRef\(props\.autoExitOnUnavailable === true\)/)
   assert.match(ui, /snapshot\.phase !== 'unavailable' && snapshot\.phase !== 'error'/)
   assert.match(ui, /propsRef\.current\.onExit\(null\)/)
-  // Rendered Markdown remains a preview; only its Edit button / Code / Text modes edit.
+  // Rendered Markdown is preview-only; Code / plain-text views are the editing paths.
   const markdown = read('src/client/96-markdown-edit.js')
-  assert.match(markdown, /const \[editing, setEditing\] = React\.useState\(\(\) => docEditSessionForTab\(sessionId, tab\.id, path\) !== undefined\)/)
+  assert.ok(!markdown.includes('data-files-workbench-edit-open'), 'rendered Markdown has no Edit button')
+  assert.ok(!markdown.includes('DocumentEditorView'), 'rendered Markdown does not mount a source editor')
   assert.ok(!markdown.includes('docEditShouldStartEditing'), 'Markdown rendered body must not auto-enter edit mode')
   // JSON tree stays the default preview; only the source view auto-edits.
   const json = read('src/client/88-json-viewer.js')

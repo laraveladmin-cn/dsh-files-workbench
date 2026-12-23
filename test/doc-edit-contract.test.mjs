@@ -47,15 +47,18 @@ test('official @codemirror/commands drives editing history and keyboard maps', (
   assert.ok(!/\bnew\s+Function\s*\(/.test(core))
 })
 
-test('all editable carriers include the shared editor and edit entry', () => {
+test('all source editable carriers include the shared editor and edit entry', () => {
   for (const rel of [
     'src/client/83-code-fold-viewer.js', 'src/client/88-json-viewer.js', 'src/client/93-config-viewer.js',
-    'src/client/81-code-fold-plain-body.js', 'src/client/96-markdown-edit.js', 'src/client/96-code-edit.js',
+    'src/client/81-code-fold-plain-body.js', 'src/client/96-code-edit.js',
   ]) {
     const source = read(rel)
     assert.match(source, /DocumentEditorView/, `${rel}: shared editor`)
     assert.match(source, /data-files-workbench-edit-open/, `${rel}: edit entry`)
   }
+  const markdown = read('src/client/96-markdown-edit.js')
+  assert.ok(!markdown.includes('data-files-workbench-edit-open'), 'rendered Markdown is preview-only: no Edit button')
+  assert.ok(!markdown.includes('DocumentEditorView'), 'rendered Markdown must not mount a source editor')
 })
 
 test('the workspace menu exposes the persisted auto-save switch and guards are installed', () => {

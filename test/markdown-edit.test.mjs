@@ -16,7 +16,7 @@ function markdownEditApi() {
   const start = source.indexOf('const MARKDOWN_EDIT_BODY_ID')
   const end = source.indexOf('const MARKDOWN_EDIT_STYLE')
   assert.ok(start >= 0 && end > start)
-  return new Function(source.slice(start, end) + '\nreturn { MARKDOWN_EDIT_BODY_ID, markdownEditSplitFrontmatter, markdownEditImageUrl }')()
+  return new Function(source.slice(start, end) + '\nreturn { MARKDOWN_EDIT_BODY_ID, markdownEditSplitFrontmatter, markdownEditImageUrl, markdownEditIsMarkdownPath }')()
 }
 
 test('Markdown frontmatter splitter keeps CRLF/BOM and only takes a closed leading block', () => {
@@ -40,18 +40,46 @@ test('Markdown image resolution stays beside the file and rejects unsafe schemes
   assert.equal(api.markdownEditImageUrl(base, '/repo/docs/guide.md', '%E0%A4%A'), undefined)
 })
 
-test('Markdown reading view shadows the host body and keeps the public MarkdownText primitive', () => {
+test('Markdown reading view stays preview-only and keeps the public MarkdownText primitive', () => {
   const source = read('src/client/96-markdown-edit.js')
   assert.equal(markdownEditApi().MARKDOWN_EDIT_BODY_ID, '@deepseek-ai/dsh-client-ui-sidebar-documentpreview/markdown')
   assert.match(source, /priority: -1/)
   assert.match(source, /data-document-markdown/)
   assert.match(source, /data-document-frontmatter/)
-  assert.match(source, /data-files-workbench-edit-open/)
-  assert.match(source, /DocumentEditorView/)
+  assert.match(source, /function MarkdownEditPreview\(props\)/)
   assert.match(source, /React\.memo returns an object, not a function/)
   assert.ok(!/\.MarkdownText === 'function'/.test(source), 'React.memo(MarkdownText) is not a function')
+  assert.ok(!source.includes('data-files-workbench-edit-open'), 'Markdown preview must not add an Edit button')
+  assert.ok(!source.includes('DocumentEditorView'), 'Markdown preview must not mount the source editor')
+  assert.ok(!source.includes('docEditShouldStartEditing'), 'Markdown preview stays rendered even in IDE mode')
   const registration = read('src/client/76-registration.js')
   assert.match(registration, /installMarkdownEditFeature\(\)/)
   assert.match(read('scripts/build-client.mjs'), /'96-markdown-edit\.js'/)
   assert.ok(read('dist/client.js').includes('function MarkdownEditBody'))
+})
+
+test('Markdown path detection is case-insensitive and rejects non-Markdown files', () => {
+  const detect = markdownEditApi().markdownEditIsMarkdownPath
+  assert.equal(detect('/repo/docs/readme.md'), true)
+  assert.equal(detect('C:\\repo\\README.MD'), true)
+  assert.equal(detect('/repo/guide.markdown'), true)
+  assert.equal(detect('/repo/page.mdx'), true)
+  assert.equal(detect('/repo/demo.js'), false)
+  assert.equal(detect('/repo/readme.md.txt'), false)
+  assert.equal(detect(''), false)
+  assert.equal(detect(undefined), false)
+})
+
+test('Markdown source editing mounts a 50/50 live preview next to the shared editor', () => {
+  const ui = read('src/client/96-doc-edit-ui.js')
+  assert.match(ui, /const markdownSplit = isEditing && typeof markdownEditIsMarkdownPath === 'function' && markdownEditIsMarkdownPath\(props\.path\)/)
+  assert.match(ui, /splitEditor: \{ flex: '1 1 50%'/)
+  assert.match(ui, /splitPreview: \{ flex: '1 1 50%'/)
+  assert.match(ui, /'data-files-workbench-markdown-split': ''/)
+  assert.match(ui, /'data-files-workbench-markdown-split-preview': ''/)
+  assert.match(ui, /h\(MarkdownEditPreview, \{ text: snapshot\.text, path: props\.path, streaming: false \}\)/)
+  const md = read('src/client/96-markdown-edit.js')
+  assert.match(md, /function markdownEditIsMarkdownPath\(path\)/)
+  assert.match(md, /function MarkdownEditPreview\(props\)/)
+  assert.match(md, /h\(MarkdownText, \{/)
 })
