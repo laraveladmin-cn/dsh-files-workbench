@@ -638,6 +638,9 @@ test('preview search is wired behind its own switch', () => {
   // Off removes the listener, the bar and the highlights (FR-26).
   assert.match(client, /const want = getSnapshot\(\)\.features\?\.previewSearch !== false/)
   assert.match(client, /window\.addEventListener\('keydown', searchOnKeyDown, true\)/)
+  // Cmd/Ctrl+F inside the editing CodeMirror contenteditable must open the plugin search bar.
+  assert.match(client, /const inEditor = target instanceof Element && target\.closest\('\[data-files-workbench-doc-edit\]'\) !== null/)
+  assert.match(client, /if \(inBar !== true && inEditor !== true && searchIsTextTarget\(target\)\) return/)
   // The bar closes first in the Esc layer, before the support dialog (FR-21).
   assert.match(client, /if \(searchBarIsOpen\(\) === true\) return/)
   // Segmented scans keep their own bounded window and a single in-flight read.

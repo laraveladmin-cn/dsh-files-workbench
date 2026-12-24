@@ -426,7 +426,12 @@
           if (key.toLowerCase() === 'f' && (mod === true || fallbackMod === true)) {
             const target = event.target
             const inBar = target instanceof Element && target.closest('[data-files-workbench-search]') !== null
-            if (inBar !== true && searchIsTextTarget(target)) return
+            /* Editing mode: CodeMirror's contenteditable is a text target, but
+             * the host has no find shortcut inside it. Let the plugin search
+             * own Cmd/Ctrl+F here (searchClassify reads the doc-edit root as a
+             * codefold controller) instead of falling through to browser find. */
+            const inEditor = target instanceof Element && target.closest('[data-files-workbench-doc-edit]') !== null
+            if (inBar !== true && inEditor !== true && searchIsTextTarget(target)) return
             event.preventDefault()
             event.stopPropagation()
             if (searchState.open === true) {

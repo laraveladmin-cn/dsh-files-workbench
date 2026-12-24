@@ -3709,7 +3709,7 @@ window.__ModuleLoader__.load({
     /** The plugin's own preview tab type up to 0.3.x, retired in 0.4.0. */
     const LEGACY_PREVIEW_KIND = 'files-workbench-preview'
     const STORAGE_KEY = 'dsh-files-workbench.state.v1'
-    const PLUGIN_VERSION = '0.37.6'
+    const PLUGIN_VERSION = '0.37.7'
     /** The npm package name, also the id the Plugins panel knows the bundle by. */
     const PACKAGE_NAME = 'dsh-files-workbench'
     const CURRENT_KEY = 'current'
@@ -10699,7 +10699,12 @@ window.__ModuleLoader__.load({
           if (key.toLowerCase() === 'f' && (mod === true || fallbackMod === true)) {
             const target = event.target
             const inBar = target instanceof Element && target.closest('[data-files-workbench-search]') !== null
-            if (inBar !== true && searchIsTextTarget(target)) return
+            /* Editing mode: CodeMirror's contenteditable is a text target, but
+             * the host has no find shortcut inside it. Let the plugin search
+             * own Cmd/Ctrl+F here (searchClassify reads the doc-edit root as a
+             * codefold controller) instead of falling through to browser find. */
+            const inEditor = target instanceof Element && target.closest('[data-files-workbench-doc-edit]') !== null
+            if (inBar !== true && inEditor !== true && searchIsTextTarget(target)) return
             event.preventDefault()
             event.stopPropagation()
             if (searchState.open === true) {

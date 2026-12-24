@@ -156,3 +156,6 @@ test/config-highlight.test.mjs # DOC-18 配置文件高亮模型/文案/边界�
 
 
 补充（0.37.6）：编辑工具栏操作按钮必须**靠右**（toolbar `justifyContent:'flex-end'`，statusSlot `marginRight:'auto'`；statusSlot 固定宽度不可丢）。滚动同步的 `anchorsFor` 必须缓存（`anchorsCache`/`anchorsDirty`，text/resize invalidate，maxPreview/maxEditor 失配重算）；禁止每滚动帧重新 getBoundingClientRect/lineBlockAt 多个标题，否则会强制布局卡顿。纯 CSS 无法双向同步两个独立滚动容器的 scrollTop（scroll-driven animation 只能动样式），主流编辑器同样用 JS 源位置映射。
+
+
+补充（0.37.7）：编辑模式的 Ctrl/⌘+F 必须可用：`searchOnKeyDown` 的 text-target 早退要加 `inEditor`（`target.closest('[data-files-workbench-doc-edit]')`）例外，走 `searchOpen(searchActivePreview())`（编辑根已按 codefold controller 可搜）；预览与普通 input 保护保持不变。

@@ -1,5 +1,13 @@
 # 变更记录 · Changelog
 
+## 0.37.7 — 2026-12-24
+
+### 修复：编辑模式内 Ctrl/⌘+F 无法搜索（只有点头部搜索图标）
+
+- **用户反馈**：编辑修改时是不是只能点已有搜索图标才能搜，没有快捷键吗？
+- **根因**：`75-search-ui.js` 的 window keydown 对所有 contenteditable 目标直接 return，把 CodeMirror 编辑区（`.cm-content`）也挡了；CodeMirror `defaultKeymap` 没有 Mod-f，因此编辑状态按 Ctrl/⌘+F 不会打开插件搜索。点击头部搜索图标走 `searchClassify`（编辑根带 `data-files-workbench-code-fold`）本来可用。
+- **修复**：`searchOnKeyDown` 增加 `inEditor = target.closest('[data-files-workbench-doc-edit]') !== null`；命中文档编辑区时不走 text-target 早退，统一 `preventDefault` 后 `searchOpen(searchActivePreview())`。搜索框聚焦后仍走既有行为（Ctrl/⌘+F 聚焦并全选查找词，Enter/Shift+Enter、F3 翻结果、Esc 先关搜索条）。预览/普通 input 的既有保护不变。
+- **验证**：`npm test` **433/433**、`npm run check` 全绿；`75-search-ui.js` 507 行、`dist/client.js` 24381 行（90 sections）。隔离 DSH（DSH_HOME=/tmp/fw-editsearch-home，port 63965，notes.md）UI 实测：进入编辑→聚焦 `.cm-content`→Meta+F → 搜索条出现且 input 聚焦→输入 `needle` 得到 `1 / 2`，CodeMirror 内 2 个 `.dsh-fw-search-match`→Enter 后 `2 / 2`→Esc 关闭搜索条；console/page error 0。
 ## 0.37.6 — 2026-12-24
 
 ### 修复：工具栏操作区回到右侧；滚动同步缓存锚点消除卡顿
