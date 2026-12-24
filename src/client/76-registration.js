@@ -365,6 +365,9 @@
         // DOC-27: double-clicking the path label at the top of the Files page
         // or a preview frame copies that exact path; the copyPath switch gates it.
         ctx.effect(() => installFilePathCopyFeature(), 'files-workbench: path double-click copy')
+        // 0.38.0: in an editable preview the header path becomes an address
+        // bar (single click, Enter opens a file or locates a directory).
+        ctx.effect(() => installPathEditFeature(), 'files-workbench: editable path bar')
 
         ctx.effect(() => installActionStyles(), 'files-workbench: header action styles')
 

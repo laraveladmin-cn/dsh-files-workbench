@@ -159,3 +159,6 @@ test/config-highlight.test.mjs # DOC-18 配置文件高亮模型/文案/边界�
 
 
 补充（0.37.7）：编辑模式的 Ctrl/⌘+F 必须可用：`searchOnKeyDown` 的 text-target 早退要加 `inEditor`（`target.closest('[data-files-workbench-doc-edit]')`）例外，走 `searchOpen(searchActivePreview())`（编辑根已按 codefold controller 可搜）；预览与普通 input 保护保持不变。
+
+
+补充（0.38.0）：① C/C++ 跳转：`host/server-catalog.js` 的 `clangd` recipe `.c/.h → c`、`.cc/.cpp/.cxx/.hpp/.hh/.hxx → cpp`，args 为空（Xcode clangd 不接受 `--stdio`），`navServerHintFor` 同步这些扩展名为 clangd，缺服务对话框才成立；`npm run verify:languages` 的 C/C++ 必须 PASS。② 第 18 个开关 `features.pathEdit` 默认开：编辑态路径栏点击 → 自有 overlay → Enter 文件按 previewMode 打开、目录 `locateFileInTree`；只有编辑态生效，260ms 延迟保住双击复制，dirty 用 `docEditBlockTab` 阻止；模型 92 行/UI 323 行。③ 外部拖入：文件行→其父目录；预览文件→其父目录复制导入（DOC-30 的预览打开语义仅剩开始引导页）；空白根不变。任何路径改语界必须 ≤800 行。

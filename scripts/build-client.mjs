@@ -163,6 +163,8 @@ export const ORDER = [
   '98-file-ops-tree-events.js',
   '98-file-ops-preview-drop.js',
   '98-files-path-copy.js',
+  '98-path-edit-model.js',
+  '98-path-edit-ui.js',
   '98-file-ops-menu.js',
   '98-file-ops-ui.js',
   '98-file-ops-create.js',

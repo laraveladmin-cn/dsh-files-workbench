@@ -489,6 +489,8 @@
         ref: rootRef, style: docEditStyle.root,
         'data-files-workbench-doc-edit': '', 'data-files-workbench-code-fold': '',
         'data-files-workbench-code-fold-state': 'ready',
+        'data-files-workbench-edit-session': props.sessionId,
+        'data-files-workbench-edit-path': props.path,
         'data-files-workbench-edit-state': snapshot.phase,
         'data-files-workbench-edit-dirty': snapshot.dirty === true ? 'true' : 'false',
         'data-files-workbench-edit-language': typeof props.language === 'string' && props.language !== '' ? props.language : 'plain',

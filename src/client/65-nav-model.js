@@ -286,6 +286,8 @@
           if (ext === '.py' || ext === '.pyi') return 'pyright'
           if (ext === '.php' || ext === '.phtml') return 'dsh-lsp-php'
           if (ext === '.java') return 'dsh-lsp-java'
+          if (ext === '.c' || ext === '.h' || ext === '.cc' || ext === '.cpp'
+            || ext === '.cxx' || ext === '.hpp' || ext === '.hh' || ext === '.hxx') return 'clangd'
           if (ext === '.go') return 'gopls'
           if (ext === '.rs') return 'rust-analyzer'
           if (ext === '.cs') return 'csharp-ls'

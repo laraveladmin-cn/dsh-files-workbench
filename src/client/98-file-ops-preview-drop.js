@@ -1,9 +1,11 @@
         /* ------------------------------- DOC-30 dropped file -> right preview */
 
-        /* External Desktop file drops on the right sidebar's guide or native
-         * document preview open the original file read-only through the host's
-         * file address. Only a real DataTransfer File's Desktop path is used;
-         * no copy, write, new host route or custom viewer is involved. */
+        /* External Desktop file drops on the right sidebar's guide open the
+         * original file read-only through the host's file address. Drops on a
+         * document preview mean "copy into this file's directory" instead, so
+         * a full preview with no blank area is still a usable target. Only a
+         * real DataTransfer File's Desktop path is used; no custom viewer is
+         * involved. */
 
         function fileOpsPreviewDropPath(value) {
           return typeof value === 'string' && value.length > 0 && value.length <= 4096
@@ -83,7 +85,60 @@
           return ''
         }
 
+        /**
+         * The containing directory of the file a preview target is showing.
+         * Returns `{ valid, path, name, reason? }`: unknown/outside previews
+         * stay explicitly invalid instead of guessing a destination.
+         */
+        function fileOpsPreviewDirectoryTarget(target) {
+          if (target === null || target === undefined || target.kind !== 'preview') return null
+          let text = ''
+          try {
+            const label = target.root.querySelector('[data-textpreview-path]')
+            if (label !== null && label !== undefined) text = label.getAttribute('title') ?? ''
+          } catch (_error) { text = '' }
+          if (!fileOpsPreviewDropPath(text)) {
+            const rendered = typeof target.root.getAttribute === 'function'
+              ? target.root.getAttribute('data-textpreview-url') ?? ''
+              : ''
+            if (typeof rendered === 'string' && rendered !== '') {
+              try { text = navAddressPathOf(rendered, FILE_PREFIX) ?? '' } catch (_error) { text = '' }
+            }
+          }
+          if (!fileOpsPreviewDropPath(text) && typeof target.tabId === 'string') {
+            try {
+              const tab = ctx.sidebarRight.openTabs.getSnapshot().find(item => item.tabId === target.tabId)
+              if (tab !== undefined && typeof tab.contentId === 'string') text = navAddressPathOf(tab.contentId, FILE_PREFIX) ?? ''
+            } catch (_error) { text = '' }
+          }
+          if (!fileOpsPreviewDropPath(text)) return { valid: false, reason: fileOpsText('dropPathUnavailable') }
+          const absolute = fileOpsAbsolutePath(target.sessionId, text)
+          const path = fileOpsDirname(absolute)
+          const cwd = fileOpsSessionCwd(target.sessionId)
+          if (path === '' || cwd === undefined || fileOpsRelativePath(cwd, path) === undefined) {
+            return { valid: false, reason: fileOpsText('errOutside') }
+          }
+          return { valid: true, sessionId: target.sessionId, path, name: fileOpsBasename(path), root: target.root, rect: target.rect }
+        }
+
         function fileOpsPreviewDropGuide(event, target) {
+          if (target.kind === 'preview') {
+            const destination = fileOpsPreviewDirectoryTarget(target)
+            fileOpsDropGuideNode = target.root
+            if (destination === null || destination.valid !== true) {
+              try { event.dataTransfer.dropEffect = 'none' } catch (_error) { /* read-only */ }
+              fileOpsShowDropGuide(destination === null ? fileOpsText('dropOnlyFolder') : destination.reason, target.rect, false)
+              return
+            }
+            if (fileOpsHostPathBridge() === undefined) {
+              try { event.dataTransfer.dropEffect = 'none' } catch (_error) { /* read-only */ }
+              fileOpsShowDropGuide(fileOpsText('dropDesktopOnly'), target.rect, false)
+              return
+            }
+            try { event.dataTransfer.dropEffect = 'copy' } catch (_error) { /* read-only */ }
+            fileOpsShowDropGuide(fileOpsText('dropToFolder', { name: destination.name }), target.rect, true)
+            return
+          }
           const info = fileOpsPreviewDropInfo(event.dataTransfer)
           const reason = fileOpsPreviewDropReason(info)
           fileOpsDropGuideNode = target.root
@@ -166,6 +221,33 @@
         /** Capture-phase drop on guide/preview: never let it become a chat attachment. */
         function fileOpsHandlePreviewDrop(event, target) {
           fileOpsRemoveDropGuide()
+          if (target.kind === 'preview') {
+            const destination = fileOpsPreviewDirectoryTarget(target)
+            if (destination === null || destination.valid !== true) {
+              fileOpsNotify(destination === null ? fileOpsText('dropOnlyFolder') : destination.reason, false)
+              return
+            }
+            const bridge = fileOpsHostPathBridge()
+            if (bridge === undefined) {
+              fileOpsNotify(fileOpsText('dropDesktopOnly'), false)
+              return
+            }
+            const paths = []
+            const seen = new Set()
+            for (const file of fileOpsPreviewDropInfo(event.dataTransfer).files) {
+              let path = ''
+              try { path = bridge.pathFor(file) } catch (_error) { path = '' }
+              if (typeof path !== 'string' || path === '' || seen.has(path)) continue
+              seen.add(path)
+              paths.push(path)
+            }
+            if (paths.length === 0) {
+              fileOpsNotify(fileOpsText('dropPathUnavailable'), false)
+              return
+            }
+            void fileOpsImportInto(destination.sessionId, destination.path, paths)
+            return
+          }
           const info = fileOpsPreviewDropInfo(event.dataTransfer)
           const reason = fileOpsPreviewDropReason(info)
           if (reason !== '') {

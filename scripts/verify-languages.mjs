@@ -108,6 +108,14 @@ function fixtures(root) {
   write(join(root, 'php', 'src', 'Greeter.php'), '<?php\n\nnamespace App;\n\nclass Greeter\n{\n    public function hello(): string\n    {\n        return \'hi\';\n    }\n}\n')
   write(join(root, 'php', 'public', 'index.php'), '<?php\n\nrequire __DIR__ . \'/../src/Greeter.php\';\n\n$greeter = new \\App\\Greeter();\n$text = $greeter->hello();\necho $text;\n')
 
+  write(join(root, 'c', 'math_utils.h'), '#ifndef MATH_UTILS_H\n#define MATH_UTILS_H\n\nint add_numbers(int left, int right);\n\n#endif\n')
+  write(join(root, 'c', 'math_utils.c'), '#include "math_utils.h"\n\nint add_numbers(int left, int right) {\n    return left + right;\n}\n')
+  write(join(root, 'c', 'main.c'), '#include <stdio.h>\n#include "math_utils.h"\n\nint main(void) {\n    int sum = add_numbers(2, 3);\n    printf("%d\\n", sum);\n    return 0;\n}\n')
+
+  write(join(root, 'cpp', 'math.hpp'), '#pragma once\n\nint add_numbers(int left, int right);\n')
+  write(join(root, 'cpp', 'math.cpp'), '#include "math.hpp"\n\nint add_numbers(int left, int right) {\n    return left + right;\n}\n')
+  write(join(root, 'cpp', 'main.cpp'), '#include <iostream>\n#include "math.hpp"\n\nint main() {\n    auto sum = add_numbers(2, 3);\n    std::cout << sum;\n}\n')
+
   return [
     { name: 'Python (pyright)', ext: '.py', root: join(root, 'python'), file: join(root, 'python', 'app.py'), line: 4, character: 12, target: 'lib.py' },
     { name: 'TypeScript (tsserver)', ext: '.ts', root: join(root, 'ts'), file: join(root, 'ts', 'src', 'main.ts'), line: 2, character: 15, target: 'math.ts' },
@@ -115,6 +123,8 @@ function fixtures(root) {
     { name: 'PHP (dsh-lsp-php)', ext: '.php', root: join(root, 'php'), file: join(root, 'php', 'public', 'index.php'), line: 4, character: 23, target: 'Greeter.php' },
     { name: 'React TSX (tsserver)', ext: '.tsx', root: join(root, 'react'), file: join(root, 'react', 'src', 'App.tsx'), line: 3, character: 13, target: 'Button.tsx' },
     { name: 'React JSX (tsserver)', ext: '.jsx', root: join(root, 'reactjs'), file: join(root, 'reactjs', 'src', 'App.jsx'), line: 3, character: 13, target: 'Button.jsx' },
+    { name: 'C (clangd)', ext: '.c', root: join(root, 'c'), file: join(root, 'c', 'main.c'), line: 4, character: 18, target: ['math_utils.h', 'math_utils.c'] },
+    { name: 'C++ (clangd)', ext: '.cpp', root: join(root, 'cpp'), file: join(root, 'cpp', 'main.cpp'), line: 4, character: 18, target: ['math.hpp', 'math.cpp'] },
   ]
 }
 
@@ -136,7 +146,7 @@ function context(root, provider) {
 }
 
 /** Extensions the catalog knows, for the status table. */
-const ALL_EXTENSIONS = ['.py', '.ts', '.tsx', '.js', '.jsx', '.vue', '.php', '.java', '.go', '.rs', '.cs', '.rb']
+const ALL_EXTENSIONS = ['.py', '.ts', '.tsx', '.js', '.jsx', '.vue', '.php', '.java', '.c', '.cpp', '.go', '.rs', '.cs', '.rb']
 
 const root = mkdtempSync(join(tmpdir(), 'fw-lang-verify-'))
 const cases = fixtures(root)
@@ -159,7 +169,8 @@ for (const item of cases) {
       position: { line: item.line, character: item.character },
     })
     const first = payload.locations?.[0]
-    const pass = payload.ok === true && first !== undefined && basename(first.path) === item.target
+    const targetNames = Array.isArray(item.target) ? item.target : [item.target]
+    const pass = payload.ok === true && first !== undefined && targetNames.includes(basename(first.path))
     if (pass) {
       passed += 1
       console.log(`${item.name}: PASS → ${basename(first.path)}:${first.line} (${Date.now() - started}ms)`)

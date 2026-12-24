@@ -213,12 +213,17 @@
           if (row !== null && navigator.contains(row)) {
             const rect = row.getBoundingClientRect()
             const main = row.querySelector(':scope > div > button')
-            if (row.getAttribute('data-files-entry') !== 'directory' || main === null || !main.contains(node)) {
-              return { valid: false, rect }
-            }
+            const entryType = row.getAttribute('data-files-entry')
+            if (entryType !== 'directory' && entryType !== 'file') return { valid: false, rect }
+            /* Directory rows keep their explicit target; a file row now falls
+             * back to the file's containing directory. This makes the whole
+             * directory list a drop surface even when no blank area remains. */
+            if (entryType === 'directory' && (main === null || !main.contains(node))) return { valid: false, rect }
             const rawPath = row.getAttribute('data-files-path') ?? ''
             if (rawPath === '') return { valid: false, rect }
-            const path = fileOpsAbsolutePath(sessionId, rawPath)
+            const filePath = fileOpsAbsolutePath(sessionId, rawPath)
+            const path = entryType === 'directory' ? filePath : fileOpsDirname(filePath)
+            if (path === '') return { valid: false, rect }
             return {
               valid: true, sessionId, path, root, rect,
               name: fileOpsBasename(path), node: row,

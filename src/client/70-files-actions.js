@@ -491,6 +491,13 @@
               onClick: () => choose(() => setFeature('ideEdit', state.features.ideEdit !== true)),
             }),
             h(MenuItem, {
+              label: docEditText('pathEdit'),
+              icon: h(IconLink),
+              checked: state.features.pathEdit !== false,
+              probe: 'data-files-workbench-toggle-path-edit',
+              onClick: () => choose(() => setFeature('pathEdit', state.features.pathEdit === false)),
+            }),
+            h(MenuItem, {
               label: configPreviewText('menuToggle'),
               icon: h(IconCode),
               checked: state.features.configHighlight !== false,

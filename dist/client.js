@@ -3709,7 +3709,7 @@ window.__ModuleLoader__.load({
     /** The plugin's own preview tab type up to 0.3.x, retired in 0.4.0. */
     const LEGACY_PREVIEW_KIND = 'files-workbench-preview'
     const STORAGE_KEY = 'dsh-files-workbench.state.v1'
-    const PLUGIN_VERSION = '0.37.7'
+    const PLUGIN_VERSION = '0.38.0'
     /** The npm package name, also the id the Plugins panel knows the bundle by. */
     const PACKAGE_NAME = 'dsh-files-workbench'
     const CURRENT_KEY = 'current'
@@ -3747,8 +3747,8 @@ window.__ModuleLoader__.load({
      * auto-refresh control with the reader's choice in both directions.
      * `closeAllMenu` drives the tenth switch: it shows or hides the tab
      * context menu's "close all" contribution (DOC-15). */
-    const FEATURE_NAMES = ['copyPath', 'locate', 'navigation', 'selectionMenu', 'addToChat', 'symlinks', 'segmentedPreview', 'previewSearch', 'hotReload', 'closeAllMenu', 'codeFolding', 'jsonPreview', 'autoWrap', 'configHighlight', 'fileManagement', 'autoSave', 'ideEdit']
-    const DEFAULT_FEATURES = { copyPath: true, locate: true, navigation: true, selectionMenu: true, addToChat: true, symlinks: true, segmentedPreview: true, previewSearch: true, hotReload: true, closeAllMenu: true, codeFolding: true, jsonPreview: true, autoWrap: true, configHighlight: true, fileManagement: true, autoSave: true, ideEdit: false }
+    const FEATURE_NAMES = ['copyPath', 'locate', 'navigation', 'selectionMenu', 'addToChat', 'symlinks', 'segmentedPreview', 'previewSearch', 'hotReload', 'closeAllMenu', 'codeFolding', 'jsonPreview', 'autoWrap', 'configHighlight', 'fileManagement', 'autoSave', 'ideEdit', 'pathEdit']
+    const DEFAULT_FEATURES = { copyPath: true, locate: true, navigation: true, selectionMenu: true, addToChat: true, symlinks: true, segmentedPreview: true, previewSearch: true, hotReload: true, closeAllMenu: true, codeFolding: true, jsonPreview: true, autoWrap: true, configHighlight: true, fileManagement: true, autoSave: true, ideEdit: false, pathEdit: true }
 
     function loadState() {
       const empty = { pins: {}, previews: {}, modes: {}, ratios: {}, features: { ...DEFAULT_FEATURES } }
@@ -5601,6 +5601,8 @@ window.__ModuleLoader__.load({
           if (ext === '.py' || ext === '.pyi') return 'pyright'
           if (ext === '.php' || ext === '.phtml') return 'dsh-lsp-php'
           if (ext === '.java') return 'dsh-lsp-java'
+          if (ext === '.c' || ext === '.h' || ext === '.cc' || ext === '.cpp'
+            || ext === '.cxx' || ext === '.hpp' || ext === '.hh' || ext === '.hxx') return 'clangd'
           if (ext === '.go') return 'gopls'
           if (ext === '.rs') return 'rust-analyzer'
           if (ext === '.cs') return 'csharp-ls'
@@ -7767,6 +7769,13 @@ window.__ModuleLoader__.load({
               checked: state.features.ideEdit === true,
               probe: 'data-files-workbench-toggle-ide-edit',
               onClick: () => choose(() => setFeature('ideEdit', state.features.ideEdit !== true)),
+            }),
+            h(MenuItem, {
+              label: docEditText('pathEdit'),
+              icon: h(IconLink),
+              checked: state.features.pathEdit !== false,
+              probe: 'data-files-workbench-toggle-path-edit',
+              onClick: () => choose(() => setFeature('pathEdit', state.features.pathEdit === false)),
             }),
             h(MenuItem, {
               label: configPreviewText('menuToggle'),
@@ -19642,6 +19651,7 @@ window.__ModuleLoader__.load({
         copyDraft: '复制草稿', copied: '已复制', copyFailed: '复制失败', exit: '完成',
         discard: '放弃修改', confirmDiscard: '再次点击放弃修改', undo: '撤销', redo: '重做',
         autoSave: '自动保存', blockedClose: '有未保存的修改，请先保存或放弃修改',
+        pathEdit: '可编辑路径栏', pathEditInvalid: '路径无效，或不在当前工作区',
         tooLarge: '文件超过 {size}，只能以只读方式预览', binary: '仅支持编辑 UTF-8 文本文件',
         loadFailed: '无法打开编辑器：{code}', editorLabel: '文档编辑器', retry: '重试',
       },
@@ -19654,6 +19664,7 @@ window.__ModuleLoader__.load({
         copyDraft: '複製草稿', copied: '已複製', copyFailed: '複製失敗', exit: '完成',
         discard: '放棄修改', confirmDiscard: '再次點擊放棄修改', undo: '復原', redo: '重做',
         autoSave: '自動儲存', blockedClose: '有未儲存的修改，請先儲存或放棄修改',
+        pathEdit: '可編輯路徑欄', pathEditInvalid: '路徑無效，或不在目前工作區',
         tooLarge: '檔案超過 {size}，只能以唯讀方式預覽', binary: '僅支援編輯 UTF-8 文字檔',
         loadFailed: '無法開啟編輯器：{code}', editorLabel: '文件編輯器', retry: '重試',
       },
@@ -19666,6 +19677,7 @@ window.__ModuleLoader__.load({
         copyDraft: 'Copy draft', copied: 'Copied', copyFailed: 'Copy failed', exit: 'Done',
         discard: 'Discard changes', confirmDiscard: 'Click again to discard changes', undo: 'Undo', redo: 'Redo',
         autoSave: 'Auto save', blockedClose: 'You have unsaved changes. Save or discard them before closing.',
+        pathEdit: 'Editable path bar', pathEditInvalid: 'Path is invalid or outside this workspace',
         tooLarge: 'This file is larger than {size} and only opens read-only', binary: 'Only UTF-8 text files can be edited',
         loadFailed: 'Unable to open the editor: {code}', editorLabel: 'Document editor', retry: 'Retry',
       },
@@ -19678,6 +19690,7 @@ window.__ModuleLoader__.load({
         copyDraft: 'نسخ المسودة', copied: 'تم النسخ', copyFailed: 'فشل النسخ', exit: 'تم',
         discard: 'تجاهل التغييرات', confirmDiscard: 'انقر مرة أخرى لتجاهل التغييرات', undo: 'تراجع', redo: 'إعادة',
         autoSave: 'الحفظ التلقائي', blockedClose: 'توجد تغييرات غير محفوظة؛ احفظها أو تجاهلها قبل الإغلاق.',
+        pathEdit: 'شريط مسار قابل للتحرير', pathEditInvalid: 'المسار غير صالح أو خارج مساحة العمل الحالية',
         tooLarge: 'الملف أكبر من {size} ويمكن معاينته للقراءة فقط', binary: 'يمكن تحرير ملفات UTF-8 النصية فقط',
         loadFailed: 'تعذّر فتح المحرر: {code}', editorLabel: 'محرر المستند', retry: 'إعادة المحاولة',
       },
@@ -19690,6 +19703,7 @@ window.__ModuleLoader__.load({
         copyDraft: 'Entwurf kopieren', copied: 'Kopiert', copyFailed: 'Kopieren fehlgeschlagen', exit: 'Fertig',
         discard: 'Änderungen verwerfen', confirmDiscard: 'Erneut klicken zum Verwerfen', undo: 'Rückgängig', redo: 'Wiederholen',
         autoSave: 'Automatisch speichern', blockedClose: 'Ungespeicherte Änderungen. Bitte zuerst speichern oder verwerfen.',
+        pathEdit: 'Bearbeitbare Pfadleiste', pathEditInvalid: 'Pfad ist ungültig oder außerhalb dieses Arbeitsbereichs',
         tooLarge: 'Die Datei ist größer als {size} und nur schreibgeschützt verfügbar', binary: 'Nur UTF-8-Textdateien können bearbeitet werden',
         loadFailed: 'Editor konnte nicht geöffnet werden: {code}', editorLabel: 'Dokumenteditor', retry: 'Erneut versuchen',
       },
@@ -19702,6 +19716,7 @@ window.__ModuleLoader__.load({
         copyDraft: 'Copiar borrador', copied: 'Copiado', copyFailed: 'No se pudo copiar', exit: 'Listo',
         discard: 'Descartar cambios', confirmDiscard: 'Haz clic otra vez para descartar', undo: 'Deshacer', redo: 'Rehacer',
         autoSave: 'Guardado automático', blockedClose: 'Hay cambios sin guardar. Guárdalos o descártalos antes de cerrar.',
+        pathEdit: 'Barra de ruta editable', pathEditInvalid: 'La ruta no es válida o está fuera de este espacio de trabajo',
         tooLarge: 'El archivo supera {size} y solo se abre en modo de solo lectura', binary: 'Solo se pueden editar archivos de texto UTF-8',
         loadFailed: 'No se pudo abrir el editor: {code}', editorLabel: 'Editor de documentos', retry: 'Reintentar',
       },
@@ -19714,6 +19729,7 @@ window.__ModuleLoader__.load({
         copyDraft: 'Copier le brouillon', copied: 'Copié', copyFailed: 'Échec de la copie', exit: 'Terminé',
         discard: 'Abandonner les modifications', confirmDiscard: 'Cliquez encore pour abandonner', undo: 'Annuler', redo: 'Rétablir',
         autoSave: 'Enregistrement automatique', blockedClose: 'Modifications non enregistrées. Enregistrez-les ou abandonnez-les avant de fermer.',
+        pathEdit: 'Barre de chemin modifiable', pathEditInvalid: 'Le chemin est invalide ou hors de cet espace de travail',
         tooLarge: 'Le fichier dépasse {size} et ne s’ouvre qu’en lecture seule', binary: 'Seuls les fichiers texte UTF-8 peuvent être modifiés',
         loadFailed: 'Impossible d’ouvrir l’éditeur : {code}', editorLabel: 'Éditeur de documents', retry: 'Réessayer',
       },
@@ -19726,6 +19742,7 @@ window.__ModuleLoader__.load({
         copyDraft: 'ड्राफ़्ट कॉपी करें', copied: 'कॉपी किया गया', copyFailed: 'कॉपी विफल', exit: 'पूरा',
         discard: 'बदलाव छोड़ें', confirmDiscard: 'छोड़ने के लिए फिर क्लिक करें', undo: 'पूर्ववत', redo: 'फिर करें',
         autoSave: 'स्वचालित सहेजना', blockedClose: 'असहेजे बदलाव हैं। बंद करने से पहले उन्हें सहेजें या छोड़ें।',
+        pathEdit: 'संपादन योग्य पथ पट्टी', pathEditInvalid: 'पथ अमान्य है या इस कार्यक्षेत्र के बाहर है',
         tooLarge: 'फ़ाइल {size} से बड़ी है और केवल पढ़ने के लिए खुलती है', binary: 'केवल UTF-8 टेक्स्ट फ़ाइलें संपादित की जा सकती हैं',
         loadFailed: 'संपादक नहीं खुल सका: {code}', editorLabel: 'दस्तावेज़ संपादक', retry: 'फिर कोशिश करें',
       },
@@ -19738,6 +19755,7 @@ window.__ModuleLoader__.load({
         copyDraft: 'Salin draf', copied: 'Tersalin', copyFailed: 'Gagal menyalin', exit: 'Selesai',
         discard: 'Buang perubahan', confirmDiscard: 'Klik lagi untuk membuang perubahan', undo: 'Urungkan', redo: 'Ulangi',
         autoSave: 'Simpan otomatis', blockedClose: 'Ada perubahan yang belum disimpan. Simpan atau buang sebelum menutup.',
+        pathEdit: 'Bilah jalur yang dapat diedit', pathEditInvalid: 'Jalur tidak valid atau di luar workspace ini',
         tooLarge: 'Berkas lebih besar dari {size} dan hanya dapat dibuka baca-saja', binary: 'Hanya berkas teks UTF-8 yang dapat diedit',
         loadFailed: 'Tidak dapat membuka editor: {code}', editorLabel: 'Editor dokumen', retry: 'Coba lagi',
       },
@@ -19750,6 +19768,7 @@ window.__ModuleLoader__.load({
         copyDraft: 'Copia bozza', copied: 'Copiato', copyFailed: 'Copia non riuscita', exit: 'Fatto',
         discard: 'Scarta modifiche', confirmDiscard: 'Fai clic di nuovo per scartare', undo: 'Annulla', redo: 'Ripeti',
         autoSave: 'Salvataggio automatico', blockedClose: 'Ci sono modifiche non salvate. Salva o scarta prima di chiudere.',
+        pathEdit: 'Barra del percorso modificabile', pathEditInvalid: 'Il percorso non è valido o è esterno a questo spazio di lavoro',
         tooLarge: 'Il file supera {size} e si apre solo in sola lettura', binary: 'È possibile modificare solo file di testo UTF-8',
         loadFailed: 'Impossibile aprire l’editor: {code}', editorLabel: 'Editor di documenti', retry: 'Riprova',
       },
@@ -19762,6 +19781,7 @@ window.__ModuleLoader__.load({
         copyDraft: '下書きをコピー', copied: 'コピーしました', copyFailed: 'コピーに失敗しました', exit: '完了',
         discard: '変更を破棄', confirmDiscard: 'もう一度クリックして破棄', undo: '元に戻す', redo: 'やり直す',
         autoSave: '自動保存', blockedClose: '未保存の変更があります。閉じる前に保存または破棄してください。',
+        pathEdit: '編集可能なパスバー', pathEditInvalid: 'パスが無効か、このワークスペースの外にあります',
         tooLarge: 'ファイルが {size} を超えるため読み取り専用で開きます', binary: '編集できるのは UTF-8 テキストファイルのみです',
         loadFailed: 'エディターを開けません: {code}', editorLabel: 'ドキュメントエディター', retry: '再試行',
       },
@@ -19774,6 +19794,7 @@ window.__ModuleLoader__.load({
         copyDraft: '초안 복사', copied: '복사됨', copyFailed: '복사 실패', exit: '완료',
         discard: '변경 버리기', confirmDiscard: '다시 클릭하여 변경 버리기', undo: '실행 취소', redo: '다시 실행',
         autoSave: '자동 저장', blockedClose: '저장하지 않은 변경이 있습니다. 닫기 전에 저장하거나 버리세요.',
+        pathEdit: '편집 가능한 경로 표시줄', pathEditInvalid: '경로가 잘못되었거나 이 작업 공간 밖에 있습니다',
         tooLarge: '파일이 {size}보다 커서 읽기 전용으로만 열립니다', binary: 'UTF-8 텍스트 파일만 편집할 수 있습니다',
         loadFailed: '편집기를 열 수 없습니다: {code}', editorLabel: '문서 편집기', retry: '다시 시도',
       },
@@ -19786,6 +19807,7 @@ window.__ModuleLoader__.load({
         copyDraft: 'Concept kopiëren', copied: 'Gekopieerd', copyFailed: 'Kopiëren mislukt', exit: 'Klaar',
         discard: 'Wijzigingen negeren', confirmDiscard: 'Nogmaals klikken om te negeren', undo: 'Ongedaan maken', redo: 'Opnieuw',
         autoSave: 'Automatisch opslaan', blockedClose: 'Er zijn niet-opgeslagen wijzigingen. Sla ze op of negeer ze voordat u sluit.',
+        pathEdit: 'Bewerkbare padbalk', pathEditInvalid: 'Het pad is ongeldig of ligt buiten deze werkruimte',
         tooLarge: 'Het bestand is groter dan {size} en wordt alleen-lezen geopend', binary: 'Alleen UTF-8-tekstbestanden kunnen worden bewerkt',
         loadFailed: 'Kan de editor niet openen: {code}', editorLabel: 'Documenteditor', retry: 'Opnieuw proberen',
       },
@@ -19798,6 +19820,7 @@ window.__ModuleLoader__.load({
         copyDraft: 'Kopiuj szkic', copied: 'Skopiowano', copyFailed: 'Nie udało się skopiować', exit: 'Gotowe',
         discard: 'Odrzuć zmiany', confirmDiscard: 'Kliknij ponownie, aby odrzucić', undo: 'Cofnij', redo: 'Ponów',
         autoSave: 'Automatyczny zapis', blockedClose: 'Masz niezapisane zmiany. Zapisz je lub odrzuć przed zamknięciem.',
+        pathEdit: 'Edytowalny pasek ścieżki', pathEditInvalid: 'Ścieżka jest nieprawidłowa lub poza tym obszarem roboczym',
         tooLarge: 'Plik jest większy niż {size} i otwiera się tylko do odczytu', binary: 'Edytować można tylko pliki tekstowe UTF-8',
         loadFailed: 'Nie można otworzyć edytora: {code}', editorLabel: 'Edytor dokumentów', retry: 'Ponów',
       },
@@ -19810,6 +19833,7 @@ window.__ModuleLoader__.load({
         copyDraft: 'Copiar rascunho', copied: 'Copiado', copyFailed: 'Falha ao copiar', exit: 'Concluído',
         discard: 'Descartar alterações', confirmDiscard: 'Clique novamente para descartar', undo: 'Desfazer', redo: 'Refazer',
         autoSave: 'Salvamento automático', blockedClose: 'Há alterações não salvas. Salve ou descarte antes de fechar.',
+        pathEdit: 'Barra de caminho editável', pathEditInvalid: 'O caminho é inválido ou está fora deste espaço de trabalho',
         tooLarge: 'O arquivo é maior que {size} e abre somente para leitura', binary: 'Somente arquivos de texto UTF-8 podem ser editados',
         loadFailed: 'Não foi possível abrir o editor: {code}', editorLabel: 'Editor de documentos', retry: 'Tentar novamente',
       },
@@ -19822,6 +19846,7 @@ window.__ModuleLoader__.load({
         copyDraft: 'Копировать черновик', copied: 'Скопировано', copyFailed: 'Не удалось скопировать', exit: 'Готово',
         discard: 'Отменить изменения', confirmDiscard: 'Нажмите ещё раз, чтобы отменить', undo: 'Отменить', redo: 'Повторить',
         autoSave: 'Автосохранение', blockedClose: 'Есть несохранённые изменения. Сохраните или отмените их перед закрытием.',
+        pathEdit: 'Редактируемая строка пути', pathEditInvalid: 'Путь недействителен или находится за пределами этой рабочей области',
         tooLarge: 'Файл больше {size} и открывается только для чтения', binary: 'Редактировать можно только текстовые файлы UTF-8',
         loadFailed: 'Не удалось открыть редактор: {code}', editorLabel: 'Редактор документов', retry: 'Повторить',
       },
@@ -19834,6 +19859,7 @@ window.__ModuleLoader__.load({
         copyDraft: 'คัดลอกฉบับร่าง', copied: 'คัดลอกแล้ว', copyFailed: 'คัดลอกไม่สำเร็จ', exit: 'เสร็จสิ้น',
         discard: 'ทิ้งการเปลี่ยนแปลง', confirmDiscard: 'คลิกอีกครั้งเพื่อทิ้งการเปลี่ยนแปลง', undo: 'เลิกทำ', redo: 'ทำซ้ำ',
         autoSave: 'บันทึกอัตโนมัติ', blockedClose: 'มีการเปลี่ยนแปลงที่ยังไม่บันทึก โปรดบันทึกหรือทิ้งก่อนปิด',
+        pathEdit: 'แถบพาธที่แก้ไขได้', pathEditInvalid: 'พาธไม่ถูกต้องหรืออยู่นอกพื้นที่ทำงานนี้',
         tooLarge: 'ไฟล์มีขนาดใหญ่กว่า {size} และเปิดได้แบบอ่านอย่างเดียว', binary: 'แก้ไขได้เฉพาะไฟล์ข้อความ UTF-8',
         loadFailed: 'ไม่สามารถเปิดโปรแกรมแก้ไข: {code}', editorLabel: 'ตัวแก้ไขเอกสาร', retry: 'ลองอีกครั้ง',
       },
@@ -19846,6 +19872,7 @@ window.__ModuleLoader__.load({
         copyDraft: 'Taslağı kopyala', copied: 'Kopyalandı', copyFailed: 'Kopyalanamadı', exit: 'Tamam',
         discard: 'Değişiklikleri at', confirmDiscard: 'Atmak için tekrar tıklayın', undo: 'Geri al', redo: 'Yinele',
         autoSave: 'Otomatik kaydet', blockedClose: 'Kaydedilmemiş değişiklikler var. Kapatmadan önce kaydedin veya atın.',
+        pathEdit: 'Düzenlenebilir yol çubuğu', pathEditInvalid: 'Yol geçersiz veya bu çalışma alanının dışında',
         tooLarge: 'Dosya {size} boyutundan büyük ve yalnızca salt okunur açılır', binary: 'Yalnızca UTF-8 metin dosyaları düzenlenebilir',
         loadFailed: 'Düzenleyici açılamadı: {code}', editorLabel: 'Belge düzenleyici', retry: 'Yeniden dene',
       },
@@ -19858,6 +19885,7 @@ window.__ModuleLoader__.load({
         copyDraft: 'Sao chép bản nháp', copied: 'Đã sao chép', copyFailed: 'Sao chép thất bại', exit: 'Xong',
         discard: 'Bỏ thay đổi', confirmDiscard: 'Nhấp lần nữa để bỏ thay đổi', undo: 'Hoàn tác', redo: 'Làm lại',
         autoSave: 'Tự động lưu', blockedClose: 'Có thay đổi chưa lưu. Hãy lưu hoặc bỏ trước khi đóng.',
+        pathEdit: 'Thanh đường dẫn có thể chỉnh sửa', pathEditInvalid: 'Đường dẫn không hợp lệ hoặc nằm ngoài không gian làm việc này',
         tooLarge: 'Tệp lớn hơn {size} và chỉ mở để đọc', binary: 'Chỉ có thể chỉnh sửa tệp văn bản UTF-8',
         loadFailed: 'Không thể mở trình chỉnh sửa: {code}', editorLabel: 'Trình chỉnh sửa tài liệu', retry: 'Thử lại',
       },
@@ -20876,6 +20904,8 @@ window.__ModuleLoader__.load({
         ref: rootRef, style: docEditStyle.root,
         'data-files-workbench-doc-edit': '', 'data-files-workbench-code-fold': '',
         'data-files-workbench-code-fold-state': 'ready',
+        'data-files-workbench-edit-session': props.sessionId,
+        'data-files-workbench-edit-path': props.path,
         'data-files-workbench-edit-state': snapshot.phase,
         'data-files-workbench-edit-dirty': snapshot.dirty === true ? 'true' : 'false',
         'data-files-workbench-edit-language': typeof props.language === 'string' && props.language !== '' ? props.language : 'plain',
@@ -22382,12 +22412,17 @@ window.__ModuleLoader__.load({
           if (row !== null && navigator.contains(row)) {
             const rect = row.getBoundingClientRect()
             const main = row.querySelector(':scope > div > button')
-            if (row.getAttribute('data-files-entry') !== 'directory' || main === null || !main.contains(node)) {
-              return { valid: false, rect }
-            }
+            const entryType = row.getAttribute('data-files-entry')
+            if (entryType !== 'directory' && entryType !== 'file') return { valid: false, rect }
+            /* Directory rows keep their explicit target; a file row now falls
+             * back to the file's containing directory. This makes the whole
+             * directory list a drop surface even when no blank area remains. */
+            if (entryType === 'directory' && (main === null || !main.contains(node))) return { valid: false, rect }
             const rawPath = row.getAttribute('data-files-path') ?? ''
             if (rawPath === '') return { valid: false, rect }
-            const path = fileOpsAbsolutePath(sessionId, rawPath)
+            const filePath = fileOpsAbsolutePath(sessionId, rawPath)
+            const path = entryType === 'directory' ? filePath : fileOpsDirname(filePath)
+            if (path === '') return { valid: false, rect }
             return {
               valid: true, sessionId, path, root, rect,
               name: fileOpsBasename(path), node: row,
@@ -22697,10 +22732,12 @@ window.__ModuleLoader__.load({
 
         /* ------------------------------- DOC-30 dropped file -> right preview */
 
-        /* External Desktop file drops on the right sidebar's guide or native
-         * document preview open the original file read-only through the host's
-         * file address. Only a real DataTransfer File's Desktop path is used;
-         * no copy, write, new host route or custom viewer is involved. */
+        /* External Desktop file drops on the right sidebar's guide open the
+         * original file read-only through the host's file address. Drops on a
+         * document preview mean "copy into this file's directory" instead, so
+         * a full preview with no blank area is still a usable target. Only a
+         * real DataTransfer File's Desktop path is used; no custom viewer is
+         * involved. */
 
         function fileOpsPreviewDropPath(value) {
           return typeof value === 'string' && value.length > 0 && value.length <= 4096
@@ -22780,7 +22817,60 @@ window.__ModuleLoader__.load({
           return ''
         }
 
+        /**
+         * The containing directory of the file a preview target is showing.
+         * Returns `{ valid, path, name, reason? }`: unknown/outside previews
+         * stay explicitly invalid instead of guessing a destination.
+         */
+        function fileOpsPreviewDirectoryTarget(target) {
+          if (target === null || target === undefined || target.kind !== 'preview') return null
+          let text = ''
+          try {
+            const label = target.root.querySelector('[data-textpreview-path]')
+            if (label !== null && label !== undefined) text = label.getAttribute('title') ?? ''
+          } catch (_error) { text = '' }
+          if (!fileOpsPreviewDropPath(text)) {
+            const rendered = typeof target.root.getAttribute === 'function'
+              ? target.root.getAttribute('data-textpreview-url') ?? ''
+              : ''
+            if (typeof rendered === 'string' && rendered !== '') {
+              try { text = navAddressPathOf(rendered, FILE_PREFIX) ?? '' } catch (_error) { text = '' }
+            }
+          }
+          if (!fileOpsPreviewDropPath(text) && typeof target.tabId === 'string') {
+            try {
+              const tab = ctx.sidebarRight.openTabs.getSnapshot().find(item => item.tabId === target.tabId)
+              if (tab !== undefined && typeof tab.contentId === 'string') text = navAddressPathOf(tab.contentId, FILE_PREFIX) ?? ''
+            } catch (_error) { text = '' }
+          }
+          if (!fileOpsPreviewDropPath(text)) return { valid: false, reason: fileOpsText('dropPathUnavailable') }
+          const absolute = fileOpsAbsolutePath(target.sessionId, text)
+          const path = fileOpsDirname(absolute)
+          const cwd = fileOpsSessionCwd(target.sessionId)
+          if (path === '' || cwd === undefined || fileOpsRelativePath(cwd, path) === undefined) {
+            return { valid: false, reason: fileOpsText('errOutside') }
+          }
+          return { valid: true, sessionId: target.sessionId, path, name: fileOpsBasename(path), root: target.root, rect: target.rect }
+        }
+
         function fileOpsPreviewDropGuide(event, target) {
+          if (target.kind === 'preview') {
+            const destination = fileOpsPreviewDirectoryTarget(target)
+            fileOpsDropGuideNode = target.root
+            if (destination === null || destination.valid !== true) {
+              try { event.dataTransfer.dropEffect = 'none' } catch (_error) { /* read-only */ }
+              fileOpsShowDropGuide(destination === null ? fileOpsText('dropOnlyFolder') : destination.reason, target.rect, false)
+              return
+            }
+            if (fileOpsHostPathBridge() === undefined) {
+              try { event.dataTransfer.dropEffect = 'none' } catch (_error) { /* read-only */ }
+              fileOpsShowDropGuide(fileOpsText('dropDesktopOnly'), target.rect, false)
+              return
+            }
+            try { event.dataTransfer.dropEffect = 'copy' } catch (_error) { /* read-only */ }
+            fileOpsShowDropGuide(fileOpsText('dropToFolder', { name: destination.name }), target.rect, true)
+            return
+          }
           const info = fileOpsPreviewDropInfo(event.dataTransfer)
           const reason = fileOpsPreviewDropReason(info)
           fileOpsDropGuideNode = target.root
@@ -22863,6 +22953,33 @@ window.__ModuleLoader__.load({
         /** Capture-phase drop on guide/preview: never let it become a chat attachment. */
         function fileOpsHandlePreviewDrop(event, target) {
           fileOpsRemoveDropGuide()
+          if (target.kind === 'preview') {
+            const destination = fileOpsPreviewDirectoryTarget(target)
+            if (destination === null || destination.valid !== true) {
+              fileOpsNotify(destination === null ? fileOpsText('dropOnlyFolder') : destination.reason, false)
+              return
+            }
+            const bridge = fileOpsHostPathBridge()
+            if (bridge === undefined) {
+              fileOpsNotify(fileOpsText('dropDesktopOnly'), false)
+              return
+            }
+            const paths = []
+            const seen = new Set()
+            for (const file of fileOpsPreviewDropInfo(event.dataTransfer).files) {
+              let path = ''
+              try { path = bridge.pathFor(file) } catch (_error) { path = '' }
+              if (typeof path !== 'string' || path === '' || seen.has(path)) continue
+              seen.add(path)
+              paths.push(path)
+            }
+            if (paths.length === 0) {
+              fileOpsNotify(fileOpsText('dropPathUnavailable'), false)
+              return
+            }
+            void fileOpsImportInto(destination.sessionId, destination.path, paths)
+            return
+          }
           const info = fileOpsPreviewDropInfo(event.dataTransfer)
           const reason = fileOpsPreviewDropReason(info)
           if (reason !== '') {
@@ -22934,6 +23051,423 @@ window.__ModuleLoader__.load({
           if (typeof document === 'undefined') return () => {}
           document.addEventListener('dblclick', filePathCopyFromEvent, true)
           return () => document.removeEventListener('dblclick', filePathCopyFromEvent, true)
+        }
+
+        /* ---------------------------------------- editable path bar model */
+
+        /* Pure rules for the preview-header path editor. No DOM or Host calls
+         * live here, so the normalisation, quote stripping, tilde expansion and
+         * workspace fence can be tested without a browser. */
+
+        /** Trim a typed path and remove one matching pair of surrounding quotes. */
+        function pathEditUnquote(raw) {
+          let text = String(raw === undefined || raw === null ? '' : raw).trim()
+          if (text.length >= 2) {
+            const first = text.charAt(0)
+            const last = text.charAt(text.length - 1)
+            if ((first === '"' && last === '"') || (first === "'" && last === "'")) text = text.slice(1, -1).trim()
+          }
+          return text
+        }
+
+        /** Collapse '.', '..' and duplicate separators in a slash-normalised absolute path. */
+        function pathEditCollapse(path) {
+          let text = String(path === undefined || path === null ? '' : path).replace(/\\/g, '/')
+          let drive = ''
+          const match = /^([A-Za-z]):(.*)$/.exec(text)
+          if (match !== null) {
+            drive = match[1] + ':'
+            text = match[2] === '' ? '/' : match[2]
+          }
+          if (!text.startsWith('/')) return ''
+          const parts = []
+          for (const part of text.split('/')) {
+            if (part === '' || part === '.') continue
+            if (part === '..') {
+              if (parts.length > 0) parts.pop()
+              continue
+            }
+            parts.push(part)
+          }
+          const tail = parts.join('/')
+          if (drive !== '') return drive + '/' + tail
+          return tail === '' ? '/' : '/' + tail
+        }
+
+        /** Case-fold path components for a workspace-containment comparison. */
+        function pathEditPathKey(path) {
+          const text = String(path === undefined || path === null ? '' : path).replace(/\\/g, '/')
+          const collapsed = pathEditCollapse(text)
+          return collapsed === '' ? '' : collapsed.toLowerCase()
+        }
+
+        /** Whether candidate is the workspace root or one of its descendants. */
+        function pathEditIsWithin(cwd, candidate) {
+          const root = pathEditPathKey(cwd)
+          const target = pathEditPathKey(candidate)
+          if (root === '' || target === '') return false
+          if (root === '/') return target.startsWith('/')
+          return target === root || target.startsWith(root + '/')
+        }
+
+        /** Derive the user's home directory from a normal Session cwd, when possible. */
+        function pathEditHomeFromCwd(cwd) {
+          const text = String(cwd === undefined || cwd === null ? '' : cwd).replace(/\\/g, '/')
+          const posix = /^(\/(?:Users|home)\/[^/]+)(?:\/|$)/.exec(text)
+          if (posix !== null) return posix[1]
+          const windows = /^([A-Za-z]:\/Users\/[^/]+)(?:\/|$)/.exec(text)
+          if (windows !== null) return windows[1]
+          return ''
+        }
+
+        /**
+         * Resolve one path-bar input into a normalised absolute candidate.
+         * Relative paths are anchored at the Session cwd (the workspace root);
+         * a leading ~ is expanded only when the home directory can be derived
+         * safely from that cwd. A candidate outside the workspace is refused.
+         * @returns `{ ok:true, path }` or `{ ok:false, code }`.
+         */
+        function pathEditResolveInput(raw, cwd) {
+          let text = pathEditUnquote(raw)
+          if (text === '') return { ok: false, code: 'empty' }
+          const root = pathEditCollapse(String(cwd === undefined || cwd === null ? '' : cwd))
+          if (root === '') return { ok: false, code: 'no-cwd' }
+          if (text.startsWith('~')) {
+            const home = pathEditHomeFromCwd(root)
+            if (home === '') return { ok: false, code: 'home' }
+            text = home + text.slice(1)
+          }
+          text = text.replace(/\\/g, '/')
+          const absolute = text.startsWith('/') || /^[A-Za-z]:\//.test(text)
+          if (!absolute) text = root.replace(/\/+$/, '') + '/' + text.replace(/^\.\/+/, '')
+          const path = pathEditCollapse(text)
+          if (path === '') return { ok: false, code: 'invalid' }
+          if (!pathEditIsWithin(root, path)) return { ok: false, code: 'outside' }
+          return { ok: true, path }
+        }
+
+        /* ---------------------------------------------- editable path bar UI */
+
+        /* A single click on the editable document's header path opens our own
+         * small address-bar-style input. We do not change the host PathLabel:
+         * the overlay is appended to body, submits on Enter and restores the
+         * previous editing focus after Esc. Double-click still reaches the
+         * existing path-copy handler because first-click opening is delayed. */
+
+        const PATH_EDIT_OPEN_DELAY_MS = 260
+        let pathEditOverlay = null
+        let pathEditOpenTimer = 0
+
+        /** The editable document path label under an event target, if any. */
+        function pathEditTargetOf(node) {
+          if (!(node instanceof Element)) return null
+          const label = node.closest('[data-textpreview-path]')
+          if (label === null) return null
+          const frame = label.closest('[data-textpreview-state]')
+          if (frame === null) return null
+          const root = frame.querySelector('[data-files-workbench-doc-edit]')
+          if (root === null) return null
+          const sessionId = root.getAttribute('data-files-workbench-edit-session') ?? ''
+          const path = label.getAttribute('title') || root.getAttribute('data-files-workbench-edit-path') || ''
+          if (sessionId === '' || path === '') return null
+          return { label, frame, root, sessionId, path }
+        }
+
+        /** The Session cwd for a path editor, or undefined when unavailable. */
+        function pathEditCwdOf(sessionId) {
+          try {
+            const row = ctx.sessions.list.getSnapshot().byId[sessionId]
+            const cwd = row === undefined || row === null ? undefined : row.cwd
+            return typeof cwd === 'string' && cwd !== '' ? cwd : undefined
+          } catch (_error) {
+            return undefined
+          }
+        }
+
+        function pathEditErrorText() {
+          return docEditText('pathEditInvalid')
+        }
+
+        function pathEditCloseOverlay(restoreFocus) {
+          const active = pathEditOverlay
+          if (active === null) return
+          pathEditOverlay = null
+          try { active.host.remove() } catch (_error) { /* already detached */ }
+          if (restoreFocus === true) {
+            const previous = active.previousFocus
+            if (previous instanceof HTMLElement && previous.isConnected && typeof previous.focus === 'function') {
+              try { previous.focus() } catch (_error) { /* focus is optional */ }
+            }
+          }
+        }
+
+        function pathEditSetError(active, text) {
+          if (active === null) return
+          active.error.textContent = text
+          active.error.style.display = text === '' ? 'none' : 'block'
+        }
+
+        /** Whether the current edit has unsaved work; the existing guard owns the toast. */
+        function pathEditIsGuarded(sessionId, currentPath) {
+          const key = pathEditPathKey(currentPath)
+          for (const session of docEditSessions.values()) {
+            if (session.sessionId !== sessionId) continue
+            if (pathEditPathKey(session.path) !== key) continue
+            if (docEditIsGuarded(session.getSnapshot()) !== true) continue
+            if (docEditBlockTab(session.sessionId, session.tabId, 'blockedClose') === true) return true
+          }
+          return false
+        }
+
+        /** Open a file target through the same pane/mode path as a tree click. */
+        function pathEditOpenFile(sessionId, resolvedPath) {
+          const address = fileAddressOf(sessionId, '', resolvedPath.replace(/\\/g, '/'))
+          try {
+            if (typeof openInPreviewPane === 'function' && openInPreviewPane(sessionKey(sessionId), address) === true) return true
+          } catch (_error) { /* host fallback below */ }
+          try {
+            ctx.sidebarRight.openResource(address, {})
+            return true
+          } catch (_error) {
+            return false
+          }
+        }
+
+        /** Reveal a directory in the file tree and expand it when it has a toggle. */
+        async function pathEditLocateDirectory(target) {
+          try {
+            if (typeof locateFileInTree !== 'function') return false
+            if (await locateFileInTree(target) !== true) return false
+            let row = null
+            for (const item of document.querySelectorAll('[data-files-page] li[data-files-path]')) {
+              if (pathEditPathKey(item.getAttribute('data-files-path') ?? '') === pathEditPathKey(target)) { row = item; break }
+            }
+            if (row === null) return false
+            const toggle = row.querySelector('button[aria-expanded]')
+            if (toggle !== null && toggle.getAttribute('aria-expanded') !== 'true') toggle.click()
+            row.scrollIntoView({ block: 'nearest', inline: 'nearest' })
+            return true
+          } catch (_error) {
+            return false
+          }
+        }
+
+        /** Commit the address input: validate, guard dirty edits, then navigate. */
+        async function pathEditCommit(active) {
+          if (active !== pathEditOverlay || active.busy === true) return
+          const raw = active.input.value
+          const cwd = active.cwd
+          const resolved = pathEditResolveInput(raw, cwd)
+          if (resolved.ok !== true) {
+            pathEditSetError(active, pathEditErrorText())
+            return
+          }
+          const currentKey = pathEditPathKey(active.target.path)
+          if (pathEditPathKey(resolved.path) === currentKey) {
+            pathEditCloseOverlay(true)
+            return
+          }
+          if (pathEditIsGuarded(active.target.sessionId, active.target.path) === true) {
+            pathEditCloseOverlay(false)
+            return
+          }
+          active.busy = true
+          active.input.readOnly = true
+          pathEditSetError(active, '')
+          const result = await navRequestResolve(resolved.path)
+          if (active !== pathEditOverlay) return
+          active.busy = false
+          active.input.readOnly = false
+          if (result === null || result === undefined || result.ok !== true) {
+            pathEditSetError(active, pathEditErrorText())
+            return
+          }
+          const resolvedPath = typeof result.path === 'string' && result.path !== '' ? result.path : resolved.path
+          if (pathEditIsWithin(cwd, resolvedPath) !== true) {
+            pathEditSetError(active, pathEditErrorText())
+            return
+          }
+          if (result.kind === 'file') {
+            const opened = pathEditOpenFile(active.target.sessionId, resolvedPath)
+            if (opened !== true) { pathEditSetError(active, pathEditErrorText()); return }
+            pathEditCloseOverlay(false)
+            return
+          }
+          if (result.kind === 'directory') {
+            const located = await pathEditLocateDirectory(resolvedPath)
+            if (active !== pathEditOverlay) return
+            if (located !== true) { pathEditSetError(active, pathEditErrorText()); return }
+            pathEditCloseOverlay(true)
+            return
+          }
+          pathEditSetError(active, pathEditErrorText())
+        }
+
+        /** Open the address input over the label; the host label itself is untouched. */
+        function pathEditOpen(target) {
+          pathEditCloseOverlay(false)
+          const cwd = pathEditCwdOf(target.sessionId)
+          if (cwd === undefined) {
+            try { navShowToast(pathEditErrorText()) } catch (_error) { /* optional */ }
+            return
+          }
+          const rect = target.label.getBoundingClientRect()
+          const host = document.createElement('div')
+          host.setAttribute('data-files-workbench-path-editor', '')
+          host.setAttribute('role', 'dialog')
+          host.setAttribute('aria-label', docEditText('pathEdit'))
+          host.style.position = 'fixed'
+          host.style.zIndex = '2147483000'
+          host.style.boxSizing = 'border-box'
+          host.style.display = 'flex'
+          host.style.flexDirection = 'column'
+          host.style.gap = '4px'
+          host.style.padding = '6px'
+          host.style.borderRadius = '8px'
+          host.style.border = '1px solid var(--dsw-alias-border-l2, transparent)'
+          host.style.background = 'var(--dsw-alias-bg-layer-1, #ffffff)'
+          host.style.color = 'var(--dsw-alias-label-primary, inherit)'
+          host.style.boxShadow = '0 10px 30px rgba(0, 0, 0, 0.18), 0 2px 6px rgba(0, 0, 0, 0.10)'
+          const wide = typeof window !== 'undefined' && Number.isFinite(window.innerWidth) ? window.innerWidth : 1024
+          const width = Math.min(720, Math.max(360, Math.round(rect.width + 160), 0))
+          const left = Math.max(8, Math.min(Math.round(rect.left), Math.max(8, wide - width - 8)))
+          const top = rect.bottom + 6 + 44 < (window.innerHeight || 800)
+            ? Math.round(rect.bottom + 6)
+            : Math.max(8, Math.round(rect.top - 44))
+          host.style.left = left + 'px'
+          host.style.top = top + 'px'
+          host.style.width = Math.min(width, Math.max(160, wide - 16)) + 'px'
+          const row = document.createElement('div')
+          row.style.display = 'flex'
+          row.style.alignItems = 'center'
+          row.style.gap = '4px'
+          const input = document.createElement('input')
+          input.type = 'text'
+          input.setAttribute('data-files-workbench-path-editor-input', '')
+          input.setAttribute('aria-label', docEditText('pathEdit'))
+          input.setAttribute('autocomplete', 'off')
+          input.setAttribute('spellcheck', 'false')
+          input.value = target.path
+          input.style.flex = '1 1 auto'
+          input.style.minWidth = '0'
+          input.style.height = '28px'
+          input.style.boxSizing = 'border-box'
+          input.style.padding = '0 8px'
+          input.style.borderRadius = '5px'
+          input.style.border = '1px solid var(--dsw-alias-border-l2, transparent)'
+          input.style.background = 'var(--dsw-alias-bg-layer-2, transparent)'
+          input.style.color = 'inherit'
+          input.style.font = 'inherit'
+          input.style.fontSize = '12px'
+          const confirm = document.createElement('button')
+          confirm.type = 'button'
+          confirm.textContent = '↵'
+          confirm.title = 'Enter'
+          confirm.setAttribute('aria-label', 'Enter')
+          confirm.setAttribute('data-files-workbench-path-editor-confirm', '')
+          confirm.style.padding = '2px 8px'
+          confirm.style.height = '28px'
+          confirm.style.borderRadius = '5px'
+          confirm.style.border = '1px solid var(--dsw-alias-border-l2, transparent)'
+          confirm.style.background = 'transparent'
+          confirm.style.color = 'inherit'
+          confirm.style.cursor = 'pointer'
+          const error = document.createElement('div')
+          error.setAttribute('role', 'alert')
+          error.setAttribute('data-files-workbench-path-editor-error', '')
+          error.style.display = 'none'
+          error.style.padding = '0 2px'
+          error.style.fontSize = '12px'
+          error.style.lineHeight = '16px'
+          error.style.color = 'var(--dsw-alias-state-error-primary, #c0392b)'
+          row.append(input, confirm)
+          host.append(row, error)
+          const active = {
+            host, input, error, target, cwd,
+            busy: false,
+            previousFocus: document.activeElement instanceof HTMLElement ? document.activeElement : null,
+          }
+          const onKey = event => {
+            if (event.isComposing === true) return
+            if (event.key === 'Escape') {
+              event.preventDefault()
+              event.stopPropagation()
+              pathEditCloseOverlay(true)
+              return
+            }
+            if (event.key === 'Enter') {
+              event.preventDefault()
+              event.stopPropagation()
+              void pathEditCommit(active)
+            }
+          }
+          input.addEventListener('keydown', onKey)
+          confirm.addEventListener('mousedown', event => { event.preventDefault() })
+          confirm.addEventListener('click', () => { void pathEditCommit(active) })
+          input.addEventListener('input', () => { pathEditSetError(active, '') })
+          input.addEventListener('blur', () => {
+            setTimeout(() => {
+              if (pathEditOverlay !== active || active.busy === true) return
+              if (!active.host.contains(document.activeElement)) pathEditCloseOverlay(false)
+            }, 0)
+          })
+          document.body.append(host)
+          pathEditOverlay = active
+          try {
+            input.focus({ preventScroll: true })
+            input.select()
+          } catch (_error) { /* focus is best effort */ }
+        }
+
+        /** Install the delayed single-click entry and overlay lifecycle. */
+        function installPathEditFeature() {
+          if (typeof document === 'undefined') return () => {}
+          const clearTimer = () => {
+            if (pathEditOpenTimer !== 0) {
+              clearTimeout(pathEditOpenTimer)
+              pathEditOpenTimer = 0
+            }
+          }
+          const enabled = () => getSnapshot().features?.pathEdit !== false
+          const onPointerDown = event => {
+            if (pathEditOverlay === null) return
+            const node = event.target
+            if (node instanceof Node && pathEditOverlay.host.contains(node)) return
+            clearTimer()
+            pathEditCloseOverlay(false)
+          }
+          const onClick = event => {
+            if (event.button !== 0 || event.isComposing === true) return
+            if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return
+            if (enabled() !== true) return
+            const target = pathEditTargetOf(event.target)
+            if (target === null) { clearTimer(); return }
+            /* Let the existing dblclick path-copy handler win; only a single
+             * click opens the address input, after the double-click grace. */
+            if (event.detail > 1) { clearTimer(); return }
+            clearTimer()
+            pathEditOpenTimer = setTimeout(() => {
+              pathEditOpenTimer = 0
+              if (enabled() !== true) return
+              pathEditOpen(target)
+            }, PATH_EDIT_OPEN_DELAY_MS)
+          }
+          const onResize = () => { pathEditCloseOverlay(false) }
+          document.addEventListener('pointerdown', onPointerDown, true)
+          document.addEventListener('click', onClick, true)
+          window.addEventListener('resize', onResize)
+          const offStore = typeof subscribe === 'function'
+            ? subscribe(() => { if (enabled() !== true) pathEditCloseOverlay(false) })
+            : undefined
+          return () => {
+            clearTimer()
+            document.removeEventListener('pointerdown', onPointerDown, true)
+            document.removeEventListener('click', onClick, true)
+            window.removeEventListener('resize', onResize)
+            if (typeof offStore === 'function') offStore()
+            pathEditCloseOverlay(false)
+            pathEditOverlay = null
+          }
         }
 
         /* ------------------------------------------- file operations menu */
@@ -24265,6 +24799,9 @@ window.__ModuleLoader__.load({
         // DOC-27: double-clicking the path label at the top of the Files page
         // or a preview frame copies that exact path; the copyPath switch gates it.
         ctx.effect(() => installFilePathCopyFeature(), 'files-workbench: path double-click copy')
+        // 0.38.0: in an editable preview the header path becomes an address
+        // bar (single click, Enter opens a file or locates a directory).
+        ctx.effect(() => installPathEditFeature(), 'files-workbench: editable path bar')
 
         ctx.effect(() => installActionStyles(), 'files-workbench: header action styles')
 

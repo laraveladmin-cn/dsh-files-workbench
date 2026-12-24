@@ -357,7 +357,7 @@ test('Cmd/Ctrl+C then V copies a file into a directory, stays in tree focus and 
   }
 })
 
-test('Desktop drop shows the target guide, copies every dropped File path and rejects non-directory targets', async () => {
+test('Desktop drop shows the target guide, copies every dropped File path and maps a file row to its parent directory', async () => {
   const originalBridge = globalThis.__DSH_HOST_PATHS__
   const h = harness()
   const one = { name: 'note.txt' }
@@ -394,23 +394,28 @@ test('Desktop drop shows the target guide, copies every dropped File path and re
     assert.equal(h.notice().text, '已导入 2 项')
     assert.equal(h.document.body.children.some(child => child.getAttribute('data-files-workbench-drop-guide') !== null), false)
 
-    const invalid = event(h.fileButton, { dataTransfer: transfer() })
-    h.document.fire('dragover', invalid)
-    assert.equal(invalid.defaultPrevented, true)
-    assert.equal(invalid.dataTransfer.dropEffect, 'none')
-    const invalidDrop = event(h.fileButton, { dataTransfer: transfer() })
-    const before = h.posts.length
-    h.document.fire('drop', invalidDrop)
-    assert.equal(invalidDrop.defaultPrevented, true)
-    assert.equal(h.posts.length, before)
-    assert.equal(h.notice().text, '请拖到文件夹上')
-    assert.equal(h.notice().success, false)
+    /* A file row now resolves to its parent directory. This is the path
+     * that keeps a full directory listing usable without blank space. */
+    const fileOver = event(h.fileButton, { dataTransfer: transfer() })
+    h.document.fire('dragover', fileOver)
+    assert.equal(fileOver.defaultPrevented, true)
+    assert.equal(fileOver.dataTransfer.dropEffect, 'copy')
+    const fileGuide = h.document.body.children.find(child => child.getAttribute('data-files-workbench-drop-guide') !== null)
+    assert.match(fileGuide.firstElementChild.textContent, /复制到「ws」/)
+    const fileDrop = event(h.fileButton, { dataTransfer: transfer() })
+    h.document.fire('drop', fileDrop)
+    assert.equal(fileDrop.defaultPrevented, true)
+    await new Promise(resolve => setImmediate(resolve))
+    assert.equal(h.posts.at(-1).action, 'transfer')
+    assert.equal(h.posts.at(-1).path, '/ws')
+    assert.deepEqual(h.posts.at(-1).sources, ['/outside/note.txt', '/outside/folder'])
 
     delete globalThis.__DSH_HOST_PATHS__
+    const beforeNoBridge = h.posts.length
     const noBridge = event(h.empty, { dataTransfer: transfer() })
     h.document.fire('drop', noBridge)
     assert.equal(h.notice().text, '外部拖拽导入仅支持 DSH 桌面版')
-    assert.equal(h.posts.length, before)
+    assert.equal(h.posts.length, beforeNoBridge)
   } finally {
     h.dispose()
     if (originalBridge === undefined) delete globalThis.__DSH_HOST_PATHS__
@@ -566,10 +571,12 @@ function addPreviewTarget(h, session = 's1') {
   const panel = new FakeElement('div', { 'data-sidebar-right-panel': 'fullscreen', 'data-sidebar-right-session': session }, { left: 520, top: 0, width: 504, height: 900 })
   const pane = new FakeElement('div', { 'data-dockkit-pane': 'pane-preview', 'data-dockkit-column': '2' }, { left: 560, top: 60, width: 360, height: 700 })
   const preview = new FakeElement('div', { 'data-textpreview-state': 'ready', 'data-sidebar-right-tab': 'tab-preview' }, { left: 560, top: 80, width: 360, height: 600 })
+  const path = new FakeElement('span', { 'data-textpreview-path': '', title: '/ws/current.txt' }, { left: 600, top: 100, width: 300, height: 20 })
+  preview.append(path)
   pane.append(preview)
   panel.append(pane)
   h.document.body.append(panel)
-  return { panel, pane, preview }
+  return { panel, pane, preview, path }
 }
 
 test('DOC-30 dropping a Desktop file on the guide opens the encoded session address and replaces the guide', async () => {
@@ -606,32 +613,65 @@ test('DOC-30 dropping a Desktop file on the guide opens the encoded session addr
   }
 })
 
-test('DOC-30 preview drops follow tabs/replace, use the target pane and focus an already-open file', async () => {
+test('dropping external files on a preview file copies them into that file directory', async () => {
   const originalBridge = globalThis.__DSH_HOST_PATHS__
   const h = harness()
   try {
-    const { preview } = addPreviewTarget(h)
-    const file = { name: 'preview-note.txt' }
-    globalThis.__DSH_HOST_PATHS__ = { pathFor: f => f === file ? '/private/tmp/preview-note.txt' : '' }
-    h.setPreviewMode('tabs')
-    h.document.fire('drop', event(preview, { dataTransfer: transferOf([file]) }))
-    await new Promise(resolve => setImmediate(resolve))
-    assert.deepEqual(h.openedResources.at(-1), {
-      address: 'dsh-resource://file/session/s1//private/tmp/preview-note.txt',
-      options: { paneId: 'pane-preview' },
+    const { preview, path } = addPreviewTarget(h)
+    const note = { name: 'note.txt' }
+    const folder = { name: 'folder', directory: true }
+    globalThis.__DSH_HOST_PATHS__ = {
+      pathFor: file => file === note ? '/outside/note.txt' : file === folder ? '/outside/folder' : '',
+    }
+    h.setResponse({
+      ok: true, operation: 'transfer', mode: 'copy', completed: 2, failed: 0, skipped: 0, items: [
+        { ok: true, action: 'copy', source: '/outside/note.txt', path: '/ws/note.txt', kind: 'file' },
+        { ok: true, action: 'copy', source: '/outside/folder', path: '/ws/folder', kind: 'directory' },
+      ],
     })
-
-    h.setPreviewMode('replace')
-    h.document.fire('drop', event(preview, { dataTransfer: transferOf([file]) }))
+    const over = event(preview, { dataTransfer: transferOf([note, folder]) })
+    h.document.fire('dragover', over)
+    assert.equal(over.defaultPrevented, true)
+    assert.equal(over.stopped, true)
+    assert.equal(over.dataTransfer.dropEffect, 'copy')
+    const overlay = h.document.body.children.find(child => child.getAttribute('data-files-workbench-drop-guide') !== null)
+    assert.ok(overlay)
+    assert.match(overlay.firstElementChild.textContent, /释放以复制到「ws」/)
+    const before = h.posts.length
+    const drop = event(preview, { dataTransfer: transferOf([note, folder]) })
+    h.document.fire('drop', drop)
+    assert.equal(drop.defaultPrevented, true)
+    assert.equal(drop.stopped, true)
     await new Promise(resolve => setImmediate(resolve))
-    assert.deepEqual(h.openedResources.at(-1).options, { replaceTab: 'tab-preview' })
+    assert.equal(h.posts.length, before + 1)
+    assert.equal(h.posts.at(-1).action, 'transfer')
+    assert.equal(h.posts.at(-1).path, '/ws')
+    assert.deepEqual(h.posts.at(-1).sources, ['/outside/note.txt', '/outside/folder'])
+    assert.equal(h.openedResources.length, 0, 'preview drop must copy, not open an external preview')
+    assert.equal(h.notice().text, '已导入 2 项')
+    assert.equal(h.document.body.children.some(child => child.getAttribute('data-files-workbench-drop-guide') !== null), false)
 
-    const before = h.openedResources.length
-    h.setOpenTabs([{ tabId: 'already-open', sessionId: 's1', contentId: 'dsh-resource://file/session/s1//private/tmp/preview-note.txt' }])
-    h.document.fire('drop', event(preview, { dataTransfer: transferOf([file]) }))
+    path.setAttribute('title', '/ws/sub/current.txt')
+    const nested = event(preview, { dataTransfer: transferOf([note]) })
+    h.document.fire('dragover', nested)
+    const nestedGuide = h.document.body.children.find(child => child.getAttribute('data-files-workbench-drop-guide') !== null)
+    assert.match(nestedGuide.firstElementChild.textContent, /复制到「sub」/)
+    h.document.fire('drop', event(preview, { dataTransfer: transferOf([note]) }))
     await new Promise(resolve => setImmediate(resolve))
-    assert.equal(h.openedResources.length, before)
-    assert.deepEqual(h.focused, ['already-open'])
+    assert.equal(h.posts.at(-1).path, '/ws/sub')
+
+    path.setAttribute('title', '/other/current.txt')
+    const blocked = event(preview, { dataTransfer: transferOf([note]) })
+    h.document.fire('dragover', blocked)
+    assert.equal(blocked.dataTransfer.dropEffect, 'none')
+    const blockedGuide = h.document.body.children.find(child => child.getAttribute('data-files-workbench-drop-guide') !== null)
+    assert.equal(blockedGuide.firstElementChild.textContent, '路径超出工作区范围')
+    const countBeforeBlocked = h.posts.length
+    h.document.fire('drop', event(preview, { dataTransfer: transferOf([note]) }))
+    await new Promise(resolve => setImmediate(resolve))
+    assert.equal(h.posts.length, countBeforeBlocked)
+    assert.equal(h.notice().text, '路径超出工作区范围')
+    assert.equal(h.notice().success, false)
   } finally {
     h.dispose()
     if (originalBridge === undefined) delete globalThis.__DSH_HOST_PATHS__
@@ -639,11 +679,11 @@ test('DOC-30 preview drops follow tabs/replace, use the target pane and focus an
   }
 })
 
-test('DOC-30 rejects directories, several files, Web/no-bridge, bad paths and symlink errors without opening', async () => {
+test('DOC-30 guide still rejects directories, several files, Web/no-bridge, bad paths and symlink errors without opening', async () => {
   const originalBridge = globalThis.__DSH_HOST_PATHS__
   const h = harness()
   try {
-    const { preview } = addPreviewTarget(h)
+    const { guide: preview } = addGuideTarget(h)
     const file = { name: 'note.txt' }
     const folder = { name: 'folder', directory: true }
     globalThis.__DSH_HOST_PATHS__ = { pathFor: f => f === file ? '/outside/note.txt' : f === folder ? '/outside/folder' : '' }

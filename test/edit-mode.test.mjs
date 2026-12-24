@@ -14,15 +14,18 @@ const read = rel => readFileSync(join(ROOT, rel), 'utf8')
 
 test('IDE mode is an opt-in persisted 17th feature and its menu row is wired', () => {
   const store = read('src/client/25-store.js')
-  assert.match(store, /const FEATURE_NAMES = \[[^\n]*'autoSave', 'ideEdit'\]/)
-  assert.match(store, /autoSave: true, ideEdit: false \}/)
+  assert.match(store, /const FEATURE_NAMES = \[[^\n]*'autoSave', 'ideEdit', 'pathEdit'\]/)
+  assert.match(store, /autoSave: true, ideEdit: false, pathEdit: true \}/)
   const actions = read('src/client/70-files-actions.js')
   assert.match(actions, /label: docEditText\('ideEdit'\)/)
   assert.match(actions, /probe: 'data-files-workbench-toggle-ide-edit'/)
   assert.match(actions, /checked: state\.features\.ideEdit === true/)
   assert.match(actions, /setFeature\('ideEdit', state\.features\.ideEdit !== true\)/)
+  assert.match(actions, /probe: 'data-files-workbench-toggle-path-edit'/)
+  assert.match(actions, /setFeature\('pathEdit', state\.features\.pathEdit === false\)/)
   const strings = read('src/client/96-doc-edit-strings.js')
   assert.equal((strings.match(/^        ideEdit: '[^']+',$/gm) ?? []).length, 19)
+  assert.equal((strings.match(/^        pathEdit: '[^']+', pathEditInvalid: '[^']+',$/gm) ?? []).length, 19)
 })
 
 test('source views open directly editable in IDE mode; rendered Markdown and JSON tree stay previews', () => {

@@ -104,6 +104,33 @@ test('a non-npm server carries the manual install command', () => {
   }
 })
 
+test('C and C++ extensions share the clangd recipe and carry install guidance', () => {
+  const { env, root, cleanup } = fixture()
+  try {
+    for (const extension of ['.c', '.h', '.cc', '.cpp', '.cxx', '.hpp', '.hh', '.hxx']) {
+      assert.equal(recipeForExtension(extension).id, 'clangd')
+    }
+    assert.equal(recipeForExtension('.c').extensions['.h'], 'c')
+    assert.equal(recipeForExtension('.cpp').extensions['.hpp'], 'cpp')
+    const plan = planForExtension('.c', env)
+    assert.equal(plan.status, 'needs-install')
+    assert.equal(plan.recipe.id, 'clangd')
+    assert.match(plan.manualCommand, /xcode-select --install/)
+    assert.match(plan.manualRequires, /Command Line Tools/)
+
+    const bin = join(root, 'bin', 'clangd')
+    mkdirSync(join(bin, '..'), { recursive: true })
+    writeFileSync(bin, '')
+    const ready = planForExtension('.cpp', env)
+    assert.equal(ready.status, 'ready')
+    assert.equal(ready.launch.command, bin)
+    assert.deepEqual(ready.launch.args, [])
+    assert.equal(ready.config.extensionToLanguage['.cpp'], 'cpp')
+  } finally {
+    cleanup()
+  }
+})
+
 test('a per-user install dir is found without PATH', () => {
   const { env, home, cleanup } = fixture()
   try {

@@ -1,5 +1,12 @@
 # 变更记录 · Changelog
 
+## 0.38.0 — 2026-12-24
+
+### 新增：C/C++ 代码跳转（clangd）、编辑态路径栏、外部拖入按父目录
+
+- **C/C++ 代码跳转 + 缺服务引导**：`host/server-catalog.js` 新增 `clangd` recipe（`.c/.h → c`、`.cc/.cpp/.cxx/.hpp/.hh/.hxx → cpp`；本机 Xcode 的 clangd 不接受 `--stdio`，因此 args 为空——clangd 默认 stdio）。`65-nav-model.navServerHintFor()` 增加同级扩展名，未知 `.c` 时不再直接 toast「没有配置语言」，而是进入既有「缺少语言服务」对话框；manual 安装命令含 macOS `xcode-select --install`、Debian/Ubuntu `sudo apt install clangd`、Windows `winget install LLVM.LLVM`，`xcode-select --install` 同时装 CLT clangd；`bootstrapToolchain` 不支持 clangd 时仍保留可复制提示，不自动改系统。`npm run verify:languages` 现 8 PASS：C → `math_utils.h:4`（675ms），C++ → `math.hpp:3`（667ms），简单工程不需 compile_commands；隔离 DSH 0.3.0-rc.5 headless UI：⌘点击 `add_numbers` 成功跳 `math_utils.h`；PATH 隐藏 clangd 时弹出带上述命令的安装对话框，关闭后再次点击出现「配置语言服务」按钮可重开。
+- **编辑态路径栏可编辑**：新 `98-path-edit-model.js`（92 行，纯模型）+ `98-path-edit-ui.js`（323 行，自有 fixed 输入层，不改宿主 PathLabel）；编辑根增加 session/path data 属性。单击编辑态路径（延迟 260ms，双击仍走既有 path-copy，不回归）→ 输入路径 → Enter：文件经 `openInPreviewPane` 打开（新标签/原位按预览模式）；目录经 `locateFileInTree` 定位并展开；Esc/点外关闭；无效或越界显示 `pathEditInvalid`；dirty/saving 用 `docEditBlockTab('blockedClose')` 阻止且不丢草稿；相对路径按 Session cwd、`~`、引号/空白/`.`/`..`/Windows drive 归一化均覆盖。新增第 18 个开关 `features.pathEdit`（默认开、menu probe `data-files-workbench-toggle-path-edit`、19 语言 `pathEdit/pathEditInvalid`）。UI 实测：main.c 编辑态路径 → `fw-batch-verify/c/math_utils.h` 回车成功打开；目录 c 展开定位；不存在路径显示错误；关自动保存后 dirty guard 阻止跳转且内容保留；dblclick 复制仍成功。文档 `docs/需求-33-编辑态路径栏与目录文件跳转.md`（DOC-36）、`docs/36-需求审计报告.md`、`docs/实现记录.md §76.18`；`96-doc-edit-ui.js` 501 行、`test/path-edit-model.test.mjs` 49 行。
+- **拖入文件按父目录接收**：文件行 → 该文件所在目录（不再报「请拖到文件夹上」）；当前预览的**文件**（路径栏/内容区，含 edit doc、code-fold）→ 该文件所在目录的**复制导入**（多文件/文件夹都可，不再走旧的「一次只能打开一个文件」）；目录行/根空白不变；「开始」引导页仍按 DOC-30 打开外部文件预览（DOC-30 的 preview 单文件打开行为被覆盖，文档已写明）。`98-file-ops-tree-events.js` 文件行改 `fileOpsDirname(filePath)`；`98-file-ops-preview-drop.js` 新增 `fileOpsPreviewDirectoryTarget()`（优先 `[data-textpreview-path]` title，回落 `data-textpreview-url`/openTabs，校验 cwd 围栏），复用既有 `fileOpsImportInto`/Host transfer 安全链路。列表或预览内容铺满时依然可拖。单测覆盖 file row parent、preview parent、多文件、目录、外部/缺桥/无效与开始页旧行为；`npm test` **438/438**，`npm run check` 全绿。
 ## 0.37.7 — 2026-12-24
 
 ### 修复：编辑模式内 Ctrl/⌘+F 无法搜索（只有点头部搜索图标）

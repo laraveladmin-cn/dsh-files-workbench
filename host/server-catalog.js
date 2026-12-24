@@ -65,6 +65,17 @@ export const SERVER_CATALOG = [
     extensions: { '.java': 'java' },
   },
   {
+    id: 'clangd', binaryName: 'clangd', args: [],
+    manualInstall: {
+      command: 'macOS: xcode-select --install  |  Debian/Ubuntu: sudo apt install clangd  |  Windows: winget install LLVM.LLVM',
+      requires: 'Xcode Command Line Tools (macOS)、clangd 软件包 (Linux) 或 LLVM (Windows)',
+    },
+    extensions: {
+      '.c': 'c', '.h': 'c', '.cc': 'cpp', '.cpp': 'cpp', '.cxx': 'cpp',
+      '.hpp': 'cpp', '.hh': 'cpp', '.hxx': 'cpp',
+    },
+  },
+  {
     id: 'go', binaryName: 'gopls', args: ['serve'],
     manualInstall: { command: 'go install golang.org/x/tools/gopls@latest', requires: 'Go 工具链' },
     extensions: { '.go': 'go' },
