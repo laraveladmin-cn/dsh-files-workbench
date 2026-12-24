@@ -28,6 +28,18 @@ test('IDE mode is an opt-in persisted 17th feature and its menu row is wired', (
   assert.equal((strings.match(/^        pathEdit: '[^']+', pathEditInvalid: '[^']+',$/gm) ?? []).length, 19)
 })
 
+test('the path editor covers the PathLabel in place with one text cursor (0.38.1 cursor-flicker fix)', () => {
+  const ui = read('src/client/98-path-edit-ui.js')
+  /* The old below-label popover left the pointer on the host span and its
+   * cursor:auto text/gaps while sweeping horizontally. Keep the overlay over
+   * the label, never narrower than it, and make every hit inside it text. */
+  assert.match(ui, /const width = Math\.min\(Math\.max\(360, Math\.round\(rect\.width\)\), Math\.max\(160, wide - 16\)\)/)
+  assert.match(ui, /const top = Math\.max\(8, Math\.round\(rect\.top - 7\)\)/)
+  assert.match(ui, /host\.style\.cursor = 'text'/)
+  assert.match(ui, /input\.style\.cursor = 'text'/)
+  assert.match(ui, /confirm\.style\.cursor = 'text'/)
+})
+
 test('source views open directly editable in IDE mode; rendered Markdown and JSON tree stay previews', () => {
   for (const rel of [
     'src/client/83-code-fold-viewer.js', 'src/client/93-config-viewer.js',

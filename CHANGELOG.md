@@ -1,5 +1,11 @@
 # 变更记录 · Changelog
 
+## 0.38.1 — 2026-12-24
+
+### 修复：编辑态路径输入框鼠标横移时箭头 / 竖线光标反复切换
+
+- 根因不在路径校验或输入值，而是 0.38.0 的路径输入 overlay 放在宿主 `PathLabel` 的**下方 6px**。点击路径后鼠标仍停在原 label 上；左右移动会经过原 `span` 的 `cursor:auto` 文本/空白边界，同时还会经过输入框与 `↵` 按钮之间的 4px 空隙和按钮的 `pointer`，所以指针在 I-beam 与箭头之间反复切换。真实输入框内部本身逐像素一直是 `text`。
+- 0.38.1：输入层改为**原位覆盖** `PathLabel`（`top = rect.top - 7`、`width = max(360, rect.width)`，随 label 宽度扩展，不再 720px 截断）；host/input/`↵` 按钮显式统一为 `cursor:text`，输入框与按钮之间保留可点击但不再出现空白箭头区。按 Enter 跳文件 / 目录、Esc、dirty 守卫、双击复制等逻辑不变；隔离 DSH 3000px 下原 label 中心点命中已变为 input，整段 360px 覆盖区游标采样均为 text（无 arrow 命中），Enter 仍成功打开 `math_utils.h`。
 ## 0.38.0 — 2026-12-24
 
 ### 新增：C/C++ 代码跳转（clangd）、编辑态路径栏、外部拖入按父目录

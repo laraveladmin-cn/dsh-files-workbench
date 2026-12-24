@@ -179,16 +179,19 @@
           host.style.border = '1px solid var(--dsw-alias-border-l2, transparent)'
           host.style.background = 'var(--dsw-alias-bg-layer-1, #ffffff)'
           host.style.color = 'var(--dsw-alias-label-primary, inherit)'
+          host.style.cursor = 'text'
           host.style.boxShadow = '0 10px 30px rgba(0, 0, 0, 0.18), 0 2px 6px rgba(0, 0, 0, 0.10)'
           const wide = typeof window !== 'undefined' && Number.isFinite(window.innerWidth) ? window.innerWidth : 1024
-          const width = Math.min(720, Math.max(360, Math.round(rect.width + 160), 0))
+          /* Cover the PathLabel in place. Leaving the old label visible
+           * above a below-label popover made the pointer keep hitting that
+           * span while moving horizontally, so its `cursor:auto` text/gap
+           * decisions made the cursor flip between I-beam and arrow. */
+          const width = Math.min(Math.max(360, Math.round(rect.width)), Math.max(160, wide - 16))
           const left = Math.max(8, Math.min(Math.round(rect.left), Math.max(8, wide - width - 8)))
-          const top = rect.bottom + 6 + 44 < (window.innerHeight || 800)
-            ? Math.round(rect.bottom + 6)
-            : Math.max(8, Math.round(rect.top - 44))
+          const top = Math.max(8, Math.round(rect.top - 7))
           host.style.left = left + 'px'
           host.style.top = top + 'px'
-          host.style.width = Math.min(width, Math.max(160, wide - 16)) + 'px'
+          host.style.width = width + 'px'
           const row = document.createElement('div')
           row.style.display = 'flex'
           row.style.alignItems = 'center'
@@ -211,6 +214,7 @@
           input.style.color = 'inherit'
           input.style.font = 'inherit'
           input.style.fontSize = '12px'
+          input.style.cursor = 'text'
           const confirm = document.createElement('button')
           confirm.type = 'button'
           confirm.textContent = '↵'
@@ -223,7 +227,10 @@
           confirm.style.border = '1px solid var(--dsw-alias-border-l2, transparent)'
           confirm.style.background = 'transparent'
           confirm.style.color = 'inherit'
-          confirm.style.cursor = 'pointer'
+          /* Keep one cursor shape across the whole address field. The Enter
+           * button is still clickable, but its hover cursor must not turn
+           * the field into a flickering I-beam / arrow boundary. */
+          confirm.style.cursor = 'text'
           const error = document.createElement('div')
           error.setAttribute('role', 'alert')
           error.setAttribute('data-files-workbench-path-editor-error', '')
