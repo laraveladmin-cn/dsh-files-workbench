@@ -23,13 +23,8 @@
           }
         }
 
-        /** Switch the UI to one session and append a quote to its composer. */
-        async function navAddQuoteToSession(sessionId, quote) {
-          try {
-            ctx.uiWorkspace.openSession(sessionId)
-          } catch (_error) {
-            /* Navigation is best effort; the composer wait decides the outcome. */
-          }
+        /** Wait for one session's composer and append a quote without navigating. */
+        async function navInsertQuoteToSession(sessionId, quote) {
           const started = Date.now()
           for (;;) {
             const input = navComposerFor(sessionId)
@@ -46,6 +41,52 @@
             if (Date.now() - started > NAV_CHAT_WAIT_MS) return false
             await new Promise(resolve => setTimeout(resolve, 50))
           }
+        }
+
+        /** Switch the UI to one session and append a quote to its composer. */
+        async function navAddQuoteToSession(sessionId, quote) {
+          try {
+            ctx.uiWorkspace.openSession(sessionId)
+          } catch (_error) {
+            /* Navigation is best effort; the composer wait decides the outcome. */
+          }
+          return navInsertQuoteToSession(sessionId, quote)
+        }
+
+        /** The Session currently displayed by the main view, when it can be known. */
+        function navMainSessionId() {
+          let list
+          try {
+            list = ctx.sessions.list.getSnapshot()
+          } catch (_error) {
+            return undefined
+          }
+          if (list === null || list === undefined || list.byId === undefined) return undefined
+          const main = Object.keys(list.byId).filter(id => {
+            const row = list.byId[id]
+            return row !== null && row !== undefined && (row.retainedBy?.mainView ?? 0) > 0
+          })
+          if (main.length === 0) return undefined
+          /* Replacing the main view can briefly retain two Sessions. The
+           * host's session adapter names the one the screen now shows. */
+          let key
+          try {
+            key = ctx.uiSession?.adapter?.current?.getSnapshot?.().key
+          } catch (_error) {
+            key = undefined
+          }
+          if (typeof key === 'string' && main.includes(key)) return key
+          return main.length === 1 ? main[0] : undefined
+        }
+
+        /** Append a quote to the Session shown in the main view, without navigating. */
+        async function navAddToCurrentChat(quote) {
+          const sessionId = navMainSessionId()
+          if (sessionId === undefined) {
+            navChatFailure()
+            return
+          }
+          if (await navInsertQuoteToSession(sessionId, quote) !== true) navChatFailure()
         }
 
         /** The most recent conversation of the same project as one session. */
@@ -120,14 +161,24 @@
           if (await navAddQuoteToSession(sessionId, quote) !== true) navChatFailure()
         }
 
-        /* The two conversation entries are FLAT menu rows shared by both
-         * menus: a submenu would make the reader go two levels deep for a
-         * three-item list (copy / new conversation / recent conversation). */
-        function navChatActions(value, quote) {
+        /* Conversation entries are FLAT menu rows shared by the preview and
+         * workspace-tree menus: a submenu would make the reader go two levels
+         * deep for a short list. Current is opt-in because the host's own
+         * "Add to chat" already covers the file menu. */
+        function navChatActions(value, quote, options) {
           /* A lazy quote lets a spreadsheet action read the captured range at
            * click time, before anything awaits or switches the session. */
           const quoteOf = typeof quote === 'function' ? quote : () => quote
-          return [
+          const actions = []
+          if (options?.current === true && navMainSessionId() !== undefined) {
+            actions.push({
+              id: 'current-chat',
+              label: navMenuText('currentChat'),
+              icon: { key: NAV_ICON_CHAT },
+              run: () => { void navAddToCurrentChat(quoteOf()) },
+            })
+          }
+          actions.push(
             {
               id: 'new-chat',
               label: navMenuText('newChat'),
@@ -140,7 +191,8 @@
               icon: { key: NAV_ICON_CHAT },
               run: () => { void navAddToRecentChat(value, quoteOf()) },
             },
-          ]
+          )
+          return actions
         }
 
         /** An absolute target path; a workspace-relative one joins the session cwd. */
@@ -169,10 +221,14 @@
           if (session === undefined || session === null) return []
           const path = navMenuPath(session, value.path)
           if (path === '') return []
-          return navChatActions({ sessionId: value.sessionId, path }, navEntryQuote(path, directory))
+          return navChatActions(
+            { sessionId: value.sessionId, path },
+            navEntryQuote(path, directory),
+            { current: directory },
+          )
         }
 
-        /** Register the two conversation rows on the host's file and directory menus. */
+        /** Register the conversation rows on the host's file and directory menus. */
         function navRegisterEntryMenus() {
           return [['file', false], ['directory', true]].map(([kind, directory]) => ctx.contextMenus.register({
             id: 'dsh-files-workbench/' + kind + '-conversation', target: kind, order: 300,

@@ -467,7 +467,7 @@
           /* The conversation rows follow the addToChat switch; the right-click
            * takeover itself is the selectionMenu switch's job, so with this one
            * off the menu still offers the copy row. */
-          if (getSnapshot().features?.addToChat !== false) actions.push(...navChatActions(value, quote))
+          if (getSnapshot().features?.addToChat !== false) actions.push(...navChatActions(value, quote, { current: true }))
           return actions
         }
 
@@ -492,7 +492,7 @@
           if (state.features?.addToChat !== false) {
             const selection = navSelectionForPath(value.path, value.tabId)
             if (selection !== undefined) {
-              actions.push(...navChatActions(selection, navSelectionQuote(selection)))
+              actions.push(...navChatActions(selection, navSelectionQuote(selection), { current: true }))
             } else if (value.source === 'table') {
               /* The spreadsheet has no DOM selection: quote the range the
                * host itself copied, and fall back to the path alone. */
@@ -501,9 +501,9 @@
                 if (capture !== undefined) return navTableQuote(value.path, capture.text)
                 navTableFailure()
                 return navFileQuote(value)
-              }))
+              }, { current: true }))
             } else {
-              actions.push(...navChatActions(value, navFileQuote(value)))
+              actions.push(...navChatActions(value, navFileQuote(value), { current: true }))
             }
           }
           return actions

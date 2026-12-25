@@ -1,5 +1,16 @@
 # 变更记录 · Changelog
 
+## 0.39.0 — 2026-12-25
+
+### 新增：预览选区、预览头部与目录右键「粘贴到当前会话」
+
+- **用户确认范围**：只给宿主自带「添加到对话」未覆盖的三处入口加「粘贴到当前会话」——预览选区右键（`previewSelection`）、预览头部操作菜单（`previewFile`）、工作区目录右键（`directory`）。文件右键沿用 DSH 原生「添加到对话」（`dsh-client-ui-reference` 只注册 `file` target，只插入单个 `@` 文件 mention，不含选区行列/代码），**不重复加**；既有「粘贴到新会话 / 粘贴到最近会话」保持不变。
+- **顺序**：`粘贴到当前会话 → 粘贴到新会话 → 粘贴到最近会话`。新增 `currentChat` 19 语言文案（中文「粘贴到当前会话」），沿用 `features.addToChat`（「粘贴到对话」）开关，不新增开关、图标 key、Host 路由或依赖。
+- **当前会话**：指界面主区域此刻显示的主视图会话 —— 用 `ctx.sessions.list.getSnapshot().byId[*].retainedBy.mainView > 0` 候选集合，并以 `ctx.uiSession.adapter.current.getSnapshot().key` 作为切换瞬间多个 mainView 引用的 tie-break（`60-apply.js` inject 增加 `uiSession`）；不按 `value.sessionId`、会话列表首条或更新时间猜。没有 mainView 会话时仅隐藏新增行，另两项照旧。
+- **点击**：`navAddToCurrentChat` 在点击时重新读主视图，复用既有 composer 等待（≤4s）与 `input.insertQuote(quote.text, quote.summary)` 并 `focus()`，**不调用 `uiWorkspace.openSession`、不切会话、不自动发送**。当前界面是空白新会话/未发送草稿也直接插入（「最近会话」继续跳过 blank）；即使右键的预览/文件属于别的 session 也以主视图为准；取不到就 `navChatFailure()`，不回退最近/新建。
+- **实现**：`src/client/73-chat-actions.js`（237 行）拆出无导航的 `navInsertQuoteToSession`，新增 `navMainSessionId` / `navAddToCurrentChat`，`navChatActions(value, quote, options)` 由 `options.current` opt-in（`73-selection-actions.js` 预览选区/头部三处调用传 `{ current: true }`，`navEntryChatActions` 传 `{ current: directory }`，所以 file 菜单原样）。
+- **验证**：新增 `test/chat-actions.test.mjs` 8 项（3 处顺序、file 只有 2 项、无 mainView、不导航、blank、点击时重读、多 mainView tie-break、addToChat gate）；`test/client.test.mjs` / `test/nav-strings.test.mjs` 补静态契约与 19 语言字段。`npm test` **447/447**、`npm run check` 全绿。隔离 DSH 0.3.0-rc.5 + headless Chrome：预览选区右键 4 项（复制 + 当前/新/最近）、头部菜单 4 项、目录右键 3 个会话项；文件右键 2 个插件会话项 + 原生「添加到对话」且无 current；点击后 composer 出现引用并聚焦、session 不变、`data-chat-turn` 318→318 / `data-message-bubble` 1→1、console/page error 0；空白新会话可插入。文档 [DOC-37](./docs/需求-34-粘贴到当前会话.md) / [审计 37](./docs/37-需求审计报告.md) / 实现记录 §77 / M58。
+
 ## 0.38.1 — 2026-12-24
 
 ### 修复：编辑态路径输入框鼠标横移时箭头 / 竖线光标反复切换

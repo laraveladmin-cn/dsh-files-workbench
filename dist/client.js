@@ -1117,6 +1117,7 @@ window.__ModuleLoader__.load({
         selectionMenu: '选中右键菜单',
         addToChat: '粘贴到对话',
         newChat: '粘贴到新会话',
+        currentChat: '粘贴到当前会话',
         recentChat: '粘贴到最近会话',
         previewActions: '预览操作',
         hotReload: '预览自动刷新',
@@ -1147,6 +1148,7 @@ window.__ModuleLoader__.load({
         selectionMenu: '選取右鍵選單',
         addToChat: '貼到對話',
         newChat: '貼到新對話',
+        currentChat: '貼到目前對話',
         recentChat: '貼到最近對話',
         previewActions: '預覽操作',
         hotReload: '預覽自動重新整理',
@@ -1177,6 +1179,7 @@ window.__ModuleLoader__.load({
         selectionMenu: 'Selection context menu',
         addToChat: 'Paste into conversation',
         newChat: 'Paste into new conversation',
+        currentChat: 'Paste into current conversation',
         recentChat: 'Paste into recent conversation',
         previewActions: 'Preview actions',
         hotReload: 'Auto-refresh previews',
@@ -1207,6 +1210,7 @@ window.__ModuleLoader__.load({
         selectionMenu: 'قائمة سياق التحديد',
         addToChat: 'لصق في المحادثة',
         newChat: 'لصق في محادثة جديدة',
+        currentChat: 'لصق في المحادثة الحالية',
         recentChat: 'لصق في أحدث محادثة',
         previewActions: 'إجراءات المعاينة',
         hotReload: 'تحديث المعاينات تلقائيًا',
@@ -1237,6 +1241,7 @@ window.__ModuleLoader__.load({
         selectionMenu: 'Kontextmenü für Auswahl',
         addToChat: 'In Gespräch einfügen',
         newChat: 'In neues Gespräch einfügen',
+        currentChat: 'In aktuelles Gespräch einfügen',
         recentChat: 'In letztes Gespräch einfügen',
         previewActions: 'Vorschauaktionen',
         hotReload: 'Vorschauen automatisch aktualisieren',
@@ -1267,6 +1272,7 @@ window.__ModuleLoader__.load({
         selectionMenu: 'Menú contextual de selección',
         addToChat: 'Pegar en la conversación',
         newChat: 'Pegar en una conversación nueva',
+        currentChat: 'Pegar en la conversación actual',
         recentChat: 'Pegar en la conversación reciente',
         previewActions: 'Acciones de vista previa',
         hotReload: 'Actualizar vistas previas automáticamente',
@@ -1297,6 +1303,7 @@ window.__ModuleLoader__.load({
         selectionMenu: 'Menu contextuel de sélection',
         addToChat: 'Coller dans la conversation',
         newChat: 'Coller dans une nouvelle conversation',
+        currentChat: 'Coller dans la conversation actuelle',
         recentChat: 'Coller dans la conversation récente',
         previewActions: 'Actions d’aperçu',
         hotReload: 'Actualiser les aperçus automatiquement',
@@ -1327,6 +1334,7 @@ window.__ModuleLoader__.load({
         selectionMenu: 'चयन संदर्भ मेनू',
         addToChat: 'बातचीत में पेस्ट करें',
         newChat: 'नई बातचीत में पेस्ट करें',
+        currentChat: 'वर्तमान बातचीत में पेस्ट करें',
         recentChat: 'हाल की बातचीत में पेस्ट करें',
         previewActions: 'पूर्वावलोकन क्रियाएँ',
         hotReload: 'पूर्वावलोकन स्वतः रीफ़्रेश करें',
@@ -1357,6 +1365,7 @@ window.__ModuleLoader__.load({
         selectionMenu: 'Menu klik kanan pilihan',
         addToChat: 'Tempel ke percakapan',
         newChat: 'Tempel ke percakapan baru',
+        currentChat: 'Tempel ke percakapan saat ini',
         recentChat: 'Tempel ke percakapan terbaru',
         previewActions: 'Tindakan pratinjau',
         hotReload: 'Segarkan pratinjau otomatis',
@@ -1387,6 +1396,7 @@ window.__ModuleLoader__.load({
         selectionMenu: 'Menu contestuale della selezione',
         addToChat: 'Incolla nella conversazione',
         newChat: 'Incolla in una nuova conversazione',
+        currentChat: 'Incolla nella conversazione corrente',
         recentChat: 'Incolla nella conversazione recente',
         previewActions: 'Azioni di anteprima',
         hotReload: 'Aggiorna automaticamente le anteprime',
@@ -1417,6 +1427,7 @@ window.__ModuleLoader__.load({
         selectionMenu: '選択範囲の右クリックメニュー',
         addToChat: '会話に貼り付け',
         newChat: '新しい会話に貼り付け',
+        currentChat: '現在の会話に貼り付け',
         recentChat: '最近の会話に貼り付け',
         previewActions: 'プレビュー操作',
         hotReload: 'プレビューを自動更新',
@@ -1447,6 +1458,7 @@ window.__ModuleLoader__.load({
         selectionMenu: '선택 영역 우클릭 메뉴',
         addToChat: '대화에 붙여넣기',
         newChat: '새 대화에 붙여넣기',
+        currentChat: '현재 대화에 붙여넣기',
         recentChat: '최근 대화에 붙여넣기',
         previewActions: '미리보기 작업',
         hotReload: '미리보기 자동 새로고침',
@@ -1477,6 +1489,7 @@ window.__ModuleLoader__.load({
         selectionMenu: 'Contextmenu voor selectie',
         addToChat: 'In gesprek plakken',
         newChat: 'Plakken in nieuw gesprek',
+        currentChat: 'Plakken in het huidige gesprek',
         recentChat: 'Plakken in recent gesprek',
         previewActions: 'Voorbeeldacties',
         hotReload: 'Voorbeelden automatisch vernieuwen',
@@ -1507,6 +1520,7 @@ window.__ModuleLoader__.load({
         selectionMenu: 'Menu kontekstowe zaznaczenia',
         addToChat: 'Wklej do rozmowy',
         newChat: 'Wklej do nowej rozmowy',
+        currentChat: 'Wklej do bieżącej rozmowy',
         recentChat: 'Wklej do ostatniej rozmowy',
         previewActions: 'Działania podglądu',
         hotReload: 'Automatyczne odświeżanie podglądów',
@@ -1537,6 +1551,7 @@ window.__ModuleLoader__.load({
         selectionMenu: 'Menu de contexto da seleção',
         addToChat: 'Colar na conversa',
         newChat: 'Colar em nova conversa',
+        currentChat: 'Colar na conversa atual',
         recentChat: 'Colar na conversa recente',
         previewActions: 'Ações de pré-visualização',
         hotReload: 'Atualizar visualizações automaticamente',
@@ -1567,6 +1582,7 @@ window.__ModuleLoader__.load({
         selectionMenu: 'Контекстное меню выделения',
         addToChat: 'Вставить в диалог',
         newChat: 'Вставить в новый диалог',
+        currentChat: 'Вставить в текущий диалог',
         recentChat: 'Вставить в недавний диалог',
         previewActions: 'Действия предпросмотра',
         hotReload: 'Автообновление предпросмотров',
@@ -1597,6 +1613,7 @@ window.__ModuleLoader__.load({
         selectionMenu: 'เมนูคลิกขวาของข้อความที่เลือก',
         addToChat: 'วางในบทสนทนา',
         newChat: 'วางในบทสนทนาใหม่',
+        currentChat: 'วางในบทสนทนาปัจจุบัน',
         recentChat: 'วางในบทสนทนาล่าสุด',
         previewActions: 'การดำเนินการตัวอย่าง',
         hotReload: 'รีเฟรชตัวอย่างอัตโนมัติ',
@@ -1627,6 +1644,7 @@ window.__ModuleLoader__.load({
         selectionMenu: 'Seçim sağ tık menüsü',
         addToChat: 'Konuşmaya yapıştır',
         newChat: 'Yeni konuşmaya yapıştır',
+        currentChat: 'Geçerli konuşmaya yapıştır',
         recentChat: 'Son konuşmaya yapıştır',
         previewActions: 'Önizleme eylemleri',
         hotReload: 'Önizlemeleri otomatik yenile',
@@ -1657,6 +1675,7 @@ window.__ModuleLoader__.load({
         selectionMenu: 'Menu chuột phải vùng chọn',
         addToChat: 'Dán vào cuộc trò chuyện',
         newChat: 'Dán vào cuộc trò chuyện mới',
+        currentChat: 'Dán vào cuộc trò chuyện hiện tại',
         recentChat: 'Dán vào cuộc trò chuyện gần đây',
         previewActions: 'Thao tác xem trước',
         hotReload: 'Tự động làm mới bản xem trước',
@@ -3709,7 +3728,7 @@ window.__ModuleLoader__.load({
     /** The plugin's own preview tab type up to 0.3.x, retired in 0.4.0. */
     const LEGACY_PREVIEW_KIND = 'files-workbench-preview'
     const STORAGE_KEY = 'dsh-files-workbench.state.v1'
-    const PLUGIN_VERSION = '0.38.1'
+    const PLUGIN_VERSION = '0.39.0'
     /** The npm package name, also the id the Plugins panel knows the bundle by. */
     const PACKAGE_NAME = 'dsh-files-workbench'
     const CURRENT_KEY = 'current'
@@ -4663,7 +4682,7 @@ window.__ModuleLoader__.load({
     /* ----------------------------------------------------------------- apply */
 
     return {
-      inject: ['slots', 'locale', 'sidebarRight', 'sidebarRightTabs', 'contextMenus', 'sessions', 'workspaces', 'uiWorkspace', 'remote', 'remote.workspaceFiles'],
+      inject: ['slots', 'locale', 'sidebarRight', 'sidebarRightTabs', 'contextMenus', 'sessions', 'uiSession', 'workspaces', 'uiWorkspace', 'remote', 'remote.workspaceFiles'],
       apply(ctx) {
         const t = ctx.locale.bind(NS)
         const rtlOf = () => {
@@ -8608,7 +8627,7 @@ window.__ModuleLoader__.load({
           /* The conversation rows follow the addToChat switch; the right-click
            * takeover itself is the selectionMenu switch's job, so with this one
            * off the menu still offers the copy row. */
-          if (getSnapshot().features?.addToChat !== false) actions.push(...navChatActions(value, quote))
+          if (getSnapshot().features?.addToChat !== false) actions.push(...navChatActions(value, quote, { current: true }))
           return actions
         }
 
@@ -8633,7 +8652,7 @@ window.__ModuleLoader__.load({
           if (state.features?.addToChat !== false) {
             const selection = navSelectionForPath(value.path, value.tabId)
             if (selection !== undefined) {
-              actions.push(...navChatActions(selection, navSelectionQuote(selection)))
+              actions.push(...navChatActions(selection, navSelectionQuote(selection), { current: true }))
             } else if (value.source === 'table') {
               /* The spreadsheet has no DOM selection: quote the range the
                * host itself copied, and fall back to the path alone. */
@@ -8642,9 +8661,9 @@ window.__ModuleLoader__.load({
                 if (capture !== undefined) return navTableQuote(value.path, capture.text)
                 navTableFailure()
                 return navFileQuote(value)
-              }))
+              }, { current: true }))
             } else {
-              actions.push(...navChatActions(value, navFileQuote(value)))
+              actions.push(...navChatActions(value, navFileQuote(value), { current: true }))
             }
           }
           return actions
@@ -8813,13 +8832,8 @@ window.__ModuleLoader__.load({
           }
         }
 
-        /** Switch the UI to one session and append a quote to its composer. */
-        async function navAddQuoteToSession(sessionId, quote) {
-          try {
-            ctx.uiWorkspace.openSession(sessionId)
-          } catch (_error) {
-            /* Navigation is best effort; the composer wait decides the outcome. */
-          }
+        /** Wait for one session's composer and append a quote without navigating. */
+        async function navInsertQuoteToSession(sessionId, quote) {
           const started = Date.now()
           for (;;) {
             const input = navComposerFor(sessionId)
@@ -8836,6 +8850,52 @@ window.__ModuleLoader__.load({
             if (Date.now() - started > NAV_CHAT_WAIT_MS) return false
             await new Promise(resolve => setTimeout(resolve, 50))
           }
+        }
+
+        /** Switch the UI to one session and append a quote to its composer. */
+        async function navAddQuoteToSession(sessionId, quote) {
+          try {
+            ctx.uiWorkspace.openSession(sessionId)
+          } catch (_error) {
+            /* Navigation is best effort; the composer wait decides the outcome. */
+          }
+          return navInsertQuoteToSession(sessionId, quote)
+        }
+
+        /** The Session currently displayed by the main view, when it can be known. */
+        function navMainSessionId() {
+          let list
+          try {
+            list = ctx.sessions.list.getSnapshot()
+          } catch (_error) {
+            return undefined
+          }
+          if (list === null || list === undefined || list.byId === undefined) return undefined
+          const main = Object.keys(list.byId).filter(id => {
+            const row = list.byId[id]
+            return row !== null && row !== undefined && (row.retainedBy?.mainView ?? 0) > 0
+          })
+          if (main.length === 0) return undefined
+          /* Replacing the main view can briefly retain two Sessions. The
+           * host's session adapter names the one the screen now shows. */
+          let key
+          try {
+            key = ctx.uiSession?.adapter?.current?.getSnapshot?.().key
+          } catch (_error) {
+            key = undefined
+          }
+          if (typeof key === 'string' && main.includes(key)) return key
+          return main.length === 1 ? main[0] : undefined
+        }
+
+        /** Append a quote to the Session shown in the main view, without navigating. */
+        async function navAddToCurrentChat(quote) {
+          const sessionId = navMainSessionId()
+          if (sessionId === undefined) {
+            navChatFailure()
+            return
+          }
+          if (await navInsertQuoteToSession(sessionId, quote) !== true) navChatFailure()
         }
 
         /** The most recent conversation of the same project as one session. */
@@ -8910,14 +8970,24 @@ window.__ModuleLoader__.load({
           if (await navAddQuoteToSession(sessionId, quote) !== true) navChatFailure()
         }
 
-        /* The two conversation entries are FLAT menu rows shared by both
-         * menus: a submenu would make the reader go two levels deep for a
-         * three-item list (copy / new conversation / recent conversation). */
-        function navChatActions(value, quote) {
+        /* Conversation entries are FLAT menu rows shared by the preview and
+         * workspace-tree menus: a submenu would make the reader go two levels
+         * deep for a short list. Current is opt-in because the host's own
+         * "Add to chat" already covers the file menu. */
+        function navChatActions(value, quote, options) {
           /* A lazy quote lets a spreadsheet action read the captured range at
            * click time, before anything awaits or switches the session. */
           const quoteOf = typeof quote === 'function' ? quote : () => quote
-          return [
+          const actions = []
+          if (options?.current === true && navMainSessionId() !== undefined) {
+            actions.push({
+              id: 'current-chat',
+              label: navMenuText('currentChat'),
+              icon: { key: NAV_ICON_CHAT },
+              run: () => { void navAddToCurrentChat(quoteOf()) },
+            })
+          }
+          actions.push(
             {
               id: 'new-chat',
               label: navMenuText('newChat'),
@@ -8930,7 +9000,8 @@ window.__ModuleLoader__.load({
               icon: { key: NAV_ICON_CHAT },
               run: () => { void navAddToRecentChat(value, quoteOf()) },
             },
-          ]
+          )
+          return actions
         }
 
         /** An absolute target path; a workspace-relative one joins the session cwd. */
@@ -8959,10 +9030,14 @@ window.__ModuleLoader__.load({
           if (session === undefined || session === null) return []
           const path = navMenuPath(session, value.path)
           if (path === '') return []
-          return navChatActions({ sessionId: value.sessionId, path }, navEntryQuote(path, directory))
+          return navChatActions(
+            { sessionId: value.sessionId, path },
+            navEntryQuote(path, directory),
+            { current: directory },
+          )
         }
 
-        /** Register the two conversation rows on the host's file and directory menus. */
+        /** Register the conversation rows on the host's file and directory menus. */
         function navRegisterEntryMenus() {
           return [['file', false], ['directory', true]].map(([kind, directory]) => ctx.contextMenus.register({
             id: 'dsh-files-workbench/' + kind + '-conversation', target: kind, order: 300,

@@ -403,6 +403,13 @@ test('code navigation uses the Host bridge and never takes over the preview', ()
   // conversation — with no nested submenu for the two conversation targets.
   assert.ok(client.includes("id: 'new-chat'"))
   assert.ok(client.includes("id: 'recent-chat'"))
+  assert.ok(client.includes("id: 'current-chat'"), 'current-conversation row is missing')
+  assert.ok(client.includes("navMenuText('currentChat')"), 'current-conversation label is missing')
+  assert.ok(client.includes('function navMainSessionId()'), 'main-view Session lookup is missing')
+  assert.ok(client.includes('function navAddToCurrentChat('), 'current-conversation insertion is missing')
+  assert.ok(client.includes('retainedBy?.mainView'), 'main-view access must use the public Session snapshot')
+  assert.ok(client.includes('ctx.uiSession?.adapter?.current?.getSnapshot?.().key'), 'current binding tie-breaker is missing')
+  assert.match(client, /navChatActions\(value, quote, \{ current: true \}\)/)
   assert.ok(!client.includes('children: navChatActions'))
   assert.ok(client.includes("const NAV_RESOLVE_ROUTE = '/files-workbench/resolve'"))
   assert.ok(client.includes('navResolveFileAddress'))
@@ -551,6 +558,11 @@ test('workspace files and directories offer the conversation rows', () => {
   // The rows are the shared new-chat/recent-chat actions, not a second copy.
   assert.ok(client.includes("id: 'new-chat'"))
   assert.ok(client.includes("id: 'recent-chat'"))
+  assert.ok(client.includes("id: 'current-chat'"))
+  assert.match(client, /navChatActions\([\s\S]{0,120}\{ current: directory \}/)
+  // The host's own Add to chat already owns the file menu: only a directory
+  // passes current=true at this call site.
+  assert.match(client, /return navChatActions\(\s*\{ sessionId: value\.sessionId, path \},\s*navEntryQuote\(path, directory\),\s*\{ current: directory \},\s*\)/)
   // A directory quote says so instead of passing itself off as a file.
   assert.ok(client.includes("directory ? name + '/' : name"))
 })
