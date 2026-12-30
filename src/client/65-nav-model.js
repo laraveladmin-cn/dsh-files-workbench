@@ -182,9 +182,11 @@
           const rest = address.slice(head.length)
           if (!rest.startsWith('session/')) return undefined
           const tail = rest.slice('session/'.length)
-          const cut = tail.indexOf('/')
+          const end = tail.search(/[?#]/)
+          const clean = end === -1 ? tail : tail.slice(0, end)
+          const cut = clean.indexOf('/')
           if (cut < 0) return undefined
-          const encoded = tail.slice(cut + 1)
+          const encoded = clean.slice(cut + 1)
           if (encoded === '') return undefined
           return encoded.split('/').map(segment => {
             try {
@@ -193,6 +195,34 @@
               return segment
             }
           }).join('/')
+        }
+
+        /**
+         * The non-local execution host one Session file address selects with
+         * `?host=<id>`. Local addresses and invalid encodings yield undefined,
+         * so the workspace-files Remote keeps its local default.
+         * @param address - `dsh-resource://file/session/<id>/<encoded path>[?host=<id>]`.
+         * @param prefix - the resource scheme prefix; the runtime passes its own.
+         * @returns the decoded host id, or undefined for a local/foreign address.
+         */
+        function navAddressHostOf(address, prefix) {
+          const head = typeof prefix === 'string' && prefix !== '' ? prefix : 'dsh-resource://file/'
+          if (typeof address !== 'string' || !address.startsWith(head + 'session/')) return undefined
+          const rest = address.slice(head.length + 'session/'.length)
+          const end = rest.search(/[?#]/)
+          if (end === -1 || rest[end] !== '?') return undefined
+          const hash = rest.indexOf('#', end + 1)
+          const query = rest.slice(end + 1, hash === -1 ? undefined : hash)
+          for (const part of query.split('&')) {
+            if (!part.startsWith('host=')) continue
+            try {
+              const decoded = decodeURIComponent(part.slice(5))
+              return decoded === '' ? undefined : decoded
+            } catch (_error) {
+              return undefined
+            }
+          }
+          return undefined
         }
 
         /**

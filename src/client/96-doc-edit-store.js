@@ -92,8 +92,11 @@
         return { ok: false, code: 'unavailable' }
       }
       try {
+        /* `contentId` keeps the execution host the editor was opened through;
+         * DSH 0.4.0 reads require a WorkspaceLocation, not a bare path. */
+        const location = workspaceFileLocation(session.path, navAddressHostOf(session.contentId, FILE_PREFIX))
         const result = await service.readBytes(
-          session.sessionId, session.path,
+          session.sessionId, location,
           { range: { offset: 0, length: DOC_EDIT_MAX_BYTES + 1 } },
           session._abort.signal,
         )

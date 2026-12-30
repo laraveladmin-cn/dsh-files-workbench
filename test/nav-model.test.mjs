@@ -22,6 +22,7 @@ const factory = new Function(`${source}\nreturn {
   navColumnForToken,
   navClampPosition,
   navAddressPathOf,
+  navAddressHostOf,
   navAddressSessionOf,
   navDedupeLocations,
   navMessageKeyFor,
@@ -103,6 +104,17 @@ test('a file address decodes back to its absolute path', () => {
   assert.equal(model.navAddressPathOf(windows), 'C:/x/y.ts')
   assert.equal(model.navAddressPathOf('dsh-resource://browser/session/s1/https://x'), undefined)
   assert.equal(model.navAddressPathOf(undefined), undefined)
+})
+
+test('a hosted file address keeps the host out of its path', () => {
+  const hosted = 'dsh-resource://file/session/session-1//Users/a%20b/openapi.yaml?host=dev-01'
+  assert.equal(model.navAddressPathOf(hosted), '/Users/a b/openapi.yaml')
+  assert.equal(model.navAddressHostOf(hosted), 'dev-01')
+  assert.equal(model.navAddressHostOf('dsh-resource://file/session/session-1//Users/a%20b/openapi.yaml'), undefined)
+  assert.equal(model.navAddressHostOf('dsh-resource://file/session/session-1//a%3Fb.yaml?host=dev%2D02'), 'dev-02')
+  assert.equal(model.navAddressPathOf('dsh-resource://file/session/session-1//a%3Fb.yaml?host=dev%2D02'), '/a?b.yaml')
+  assert.equal(model.navAddressHostOf('dsh-resource://file/session/session-1//a.yaml?host=%E0%A4%A'), undefined)
+  assert.equal(model.navAddressHostOf('dsh-resource://file/session/session-1//a.yaml?host='), undefined)
 })
 
 test('a file address also names the Session that authorizes it', () => {

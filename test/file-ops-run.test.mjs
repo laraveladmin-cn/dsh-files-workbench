@@ -16,8 +16,11 @@ const read = name => readFileSync(join(ROOT, 'src/client', name), 'utf8')
 function harness(workspace) {
   const encode = value => Array.from(value).map(byte => String.fromCharCode(byte)).join('')
   const bytesOf = text => new TextEncoder().encode(text)
+  const calls = []
   const remote = {
-    async list(sessionId, absPath) {
+    async list(sessionId, location) {
+      calls.push({ method: 'list', sessionId, location })
+      const absPath = location.path
       const rel = absPath === workspace.root ? '' : absPath.slice(workspace.root.length + 1)
       const prefix = rel === '' ? '' : rel + '/'
       const byName = new Map()
@@ -40,7 +43,9 @@ function harness(workspace) {
       const entries = [...byName.values()]
       return { ok: true, value: { path: workspace.resolved[rel] ?? rel, entries, truncated: false } }
     },
-    async readBytes(sessionId, absPath, options) {
+    async readBytes(sessionId, location, options) {
+      calls.push({ method: 'readBytes', sessionId, location, options })
+      const absPath = location.path
       const rel = absPath === workspace.root ? '' : absPath.slice(workspace.root.length + 1)
       const entry = workspace.files[rel]
       if (entry === undefined) {
@@ -88,14 +93,16 @@ function harness(workspace) {
     'ctx', 'navActiveLocale', 'FILE_PREFIX', 'navAddressPathOf', 'sessionKey', 'getSnapshot',
     'rememberPreview', 'openInPreviewPane', 'largePendingOpen', 'LARGE_PREVIEW_KIND', 'fileAddressOf',
     'navShowToast', 'subscribe', 'openFileOps', 'fetch',
+    'workspaceFileLocation',
     `${source}
 return { fileOpsScanDirectory, fileOpsApplyReplace, fileOpsSplitLines: undefined }`,
   )(
     ctx, () => 'en', 'dsh-resource://file/', () => undefined, id => id ?? 'current', () => ({ previews: {}, pins: {} }),
     () => {}, () => false, new Set(), 'files-workbench-large-preview', () => 'dsh-resource://file/x',
     () => {}, () => () => {}, () => {}, fetchStub,
+    (path, hostId) => typeof hostId === 'string' && hostId !== '' ? { path, hostId } : { path },
   )
-  return { api, workspace, posts, encode }
+  return { api, workspace, posts, calls, encode }
 }
 
 function workspaceFixture() {
@@ -117,7 +124,7 @@ function workspaceFixture() {
 
 test('recursive scan respects default ignores, .gitignore, hidden, binary and size caps', async () => {
   const workspace = workspaceFixture()
-  const { api } = harness(workspace)
+  const { api, calls } = harness(workspace)
   const result = await api.fileOpsScanDirectory('s1', '/ws', {
     query: 'foo',
     caseSensitive: false,
@@ -136,6 +143,12 @@ test('recursive scan respects default ignores, .gitignore, hidden, binary and si
   assert.ok(result.ignored >= 4, `ignored ${result.ignored}`)
   assert.equal(result.skippedBinary, 1)
   assert.ok(result.skippedTooLarge >= 1)
+  assert.ok(calls.length > 0)
+  for (const call of calls) {
+    assert.equal(typeof call.location, 'object')
+    assert.equal(typeof call.location.path, 'string')
+    assert.equal(Object.hasOwn(call.location, 'hostId'), false)
+  }
   const a = result.groups.find(group => group.rel === 'a.js')
   assert.equal(a.matches[0].line, 1)
   assert.equal(a.matches[0].column, 7)

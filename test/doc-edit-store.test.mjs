@@ -15,6 +15,9 @@ const FILE_OPS_SRC = read('96-file-ops-model.js')
 const MODEL_SRC = read('96-doc-edit-model.js')
 const STRINGS_SRC = read('96-doc-edit-strings.js')
 const STORE_SRC = read('96-doc-edit-store.js')
+const helperSource = read('64-addresses.js') + '\n' + read('65-nav-model.js')
+const helpers = new Function('FILE_PREFIX', `${helperSource}
+return { workspaceFileLocation, navAddressHostOf }`)('dsh-resource://file/')
 const encoder = new TextEncoder()
 const decoder = new TextDecoder('utf-8', { ignoreBOM: true })
 const bytesOf = text => encoder.encode(text)
@@ -35,15 +38,17 @@ function harness(initialFiles = {}) {
     },
   }
   const posts = []
+  const reads = []
   const toasts = []
   let postOverride
   let readOverride
   const ctx = {
     remote: {
       workspaceFiles: {
-        async readBytes(sessionId, path, options, signal) {
-          if (readOverride !== undefined) return readOverride(sessionId, path, options, signal)
-          const entry = files[path]
+        async readBytes(sessionId, location, options, signal) {
+          reads.push({ sessionId, location, options })
+          if (readOverride !== undefined) return readOverride(sessionId, location, options, signal)
+          const entry = files[location.path]
           if (entry === undefined) return { ok: false, error: { code: 'workspace-file/not-found' } }
           const start = options?.range?.offset ?? 0
           const length = options?.range?.length ?? entry.data.length
@@ -81,11 +86,13 @@ function harness(initialFiles = {}) {
   ]
   const api = new Function(
     'ctx', 'getSnapshot', 'subscribe', 'fileOpsPost', 'navShowToast', 'navActiveLocale',
+    'FILE_PREFIX', 'workspaceFileLocation', 'navAddressHostOf',
     `${source}\nreturn { ${names.join(', ')} }`,
-  )(ctx, () => state, () => () => {}, fileOpsPost, text => { toasts.push(text) }, () => 'en')
+  )(ctx, () => state, () => () => {}, fileOpsPost, text => { toasts.push(text) }, () => 'en',
+    'dsh-resource://file/', helpers.workspaceFileLocation, helpers.navAddressHostOf)
   const noPost = async () => { postOverride = () => undefined }
   return {
-    api, files, posts, toasts, state,
+    api, files, posts, reads, toasts, state,
     setAutoSave(value) {
       state.features.autoSave = value
       api.docEditAutoSaveChanged()
@@ -93,12 +100,12 @@ function harness(initialFiles = {}) {
     setPostOverride(fn) { postOverride = fn },
     setReadOverride(fn) { readOverride = fn },
     noPost,
-    open(tabId = 'tab1', path = '/ws/a.js') {
-      const session = api.docEditOpen({ sessionId: 's1', tabId, path, contentId: 'addr:' + path })
+    open(tabId = 'tab1', path = '/ws/a.js', contentId = 'addr:' + path) {
+      const session = api.docEditOpen({ sessionId: 's1', tabId, path, contentId })
       return session
     },
-    async openLoaded(tabId = 'tab1', path = '/ws/a.js') {
-      const session = this.open(tabId, path)
+    async openLoaded(tabId = 'tab1', path = '/ws/a.js', contentId = 'addr:' + path) {
+      const session = this.open(tabId, path, contentId)
       await api.docEditLoad(session)
       return session
     },
@@ -109,9 +116,9 @@ test('load uses original bytes; manual save preserves BOM, CRLF and guarded vers
   const h = harness({ '/ws/a.js': '\ufeffconst a = 1;\r\nconst b = 2;\r\n' })
   h.setAutoSave(false)
   let ranges = []
-  h.setReadOverride((sessionId, path, options) => {
+  h.setReadOverride((sessionId, location, options) => {
     ranges.push(options.range.length)
-    const entry = h.files[path]
+    const entry = h.files[location.path]
     const body = entry.data.slice(0, options.range.length)
     return Promise.resolve({
       ok: true,
@@ -142,6 +149,26 @@ test('load uses original bytes; manual save preserves BOM, CRLF and guarded vers
   assert.equal(snapshot.dirty, false)
   assert.equal(snapshot.status, 'saved')
   assert.equal(snapshot.savedEver, true)
+})
+
+test('original-byte reads send a WorkspaceLocation and keep the host from the address', async () => {
+  const h = harness({ '/ws/a.yaml': 'openapi: 3.1.0\n' })
+  h.setAutoSave(false)
+  const session = await h.openLoaded(
+    'tabHosted', '/ws/a.yaml',
+    'dsh-resource://file/session/s1//ws/a.yaml?host=dev-01',
+  )
+  assert.equal(session.getSnapshot().phase, 'editing')
+  assert.equal(h.reads.length, 1)
+  assert.equal(h.reads[0].sessionId, 's1')
+  assert.deepEqual(h.reads[0].location, { path: '/ws/a.yaml', hostId: 'dev-01' })
+  assert.equal(h.reads[0].options.range.length, 1024 * 1024 + 1)
+
+  const local = harness({ '/ws/b.yaml': 'x: 1\n' })
+  local.setAutoSave(false)
+  await local.openLoaded('tabLocal', '/ws/b.yaml')
+  assert.deepEqual(local.reads[0].location, { path: '/ws/b.yaml' })
+  assert.equal(Object.hasOwn(local.reads[0].location, 'hostId'), false)
 })
 
 test('auto-save is on by default, debounces edits, turns off for manual saves, and reschedules when re-enabled', async () => {

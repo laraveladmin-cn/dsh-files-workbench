@@ -441,7 +441,7 @@
           if (event.defaultPrevented || event.isComposing || event.repeat || event.altKey || event.shiftKey) return
           if (!(event.metaKey || event.ctrlKey)) return
           const key = event.key.toLowerCase()
-          if (key !== 'c' && key !== 'x' && key !== 'v') return
+          if (key !== 'c' && key !== 'x' && key !== 'v' && key !== 'a') return
           if (fileOpsEditableNode(event.target) || fileOpsEditableNode(document.activeElement)) return
           const dialog = getSnapshot().fileOps
           if (dialog !== null && dialog !== undefined) return
@@ -457,7 +457,23 @@
             void fileOpsPasteInto(target.sessionId, directory)
             return
           }
+          if (key === 'a') {
+            event.preventDefault()
+            const selected = fileOpsSelectionSelectAll(target.navigator)
+            if (selected.length > 0) {
+              fileOpsNotify(fileOpsText('selectedCount', { count: selected.length }), true)
+            }
+            return
+          }
           event.preventDefault()
+          const selected = fileOpsSelectionEntriesForClipboard(target)
+          if (selected.length > 1) {
+            const normalized = fileOpsSelectionActionEntries(selected, target.sessionId)
+            if (normalized !== null && normalized.length > 0) {
+              fileOpsClipboardSetMany(key === 'x' ? 'cut' : 'copy', target.sessionId, normalized)
+            }
+            return
+          }
           fileOpsClipboardSet(key === 'x' ? 'cut' : 'copy', {
             sessionId: target.sessionId, path: target.path, isDirectory: target.isDirectory === true,
           })
@@ -476,6 +492,7 @@
             disposers.push(() => target.removeEventListener(type, handler, capture === true))
           }
           const onPointerDown = event => {
+            fileOpsSelectionPointerDown(event)
             const navigator = fileOpsScopedSelector(event.target, '[data-files-navigator]')
             if (navigator === null) {
               fileOpsLastTreeTarget = null
@@ -493,8 +510,11 @@
           const onDragEnd = () => fileOpsFinishDragSession()
           listen(document, 'pointerdown', onPointerDown, true)
           listen(document, 'focusin', onFocusIn, true)
+          listen(document, 'click', fileOpsSelectionClickCapture, true)
           listen(document, 'contextmenu', fileOpsBlankContextMenu)
+          listen(document, 'contextmenu', fileOpsSelectionContextMenuCapture, true)
           listen(document, 'keydown', fileOpsTreeKeyDown)
+          listen(document, 'keydown', fileOpsSelectionKeyDownCapture, true)
           listen(document, 'dragenter', fileOpsHandleDocumentFileDrag, true)
           listen(document, 'dragover', fileOpsHandleDocumentFileDrag, true)
           listen(document, 'dragleave', fileOpsHandleDocumentFileDragLeave, true)
@@ -513,6 +533,7 @@
                 mounted = next
                 fileOpsClipboardClear()
                 fileOpsLastTreeTarget = null
+                fileOpsSelectionReset()
                 fileOpsFinishDragSession()
               })
             }
@@ -520,6 +541,7 @@
           if (typeof offMounted === 'function') disposers.push(offMounted)
           fileOpsClipboardClear()
           fileOpsLastTreeTarget = null
+          fileOpsSelectionReset()
           fileOpsFinishDragSession()
           return () => {
             for (const dispose of disposers.splice(0).reverse()) {
@@ -528,5 +550,6 @@
             fileOpsFinishDragSession()
             fileOpsClipboardClear()
             fileOpsLastTreeTarget = null
+            fileOpsSelectionTeardown()
           }
         }

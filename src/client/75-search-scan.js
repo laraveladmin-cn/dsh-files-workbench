@@ -52,7 +52,7 @@
             const sessionId = navAddressSessionOf(tab.contentId, FILE_PREFIX) ?? tab.sessionId
             const path = navAddressPathOf(tab.contentId, FILE_PREFIX)
             if (typeof sessionId !== 'string' || typeof path !== 'string' || path === '') return undefined
-            return { sessionId, path, address: tab.contentId }
+            return { sessionId, path, address: tab.contentId, hostId: navAddressHostOf(tab.contentId, FILE_PREFIX) }
           } catch (_error) {
             return undefined
           }
@@ -107,7 +107,10 @@
             const controller = new AbortController()
             scan.controller = controller
             const timer = setTimeout(() => { try { controller.abort() } catch (_error) { /* gone */ } }, LARGE_PREVIEW_TIMEOUT_MS)
-            const attempt = length => largeReadWindow(source.sessionId, source.path, scan.offset, length, controller.signal).catch(error => {
+            const hostId = source.hostId ?? (typeof source.address === 'string'
+              ? navAddressHostOf(source.address, FILE_PREFIX)
+              : undefined)
+            const attempt = length => largeReadWindow(source.sessionId, source.path, scan.offset, length, controller.signal, hostId).catch(error => {
               if (error !== null && typeof error === 'object'
                 && error.code === 'workspace-file/too-large'
                 && length > LARGE_PREVIEW_MIN_BYTES) {

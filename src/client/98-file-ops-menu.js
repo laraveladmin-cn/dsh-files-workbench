@@ -59,8 +59,67 @@
             failureLabel: fileOpsText('errIo'),
             run: () => fileOpsPasteInto(value.sessionId, fileOpsAbsolutePath(value.sessionId, value.path)),
           })
+          /* A multi-selection right-click works on the whole selected set.
+           * Only the rows shown in the tree are used; descendants of a
+           * selected directory collapse into that directory before actions. */
+          const batchSelectionFor = value => {
+            if (typeof fileOpsContextBatchEntries !== 'function') return null
+            const entries = fileOpsContextBatchEntries(value)
+            if (entries.length <= 1) return null
+            const normalized = fileOpsSelectionNormalize(entries, {
+              platform: fileOpsPlatform(),
+              root: fileOpsSessionCwd(value.sessionId),
+            })
+            return normalized.length > 0 ? normalized : null
+          }
+          const batchActions = (value, entries) => [
+            {
+              id: 'cut',
+              label: fileOpsText('cutSelection', { count: entries.length }),
+              icon: { key: FILE_OPS_ICON_CUT },
+              failureLabel: fileOpsText('errIo'),
+              run: () => {
+                const normalized = fileOpsSelectionActionEntries(entries, value.sessionId)
+                if (normalized !== null && normalized.length > 0) {
+                  fileOpsClipboardSetMany('cut', value.sessionId, normalized)
+                }
+              },
+            },
+            {
+              id: 'copy',
+              label: fileOpsText('copySelection', { count: entries.length }),
+              icon: { key: FILE_OPS_ICON_COPY },
+              failureLabel: fileOpsText('errIo'),
+              run: () => {
+                const normalized = fileOpsSelectionActionEntries(entries, value.sessionId)
+                if (normalized !== null && normalized.length > 0) {
+                  fileOpsClipboardSetMany('copy', value.sessionId, normalized)
+                }
+              },
+            },
+            {
+              id: 'delete',
+              label: fileOpsText('deleteSelection', { count: entries.length }),
+              icon: { key: FILE_OPS_ICON_DELETE },
+              danger: true,
+              failureLabel: fileOpsText('errIo'),
+              run: () => {
+                const normalized = fileOpsSelectionActionEntries(entries, value.sessionId)
+                if (normalized === null || normalized.length === 0) return
+                openFileOps({
+                  mode: 'delete',
+                  sessionId: value.sessionId,
+                  path: normalized[0].path,
+                  isDirectory: normalized.length === 1 ? normalized[0].isDirectory === true : false,
+                  targets: normalized,
+                })
+              },
+            },
+          ]
           const resolveFile = value => {
             if (!validValue(value)) return []
+            const batch = batchSelectionFor(value)
+            if (batch !== null) return batchActions(value, batch)
             return [
               cutAction(value, false),
               copyAction(value, false),
@@ -83,6 +142,8 @@
           }
           const resolveDirectory = value => {
             if (!validValue(value)) return []
+            const batch = batchSelectionFor(value)
+            if (batch !== null) return batchActions(value, batch)
             const isRoot = fileOpsIsWorkspaceRoot(value.sessionId, value.path)
             const actions = [
               {

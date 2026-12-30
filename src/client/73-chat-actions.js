@@ -30,7 +30,18 @@
             const input = navComposerFor(sessionId)
             if (input !== undefined) {
               try {
-                if (input.insertQuote(quote.text, quote.summary) === true) {
+                let inserted = false
+                if (Array.isArray(quote.references) && typeof input.addReferences === 'function') {
+                  const allowed = typeof input.canInsertReferences === 'function'
+                    ? input.canInsertReferences() === true
+                    : true
+                  if (allowed) inserted = input.addReferences(quote.references) === true
+                } else if (quote.quote !== undefined && quote.quote !== null && typeof input.insertQuote === 'function') {
+                  inserted = input.insertQuote(quote.quote.text, quote.quote.summary) === true
+                } else if (typeof input.insertQuote === 'function') {
+                  inserted = input.insertQuote(quote.text, quote.summary) === true
+                }
+                if (inserted) {
                   try { input.focus() } catch (_focusError) { /* focus is optional */ }
                   return true
                 }
@@ -214,16 +225,51 @@
           }
         }
 
+        /**
+         * The atomic DSH reference for one workspace entry. Files and folders
+         * use the same native chip path as the `@` picker: a folder glyph plus
+         * its trailing-slash label, serialized as `@/abs/folder/`. This is what
+         * keeps a folder in the composer visually consistent with a file.
+         */
+        function navEntryReference(path, directory) {
+          const text = typeof path === 'string' ? path : ''
+          if (text === '') return undefined
+          const name = text.replace(/[/\\]+$/, '').slice(
+            Math.max(text.replace(/[/\\]+$/, '').lastIndexOf('/'), text.replace(/[/\\]+$/, '').lastIndexOf('\\')) + 1,
+          ) || text
+          const mentionPath = directory ? text.replace(/[/\\]+$/, '') + '/' : text
+          if (/[\u0000-\u001f\u007f-\u009f"]/u.test(mentionPath)) return undefined
+          const ref = /\s/u.test(mentionPath) ? '@"' + mentionPath + '"' : '@' + mentionPath
+          return {
+            source: 'reference',
+            ref,
+            label: directory ? name + '/' : name,
+            appearance: directory ? 'folder' : 'file',
+            clipboardText: ref,
+          }
+        }
+
+        /** Prefer the native chip; keep quote insertion for hosts without folder references. */
+        function navEntryInsertion(path, directory) {
+          const quote = navEntryQuote(path, directory)
+          const reference = navEntryReference(path, directory)
+          return reference === undefined
+            ? quote
+            : { references: [reference], quote }
+        }
+
         /** The conversation rows for one workspace file or directory menu. */
         function navEntryChatActions(value, directory) {
           if (getSnapshot().features?.addToChat === false) return []
+          if (typeof fileOpsContextBatchEntries === 'function'
+            && fileOpsContextBatchEntries(value).length > 1) return []
           const session = ctx.sessions.list.getSnapshot().byId[value.sessionId]
           if (session === undefined || session === null) return []
           const path = navMenuPath(session, value.path)
           if (path === '') return []
           return navChatActions(
             { sessionId: value.sessionId, path },
-            navEntryQuote(path, directory),
+            navEntryInsertion(path, directory),
             { current: directory },
           )
         }

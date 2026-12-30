@@ -38,7 +38,7 @@
     }
 
     /** Read one bounded byte window through the host's existing file remote. */
-    function largeReadWindow(sessionId, path, offset, length, signal) {
+    function largeReadWindow(sessionId, path, offset, length, signal, hostId) {
       const service = ctx.remote === undefined ? undefined : ctx.remote.workspaceFiles
       if (service === undefined || service === null || typeof service.readBytes !== 'function') {
         const failure = new Error('workspace-files-unavailable')
@@ -48,7 +48,7 @@
       // Remote calls resolve with a RemoteResult envelope; a declared Host
       // failure (including `workspace-file/too-large`) is in `result.error`.
       try {
-        return Promise.resolve(service.readBytes(sessionId, path, { range: { offset, length } }, signal)).then(result => {
+        return Promise.resolve(service.readBytes(sessionId, workspaceFileLocation(path, hostId), { range: { offset, length } }, signal)).then(result => {
           if (result === null || typeof result !== 'object' || result.ok !== true) {
             throw result !== null && typeof result === 'object' && result.error !== undefined
               ? result.error
@@ -189,6 +189,7 @@
       const address = typeof tab.contentId === 'string' ? tab.contentId : ''
       const path = navAddressPathOf(address) ?? ''
       const sessionId = navAddressSessionOf(address) ?? ''
+      const hostId = navAddressHostOf(address, FILE_PREFIX)
       const pageKey = sessionKey(sessionId)
       const scrollRef = React.useRef(null)
       const rootRef = React.useRef(null)
@@ -250,7 +251,7 @@
         }
         cleanupRef.current = finish
         setView(previous => ({ ...previous, phase: 'loading' }))
-        const attempt = length => largeReadWindow(sessionId, path, offset, length, controller.signal).catch(error => {
+        const attempt = length => largeReadWindow(sessionId, path, offset, length, controller.signal, hostId).catch(error => {
           if (error !== null && typeof error === 'object'
             && error.code === 'workspace-file/too-large'
             && length > LARGE_PREVIEW_MIN_BYTES) {
@@ -338,7 +339,7 @@
             : String(error)
           setView(previous => ({ ...previous, phase: 'error', error: { kind, message } }))
         })
-      }, [path, sessionId])
+      }, [path, sessionId, hostId])
 
       viewRef.current = view
 

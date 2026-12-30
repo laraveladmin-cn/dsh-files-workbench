@@ -18,6 +18,7 @@
 
         function fileOpsClipboardClear() {
           fileOpsClipboard = null
+          if (typeof fileOpsSelectionRefreshStyle === 'function') fileOpsSelectionRefreshStyle()
         }
 
         /** Whether a tree path is the Session workspace root. */
@@ -26,29 +27,64 @@
           return cwd !== undefined && fileOpsSamePath(cwd, fileOpsAbsolutePath(sessionId, path))
         }
 
+        /**
+         * Put one or more non-root tree entries on the in-memory clipboard.
+         * The selection is normalized first so a selected directory subsumes
+         * its selected descendants and no duplicate/root entry is pasted.
+         */
+        function fileOpsClipboardSetMany(op, sessionId, targets) {
+          if (typeof sessionId !== 'string' || sessionId === '') return false
+          const raw = (Array.isArray(targets) ? targets : []).filter(target =>
+            target !== null && target !== undefined && typeof target === 'object' && typeof target.path === 'string')
+          const absolute = raw.map(target => ({
+            ...target,
+            sessionId,
+            path: fileOpsAbsolutePath(sessionId, target.path),
+          }))
+          const normalized = fileOpsSelectionNormalize(absolute, {
+            platform: fileOpsPlatform(),
+            root: fileOpsSessionCwd(sessionId),
+          })
+          if (normalized.length === 0) {
+            if (raw.some(target => fileOpsIsWorkspaceRoot(sessionId, target.path))) {
+              fileOpsNotify(fileOpsText('rootClipboard'), false)
+            }
+            return false
+          }
+          if (normalized.length > FILE_OPS_MAX_BATCH_ITEMS) {
+            fileOpsNotify(fileOpsText('tooManySelected', { count: FILE_OPS_MAX_BATCH_ITEMS }), false)
+            return false
+          }
+          const items = normalized.map(entry => ({
+            path: entry.path,
+            rawPath: typeof entry.rawPath === 'string' ? entry.rawPath : undefined,
+            name: fileOpsBasename(entry.path),
+            isDirectory: entry.isDirectory === true,
+          }))
+          const kind = op === 'cut' ? 'cut' : 'copy'
+          const first = items[0]
+          fileOpsClipboard = {
+            op: kind,
+            sessionId,
+            entries: items,
+            path: first.path,
+            name: first.name,
+            isDirectory: first.isDirectory,
+          }
+          fileOpsNotify(
+            items.length === 1
+              ? fileOpsText(kind === 'cut' ? 'cutItem' : 'copiedItem', { name: first.name })
+              : fileOpsText(kind === 'cut' ? 'cutItems' : 'copiedItems', { count: items.length }),
+            true,
+          )
+          if (typeof fileOpsSelectionRefreshStyle === 'function') fileOpsSelectionRefreshStyle()
+          return true
+        }
+
         /** Put one non-root tree entry on the in-memory clipboard. */
         function fileOpsClipboardSet(op, target) {
           if (target === null || target === undefined || typeof target !== 'object') return false
-          const sessionId = target.sessionId
-          if (typeof sessionId !== 'string' || sessionId === '' || typeof target.path !== 'string') return false
-          const path = fileOpsAbsolutePath(sessionId, target.path)
-          if (path === '' || fileOpsIsWorkspaceRoot(sessionId, path)) {
-            fileOpsNotify(fileOpsText('rootClipboard'), false)
-            return false
-          }
-          const entry = {
-            op: op === 'cut' ? 'cut' : 'copy',
-            sessionId,
-            path,
-            name: fileOpsBasename(path),
-            isDirectory: target.isDirectory === true,
-          }
-          fileOpsClipboard = entry
-          fileOpsNotify(
-            fileOpsText(entry.op === 'cut' ? 'cutItem' : 'copiedItem', { name: entry.name }),
-            true,
-          )
-          return true
+          return fileOpsClipboardSetMany(op, target.sessionId, [target])
         }
 
         /** The toast line for one transfer outcome; counts come from Host items, never optimistic UI. */
@@ -140,8 +176,11 @@
             fileOpsNotify(fileOpsText('clipboardEmpty'), false)
             return { ok: false, code: 'clipboard-empty' }
           }
+          const sources = Array.isArray(clip.entries)
+            ? clip.entries.map(entry => entry.path).filter(path => typeof path === 'string' && path !== '')
+            : [clip.path]
           return fileOpsRunTransfer(
-            sessionId, targetPath, [clip.path], clip.op === 'cut' ? 'move' : 'copy', 'paste', clip,
+            sessionId, targetPath, sources, clip.op === 'cut' ? 'move' : 'copy', 'paste', clip,
           )
         }
 

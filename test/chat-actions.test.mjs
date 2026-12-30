@@ -20,10 +20,10 @@ const QUOTE = {
 const tick = () => new Promise(resolve => setTimeout(resolve, 0))
 
 function harness() {
-  const state = { features: { addToChat: true } }
+  const state = { features: { addToChat: true }, supportsReferences: true, contextBatchEntries: [] }
   const rows = new Map()
   const inputs = new Map()
-  const calls = { opened: [], inserted: [], focused: [], failures: [], notified: [] }
+  const calls = { opened: [], inserted: [], insertedReferences: [], focused: [], failures: [], notified: [] }
   let currentKey
 
   const inputOf = id => inputs.get(id)
@@ -48,13 +48,15 @@ function harness() {
   }
   const api = new Function(
     'ctx', 'getSnapshot', 'navMenuText', 'navChatFailure', 'NAV_ICON_CHAT',
-    `${SOURCE}\nreturn { navChatActions, navEntryChatActions, navMainSessionId, navAddToCurrentChat, navAddQuoteToSession, navRecentSessionOf }`,
+    'fileOpsContextBatchEntries',
+    `${SOURCE}\nreturn { navChatActions, navEntryChatActions, navEntryInsertion, navEntryReference, navEntryQuote, navMainSessionId, navAddToCurrentChat, navAddQuoteToSession, navRecentSessionOf }`,
   )(
     ctx,
     () => state,
     key => key,
     () => { calls.failures.push(1) },
     'chat',
+    value => state.contextBatchEntries,
   )
 
   function add(id, options = {}) {
@@ -65,13 +67,21 @@ function harness() {
       blank: options.blank === true,
       retainedBy: {},
     })
-    inputs.set(id, {
+    const input = {
       insertQuote(text, summary) {
         calls.inserted.push({ id, text, summary })
         return true
       },
       focus() { calls.focused.push(id) },
-    })
+    }
+    if (state.supportsReferences !== false) {
+      input.canInsertReferences = () => true
+      input.addReferences = references => {
+        calls.insertedReferences.push({ id, references })
+        return true
+      }
+    }
+    inputs.set(id, input)
   }
 
   /** Set the one mainView reference and the adapter's current binding. */
@@ -195,4 +205,84 @@ test('the shared open-then-insert path still navigates for new and recent chat',
   assert.deepEqual(h.calls.opened, ['target'])
   assert.deepEqual(h.calls.inserted, [{ id: 'target', ...QUOTE }])
   assert.deepEqual(h.calls.focused, ['target'])
+})
+
+test('workspace directories insert a native folder reference instead of a quote', async () => {
+  const h = harness()
+  h.add('owner')
+  h.setMain('owner')
+  const value = { sessionId: 'owner', path: '/ws/docs' }
+  const actions = h.api.navEntryChatActions(value, true)
+  assert.deepEqual(actions.map(action => action.id), ['current-chat', 'new-chat', 'recent-chat'])
+
+  actions[0].run()
+  await tick()
+  assert.equal(h.calls.inserted.length, 0, 'the folder must not fall back to insertQuote when native references exist')
+  assert.equal(h.calls.insertedReferences.length, 1)
+  assert.equal(h.calls.insertedReferences[0].id, 'owner')
+  assert.deepEqual(h.calls.insertedReferences[0].references, [{
+    source: 'reference',
+    ref: '@/ws/docs/',
+    label: 'docs/',
+    appearance: 'folder',
+    clipboardText: '@/ws/docs/',
+  }])
+  assert.deepEqual(h.calls.focused, ['owner'])
+  assert.deepEqual(h.calls.opened, [])
+})
+
+test('workspace entries format file and folder references, preserving quotes for spaces', async () => {
+  const h = harness()
+  h.add('owner')
+  h.setMain('owner')
+  const folder = h.api.navEntryReference('/ws/my docs', true)
+  assert.deepEqual(folder, {
+    source: 'reference',
+    ref: '@"/ws/my docs/"',
+    label: 'my docs/',
+    appearance: 'folder',
+    clipboardText: '@"/ws/my docs/"',
+  })
+  const file = h.api.navEntryReference('/ws/a b.txt', false)
+  assert.deepEqual(file, {
+    source: 'reference',
+    ref: '@"/ws/a b.txt"',
+    label: 'a b.txt',
+    appearance: 'file',
+    clipboardText: '@"/ws/a b.txt"',
+  })
+  assert.equal(h.api.navEntryReference('/ws/bad"name', false), undefined)
+  const insertion = h.api.navEntryInsertion('/ws/docs', true)
+  assert.equal(insertion.references[0].appearance, 'folder')
+  assert.equal(insertion.quote.text, 'Directory: /ws/docs')
+  assert.equal(insertion.quote.summary.label, 'docs/')
+
+  const actions = h.api.navEntryChatActions({ sessionId: 'owner', path: '/ws/docs' }, true)
+  actions[0].run()
+  await tick()
+  assert.equal(h.calls.insertedReferences[0].references[0].appearance, 'folder')
+})
+
+test('hosts without addReferences keep the quote fallback', async () => {
+  const h = harness()
+  h.state.supportsReferences = false
+  h.add('owner')
+  h.setMain('owner')
+  const actions = h.api.navEntryChatActions({ sessionId: 'owner', path: '/ws/docs' }, true)
+  actions[0].run()
+  await tick()
+  assert.equal(h.calls.insertedReferences.length, 0)
+  assert.equal(h.calls.inserted[0].text, 'Directory: /ws/docs')
+  assert.equal(h.calls.inserted[0].summary.label, 'docs/')
+})
+
+test('workspace entry conversation rows hide while a multi-selection owns the menu', () => {
+  const h = harness()
+  h.add('owner')
+  h.setMain('owner')
+  h.state.contextBatchEntries = [{ path: '/ws/a.txt' }, { path: '/ws/b.txt' }]
+  assert.deepEqual(h.api.navEntryChatActions({ sessionId: 'owner', path: '/ws/a.txt' }, false), [])
+  assert.deepEqual(h.api.navEntryChatActions({ sessionId: 'owner', path: '/ws/docs' }, true), [])
+  h.state.contextBatchEntries = []
+  assert.equal(h.api.navEntryChatActions({ sessionId: 'owner', path: '/ws/docs' }, true).length, 3)
 })

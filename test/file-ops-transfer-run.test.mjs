@@ -48,6 +48,7 @@ function harness(response) {
   const source = [
     read('95-file-ops-strings.js'),
     read('96-file-ops-model.js'),
+    read('96-file-selection-model.js'),
     read('97-file-ops-run.js'),
     read('97-file-ops-transfer-run.js'),
   ].join('\n')
@@ -55,9 +56,10 @@ function harness(response) {
     'ctx', 'navActiveLocale', 'FILE_PREFIX', 'navAddressPathOf', 'sessionKey', 'getSnapshot',
     'rememberPreview', 'openInPreviewPane', 'largePendingOpen', 'LARGE_PREVIEW_KIND', 'fileAddressOf',
     'navShowToast', 'subscribe', 'openFileOps', 'fetch',
+    'workspaceFileLocation',
     `${source}
 return {
-  fileOpsClipboardSet, fileOpsClipboardFor, fileOpsClipboardClear, fileOpsPasteInto,
+  fileOpsClipboardSet, fileOpsClipboardSetMany, fileOpsClipboardFor, fileOpsClipboardClear, fileOpsPasteInto,
   fileOpsImportInto, fileOpsRunTransfer, fileOpsTransferToast, fileOpsIsWorkspaceRoot,
 }`,
   )(
@@ -72,6 +74,7 @@ return {
     id => id ?? 'current',
     () => ({ previews: {}, pins: {} }), () => {}, () => false, new Set(),
     'files-workbench-large-preview', () => 'dsh-resource://file/x', () => {}, () => () => {}, () => {}, fetchStub,
+    (path, hostId) => typeof hostId === 'string' && hostId !== '' ? { path, hostId } : { path },
   )
   return {
     api, notices, posts, ctx,
@@ -164,4 +167,43 @@ test('drop import is copy-only and a host-level refusal is visible without clear
   assert.equal(h.notices.at(-1).text, '当前会话的文件系统为只读')
   assert.equal(h.notices.at(-1).success, false)
   assert.equal(h.api.fileOpsClipboardFor('s1')?.path, '/ws/a.txt')
+})
+
+test('multi-entry clipboards normalize descendants and paste every selected source in one request', async () => {
+  const h = harness({
+    ok: false, operation: 'transfer', mode: 'move', completed: 1, failed: 1, skipped: 0,
+    items: [
+      { ok: false, source: '/ws/README.md', code: 'not-found' },
+      { ok: true, action: 'move', source: '/ws/src', path: '/ws/dest/src', kind: 'directory' },
+    ],
+  })
+  const targets = [
+    { path: '/ws/src', isDirectory: true },
+    { path: '/ws/src/index.js', isDirectory: false },
+    { path: '/ws/README.md', isDirectory: false },
+    { path: '/ws/src', isDirectory: true },
+  ]
+  assert.equal(h.api.fileOpsClipboardSetMany('cut', 's1', targets), true)
+  assert.equal(h.notices.at(-1).text, '已剪切 2 项')
+  const clipboard = h.api.fileOpsClipboardFor('s1')
+  assert.deepEqual(clipboard.entries.map(entry => entry.path), ['/ws/src', '/ws/README.md'])
+  assert.equal(clipboard.path, '/ws/src')
+
+  const result = await h.api.fileOpsPasteInto('s1', '/ws/dest')
+  assert.deepEqual(h.posts[0].sources, ['/ws/src', '/ws/README.md'])
+  assert.equal(h.posts[0].mode, 'move')
+  assert.equal(result.ok, false)
+  assert.notEqual(h.api.fileOpsClipboardFor('s1'), null, 'a partially failed cut keeps the clipboard')
+  assert.match(h.notices.at(-1).text, /1 项失败/)
+})
+
+test('one operation refuses more than the Host batch limit without replacing the clipboard', () => {
+  const h = harness({ ok: true, operation: 'transfer', mode: 'copy', completed: 0, failed: 0, skipped: 0, items: [] })
+  const many = Array.from({ length: 101 }, (_, index) => ({
+    path: `/ws/item-${index}.txt`, isDirectory: false,
+  }))
+  assert.equal(h.api.fileOpsClipboardSet('copy', { sessionId: 's1', path: '/ws/keep.txt', isDirectory: false }), true)
+  assert.equal(h.api.fileOpsClipboardSetMany('copy', 's1', many), false)
+  assert.equal(h.notices.at(-1).text, '一次最多操作 100 项')
+  assert.equal(h.api.fileOpsClipboardFor('s1').path, '/ws/keep.txt')
 })

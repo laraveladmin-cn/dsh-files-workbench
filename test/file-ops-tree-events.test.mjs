@@ -229,14 +229,16 @@ function harness() {
     return { ok: true, status: 200, json: async () => response }
   }
   const source = [
-    read('95-file-ops-strings.js'), read('96-file-ops-model.js'), read('97-file-ops-run.js'),
-    read('97-file-ops-transfer-run.js'), read('98-file-ops-tree-events.js'), read('98-file-ops-preview-drop.js'), read('98-files-path-copy.js'),
+    read('95-file-ops-strings.js'), read('96-file-ops-model.js'), read('96-file-selection-model.js'),
+    read('97-file-ops-run.js'), read('97-file-ops-transfer-run.js'), read('97-file-ops-selection.js'),
+    read('98-file-ops-tree-events.js'), read('98-file-ops-preview-drop.js'), read('98-files-path-copy.js'),
   ].join('\n')
   const api = new Function(
     'ctx', 'navActiveLocale', 'FILE_PREFIX', 'navAddressPathOf', 'sessionKey', 'getSnapshot',
     'rememberPreview', 'openInPreviewPane', 'largePendingOpen', 'LARGE_PREVIEW_KIND', 'fileAddressOf',
     'navShowToast', 'subscribe', 'openFileOps', 'fetch', 't', 'navWriteClipboard', 'document', 'window',
     'navRequestResolve', 'navSymlinkNotice', 'previewModeOf',
+    'workspaceFileLocation',
     `${source}
 return { installFileOpsTreeEvents, fileOpsClipboardFor, fileOpsClipboardSet, installFilePathCopyFeature }`,
   )(
@@ -249,6 +251,7 @@ return { installFileOpsTreeEvents, fileOpsClipboardFor, fileOpsClipboardSet, ins
     async path => { resolveCalls.push(path); return typeof resolveResponse === 'function' ? resolveResponse(path) : (resolveResponse ?? { ok: true, path, symlink: false, kind: 'file' }) },
     target => '无法跟随软链接：' + String(target ?? ''),
     () => previewMode,
+    (path, hostId) => typeof hostId === 'string' && hostId !== '' ? { path, hostId } : { path },
   )
   const disposeTree = api.installFileOpsTreeEvents()
   const disposePathCopy = api.installFilePathCopyFeature()

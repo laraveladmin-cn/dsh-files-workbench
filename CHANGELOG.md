@@ -1,5 +1,28 @@
 # 变更记录 · Changelog
 
+## 0.40.0 — 2026-12-30
+
+### 新增：工作区文件树多选与批量文件操作；目录加入对话改用 DSH 原生图标
+
+- **用户需求**：工作区文件树支持单选、多选与快捷键全选，便于对选中的文件/文件夹右键进行剪切等批量操作；同时确认目录加入对话后为何显示引号而非图标+文件夹名，若是插件定义则与 DSH 统一。
+- **选择交互（保留宿主原行为）**：普通单击仍打开文件/展开目录并只选中该项；⌘/Ctrl+单击切换多选且不触发行打开/展开；Shift+单击按当前可见行连选（支持上下两个方向）；文件树聚焦时 ⌘/Ctrl+A 全选当前可见的 `file`/`directory` 行，空白处单击或 Esc（树行聚焦）清除。搜索框、编辑器、菜单打开与模态对话框存在时不抢快捷键；切换挂载会话、关闭「文件管理」开关或功能销毁时清除选择。选中态与宿主 hover 使用同一 `--dsw-alias-interactive-bg-hover` 填充，无额外强调色或左侧条；通过不改变行高的行内伪元素背景上下各缩 1px，使相邻选中项之间保留 2px 视觉间距。选中/剪切样式由插件自有的一个 `<style data-files-workbench-selection>` 按宿主既有 `data-files-path` 写出，**不改宿主树节点**，使用 DSH 主题 token。
+- **右键批量操作**：右键未选中行只选中该行；右键已选中的任意一行保留整个选择集。共享右键菜单在单选时保持原样（含重命名、新建、查找/替换等），多选时文件/目录菜单均提供 `剪切 N 项 / 复制 N 项 / 删除 N 项`，不显示只适用于单条的改名/新建/查找等项；批量操作前按路径规范化，去除重复、工作区根与「已被选中目录包含的子项」（避免目录和其内部文件被重复移动/删除），单次最多 100 个顶层项。多选状态下的目录会话行会隐藏，避免误以为只插入其中一项；宿主原生文件「添加到对话」仍只作用于被右键的单文件（宿主 provider，插件不改其行为）。
+- **剪切 / 复制 / 粘贴**：窗口内同 Session 剪贴板改为多条目，粘贴向受控 Host `transfer` 一次发送全部源路径，复用既有的工作区围栏、冲突自动编号、跨设备保护、只读拒绝与逐项结果；成功移动会同步已打开预览标签。剪切项以 0.55 透明度标出，只有整批移动完成（或同目录 no-op）才清空剪贴板；部分失败保留剪贴板与原选择中仍存在的项。⌘/Ctrl+C/X 在焦点行属于多选集时作用于整个选择集，否则按当前行。
+- **批量删除**：对话框显示选中数量、路径列表与目录警告；对每个顶层项调用既有受围栏 `delete` 动作，聚合完成/失败/打开标签关闭结果。默认移入系统废纸篓；任一项返回 `trash-unavailable` 时不会擅自永久删除，而是把剩余项带入需要勾选确认的永久删除阶段（部分已完成/失败会先如实汇总）；失败项按路径与错误码列出。
+- **目录/文件加入对话的显示修复**：原目录通过 `insertQuote` 插入 `Directory: <路径>` 引用卡片，因此显示引号；文件则走 DSH 原生 file reference，所以显示图标+文件名。现 `73-chat-actions.js` 为工作区文件与目录生成与 `@` 选择器一致的原子引用：目录 `appearance: 'folder'`、标签 `<文件夹名>/`、规范 `@/绝对路径/`（含空格用 `@"..."`），文件 `appearance: 'file'`；优先调用公开 `input.addReferences`（检查 `canInsertReferences`），仍等待 composer ≤4s、只填草稿并聚焦，不切当前会话/不自动发送。旧版宿主缺少 `addReferences` 时回退既有 quote 插入；预览选区/代码引用完全不变。
+- **实现文件**：新增 `src/client/96-file-selection-model.js`（纯规则：切换/连选/裁剪/操作规范化/CSS 属性转义）、`src/client/97-file-ops-selection.js`（选择状态、右键快照、自有样式、键盘/指针捕获）、`src/client/97-file-ops-delete.js`（批量删除编排）；扩展 `97-file-ops-transfer-run.js`（多条剪贴板）、`98-file-ops-tree-events.js`、`98-file-ops-menu.js`、`98-file-ops-ui.js`、`95-file-ops-strings.js`、`73-chat-actions.js` 与构建 ORDER。未手改 `dist/client.js`；未新增 Host 路由、功能开关、外部依赖或宿主 DOM 写入。
+- **测试**：新增 `test/file-selection-model.test.mjs`、`test/file-selection.test.mjs`、`test/file-delete-batch.test.mjs`，扩展 `test/chat-actions.test.mjs`、`test/file-ops-transfer-run.test.mjs`、`test/client.test.mjs`；覆盖多选/连选/全选、空白/Esc、右键快照、批量菜单、100 项边界、子项规范化、多源粘贴、部分失败保留剪贴板、删除聚合与永久回退、原生 folder/file reference 与旧宿主回退。`npm test` **473/473**、`npm run check` 全绿。隔离 DSH 0.4.0-rc.2 + headless Chrome 实测：⌘+单击与 ⌘+A 高亮、右键 `剪切 3 项/复制 3 项/删除 3 项`、批量剪切后粘贴 `已移动 3 项`、删除对话框多选摘要/取消、目录普通点击仍展开；目录「粘贴到当前会话」在 composer 出现文件夹图标 + `src/` 的原生 chip 并聚焦，当前会话不变；console/page error 0。
+- **未覆盖**：真实桌面 Electron 原生右键菜单与非 Chromium/Windows 平台未单独复测；宿主原生文件的「添加到对话」在多选右键时仍只插入被右键点击的那个文件（公开 provider 无法被插件隐藏）。
+
+## 0.39.1 — 2026-12-28
+
+### 修复：DSH 0.4.0 下代码折叠预览显示「无法加载此文件」
+
+- **用户反馈**：在 `/Users/zhangshiping/code/dsh-customizer/docs/server-api-openapi.yaml` 使用「代码（可折叠）」预览时显示「无法加载此文件 重试」。
+- **根因**：DSH 0.4.0-alpha.2 起 `workspaceFiles` 六个 Remote RPC 的参数改为 `(sessionId, location: { path, hostId? }, ...)`（运行中的 0.4.0-rc.1 typert 客户端已按此 schema 校验），插件仍把路径字符串直接传给 `read` / `readBytes` / `list`，请求在读取参数校验处失败，renderer 读取 `.catch` 落入通用错误态。受影响的不止 YAML 代码折叠：同一条读取/字节读取链路上的配置/JSON 预览、超限分段与搜索扫描、文档编辑原始字节读取、shebang 探测、文件树查找替换读取都会命中。
+- **修复**：`src/client/64-addresses.js` 新增 `workspaceFileLocation(path, hostId)`，统一生成 `{ path }` 或 `{ path, hostId }`（本地不带 `hostId` 键）；`83-code-fold-viewer.js`、`93-config-viewer.js`、`88-json-viewer.js`、`75-large-preview.js`、`75-search-scan.js`、`96-doc-edit-store.js`、`81-code-fold-shell.js`、`97-file-ops-run.js` 的所有 `workspaceFiles.read` / `readBytes` / `list` 调用改为该 location 对象。`65-nav-model.js` 的 `navAddressPathOf()` 现在会剥离地址的 `?query` / `#fragment`（编码在路径内的 `%3F` / `%23` 不受影响），并新增 `navAddressHostOf()` 从 `dsh-resource://file/session/<id>/<path>?host=<hostId>` 解码执行主机；上述从 `resourceAddress` 读取的入口会把 `hostId` 一并传递。`fileOps*` 仍只生成本地 location，HOST 文件管理路由本身为本地路径。
+- **回归**：新增 `test/workspace-files-location.test.mjs`（真实 YAML 路径/带 host 地址、分页拼接与 hostId 透传、Remote 错误码保留）；`test/nav-model.test.mjs` 补 host/query 地址解析；`test/doc-edit-store.test.mjs` 断言原始字节读取的 location 与 host；`test/file-ops-run.test.mjs` mock 改按 location 读取并断言入参；`test/client.test.mjs` 静态断言禁止再出现裸路径读取。`npm test` **452/452**、`npm run check` 全绿。
+
 ## 0.39.0 — 2026-12-25
 
 ### 新增：预览选区、预览头部与目录右键「粘贴到当前会话」

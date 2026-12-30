@@ -75,7 +75,11 @@ test('the plugin decorates the official files page and adds one narrow fallback 
   // The native page keeps its own tree, preview, path, refresh and search.
   // The fallback reads only bounded byte windows through the host remote; it
   // never buffers the complete file or uses the line pager.
-  assert.ok(client.includes('readBytes(sessionId, path, { range: { offset, length } }'), 'bounded byte-window read is missing')
+  assert.ok(client.includes('readBytes(sessionId, workspaceFileLocation(path, hostId), { range: { offset, length } }, signal)'), 'bounded byte-window read must pass a WorkspaceLocation')
+  assert.ok(client.includes('function workspaceFileLocation(path, hostId)'), 'workspaceFiles calls must share the location helper')
+  assert.ok(!client.includes('service.read(sessionId, path,'), 'workspaceFiles.read must not pass a bare path')
+  assert.ok(!client.includes('service.readBytes(sessionId, path,'), 'workspaceFiles.readBytes must not pass a bare path')
+  assert.ok(!client.includes('service.list(sessionId, path,'), 'workspaceFiles.list must not pass a bare path')
   assert.ok(!client.includes('remote.workspaceFiles.read('), 'fallback must not use the line pager')
   assert.ok(!client.includes('sidebar.files.navigator'), 'plugin still draws the tree itself')
 })
@@ -562,9 +566,43 @@ test('workspace files and directories offer the conversation rows', () => {
   assert.match(client, /navChatActions\([\s\S]{0,120}\{ current: directory \}/)
   // The host's own Add to chat already owns the file menu: only a directory
   // passes current=true at this call site.
-  assert.match(client, /return navChatActions\(\s*\{ sessionId: value\.sessionId, path \},\s*navEntryQuote\(path, directory\),\s*\{ current: directory \},\s*\)/)
+  assert.match(client, /return navChatActions\(\s*\{ sessionId: value\.sessionId, path \},\s*navEntryInsertion\(path, directory\),\s*\{ current: directory \},\s*\)/)
   // A directory quote says so instead of passing itself off as a file.
   assert.ok(client.includes("directory ? name + '/' : name"))
+})
+
+test('DOC-38 file-tree multi-selection, batch actions and native folder references are wired', () => {
+  assert.ok(client.includes('data-files-workbench-selection'))
+  assert.ok(client.includes('function fileOpsSelectionPointerDown('))
+  assert.ok(client.includes('function fileOpsSelectionClickCapture('))
+  assert.ok(client.includes('function fileOpsSelectionContextMenuCapture('))
+  assert.ok(client.includes('function fileOpsSelectionKeyDownCapture('))
+  assert.ok(client.includes('function fileOpsSelectionSelectAll('))
+  assert.ok(client.includes('function fileOpsSelectionNormalize('))
+  assert.ok(client.includes('function fileOpsContextBatchEntries('))
+  assert.ok(client.includes('function fileOpsSelectionEntriesForClipboard('))
+  assert.ok(client.includes('function fileOpsSelectionTeardown('))
+  assert.ok(client.includes('function fileOpsClipboardSetMany('))
+  assert.ok(client.includes('function fileOpsDeleteMany('))
+  assert.ok(client.includes("listen(document, 'click', fileOpsSelectionClickCapture, true)"))
+  assert.ok(client.includes("listen(document, 'contextmenu', fileOpsSelectionContextMenuCapture, true)"))
+  assert.ok(client.includes("listen(document, 'keydown', fileOpsSelectionKeyDownCapture, true)"))
+  assert.ok(client.includes("fileOpsText('cutSelection'"))
+  assert.ok(client.includes("fileOpsText('copySelection'"))
+  assert.ok(client.includes("fileOpsText('deleteSelection'"))
+  assert.ok(client.includes("fileOpsText('tooManySelected'"))
+  assert.ok(client.includes('background: var(--dsw-alias-interactive-bg-hover)'))
+  assert.ok(client.includes('inset-block: 1px; inset-inline: 0'))
+  assert.ok(client.includes('> div::before'))
+  assert.ok(client.includes('function navEntryReference('))
+  assert.ok(client.includes('function navEntryInsertion('))
+  assert.ok(client.includes('input.addReferences('))
+  assert.ok(client.includes("appearance: directory ? 'folder' : 'file'"))
+  assert.ok(client.includes("label: directory ? name + '/' : name"))
+  // Native folder references and the older quote fallback are both present;
+  // preview selections still use their quote path.
+  assert.ok(client.includes('insertQuote(quote.text, quote.summary)'))
+  assert.ok(client.includes('fileOpsContextBatchEntries(value).length > 1'))
 })
 
 test('preview hot reload aligns the host control with the ninth switch', () => {

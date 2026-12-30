@@ -535,14 +535,17 @@
         }
 
         function DeleteDialog({ target }) {
+          const targets = Array.isArray(target.targets) && target.targets.length > 0 ? target.targets : [target]
+          const multi = targets.length > 1
           const [phase, setPhase] = React.useState('confirm')
           const [ack, setAck] = React.useState(false)
           const [error, setError] = React.useState('')
           const [partial, setPartial] = React.useState(null)
           const [childCount, setChildCount] = React.useState(null)
+          const [pendingTargets, setPendingTargets] = React.useState(targets)
           const busy = phase === 'busy'
           React.useEffect(() => {
-            if (target.isDirectory !== true) return undefined
+            if (multi || target.isDirectory !== true) return undefined
             const controller = new AbortController()
             void fileOpsListDir(target.sessionId, target.path, controller.signal).then(listing => {
               if (controller.signal.aborted) return
@@ -568,6 +571,34 @@
           const runDelete = async permanent => {
             setPhase('busy')
             setError('')
+            if (multi) {
+              const outcome = await fileOpsDeleteMany(target.sessionId, pendingTargets, permanent === true)
+              const unavailable = Array.isArray(outcome.trashUnavailable) ? outcome.trashUnavailable : []
+              if (outcome.ok === true) {
+                closeFileOps()
+                return
+              }
+              if (unavailable.length > 0) {
+                setPendingTargets(unavailable)
+                if ((outcome.completed ?? 0) > 0 || (outcome.failedCount ?? 0) > 0) {
+                  setPartial({
+                    ...outcome,
+                    removed: outcome.completed ?? 0,
+                    failedCount: (outcome.failedCount ?? 0) + unavailable.length,
+                  })
+                }
+                setPhase('permanent')
+                return
+              }
+              if ((outcome.failedCount ?? 0) > 0) {
+                setPartial({ ...outcome, removed: outcome.completed ?? 0 })
+                setPhase('result')
+                return
+              }
+              setError(fileOpsText(fileOpsErrorKey(outcome.code ?? 'io')))
+              setPhase(permanent === true ? 'permanent' : 'confirm')
+              return
+            }
             const outcome = await fileOpsDelete(target.sessionId, target.path, permanent === true, target.isDirectory)
             if (outcome.ok === true) {
               closeFileOps()
@@ -586,8 +617,26 @@
             setPhase(permanent === true ? 'permanent' : 'confirm')
           }
           const child = []
-          child.push(h('p', { key: 'path', style: fileOpsStyle.path, title: target.path },
-            fileOpsText('deletePath', { path: target.path })))
+          if (phase === 'confirm' || phase === 'busy') {
+            if (multi) {
+              child.push(h('p', { key: 'count', style: fileOpsStyle.status },
+                fileOpsText('deleteManyConfirm', { count: pendingTargets.length })))
+              child.push(h('ul', { key: 'targets', style: fileOpsStyle.list },
+                pendingTargets.map(item => h('li', { key: item.path, style: fileOpsStyle.code, title: item.path }, item.path))))
+              if (pendingTargets.some(item => item.isDirectory === true)) {
+                child.push(h('p', { key: 'dir', style: fileOpsStyle.warn }, fileOpsText('dirWarning')))
+              }
+            } else {
+              child.push(h('p', { key: 'path', style: fileOpsStyle.path, title: target.path },
+                fileOpsText('deletePath', { path: target.path })))
+              child.push(h('p', { key: 'confirm', style: fileOpsStyle.status }, fileOpsText('deleteConfirm')))
+              if (target.isDirectory === true) {
+                child.push(h('p', { key: 'dir', style: fileOpsStyle.warn },
+                  (childCount === null ? '' : fileOpsText('dirContains', { count: String(childCount.count) + (childCount.truncated ? '+' : '') }) + ' ')
+                  + fileOpsText('dirWarning')))
+              }
+            }
+          }
           if (partial !== null) {
             child.push(h('p', { key: 'partial', style: fileOpsStyle.warn, 'data-files-workbench-delete-summary': '' },
               fileOpsText('deletePartial', { removed: partial.removed ?? 0, failed: partial.failedCount ?? 0 })))
@@ -595,10 +644,16 @@
             child.push(h('ul', { key: 'failed', style: fileOpsStyle.list },
               (partial.failed ?? []).map(row => h('li', { key: row.path, style: fileOpsStyle.code },
                 row.path + ' — ' + fileOpsText(fileOpsErrorKey(row.code))))))
-          } else if (phase === 'permanent') {
+          }
+          if (phase === 'permanent') {
+            if (multi) {
+              child.push(h('ul', { key: 'permanent-targets', style: fileOpsStyle.list },
+                pendingTargets.map(item => h('li', { key: item.path, style: fileOpsStyle.code, title: item.path }, item.path))))
+            }
             child.push(h('p', { key: 'unavailable', style: fileOpsStyle.warn, 'data-files-workbench-trash-unavailable': '' },
               fileOpsText('trashUnavailable')))
-            child.push(h('p', { key: 'warning', style: fileOpsStyle.error }, fileOpsText('permanentWarning')))
+            child.push(h('p', { key: 'warning', style: fileOpsStyle.error },
+              fileOpsText(multi ? 'permanentWarningMany' : 'permanentWarning')))
             child.push(h('label', { key: 'ack', style: fileOpsStyle.check },
               h('input', {
                 type: 'checkbox',
@@ -608,13 +663,6 @@
                 onChange: event => setAck(event.target.checked),
               }),
               h('span', null, fileOpsText('deleteAck'))))
-          } else if (phase !== 'result') {
-            child.push(h('p', { key: 'confirm', style: fileOpsStyle.status }, fileOpsText('deleteConfirm')))
-            if (target.isDirectory === true) {
-              child.push(h('p', { key: 'dir', style: fileOpsStyle.warn },
-                (childCount === null ? '' : fileOpsText('dirContains', { count: String(childCount.count) + (childCount.truncated ? '+' : '') }) + ' ')
-                + fileOpsText('dirWarning')))
-            }
           }
           if (error !== '') {
             child.push(h('p', { key: 'error', style: fileOpsStyle.error, role: 'alert' }, error))

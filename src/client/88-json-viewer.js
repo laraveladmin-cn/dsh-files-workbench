@@ -182,6 +182,7 @@
       const resourceAddress = props.resourceAddress
       const path = navAddressPathOf(resourceAddress, FILE_PREFIX) ?? ''
       const sessionId = navAddressSessionOf(resourceAddress, FILE_PREFIX) ?? tab.sessionId
+      const hostId = navAddressHostOf(resourceAddress, FILE_PREFIX)
       const revision = props.content?.kind === 'renderer' ? props.content.revision : undefined
       /* The default JSON view is the tree preview, not source: IDE mode only
        * auto-edits the source view (and the empty/source-only fallback). */
@@ -363,7 +364,7 @@
         const onAbort = () => abort.abort()
         if (tab?.signal !== undefined) tab.signal.addEventListener('abort', onAbort, { once: true })
         if (stateRef.current.phase !== 'ready') setState(previous => ({ ...previous, phase: 'loading', errorCode: '' }))
-        void codeFoldReadDocument(sessionId, path, abort.signal).then(async result => {
+        void codeFoldReadDocument(sessionId, path, abort.signal, true, hostId).then(async result => {
           if (cancelled || readTokenRef.current !== token || mountedRef.current !== true) return
           if (typeof contentRef.current?.loaded === 'function') contentRef.current.loaded(result.version)
           if (result.large === true) {

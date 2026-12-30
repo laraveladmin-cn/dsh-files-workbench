@@ -136,7 +136,7 @@
     }
 
     /** One remote page read in the shape the host remote returns. */
-    function codeFoldReadPage(sessionId, path, offset, signal) {
+    function codeFoldReadPage(sessionId, path, offset, signal, hostId) {
       const service = ctx.remote === undefined ? undefined : ctx.remote.workspaceFiles
       if (service === undefined || service === null || typeof service.read !== 'function') {
         const failure = new Error('workspace-files-unavailable')
@@ -144,7 +144,7 @@
         return Promise.reject(failure)
       }
       try {
-        return Promise.resolve(service.read(sessionId, path, { offset }, signal)).then(result => {
+        return Promise.resolve(service.read(sessionId, workspaceFileLocation(path, hostId), { offset }, signal)).then(result => {
           if (result === null || typeof result !== 'object' || result.ok !== true) {
             throw result !== null && typeof result === 'object' && result.error !== undefined
               ? result.error
@@ -158,21 +158,21 @@
     }
 
     /** Read the whole file in bounded pages; large files return their first page for plain fallback. */
-    async function codeFoldReadDocument(sessionId, path, signal, allowRestart = true) {
+    async function codeFoldReadDocument(sessionId, path, signal, allowRestart = true, hostId) {
       let offset = 1
       let version
       let bytes
       const chunks = []
       let lines = 0
       for (let pageNumber = 0; pageNumber < 64; pageNumber += 1) {
-        const page = await codeFoldReadPage(sessionId, path, offset, signal)
+        const page = await codeFoldReadPage(sessionId, path, offset, signal, hostId)
         if (signal.aborted === true) throw Object.assign(new Error('aborted'), { code: 'aborted' })
         if (version === undefined) {
           version = page.version
           bytes = page.bytes
         } else if (page.version !== version) {
           // A file changed mid-read: restart from the first page once.
-          if (pageNumber > 0 && allowRestart === true) return await codeFoldReadDocument(sessionId, path, signal, false)
+          if (pageNumber > 0 && allowRestart === true) return await codeFoldReadDocument(sessionId, path, signal, false, hostId)
           if (pageNumber > 0) throw Object.assign(new Error('file changed during read'), { code: 'files-workbench/file-changed' })
         }
         if (page.lines === 0) {
@@ -240,6 +240,7 @@
       const sessionId = specialPreview !== undefined
         ? specialPreview.sessionId
         : navAddressSessionOf(resourceAddress, FILE_PREFIX) ?? tab.sessionId
+      const hostId = navAddressHostOf(resourceAddress, FILE_PREFIX)
       const [editing, setEditing] = React.useState(() => docEditShouldStartEditing(sessionId, tab.id, path))
       /* DOC-21/22/23/24: nginx/Dockerfile/Git config/shebang tabs have their
        * own kind and dedicated chunk; every other path keeps the DOC-17
@@ -281,7 +282,7 @@
         if (state.phase !== 'ready' && controllerRef.current === undefined) {
           setState(previous => ({ ...previous, phase: 'loading', errorCode: '', chunkFailed: false }))
         }
-        void codeFoldReadDocument(sessionId, path, abort.signal).then(result => {
+        void codeFoldReadDocument(sessionId, path, abort.signal, true, hostId).then(result => {
           if (cancelled || readTokenRef.current !== token || mountedRef.current !== true) return
           docRef.current = result.text
           if (typeof contentRef.current?.loaded === 'function') contentRef.current.loaded(result.version)

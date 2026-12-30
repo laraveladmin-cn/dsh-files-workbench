@@ -3728,7 +3728,7 @@ window.__ModuleLoader__.load({
     /** The plugin's own preview tab type up to 0.3.x, retired in 0.4.0. */
     const LEGACY_PREVIEW_KIND = 'files-workbench-preview'
     const STORAGE_KEY = 'dsh-files-workbench.state.v1'
-    const PLUGIN_VERSION = '0.39.0'
+    const PLUGIN_VERSION = '0.40.0'
     /** The npm package name, also the id the Plugins panel knows the bundle by. */
     const PACKAGE_NAME = 'dsh-files-workbench'
     const CURRENT_KEY = 'current'
@@ -5320,6 +5320,20 @@ window.__ModuleLoader__.load({
         }
 
         /**
+         * The `WorkspaceLocation` the workspace-files Remote expects since
+         * DSH 0.4.0: `{ path, hostId? }`, never a bare path string. Keep the
+         * key absent for the local filesystem so older and newer Hosts agree.
+         * @param path - absolute file or directory path.
+         * @param hostId - non-local execution host id, when known.
+         * @returns the location argument for read/readBytes/list/stat.
+         */
+        function workspaceFileLocation(path, hostId) {
+          return typeof hostId === 'string' && hostId !== ''
+            ? { path, hostId }
+            : { path }
+        }
+
+        /**
          * The address the native file page would have produced for a tree row
          * (`fileAddressFor(sessionId, root, path)` from the host's workspace
          * path helpers). Rows carry workspace paths, so relative ones are joined
@@ -5516,9 +5530,11 @@ window.__ModuleLoader__.load({
           const rest = address.slice(head.length)
           if (!rest.startsWith('session/')) return undefined
           const tail = rest.slice('session/'.length)
-          const cut = tail.indexOf('/')
+          const end = tail.search(/[?#]/)
+          const clean = end === -1 ? tail : tail.slice(0, end)
+          const cut = clean.indexOf('/')
           if (cut < 0) return undefined
-          const encoded = tail.slice(cut + 1)
+          const encoded = clean.slice(cut + 1)
           if (encoded === '') return undefined
           return encoded.split('/').map(segment => {
             try {
@@ -5527,6 +5543,34 @@ window.__ModuleLoader__.load({
               return segment
             }
           }).join('/')
+        }
+
+        /**
+         * The non-local execution host one Session file address selects with
+         * `?host=<id>`. Local addresses and invalid encodings yield undefined,
+         * so the workspace-files Remote keeps its local default.
+         * @param address - `dsh-resource://file/session/<id>/<encoded path>[?host=<id>]`.
+         * @param prefix - the resource scheme prefix; the runtime passes its own.
+         * @returns the decoded host id, or undefined for a local/foreign address.
+         */
+        function navAddressHostOf(address, prefix) {
+          const head = typeof prefix === 'string' && prefix !== '' ? prefix : 'dsh-resource://file/'
+          if (typeof address !== 'string' || !address.startsWith(head + 'session/')) return undefined
+          const rest = address.slice(head.length + 'session/'.length)
+          const end = rest.search(/[?#]/)
+          if (end === -1 || rest[end] !== '?') return undefined
+          const hash = rest.indexOf('#', end + 1)
+          const query = rest.slice(end + 1, hash === -1 ? undefined : hash)
+          for (const part of query.split('&')) {
+            if (!part.startsWith('host=')) continue
+            try {
+              const decoded = decodeURIComponent(part.slice(5))
+              return decoded === '' ? undefined : decoded
+            } catch (_error) {
+              return undefined
+            }
+          }
+          return undefined
         }
 
         /**
@@ -8839,7 +8883,18 @@ window.__ModuleLoader__.load({
             const input = navComposerFor(sessionId)
             if (input !== undefined) {
               try {
-                if (input.insertQuote(quote.text, quote.summary) === true) {
+                let inserted = false
+                if (Array.isArray(quote.references) && typeof input.addReferences === 'function') {
+                  const allowed = typeof input.canInsertReferences === 'function'
+                    ? input.canInsertReferences() === true
+                    : true
+                  if (allowed) inserted = input.addReferences(quote.references) === true
+                } else if (quote.quote !== undefined && quote.quote !== null && typeof input.insertQuote === 'function') {
+                  inserted = input.insertQuote(quote.quote.text, quote.quote.summary) === true
+                } else if (typeof input.insertQuote === 'function') {
+                  inserted = input.insertQuote(quote.text, quote.summary) === true
+                }
+                if (inserted) {
                   try { input.focus() } catch (_focusError) { /* focus is optional */ }
                   return true
                 }
@@ -9023,16 +9078,51 @@ window.__ModuleLoader__.load({
           }
         }
 
+        /**
+         * The atomic DSH reference for one workspace entry. Files and folders
+         * use the same native chip path as the `@` picker: a folder glyph plus
+         * its trailing-slash label, serialized as `@/abs/folder/`. This is what
+         * keeps a folder in the composer visually consistent with a file.
+         */
+        function navEntryReference(path, directory) {
+          const text = typeof path === 'string' ? path : ''
+          if (text === '') return undefined
+          const name = text.replace(/[/\\]+$/, '').slice(
+            Math.max(text.replace(/[/\\]+$/, '').lastIndexOf('/'), text.replace(/[/\\]+$/, '').lastIndexOf('\\')) + 1,
+          ) || text
+          const mentionPath = directory ? text.replace(/[/\\]+$/, '') + '/' : text
+          if (/[\u0000-\u001f\u007f-\u009f"]/u.test(mentionPath)) return undefined
+          const ref = /\s/u.test(mentionPath) ? '@"' + mentionPath + '"' : '@' + mentionPath
+          return {
+            source: 'reference',
+            ref,
+            label: directory ? name + '/' : name,
+            appearance: directory ? 'folder' : 'file',
+            clipboardText: ref,
+          }
+        }
+
+        /** Prefer the native chip; keep quote insertion for hosts without folder references. */
+        function navEntryInsertion(path, directory) {
+          const quote = navEntryQuote(path, directory)
+          const reference = navEntryReference(path, directory)
+          return reference === undefined
+            ? quote
+            : { references: [reference], quote }
+        }
+
         /** The conversation rows for one workspace file or directory menu. */
         function navEntryChatActions(value, directory) {
           if (getSnapshot().features?.addToChat === false) return []
+          if (typeof fileOpsContextBatchEntries === 'function'
+            && fileOpsContextBatchEntries(value).length > 1) return []
           const session = ctx.sessions.list.getSnapshot().byId[value.sessionId]
           if (session === undefined || session === null) return []
           const path = navMenuPath(session, value.path)
           if (path === '') return []
           return navChatActions(
             { sessionId: value.sessionId, path },
-            navEntryQuote(path, directory),
+            navEntryInsertion(path, directory),
             { current: directory },
           )
         }
@@ -11319,7 +11409,7 @@ window.__ModuleLoader__.load({
     }
 
     /** Read one bounded byte window through the host's existing file remote. */
-    function largeReadWindow(sessionId, path, offset, length, signal) {
+    function largeReadWindow(sessionId, path, offset, length, signal, hostId) {
       const service = ctx.remote === undefined ? undefined : ctx.remote.workspaceFiles
       if (service === undefined || service === null || typeof service.readBytes !== 'function') {
         const failure = new Error('workspace-files-unavailable')
@@ -11329,7 +11419,7 @@ window.__ModuleLoader__.load({
       // Remote calls resolve with a RemoteResult envelope; a declared Host
       // failure (including `workspace-file/too-large`) is in `result.error`.
       try {
-        return Promise.resolve(service.readBytes(sessionId, path, { range: { offset, length } }, signal)).then(result => {
+        return Promise.resolve(service.readBytes(sessionId, workspaceFileLocation(path, hostId), { range: { offset, length } }, signal)).then(result => {
           if (result === null || typeof result !== 'object' || result.ok !== true) {
             throw result !== null && typeof result === 'object' && result.error !== undefined
               ? result.error
@@ -11470,6 +11560,7 @@ window.__ModuleLoader__.load({
       const address = typeof tab.contentId === 'string' ? tab.contentId : ''
       const path = navAddressPathOf(address) ?? ''
       const sessionId = navAddressSessionOf(address) ?? ''
+      const hostId = navAddressHostOf(address, FILE_PREFIX)
       const pageKey = sessionKey(sessionId)
       const scrollRef = React.useRef(null)
       const rootRef = React.useRef(null)
@@ -11531,7 +11622,7 @@ window.__ModuleLoader__.load({
         }
         cleanupRef.current = finish
         setView(previous => ({ ...previous, phase: 'loading' }))
-        const attempt = length => largeReadWindow(sessionId, path, offset, length, controller.signal).catch(error => {
+        const attempt = length => largeReadWindow(sessionId, path, offset, length, controller.signal, hostId).catch(error => {
           if (error !== null && typeof error === 'object'
             && error.code === 'workspace-file/too-large'
             && length > LARGE_PREVIEW_MIN_BYTES) {
@@ -11619,7 +11710,7 @@ window.__ModuleLoader__.load({
             : String(error)
           setView(previous => ({ ...previous, phase: 'error', error: { kind, message } }))
         })
-      }, [path, sessionId])
+      }, [path, sessionId, hostId])
 
       viewRef.current = view
 
@@ -11950,7 +12041,7 @@ window.__ModuleLoader__.load({
             const sessionId = navAddressSessionOf(tab.contentId, FILE_PREFIX) ?? tab.sessionId
             const path = navAddressPathOf(tab.contentId, FILE_PREFIX)
             if (typeof sessionId !== 'string' || typeof path !== 'string' || path === '') return undefined
-            return { sessionId, path, address: tab.contentId }
+            return { sessionId, path, address: tab.contentId, hostId: navAddressHostOf(tab.contentId, FILE_PREFIX) }
           } catch (_error) {
             return undefined
           }
@@ -12005,7 +12096,10 @@ window.__ModuleLoader__.load({
             const controller = new AbortController()
             scan.controller = controller
             const timer = setTimeout(() => { try { controller.abort() } catch (_error) { /* gone */ } }, LARGE_PREVIEW_TIMEOUT_MS)
-            const attempt = length => largeReadWindow(source.sessionId, source.path, scan.offset, length, controller.signal).catch(error => {
+            const hostId = source.hostId ?? (typeof source.address === 'string'
+              ? navAddressHostOf(source.address, FILE_PREFIX)
+              : undefined)
+            const attempt = length => largeReadWindow(source.sessionId, source.path, scan.offset, length, controller.signal, hostId).catch(error => {
               if (error !== null && typeof error === 'object'
                 && error.code === 'workspace-file/too-large'
                 && length > LARGE_PREVIEW_MIN_BYTES) {
@@ -14598,11 +14692,12 @@ window.__ModuleLoader__.load({
       const sessionId = navAddressSessionOf(address, FILE_PREFIX) ?? ''
       const path = shellPathOfAddress(address)
       if (sessionId === '' || path === '') return Promise.resolve('')
+      const hostId = navAddressHostOf(address, FILE_PREFIX)
       const service = ctx.remote === undefined ? undefined : ctx.remote.workspaceFiles
       if (service === undefined || service === null || typeof service.readBytes !== 'function') return Promise.resolve('')
       let request
       try {
-        request = service.readBytes(sessionId, path, { range: { offset: 0, length: SHELL_SHEBANG_SNIFF_BYTES } }, signal)
+        request = service.readBytes(sessionId, workspaceFileLocation(path, hostId), { range: { offset: 0, length: SHELL_SHEBANG_SNIFF_BYTES } }, signal)
       } catch (_error) {
         return Promise.resolve('')
       }
@@ -15036,7 +15131,7 @@ window.__ModuleLoader__.load({
     }
 
     /** One remote page read in the shape the host remote returns. */
-    function codeFoldReadPage(sessionId, path, offset, signal) {
+    function codeFoldReadPage(sessionId, path, offset, signal, hostId) {
       const service = ctx.remote === undefined ? undefined : ctx.remote.workspaceFiles
       if (service === undefined || service === null || typeof service.read !== 'function') {
         const failure = new Error('workspace-files-unavailable')
@@ -15044,7 +15139,7 @@ window.__ModuleLoader__.load({
         return Promise.reject(failure)
       }
       try {
-        return Promise.resolve(service.read(sessionId, path, { offset }, signal)).then(result => {
+        return Promise.resolve(service.read(sessionId, workspaceFileLocation(path, hostId), { offset }, signal)).then(result => {
           if (result === null || typeof result !== 'object' || result.ok !== true) {
             throw result !== null && typeof result === 'object' && result.error !== undefined
               ? result.error
@@ -15058,21 +15153,21 @@ window.__ModuleLoader__.load({
     }
 
     /** Read the whole file in bounded pages; large files return their first page for plain fallback. */
-    async function codeFoldReadDocument(sessionId, path, signal, allowRestart = true) {
+    async function codeFoldReadDocument(sessionId, path, signal, allowRestart = true, hostId) {
       let offset = 1
       let version
       let bytes
       const chunks = []
       let lines = 0
       for (let pageNumber = 0; pageNumber < 64; pageNumber += 1) {
-        const page = await codeFoldReadPage(sessionId, path, offset, signal)
+        const page = await codeFoldReadPage(sessionId, path, offset, signal, hostId)
         if (signal.aborted === true) throw Object.assign(new Error('aborted'), { code: 'aborted' })
         if (version === undefined) {
           version = page.version
           bytes = page.bytes
         } else if (page.version !== version) {
           // A file changed mid-read: restart from the first page once.
-          if (pageNumber > 0 && allowRestart === true) return await codeFoldReadDocument(sessionId, path, signal, false)
+          if (pageNumber > 0 && allowRestart === true) return await codeFoldReadDocument(sessionId, path, signal, false, hostId)
           if (pageNumber > 0) throw Object.assign(new Error('file changed during read'), { code: 'files-workbench/file-changed' })
         }
         if (page.lines === 0) {
@@ -15140,6 +15235,7 @@ window.__ModuleLoader__.load({
       const sessionId = specialPreview !== undefined
         ? specialPreview.sessionId
         : navAddressSessionOf(resourceAddress, FILE_PREFIX) ?? tab.sessionId
+      const hostId = navAddressHostOf(resourceAddress, FILE_PREFIX)
       const [editing, setEditing] = React.useState(() => docEditShouldStartEditing(sessionId, tab.id, path))
       /* DOC-21/22/23/24: nginx/Dockerfile/Git config/shebang tabs have their
        * own kind and dedicated chunk; every other path keeps the DOC-17
@@ -15181,7 +15277,7 @@ window.__ModuleLoader__.load({
         if (state.phase !== 'ready' && controllerRef.current === undefined) {
           setState(previous => ({ ...previous, phase: 'loading', errorCode: '', chunkFailed: false }))
         }
-        void codeFoldReadDocument(sessionId, path, abort.signal).then(result => {
+        void codeFoldReadDocument(sessionId, path, abort.signal, true, hostId).then(result => {
           if (cancelled || readTokenRef.current !== token || mountedRef.current !== true) return
           docRef.current = result.text
           if (typeof contentRef.current?.loaded === 'function') contentRef.current.loaded(result.version)
@@ -16481,6 +16577,7 @@ window.__ModuleLoader__.load({
       const resourceAddress = props.resourceAddress
       const path = navAddressPathOf(resourceAddress, FILE_PREFIX) ?? ''
       const sessionId = navAddressSessionOf(resourceAddress, FILE_PREFIX) ?? tab.sessionId
+      const hostId = navAddressHostOf(resourceAddress, FILE_PREFIX)
       const revision = props.content?.kind === 'renderer' ? props.content.revision : undefined
       /* The default JSON view is the tree preview, not source: IDE mode only
        * auto-edits the source view (and the empty/source-only fallback). */
@@ -16662,7 +16759,7 @@ window.__ModuleLoader__.load({
         const onAbort = () => abort.abort()
         if (tab?.signal !== undefined) tab.signal.addEventListener('abort', onAbort, { once: true })
         if (stateRef.current.phase !== 'ready') setState(previous => ({ ...previous, phase: 'loading', errorCode: '' }))
-        void codeFoldReadDocument(sessionId, path, abort.signal).then(async result => {
+        void codeFoldReadDocument(sessionId, path, abort.signal, true, hostId).then(async result => {
           if (cancelled || readTokenRef.current !== token || mountedRef.current !== true) return
           if (typeof contentRef.current?.loaded === 'function') contentRef.current.loaded(result.version)
           if (result.large === true) {
@@ -18381,6 +18478,7 @@ window.__ModuleLoader__.load({
       const resourceAddress = props.resourceAddress
       const path = navAddressPathOf(resourceAddress, FILE_PREFIX) ?? ''
       const sessionId = navAddressSessionOf(resourceAddress, FILE_PREFIX) ?? tab.sessionId
+      const hostId = navAddressHostOf(resourceAddress, FILE_PREFIX)
       const language = configPreviewLanguageForPath(path)
       const revision = props.content?.kind === 'renderer' ? props.content.revision : undefined
       const [editing, setEditing] = React.useState(() => docEditShouldStartEditing(sessionId, tab.id, path))
@@ -18413,7 +18511,7 @@ window.__ModuleLoader__.load({
         const abort = new AbortController()
         const onAbort = () => abort.abort()
         if (tab?.signal !== undefined) tab.signal.addEventListener('abort', onAbort, { once: true })
-        void codeFoldReadDocument(sessionId, path, abort.signal).then(result => {
+        void codeFoldReadDocument(sessionId, path, abort.signal, true, hostId).then(result => {
           if (cancelled || readTokenRef.current !== token || mountedRef.current !== true) return
           if (typeof contentRef.current?.loaded === 'function') contentRef.current.loaded(result.version)
           if (result.large === true) {
@@ -18691,6 +18789,13 @@ window.__ModuleLoader__.load({
           paste: 'Paste',
           copiedItem: 'Copied “{name}”',
           cutItem: 'Cut “{name}”',
+          copiedItems: 'Copied {count} items',
+          cutItems: 'Cut {count} items',
+          cutSelection: 'Cut {count} items',
+          copySelection: 'Copy {count} items',
+          deleteSelection: 'Delete {count} items',
+          tooManySelected: 'Select at most {count} items for one operation',
+          selectedCount: 'Selected {count} items',
           rootClipboard: 'The project root cannot be cut or copied',
           clipboardEmpty: 'Nothing to paste',
           transferBusy: 'Another file operation is still running',
@@ -18790,6 +18895,7 @@ window.__ModuleLoader__.load({
           errNotDirectory: 'The parent path is not a folder',
           deleteTitle: 'Delete',
           deleteConfirm: 'This moves the item to the system trash. Continue?',
+          deleteManyConfirm: 'This moves the {count} selected items to the system trash. Continue?',
           deletePath: 'Path: {path}',
           dirContains: 'This folder contains {count} items.',
           dirWarning: 'Folders and everything inside them will be deleted.',
@@ -18798,9 +18904,12 @@ window.__ModuleLoader__.load({
           deleteAck: 'I understand this cannot be undone',
           trashUnavailable: 'System trash is unavailable. You can delete permanently after confirming.',
           permanentWarning: 'This permanently deletes the item and all of its contents.',
+          permanentWarningMany: 'This permanently deletes the selected items and all of their contents.',
           deleting: 'Deleting…',
           trashDone: 'Moved to Trash: {name}',
           deleteDone: 'Deleted {name}',
+          trashDoneMany: 'Moved {count} items to Trash',
+          deleteDoneMany: 'Deleted {count} items',
           deletePartial: 'Deleted {removed} items; {failed} failed',
           failedItems: 'Failed items',
           tabsClosed: '{count} open previews closed',
@@ -18818,6 +18927,13 @@ window.__ModuleLoader__.load({
             paste: '粘贴',
             copiedItem: '已复制「{name}」',
             cutItem: '已剪切「{name}」',
+            copiedItems: '已复制 {count} 项',
+            cutItems: '已剪切 {count} 项',
+            cutSelection: '剪切 {count} 项',
+            copySelection: '复制 {count} 项',
+            deleteSelection: '删除 {count} 项',
+            tooManySelected: '一次最多操作 {count} 项',
+            selectedCount: '已选择 {count} 项',
             rootClipboard: '项目根目录不能剪切或复制',
             clipboardEmpty: '没有可粘贴的文件',
             transferBusy: '已有文件操作正在进行，请稍候',
@@ -18909,6 +19025,7 @@ window.__ModuleLoader__.load({
             errCleanup: '不完整的副本未能清理',
             deleteTitle: '删除',
             deleteConfirm: '将把该项移到系统废纸篓，继续吗？',
+            deleteManyConfirm: '将把选中的 {count} 项移到系统废纸篓，继续吗？',
             deletePath: '路径：{path}',
             dirContains: '该目录包含 {count} 项。',
             dirWarning: '目录及其中的所有内容都会被删除。',
@@ -18917,9 +19034,12 @@ window.__ModuleLoader__.load({
             deleteAck: '我了解此操作无法撤销',
             trashUnavailable: '系统废纸篓不可用。确认后可以选择永久删除。',
             permanentWarning: '这会永久删除该项及其所有内容。',
+            permanentWarningMany: '这会永久删除选中的项及其所有内容。',
             deleting: '正在删除…',
             trashDone: '已移到废纸篓：{name}',
             deleteDone: '已删除 {name}',
+            trashDoneMany: '已移到废纸篓 {count} 项',
+            deleteDoneMany: '已删除 {count} 项',
             deletePartial: '已删除 {removed} 项；{failed} 项失败',
             failedItems: '失败项',
             tabsClosed: '已关闭 {count} 个打开的预览',
@@ -18931,6 +19051,13 @@ window.__ModuleLoader__.load({
             paste: '貼上',
             copiedItem: '已複製「{name}」',
             cutItem: '已剪下「{name}」',
+            copiedItems: '已複製 {count} 項',
+            cutItems: '已剪下 {count} 項',
+            cutSelection: '剪下 {count} 項',
+            copySelection: '複製 {count} 項',
+            deleteSelection: '刪除 {count} 項',
+            tooManySelected: '一次最多操作 {count} 項',
+            selectedCount: '已選擇 {count} 項',
             rootClipboard: '專案根目錄不能剪下或複製',
             clipboardEmpty: '沒有可貼上的檔案',
             transferBusy: '已有檔案操作正在進行，請稍候',
@@ -19027,6 +19154,7 @@ window.__ModuleLoader__.load({
             errTrash: '系統垃圾桶不可用',
             deleteTitle: '刪除',
             deleteConfirm: '將把該項移至系統垃圾桶，繼續嗎？',
+            deleteManyConfirm: '將把選取的 {count} 項移至系統垃圾桶，繼續嗎？',
             deletePath: '路徑：{path}',
             dirContains: '此目錄包含 {count} 項。',
             dirWarning: '目錄及其中的所有內容都會被刪除。',
@@ -19035,9 +19163,12 @@ window.__ModuleLoader__.load({
             deleteAck: '我了解此操作無法復原',
             trashUnavailable: '系統垃圾桶不可用。確認後可以選擇永久刪除。',
             permanentWarning: '這會永久刪除該項及其所有內容。',
+            permanentWarningMany: '這會永久刪除選取的項目及其所有內容。',
             deleting: '正在刪除…',
             trashDone: '已移至垃圾桶：{name}',
             deleteDone: '已刪除 {name}',
+            trashDoneMany: '已移至垃圾桶 {count} 項',
+            deleteDoneMany: '已刪除 {count} 項',
             deletePartial: '已刪除 {removed} 項；{failed} 項失敗',
             failedItems: '失敗項',
             tabsClosed: '已關閉 {count} 個開啟的預覽',
@@ -19710,6 +19841,114 @@ window.__ModuleLoader__.load({
           }
         }
 
+        /* --------------------------------------- file selection rules */
+
+        /* DOC-38 pure file-tree selection rules. Selection highlighting keeps
+         * every visible row the reader picked; clipboard/delete operations
+         * normalize that set so a selected folder subsumes its descendants and
+         * no duplicate or workspace-root entry reaches a destructive action. */
+        const FILE_OPS_MAX_BATCH_ITEMS = 100
+
+        function fileOpsSelectionKey(entry, platform) {
+          const path = entry !== null && entry !== undefined && typeof entry.path === 'string' ? entry.path : ''
+          return path === '' ? '' : fileOpsPathKey(path, platform)
+        }
+
+        /** Whether one selected entry already contains a path. */
+        function fileOpsSelectionHas(entries, target, platform) {
+          if (!Array.isArray(entries) || entries.length === 0) return false
+          const key = fileOpsSelectionKey(target, platform)
+          if (key === '') return false
+          return entries.some(entry => fileOpsSelectionKey(entry, platform) === key)
+        }
+
+        /** Toggle one entry while preserving the selection's visible order. */
+        function fileOpsSelectionToggle(entries, target, platform) {
+          const list = Array.isArray(entries) ? entries.slice() : []
+          const key = fileOpsSelectionKey(target, platform)
+          if (key === '') return list
+          const index = list.findIndex(entry => fileOpsSelectionKey(entry, platform) === key)
+          if (index >= 0) {
+            list.splice(index, 1)
+            return list
+          }
+          list.push(target)
+          return list
+        }
+
+        /**
+         * The visible rows from one anchor to one target, inclusive, in their
+         * on-screen order. A missing anchor falls back to the target row only.
+         */
+        function fileOpsSelectionRange(rows, anchorPath, targetPath, platform) {
+          const list = Array.isArray(rows) ? rows : []
+          const targetKey = fileOpsPathKey(typeof targetPath === 'string' ? targetPath : '', platform)
+          const anchorKey = fileOpsPathKey(typeof anchorPath === 'string' ? anchorPath : '', platform)
+          const targetIndex = list.findIndex(entry => fileOpsSelectionKey(entry, platform) === targetKey)
+          if (targetIndex < 0) return []
+          const anchorIndex = list.findIndex(entry => fileOpsSelectionKey(entry, platform) === anchorKey)
+          if (anchorIndex < 0) return [list[targetIndex]]
+          return list.slice(Math.min(anchorIndex, targetIndex), Math.max(anchorIndex, targetIndex) + 1)
+        }
+
+        /** Keep only selections still present among the rows currently drawn. */
+        function fileOpsSelectionPrune(entries, visible, platform) {
+          if (!Array.isArray(entries)) return []
+          const keys = new Set((Array.isArray(visible) ? visible : [])
+            .map(entry => fileOpsSelectionKey(entry, platform))
+            .filter(key => key !== ''))
+          return entries.filter(entry => keys.has(fileOpsSelectionKey(entry, platform)))
+        }
+
+        /**
+         * Normalize a multi-entry operation set: remove duplicates and the
+         * workspace root, then drop any entry that lives inside another
+         * selected directory. Original visible order is retained.
+         */
+        function fileOpsSelectionNormalize(entries, options) {
+          const platform = options !== null && options !== undefined ? options.platform : undefined
+          const root = options !== null && options !== undefined && typeof options.root === 'string' ? options.root : ''
+          const rootKey = root === '' ? '' : fileOpsPathKey(root, platform)
+          const valid = []
+          const seen = new Set()
+          for (const raw of Array.isArray(entries) ? entries : []) {
+            if (raw === null || raw === undefined || typeof raw !== 'object' || typeof raw.path !== 'string') continue
+            if (raw.path === '') continue
+            const key = fileOpsPathKey(raw.path, platform)
+            if (key === '' || seen.has(key) || (rootKey !== '' && key === rootKey)) continue
+            seen.add(key)
+            valid.push({
+              ...raw,
+              path: raw.path,
+              isDirectory: raw.isDirectory === true,
+              name: typeof raw.name === 'string' && raw.name !== '' ? raw.name : fileOpsBasename(raw.path),
+            })
+          }
+          const directories = valid
+            .filter(entry => entry.isDirectory === true)
+            .map(entry => fileOpsPathKey(entry.path, platform))
+          return valid.filter(entry => {
+            const key = fileOpsPathKey(entry.path, platform)
+            return !directories.some(directory => directory !== key && key.startsWith(directory + '/'))
+          })
+        }
+
+        /** Escape an arbitrary attribute value for a CSS double-quoted string. */
+        function fileOpsCssAttributeValue(value) {
+          const text = typeof value === 'string' ? value : String(value ?? '')
+          let output = ''
+          for (const character of text) {
+            const code = character.codePointAt(0)
+            if (character === '\\' || character === '"') output += '\\' + character
+            else if (character === '\n') output += '\\a '
+            else if (character === '\r') output += '\\d '
+            else if (character === '\0') output += '\\fffd '
+            else if (code < 0x20 || code === 0x7f) output += '\\' + code.toString(16) + ' '
+            else output += character
+          }
+          return output
+        }
+
     /* ------------------------------------------ document edit strings */
 
     /* DOC-34: every shipped locale carries every edit key. No new i18n JSON
@@ -20259,8 +20498,11 @@ window.__ModuleLoader__.load({
         return { ok: false, code: 'unavailable' }
       }
       try {
+        /* `contentId` keeps the execution host the editor was opened through;
+         * DSH 0.4.0 reads require a WorkspaceLocation, not a bare path. */
+        const location = workspaceFileLocation(session.path, navAddressHostOf(session.contentId, FILE_PREFIX))
         const result = await service.readBytes(
-          session.sessionId, session.path,
+          session.sessionId, location,
           { range: { offset: 0, length: DOC_EDIT_MAX_BYTES + 1 } },
           session._abort.signal,
         )
@@ -21523,7 +21765,7 @@ window.__ModuleLoader__.load({
           if (typeof service.list !== 'function') {
             throw Object.assign(new Error('workspace-files-unavailable'), { code: 'files-workbench/unavailable' })
           }
-          return fileOpsRemoteValue(await service.list(sessionId, path, signal))
+          return fileOpsRemoteValue(await service.list(sessionId, workspaceFileLocation(path), signal))
         }
 
         /**
@@ -21537,7 +21779,7 @@ window.__ModuleLoader__.load({
             throw Object.assign(new Error('workspace-files-unavailable'), { code: 'files-workbench/unavailable' })
           }
           const value = fileOpsRemoteValue(await service.readBytes(
-            sessionId, path, { range: { offset: 0, length: FILE_OPS_MAX_FILE_BYTES + 1 } }, signal,
+            sessionId, workspaceFileLocation(path), { range: { offset: 0, length: FILE_OPS_MAX_FILE_BYTES + 1 } }, signal,
           ))
           const data = value?.data
           if (!(data instanceof Uint8Array)) {
@@ -21555,7 +21797,7 @@ window.__ModuleLoader__.load({
             const service = fileOpsRemote()
             if (typeof service.readBytes !== 'function') return undefined
             const result = await service.readBytes(
-              sessionId, absPath, { range: { offset: 0, length: 65536 } }, signal,
+              sessionId, workspaceFileLocation(absPath), { range: { offset: 0, length: 65536 } }, signal,
             )
             if (result === null || typeof result !== 'object' || result.ok !== true) return undefined
             const data = result.value?.data
@@ -22140,6 +22382,7 @@ window.__ModuleLoader__.load({
 
         function fileOpsClipboardClear() {
           fileOpsClipboard = null
+          if (typeof fileOpsSelectionRefreshStyle === 'function') fileOpsSelectionRefreshStyle()
         }
 
         /** Whether a tree path is the Session workspace root. */
@@ -22148,29 +22391,64 @@ window.__ModuleLoader__.load({
           return cwd !== undefined && fileOpsSamePath(cwd, fileOpsAbsolutePath(sessionId, path))
         }
 
+        /**
+         * Put one or more non-root tree entries on the in-memory clipboard.
+         * The selection is normalized first so a selected directory subsumes
+         * its selected descendants and no duplicate/root entry is pasted.
+         */
+        function fileOpsClipboardSetMany(op, sessionId, targets) {
+          if (typeof sessionId !== 'string' || sessionId === '') return false
+          const raw = (Array.isArray(targets) ? targets : []).filter(target =>
+            target !== null && target !== undefined && typeof target === 'object' && typeof target.path === 'string')
+          const absolute = raw.map(target => ({
+            ...target,
+            sessionId,
+            path: fileOpsAbsolutePath(sessionId, target.path),
+          }))
+          const normalized = fileOpsSelectionNormalize(absolute, {
+            platform: fileOpsPlatform(),
+            root: fileOpsSessionCwd(sessionId),
+          })
+          if (normalized.length === 0) {
+            if (raw.some(target => fileOpsIsWorkspaceRoot(sessionId, target.path))) {
+              fileOpsNotify(fileOpsText('rootClipboard'), false)
+            }
+            return false
+          }
+          if (normalized.length > FILE_OPS_MAX_BATCH_ITEMS) {
+            fileOpsNotify(fileOpsText('tooManySelected', { count: FILE_OPS_MAX_BATCH_ITEMS }), false)
+            return false
+          }
+          const items = normalized.map(entry => ({
+            path: entry.path,
+            rawPath: typeof entry.rawPath === 'string' ? entry.rawPath : undefined,
+            name: fileOpsBasename(entry.path),
+            isDirectory: entry.isDirectory === true,
+          }))
+          const kind = op === 'cut' ? 'cut' : 'copy'
+          const first = items[0]
+          fileOpsClipboard = {
+            op: kind,
+            sessionId,
+            entries: items,
+            path: first.path,
+            name: first.name,
+            isDirectory: first.isDirectory,
+          }
+          fileOpsNotify(
+            items.length === 1
+              ? fileOpsText(kind === 'cut' ? 'cutItem' : 'copiedItem', { name: first.name })
+              : fileOpsText(kind === 'cut' ? 'cutItems' : 'copiedItems', { count: items.length }),
+            true,
+          )
+          if (typeof fileOpsSelectionRefreshStyle === 'function') fileOpsSelectionRefreshStyle()
+          return true
+        }
+
         /** Put one non-root tree entry on the in-memory clipboard. */
         function fileOpsClipboardSet(op, target) {
           if (target === null || target === undefined || typeof target !== 'object') return false
-          const sessionId = target.sessionId
-          if (typeof sessionId !== 'string' || sessionId === '' || typeof target.path !== 'string') return false
-          const path = fileOpsAbsolutePath(sessionId, target.path)
-          if (path === '' || fileOpsIsWorkspaceRoot(sessionId, path)) {
-            fileOpsNotify(fileOpsText('rootClipboard'), false)
-            return false
-          }
-          const entry = {
-            op: op === 'cut' ? 'cut' : 'copy',
-            sessionId,
-            path,
-            name: fileOpsBasename(path),
-            isDirectory: target.isDirectory === true,
-          }
-          fileOpsClipboard = entry
-          fileOpsNotify(
-            fileOpsText(entry.op === 'cut' ? 'cutItem' : 'copiedItem', { name: entry.name }),
-            true,
-          )
-          return true
+          return fileOpsClipboardSetMany(op, target.sessionId, [target])
         }
 
         /** The toast line for one transfer outcome; counts come from Host items, never optimistic UI. */
@@ -22262,14 +22540,553 @@ window.__ModuleLoader__.load({
             fileOpsNotify(fileOpsText('clipboardEmpty'), false)
             return { ok: false, code: 'clipboard-empty' }
           }
+          const sources = Array.isArray(clip.entries)
+            ? clip.entries.map(entry => entry.path).filter(path => typeof path === 'string' && path !== '')
+            : [clip.path]
           return fileOpsRunTransfer(
-            sessionId, targetPath, [clip.path], clip.op === 'cut' ? 'move' : 'copy', 'paste', clip,
+            sessionId, targetPath, sources, clip.op === 'cut' ? 'move' : 'copy', 'paste', clip,
           )
         }
 
         /** Import OS-dropped absolute paths as copies into one directory. */
         async function fileOpsImportInto(sessionId, targetPath, sources) {
           return fileOpsRunTransfer(sessionId, targetPath, sources, 'copy', 'drop', null)
+        }
+
+        /* ------------------------------------ file operations batch delete */
+
+        /* DOC-38 delete orchestration for multi-selection. Every top-level
+         * entry uses the existing fenced single-item Host action in order, so
+         * the server stays the authority for trash, fencing and permanent
+         * recursive deletion. The aggregate keeps successful removals,
+         * tab synchronization and per-entry failures truthful. */
+        async function fileOpsDeleteMany(sessionId, targets, permanent) {
+          const list = (Array.isArray(targets) ? targets : []).filter(target =>
+            target !== null && target !== undefined && typeof target.path === 'string' && target.path !== '')
+          if (list.length === 0) return { ok: false, code: 'invalid-arguments' }
+          const completedTargets = []
+          const failed = []
+          const trashUnavailable = []
+          const removedPaths = []
+          for (const target of list) {
+            const outcome = await fileOpsPost('delete', {
+              sessionId,
+              path: target.path,
+              permanent: permanent === true,
+            })
+            if (outcome.ok === true) {
+              completedTargets.push(target)
+              if (Array.isArray(outcome.removedPaths)) removedPaths.push(...outcome.removedPaths)
+              else removedPaths.push(target.path)
+              continue
+            }
+            if (outcome.code === 'trash-unavailable') {
+              trashUnavailable.push(target)
+              continue
+            }
+            if (outcome.code === 'partial-failure') {
+              if (Array.isArray(outcome.removedPaths)) removedPaths.push(...outcome.removedPaths)
+              if (Array.isArray(outcome.failed) && outcome.failed.length > 0) {
+                failed.push(...outcome.failed.map(row => ({
+                  path: typeof row.path === 'string' ? row.path : target.path,
+                  code: typeof row.code === 'string' ? row.code : 'io',
+                })))
+              } else {
+                failed.push({ path: target.path, code: outcome.code })
+              }
+              continue
+            }
+            failed.push({ path: target.path, code: typeof outcome.code === 'string' ? outcome.code : 'io' })
+          }
+          const tabs = removedPaths.length === 0
+            ? { closed: 0, failed: 0, skipped: 0 }
+            : fileOpsSyncDeleteTabs(removedPaths)
+          const completed = completedTargets.length
+          const result = {
+            ok: failed.length === 0 && trashUnavailable.length === 0,
+            operation: 'delete-batch',
+            method: permanent === true ? 'permanent' : 'trash',
+            completed,
+            removed: completed,
+            failed,
+            failedCount: failed.length,
+            trashUnavailable,
+            removedPaths,
+            tabsClosed: tabs.closed,
+          }
+          if (result.ok === true) {
+            const baseKey = permanent === true ? 'deleteDoneMany' : 'trashDoneMany'
+            let text = fileOpsText(baseKey, { count: completed })
+            if (tabs.closed > 0) text += ' · ' + fileOpsText('tabsClosed', { count: tabs.closed })
+            fileOpsNotify(text, true)
+          }
+          return result
+        }
+
+        /* --------------------------------------- file tree selection */
+
+        /* DOC-38 selection state for the workspace file tree. Host rows stay
+         * untouched: selection and cut appearance are expressed by one own
+         * stylesheet targeting the host's existing data attributes. The state
+         * follows only the active navigator and only rows still drawn. */
+        let fileOpsSelection = {
+          navigator: null,
+          navigatorId: '',
+          root: '',
+          sessionId: '',
+          entries: [],
+          anchorPath: null,
+          context: null,
+        }
+        let fileOpsSelectionStyleNode = null
+        let fileOpsSelectionObserver = null
+        let fileOpsSelectionSuppressedClick = null
+
+        function fileOpsSelectionInfo(navigator) {
+          if (navigator === null || navigator === undefined || typeof navigator.getAttribute !== 'function') return null
+          if (navigator.isConnected === false) return null
+          const root = navigator.getAttribute('data-files-root') ?? ''
+          if (root === '') return null
+          const sessionId = fileOpsTreeSessionForRoot(root)
+          if (sessionId === undefined) return null
+          return {
+            navigator,
+            root,
+            sessionId,
+            navigatorId: navigator.getAttribute('data-files-navigator') ?? '',
+          }
+        }
+
+        function fileOpsSelectionRowMain(row) {
+          if (row === null || row === undefined || typeof row.querySelector !== 'function') return null
+          try {
+            return row.querySelector(':scope > div > button')
+          } catch (_error) {
+            return null
+          }
+        }
+
+        /** One row's own main button and normalized entry, never an accessory. */
+        function fileOpsSelectionRowTarget(navigator, node) {
+          if (navigator === null || node === null || node === undefined) return null
+          const row = fileOpsScopedSelector(node, 'li[data-files-entry]')
+          if (row === null || !navigator.contains(row)) return null
+          const main = fileOpsSelectionRowMain(row)
+          if (main === null || !main.contains(node)) return null
+          const rawPath = row.getAttribute('data-files-path') ?? ''
+          if (rawPath === '') return null
+          const info = fileOpsSelectionInfo(navigator)
+          if (info === null) return null
+          const path = fileOpsAbsolutePath(info.sessionId, rawPath)
+          if (path === '') return null
+          const entryType = row.getAttribute('data-files-entry')
+          return {
+            navigator,
+            info,
+            row,
+            main,
+            entry: {
+              sessionId: info.sessionId,
+              path,
+              rawPath,
+              isDirectory: entryType === 'directory',
+              name: fileOpsBasename(path),
+            },
+          }
+        }
+
+        /** Every selectable row visible right now, in document (visual) order. */
+        function fileOpsSelectionRows(navigator, info) {
+          if (navigator === null) return []
+          const resolved = info ?? fileOpsSelectionInfo(navigator)
+          if (resolved === null) return []
+          let rows
+          try {
+            rows = navigator.querySelectorAll('li[data-files-entry="file"], li[data-files-entry="directory"]')
+          } catch (_error) {
+            return []
+          }
+          const entries = []
+          for (const row of Array.from(rows ?? [])) {
+            if (fileOpsSelectionRowMain(row) === null) continue
+            const rawPath = row.getAttribute('data-files-path') ?? ''
+            if (rawPath === '') continue
+            const path = fileOpsAbsolutePath(resolved.sessionId, rawPath)
+            if (path === '') continue
+            entries.push({
+              sessionId: resolved.sessionId,
+              path,
+              rawPath,
+              isDirectory: row.getAttribute('data-files-entry') === 'directory',
+              name: fileOpsBasename(path),
+            })
+          }
+          return entries
+        }
+
+        function fileOpsSelectionBlankTarget(navigator, node) {
+          if (navigator === null || node === null || node === undefined) return false
+          const body = navigator.querySelector('[data-files-body]')
+          if (body === null || !body.contains(node)) return false
+          if (fileOpsScopedSelector(node, 'li[data-files-entry]') !== null) return false
+          return fileOpsScopedSelector(
+            node,
+            'button, a, input, textarea, select, [contenteditable]:not([contenteditable="false"]), [role="button"], [role="textbox"], [role="menuitem"]',
+          ) === null
+        }
+
+        function fileOpsSelectionDetachObserver() {
+          if (fileOpsSelectionObserver !== null) {
+            try { fileOpsSelectionObserver.disconnect() } catch (_error) { /* already gone */ }
+            fileOpsSelectionObserver = null
+          }
+        }
+
+        function fileOpsSelectionAttachObserver(navigator) {
+          fileOpsSelectionDetachObserver()
+          if (navigator === null || typeof MutationObserver !== 'function') return
+          try {
+            const observer = new MutationObserver(() => {
+              if (fileOpsSelection.navigator !== navigator) return
+              if (navigator.isConnected === false) {
+                fileOpsSelectionReset()
+                return
+              }
+              fileOpsSelectionPruneDom()
+            })
+            observer.observe(navigator, {
+              childList: true,
+              subtree: true,
+              attributes: true,
+              attributeFilter: ['data-files-path', 'data-files-entry'],
+            })
+            fileOpsSelectionObserver = observer
+          } catch (_error) { /* optional DOM observation */ }
+        }
+
+        function fileOpsSelectionRenderStyle() {
+          if (typeof document === 'undefined' || document.head === null || document.head === undefined) return
+          if (fileOpsSelectionStyleNode === null || fileOpsSelectionStyleNode.isConnected === false) {
+            const style = document.createElement('style')
+            style.setAttribute('data-files-workbench-selection', '')
+            document.head.append(style)
+            fileOpsSelectionStyleNode = style
+          }
+          const info = fileOpsSelectionInfo(fileOpsSelection.navigator)
+          const rules = []
+          if (info !== null) {
+            const scope = '[data-files-navigator="' + fileOpsCssAttributeValue(info.navigatorId) + '"]'
+            for (const entry of fileOpsSelection.entries) {
+              const rawPath = typeof entry.rawPath === 'string' ? entry.rawPath : ''
+              if (rawPath === '') continue
+              const row = scope + ' li[data-files-path="' + fileOpsCssAttributeValue(rawPath) + '"]'
+              rules.push(row + ' > div { position: relative; isolation: isolate; background: transparent; }')
+              rules.push(row + ' > div::before { content: ""; position: absolute; inset-block: 1px; inset-inline: 0; z-index: -1; border-radius: inherit; pointer-events: none; background: var(--dsw-alias-interactive-bg-hover); }')
+            }
+            const clipboard = fileOpsClipboardFor(info.sessionId)
+            if (clipboard !== null && clipboard.op === 'cut') {
+              const cut = Array.isArray(clipboard.entries) ? clipboard.entries : [clipboard]
+              const cutKeys = new Set(cut
+                .map(entry => fileOpsPathKey(typeof entry.path === 'string' ? entry.path : '', fileOpsPlatform()))
+                .filter(key => key !== ''))
+              for (const visible of fileOpsSelectionRows(info.navigator, info)) {
+                if (!cutKeys.has(fileOpsPathKey(visible.path, fileOpsPlatform()))) continue
+                const row = scope + ' li[data-files-path="' + fileOpsCssAttributeValue(visible.rawPath) + '"]'
+                rules.push(row + ' > div > button { opacity: 0.55; }')
+              }
+            }
+          }
+          fileOpsSelectionStyleNode.textContent = rules.join('\n')
+        }
+
+        function fileOpsSelectionRefreshStyle() {
+          fileOpsSelectionRenderStyle()
+        }
+
+        function fileOpsSelectionCommit(info, entries, anchorPath) {
+          const platform = fileOpsPlatform()
+          const next = []
+          const seen = new Set()
+          for (const entry of Array.isArray(entries) ? entries : []) {
+            const key = fileOpsSelectionKey(entry, platform)
+            if (key === '' || seen.has(key)) continue
+            seen.add(key)
+            next.push(entry)
+          }
+          fileOpsSelection.entries = next
+          fileOpsSelection.anchorPath = typeof anchorPath === 'string' && anchorPath !== '' ? anchorPath : null
+          fileOpsSelection.context = null
+          fileOpsSelectionRenderStyle()
+        }
+
+        /** Make one navigator active, resetting when the pane/session/root changes. */
+        function fileOpsSelectionEnsure(navigator) {
+          const info = fileOpsSelectionInfo(navigator)
+          if (info === null) {
+            fileOpsSelectionReset()
+            return null
+          }
+          if (fileOpsSelection.navigator !== navigator
+            || fileOpsSelection.navigatorId !== info.navigatorId
+            || fileOpsSelection.root !== info.root
+            || fileOpsSelection.sessionId !== info.sessionId) {
+            fileOpsSelectionDetachObserver()
+            fileOpsSelection.navigator = navigator
+            fileOpsSelection.navigatorId = info.navigatorId
+            fileOpsSelection.root = info.root
+            fileOpsSelection.sessionId = info.sessionId
+            fileOpsSelection.entries = []
+            fileOpsSelection.anchorPath = null
+            fileOpsSelection.context = null
+            fileOpsSelectionSuppressedClick = null
+            fileOpsSelectionAttachObserver(navigator)
+            fileOpsSelectionRenderStyle()
+          }
+          return info
+        }
+
+        function fileOpsSelectionSelectSingle(navigator, node) {
+          const info = fileOpsSelectionEnsure(navigator)
+          const target = fileOpsSelectionRowTarget(navigator, node)
+          if (info === null || target === null) return null
+          fileOpsSelectionCommit(info, [target.entry], target.entry.path)
+          return target.entry
+        }
+
+        function fileOpsSelectionToggleEntry(navigator, node) {
+          const info = fileOpsSelectionEnsure(navigator)
+          const target = fileOpsSelectionRowTarget(navigator, node)
+          if (info === null || target === null) return []
+          const next = fileOpsSelectionToggle(fileOpsSelection.entries, target.entry, fileOpsPlatform())
+          fileOpsSelectionCommit(info, next, target.entry.path)
+          return next
+        }
+
+        function fileOpsSelectionExtendTo(navigator, node) {
+          const info = fileOpsSelectionEnsure(navigator)
+          const target = fileOpsSelectionRowTarget(navigator, node)
+          if (info === null || target === null) return []
+          const rows = fileOpsSelectionRows(navigator, info)
+          const range = fileOpsSelectionRange(rows, fileOpsSelection.anchorPath, target.entry.path, fileOpsPlatform())
+          const next = range.length > 0 ? range : [target.entry]
+          const keepAnchor = fileOpsSelectionHas(range, { path: fileOpsSelection.anchorPath }, fileOpsPlatform())
+            ? fileOpsSelection.anchorPath
+            : target.entry.path
+          fileOpsSelectionCommit(info, next, keepAnchor)
+          return next
+        }
+
+        /** Select every selectable row visible in the active tree. */
+        function fileOpsSelectionSelectAll(navigator) {
+          const info = fileOpsSelectionEnsure(navigator)
+          if (info === null) return []
+          const rows = fileOpsSelectionRows(navigator, info)
+          fileOpsSelectionCommit(info, rows, rows[0]?.path ?? null)
+          return rows
+        }
+
+        function fileOpsSelectionClear(navigator) {
+          if (navigator !== undefined && navigator !== null && fileOpsSelection.navigator !== navigator) return
+          fileOpsSelection.entries = []
+          fileOpsSelection.anchorPath = null
+          fileOpsSelection.context = null
+          fileOpsSelectionSuppressedClick = null
+          fileOpsSelectionRenderStyle()
+        }
+
+        function fileOpsSelectionReset() {
+          fileOpsSelectionDetachObserver()
+          fileOpsSelection = {
+            navigator: null,
+            navigatorId: '',
+            root: '',
+            sessionId: '',
+            entries: [],
+            anchorPath: null,
+            context: null,
+          }
+          fileOpsSelectionSuppressedClick = null
+          if (fileOpsSelectionStyleNode !== null) fileOpsSelectionStyleNode.textContent = ''
+        }
+
+        function fileOpsSelectionTeardown() {
+          fileOpsSelectionReset()
+          if (fileOpsSelectionStyleNode !== null) {
+            try { fileOpsSelectionStyleNode.remove() } catch (_error) { /* detached */ }
+            fileOpsSelectionStyleNode = null
+          }
+        }
+
+        /** Drop selections whose rows disappeared after collapse, search or a transfer. */
+        function fileOpsSelectionPruneDom() {
+          const info = fileOpsSelectionInfo(fileOpsSelection.navigator)
+          if (info === null) {
+            fileOpsSelectionReset()
+            return
+          }
+          const visible = fileOpsSelectionRows(fileOpsSelection.navigator, info)
+          const kept = fileOpsSelectionPrune(fileOpsSelection.entries, visible, fileOpsPlatform())
+          if (kept.length === fileOpsSelection.entries.length) return
+          fileOpsSelection.entries = kept
+          if (!fileOpsSelectionHas(kept, { path: fileOpsSelection.anchorPath }, fileOpsPlatform())) {
+            fileOpsSelection.anchorPath = kept[0]?.path ?? null
+          }
+          fileOpsSelection.context = null
+          fileOpsSelectionRenderStyle()
+        }
+
+        /** Deterministic, duplicate-free selection entries for clipboard or delete. */
+        function fileOpsSelectionActionEntries(entries, sessionId) {
+          const normalized = fileOpsSelectionNormalize(entries, {
+            platform: fileOpsPlatform(),
+            root: fileOpsSessionCwd(sessionId),
+          })
+          if (normalized.length > FILE_OPS_MAX_BATCH_ITEMS) {
+            fileOpsNotify(fileOpsText('tooManySelected', { count: FILE_OPS_MAX_BATCH_ITEMS }), false)
+            return null
+          }
+          return normalized
+        }
+
+        /** Use the whole active selection when the gesture targets one of its rows. */
+        function fileOpsSelectionEntriesForClipboard(target) {
+          if (fileOpsSelection.navigator === target.navigator
+            && fileOpsSelection.sessionId === target.sessionId
+            && fileOpsSelection.entries.length > 0
+            && fileOpsSelectionHas(fileOpsSelection.entries, target, fileOpsPlatform())) {
+            return fileOpsSelection.entries.slice()
+          }
+          return [{
+            sessionId: target.sessionId,
+            path: target.path,
+            isDirectory: target.isDirectory === true,
+            name: target.name ?? fileOpsBasename(target.path),
+          }]
+        }
+
+        /** Selected entries captured by a workspace-tree right-click, never another menu's. */
+        function fileOpsContextBatchEntries(value) {
+          const context = fileOpsSelection.context
+          if (context === null || value === null || value === undefined
+            || typeof context.sessionId !== 'string' || context.sessionId !== value.sessionId
+            || Array.isArray(context.entries) !== true) return []
+          const target = fileOpsAbsolutePath(value.sessionId, value.path)
+          if (target === '' || !context.entries.some(entry => fileOpsSamePath(entry.path, target))) return []
+          return context.entries
+        }
+
+        function fileOpsContextClear() {
+          fileOpsSelection.context = null
+        }
+
+        function fileOpsSelectionContextSet(navigator, node) {
+          const info = fileOpsSelectionEnsure(navigator)
+          const target = fileOpsSelectionRowTarget(navigator, node)
+          if (info === null || target === null) return
+          if (!fileOpsSelectionHas(fileOpsSelection.entries, target.entry, fileOpsPlatform())) {
+            fileOpsSelectionCommit(info, [target.entry], target.entry.path)
+          } else if (fileOpsSelection.anchorPath === null) {
+            fileOpsSelection.anchorPath = target.entry.path
+          }
+          fileOpsSelection.context = {
+            sessionId: info.sessionId,
+            navigatorId: info.navigatorId,
+            entries: fileOpsSelection.entries.map(entry => ({ ...entry })),
+          }
+        }
+
+        function fileOpsSelectionPointerDown(event) {
+          if (event.defaultPrevented === true || (event.button ?? 0) !== 0) return
+          fileOpsContextClear()
+          const platform = fileOpsPlatform()
+          const macCtrlClick = platform === 'darwin' && event.ctrlKey === true && event.metaKey !== true
+          if (macCtrlClick) return
+          fileOpsSelectionSuppressedClick = null
+          const navigator = fileOpsScopedSelector(event.target, '[data-files-navigator]')
+          if (navigator === null) return
+          const target = fileOpsSelectionRowTarget(navigator, event.target)
+          if (target === null) {
+            if (fileOpsSelectionBlankTarget(navigator, event.target)) fileOpsSelectionClear(navigator)
+            return
+          }
+          if (event.shiftKey === true) {
+            fileOpsSelectionExtendTo(navigator, event.target)
+            fileOpsSelectionSuppressedClick = { navigator, row: target.row, at: Date.now() }
+            return
+          }
+          if (event.metaKey === true || event.ctrlKey === true) {
+            fileOpsSelectionToggleEntry(navigator, event.target)
+            fileOpsSelectionSuppressedClick = { navigator, row: target.row, at: Date.now() }
+            return
+          }
+          /* Keep the host's single-click open/toggle behavior: only mark the
+           * row as the one selected item before its click handler runs. */
+          fileOpsSelectionSelectSingle(navigator, event.target)
+        }
+
+        function fileOpsSelectionClickCapture(event) {
+          if (event.defaultPrevented === true) return
+          const platform = fileOpsPlatform()
+          if (platform === 'darwin' && event.ctrlKey === true && event.metaKey !== true) return
+          const navigator = fileOpsScopedSelector(event.target, '[data-files-navigator]')
+          if (navigator === null) return
+          const target = fileOpsSelectionRowTarget(navigator, event.target)
+          if (target === null) return
+          const suppressed = fileOpsSelectionSuppressedClick
+          fileOpsSelectionSuppressedClick = null
+          if (suppressed !== null && suppressed.navigator === navigator && suppressed.row === target.row
+            && Date.now() - suppressed.at < 1500) {
+            event.preventDefault()
+            event.stopImmediatePropagation()
+            return
+          }
+          const info = fileOpsSelectionEnsure(navigator)
+          if (info === null) return
+          if (event.shiftKey === true) {
+            fileOpsSelectionExtendTo(navigator, event.target)
+            event.preventDefault()
+            event.stopImmediatePropagation()
+            return
+          }
+          if (event.metaKey === true || event.ctrlKey === true) {
+            fileOpsSelectionToggleEntry(navigator, event.target)
+            event.preventDefault()
+            event.stopImmediatePropagation()
+            return
+          }
+          fileOpsSelectionSelectSingle(navigator, event.target)
+        }
+
+        function fileOpsSelectionContextMenuCapture(event) {
+          if (event.defaultPrevented === true) return
+          const navigator = fileOpsScopedSelector(event.target, '[data-files-navigator]')
+          if (navigator === null) {
+            fileOpsContextClear()
+            return
+          }
+          if (fileOpsSelectionRowTarget(navigator, event.target) !== null) {
+            fileOpsSelectionContextSet(navigator, event.target)
+            return
+          }
+          if (fileOpsSelectionBlankTarget(navigator, event.target)) fileOpsSelectionClear(navigator)
+          fileOpsContextClear()
+        }
+
+        function fileOpsSelectionKeyDownCapture(event) {
+          if (event.key !== 'Escape' || event.defaultPrevented === true || event.isComposing === true) return
+          if (fileOpsSelection.entries.length === 0) return
+          if (fileOpsEditableNode(event.target) || fileOpsEditableNode(document.activeElement)) return
+          const dialog = getSnapshot().fileOps
+          if (dialog !== null && dialog !== undefined) return
+          try {
+            const activeMenu = ctx.contextMenus?.active?.getSnapshot?.()
+            if (activeMenu !== null && activeMenu !== undefined) return
+          } catch (_error) { /* optional diagnostic surface */ }
+          const navigator = fileOpsScopedSelector(event.target, '[data-files-navigator]')
+          if (navigator === null || navigator !== fileOpsSelection.navigator) return
+          fileOpsSelectionClear(navigator)
+          event.preventDefault()
+          event.stopImmediatePropagation()
         }
 
         /* ---------------------------------------- file ops tree events */
@@ -22715,7 +23532,7 @@ window.__ModuleLoader__.load({
           if (event.defaultPrevented || event.isComposing || event.repeat || event.altKey || event.shiftKey) return
           if (!(event.metaKey || event.ctrlKey)) return
           const key = event.key.toLowerCase()
-          if (key !== 'c' && key !== 'x' && key !== 'v') return
+          if (key !== 'c' && key !== 'x' && key !== 'v' && key !== 'a') return
           if (fileOpsEditableNode(event.target) || fileOpsEditableNode(document.activeElement)) return
           const dialog = getSnapshot().fileOps
           if (dialog !== null && dialog !== undefined) return
@@ -22731,7 +23548,23 @@ window.__ModuleLoader__.load({
             void fileOpsPasteInto(target.sessionId, directory)
             return
           }
+          if (key === 'a') {
+            event.preventDefault()
+            const selected = fileOpsSelectionSelectAll(target.navigator)
+            if (selected.length > 0) {
+              fileOpsNotify(fileOpsText('selectedCount', { count: selected.length }), true)
+            }
+            return
+          }
           event.preventDefault()
+          const selected = fileOpsSelectionEntriesForClipboard(target)
+          if (selected.length > 1) {
+            const normalized = fileOpsSelectionActionEntries(selected, target.sessionId)
+            if (normalized !== null && normalized.length > 0) {
+              fileOpsClipboardSetMany(key === 'x' ? 'cut' : 'copy', target.sessionId, normalized)
+            }
+            return
+          }
           fileOpsClipboardSet(key === 'x' ? 'cut' : 'copy', {
             sessionId: target.sessionId, path: target.path, isDirectory: target.isDirectory === true,
           })
@@ -22750,6 +23583,7 @@ window.__ModuleLoader__.load({
             disposers.push(() => target.removeEventListener(type, handler, capture === true))
           }
           const onPointerDown = event => {
+            fileOpsSelectionPointerDown(event)
             const navigator = fileOpsScopedSelector(event.target, '[data-files-navigator]')
             if (navigator === null) {
               fileOpsLastTreeTarget = null
@@ -22767,8 +23601,11 @@ window.__ModuleLoader__.load({
           const onDragEnd = () => fileOpsFinishDragSession()
           listen(document, 'pointerdown', onPointerDown, true)
           listen(document, 'focusin', onFocusIn, true)
+          listen(document, 'click', fileOpsSelectionClickCapture, true)
           listen(document, 'contextmenu', fileOpsBlankContextMenu)
+          listen(document, 'contextmenu', fileOpsSelectionContextMenuCapture, true)
           listen(document, 'keydown', fileOpsTreeKeyDown)
+          listen(document, 'keydown', fileOpsSelectionKeyDownCapture, true)
           listen(document, 'dragenter', fileOpsHandleDocumentFileDrag, true)
           listen(document, 'dragover', fileOpsHandleDocumentFileDrag, true)
           listen(document, 'dragleave', fileOpsHandleDocumentFileDragLeave, true)
@@ -22787,6 +23624,7 @@ window.__ModuleLoader__.load({
                 mounted = next
                 fileOpsClipboardClear()
                 fileOpsLastTreeTarget = null
+                fileOpsSelectionReset()
                 fileOpsFinishDragSession()
               })
             }
@@ -22794,6 +23632,7 @@ window.__ModuleLoader__.load({
           if (typeof offMounted === 'function') disposers.push(offMounted)
           fileOpsClipboardClear()
           fileOpsLastTreeTarget = null
+          fileOpsSelectionReset()
           fileOpsFinishDragSession()
           return () => {
             for (const dispose of disposers.splice(0).reverse()) {
@@ -22802,6 +23641,7 @@ window.__ModuleLoader__.load({
             fileOpsFinishDragSession()
             fileOpsClipboardClear()
             fileOpsLastTreeTarget = null
+            fileOpsSelectionTeardown()
           }
         }
 
@@ -23613,8 +24453,67 @@ window.__ModuleLoader__.load({
             failureLabel: fileOpsText('errIo'),
             run: () => fileOpsPasteInto(value.sessionId, fileOpsAbsolutePath(value.sessionId, value.path)),
           })
+          /* A multi-selection right-click works on the whole selected set.
+           * Only the rows shown in the tree are used; descendants of a
+           * selected directory collapse into that directory before actions. */
+          const batchSelectionFor = value => {
+            if (typeof fileOpsContextBatchEntries !== 'function') return null
+            const entries = fileOpsContextBatchEntries(value)
+            if (entries.length <= 1) return null
+            const normalized = fileOpsSelectionNormalize(entries, {
+              platform: fileOpsPlatform(),
+              root: fileOpsSessionCwd(value.sessionId),
+            })
+            return normalized.length > 0 ? normalized : null
+          }
+          const batchActions = (value, entries) => [
+            {
+              id: 'cut',
+              label: fileOpsText('cutSelection', { count: entries.length }),
+              icon: { key: FILE_OPS_ICON_CUT },
+              failureLabel: fileOpsText('errIo'),
+              run: () => {
+                const normalized = fileOpsSelectionActionEntries(entries, value.sessionId)
+                if (normalized !== null && normalized.length > 0) {
+                  fileOpsClipboardSetMany('cut', value.sessionId, normalized)
+                }
+              },
+            },
+            {
+              id: 'copy',
+              label: fileOpsText('copySelection', { count: entries.length }),
+              icon: { key: FILE_OPS_ICON_COPY },
+              failureLabel: fileOpsText('errIo'),
+              run: () => {
+                const normalized = fileOpsSelectionActionEntries(entries, value.sessionId)
+                if (normalized !== null && normalized.length > 0) {
+                  fileOpsClipboardSetMany('copy', value.sessionId, normalized)
+                }
+              },
+            },
+            {
+              id: 'delete',
+              label: fileOpsText('deleteSelection', { count: entries.length }),
+              icon: { key: FILE_OPS_ICON_DELETE },
+              danger: true,
+              failureLabel: fileOpsText('errIo'),
+              run: () => {
+                const normalized = fileOpsSelectionActionEntries(entries, value.sessionId)
+                if (normalized === null || normalized.length === 0) return
+                openFileOps({
+                  mode: 'delete',
+                  sessionId: value.sessionId,
+                  path: normalized[0].path,
+                  isDirectory: normalized.length === 1 ? normalized[0].isDirectory === true : false,
+                  targets: normalized,
+                })
+              },
+            },
+          ]
           const resolveFile = value => {
             if (!validValue(value)) return []
+            const batch = batchSelectionFor(value)
+            if (batch !== null) return batchActions(value, batch)
             return [
               cutAction(value, false),
               copyAction(value, false),
@@ -23637,6 +24536,8 @@ window.__ModuleLoader__.load({
           }
           const resolveDirectory = value => {
             if (!validValue(value)) return []
+            const batch = batchSelectionFor(value)
+            if (batch !== null) return batchActions(value, batch)
             const isRoot = fileOpsIsWorkspaceRoot(value.sessionId, value.path)
             const actions = [
               {
@@ -24284,14 +25185,17 @@ window.__ModuleLoader__.load({
         }
 
         function DeleteDialog({ target }) {
+          const targets = Array.isArray(target.targets) && target.targets.length > 0 ? target.targets : [target]
+          const multi = targets.length > 1
           const [phase, setPhase] = React.useState('confirm')
           const [ack, setAck] = React.useState(false)
           const [error, setError] = React.useState('')
           const [partial, setPartial] = React.useState(null)
           const [childCount, setChildCount] = React.useState(null)
+          const [pendingTargets, setPendingTargets] = React.useState(targets)
           const busy = phase === 'busy'
           React.useEffect(() => {
-            if (target.isDirectory !== true) return undefined
+            if (multi || target.isDirectory !== true) return undefined
             const controller = new AbortController()
             void fileOpsListDir(target.sessionId, target.path, controller.signal).then(listing => {
               if (controller.signal.aborted) return
@@ -24317,6 +25221,34 @@ window.__ModuleLoader__.load({
           const runDelete = async permanent => {
             setPhase('busy')
             setError('')
+            if (multi) {
+              const outcome = await fileOpsDeleteMany(target.sessionId, pendingTargets, permanent === true)
+              const unavailable = Array.isArray(outcome.trashUnavailable) ? outcome.trashUnavailable : []
+              if (outcome.ok === true) {
+                closeFileOps()
+                return
+              }
+              if (unavailable.length > 0) {
+                setPendingTargets(unavailable)
+                if ((outcome.completed ?? 0) > 0 || (outcome.failedCount ?? 0) > 0) {
+                  setPartial({
+                    ...outcome,
+                    removed: outcome.completed ?? 0,
+                    failedCount: (outcome.failedCount ?? 0) + unavailable.length,
+                  })
+                }
+                setPhase('permanent')
+                return
+              }
+              if ((outcome.failedCount ?? 0) > 0) {
+                setPartial({ ...outcome, removed: outcome.completed ?? 0 })
+                setPhase('result')
+                return
+              }
+              setError(fileOpsText(fileOpsErrorKey(outcome.code ?? 'io')))
+              setPhase(permanent === true ? 'permanent' : 'confirm')
+              return
+            }
             const outcome = await fileOpsDelete(target.sessionId, target.path, permanent === true, target.isDirectory)
             if (outcome.ok === true) {
               closeFileOps()
@@ -24335,8 +25267,26 @@ window.__ModuleLoader__.load({
             setPhase(permanent === true ? 'permanent' : 'confirm')
           }
           const child = []
-          child.push(h('p', { key: 'path', style: fileOpsStyle.path, title: target.path },
-            fileOpsText('deletePath', { path: target.path })))
+          if (phase === 'confirm' || phase === 'busy') {
+            if (multi) {
+              child.push(h('p', { key: 'count', style: fileOpsStyle.status },
+                fileOpsText('deleteManyConfirm', { count: pendingTargets.length })))
+              child.push(h('ul', { key: 'targets', style: fileOpsStyle.list },
+                pendingTargets.map(item => h('li', { key: item.path, style: fileOpsStyle.code, title: item.path }, item.path))))
+              if (pendingTargets.some(item => item.isDirectory === true)) {
+                child.push(h('p', { key: 'dir', style: fileOpsStyle.warn }, fileOpsText('dirWarning')))
+              }
+            } else {
+              child.push(h('p', { key: 'path', style: fileOpsStyle.path, title: target.path },
+                fileOpsText('deletePath', { path: target.path })))
+              child.push(h('p', { key: 'confirm', style: fileOpsStyle.status }, fileOpsText('deleteConfirm')))
+              if (target.isDirectory === true) {
+                child.push(h('p', { key: 'dir', style: fileOpsStyle.warn },
+                  (childCount === null ? '' : fileOpsText('dirContains', { count: String(childCount.count) + (childCount.truncated ? '+' : '') }) + ' ')
+                  + fileOpsText('dirWarning')))
+              }
+            }
+          }
           if (partial !== null) {
             child.push(h('p', { key: 'partial', style: fileOpsStyle.warn, 'data-files-workbench-delete-summary': '' },
               fileOpsText('deletePartial', { removed: partial.removed ?? 0, failed: partial.failedCount ?? 0 })))
@@ -24344,10 +25294,16 @@ window.__ModuleLoader__.load({
             child.push(h('ul', { key: 'failed', style: fileOpsStyle.list },
               (partial.failed ?? []).map(row => h('li', { key: row.path, style: fileOpsStyle.code },
                 row.path + ' — ' + fileOpsText(fileOpsErrorKey(row.code))))))
-          } else if (phase === 'permanent') {
+          }
+          if (phase === 'permanent') {
+            if (multi) {
+              child.push(h('ul', { key: 'permanent-targets', style: fileOpsStyle.list },
+                pendingTargets.map(item => h('li', { key: item.path, style: fileOpsStyle.code, title: item.path }, item.path))))
+            }
             child.push(h('p', { key: 'unavailable', style: fileOpsStyle.warn, 'data-files-workbench-trash-unavailable': '' },
               fileOpsText('trashUnavailable')))
-            child.push(h('p', { key: 'warning', style: fileOpsStyle.error }, fileOpsText('permanentWarning')))
+            child.push(h('p', { key: 'warning', style: fileOpsStyle.error },
+              fileOpsText(multi ? 'permanentWarningMany' : 'permanentWarning')))
             child.push(h('label', { key: 'ack', style: fileOpsStyle.check },
               h('input', {
                 type: 'checkbox',
@@ -24357,13 +25313,6 @@ window.__ModuleLoader__.load({
                 onChange: event => setAck(event.target.checked),
               }),
               h('span', null, fileOpsText('deleteAck'))))
-          } else if (phase !== 'result') {
-            child.push(h('p', { key: 'confirm', style: fileOpsStyle.status }, fileOpsText('deleteConfirm')))
-            if (target.isDirectory === true) {
-              child.push(h('p', { key: 'dir', style: fileOpsStyle.warn },
-                (childCount === null ? '' : fileOpsText('dirContains', { count: String(childCount.count) + (childCount.truncated ? '+' : '') }) + ' ')
-                + fileOpsText('dirWarning')))
-            }
           }
           if (error !== '') {
             child.push(h('p', { key: 'error', style: fileOpsStyle.error, role: 'alert' }, error))

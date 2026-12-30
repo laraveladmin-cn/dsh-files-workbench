@@ -82,6 +82,7 @@
       const resourceAddress = props.resourceAddress
       const path = navAddressPathOf(resourceAddress, FILE_PREFIX) ?? ''
       const sessionId = navAddressSessionOf(resourceAddress, FILE_PREFIX) ?? tab.sessionId
+      const hostId = navAddressHostOf(resourceAddress, FILE_PREFIX)
       const language = configPreviewLanguageForPath(path)
       const revision = props.content?.kind === 'renderer' ? props.content.revision : undefined
       const [editing, setEditing] = React.useState(() => docEditShouldStartEditing(sessionId, tab.id, path))
@@ -114,7 +115,7 @@
         const abort = new AbortController()
         const onAbort = () => abort.abort()
         if (tab?.signal !== undefined) tab.signal.addEventListener('abort', onAbort, { once: true })
-        void codeFoldReadDocument(sessionId, path, abort.signal).then(result => {
+        void codeFoldReadDocument(sessionId, path, abort.signal, true, hostId).then(result => {
           if (cancelled || readTokenRef.current !== token || mountedRef.current !== true) return
           if (typeof contentRef.current?.loaded === 'function') contentRef.current.loaded(result.version)
           if (result.large === true) {

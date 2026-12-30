@@ -116,7 +116,7 @@
           if (typeof service.list !== 'function') {
             throw Object.assign(new Error('workspace-files-unavailable'), { code: 'files-workbench/unavailable' })
           }
-          return fileOpsRemoteValue(await service.list(sessionId, path, signal))
+          return fileOpsRemoteValue(await service.list(sessionId, workspaceFileLocation(path), signal))
         }
 
         /**
@@ -130,7 +130,7 @@
             throw Object.assign(new Error('workspace-files-unavailable'), { code: 'files-workbench/unavailable' })
           }
           const value = fileOpsRemoteValue(await service.readBytes(
-            sessionId, path, { range: { offset: 0, length: FILE_OPS_MAX_FILE_BYTES + 1 } }, signal,
+            sessionId, workspaceFileLocation(path), { range: { offset: 0, length: FILE_OPS_MAX_FILE_BYTES + 1 } }, signal,
           ))
           const data = value?.data
           if (!(data instanceof Uint8Array)) {
@@ -148,7 +148,7 @@
             const service = fileOpsRemote()
             if (typeof service.readBytes !== 'function') return undefined
             const result = await service.readBytes(
-              sessionId, absPath, { range: { offset: 0, length: 65536 } }, signal,
+              sessionId, workspaceFileLocation(absPath), { range: { offset: 0, length: 65536 } }, signal,
             )
             if (result === null || typeof result !== 'object' || result.ok !== true) return undefined
             const data = result.value?.data

@@ -17,11 +17,12 @@
       const sessionId = navAddressSessionOf(address, FILE_PREFIX) ?? ''
       const path = shellPathOfAddress(address)
       if (sessionId === '' || path === '') return Promise.resolve('')
+      const hostId = navAddressHostOf(address, FILE_PREFIX)
       const service = ctx.remote === undefined ? undefined : ctx.remote.workspaceFiles
       if (service === undefined || service === null || typeof service.readBytes !== 'function') return Promise.resolve('')
       let request
       try {
-        request = service.readBytes(sessionId, path, { range: { offset: 0, length: SHELL_SHEBANG_SNIFF_BYTES } }, signal)
+        request = service.readBytes(sessionId, workspaceFileLocation(path, hostId), { range: { offset: 0, length: SHELL_SHEBANG_SNIFF_BYTES } }, signal)
       } catch (_error) {
         return Promise.resolve('')
       }
